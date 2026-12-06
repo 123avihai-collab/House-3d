@@ -66,23 +66,14 @@ export class Viewer {
     this.sun.shadow.normalBias = 0.03;
     this.scene.add(this.sun, this.sun.target);
 
-    // sky: a vertical gradient (zenith → horizon → below the horizon), shown from the first frame
-    if (!display.sky?.useHdri) {
-      const K = display.sky || {}, cv = document.createElement('canvas'); cv.width = 4; cv.height = 256;
-      const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-      gr.addColorStop(0, K.zenith || '#3f9be0'); gr.addColorStop(0.5, K.horizon || '#9fd4f5'); gr.addColorStop(1, K.below || K.horizon || '#b8e0f8');
-      g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
-      const sky = new THREE.CanvasTexture(cv); sky.colorSpace = THREE.SRGBColorSpace; sky.mapping = THREE.EquirectangularReflectionMapping;
-      this.scene.background = sky;
-    }
     // environment (HDRI)
     const useEnv = (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      // background: a light sky-blue gradient (display.json sky – Avihai 06.12.2026); the HDRI only lights the scene
-      if (display.sky?.useHdri) { this.scene.background = tex; this.scene.backgroundIntensity = 0.9; }
+      this.scene.background = tex;
+      this.scene.backgroundIntensity = 0.9;
       pmrem.dispose();
       this.invalidate();
     };

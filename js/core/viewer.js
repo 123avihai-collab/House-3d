@@ -66,36 +66,23 @@ export class Viewer {
     this.sun.shadow.normalBias = 0.03;
     this.scene.add(this.sun, this.sun.target);
 
-    // background: a screen-space sky gradient (display.json background) – the HDRI stays for light and reflections.
-    // The whole frame is tone-mapped (ACES, OutputPass), so the gradient is stored pre-inverted: on screen = the colours given.
-    this.skyGradient = (bg) => {
-      if (!bg?.top) return null;
-      const exp = r.toneMappingExposure / 0.6;
-      const fit = (v) => (v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081);
-      const aces = ([x, y, z]) => {
-        const a = [0.59719 * x + 0.35458 * y + 0.04823 * z, 0.07600 * x + 0.90834 * y + 0.01566 * z, 0.02840 * x + 0.13383 * y + 0.83777 * z].map(v => fit(v * exp));
-        return [1.60475 * a[0] - 0.53108 * a[1] - 0.07367 * a[2], -0.10208 * a[0] + 1.10813 * a[1] - 0.00605 * a[2], -0.00327 * a[0] - 0.07276 * a[1] + 1.07602 * a[2]];
-      };
-      const inv = (hex) => {   // linear input whose ACES output = the colour (fixed-point, per channel)
-        const t = new THREE.Color(hex), T = [t.r, t.g, t.b]; let x = [...T];
-        for (let k = 0; k < 60; k++) { const o = aces(x); x = x.map((v, c) => Math.max(1e-4, v * Math.min(4, Math.max(0.25, T[c] / Math.max(o[c], 1e-5))))); }
-        return x;
-      };
-      const A = inv(bg.top), B = inv(bg.bottom || bg.top), n = 128, d = new Float32Array(n * 4);
-      for (let i = 0; i < n; i++) { const f = i / (n - 1); for (let c = 0; c < 3; c++) d[i * 4 + c] = B[c] + (A[c] - B[c]) * f; d[i * 4 + 3] = 1; }   // row 0 = bottom
-      const tx = new THREE.DataTexture(d, 1, n, THREE.RGBAFormat, THREE.FloatType);
-      tx.colorSpace = THREE.LinearSRGBColorSpace; tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true;
-      return tx;
-    };
+    // background: a soft light-blue gradient (display.json sky – Avihai 06.12.2026); the HDRI still lights the scene
+    const sky = display.sky || { mode: 'hdri' };
+    if (sky.mode !== 'hdri') {
+      const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256;
+      const g2 = cv.getContext('2d'), gr = g2.createLinearGradient(0, 0, 0, 256);
+      gr.addColorStop(0, sky.top); gr.addColorStop(1, sky.horizon);
+      g2.fillStyle = gr; g2.fillRect(0, 0, 2, 256);
+      const bg = new THREE.CanvasTexture(cv); bg.colorSpace = THREE.SRGBColorSpace;
+      this.scene.background = bg;
+    }
     // environment (HDRI)
     const useEnv = (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      const sky = this.skyGradient(display.background);
-      this.scene.background = sky || tex;
-      this.scene.backgroundIntensity = sky ? 1 : 0.9;
+      if (sky.mode === 'hdri') { this.scene.background = tex; this.scene.backgroundIntensity = 0.9; }
       pmrem.dispose();
       this.invalidate();
     };

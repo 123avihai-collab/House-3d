@@ -72,8 +72,9 @@ export class Viewer {
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      this.scene.background = tex;
-      this.scene.backgroundIntensity = 0.9;
+      // background: a soft light-blue gradient fixed to the screen (display.json sky); the HDRI lights and reflects only
+      this.scene.background = display.sky ? skyGradient(display.sky) : tex;
+      this.scene.backgroundIntensity = display.sky?.intensity ?? 0.9;
       pmrem.dispose();
       this.invalidate();
     };
@@ -170,4 +171,14 @@ export class Viewer {
     step();
   }
   screenshot() { this.composer.render(); return this.renderer.domElement.toDataURL('image/png'); }
+}
+
+// vertical gradient texture for the scene background (colours: data/config/display.json sky)
+function skyGradient(sky) {
+  const c = document.createElement('canvas'); c.width = 2; c.height = 256;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, sky.top); gr.addColorStop(1, sky.bottom);
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

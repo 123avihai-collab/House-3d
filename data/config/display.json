@@ -459,5 +459,13 @@
  "gateApron": {
   "_doc": "כניסת החניה – אבן משתלבת (js/geometry/gateApron.js) – קבועי תצוגה בלבד",
   "lift_m": 0.004
+ },
+ "sky": {
+  "_doc": "רקע השמיים (תצוגה בלבד): מעבר צבעים תכלת במקום תמונת ה-HDRI ברקע; ה-HDRI ממשיך להאיר ולהשתקף. בקשת אביחי 06.12.2026: 'רקע כחול בהיר יותר ונעים יותר – תכלת'. mode: gradient | hdri",
+  "mode": "gradient",
+  "zenith": "#4fb0ea",
+  "upper": "#7cc8f2",
+  "horizon": "#b3e1f8",
+  "ground": "#cfe6f0"
  }
 }

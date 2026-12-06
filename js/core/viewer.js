@@ -72,8 +72,18 @@ export class Viewer {
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      this.scene.background = tex;
-      this.scene.backgroundIntensity = 0.9;
+      const sky = display.sky;
+      if (sky?.mode === 'gradient') {   // light sky-blue backdrop (display.json "sky"); the HDRI still lights and reflects
+        const c = document.createElement('canvas'); c.width = 4; c.height = 512; const g = c.getContext('2d');
+        const gr = g.createLinearGradient(0, 0, 0, 512);   // equirect rows: zenith (top) – horizon (middle) – nadir
+        gr.addColorStop(0, sky.zenith); gr.addColorStop(0.3, sky.upper); gr.addColorStop(0.5, sky.horizon); gr.addColorStop(0.52, sky.ground); gr.addColorStop(1, sky.ground);
+        g.fillStyle = gr; g.fillRect(0, 0, 4, 512);
+        const bg = new THREE.CanvasTexture(c); bg.mapping = THREE.EquirectangularReflectionMapping; bg.colorSpace = THREE.SRGBColorSpace;
+        this.scene.background = bg; this.scene.backgroundIntensity = 1;
+      } else {
+        this.scene.background = tex;
+        this.scene.backgroundIntensity = 0.9;
+      }
       pmrem.dispose();
       this.invalidate();
     };

@@ -44,9 +44,10 @@
       "envMapIntensity": 0.6
     },
     "context": {
-      "color": "#c9c2b4",
+      "color": "#7cc0e6",
       "roughness": 1.0,
-      "envMapIntensity": 0.6
+      "envMapIntensity": 0.6,
+      "_why": "משטח הייחוס סביב השכונה (ללא נתוני גובה) – תכלת בהיר, ממשיך את רקע השמיים (בקשת אביחי 06.12.2026: רקע כחול בהיר ונעים, תכלת). צבע תצוגה בלבד."
     },
     "envelope": {
       "color": "#d7ccc8",

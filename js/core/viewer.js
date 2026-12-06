@@ -66,14 +66,23 @@ export class Viewer {
     this.sun.shadow.normalBias = 0.03;
     this.scene.add(this.sun, this.sun.target);
 
+    // background: a soft light-blue gradient (display.background) – the HDRI still lights the scene
+    if (display.background) {
+      const B = display.background, cv = document.createElement('canvas'); cv.width = 4; cv.height = 256;
+      const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+      gr.addColorStop(0, B.top); if (B.mid) gr.addColorStop(0.3, B.mid); gr.addColorStop(0.5, B.horizon); gr.addColorStop(1, B.bottom);
+      g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+      const t = new THREE.CanvasTexture(cv); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+      this.scene.background = t; this.skyBg = t;
+    }
+
     // environment (HDRI)
     const useEnv = (tex) => {
       tex.mapping = THREE.EquirectangularReflectionMapping;
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      this.scene.background = tex;
-      this.scene.backgroundIntensity = 0.9;
+      if (!this.skyBg) { this.scene.background = tex; this.scene.backgroundIntensity = 0.9; }
       pmrem.dispose();
       this.invalidate();
     };

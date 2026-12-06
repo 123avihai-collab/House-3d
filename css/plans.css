@@ -4,7 +4,7 @@
   --bg: #eef1f0; --paper: #fbfcfb; --ink: #17212b; --muted: #5d6974; --line: #d3d9d8; --panel: #ffffff;
   --chip: #e6ebea; --chip-on: #17212b; --chip-on-ink: #ffffff; --accent: #1d5fa6; --accent-soft: #dbe7f5;
   --warn: #b45309; --warn-soft: #fdf0dc; --ok: #0f766e; --bad: #b91c1c;
-  --steel-long: #c0392b; --steel-top: #d97706; --steel-tie: #2563eb; --steel-ring: #059669; --steel-start: #9333ea;
+  --steel-long: #c0392b; --steel-top: #d97706; --steel-tie: #2563eb; --steel-ring: #059669; --steel-start: #9333ea; --steel-mesh: #0e7490;
   --concrete: #d9dcd6; --concrete-edge: #8a918b; --soil: #c9b38f;
   --font-ui: "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
   --font-num: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -15,7 +15,7 @@
     --bg: #12171c; --paper: #182027; --ink: #e5eaee; --muted: #9aa6b1; --line: #2e3a44; --panel: #1c252d;
     --chip: #26313a; --chip-on: #e5eaee; --chip-on-ink: #12171c; --accent: #7fb3ee; --accent-soft: #233a52;
     --warn: #f0a44b; --warn-soft: #3a2c17; --ok: #4fd1c0; --bad: #f87171;
-    --steel-long: #f2705f; --steel-top: #f6ad55; --steel-tie: #7aa7ff; --steel-ring: #34d399; --steel-start: #c084fc;
+    --steel-long: #f2705f; --steel-top: #f6ad55; --steel-tie: #7aa7ff; --steel-ring: #34d399; --steel-start: #c084fc; --steel-mesh: #22d3ee;
     --concrete: #3a4148; --concrete-edge: #7d8790; --soil: #6b5a40;
     --bg-filter: invert(1) hue-rotate(180deg);
     color-scheme: dark;
@@ -25,7 +25,7 @@
   --bg: #12171c; --paper: #182027; --ink: #e5eaee; --muted: #9aa6b1; --line: #2e3a44; --panel: #1c252d;
   --chip: #26313a; --chip-on: #e5eaee; --chip-on-ink: #12171c; --accent: #7fb3ee; --accent-soft: #233a52;
   --warn: #f0a44b; --warn-soft: #3a2c17; --ok: #4fd1c0; --bad: #f87171;
-  --steel-long: #f2705f; --steel-top: #f6ad55; --steel-tie: #7aa7ff; --steel-ring: #34d399; --steel-start: #c084fc;
+  --steel-long: #f2705f; --steel-top: #f6ad55; --steel-tie: #7aa7ff; --steel-ring: #34d399; --steel-start: #c084fc; --steel-mesh: #22d3ee;
   --concrete: #3a4148; --concrete-edge: #7d8790; --soil: #6b5a40;
   --bg-filter: invert(1) hue-rotate(180deg);
   color-scheme: dark;
@@ -177,3 +177,22 @@ details.glossary dd { margin: 0; }
   #pl-svg .halo { animation: dash 1.2s linear infinite; }
   @keyframes dash { to { stroke-dashoffset: -20; } }
 }
+
+/* ---- floor sheets + 3D rebar viewer ---- */
+#pl-bg { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); min-height: 36px; }
+.r3d { position: relative; height: 330px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: linear-gradient(var(--paper), var(--bg)); touch-action: none; }
+.r3d.full { position: fixed; inset: 8px; height: auto; z-index: 60; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.r3d canvas { display: block; width: 100%; height: 100%; }
+.r3d-load { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 13px; }
+.r3d-ui { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; gap: 6px; }
+.r3d-dims { align-self: flex-start; font: 12px var(--font-num); background: var(--panel); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; direction: rtl; }
+.r3d-btns { display: flex; gap: 6px; flex-wrap: wrap; pointer-events: auto; }
+.r3d-btns button { font: inherit; font-size: 12px; min-height: 32px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.r3d-btns button[aria-pressed="false"] { opacity: .55; }
+.r3d-tip { position: absolute; top: 38px; inset-inline-start: 8px; max-width: calc(100% - 16px); font-size: 12px; background: var(--ink); color: var(--panel); padding: 4px 8px; border-radius: 6px; }
+.r3d-help { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.el-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.el-list button { font: 12px var(--font-num); padding: 4px 8px; min-height: 30px; border-radius: 6px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; }
+.el-list button.est { border-style: dashed; }
+.lbl.big { font-size: 11px; font-weight: 600; }
+.mk { fill: var(--steel-tie); opacity: .8; }

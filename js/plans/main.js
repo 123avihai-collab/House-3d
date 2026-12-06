@@ -1,6 +1,7 @@
 // Interactive structural plans – K-400 (foundations & piles).
 // Data: data/plans/k400.json (tools/plans/build_k400.py) · display constants: data/config/plans.json
-import { pileElevation, pileSection, beamSection, beamElevation, role, col } from './sketch.js';
+import { pileElevation, pileSection, beamSection, beamElevation, columnSection, role, col } from './sketch.js';
+import { mount, disposeActive, beamSpec, pileSpec, columnSpec, wallSpec, slabSpec } from './rebar3d.js';
 
 const $ = (s) => document.querySelector(s);
 const NS = 'http://www.w3.org/2000/svg';
@@ -18,9 +19,12 @@ const ROLE_HE = {
   tie: ['חישוקים / ספירלה', '"טבעות" שעוטפות את המוטות ומחזיקות אותם במקום'],
   ring: ['טבעות חיזוק', 'שומרות על צורת כלוב הברזל בזמן ההרמה וההכנסה לקידוח'],
   start: ['קוצים', 'מוטות שבולטים מהבטון ונכנסים לאלמנט הבא (קורה / קיר)'],
+  mesh: ['רשת', 'מוטות בשני כיוונים בפסיעה קבועה לכל השטח'],
 };
+const KIND_HE = { slab: 'רצפה / תקרה', beam: 'קורה', column: 'עמוד', wall: 'קיר בטון' };
+const FL_COLOR = { slab: '#0ea5e9', beam: '#7c3aed', column: '#dc2626', wall: '#64748b' };
 
-const state = { cfg: null, D: null, data: null, view: null, sel: null, layers: {}, colorMode: 'dia', measure: null, els: new Map() };
+const state = { cfg: null, D: null, data: null, view: null, sel: null, layers: {}, colorMode: 'dia', measure: null, els: new Map(), sheetId: 'K-400', floors: null, floor: null, bgSel: {} };
 
 /* ---------- geometry: ITM → K-400 sheet pt ---------- */
 let G;
@@ -45,19 +49,107 @@ async function boot() {
   G = data.georeference;
   state.piles = Object.fromEntries(data.piles.map((p) => [p.id, p]));
   state.beams = Object.fromEntries(data.beams.map((b) => [b.id, b]));
-  buildSheets(); buildSvg(); buildLayers(); bindUi(); legend();
+  state.floors = await (await fetch(cfg.floors.data)).json();
   const [ax, ay] = toSheet(G.tx, G.ty), [bx, by] = toSheet(G.tx, G.ty + 1);
   $('#pl-north i').style.transform = `rotate(${Math.atan2(bx - ax, -(by - ay)) * 180 / Math.PI}deg)`;
-  fit(); fromHash();
+  bindUi();
+  const hs = parseHash();
+  switchSheet(hs.sheet || 'K-400', true);
+  if (hs.key) select(hs.key, true); else renderSummary();
   $('#pl-loading').hidden = true;
   window.__plansReady = true;
 }
 
 function buildSheets() {
   const nav = $('#pl-sheets');
-  nav.innerHTML = `<button class="on" type="button" aria-pressed="true">K-400 יסודות</button>` +
-    state.cfg.upcoming.map((s) => `<button type="button" disabled title="בשלב הבא">${s}<small>בקרוב</small></button>`).join('');
+  const tabs = [['K-400', 'K-400 יסודות']].concat(state.floors.floors.map((f) => [f.id, f.id + ' ' + f.short]));
+  nav.innerHTML = tabs.map(([id, t]) => `<button type="button" data-sheet="${id}" aria-pressed="${id === state.sheetId}" class="${id === state.sheetId ? 'on' : ''}">${esc(t)}</button>`).join('');
 }
+function switchSheet(id, quiet) {
+  if (!(id === 'K-400' || state.floors.floors.some((f) => f.id === id))) id = 'K-400';
+  disposeActive();
+  if (state.measure) toggleMeasure();
+  state.sheetId = id; state.floor = id === 'K-400' ? null : state.floors.floors.find((f) => f.id === id);
+  state.els = new Map(); state.sel = null;
+  $('#pl-svg').innerHTML = '';
+  buildSheets();
+  if (state.floor) buildFloorSvg(); else buildSvg();
+  buildLayers(); legend();
+  $('#pl-color').hidden = !!state.floor; $('#pl-bg').hidden = !state.floor;
+  if (state.floor) {
+    const sel = state.bgSel[id] || 'beams';
+    $('#pl-bg').innerHTML = state.floor.backgrounds.map((b) => `<option value="${b.id}" ${b.id === sel ? 'selected' : ''}>${esc(b.label)}</option>`).join('') + '<option value="none">בלי רקע</option>';
+    showBg(sel);
+  }
+  $('#pl-svg').setAttribute('aria-label', `תוכנית ${id} אינטראקטיבית`);
+  $('#pl-status').textContent = state.floor ? 'לחיצה על רצפה, קורה, עמוד או קיר פותחת את כל המידע ואת הברזל בתלת-ממד · גלגלת / צביטה = זום · גרירה = הזזה'
+    : 'לחיצה על כלונס, קורה או קיר פותחת את כל המידע עליו · גלגלת / צביטה = זום · גרירה = הזזה';
+  measure();
+  const b = (state.floor ? state.L.elements : state.L.piles).getBBox(); state.fitBox = b;
+  const base = b.width + 280; state.wMin = base / state.D.maxZoom; state.wMax = base / state.D.minZoom;
+  fit();
+  if (!quiet) { renderSummary(); setHash(''); }
+}
+function showBg(id) {
+  state.bgSel[state.sheetId] = id;
+  for (const im of state.world.querySelectorAll('image.bg')) im.style.display = im.dataset.bg === id ? '' : 'none';
+}
+
+/* ---------- floor sheets (K-11 / K-21 / K-31 / K-41) ---------- */
+const flKey = (e) => e.kind + ':' + (e.label || e.id);
+function buildFloorSvg() {
+  const svg = $('#pl-svg'), D = state.D, F = state.floor;
+  state.world = el('g', { id: 'world' }, svg);
+  const gBg = el('g', { 'data-layer': 'bg' }, state.world);
+  for (const b of F.backgrounds) {
+    const [x, y, w, h] = b.rect_pt;
+    el('image', { href: b.image, x, y, width: w, height: h, class: 'bg', opacity: D.bgOpacity, preserveAspectRatio: 'none', 'data-bg': b.id }, gBg);
+  }
+  state.bgImg = gBg;
+  const layer = (id, parent) => el('g', { 'data-layer': id }, parent || state.world);
+  const elems = el('g', {}, state.world);
+  const L = { piles: layer('piles'), elements: elems, slab: layer('slab', elems), wall: layer('wall', elems), beam: layer('beam', elems), column: layer('column', elems), zones: layer('zones'), extras: layer('extras'), labels: layer('labels') };
+  state.L = L; state.fl = {};
+  for (const p of F.piles) {
+    const [x, y] = toSheet(p.E, p.N);
+    el('circle', { cx: x, cy: y, r: p.diameter_m / 2 * G.ptPerM, fill: 'none', stroke: '#2f6fd6', 'stroke-width': 1, 'stroke-dasharray': '4 3', opacity: .7 }, L.piles);
+  }
+  const add = (e, build) => {
+    const key = flKey(e); state.fl[key] = e;
+    const a = el('g', { class: 'el', 'data-key': key, tabindex: 0, role: 'button', 'aria-label': `${KIND_HE[e.kind]} ${e.label || e.id}` }, L[e.kind]);
+    build(a, FL_COLOR[e.kind]); state.els.set(key, a);
+  };
+  const lbl = (x, y, t, kind) => { el('text', { x, y, class: 'lbl big', 'text-anchor': 'middle', 'data-for': kind }, L.labels).textContent = t; };
+  for (const e of F.elements) {
+    if (e.kind === 'slab') add(e, (a, c) => {
+      el('path', { d: ringPath(e.ring) + (e.holes || []).map(ringPath).join(''), class: 'shape', fill: c, 'fill-opacity': .1, stroke: c, 'stroke-width': 1.2, 'fill-rule': 'evenodd' }, a);
+      const [x, y] = centroid(e.ring); lbl(x, y, e.id, 'slab');
+    });
+    if (e.kind === 'wall') add(e, (a, c) => {
+      el('path', { d: e.rings.map(ringPath).join('') + (e.holesBy || []).flat().map(ringPath).join(''), class: 'shape', fill: c, 'fill-opacity': .5, stroke: c, 'stroke-width': 1, 'fill-rule': 'evenodd' }, a);
+      const [x, y] = centroid(e.rings[0]); lbl(x, y - 4, e.id, 'wall');
+    });
+    if (e.kind === 'beam') add(e, (a, c) => {
+      el('path', { d: ringPath(beamRing({ axisITM: e.axis, width_m: e.width_m })), class: 'shape', fill: c, 'fill-opacity': D.beamOpacity, stroke: c, 'stroke-width': 1 }, a);
+      const [[E1, N1], [E2, N2]] = e.axis; const [x, y] = toSheet((E1 + E2) / 2, (N1 + N2) / 2); lbl(x, y - 6, e.id.startsWith('קורה') ? 'ללא מס\'' : e.id, 'beam');
+    });
+    if (e.kind === 'column') add(e, (a, c) => {
+      el('path', { d: ringPath(e.ring), class: 'shape', fill: c, 'fill-opacity': .6, stroke: c, 'stroke-width': 1.2 }, a);
+      const [x, y] = centroid(e.ring); lbl(x, y - 14, e.label, 'column');
+    });
+    for (const z of e.zones || []) {
+      const [x, y] = toSheet(...z.snapITM);
+      el('circle', { cx: x, cy: y, r: 5, class: 'mk' }, L.zones);
+      el('text', { x: x + 7, y: y + 14, class: 'lbl', 'data-for': 'zones' }, L.labels).textContent = `${z.count}ø${z.dia}`;
+    }
+    for (const x of e.extras || []) {
+      const [px, py] = toSheet(...x.itm);
+      el('circle', { cx: px, cy: py, r: 4, fill: x.pos === 'top' ? 'var(--steel-top)' : 'var(--steel-long)', 'data-pos': x.pos }, L.extras);
+    }
+  }
+  state.mLayer = el('g', {}, state.world);
+}
+function centroid(r) { const p = r.map(([E, N]) => toSheet(E, N)); return [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length]; }
 
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
@@ -141,6 +233,10 @@ function colorPiles() {
 function legend() {
   const C = state.D.colors, m = state.colorMode, box = $('#pl-legend');
   if (!state.data) return;
+  if (state.floor) {
+    box.innerHTML = ['slab', 'beam', 'column', 'wall'].map((k) => { const n = state.floor.elements.filter((e) => e.kind === k).length; return n ? `<div class="row"><span class="dot" style="background:${FL_COLOR[k]}"></span>${KIND_HE[k]} <b>(${n})</b></div>` : ''; }).join('');
+    return;
+  }
   if (m === 'dia') {
     const c = (d) => state.data.piles.filter((p) => p.diameter_m === d).length;
     box.innerHTML = `<div class="row"><span class="dot" style="background:${C.pile50}"></span>כלונס ø50 <b>(${c(0.5)})</b></div>` +
@@ -160,27 +256,37 @@ function legend() {
 /* ---------- layers panel ---------- */
 function buildLayers() {
   const C = state.D.colors;
-  const defs = [
+  const defs = state.floor ? [
+    ['bg', 'הגיליון המקורי (רקע)', '#999'], ['slab', 'רצפות / תקרות', FL_COLOR.slab], ['beam', 'קורות', FL_COLOR.beam], ['column', 'עמודים', FL_COLOR.column],
+    ['wall', 'קירות בטון', FL_COLOR.wall], ['zones', 'ריכוזי מוטות בקירות', 'var(--steel-tie)'], ['extras', 'תוספות ברזל ברצפה (נקודת התווית)', 'var(--steel-long)'],
+    ['piles', 'כלונסאות מתחת (K-400)', C.pile50], ['labels', 'מספרים ותוויות', '#888'],
+  ] : [
     ['bg', 'הגיליון המקורי (רקע)', '#999'], ['piles', 'כלונסאות', C.pile50], ['groundBeams', LAYER_HE.groundBeams, C.beamK11],
     ['groundFloorBeams', LAYER_HE.groundFloorBeams, C.beamK21], ['ceilingBeams', LAYER_HE.ceilingBeams, C.beamCeil], ['caps', 'ראש כלונס כפול', C.cap],
     ['walls', 'קירות מרתף', C.wall], ['footings', 'יסודות חומות', C.wall], ['plot', 'גבול המגרש', C.plot], ['labels', 'מספרים ותוויות', '#888'],
   ];
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('plans.layers') || '{}'); } catch { /* storage blocked */ }
-  const box = $('#pl-layers');
+  const box = $('#pl-layers'); state.layers = {};
   box.innerHTML = '<h4>שכבות</h4>' + defs.map(([id, he, c]) =>
     `<label><input type="checkbox" id="ly-${id}" data-ly="${id}" ${saved[id] === false ? '' : 'checked'}><span class="sw" style="background:${c}"></span>${he}</label>`).join('') +
     `<h4>שקיפות הגיליון</h4><input type="range" id="ly-bg-op" min="0" max="1" step="0.05" value="${state.D.bgOpacity}" aria-label="שקיפות הגיליון">`;
-  box.addEventListener('change', (e) => {
-    const ly = e.target.dataset.ly;
-    if (ly) { state.layers[ly] = e.target.checked; applyLayers(); try { localStorage.setItem('plans.layers', JSON.stringify(state.layers)); } catch { /* ignore */ } }
-  });
-  $('#ly-bg-op').addEventListener('input', (e) => state.bgImg.setAttribute('opacity', e.target.value));
+  if (!box.dataset.bound) {
+    box.dataset.bound = '1';
+    box.addEventListener('change', (e) => {
+      const ly = e.target.dataset.ly;
+      if (ly) { state.layers[ly] = e.target.checked; applyLayers(); try { localStorage.setItem('plans.layers', JSON.stringify({ ...JSON.parse(localStorage.getItem('plans.layers') || '{}'), ...state.layers })); } catch { /* ignore */ } }
+    });
+    box.addEventListener('input', (e) => {
+      if (e.target.id !== 'ly-bg-op') return;
+      for (const im of state.world.querySelectorAll('image.bg')) im.setAttribute('opacity', e.target.value);
+    });
+  }
   for (const [id] of defs) state.layers[id] = saved[id] !== false;
   applyLayers();
 }
 function applyLayers() {
   for (const g of state.world.querySelectorAll('[data-layer]')) g.style.display = state.layers[g.dataset.layer] === false ? 'none' : '';
-  for (const t of state.L.labels.querySelectorAll('[data-for]')) t.style.display = state.layers[t.dataset.for] === false ? 'none' : '';
+  for (const t of state.L.labels.querySelectorAll('[data-for]')) t.style.display = (state.layers[t.dataset.for] === false || state.layers.labels === false) ? 'none' : '';
 }
 
 /* ---------- view (pan / zoom on the viewBox) ----------
@@ -243,8 +349,6 @@ function bindUi() {
   const svg = $('#pl-svg'); const ptrs = new Map();
   let drag = null, moved = false, pinch = null, lastTap = 0, vel = [0, 0], lastMove = null, fling = 0;
   measure();
-  const b = state.L.piles.getBBox(); state.fitBox = b;
-  const base = b.width + 280; state.wMin = base / state.D.maxZoom; state.wMax = base / state.D.minZoom;
   new ResizeObserver(() => { measure(); if (state.view) setView(state.view, true); }).observe(svg);
 
   // wheel / trackpad: accumulate per frame; ctrl+wheel = trackpad pinch (small deltas)
@@ -331,10 +435,13 @@ function bindUi() {
   });
   $('#pl-measure').addEventListener('click', toggleMeasure);
   $('#pl-color').addEventListener('change', (e) => { state.colorMode = e.target.value; colorPiles(); });
+  $('#pl-bg').addEventListener('change', (e) => showBg(e.target.value));
+  $('#pl-sheets').addEventListener('click', (e) => { const id = e.target.closest('[data-sheet]')?.dataset.sheet; if (id && id !== state.sheetId) switchSheet(id); });
   $('#pl-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') search(e.target.value); });
   $('#pl-q').addEventListener('search', (e) => search(e.target.value));
   $('#pl-grip').addEventListener('click', () => $('#pl-panel').classList.toggle('big'));
   $('#pl-card').addEventListener('click', (e) => {
+    const sh = e.target.closest('[data-sheet-go]')?.dataset.sheetGo; if (sh) { const [s2, k2] = sh.split('|'); switchSheet(s2, true); if (k2) select(k2, true); else renderSummary(); return; }
     const k = e.target.closest('[data-go]')?.dataset.go; if (k) { select(k, true); return; }
     if (e.target.closest('[data-close]')) select(null);
   });
@@ -347,6 +454,7 @@ function bindUi() {
     if (e.key === 'm' || e.key === 'M') toggleMeasure();
   });
   window.addEventListener('hashchange', fromHash);
+  window.__plans = { switchSheet, select, state };
 }
 
 function keyOf(target) { return target?.closest?.('.el')?.dataset.key || null; }
@@ -360,6 +468,14 @@ function hover(e) {
 }
 function shortLabel(k) {
   const [t, id] = k.split(':');
+  if (state.floor) {
+    const e = state.fl[k]; if (!e) return k;
+    const kg = kgSum(e.rebar);
+    if (e.kind === 'beam') return `קורה ${e.id} · ${Math.round(e.width_m * 100)}/${Math.round(e.depth_m * 100)} · ${n2(e.length_m)} מ' · ${n1(kg)} ק"ג`;
+    if (e.kind === 'column') return `עמוד ${e.label} · ${e.size_cm.join('/')} · ${e.nBars || '?'} מוטות`;
+    if (e.kind === 'wall') return `קיר ${e.id} · עובי ${Math.round(e.thickness_m * 100)} · ${f2(e.bottomRel)}…${f2(e.topRel)}`;
+    return `${e.id} · ${n1(e.area_m2)} מ"ר · עובי ${Math.round(e.thickness_m * 100)}`;
+  }
   if (t === 'pile') { const p = state.piles[id]; return `כלונס ${id} · ø${Math.round(p.diameter_m * 100)} · L=${p.length_m} · ראש ${f2(p.headRel)}`; }
   if (t === 'beam') { const b = state.beams[id]; return `קורה ${id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} · ${n2(b.length_m)} מ'`; }
   if (t === 'wall') return `קיר מרתף ${id}`;
@@ -372,9 +488,18 @@ function click(e, target) {
 }
 function search(q) {
   q = (q || '').trim().toUpperCase(); if (!q) return;
-  const k = state.piles[q] ? 'pile:' + q : state.beams[q] ? 'beam:' + q : state.beams['B-' + q] ? 'beam:B-' + q :
-    [...state.els.keys()].find((x) => x.split(':')[1].toUpperCase() === q);
-  if (k) select(k, true); else { $('#pl-status').textContent = `לא נמצא "${q}" – אפשר לחפש מספר כלונס (12, 6A) או קורה (B-39)`; }
+  // current sheet first, then the other sheets
+  const find = () => [...state.els.keys()].find((x) => { const id = x.split(':')[1].toUpperCase(); return id === q || id === 'B-' + q || (state.floor && id === 'C' + q); });
+  let k = find();
+  if (!k) {
+    for (const s of ['K-400', ...state.floors.floors.map((f) => f.id)]) {
+      if (s === state.sheetId) continue;
+      const hit = s === 'K-400' ? (state.piles[q] || state.beams[q] || state.beams['B-' + q]) : state.floors.floors.find((f) => f.id === s).elements.some((e) => [e.id, e.label].filter(Boolean).map((v) => v.toUpperCase()).some((v) => v === q || v === 'B-' + q || v === 'C' + q));
+      if (hit) { switchSheet(s, true); k = find(); break; }
+    }
+  }
+  if (k) { select(k, true); return; }
+  $('#pl-status').textContent = `לא נמצא "${q}" – אפשר לחפש כלונס (12, 6A), קורה (B-39), עמוד (C5), קיר (GW3) או רצפה (GS1)`;
 }
 
 /* ---------- selection ---------- */
@@ -382,7 +507,7 @@ function select(key, center) {
   for (const a of state.world.querySelectorAll('.el.sel, .el.hl')) a.classList.remove('sel', 'hl');
   state.world.querySelector('.halo')?.remove();
   state.sel = key;
-  if (!key) { renderSummary(); setHash(''); return; }
+  if (!key) { disposeActive(); renderSummary(); setHash(''); return; }
   const a = state.els.get(key); if (!a) return;
   a.classList.add('sel');
   const [t, id] = key.split(':');
@@ -391,11 +516,12 @@ function select(key, center) {
   const bb = a.getBBox();
   el('rect', { x: bb.x - 8, y: bb.y - 8, width: bb.width + 16, height: bb.height + 16, rx: 6, class: 'halo' }, state.world);
   if (center) centerOn(bb.x + bb.width / 2, bb.y + bb.height / 2);
-  renderCard(t, id);
+  if (state.floor) renderFloorCard(state.fl[key]); else renderCard(t, id);
   setHash(key.replace(':', '-'));
   $('#pl-panel').scrollTop = 0;
 }
 function related(t, id) {
+  if (state.floor) return [];
   if (t === 'pile') { const p = state.piles[id]; return [...p.beams.map((b) => 'beam:' + b), ...p.walls.map((w) => 'wall:' + w), ...p.footings.map((f) => 'footing:' + f)]; }
   if (t === 'beam') return state.beams[id].piles.map((q) => 'pile:' + q.id);
   if (t === 'wall') return state.data.piles.filter((p) => p.walls.includes(id)).map((p) => 'pile:' + p.id);
@@ -404,13 +530,21 @@ function related(t, id) {
   return [];
 }
 function setHash(h) {
+  if (h) h = (state.sheetId === 'K-400' ? '' : state.sheetId.replace('-', '') + '-') + h.replace(/@.*/, '');
+  else if (state.sheetId !== 'K-400') h = state.sheetId.replace('-', '');
   const want = h ? '#' + h.replace(/[^A-Za-z0-9-]/g, '') : '';
   if (location.hash !== want) history.replaceState(null, '', want || location.pathname + location.search);
 }
+function parseHash() {
+  let h = decodeURIComponent(location.hash.slice(1)); let sheet = null;
+  const ms = h.match(/^K(11|21|31|41)(?:-(.*))?$/); if (ms) { sheet = 'K-' + ms[1]; h = ms[2] || ''; }
+  const m = h.match(/^(pile|beam|wall|footing|cap|slab|column)-(.+)$/);
+  return { sheet, key: m ? m[1] + ':' + m[2] : null };
+}
 function fromHash() {
-  const h = location.hash.slice(1); if (!h) { renderSummary(); return; }
-  const m = h.match(/^(pile|beam|wall|footing|cap)-(.+)$/);
-  if (m) select(m[1] + ':' + m[2], true); else renderSummary();
+  const { sheet, key } = parseHash();
+  if ((sheet || 'K-400') !== state.sheetId) switchSheet(sheet || 'K-400', true);
+  if (key && key !== state.sel) select(key, true); else if (!key) renderSummary();
 }
 
 /* ---------- cards ---------- */
@@ -424,6 +558,10 @@ function rebarTable(rows, note) {
   let tot = 0, totM = 0; const byDia = {};
   const body = rows.map((r) => {
     if (r.kg == null) return `<tr><td colspan="6">${esc(r.desc)}<small>${esc(r.src)} · לא מפורט בגיליון – בכתב הכמויות לפי יחס ק"ג/מ"ק (הערכה)</small></td></tr>`;
+    if (r.ratio) { tot += r.kg; return `<tr><td><b>לפי יחס</b><span class="est">הערכה</span><small>${esc(r.desc)} · ${r.ratioKgM3} ק"ג/מ"ק × ${n2(r.volume_m3)} מ"ק בטון · ${esc(r.src)}</small></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">${n1(r.kg)}</td></tr>`; }
+    if (r.mesh) { const ro = role(r.desc); tot += r.kg; totM += r.total_m; byDia[r.dia] = (byDia[r.dia] || 0) + r.kg;
+      return `<tr><td><span class="swb" style="background:${col(ro)}"></span><b>${ROLE_HE[ro][0]}</b>${r.status === 'provisional' ? '<span class="est">הערכה</span>' : ''}<small>${esc(r.desc)} · ${esc(r.calc || '')}</small></td>` +
+        `<td class="n">—</td><td class="n">${r.dia}</td><td class="n">—</td><td class="n">${n1(r.total_m)}</td><td class="n">${n1(r.kg)}</td></tr>`; }
     const ro = role(r.desc); tot += r.kg; totM += r.total_m; byDia[r.dia] = (byDia[r.dia] || 0) + r.kg;
     const est = r.status === 'provisional' ? '<span class="est" title="כולל הנחה שלא כתובה בגיליון">הערכה</span>' : '';
     return `<tr><td><span class="swb" style="background:${col(ro)}"></span><b>${ROLE_HE[ro][0]}</b>${est}<small>${esc(r.desc)}</small></td>` +
@@ -435,13 +573,20 @@ function rebarTable(rows, note) {
     (dias ? `<p class="note">לפי קוטר: ${dias}</p>` : '') + (note ? `<p class="note">${note}</p>` : '');
 }
 function roleLegend(rows) {
-  const used = [...new Set(rows.filter((r) => r.kg != null).map((r) => role(r.desc)))];
+  const used = [...new Set(rows.filter((r) => r.kg != null && !r.ratio).map((r) => role(r.desc)))];
   return `<dl class="kv">${used.map((ro) => `<dt><span class="swb" style="display:inline-block;width:14px;height:4px;border-radius:2px;background:${col(ro)}"></span> ${ROLE_HE[ro][0]}</dt><dd style="font-family:inherit">${ROLE_HE[ro][1]}</dd>`).join('')}</dl>`;
 }
 const kgSum = (rows) => rows.reduce((s, r) => s + (r.kg || 0), 0);
 const srcLine = (s) => `<p class="src">מקור: ${esc(s)}</p>`;
 
+const sec3d = () => `<div class="sec"><h3>הברזל בתלת-ממד</h3><div class="r3d" id="r3d"></div><p class="r3d-help">גרירה = סיבוב · גלגלת / צביטה = זום · לחיצה על מוט = מה הוא. מידות אמיתיות: קוטר, כיסוי, פסיעה ואורכים כמו בגיליון.</p></div>`;
+function start3d(spec) {
+  const box = $('#r3d'); if (!box || !spec) return;
+  if (spec.notes?.length) box.insertAdjacentHTML('afterend', spec.notes.map((n) => `<p class="note warn">⚠ ${esc(n)}</p>`).join(''));
+  mount(box, spec).catch((e) => { box.innerHTML = `<div class="r3d-load">לא ניתן להציג תלת-ממד בדפדפן הזה (${esc(e.message)})</div>`; console.warn(e); });
+}
 function renderCard(t, id) {
+  disposeActive();
   const box = $('#pl-card'), d = state.data, H0 = d.H0;
   if (t === 'pile') {
     const p = state.piles[id], det = d.pileDetail, beam = p.beams.length ? state.beams[p.beams[0]] : null;
@@ -455,6 +600,7 @@ function renderCard(t, id) {
       `הוא מתוכנן לשאת <b>${p.designLoad_t} טון</b>. בתוכו כלוב ברזל של ${det.longBars[String(p.diameter_m)]} מוטות ø16 שעטוף בספירלה ø8.</div>` +
       `<div class="sec"><h3>איך הוא נראה</h3><div class="sketches"><figure class="sk">${pileElevation(p, det, beam, H0)}<figcaption>מבט צד (הרוחב מוגדל לשם ההמחשה)</figcaption></figure>` +
       `<figure class="sk">${pileSection(p, det)}<figcaption>חתך רוחב A-A</figcaption></figure></div></div>` +
+      sec3d() +
       `<div class="sec"><h3>מה הברזל בתוכו</h3>${roleLegend(p.rebar)}</div>` +
       `<div class="sec"><h3>כמויות ברזל</h3>${rebarTable(p.rebar, 'אותו חישוב של כתב הכמויות. "הערכה" = אורך העיגון בקורה והקטע הצפוף של הספירלה לא כתובים בגיליון.')}</div>` +
       `<div class="sec"><h3>מידות ומפלסים</h3>${kv([
@@ -480,6 +626,7 @@ function renderCard(t, id) {
       (b.piles.length ? `יושבת על ${b.piles.length === 1 ? 'כלונס' : b.piles.length + ' כלונסאות'}: ${b.piles.map((q) => q.id).join(', ')}.` : 'לא נמצא כלונס ישירות מתחתיה בתוכנית.') + `</div>` +
       `<div class="sec"><h3>איך היא נראית</h3><div class="sketches wide"><figure class="sk">${beamSection(b, d.beamCover_m.value)}<figcaption>חתך רוחב (ס"מ)</figcaption></figure>` +
       `<figure class="sk">${beamElevation(b, state.piles, sp ? sp / 100 : null)}<figcaption>מבט צד + הכלונסאות שמתחת (סכמטי)</figcaption></figure></div></div>` +
+      sec3d() +
       `<div class="sec"><h3>מה הברזל בתוכה</h3>${roleLegend(b.rebar)}</div>` +
       `<div class="sec"><h3>כמויות ברזל</h3>${rebarTable(b.rebar, b.rebarSheet ? `מתוך ${b.rebarSheet} (פריסת ברזל קורות). כמות החישוקים = אורך הקורה ÷ הפסיעה.` : '')}</div>` +
       `<div class="sec"><h3>מידות</h3>${kv([['רוחב × גובה', `${Math.round(b.width_m * 100)} × ${Math.round(b.depth_m * 100)} ס"מ`], ['אורך (ציר)', `${n2(b.length_m)} מ'`],
@@ -513,9 +660,65 @@ function renderCard(t, id) {
       `<div class="sec"><h3>כמויות ברזל</h3>${rebarTable(c.rebar)}</div>` +
       `<div class="sec"><h3>כלונסאות</h3><div class="links">${c.piles.map((q) => go('pile:' + q, q)).join('')}</div></div>` + `<p class="note">${esc(c.note || '')}</p>` + srcLine(c.source);
   }
+  if (t === 'pile') start3d(pileSpec(state.piles[id], d.pileDetail));
+  if (t === 'beam') start3d(beamSpec(state.beams[id], d.beamCover_m.value));
+}
+
+/* ---------- floor element card ---------- */
+function renderFloorCard(e) {
+  disposeActive();
+  const box = $('#pl-card'), F = state.floor, H0 = state.data.H0, FD = state.floors, kg = kgSum(e.rebar);
+  const est = e.rebar.some((r) => r.status === 'provisional');
+  const chips = [`<span class="chip">${esc(F.id)} · ${esc(F.short)}</span>`, `<span class="chip">${n1(kg)} ק"ג ברזל</span>`];
+  if (est) chips.push('<span class="chip warn">חלק מהברזל בהערכה</span>');
+  if (e.status && e.status !== 'source') chips.push('<span class="chip warn">גיאומטריה זמנית</span>');
+  let plain = '', dims = [], sk = '', extra = '', spec = null;
+  const lv = (v) => `${f2(v)} · ${(H0 + v).toFixed(2)}`;
+  if (e.kind === 'beam') {
+    chips.splice(1, 0, `<span class="chip">${Math.round(e.width_m * 100)}/${Math.round(e.depth_m * 100)}</span>`);
+    plain = `${e.pergola ? 'קורת פרגולה' : 'קורה'} מבטון מזוין. <b>רוחב ${Math.round(e.width_m * 100)} ס"מ, גובה ${Math.round(e.depth_m * 100)} ס"מ, אורך ${n2(e.length_m)} מ'</b>. הפנים העליונות במפלס <b class="num">${f2(e.topRel)}</b> והתחתונות ב-<b class="num">${f2(e.bottomRel)}</b>.` +
+      (e.bars.length ? ` בגיליון ${e.rebarSheet}: ${e.bars.map((b) => `${b.count}ø${b.dia_mm} L=${b.length_cm} ${b.position === 'top' ? 'ב.ע' : 'ב.ת'}`).join(' · ')}.` : ' אין לה פריסת מוטות בגיליון.');
+    const bb = { ...e, piles: [], axisITM: e.axis };
+    const tie = e.rebar.find((r) => role(r.desc) === 'tie'); const sp = tie && (tie.desc.match(/@(\d+)/) || [])[1];
+    sk = `<div class="sketches wide"><figure class="sk">${beamSection(bb, FD.cover_m.value)}<figcaption>חתך רוחב (ס"מ)</figcaption></figure><figure class="sk">${beamElevation(bb, {}, sp ? sp / 100 : null)}<figcaption>מבט צד (סכמטי)</figcaption></figure></div>`;
+    dims = [['רוחב × גובה', `${Math.round(e.width_m * 100)} × ${Math.round(e.depth_m * 100)} ס"מ`], ['אורך (ציר)', `${n2(e.length_m)} מ'`], ['מפלס עליון O.K', lv(e.topRel)], ['מפלס תחתון', lv(e.bottomRel)], ['נפח בטון', `${n2(e.volume_m3)} מ"ק`], ['כיסוי בטון', `${FD.cover_m.value * 100} ס"מ`]];
+    if (e.section) extra += `<div class="sec"><h3>מה כתוב בחתך בגיליון</h3><p class="num note">${esc(e.section.texts.join(' · ')).replace(/ï/g, 'ø')}</p></div>`;
+    if (e.bars.some((b) => b.along_m != null)) extra += `<p class="note">מיקום קבוצות המוטות לאורך הקורה בתלת-ממד: לפי נקודת התווית בגיליון ${e.rebarSheet} (מוט ארוך מהקורה – ממורכז ונכנס לסמכים).</p>`;
+    spec = beamSpec({ ...e, bars: e.bars }, FD.cover_m.value);
+  } else if (e.kind === 'column') {
+    chips.splice(1, 0, `<span class="chip">${e.size_cm.join('/')}</span>`);
+    plain = `עמוד בטון מזוין <b>${e.size_cm[0]}×${e.size_cm[1]} ס"מ</b>, מ-<b class="num">${f2(e.bottomRel)}</b> עד <b class="num">${f2(e.topRel)}</b> (גובה ${n2(e.height_m)} מ'). ` +
+      (e.section ? `לפי חתך "${esc(e.section.title)}" בגיליון ${e.rebarSheet}: ${e.section.bars.map(([n, d]) => `${n}ø${d}`).join(' + ')} מוטות אורך, חישוק סגור${e.section.stirrup ? ` ø${e.section.stirrup.dia}@${e.section.stirrup.spacing_cm} L=${e.section.stirrup.L_cm}` : ''}${e.section.links.length ? ' וסיכות ' + e.section.links.map((l) => `ø${l.dia}@${l.spacing_cm} L=${l.L_cm}`).join(', ') : ''}.` : 'אין חתך לעמוד הזה בגיליון.');
+    sk = e.section ? `<div class="sketches wide"><figure class="sk">${columnSection(e, FD.cover_m.value)}<figcaption>חתך רוחב (ס"מ) – פריסה לפי הגיליון</figcaption></figure></div>` : '';
+    dims = [['מידות', `${e.size_cm.join(' × ')} ס"מ`], ['גובה', `${n2(e.height_m)} מ'`], ['תחתית', lv(e.bottomRel)], ['ראש', lv(e.topRel)], ['נפח בטון', `${n2(e.volume_m3)} מ"ק`], ['חפייה לעמוד שמעל', `${FD.lap_d.value}ø`]];
+    extra = `<p class="note">שיפור לעומת הגרסה הקודמת: החישוקים והסיכות נקראים עכשיו מחתך העמוד בגיליון (קודם – "יחס" משוער). ${esc(e.note || '')}</p>`;
+    spec = columnSpec(e, FD.lap_d.value);
+  } else if (e.kind === 'wall') {
+    plain = `קיר בטון בעובי <b>${Math.round(e.thickness_m * 100)} ס"מ</b>, אורך כ-${n2(e.length_m)} מ', מ-<b class="num">${f2(e.bottomRel)}</b> עד <b class="num">${f2(e.topRel)}</b>. ${esc(e.standsOn ? 'עומד על: ' + e.standsOn + '.' : '')}` +
+      (e.zones.length ? ` ריכוזי מוטות בגיליון: ${e.zones.map((z) => `${z.count}ø${z.dia}${z.section ? ' (חתך ' + z.section + ')' : ''}`).join(' · ')}.` : '');
+    dims = [['עובי', `${Math.round(e.thickness_m * 100)} ס"מ`], ['אורך (ציר)', `${n2(e.length_m)} מ'`], ['גובה', `${n2(e.height_m)} מ'`], ['תחתית', lv(e.bottomRel)], ['ראש', lv(e.topRel)], ['נפח בטון', `${n2(e.volume_m3)} מ"ק`]];
+    if (e.zones.length) extra += `<div class="sec"><h3>ריכוזי מוטות</h3>${kv(e.zones.map((z) => [`${z.count}ø${z.dia}`, `${n2(z.along_m)} מ' מתחילת הקיר · ${z.section ? 'חתך ' + esc(z.section) + (z.stirrup ? ` · חישוק ø${z.stirrup.dia}@${z.stirrup.spacing_cm} L=${z.stirrup.L_cm}` : '') + (z.inner_cm ? ` · ${z.inner_cm.join('×')} ס"מ` : '') : 'אין חתך – בתלת-ממד רוחב משוער'}`]))}</div>`;
+    if (e.note) extra += `<p class="note">${esc(e.note)}</p>`;
+    const r0 = e.rings[0]; spec = wallSpec(e, FD.lap_d.value, r0.reduce((s, q) => s + q[0], 0) / r0.length, r0.reduce((s, q) => s + q[1], 0) / r0.length);
+  } else {
+    plain = `${esc(e.name)}. <b>עובי ${Math.round(e.thickness_m * 100)} ס"מ, שטח ${n1(e.area_m2)} מ"ר</b>, פני הבטון במפלס <b class="num">${f2(e.topRel)}</b>.` + (e.zone ? ` אזור: ${esc(e.zone)}.` : '');
+    dims = [['עובי', `${Math.round(e.thickness_m * 100)} ס"מ`], ['שטח', `${n2(e.area_m2)} מ"ר`], ['מפלס עליון', lv(e.topRel)], ['מפלס תחתון', lv(e.bottomRel)], ['נפח בטון', `${n2(e.volume_m3)} מ"ק`], ['כיסוי', `${FD.cover_m.value * 100} ס"מ`]];
+    if (e.extras.length) extra += `<div class="sec"><h3>תוספות ברזל (${e.rebarSheet})</h3>${kv(e.extras.map((x) => [x.pos === 'top' ? 'ברזל עליון' : 'ברזל תחתון', esc(x.text)]))}<p class="note">התוספות מסומנות בתוכנית בנקודת התווית. בתלת-ממד מוצגות הרשתות בלבד – כיוון התוספות לא נקרא מהגיליון.</p></div>`;
+    const [cx, cy] = [e.ring.reduce((s, p) => s + p[0], 0) / e.ring.length, e.ring.reduce((s, p) => s + p[1], 0) / e.ring.length];
+    spec = slabSpec(e, FD.cover_m.value, cx, cy);
+  }
+  box.innerHTML = head(KIND_HE[e.kind], (e.kind === 'column' ? 'עמוד ' + e.label : e.kind === 'beam' ? 'קורה ' + e.id : e.kind === 'wall' ? 'קיר ' + e.id : e.id), chips) +
+    `<div class="plain">${plain}</div>` + sec3d() +
+    (sk ? `<div class="sec"><h3>סקיצה</h3>${sk}</div>` : '') +
+    `<div class="sec"><h3>מה הברזל בתוכו</h3>${roleLegend(e.rebar)}</div>` +
+    `<div class="sec"><h3>כמויות ברזל</h3>${rebarTable(e.rebar, 'אותו חישוב של כתב הכמויות. "הערכה" = לא כתוב בגיליון (יחס ק"ג/מ"ק או הנחה).')}</div>` +
+    `<div class="sec"><h3>מידות ומפלסים</h3>${kv(dims)}</div>` + extra + srcLine(e.source);
+  start3d(spec);
 }
 
 function renderSummary() {
+  disposeActive();
+  if (state.floor) return renderFloorSummary();
   const d = state.data, ps = d.piles, bs = d.beams;
   const pk = ps.reduce((s, p) => s + kgSum(p.rebar), 0), bk = bs.reduce((s, b) => s + kgSum(b.rebar), 0);
   const ck = d.pileCaps.reduce((s, c) => s + kgSum(c.rebar), 0);
@@ -539,7 +742,24 @@ function renderSummary() {
     `<dt>O.K</dt><dd>מפלס עליון (פני הבטון העליונים)</dd><dt>±0.00</dt><dd>מפלס הכניסה של הבית = ${d.H0.toFixed(2)} מעל פני הים</dd>` +
     `<dt>25/60</dt><dd>רוחב 25 ס"מ, גובה 60 ס"מ</dd><dt>N= 22 ton</dt><dd>העומס שהכלונס מתוכנן לשאת</dd>` +
     `<dt>חישוק לוליני</dt><dd>ספירלה – "קפיץ" ברזל שעוטף את מוטות הכלונס</dd><dt>כיסוי</dt><dd>שכבת הבטון שמגינה על הברזל מבחוץ</dd></dl></details>` +
-    srcLine(state.sheet.source + ' · ' + d._doc);
+    floorLinks() + srcLine(state.sheet.source + ' · ' + d._doc);
+}
+const floorLinks = () => `<div class="sec"><h3>שאר התוכניות</h3><div class="links">${state.floors.floors.filter((f) => f.id !== state.sheetId).map((f) => `<button type="button" data-sheet-go="${f.id}">${esc(f.title)}</button>`).join('')}${state.sheetId !== 'K-400' ? '<button type="button" data-sheet-go="K-400">K-400 · יסודות וכלונסאות</button>' : ''}</div></div>`;
+function renderFloorSummary() {
+  const F = state.floor, E = F.elements;
+  const by = (k) => E.filter((e) => e.kind === k);
+  const kg = (k) => by(k).reduce((s, e) => s + kgSum(e.rebar), 0), vol = (k) => by(k).reduce((s, e) => s + (e.volume_m3 || 0), 0);
+  const estKg = E.reduce((s, e) => s + e.rebar.filter((r) => r.status === 'provisional').reduce((a, r) => a + (r.kg || 0), 0), 0);
+  const list = (k) => by(k).length ? `<div class="sec"><h3>${{ slab: 'רצפות / תקרות', beam: 'קורות', column: 'עמודים', wall: 'קירות בטון' }[k]} (${by(k).length})</h3><div class="el-list">${by(k).map((e) => `<button type="button" data-go="${esc(flKey(e))}" class="${e.rebar.some((r) => r.status === 'provisional') ? 'est' : ''}">${esc(e.kind === 'beam' && e.id.startsWith('קורה') ? e.id.replace('קורה ', '') : e.label || e.id)}</button>`).join('')}</div></div>` : '';
+  $('#pl-card').innerHTML =
+    `<div class="c-head"><div><div class="kind">גיליון</div><h2>${esc(F.title)}</h2></div></div>` +
+    `<div class="plain">${esc(F.what)}. לוחצים על אלמנט בתוכנית (או ברשימה) ומקבלים מידות, מפלסים, טבלת ברזל ו<b>מודל תלת-ממדי של הברזל</b>. הרקע מתחלף למעלה: גיאומטריה ${F.sheets.geometry}, ברזל קורות ${F.sheets.beams}, ברזל רצפה ${F.sheets.slabs}.</div>` +
+    `<div class="tiles">` + ['slab', 'beam', 'column', 'wall'].filter((k) => by(k).length).map((k) => `<div class="tile"><div class="v">${by(k).length}</div><div class="l">${KIND_HE[k]} · ${n0(kg(k))} ק"ג · ${n1(vol(k))} מ"ק</div></div>`).join('') +
+    `<div class="tile"><div class="v">${n0(F.rebarKg)} ק"ג</div><div class="l">ברזל בגיליון (מתוכם ${n0(estKg)} ק"ג בהערכה)</div></div></div>` +
+    ['beam', 'column', 'wall', 'slab'].map(list).join('') +
+    `<p class="note">כפתור עם מסגרת מקווקוות = חלק מהברזל בהערכה (יחס ק"ג/מ"ק) – אין לו פריסה בגיליון.</p>` +
+    (F.notes?.length ? `<div class="sec"><h3>הערות הגיליון ${F.sheets.slabs}</h3><p class="note">${F.notes.map(esc).join(' · ')}</p></div>` : '') +
+    floorLinks() + srcLine(F.backgrounds.map((b) => b.source).filter((v, i, a) => a.indexOf(v) === i).join(' · ') + ' · ' + state.floors._doc);
 }
 
 /* ---------- measuring ---------- */

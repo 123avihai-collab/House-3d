@@ -7,6 +7,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 // rebar row → role (colour + plain name)
 export function role(desc) {
+  if (/רשת/.test(desc)) return 'mesh';
+  if (/סיכ/.test(desc)) return 'tie';
   if (/לוליני/.test(desc)) return 'tie';
   if (/חישוק/.test(desc)) return 'tie';
   if (/טבע/.test(desc)) return 'ring';
@@ -15,7 +17,7 @@ export function role(desc) {
   if (/אמצע/.test(desc)) return 'ring';
   return 'long';
 }
-export const ROLE_VAR = { long: '--steel-long', top: '--steel-top', tie: '--steel-tie', ring: '--steel-ring', start: '--steel-start' };
+export const ROLE_VAR = { long: '--steel-long', top: '--steel-top', tie: '--steel-tie', ring: '--steel-ring', start: '--steel-start', mesh: '--steel-mesh' };
 export const col = (r) => `var(${ROLE_VAR[r]})`;
 
 /* ---------- pile: side view (elevation) ---------- */
@@ -145,4 +147,38 @@ export function beamElevation(b, pilesById, tieSpacing_m) {
     `<line x1="${x0}" y1="12" x2="${x0}" y2="20" stroke="var(--ink)"/><line x1="${x0 + L * kx}" y1="12" x2="${x0 + L * kx}" y2="20" stroke="var(--ink)"/>`,
     `<text x="${x0 + L * kx / 2}" y="12" text-anchor="middle" font-size="11" class="n">${L.toFixed(2)} מ'</text>`);
   return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="מבט צד של קורה ${esc(b.id)}">${parts.join('')}</svg>`;
+}
+
+/* ---------- column: cross section (bars + closed stirrup + links, layout as drawn) ---------- */
+export function columnSection(e, cover) {
+  const S = 220, pad = 28, [a, b] = e.size_cm.map((v) => v / 100);
+  const k = Math.min((S - 2 * pad) / a, (S - 2 * pad) / b);
+  const w = a * k, h = b * k, x0 = (S - w) / 2, y0 = (S - h) / 2, cv = Math.max(cover * k, 5);
+  const long = e.rebar.find((r) => r.dia && /אורך/.test(r.desc)), lk = e.rebar.find((r) => /סיכ/.test(r.desc));
+  const n = long ? Math.round(long.count) : 0;
+  const parts = [`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="var(--concrete)" stroke="var(--concrete-edge)" stroke-width="1.5"/>`,
+    `<rect x="${x0 + cv}" y="${y0 + cv}" width="${w - 2 * cv}" height="${h - 2 * cv}" rx="3" fill="none" stroke="${col('tie')}" stroke-width="2"/>`];
+  const xi = w / 2 - cv - 6, yi = h / 2 - cv - 6, cx = S / 2, cy = S / 2, per = perLong(n, a, b);
+  if (lk && n) for (let i = 1; i < per - 1; i += 2) {
+    const t = -1 + (2 * i) / (per - 1);
+    const [p, q] = a >= b ? [[cx + t * xi, cy - yi], [cx + t * xi, cy + yi]] : [[cx - xi, cy + t * yi], [cx + xi, cy + t * yi]];
+    parts.push(`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col('tie')}" stroke-width="1.6"/>`);
+  }
+  for (const [x, y] of colBars(n, xi, yi)) parts.push(`<circle cx="${cx + x}" cy="${cy + y}" r="4.5" fill="${col('long')}"/>`);
+  parts.push(`<text x="${S / 2}" y="${S - 8}" text-anchor="middle" font-size="11" class="n">${e.size_cm[0]}</text>`,
+    `<text x="${x0 - 8}" y="${S / 2}" font-size="11" class="n" text-anchor="middle" transform="rotate(-90 ${x0 - 8} ${S / 2})">${e.size_cm[1]}</text>`,
+    `<text x="${S / 2}" y="${y0 - 8}" text-anchor="middle" font-size="10" class="n">${n}ø${long ? long.dia : ''}</text>`);
+  return `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="חתך עמוד ${esc(e.label || e.id)}">${parts.join('')}</svg>`;
+}
+
+// column bars: 4 corners + the rest in symmetric pairs: on the long sides only when the section is elongated (≥1.5, as drawn
+// in K-22/32/42 for 20/50, 30/50, 20/80, 30/35), otherwise on all four sides in proportion to the side length
+export function perLong(n, a, b) { const r = Math.max(0, n - 4), la = Math.max(a, b), lb = Math.min(a, b); const pl = la / lb >= 1.5 ? Math.floor(r / 2) : Math.round((r / 2) * la / (la + lb)); return pl + 2; }
+export function colBars(n, xm, zm) {
+  const longX = xm >= zm, r = Math.max(0, n - 4), pl = perLong(n, xm, zm) - 2, ps = Math.max(0, Math.floor(r / 2) - pl);
+  const P = [[-xm, -zm], [xm, -zm], [xm, zm], [-xm, zm]];
+  const side = (k, m, fixed, along) => { for (let i = 1; i <= m; i++) { const v = -along + (2 * along * i) / (m + 1); P.push(k ? [v, fixed] : [fixed, v]); } };
+  if (longX) { side(1, pl, -zm, xm); side(1, pl, zm, xm); side(0, ps, -xm, zm); side(0, ps, xm, zm); }
+  else { side(0, pl, -xm, zm); side(0, pl, xm, zm); side(1, ps, -zm, xm); side(1, ps, zm, xm); }
+  return P.slice(0, n);
 }

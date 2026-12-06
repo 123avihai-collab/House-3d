@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>תוכניות קונסטרוקציה חיות – 5187</title>
   <meta name="claude:viewport-fit-sides" content="cover">
-  <meta name="description" content="תוכנית היסודות K-400 כתוכנית חיה: לוחצים על כלונס, קורה או קיר ומקבלים מידות, מפלסים, סקיצת חתך וחזית וכמויות ברזל.">
+  <meta name="description" content="תוכניות הקונסטרוקציה K-400, K-11, K-21, K-31, K-41 כתוכניות חיות: לוחצים על כלונס, קורה, עמוד, קיר או רצפה ומקבלים מידות, מפלסים, כמויות ברזל ומודל תלת-ממדי של הברזל.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/plans.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
   <header id="pl-top">
@@ -17,8 +18,9 @@
     <nav id="pl-sheets" aria-label="גיליון"></nav>
     <span class="pl-spacer"></span>
     <label class="pl-search" for="pl-q"><span class="sr">חיפוש</span>
-      <input id="pl-q" type="search" placeholder="חיפוש: 12, B-39…" autocomplete="off" enterkeyhint="search">
+      <input id="pl-q" type="search" placeholder="חיפוש: 12, B-39, C5, GW3…" autocomplete="off" enterkeyhint="search">
     </label>
+    <select id="pl-bg" title="גיליון הרקע" aria-label="גיליון הרקע" hidden></select>
     <select id="pl-color" title="צביעת הכלונסאות" aria-label="צביעת הכלונסאות">
       <option value="dia">צבע לפי קוטר</option>
       <option value="head">צבע לפי מפלס ראש</option>

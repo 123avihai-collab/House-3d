@@ -72,7 +72,7 @@ export class Viewer {
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      this.scene.background = tex;
+      this.scene.background = display.sky ? skyGradient(display.sky) : tex;   // a soft light-blue backdrop (display.sky); the HDRI still lights the scene
       this.scene.backgroundIntensity = 0.9;
       pmrem.dispose();
       this.invalidate();
@@ -170,4 +170,13 @@ export class Viewer {
     step();
   }
   screenshot() { this.composer.render(); return this.renderer.domElement.toDataURL('image/png'); }
+}
+
+// vertical gradient backdrop (screen space): sky.top at the top of the view, sky.bottom near the horizon
+function skyGradient(sky) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
+  const g = c.getContext('2d'), grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, sky.top); grad.addColorStop(1, sky.bottom);
+  g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }

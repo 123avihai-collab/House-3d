@@ -459,5 +459,12 @@
  "gateApron": {
   "_doc": "כניסת החניה – אבן משתלבת (js/geometry/gateApron.js) – קבועי תצוגה בלבד",
   "lift_m": 0.004
+ },
+ "background": {
+  "_doc": "רקע המודל (js/core/viewer.js): מעבר צבעים מלמעלה (top) לאופק (bottom) – תכלת בהיר ונעים (אביחי 06.12.2026). התאורה וההשתקפויות ממשיכות להגיע מה-HDRI. בלי השדה – שמי ה-HDRI כמו קודם.",
+  "top": "#8fc8ee",
+  "mid": "#b9def5",
+  "midAt": 0.55,
+  "bottom": "#e9f5fc"
  }
 }

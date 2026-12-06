@@ -72,8 +72,11 @@ export class Viewer {
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      this.scene.background = tex;
-      this.scene.backgroundIntensity = 0.9;
+      // background: a light sky-blue gradient (display.json background – Avihai 06.12.2026 "רקע תכלת בהיר ונעים"); the HDRI
+      // still lights the model (environment). Without the setting – the HDRI sky itself.
+      const B = display.background;
+      if (B?.top) { this.scene.background = skyGradient(B); this.scene.backgroundIntensity = B.intensity ?? 1; }
+      else { this.scene.background = tex; this.scene.backgroundIntensity = 0.9; }
       pmrem.dispose();
       this.invalidate();
     };
@@ -170,4 +173,14 @@ export class Viewer {
     step();
   }
   screenshot() { this.composer.render(); return this.renderer.domElement.toDataURL('image/png'); }
+}
+
+// an equirectangular gradient (zenith → horizon → below): the scene background in every view direction
+function skyGradient(B) {
+  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
+  const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, B.top); gr.addColorStop(0.5, B.horizon || B.top); gr.addColorStop(1, B.bottom || B.horizon || B.top);
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.mapping = THREE.EquirectangularReflectionMapping;
+  return t;
 }

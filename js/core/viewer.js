@@ -72,8 +72,11 @@ export class Viewer {
       const pmrem = new THREE.PMREMGenerator(r);
       this.scene.environment = pmrem.fromEquirectangular(tex).texture;
       this.scene.environmentIntensity = s.ambientEnvIntensity;
-      this.scene.background = tex;
-      this.scene.backgroundIntensity = 0.9;
+      // the HDRI lights and reflects; what is seen behind the model is a soft light-blue gradient (display.json background –
+      // Avihai 06.12.2026: "רקע כחול בהיר יותר ונעים יותר, תכלת"); background.mode "hdri" = the sky photo itself
+      const B = display.background;
+      if (B?.mode === 'gradient') this.scene.background = this.skyGradient(B);
+      else { this.scene.background = tex; this.scene.backgroundIntensity = 0.9; }
       pmrem.dispose();
       this.invalidate();
     };
@@ -155,6 +158,15 @@ export class Viewer {
     sc.left = -radius; sc.right = radius; sc.top = radius; sc.bottom = -radius;
     sc.updateProjectionMatrix();
     this.shadowCenter = center.clone();
+  }
+  // vertical gradient behind the model (screen-space): top → horizon, colours from data/config/display.json background
+  skyGradient(B) {
+    const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256;
+    const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    (B.stops || [[0, B.top], [1, B.horizon]]).forEach(([o, c]) => gr.addColorStop(o, c));
+    g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    return t;
   }
   flyTo(target, position, ms = 700) {
     const t0 = performance.now();

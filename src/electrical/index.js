@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { cylBetween, collar, sphere } from '../plumbing/geom.js';
+import { buildElectricalPoints } from './points.js';
 
 // Electrical layer (separate module). Stage ח1: main supply – meter cabinet (pillar) -> pull pit -> feeder conduits -> main panel.
 // Data: data/electrical/supply.json (tools/electrical/propose_supply.py), display constants: data/electrical/display.json.
@@ -185,5 +186,8 @@ export function buildElectrical(ctx) {
       if (surf.children.length) addU(surf, { floor: 'unit', system: 'electrical', stage: 'finishes', layer: 'elSupply', step: 'finishes' }, { name: `${f.id} – צנרת גלויה ביחידה`, kind: 'elUnitSurface', id: f.id + '-S', rows: frows, source: f.source, note: 'הצעה בלבד – ממתין לאישור' });
     }
   }
-  return { items, supply: S, units: UN };
+  // ---- ח4: points per room, conduits, LED cove (src/electrical/points.js)
+  const addP = (grp, tags, meta, stepLabel) => { scene.add(grp); const it = registry.add(grp, tags, { ...meta, rows: [...(meta.rows || []), ['שלב ביצוע', stepLabel || tags.step]] }); it.meta.electrical = true; items.push(it); return it; };
+  buildElectricalPoints(ctx, addP);
+  return { items, supply: S, units: UN, points: data.electricalPoints };
 }

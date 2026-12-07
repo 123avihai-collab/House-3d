@@ -1,0 +1,1062 @@
+{
+ "_doc": "ח4 – קלט לפריסת נקודות החשמל (tools/electrical/propose_points.py). הספירה לכל אזור – מקובץ האקסל של אביחי (טיוטה ראשונית); המיקום – כללי תכנון + ריהוט האדריכל. כל הערכים provisional. אזורים: חדר מ-data/architecture/rooms.json (או מ-data/finishes/tiling/surfaces.json), חתוך אופציונלית במלבן בצירי הבית (v לאורך החזית הדרומית, u לצפון-צפון-מזרח; מ' מנקודת frame.origin).",
+ "source": "חישוב_חשמל_ותקשורת_-_רקפות_5187.xlsx (גיליון 'חשמל ותקשורת', סעיף ב – נקודות לפי חדר) – העלאת אביחי 07.12.2026",
+ "decisions": [
+  {
+   "id": "E6",
+   "date": "2026-12-07",
+   "text": "גבהי התקנה: טבלה מקובלת (heights) – provisional, ניתנת לשינוי כאן"
+  },
+  {
+   "id": "E19",
+   "date": "2026-12-07",
+   "text": "הנמכות גבס: רק קומת הקרקע (‎+3.10, data/finishes/dropped-ceiling.json, בלי ממ\"ד); בשאר – צנרת התקרה מונחת ביציקת התקרה"
+  },
+  {
+   "id": "E20",
+   "date": "2026-12-07",
+   "text": "תאורה היקפית: קרניז LED היקפי בשקע גבס, 10 ס\"מ מהקיר, באזורים עם הנמכה"
+  },
+  {
+   "id": "E21",
+   "date": "2026-12-07",
+   "text": "מיקום הנקודות: לפי ריהוט האדריכל (בלוקי I-FURN / Q-SPCQ / P-SANR-FIXT בקובץ האינסטלציה)"
+  }
+ ],
+ "frame": {
+  "origin": [
+   179590.0,
+   576235.0
+  ],
+  "u": [
+   0.374379,
+   0.927276
+  ],
+  "v": [
+   0.927276,
+   -0.374379
+  ],
+  "note": "u = כיוון הקירות הארוכים (ציר הפתחים axisITM), v = ניצב אליו"
+ },
+ "heights": {
+  "_doc": "גובה מרכז הקופסה מעל הריצוף הגמור (מ'). טבלה מקובלת – provisional (E6 / open-issues #15).",
+  "socket": 0.3,
+  "bedSocket": 0.55,
+  "counterSocket": 1.1,
+  "islandSocket": 0.9,
+  "wetSocket": 1.2,
+  "outdoorSocket": 0.4,
+  "switch": 1.1,
+  "shutterSwitch": 1.1,
+  "comm": 0.3,
+  "tv": 1.2,
+  "ac": 2.2,
+  "bathHeater": 2.0,
+  "washer": 1.2,
+  "dryer": 1.8,
+  "fridge": 0.6,
+  "oven": 0.3,
+  "dishwasher": 0.3,
+  "microwave": 1.5,
+  "boiler": 0.8,
+  "gate": 1.0,
+  "wallLight": 2.2,
+  "mirrorLight": 2.0
+ },
+ "rules": {
+  "wallSetback_m": 0.15,
+  "cornerSetback_m": 0.25,
+  "openingSetback_m": 0.2,
+  "minSpacing_m": 0.4,
+  "showerClear_m": 0.6,
+  "coveOffset_m": 0.1,
+  "coveRecess_m": 0.1,
+  "lowRouteMax_m": 1.2,
+  "floorConduitBelowFinish_m": 0.06,
+  "plenumConduitAboveDrop_m": 0.12,
+  "slabConduitAboveSoffit_m": 0.06,
+  "roofConduitBelowTop_m": 0.06,
+  "conduitD_mm": 20,
+  "trunkD_mm": 25,
+  "plateSize_m": 0.085,
+  "note": "צנרת: נקודות נמוכות (שקעים, תקשורת, מכשירים) – ירידה בקיר ומילוי הרצפה; נקודות גבוהות ותאורה – עלייה בקיר ותקרה (בתוך ההנמכה או ביציקה)"
+ },
+ "panels": [
+  {
+   "id": "MDB",
+   "ref": "data/electrical/supply.json mainPanel",
+   "floor": "ground"
+  },
+  {
+   "id": "DB-U1",
+   "ref": "data/electrical/units.json",
+   "floor": "unit"
+  },
+  {
+   "id": "DB-U2",
+   "ref": "data/electrical/units.json",
+   "floor": "unit"
+  },
+  {
+   "id": "DB-1",
+   "floor": "first",
+   "name": "תת-לוח קומה א'",
+   "at": [
+    4.98,
+    6.3
+   ],
+   "normal": "+v",
+   "width_m": 0.45,
+   "height_m": 0.6,
+   "depth_m": 0.12,
+   "bottomAboveFloor_m": 1.3,
+   "modules": 36,
+   "status": "provisional",
+   "note": "מיקום זמני – קיר הגלריה (פני חדרי השינה), בין המדרגות לדלתות F07/F08. האקסל: תת-לוח לקומה א' (סעיף ג 2); אין החלטה על מיקום",
+   "source": "הנחת תכנון 07.12.2026"
+  }
+ ],
+ "zones": [
+  {
+   "id": "G-LIV",
+   "excel": 1,
+   "floor": "ground",
+   "name": "חלל מרכזי – סלון ופינת אוכל",
+   "room": "ground@179599.75,576240.00",
+   "clip": [
+    6.3,
+    13.3,
+    5.45,
+    13.3
+   ],
+   "counts": {
+    "מ": 10,
+    "ש": 10,
+    "כ": 0,
+    "ת": 1,
+    "ר": 3,
+    "נ": 2
+   },
+   "panel": "MDB",
+   "shutters": [
+    "G16",
+    "G17",
+    "G20"
+   ],
+   "switchAt": {
+    "at": [
+     7.0,
+     5.62
+    ],
+    "normal": "+u"
+   },
+   "anchors": [
+    {
+     "type": "נ",
+     "role": "tv",
+     "label": "תקשורת + טלוויזיה (קיר הטלוויזיה מול הספה)",
+     "at": [
+      13.0,
+      9.35
+     ],
+     "normal": "-v",
+     "h": "tv"
+    },
+    {
+     "type": "ש",
+     "role": "socket",
+     "label": "שקע כפול לטלוויזיה",
+     "at": [
+      13.0,
+      9.85
+     ],
+     "normal": "-v",
+     "h": "tv"
+    },
+    {
+     "type": "ש",
+     "role": "socket",
+     "label": "שקע לנגן / ממיר",
+     "at": [
+      13.0,
+      9.35
+     ],
+     "normal": "-v",
+     "h": "socket"
+    },
+    {
+     "type": "נ",
+     "role": "comm",
+     "label": "נקודת תקשורת – פינת עבודה / נתב",
+     "at": [
+      13.0,
+      7.3
+     ],
+     "normal": "-v",
+     "h": "comm"
+    },
+    {
+     "type": "ש",
+     "role": "socket",
+     "label": "שקע ליד הספה",
+     "atFurniture": "sofa",
+     "side": "end",
+     "h": "socket"
+    },
+    {
+     "type": "ת",
+     "role": "threePhase",
+     "label": "מזגן מיני מרכזי 5.5 כ\"ס – יחידה פנימית בהנמכה (תלת פאזי)",
+     "at": [
+      4.6,
+      7.75
+     ],
+     "mount": "plenum",
+     "zoneOverride": "G-KIT"
+    }
+   ],
+   "note": "רוב האזור מתחת לחלל הכפול (תקרת הגג RS1, ‎+6.65): נקודות התאורה ביציקת תקרת הגג – לגופים תלויים / מסילה. אין הנמכה ואין קרניז מעל החלל הכפול"
+  },
+  {
+   "id": "G-KIT",
+   "excel": 2,
+   "floor": "ground",
+   "name": "מטבח (בחלל המרכזי)",
+   "room": "ground@179599.75,576240.00",
+   "clip": [
+    3.15,
+    6.3,
+    7.3,
+    13.3
+   ],
+   "counts": {
+    "מ": 4,
+    "ש": 8,
+    "כ": 4,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "cove": true,
+   "switchAt": {
+    "at": [
+     3.15,
+     7.65
+    ],
+    "normal": "+v"
+   },
+   "anchors": [
+    {
+     "type": "כ",
+     "role": "appliance",
+     "label": "מקרר",
+     "atFurniture": "fridge",
+     "h": "fridge"
+    },
+    {
+     "type": "כ",
+     "role": "appliance",
+     "label": "תנור בנוי (ארון גבוה ליד המקרר)",
+     "at": [
+      3.15,
+      11.35
+     ],
+     "normal": "+v",
+     "h": "oven"
+    },
+    {
+     "type": "כ",
+     "role": "appliance",
+     "label": "מיקרוגל (ארון גבוה)",
+     "at": [
+      3.15,
+      11.35
+     ],
+     "normal": "+v",
+     "h": "microwave"
+    },
+    {
+     "type": "כ",
+     "role": "appliance",
+     "label": "מדיח (באי, ליד הכיור)",
+     "atFurniture": "kitchenSink",
+     "island": true,
+     "dv": -0.35,
+     "du": -0.55,
+     "h": "dishwasher"
+    },
+    {
+     "type": "ש",
+     "role": "counterSocket",
+     "label": "שקע משטח עבודה",
+     "at": [
+      3.15,
+      8.1
+     ],
+     "normal": "+v",
+     "h": "counterSocket"
+    },
+    {
+     "type": "ש",
+     "role": "counterSocket",
+     "label": "שקע משטח עבודה",
+     "at": [
+      3.15,
+      8.9
+     ],
+     "normal": "+v",
+     "h": "counterSocket"
+    },
+    {
+     "type": "ש",
+     "role": "counterSocket",
+     "label": "שקע משטח עבודה",
+     "at": [
+      3.15,
+      12.15
+     ],
+     "normal": "+v",
+     "h": "counterSocket"
+    },
+    {
+     "type": "ש",
+     "role": "counterSocket",
+     "label": "שקע משטח עבודה",
+     "at": [
+      3.15,
+      12.85
+     ],
+     "normal": "+v",
+     "h": "counterSocket"
+    },
+    {
+     "type": "ש",
+     "role": "islandSocket",
+     "label": "שקע באי (צד המושבים)",
+     "atFurniture": "kitchenSink",
+     "island": true,
+     "dv": 0.3,
+     "du": 0.6,
+     "h": "islandSocket"
+    },
+    {
+     "type": "ש",
+     "role": "islandSocket",
+     "label": "שקע באי (צד המושבים)",
+     "atFurniture": "cooktop",
+     "island": true,
+     "dv": 0.3,
+     "du": -0.7,
+     "h": "islandSocket"
+    }
+   ],
+   "note": "אקסל: בישול בגז – לא תואם להחלטה 10.11 (כיריים אינדוקציה) – ראו open-issues"
+  },
+  {
+   "id": "G-ENT",
+   "excel": 3,
+   "floor": "ground",
+   "name": "מבואת כניסה",
+   "room": "ground@179599.75,576240.00",
+   "clip": [
+    7.2,
+    11.2,
+    3.3,
+    5.45
+   ],
+   "counts": {
+    "מ": 2,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "switchAt": {
+    "door": "G01"
+   }
+  },
+  {
+   "id": "G-COR",
+   "excel": 5,
+   "floor": "ground",
+   "name": "מסדרון",
+   "room": "ground@179599.75,576240.00",
+   "clipAny": [
+    [
+     -0.6,
+     3.15,
+     5.8,
+     7.3
+    ],
+    [
+     1.3,
+     3.15,
+     7.3,
+     12.95
+    ]
+   ],
+   "counts": {
+    "מ": 4,
+    "ש": 2,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "cove": true,
+   "switchAt": {
+    "at": [
+     3.15,
+     6.0
+    ],
+    "normal": "-v"
+   }
+  },
+  {
+   "id": "G-STAIR",
+   "excel": 13,
+   "floor": "ground",
+   "name": "חדר מדרגות (פיר פתוח) – מרתף עד גג",
+   "room": "ground@179599.75,576240.00",
+   "clip": [
+    5.14,
+    7.3,
+    2.2,
+    5.9
+   ],
+   "counts": {
+    "מ": 4,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "noAutoLights": true,
+   "noSwitch": true,
+   "anchors": [
+    {
+     "type": "מ",
+     "role": "wallLight",
+     "label": "גוף קיר – מבואת המרתף",
+     "floor": "unit",
+     "at": [
+      7.2,
+      4.0
+     ],
+     "normal": "-v",
+     "h": "wallLight",
+     "floorRel": -2.6
+    },
+    {
+     "type": "מ",
+     "role": "wallLight",
+     "label": "גוף קיר – קומת הקרקע",
+     "at": [
+      5.3,
+      3.2
+     ],
+     "normal": "+v",
+     "h": "wallLight"
+    },
+    {
+     "type": "מ",
+     "role": "wallLight",
+     "label": "גוף קיר – אמצע הגרם לקומה א'",
+     "at": [
+      5.3,
+      5.2
+     ],
+     "normal": "+v",
+     "h": "wallLight",
+     "floorRel": 1.9
+    },
+    {
+     "type": "מ",
+     "role": "wallLight",
+     "label": "גוף קיר – קומה א'",
+     "floor": "first",
+     "at": [
+      5.3,
+      3.2
+     ],
+     "normal": "+v",
+     "h": "wallLight",
+     "floorRel": 3.85
+    },
+    {
+     "type": "ש",
+     "role": "socket",
+     "label": "שקע (ניקוי)",
+     "at": [
+      5.3,
+      5.7
+     ],
+     "normal": "+v",
+     "h": "socket"
+    },
+    {
+     "type": "switch",
+     "role": "switch",
+     "label": "מחליף – מרתף",
+     "floor": "unit",
+     "at": [
+      4.9,
+      5.8
+     ],
+     "normal": "-u",
+     "h": "switch",
+     "floorRel": -2.6
+    },
+    {
+     "type": "switch",
+     "role": "switch",
+     "label": "מחליף – קרקע",
+     "at": [
+      5.3,
+      2.5
+     ],
+     "normal": "+v",
+     "h": "switch"
+    },
+    {
+     "type": "switch",
+     "role": "switch",
+     "label": "מחליף – קומה א'",
+     "floor": "first",
+     "at": [
+      5.3,
+      5.55
+     ],
+     "normal": "+v",
+     "h": "switch",
+     "floorRel": 3.85
+    }
+   ],
+   "note": "גרמי ST1 / ST2 (data/structure/stairs.json). קיר המדרגות בצד השירותים; מחליפים בכל קומה"
+  },
+  {
+   "id": "G-WC",
+   "excel": 4,
+   "floor": "ground",
+   "name": "שירותי אורחים",
+   "room": "ground@179595.75,576236.75",
+   "counts": {
+    "מ": 2,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "wet": true,
+   "switchOutside": true
+  },
+  {
+   "id": "G-BED",
+   "excel": 6,
+   "floor": "ground",
+   "name": "חדר שינה",
+   "room": "ground@179593.50,576237.50",
+   "counts": {
+    "מ": 2,
+    "ש": 5,
+    "כ": 1,
+    "ת": 0,
+    "ר": 1,
+    "נ": 1
+   },
+   "panel": "MDB",
+   "cove": true,
+   "shutters": [
+    "G14"
+   ],
+   "ac": "מזגן עילי"
+  },
+  {
+   "id": "G-MAMAD",
+   "excel": 7,
+   "floor": "ground",
+   "name": "ממ\"ד",
+   "room": "ground@179593.25,576243.50",
+   "counts": {
+    "מ": 1,
+    "ש": 4,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 1
+   },
+   "panel": "MDB",
+   "mamad": true,
+   "ac": "מזגן עילי",
+   "note": "ממ\"ד: אין הנמכה; צנרת רק ביציקת הקירות / התקרה ובשרוולים (docs/verification/mamad.md) – לתאם עם פיקוד העורף"
+  },
+  {
+   "id": "G-BATH",
+   "excel": 8,
+   "floor": "ground",
+   "name": "חדר רחצה",
+   "room": "ground@179590.25,576238.50",
+   "counts": {
+    "מ": 3,
+    "ש": 1,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "wet": true,
+   "switchOutside": true,
+   "heater": true
+  },
+  {
+   "id": "G-LAUN",
+   "excel": 9,
+   "floor": "ground",
+   "name": "חדר כביסה",
+   "room": "ground@179590.75,576241.00",
+   "counts": {
+    "מ": 1,
+    "ש": 2,
+    "כ": 2,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "wet": true,
+   "anchors": [
+    {
+     "type": "כ",
+     "role": "appliance",
+     "label": "מכונת כביסה",
+     "atFurniture": "washer1",
+     "h": "washer"
+    },
+    {
+     "type": "כ",
+     "role": "appliance",
+     "label": "מייבש",
+     "atFurniture": "washer2",
+     "h": "dryer"
+    }
+   ]
+  },
+  {
+   "id": "G-MASTER",
+   "excel": 10,
+   "floor": "ground",
+   "name": "יחידת הורים",
+   "room": "ground@179596.50,576247.50",
+   "clip": [
+    -3.0,
+    3.2,
+    12.95,
+    16.4
+   ],
+   "counts": {
+    "מ": 3,
+    "ש": 6,
+    "כ": 1,
+    "ת": 0,
+    "ר": 2,
+    "נ": 1
+   },
+   "panel": "MDB",
+   "cove": true,
+   "shutters": [
+    "G18",
+    "G19"
+   ],
+   "ac": "מזגן עילי",
+   "switchAt": {
+    "at": [
+     2.0,
+     12.95
+    ],
+    "normal": "+u"
+   }
+  },
+  {
+   "id": "G-CLOSET",
+   "excel": 11,
+   "floor": "ground",
+   "name": "חדר ארונות (מעבר בכניסה ליחידת ההורים)",
+   "room": "ground@179596.50,576247.50",
+   "clip": [
+    -3.0,
+    3.2,
+    10.9,
+    12.95
+   ],
+   "counts": {
+    "מ": 2,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "switchAt": {
+    "door": "G02"
+   },
+   "note": "אין חדר ארונות בתוכניות – הונח באזור הכניסה של יחידת ההורים (בין G02 לחדר השינה)"
+  },
+  {
+   "id": "G-MBATH",
+   "excel": 12,
+   "floor": "ground",
+   "name": "חדר רחצה הורים",
+   "room": "ground@179593.00,576246.75",
+   "counts": {
+    "מ": 3,
+    "ש": 2,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "MDB",
+   "wet": true,
+   "switchOutside": true,
+   "heater": true
+  },
+  {
+   "id": "F-R1",
+   "excel": 14,
+   "floor": "first",
+   "name": "חדר 1 (צפון)",
+   "room": "first@179596.50,576244.25",
+   "counts": {
+    "מ": 2,
+    "ש": 5,
+    "כ": 1,
+    "ת": 0,
+    "ר": 1,
+    "נ": 1
+   },
+   "panel": "DB-1",
+   "shutters": [
+    "F03"
+   ],
+   "ac": "מזגן עילי"
+  },
+  {
+   "id": "F-R2",
+   "excel": 15,
+   "floor": "first",
+   "name": "חדר 2 (דרום)",
+   "room": "first@179595.25,576241.00",
+   "counts": {
+    "מ": 2,
+    "ש": 5,
+    "כ": 1,
+    "ת": 0,
+    "ר": 1,
+    "נ": 1
+   },
+   "panel": "DB-1",
+   "shutters": [
+    "F04"
+   ],
+   "ac": "מזגן עילי"
+  },
+  {
+   "id": "F-BATH1",
+   "excel": 16,
+   "floor": "first",
+   "name": "חדר רחצה (חדר 1)",
+   "room": "first@179592.25,576243.25",
+   "clip": [
+    -3.0,
+    0.2,
+    8.65,
+    11.0
+   ],
+   "counts": {
+    "מ": 3,
+    "ש": 1,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-1",
+   "wet": true,
+   "switchOutside": true,
+   "heater": true,
+   "note": "במודל חדר רחצה אחד עם שתי מערכות כלים – חולק לשניים בקו האמצע (אין מחיצה בתוכנית השלד)"
+  },
+  {
+   "id": "F-BATH2",
+   "excel": 17,
+   "floor": "first",
+   "name": "חדר רחצה (חדר 2)",
+   "room": "first@179592.25,576243.25",
+   "clip": [
+    -3.0,
+    0.2,
+    6.5,
+    8.65
+   ],
+   "counts": {
+    "מ": 3,
+    "ש": 1,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-1",
+   "wet": true,
+   "switchOutside": true,
+   "heater": true
+  },
+  {
+   "id": "F-GAL",
+   "excel": 18,
+   "floor": "first",
+   "name": "גלריה",
+   "tilingRoom": "חלל עולה / מדרגות קלות / פ תקן מדרגות",
+   "tilingFloor": "first",
+   "counts": {
+    "מ": 3,
+    "ש": 2,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 1
+   },
+   "panel": "DB-1",
+   "switchAt": {
+    "at": [
+     4.98,
+     7.0
+    ],
+    "normal": "+v"
+   }
+  },
+  {
+   "id": "F-TN",
+   "excel": 19,
+   "floor": "first",
+   "name": "מרפסת צפונית",
+   "tilingRoom": "מרפסת צפונית – קומה א'",
+   "tilingFloor": "first",
+   "outdoor": true,
+   "counts": {
+    "מ": 2,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-1",
+   "switchAt": {
+    "door": "F03"
+   }
+  },
+  {
+   "id": "F-TS",
+   "excel": 20,
+   "floor": "first",
+   "name": "מרפסת דרומית",
+   "tilingRoom": "מרפסת דרום-מערבית – קומה א'",
+   "tilingFloor": "first",
+   "outdoor": true,
+   "counts": {
+    "מ": 2,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-1",
+   "switchAt": {
+    "door": "F04"
+   }
+  },
+  {
+   "id": "U-N",
+   "excel": 21,
+   "floor": "unit",
+   "name": "יחידת דיור – חלל צפוני",
+   "room": "unit@179593.75,576242.50",
+   "clip": [
+    -3.0,
+    5.2,
+    9.6,
+    15.7
+   ],
+   "counts": {
+    "מ": 2,
+    "ש": 5,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 1
+   },
+   "panel": "DB-U2",
+   "ac": "מזגן עילי",
+   "switchAt": {
+    "at": [
+     -0.5,
+     11.0
+    ],
+    "normal": "+u"
+   }
+  },
+  {
+   "id": "U-P",
+   "excel": 22,
+   "floor": "unit",
+   "name": "יחידת דיור – מעבר",
+   "room": "unit@179593.75,576242.50",
+   "clip": [
+    -3.0,
+    5.2,
+    7.5,
+    9.6
+   ],
+   "counts": {
+    "מ": 2,
+    "ש": 2,
+    "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-U2",
+   "ac": "מזגן עילי",
+   "switchAt": {
+    "at": [
+     -1.3,
+     7.45
+    ],
+    "normal": "+u"
+   }
+  },
+  {
+   "id": "U-S",
+   "excel": 23,
+   "floor": "unit",
+   "name": "יחידת דיור – חלל דרומי כולל מטבחון",
+   "room": "unit@179593.75,576242.50",
+   "clip": [
+    -3.0,
+    3.6,
+    2.1,
+    7.5
+   ],
+   "counts": {
+    "מ": 4,
+    "ש": 7,
+    "כ": 4,
+    "ת": 0,
+    "ר": 0,
+    "נ": 1
+   },
+   "panel": "DB-U1",
+   "ac": "מזגן עילי",
+   "appliances": [
+    "מקרר",
+    "תנור / מדיח",
+    "מכונת כביסה"
+   ],
+   "note": "האקסל: הנחה – מטבחון ביחידה. אין תוכנית מטבחון – המכשירים על הקיר הארוך הפנוי"
+  },
+  {
+   "id": "U-ST",
+   "excel": 24,
+   "floor": "unit",
+   "name": "מבואת מדרגות במרתף",
+   "room": "unit@179593.75,576242.50",
+   "clip": [
+    3.6,
+    7.3,
+    2.1,
+    5.9
+   ],
+   "counts": {
+    "מ": 2,
+    "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-U1",
+   "noSwitch": true
+  },
+  {
+   "id": "R-ROOF",
+   "excel": 25,
+   "floor": "roof",
+   "name": "גג",
+   "counts": {
+    "מ": 1,
+    "ש": 1,
+    "כ": 3,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "panel": "DB-1",
+   "outdoor": true,
+   "roofAnchors": true,
+   "note": "גיבוי חשמלי ל-3 דודים (data/plumbing/proposal.json: HTR@roof, HTR-UNIT1, HTR-UNIT2); מאור ושקע ליד היציאה לגג"
+  }
+ ],
+ "notPlaced": [
+  {
+   "excel": 26,
+   "name": "חצר, דק בריכה ומרפסת מקורה",
+   "counts": {
+    "מ": 10,
+    "ש": 3,
+    "כ": 0,
+    "ת": 1,
+    "ר": 0,
+    "נ": 0
+   },
+   "why": "אין תוכנית תאורת פיתוח / גינה – ממתין (ח6)"
+  },
+  {
+   "excel": 27,
+   "name": "חניה מקורה, שער ושביל כניסה",
+   "counts": {
+    "מ": 6,
+    "ש": 1,
+    "כ": 1,
+    "ת": 1,
+    "ר": 0,
+    "נ": 0
+   },
+   "why": "מיקום עמדת הטעינה ומנוע השער – ממתין (ח6, E5)"
+  },
+  {
+   "excel": 28,
+   "name": "תאורת חזיתות",
+   "counts": {
+    "מ": 6,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "why": "אין תוכנית חזיתות לתאורה – ממתין (ח6)"
+  }
+ ]
+}

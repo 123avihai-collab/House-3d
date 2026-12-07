@@ -447,3 +447,10 @@ table.mtable td.acts { white-space: nowrap; }
 .ver-row .ver-n { font-weight: 700; margin-inline-end: 6px; }
 .ver-row small { color: var(--muted); }
 @media (max-width: 760px) { .ver-badge small { display: none; } .ver-badge { font-size: 11px; padding: 2px 6px; } .ver-pop { position: fixed; top: var(--top-h); inset-inline: 6px; width: auto; } }
+
+/* ---------- ח4 electrical points table ---------- */
+table.elpts th, table.elpts td { text-align: center; padding: 2px 4px; font-size: 12px; }
+table.elpts td:first-child { text-align: start; }
+table.elpts tr.click { cursor: pointer; }
+table.elpts tr.click:hover { background: rgba(255,255,255,.06); }
+table.elpts td.warn { color: #ff8a65; font-weight: 700; }

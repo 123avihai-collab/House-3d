@@ -631,24 +631,39 @@
      "visible": true
     },
     {
+     "id": "lighting",
+     "label": "תאורה (ח4, הצעה): נקודות בתקרה, גופי קיר",
+     "visible": true
+    },
+    {
      "id": "sockets",
-     "label": "שקעים",
-     "implemented": false
+     "label": "שקעים (ח4, הצעה)",
+     "visible": true
+    },
+    {
+     "id": "elPower",
+     "label": "נקודות כוח ותלת פאזי – מזגנים, מכשירים, דודים (ח4)",
+     "visible": true
     },
     {
      "id": "switches",
-     "label": "מפסקים",
-     "implemented": false
-    },
-    {
-     "id": "lighting",
-     "label": "תאורה",
-     "implemented": false
+     "label": "מפסקים ומפסקי תריסים (ח4)",
+     "visible": true
     },
     {
      "id": "comm",
-     "label": "תקשורת",
-     "implemented": false
+     "label": "תקשורת CAT6 / טלוויזיה (ח4)",
+     "visible": true
+    },
+    {
+     "id": "elCove",
+     "label": "קרניז LED היקפי בהנמכות (ח4)",
+     "visible": true
+    },
+    {
+     "id": "elConduits",
+     "label": "צנרת חשמל – רצפה / קיר / הנמכה / יציקה (ח4)",
+     "visible": false
     }
    ]
   },

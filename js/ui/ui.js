@@ -777,12 +777,29 @@ export class UI {
       h('div', { class: 'list' }, UN.units.map(u => h('button', { class: 'li', onclick: () => {
         const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), systemFilter: ED.stepFilter, layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elUnit' });
         const it = E?.items.find(i => i.meta.id === u.panel.id); if (it) app.tools.search.show(it); } }, `הצג את ${u.panel.id}`)))) : null;
-    return h('div', {}, supply, units,
-      h('h4', {}, 'נקודות חשמל ', soon()),
-      h('p', { class: 'muted' }, 'הצבת שקעים, מפסקים, נקודות תאורה ותקשורת לפי גבהים סטנדרטיים, עם כתב כמויות נקודות.'),
-      h('div', { class: 'list' }, el.pointTypes.map(p => h('button', { class: 'li na', disabled: true }, p.label))),
-      h('p', { class: 'muted' }, el.note),
-      h('h4', {}, 'כתב כמויות נקודות'), h('table', { class: 'kv' }, el.pointTypes.map(p => tr(p.label, '0'))));
+    // ח4 – points per room (data/electrical/points.json, src/electrical/points.js)
+    const PT = app.data.electricalPoints;
+    const T = ['מ', 'ש', 'כ', 'ת', 'ר', 'נ'], TN = { 'מ': 'מאור', 'ש': 'שקע', 'כ': 'כוח', 'ת': 'תלת', 'ר': 'תריס', 'נ': 'תקשורת' };
+    const ptLayers = ['lighting', 'sockets', 'elPower', 'switches', 'comm', 'elCove'];
+    const showZone = (z) => {
+      const cur = app.store.get(); const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, v]) => [k, { ...v, visible: k === z.floor || k === 'site' || (z.floor === 'first' && k === 'ground') || (z.floor === 'ground' && k === 'unit') || (z.floor === 'roof') }]));
+      app.store.set({ floors, stageIndex: app.registry.steps.length - 1, layers: { ...cur.layers, ...Object.fromEntries(ptLayers.map(l => [l, true])) } }, { label: 'elZone' });
+      const it = E?.items.find(i => i.meta.id && i.meta.id.startsWith(z.id + '-') && i.meta.kind === 'elPoint'); if (it) app.tools.search.show(it);
+    };
+    const points = PT ? h('div', {},
+      h('h4', {}, `ח4 – נקודות לכל חדר (הצעה, ${PT.summary.points} נקודות)`),
+      h('p', { class: 'muted' }, 'הספירה – מהאקסל (טיוטה). מיקום: ריהוט האדריכל וכללי תכנון; גבהים – טבלה מקובלת (זמני). קרניז LED היקפי בהנמכות קומת הקרקע. לחיצה על חדר – מעבר אליו במודל.'),
+      h('table', { class: 'kv elpts' }, h('tr', {}, h('th', {}, 'אזור'), ...T.map(t => h('th', { title: TN[t] }, t))),
+        ...PT.zones.map(z => h('tr', { class: 'click', onclick: () => showZone(z), title: z.note || '' }, h('td', {}, z.name), ...T.map(t => h('td', { class: z.placed[t] !== z.counts[t] ? 'warn' : '' }, String(z.placed[t] || ''))))),
+        h('tr', {}, h('td', {}, h('b', {}, 'סה"כ')), ...T.map(t => h('td', {}, h('b', {}, String(PT.summary.placed[t])))))),
+      h('table', { class: 'kv' }, tr('קרניז LED היקפי', `${PT.summary.coves_m.toFixed(1)} מ'`), tr('עמדות מפסקים', String(PT.summary.switchStations)),
+        tr('צנרת (משוער)', Object.entries(PT.summary.conduit_m).map(([k, v]) => `${k}: ${v.toFixed(0)}`).join(' · ') + ` · סה"כ ${PT.summary.conduitTotal_m.toFixed(0)} מ'`),
+        tr('בדיקות', `${PT.checks.length} · נכשלו ${PT.summary.checksFailed}`),
+        ...PT.notPlaced.map(n => tr(`לא הוצב: ${n.name}`, n.why))),
+      h('div', { class: 'btns' },
+        h('button', { class: 'small', onclick: () => { const cur = app.store.get(); app.store.set({ layers: { ...cur.layers, elConduits: !cur.layers.elConduits } }, { label: 'elConduits' }); } }, 'צנרת – הצג / הסתר'),
+        h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
+    return h('div', {}, supply, units, points);
   }
 
   panel_settings() {

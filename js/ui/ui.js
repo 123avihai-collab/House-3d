@@ -30,6 +30,19 @@ export class UI {
     if (matchMedia('(pointer: coarse)').matches) this.status('גע ברכיב כדי לראות מידות · ☰ שכבות ותצוגה');
   }
 
+  // ---------------- model number (data/config/version.json, raised by tools/bump_version.py before every publish) ----------------
+  buildVersionBadge() {
+    const v = this.app.data.version; if (!v) return '';
+    const list = h('div', { class: 'ver-pop hidden' },
+      h('b', {}, 'עדכוני המודל'),
+      (v.history || []).map(e => h('div', { class: 'ver-row' }, h('span', { class: 'ver-n' }, `#${e.model}`), h('small', {}, `${e.date} ${e.time || ''}`), h('div', {}, e.note))));
+    const btn = h('button', { class: 'ver-badge', title: `מודל #${v.model} · עודכן ${v.date} ${v.time || ''}\n${v.note}\n(לחיצה – רשימת העדכונים)`,
+      onclick: (e) => { e.stopPropagation(); list.classList.toggle('hidden'); } },
+      h('b', {}, `מודל #${v.model}`), h('small', {}, ` · ${v.date}`));
+    document.addEventListener('click', (e) => { if (!list.contains(e.target)) list.classList.add('hidden'); });
+    return h('div', { class: 'ver-wrap' }, btn, list);
+  }
+
   // ---------------- top bar ----------------
   buildTop() {
     const { app } = this; const top = this.$('topbar');
@@ -63,6 +76,7 @@ export class UI {
     this.searchInput = sInput;
     top.append(
       h('div', { class: 'brand', title: `${app.data.manifest.project.name}\n${app.data.manifest.project.stageLabel}` }, h('b', {}, app.data.manifest.project.name), h('small', {}, app.data.manifest.project.stageLabel)),
+      this.buildVersionBadge(),
       modes, modeSel, h('div', { class: 'search-wrap' }, sInput, results), ws,
       // proposals layer (js/tools/proposals.js): plan mode / proposals mode – the red markings of changes waiting for the architect
       (this.ocBadge = h('button', { class: 'oc-badge', title: 'שכבת הצעות לשינוי: מצב תוכנית (לפי תוכנית האדריכל, בלי אדום) / מצב הצעות (השינויים הממתינים – באדום). הרשימה: בקרה ← הערות', onclick: () => {

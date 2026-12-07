@@ -195,6 +195,8 @@ sources/                   קבצי מקור (ב-git, חוץ מ-sources/permit �
 
 ## צפייה אונליין
 
+**מספר מודל:** בשורה העליונה מוצג "מודל #N · תאריך" (‏`data/config/version.json`); לחיצה פותחת את רשימת העדכונים. לפני כל פרסום: `python3 tools/bump_version.py "<מה השתנה>"`.
+
 המודל מתפרסם **רק כארטיפקט** ב-claude.ai: https://claude.ai/artifact/PAZSdXundfZmojjpG2vKnQ (אתר מרובה קבצים: `index.html` + `css/`, `js/`, `data/`, `assets/`, `vendor/`, `src/`). אין פרסום ל-GitHub Pages (ה-workflow הוסר).
 
 שרת הארטיפקטים לא מגיש קובצי ‎.hdr, לכן מפרסמים לצד הקבצים את ה-HDRI בקידוד base64 (`assets/hdri/<name>.hdr.b64.txt`), ו-`js/core/viewer.js` טוען אותו אוטומטית כשה-‎.hdr לא נמצא. `python3 tools/build_artifact.py` מפיק את מפת הקבצים (`tools/cache/artifact/files.json`) ואת עותק ה-base64. מפרסמים רק את קובצי `vendor/` שהקוד מייבא בפועל.

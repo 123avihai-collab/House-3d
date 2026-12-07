@@ -1,0 +1,22 @@
+{
+ "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
+ "source": "project log (not a source drawing)",
+ "model": 1,
+ "date": "07.12.2026",
+ "time": "18:43",
+ "note": "מספר מודל ותאריך עדכון בשורה העליונה (לחיצה – רשימת העדכונים)",
+ "history": [
+  {
+   "model": 1,
+   "date": "07.12.2026",
+   "time": "18:43",
+   "note": "מספר מודל ותאריך עדכון בשורה העליונה (לחיצה – רשימת העדכונים)"
+  },
+  {
+   "model": 0,
+   "date": "06.12.2026",
+   "time": "10:29",
+   "note": "הגרסה שפורסמה לפני שנוסף מספור (רקע תכלת רך במקום שמי ה-HDRI)"
+  }
+ ]
+}

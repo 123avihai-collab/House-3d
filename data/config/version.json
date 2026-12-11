@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 10,
+ "model": 11,
  "date": "12.12.2026",
- "time": "00:21",
- "note": "מודל 9.1: נפח משותף נספר פעם אחת גם כשקורה נכנסת לרצפה ולקיר יחד (18.2 מ\"ק), ושני מעקות גג נסגרו עד הקורה (רווח של 1-2 ס\"מ)",
+ "time": "00:26",
+ "note": "מודל 10.1: עובי נכון בשם של שני קירות (20 ולא 25 או 43, לפי שרשרת המידות)",
  "history": [
+  {
+   "model": 11,
+   "date": "12.12.2026",
+   "time": "00:26",
+   "note": "מודל 10.1: עובי נכון בשם של שני קירות (20 ולא 25 או 43, לפי שרשרת המידות)"
+  },
   {
    "model": 10,
    "date": "12.12.2026",

@@ -71,12 +71,13 @@
    ],
    "holesITM": [],
    "area_m2": 0.711,
-   "thickness_m": 0.43,
+   "thickness_m": 0.2,
    "bottomRel": 3.7,
    "topRel": 6.65,
    "standsOn": "תקרת הקרקע +3.70",
    "status": "source",
-   "source": "sources/structure/k-31.dxf IfcWall \"Beton Ole\"; מפלסים: sources/structure/k-31.dxf/sources/structure/k-41.dxf Floor Tags"
+   "source": "sources/structure/k-31.dxf IfcWall \"Beton Ole\"; מפלסים: sources/structure/k-31.dxf/sources/structure/k-41.dxf Floor Tags",
+   "thicknessSource": "מידה 20 בשרשרת המידות ב-K-31 לאורך הקיר (בדיקת לילה 12.12.2026). הערך הקודם 0.43 היה רוחב המלבן החוסם של הקיר עם הרגל שלו, לא העובי."
   },
   {
    "id": "FW3",

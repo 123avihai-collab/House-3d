@@ -2319,13 +2319,14 @@
    ],
    "holesITM": [],
    "area_m2": 0.56,
-   "thickness_m": 0.25,
+   "thickness_m": 0.2,
    "topRel": 3.45,
    "bottomRel": -0.15,
    "standsOn": "רצפה house",
    "status": "source",
    "note": "עומד מעל קיר המרתף BW1 – רצפת הקרקע ממשיכה מעליו (רצועה בעובי הרצפה נוספה)",
-   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags"
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "thicknessSource": "מידה 20 בשרשרת המידות ב-K-21 לאורך הקיר (בדיקת לילה 12.12.2026). הערך הקודם 0.25 היה רוחב המלבן החוסם של הקיר עם הרגל שלו, לא העובי."
   },
   {
    "id": "GW4",

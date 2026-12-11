@@ -52,7 +52,7 @@ export function buildFloorSkeleton(ctx, F) {
   };
   const conc = materials.get('concrete');
   // cast slabs lighter concrete, walls / columns / beams the usual concrete with a dark outline, so a wall on a beam reads as two elements (Avihai 11.12.2026)
-  const concWall = materials.get('concreteWall'), concParapet = materials.get('concreteParapet'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab'), concCol = materials.get('concreteColumn');   // columns muted burgundy concrete (Avihai 11.12.2026)
+  const concWall = materials.get('concreteWall'), concParapet = materials.get('concreteParapet'), changeHeld = materials.get('ownerChangeHeld'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab'), concCol = materials.get('concreteColumn');   // columns muted burgundy concrete (Avihai 11.12.2026)
   const outline = (m) => edges(m, D.elementEdgeColor || '#7d848a');
   // display only: beams a hair bigger than the slab, columns a hair bigger than the beams, so where faces meet in one plane the
   // beam shows its full section and the slab never cuts through it (Avihai 11.12.2026). Quantities / labels use the sheet sizes.
@@ -137,17 +137,19 @@ export function buildFloorSkeleton(ctx, F) {
   const onHold = new Set((data.ownerChanges?.changes || []).filter(o => o.onHold).map(o => o.id));   // a change put on hold: its wall is shown as a normal wall (Avihai 11.12.2026, OC-2)
   for (const w of F.walls) {
     const cancelledBy = w.cancelledBy && !onHold.has(w.cancelledBy) ? w.cancelledBy : null;
+    const heldBy = w.cancelledBy && onHold.has(w.cancelledBy) ? w.cancelledBy : null;   // Avihai's change on hold: the wall as in the plans, in bright red (Avihai 11.12.2026)
     // a wall with windows / doors (tools/extract_openings.py): its pieces around the openings + concrete sill / lintel in them
     const g = new THREE.Group();
     const pieces = w.partsITM ? w.partsITM.map((p) => [p.ringITM, p.holesITM, w.bottomRel, w.topRel]) : [[w.footprintITM, w.holesITM, w.bottomRel, w.topRel]];
     for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
     for (const f of w.raisedITM || []) pieces.push([f.ringITM, f.holesITM, f.bottomRel, f.topRel]);   // part with no beam above: up to the slab (ק17)
     for (const [r, h, b, t] of pieces) {
-      const m = prism(r, h, H(b), H(t), w.displayKind === 'parapet' ? concParapet : concWall); g.add(m);   // display colour only: roof parapets teal (Avihai 11.12.2026)
-      if (cancelledBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
+      const m = prism(r, h, H(b), H(t), heldBy ? changeHeld : w.displayKind === 'parapet' ? concParapet : concWall); g.add(m);   // display colour only: roof parapets teal (Avihai 11.12.2026)
+      if (cancelledBy || heldBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
     }
     if (w.tag) g.add(label(w.tag, w.footprintITM, H(w.topRel) + D.labelLift_m));
     const wn = sheetName(data, w.id);   // W8 from the sheet, or our name (no name on the sheet)
+    if (heldBy) g.add(label(`${wn.label} – השינוי שלך בהמתנה לקונסטרוקטור`, w.footprintITM, H(w.topRel) + 2 * D.labelLift_m, 'lbl removed'));
     if (cancelledBy) g.add(label(`מבוטל בהצעה ${cancelledBy} – ${w.tag ? `קיר ${w.tag}` : wn.label}`, w.footprintITM, H(w.topRel) + 2 * D.labelLift_m, 'lbl removed'));
     stats.walls_m3 += w.area_m2 * (w.topRel - w.bottomRel);
     // mamad walls: cast with the ceiling as one body (Avihai's note 10)
@@ -161,7 +163,7 @@ export function buildFloorSkeleton(ctx, F) {
         ...(w.noRebar ? [['זיון', 'אין פרט – לא נבנה במודל']] : []),
         ...(w.openings?.length ? [['פתחים', `${w.openings.join(', ')} (אדן / משקוף בטון)`]] : []),
         ['נפח בטון', `${(w.area_m2 * (w.topRel - w.bottomRel)).toFixed(2)} מ"ק`]],
-      note: [w.mamad ? 'קיר ממ"ד – נוצק יחד עם התקרה והקורות שמעליו כגוף אחד (שלב תקרת הקרקע).' : '', cancelledBy ? `מבוטל בהצעה ${cancelledBy} (כפתור "שינויים") – מוצג כאן לפי התוכניות.` : '',
+      note: [w.mamad ? 'קיר ממ"ד – נוצק יחד עם התקרה והקורות שמעליו כגוף אחד (שלב תקרת הקרקע).' : '', cancelledBy ? `מבוטל בהצעה ${cancelledBy} (כפתור "שינויים") – מוצג כאן לפי התוכניות.` : '', heldBy ? 'באדום: השינוי שלך מ-7.11 (ביטול הקיר וקורת זיז מהפינה) בהמתנה לקונסטרוקטור. הקיר מוצג לפי התוכניות.' : '',
         w.note || 'תחתית = ראש האלמנט שמתחתיו (רצפה / קורה); ראש = תחתית תקרת K-31.', w.noRebar ? w.noRebarNote : ''].filter(Boolean).join(' '), source: w.source,
     });
     if (w.note) wNotes.add(w.note);

@@ -33,11 +33,14 @@ def main():
     floors = {f: J(f'data/structure/floor-{f}.json') for f in ('ground', 'first', 'roof')}
     fr = J('data/structure/framing.json')
     elems = []   # (id, polygon, bottomRel, topRel)
+    vert = []    # walls and columns: (id, kind, polygon, bottomRel, topRel) – for the bands where they meet through a slab
     for f, F in floors.items():
         for w in F['walls']:
             elems.append((f"{f}:{w['id']}", poly(w['footprintITM'], w.get('holesITM')), w['bottomRel'], w['topRel']))
+            vert.append((f"{f}:{w['id']}", 'wall', elems[-1][1], w['bottomRel'], w['topRel']))
         for c in F['columns']:
             elems.append((f"{f}:{c['id']}", poly(c['footprintITM']), c['bottomRel'], c['topRel']))
+            vert.append((f"{f}:{c['id']}", 'column', elems[-1][1], c['bottomRel'], c['topRel']))
         for b in (F.get('ceiling') or {}).get('beams', []):
             if b.get('axisITM'):
                 elems.append((f"{f}:{b['id']}", beam_rect(b), b['bottomRel'], b['topRel']))
@@ -46,6 +49,9 @@ def main():
             elems.append((f"found:{b['id']}", beam_rect(b), b['bottomRel'], b['topRel']))
     for w in fr['basementWalls']:
         elems.append((f"basement:{w['id']}", poly(w['footprintITM'], w.get('holesITM')), w['bottomRel'], w['topRel']))
+        vert.append((f"basement:{w['id']}", 'wall', elems[-1][1], w['bottomRel'], w['topRel']))
+    for c in floors['ground'].get('basementWallCaps') or []:
+        vert.append((f"cap:{c.get('wall')}", 'wall', poly(c['footprintITM'], c.get('holesITM')), c['bottomRel'], c['topRel']))
 
     slabs = []   # (id, polygon, bottomRel, topRel)
     for f, F in floors.items():
@@ -56,21 +62,39 @@ def main():
     for s in fr['slabs']:
         slabs.append((s['id'], poly(s['outlineITM'], s.get('holesITM')), s['top'] - s['thickness_m'], s['top']))
 
-    out, cut = {}, {}
+    out, cut, bands = {}, {}, {}
+    r3 = lambda xy: [[round(x, 3), round(y, 3)] for x, y in xy][:-1]
     for sid, P, b, t in slabs:
         hit = [(eid, g) for eid, g, eb, et in elems if min(t, et) - max(b, eb) > MIN_OVERLAP and g.intersection(P).area > 1e-4]
+        # where a wall / column stops at the slab underside and another starts on its top, the slab edge would show as a
+        # grey band across the wall face (Avihai 11.12.2026, screenshot of model 7): draw that piece in the wall's material
+        below = [(eid, k, g) for eid, k, g, eb, et in vert if abs(et - b) <= MIN_OVERLAP and g.intersection(P).area > 1e-4]
+        above = [(eid, k, g) for eid, k, g, eb, et in vert if abs(eb - t) <= MIN_OVERLAP and g.intersection(P).area > 1e-4]
+        bl = []
+        if below and above:
+            ua = unary_union([g for _, _, g in above])
+            for eid, k, g in below:
+                piece = g.intersection(ua).intersection(P)
+                piece = piece.buffer(-0.01, join_style=2).buffer(0.01, join_style=2).intersection(P)
+                for q in (piece.geoms if hasattr(piece, 'geoms') else [piece]):
+                    if isinstance(q, Polygon) and q.area > 0.003:
+                        bl.append((eid, k, q))
+        if bl:
+            bands[sid] = [{'el': eid, 'kind': k, 'ringITM': r3(q.exterior.coords), 'holesITM': [r3(h.coords) for h in q.interiors]} for eid, k, q in bl]
+            hit = hit + [(eid, q) for eid, k, q in bl]
         if not hit:
             continue
         rest = P.difference(unary_union([g for _, g in hit]))
         rest = rest.buffer(-SLIVER, join_style=2).buffer(SLIVER, join_style=2).intersection(P)   # drop slivers, never grow past the slab
         parts = [g for g in (rest.geoms if hasattr(rest, 'geoms') else [rest]) if isinstance(g, Polygon) and g.area > 0.01]
-        r3 = lambda xy: [[round(x, 3), round(y, 3)] for x, y in xy][:-1]
         out[sid] = [{'ringITM': r3(g.exterior.coords), 'holesITM': [r3(h.coords) for h in g.interiors]} for g in parts]
         cut[sid] = sorted({eid for eid, g in hit})
-        print(f"{sid}: {P.area:.2f} -> {sum(g.area for g in parts):.2f} m2 shown, {len(parts)} pieces, cut by {len(cut[sid])}")
+        print(f"{sid}: {P.area:.2f} -> {sum(g.area for g in parts):.2f} m2 shown, {len(parts)} pieces, cut by {len(cut[sid])}, wall bands {len(bands.get(sid, []))}")
     json.dump({'_doc': 'Display outlines only (slab minus the beams / walls / columns through its depth) – quantities stay in the floor files. tools/derive_slab_display.py',
                'source': 'derived from data/structure/floor-*.json and framing.json (K-11, K-21, K-31, K-41, K-400)',
-               'slabs': out, 'cut': cut}, open(os.path.join(ROOT, 'data/structure/slab-display.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+               'slabs': out, 'cut': cut,
+               '_bandsDoc': 'bands: the slab piece where a wall / column below meets a wall / column on top – drawn in the wall / column material so the wall face reads continuous (display only)',
+               'bands': bands}, open(os.path.join(ROOT, 'data/structure/slab-display.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

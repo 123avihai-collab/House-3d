@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { orientedBox } from './orientedBox.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 // Stage 4a – block walls (data/architecture/blocks.json, tools/extract_blocks.py): every run laid course by course in the
@@ -94,9 +95,9 @@ export function buildBlocks(ctx) {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(unit), new THREE.LineBasicMaterial({ color: DF.ownerChangeColor })); e.position.copy(c); e.quaternion.copy(q); e.scale.copy(m.scale); g.add(e);
     }
     if (w.ownerChange) {
-      g.add(new THREE.BoxHelper(g, DF.ownerChangeColor));
+      g.add(orientedBox(g, DF.ownerChangeColor));
       if (w.variant?.show === 'changed') { const bb = new THREE.Box3().setFromObject(g); g.add(ocTag(w.ownerChange, new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + DB.labelLift_m, (bb.min.z + bb.max.z) / 2))); }
-    } else if (w.status !== 'source') g.add(new THREE.BoxHelper(g, DF.provisionalEdgeColor));
+    } else if (w.status !== 'source') g.add(orientedBox(g, DF.provisionalEdgeColor));
     const asDrawn = w.variant?.show !== 'changed';
     const tc = Math.round(t * 100);
     if (asDrawn) { stats.full += nFull; stats.cut += nCut; stats.area_m2 += w.area_m2; if (w.bonding) { stats.mortar_l = (stats.mortar_l || 0) + w.bonding.mortar_l; stats.adhesive_l = (stats.adhesive_l || 0) + w.bonding.adhesive_l; } }
@@ -136,7 +137,7 @@ export function buildBlocks(ctx) {
     const [E, N] = o.centerITM, c = coords.toLocal(E, N, coords.H0 + b.headRel - b.box_m / 2);
     const [x1, z1] = coords.xz(E + o.axisITM[0], N + o.axisITM[1]), dir = new THREE.Vector3(x1 - c.x, 0, z1 - c.z).normalize();
     const m = new THREE.Mesh(unit, b.clash ? clashM : b.variant?.show === 'changed' ? ocM : boxM); m.scale.set(o.width_m, b.box_m, t); m.position.copy(c); m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
-    m.castShadow = true; const g = new THREE.Group(); g.add(m); if (b.ownerChange) g.add(new THREE.BoxHelper(m, DF.ownerChangeColor));
+    m.castShadow = true; const g = new THREE.Group(); g.add(m); if (b.ownerChange) g.add(orientedBox(m, DF.ownerChangeColor));
     const d = document.createElement('div'); d.className = 'lbl ' + (b.ownerChange ? 'oc-tag' : 'beam'); d.textContent = b.clash ? `התנגשות: ארגז ${b.opening} חודר ${Math.round(b.clash.into_m * 100)} ס"מ ל-B-27 · ${b.ownerChange}` : `ארגז תריס ${b.opening} · ${Math.round(b.box_m * 100)}${b.variant?.show === 'changed' ? ' · ' + b.ownerChange : ''}`;
     const lo = new CSS2DObject(d); lo.position.copy(c).add(new THREE.Vector3(0, b.box_m / 2 + DB.labelLift_m, 0)); g.add(lo);
     registry.add(g, { floor: b.floor, system: 'finishes', stage: 'walls', layer: 'shutterBoxes', step: 'blockWalls' }, {

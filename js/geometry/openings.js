@@ -37,7 +37,7 @@ export function buildOpenings(ctx) {
     const nz = new THREE.Vector3().crossVectors(ax, up);
     const M = new THREE.Matrix4().makeBasis(ax, up, nz); M.setPosition(x0, o.sillRel, z0);
     g.applyMatrix4(M);
-    if (o.status !== 'source') g.add(new THREE.BoxHelper(g, DF.provisionalEdgeColor));
+    // no outline box: the axis-aligned BoxHelper drew a skewed yellow frame on the turned walls (Avihai 11.12.2026) – status stays in the panel
     const abs = (rel) => coords.fmtH(coords.H0 + rel);
     registry.add(g, { floor: o.floor, system: 'finishes', stage: 'finishes', layer: o.kind === 'door' ? 'doors' : 'windows' }, {
       name: `${KIND[o.kind] || o.kind} ${o.id} – ${o.name}`, status: o.status,
@@ -74,7 +74,6 @@ export function buildMamadFrames(ctx) {
     g.add(prism(C.ringITM, C.topRel - f, C.topRel));                                                  // head
     if (o.kind !== 'door') g.add(prism(C.ringITM, C.bottomRel, C.bottomRel + f));                    // sill
     if (C.pocketITM) g.add(prism(C.pocketITM, C.bottomRel, C.topRel));                               // shutter pocket (steel box)
-    g.add(new THREE.BoxHelper(g, DF.provisionalEdgeColor));
     const abs = (rel) => coords.fmtH(coords.H0 + rel);
     if (C.leafParkITM) {   // the stretch of wall the sliding leaf parks on: continuous concrete, no electrical / plumbing
       const pz = prism(C.leafParkITM, C.bottomRel, C.topRel); pz.material = new THREE.MeshBasicMaterial({ color: display.openings.leafParkColor, transparent: true, opacity: 0.35, depthWrite: false });

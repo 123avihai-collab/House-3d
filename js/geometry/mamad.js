@@ -93,7 +93,7 @@ export function buildMamad(ctx) {
       leaf.add(box(f, hu, L.handle.v, [L.zRel[0] + D.handleRel - D.handleHeight_m / 2, L.zRel[0] + D.handleRel + D.handleHeight_m / 2], steel, true));
     }
     g.add(leaf);
-    if (L.zStatus === 'provisional') { const h = new THREE.BoxHelper(m, DF.provisionalEdgeColor); h.userData.keep = true; leaf.add(h); }
+    // provisional height: shown in the panel only – the axis-aligned yellow box was skewed on the turned wall (Avihai 11.12.2026)
     const s = slider([{ object: leaf, shift: f.U.clone().multiplyScalar(L.openU[0] - L.closedU[0]) }]);
     const it = registry.add(g, { floor: 'ground', system: 'finishes', stage: 'finishes', layer: 'mamadLeaves' }, {
       id: 'G21-leaf', name: `דלת ממ"ד ${Dr.id} – כנף נגררת (הזזה)`, status: L.zStatus === 'provisional' ? 'provisional' : 'approx',
@@ -121,7 +121,6 @@ export function buildMamad(ctx) {
       const c = new THREE.Mesh(new THREE.CircleGeometry(sv.dia_m / 2 * D.sleeveBoreRatio, 24), bore);
       c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), A.clone().multiplyScalar(sgn)); c.position.copy(C).addScaledVector(A, e + sgn * 0.002); g.add(c);
     }
-    if (sv.status !== 'source') g.add(new THREE.BoxHelper(pipe, DF.provisionalEdgeColor));
     const hostW = data.floorGround?.walls?.find(w => w.id === sv.host), inch = Math.round(sv.dia_m / 0.0254);
     registry.add(g, { floor: sv.floor, system: 'structure', stage: 'walls', layer: 'mamadSleeves', ...(hostW?.mamad ? { step: 'groundCeiling' } : {}) }, {
       id: sv.id, name: `שרוול ${inch}" ביציקה ${inch >= 8 ? '(מערכת סינון)' : '(אוורור)'} – קיר ${sv.host}`, status: sv.status,

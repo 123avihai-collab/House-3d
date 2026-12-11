@@ -32,6 +32,18 @@ export function buildFloorSkeleton(ctx, F) {
     if (ms.length === 1) return ms[0];
     const m = new THREE.Mesh(mergeGeometries(ms.map(x => x.geometry), false), mat); m.castShadow = m.receiveShadow = true; return m;
   };
+  // the slab piece where a wall / column below meets one on top, in the wall / column material – no grey slab band across a
+  // wall face (Avihai 11.12.2026, model 7 screenshot). Added to the slab's group, display only.
+  const slabBands = (g, s, zBot, zTop) => {
+    const bs = data.slabDisplay?.bands?.[s.id]; if (!bs?.length) return;
+    for (const kind of ['wall', 'column']) {
+      const ps = bs.filter(b => b.kind === kind); if (!ps.length) continue;
+      const mat = kind === 'column' ? concCol : concWall;
+      const ms = ps.map(p => prism(p.ringITM, p.holesITM, zBot, zTop, mat));
+      const m = ms.length === 1 ? ms[0] : new THREE.Mesh(mergeGeometries(ms.map(x => x.geometry), false), mat);
+      m.castShadow = m.receiveShadow = true; g.add(m);
+    }
+  };
   const edges = (mesh, color) => new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), new THREE.LineBasicMaterial({ color }));
   const centroid = (ring) => ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
   const label = (text, ring, Habs, cls = 'lbl beam') => {
@@ -62,6 +74,7 @@ export function buildFloorSkeleton(ctx, F) {
     const mamad = s.zone === 'mamad';   // concrete like the house slab; purple edge = per the (missing) shelter plan
     const m = slabPrism(s, H(s.bottomRel), H(s.topRel), concSlab);
     const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, mamad ? D.ownerChangeColor : D.provisionalEdgeColor));
+    slabBands(g, s, H(s.bottomRel), H(s.topRel));
     const ghost = false;
     g.add(label(`${s.zoneLabel} · O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
     if (!ghost) stats.slab_m3 += s.area_m2 * s.thickness_m;
@@ -197,6 +210,7 @@ export function buildFloorSkeleton(ctx, F) {
     for (const s of C.slab) {
       const m = slabPrism(s, H(s.bottomRel), H(s.topRel), concSlab);
       const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, D.provisionalEdgeColor));
+      slabBands(g, s, H(s.bottomRel), H(s.topRel));
       if (s.area_m2 > 2) g.add(label(`${F.ceilingLabel || 'תקרה'} O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
       stats.ceiling_m3 += s.area_m2 * s.thickness_m;
       registry.add(g, { floor, system: 'structure', stage: 'ceiling', layer: L('Ceiling') }, {

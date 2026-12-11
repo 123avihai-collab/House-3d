@@ -56,6 +56,8 @@ def load():
         E.append(dict(id=s['id'], floor='basement', kind='slab', poly=P(s['outlineITM'], s.get('holesITM')), bot=s['top'] - s['thickness_m'], top=s['top'], tag=None, raw=s))
     for c in fr['pileCaps']:
         E.append(dict(id=c['id'], floor='found', kind='cap', poly=P(c['ringITM']), bot=c['bottomRel'], top=c['topRel'], tag=c['id'], raw=c))
+    for pl in J('data/structure/piles.json')['piles']:
+        E.append(dict(id='P' + pl['id'], floor='found', kind='pile', poly=Point(pl['E'], pl['N']).buffer(pl['diameter_m'] / 2, 16), bot=pl['tipRel'], top=pl['headRel'], tag='כלונס ' + pl['id'], raw=pl))
     for e in E:
         e['name'] = e['tag'] or (names.get(e['id']) or {}).get('name')
     return E
@@ -95,15 +97,24 @@ def main():
             seg = LineString([(x, y), (x + ux * w, y + uy * w)]).buffer(w / 2, cap_style=2)
             hits = []
             for s in E:
-                if s is b or s['kind'] not in ('wall', 'column', 'beam', 'cap'): continue
+                if s is b or s['kind'] not in ('wall', 'column', 'beam', 'cap', 'pile'): continue
                 if s['kind'] == 'beam':
                     if zov(s, b) <= TOL: continue
                 else:
                     if not (s['top'] >= b['bot'] - TOL and s['bot'] <= b['top'] + TOL): continue   # under it, through it or above it
                 a = s['poly'].intersection(seg).area
                 if a > 0.15 * seg.area: hits.append((round(a / seg.area, 2), nm(s), s['kind'], round(s['top'], 2)))
-            # how far the beam runs past the farthest support face (stub)
-            res.append(dict(end=end, supports=sorted(hits, reverse=True)))
+            # nothing at the end square: how far back along the beam is the nearest support (a stub that runs past its last support)
+            back = None
+            if not hits:
+                for t in range(1, 400):
+                    d = t * 0.01; px, py = x + ux * d, y + uy * d
+                    sq = Point(px, py).buffer(w / 2, cap_style=3)
+                    if any(s is not b and s['kind'] in ('wall', 'column', 'beam', 'cap', 'pile') and
+                           (zov(s, b) > TOL if s['kind'] == 'beam' else (s['top'] >= b['bot'] - TOL and s['bot'] <= b['top'] + TOL)) and
+                           s['poly'].intersection(sq).area > 0.15 * sq.area for s in E):
+                        back = round(d, 2); break
+            res.append(dict(end=end, supports=sorted(hits, reverse=True), freeLength=back, at=[round(x, 2), round(y, 2)]))
         out['beamEnds'].append(dict(beam=nm(b), size=f"{round(b['raw']['width_m']*100)}/{round(b['raw'].get('depth_m', b['top']-b['bot'])*100)}", z=[b['bot'], b['top']], length=round(L, 3), ends=res))
     # 4. wall outlines: vertex count, bumps (area vs minimum rectangle), thickness drawn vs area / length
     for e in [e for e in E if e['kind'] == 'wall']:

@@ -540,7 +540,7 @@
   {
    "el": "K-41 · מעקה 20 · מדרום לחלל ומדרגות, חלק דרומי [roof:RW20]",
    "bottom": 6.9,
-   "share": 1.0,
+   "share": 0.91,
    "on": [
     "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
    ]
@@ -2036,8 +2036,15 @@
    "ends": [
     {
      "end": "start",
-     "supports": [],
-     "freeLength": 1.96,
+     "supports": [
+      [
+       1.0,
+       "רגל היקפית PF1 [found:PF1]",
+       "support",
+       -0.6
+      ]
+     ],
+     "freeLength": null,
      "at": [
       179590.79,
       576252.3
@@ -2074,8 +2081,15 @@
     },
     {
      "end": "end",
-     "supports": [],
-     "freeLength": 2.52,
+     "supports": [
+      [
+       1.0,
+       "רגל היקפית PF4 [found:PF4]",
+       "support",
+       -0.6
+      ]
+     ],
+     "freeLength": null,
      "at": [
       179609.58,
       576241.14
@@ -2555,6 +2569,18 @@
        "B-59 [found:B-59]",
        "beam",
        -0.47
+      ],
+      [
+       0.97,
+       "רגל היקפית PF5 [found:PF5]",
+       "support",
+       -0.87
+      ],
+      [
+       0.97,
+       "קיר היקפי PW7 [found:PW7]",
+       "support",
+       0.69
       ]
      ],
      "freeLength": null,
@@ -2571,6 +2597,18 @@
        "B-51 [found:B-51]",
        "beam",
        -0.47
+      ],
+      [
+       0.68,
+       "קיר היקפי PW9 [found:PW9]",
+       "support",
+       1.25
+      ],
+      [
+       0.61,
+       "רגל היקפית PF7 [found:PF7]",
+       "support",
+       -0.6
       ]
      ],
      "freeLength": null,
@@ -2676,10 +2714,22 @@
      "end": "end",
      "supports": [
       [
+       0.93,
+       "רגל היקפית PF7 [found:PF7]",
+       "support",
+       -0.6
+      ],
+      [
        0.62,
        "B-60 [found:B-60]",
        "beam",
        -0.47
+      ],
+      [
+       0.59,
+       "קיר היקפי PW9 [found:PW9]",
+       "support",
+       1.25
       ],
       [
        0.29,
@@ -2707,7 +2757,14 @@
    "ends": [
     {
      "end": "start",
-     "supports": [],
+     "supports": [
+      [
+       1.0,
+       "רגל היקפית PF2 [found:PF2]",
+       "support",
+       -0.6
+      ]
+     ],
      "freeLength": null,
      "at": [
       179600.71,
@@ -2785,8 +2842,15 @@
    "ends": [
     {
      "end": "start",
-     "supports": [],
-     "freeLength": 1.51,
+     "supports": [
+      [
+       1.0,
+       "רגל היקפית PF1 [found:PF1]",
+       "support",
+       -0.6
+      ]
+     ],
+     "freeLength": null,
      "at": [
       179585.75,
       576239.01
@@ -2850,6 +2914,12 @@
      "end": "end",
      "supports": [
       [
+       1.0,
+       "רגל היקפית PF4 [found:PF4]",
+       "support",
+       -0.6
+      ],
+      [
        0.82,
        "כלונס 108 [found:P108]",
        "pile",
@@ -2884,8 +2954,21 @@
     },
     {
      "end": "end",
-     "supports": [],
-     "freeLength": 2.92,
+     "supports": [
+      [
+       1.0,
+       "רגל היקפית PF5 [found:PF5]",
+       "support",
+       -0.87
+      ],
+      [
+       0.82,
+       "קיר היקפי PW7 [found:PW7]",
+       "support",
+       0.69
+      ]
+     ],
+     "freeLength": null,
      "at": [
       179592.51,
       576232.45
@@ -2979,6 +3062,18 @@
     {
      "end": "end",
      "supports": [
+      [
+       0.98,
+       "רגל היקפית PF5 [found:PF5]",
+       "support",
+       -0.87
+      ],
+      [
+       0.87,
+       "קיר היקפי PW7 [found:PW7]",
+       "support",
+       0.69
+      ],
       [
        0.79,
        "B-60 [found:B-60]",

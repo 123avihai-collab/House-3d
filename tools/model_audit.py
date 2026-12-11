@@ -58,6 +58,11 @@ def load():
         E.append(dict(id=c['id'], floor='found', kind='cap', poly=P(c['ringITM']), bot=c['bottomRel'], top=c['topRel'], tag=c['id'], raw=c))
     for pl in J('data/structure/piles.json')['piles']:
         E.append(dict(id='P' + pl['id'], floor='found', kind='pile', poly=Point(pl['E'], pl['N']).buffer(pl['diameter_m'] / 2, 16), bot=pl['tipRel'], top=pl['headRel'], tag='כלונס ' + pl['id'], raw=pl))
+    K4 = J('data/plans/k400.json')   # perimeter footings and the perimeter walls on them (K-400): beam ends rest on them too
+    for f in K4['footings']:
+        E.append(dict(id=f['id'], floor='found', kind='support', poly=P(f['ringITM']), bot=f['bottomRel'], top=f['topRel'], tag='רגל היקפית ' + f['id'], raw=f))
+    for w in K4['perimeterWalls']:
+        E.append(dict(id=w['id'], floor='found', kind='support', poly=P(w['ringITM']), bot=-0.6, top=w['topRel'], tag='קיר היקפי ' + w['id'], raw=w))
     for e in E:
         e['name'] = e['tag'] or (names.get(e['id']) or {}).get('name')
     return E
@@ -97,7 +102,7 @@ def main():
             seg = LineString([(x, y), (x + ux * w, y + uy * w)]).buffer(w / 2, cap_style=2)
             hits = []
             for s in E:
-                if s is b or s['kind'] not in ('wall', 'column', 'beam', 'cap', 'pile'): continue
+                if s is b or s['kind'] not in ('wall', 'column', 'beam', 'cap', 'pile', 'support'): continue
                 if s['kind'] == 'beam':
                     if zov(s, b) <= TOL: continue
                 else:
@@ -110,7 +115,7 @@ def main():
                 for t in range(1, 400):
                     d = t * 0.01; px, py = x + ux * d, y + uy * d
                     sq = Point(px, py).buffer(w / 2, cap_style=3)
-                    if any(s is not b and s['kind'] in ('wall', 'column', 'beam', 'cap', 'pile') and
+                    if any(s is not b and s['kind'] in ('wall', 'column', 'beam', 'cap', 'pile', 'support') and
                            (zov(s, b) > TOL if s['kind'] == 'beam' else (s['top'] >= b['bot'] - TOL and s['bot'] <= b['top'] + TOL)) and
                            s['poly'].intersection(sq).area > 0.15 * sq.area for s in E):
                         back = round(d, 2); break

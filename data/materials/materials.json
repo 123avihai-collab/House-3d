@@ -74,7 +74,7 @@
    "_doc": "קירות בטון מזוין (כל הקירות מגיליונות הקונסטרוקטור K-11…K-41, כולל קירות המרתף) – גוון בטון חול-אוקר עמום, כדי להבדיל אותם מקירות הבלוקים ומהעמודים (בקשת אביחי 11.12.2026). ההפרדה בין קיר לקורה גם בקו מתאר כהה (display.json framing.elementEdgeColor)",
    "texture": "assets/textures/concrete_floor_01",
    "size_m": 2.0,
-   "tint": "#b59b6a",
+   "tint": "#a8875a",
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },

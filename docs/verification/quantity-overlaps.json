@@ -1,0 +1,1784 @@
+{
+ "_doc": "Concrete counted twice: every pair of cast elements whose volumes overlap, as the quantities count them.",
+ "rule": "רצפה > עמוד > קיר > קורה > ראש כלונס: הנפח המשותף נספר פעם אחת, אצל הראשון ברשימה",
+ "before": {
+  "קירות": 107.12,
+  "עמודים": 5.99,
+  "רצפות ותקרות": 182.29,
+  "קורות": 47.43,
+  "ראשי כלונסאות": 1.25
+ },
+ "after": {
+  "קירות": 103.58,
+  "עמודים": 5.96,
+  "רצפות ותקרות": 182.28,
+  "קורות": 32.99,
+  "ראשי כלונסאות": 0.26
+ },
+ "doubleCounted_m3": 19.01,
+ "byKindPair": {
+  "רצפות ותקרות / קירות": 3.549,
+  "קירות / קורות": 1.244,
+  "רצפות ותקרות / עמודים": 0.026,
+  "עמודים / קורות": 0.102,
+  "רצפות ותקרות / רצפות ותקרות": 0.011,
+  "רצפות ותקרות / קורות": 11.378,
+  "רצפות ותקרות / ראשי כלונסאות": 0.52,
+  "קורות / קורות": 1.724,
+  "קורות / ראשי כלונסאות": 0.467
+ },
+ "pairs": [
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -2.75 [basement:BS1]",
+   "other": "BW1 [basement:BW1]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 9.899,
+   "height_m": 0.25,
+   "volume_m3": 2.475,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-9 [ground:B-9]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 3.795,
+   "height_m": 0.25,
+   "volume_m3": 0.949,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-10 [ground:B-10]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 3.066,
+   "height_m": 0.25,
+   "volume_m3": 0.767,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-37 [found:B-37]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 3.003,
+   "height_m": 0.25,
+   "volume_m3": 0.751,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-39 [found:B-39]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 2.702,
+   "height_m": 0.25,
+   "volume_m3": 0.676,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 20 · O.K -1.50 [basement:BS2]",
+   "other": "BW1 [basement:BW1]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 2.928,
+   "height_m": 0.2,
+   "volume_m3": 0.586,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-18 [ground:B-18]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 2.203,
+   "height_m": 0.25,
+   "volume_m3": 0.551,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-53 [found:B-53]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 2.377,
+   "height_m": 0.23,
+   "volume_m3": 0.547,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-37 [found:B-37]",
+   "other": "PC6-6A [found:PC6-6A]",
+   "kinds": [
+    "beam",
+    "cap"
+   ],
+   "area_m2": 0.779,
+   "height_m": 0.6,
+   "volume_m3": 0.467,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-61 [ground:B-61]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.839,
+   "height_m": 0.25,
+   "volume_m3": 0.46,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חניה [ground:GS3]",
+   "other": "B-54 [found:B-54]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.682,
+   "height_m": 0.25,
+   "volume_m3": 0.42,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-17 [ground:B-17]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.658,
+   "height_m": 0.25,
+   "volume_m3": 0.414,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חניה [ground:GS3]",
+   "other": "B-51 [found:B-51]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.556,
+   "height_m": 0.25,
+   "volume_m3": 0.389,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "PC6-6A [found:PC6-6A]",
+   "kinds": [
+    "slab",
+    "cap"
+   ],
+   "area_m2": 1.443,
+   "height_m": 0.25,
+   "volume_m3": 0.361,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-45 [found:B-45]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.236,
+   "height_m": 0.25,
+   "volume_m3": 0.309,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-29 [ground:B-29]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.19,
+   "height_m": 0.25,
+   "volume_m3": 0.298,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "BU-1 [found:BU-1]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.697,
+   "height_m": 0.4,
+   "volume_m3": 0.279,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]",
+   "other": "B-8 [roof:B-8]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.955,
+   "height_m": 0.25,
+   "volume_m3": 0.239,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-11 [ground:B-11]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.949,
+   "height_m": 0.25,
+   "volume_m3": 0.237,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-13 [ground:B-13]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.916,
+   "height_m": 0.25,
+   "volume_m3": 0.229,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 1.139,
+   "height_m": 0.2,
+   "volume_m3": 0.228,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חניה [ground:GS3]",
+   "other": "B-52 [found:B-52]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.823,
+   "height_m": 0.25,
+   "volume_m3": 0.206,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-47 [found:B-47]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.833,
+   "height_m": 0.23,
+   "volume_m3": 0.192,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-43 [found:B-43]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.712,
+   "height_m": 0.25,
+   "volume_m3": 0.178,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-40 [found:B-40]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.7,
+   "height_m": 0.25,
+   "volume_m3": 0.175,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-44 [found:B-44]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.685,
+   "height_m": 0.25,
+   "volume_m3": 0.171,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · ממ\"ד [ground:GS7]",
+   "other": "BU-2 [found:BU-2]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.853,
+   "height_m": 0.2,
+   "volume_m3": 0.171,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "K-31 · קורה 25/60 · בין סלון-מטבח לממ\"ד [ground:קורה ללא מספר 25/60]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.838,
+   "height_m": 0.2,
+   "volume_m3": 0.168,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרפסת [ground:GS2]",
+   "other": "PC6-6A [found:PC6-6A]",
+   "kinds": [
+    "slab",
+    "cap"
+   ],
+   "area_m2": 0.635,
+   "height_m": 0.25,
+   "volume_m3": 0.159,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]",
+   "other": "K-41 · מעקה 21 · מדרום לחלל ומדרגות [roof:RW3]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.603,
+   "height_m": 0.25,
+   "volume_m3": 0.151,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-48 [found:B-48]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.633,
+   "height_m": 0.23,
+   "volume_m3": 0.146,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרפסת [ground:GS2]",
+   "other": "B-39 [found:B-39]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.566,
+   "height_m": 0.25,
+   "volume_m3": 0.141,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · ממ\"ד [ground:GS7]",
+   "other": "BU-1 [found:BU-1]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.695,
+   "height_m": 0.2,
+   "volume_m3": 0.139,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חצר דרומית [ground:GS4]",
+   "other": "B-42 [found:B-42]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.551,
+   "height_m": 0.25,
+   "volume_m3": 0.138,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -1.50 [basement:BS3]",
+   "other": "BW1 [basement:BW1]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.514,
+   "height_m": 0.25,
+   "volume_m3": 0.128,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-5 [roof:B-5]",
+   "other": "B-6 [roof:B-6]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.21,
+   "height_m": 0.55,
+   "volume_m3": 0.115,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-32 [found:B-32]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.256,
+   "height_m": 0.45,
+   "volume_m3": 0.115,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חצר דרומית [ground:GS4]",
+   "other": "B-56 [found:B-56]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.442,
+   "height_m": 0.25,
+   "volume_m3": 0.111,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -2.75 [basement:BS1]",
+   "other": "B-36 [found:B-36]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.44,
+   "height_m": 0.25,
+   "volume_m3": 0.11,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-46 [found:B-46]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.431,
+   "height_m": 0.25,
+   "volume_m3": 0.108,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-28 [ground:B-28]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.419,
+   "height_m": 0.25,
+   "volume_m3": 0.105,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 20 · O.K +3.70 [ground:FS2]",
+   "other": "B-24 [ground:B-24]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.508,
+   "height_m": 0.2,
+   "volume_m3": 0.102,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרפסת [ground:GS2]",
+   "other": "B-37 [found:B-37]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.391,
+   "height_m": 0.25,
+   "volume_m3": 0.098,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרווח מערבי [ground:GS5]",
+   "other": "B-41 [found:B-41]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.393,
+   "height_m": 0.25,
+   "volume_m3": 0.098,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חצר מזרחית [ground:GS6]",
+   "other": "B-37 [found:B-37]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.392,
+   "height_m": 0.25,
+   "volume_m3": 0.098,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-49 [found:B-49]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.42,
+   "height_m": 0.23,
+   "volume_m3": 0.097,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.373,
+   "height_m": 0.25,
+   "volume_m3": 0.093,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "BW2 [basement:BW2]",
+   "other": "B-35 [found:B-35]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.2,
+   "height_m": 0.45,
+   "volume_m3": 0.09,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-22 [ground:B-22]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.354,
+   "height_m": 0.25,
+   "volume_m3": 0.089,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · קיר-קורה 60 · פינת הפרגולה, בין B-28 ל-B-30 [roof:RW21]",
+   "other": "B-4 [roof:B-4]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.162,
+   "height_m": 0.55,
+   "volume_m3": 0.089,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-4 [roof:B-4]",
+   "other": "B-3 [roof:B-3]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.162,
+   "height_m": 0.55,
+   "volume_m3": 0.089,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרפסת [ground:GS2]",
+   "other": "B-40 [found:B-40]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.325,
+   "height_m": 0.25,
+   "volume_m3": 0.081,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרפסת [ground:GS2]",
+   "other": "B-38 [found:B-38]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.325,
+   "height_m": 0.25,
+   "volume_m3": 0.081,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חצר דרומית [ground:GS4]",
+   "other": "B-58 [found:B-58]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.338,
+   "height_m": 0.24,
+   "volume_m3": 0.081,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-16 [ground:B-16]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.316,
+   "height_m": 0.25,
+   "volume_m3": 0.079,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "B-1 [roof:B-1]",
+   "other": "B-2 [roof:B-2]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.144,
+   "height_m": 0.55,
+   "volume_m3": 0.079,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 20 · O.K +3.70 [ground:FS2]",
+   "other": "K-21 · קיר 25 · בין כניסה מקורה לסלון-מטבח [ground:GW19]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.388,
+   "height_m": 0.2,
+   "volume_m3": 0.078,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-29 [ground:B-29]",
+   "other": "B-10 [ground:B-10]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.105,
+   "height_m": 0.7,
+   "volume_m3": 0.074,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-12 [ground:B-12]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.288,
+   "height_m": 0.25,
+   "volume_m3": 0.072,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-21 [ground:B-21]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.27,
+   "height_m": 0.25,
+   "volume_m3": 0.068,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-31 · תקרה 20 · O.K +3.70 [ground:FS2]",
+   "other": "B-25 [ground:B-25]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.342,
+   "height_m": 0.2,
+   "volume_m3": 0.068,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "B-53 [found:B-53]",
+   "other": "B-47 [found:B-47]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.9,
+   "volume_m3": 0.067,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · מרפסת [ground:GS2]",
+   "other": "B-55 [found:B-55]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.263,
+   "height_m": 0.25,
+   "volume_m3": 0.066,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-22 [ground:B-22]",
+   "other": "B-21 [ground:B-21]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-18 [ground:B-18]",
+   "other": "B-17 [ground:B-17]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-18 [ground:B-18]",
+   "other": "B-21 [ground:B-21]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-17 [ground:B-17]",
+   "other": "B-16 [ground:B-16]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-10 [ground:B-10]",
+   "other": "B-11 [ground:B-11]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-11 [ground:B-11]",
+   "other": "B-12 [ground:B-12]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-12 [ground:B-12]",
+   "other": "B-13 [ground:B-13]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-13 [ground:B-13]",
+   "other": "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.7,
+   "volume_m3": 0.063,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חניה [ground:GS3]",
+   "other": "B-60 [found:B-60]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.247,
+   "height_m": 0.25,
+   "volume_m3": 0.062,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-9 [ground:B-9]",
+   "other": "B-61 [ground:B-61]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.25,
+   "height_m": 0.25,
+   "volume_m3": 0.062,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · כניסה מקורה [ground:GS8]",
+   "other": "B-57 [found:B-57]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.267,
+   "height_m": 0.23,
+   "volume_m3": 0.061,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -2.75 [basement:BS1]",
+   "other": "BW2 [basement:BW2]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.235,
+   "height_m": 0.25,
+   "volume_m3": 0.059,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -2.75 [basement:BS1]",
+   "other": "B-33 [found:B-33]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.231,
+   "height_m": 0.25,
+   "volume_m3": 0.058,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-49 [found:B-49]",
+   "other": "B-48 [found:B-48]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.063,
+   "height_m": 0.9,
+   "volume_m3": 0.056,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-34 [found:B-34]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.122,
+   "height_m": 0.45,
+   "volume_m3": 0.055,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "BU-2 [found:BU-2]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.138,
+   "height_m": 0.4,
+   "volume_m3": 0.055,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-27 [ground:B-27]",
+   "other": "B-28 [ground:B-28]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.6,
+   "volume_m3": 0.054,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-41 · מעקה 30 · ממזרח לחלל ומדרגות, חלק דרומי [roof:RW16]",
+   "other": "B-5 [roof:B-5]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.099,
+   "height_m": 0.55,
+   "volume_m3": 0.054,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-38 [found:B-38]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.146,
+   "height_m": 0.35,
+   "volume_m3": 0.051,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-57 [found:B-57]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.074,
+   "height_m": 0.67,
+   "volume_m3": 0.05,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-48 [found:B-48]",
+   "other": "B-51 [found:B-51]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.08,
+   "height_m": 0.6,
+   "volume_m3": 0.048,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-38 [found:B-38]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.182,
+   "height_m": 0.25,
+   "volume_m3": 0.046,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · קיר 43 · מדרום לחלל ומדרגות [first:FW2]",
+   "other": "B-23 [ground:B-23]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.129,
+   "height_m": 0.35,
+   "volume_m3": 0.045,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-40 [found:B-40]",
+   "other": "B-39 [found:B-39]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.6,
+   "volume_m3": 0.045,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-39 [found:B-39]",
+   "other": "B-38 [found:B-38]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.6,
+   "volume_m3": 0.045,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-53 [found:B-53]",
+   "other": "B-54 [found:B-54]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.6,
+   "volume_m3": 0.045,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-53 [found:B-53]",
+   "other": "B-52 [found:B-52]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.6,
+   "volume_m3": 0.045,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-47 [found:B-47]",
+   "other": "B-54 [found:B-54]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.6,
+   "volume_m3": 0.045,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-39 [found:B-39]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.126,
+   "height_m": 0.35,
+   "volume_m3": 0.044,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "C9 [ground:C9]",
+   "other": "B-45 [found:B-45]",
+   "kinds": [
+    "column",
+    "beam"
+   ],
+   "area_m2": 0.12,
+   "height_m": 0.35,
+   "volume_m3": 0.042,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "B-23 [ground:B-23]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.167,
+   "height_m": 0.25,
+   "volume_m3": 0.042,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "B-47 [found:B-47]",
+   "other": "B-52 [found:B-52]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.07,
+   "height_m": 0.6,
+   "volume_m3": 0.042,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-54 [found:B-54]",
+   "other": "B-52 [found:B-52]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.07,
+   "height_m": 0.6,
+   "volume_m3": 0.042,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-49 [found:B-49]",
+   "other": "B-51 [found:B-51]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.063,
+   "height_m": 0.6,
+   "volume_m3": 0.038,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-60 [found:B-60]",
+   "other": "B-51 [found:B-51]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.064,
+   "height_m": 0.6,
+   "volume_m3": 0.038,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW3 [basement:BW3]",
+   "other": "B-32 [found:B-32]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.081,
+   "height_m": 0.45,
+   "volume_m3": 0.037,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "C9 [first:C9]",
+   "other": "B-18 [ground:B-18]",
+   "kinds": [
+    "column",
+    "beam"
+   ],
+   "area_m2": 0.052,
+   "height_m": 0.7,
+   "volume_m3": 0.036,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-27 [ground:B-27]",
+   "other": "B-26 [ground:B-26]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.06,
+   "height_m": 0.6,
+   "volume_m3": 0.036,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-47 [found:B-47]",
+   "other": "B-49 [found:B-49]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.04,
+   "height_m": 0.9,
+   "volume_m3": 0.036,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-41 · מעקה 21 · ממזרח לחלל ומדרגות [roof:RW19]",
+   "other": "B-5 [roof:B-5]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.063,
+   "height_m": 0.55,
+   "volume_m3": 0.034,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · קיר 25 · בין כניסה מקורה לסלון-מטבח [ground:GW19]",
+   "other": "B-23 [ground:B-23]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.129,
+   "height_m": 0.25,
+   "volume_m3": 0.032,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · קיר 23 · בין סלון-מטבח לממ\"ד [ground:GW22]",
+   "other": "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.075,
+   "height_m": 0.4,
+   "volume_m3": 0.03,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-60 [found:B-60]",
+   "other": "B-59 [found:B-59]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.05,
+   "height_m": 0.6,
+   "volume_m3": 0.03,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-42 [found:B-42]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.054,
+   "height_m": 0.51,
+   "volume_m3": 0.028,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · קיר 20 · ממערב לחלל ומדרגות [first:FW3]",
+   "other": "B-22 [ground:B-22]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.06,
+   "height_m": 0.45,
+   "volume_m3": 0.027,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 20 · O.K +3.70 [ground:FS2]",
+   "other": "B-23 [ground:B-23]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.129,
+   "height_m": 0.2,
+   "volume_m3": 0.026,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]",
+   "other": "K-41 · מעקה 22 · בין חדר צפוני לחדר רחצה [roof:RW7]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.099,
+   "height_m": 0.25,
+   "volume_m3": 0.025,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "C10 [ground:C10]",
+   "other": "B-46 [found:B-46]",
+   "kinds": [
+    "column",
+    "beam"
+   ],
+   "area_m2": 0.04,
+   "height_m": 0.6,
+   "volume_m3": 0.024,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-26 [ground:B-26]",
+   "other": "B-25 [ground:B-25]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.04,
+   "height_m": 0.6,
+   "volume_m3": 0.024,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-25 [ground:B-25]",
+   "other": "B-24 [ground:B-24]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.04,
+   "height_m": 0.6,
+   "volume_m3": 0.024,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -1.50 [basement:BS3]",
+   "other": "B-34 [found:B-34]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.094,
+   "height_m": 0.25,
+   "volume_m3": 0.023,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 20 · O.K +3.70 [ground:FS2]",
+   "other": "B-26 [ground:B-26]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.1,
+   "height_m": 0.2,
+   "volume_m3": 0.02,
+   "alreadyHandledInModelStats": true
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "K-21 · קיר 30 · בין חצר מזרחית לסלון-מטבח [ground:GW2]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.921,
+   "height_m": 0.02,
+   "volume_m3": 0.018,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-16 [ground:B-16]",
+   "other": "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.2,
+   "volume_m3": 0.018,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]",
+   "other": "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.09,
+   "height_m": 0.2,
+   "volume_m3": 0.018,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · קיר 25 · בין סלון-מטבח לשירותים [ground:GW3]",
+   "other": "B-46 [found:B-46]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.05,
+   "height_m": 0.35,
+   "volume_m3": 0.017,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-43 [found:B-43]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.07,
+   "height_m": 0.25,
+   "volume_m3": 0.017,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW2 [basement:BW2]",
+   "other": "B-34 [found:B-34]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.038,
+   "height_m": 0.45,
+   "volume_m3": 0.017,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -2.75 [basement:BS1]",
+   "other": "BW4 [basement:BW4]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.068,
+   "height_m": 0.25,
+   "volume_m3": 0.017,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · קיר-קורה 60 · פינת הפרגולה, בין B-28 ל-B-30 [roof:RW21]",
+   "other": "B-30 [ground:B-30]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.162,
+   "height_m": 0.1,
+   "volume_m3": 0.016,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-35 [found:B-35]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.037,
+   "height_m": 0.45,
+   "volume_m3": 0.016,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חניה [ground:GS3]",
+   "other": "B-47 [found:B-47]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.06,
+   "height_m": 0.25,
+   "volume_m3": 0.015,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW4 [basement:BW4]",
+   "other": "B-43 [found:B-43]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.062,
+   "height_m": 0.25,
+   "volume_m3": 0.015,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]",
+   "other": "C9 [first:C9]",
+   "kinds": [
+    "slab",
+    "column"
+   ],
+   "area_m2": 0.052,
+   "height_m": 0.25,
+   "volume_m3": 0.013,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "W6 [first:FW6]",
+   "other": "B-16 [ground:B-16]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.026,
+   "height_m": 0.45,
+   "volume_m3": 0.012,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -2.75 [basement:BS1]",
+   "other": "B-31 [found:B-31]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.05,
+   "height_m": 0.25,
+   "volume_m3": 0.012,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "C10 [ground:C10]",
+   "kinds": [
+    "slab",
+    "column"
+   ],
+   "area_m2": 0.044,
+   "height_m": 0.25,
+   "volume_m3": 0.011,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "K-21 · רצפה 25 · ממ\"ד [ground:GS7]",
+   "kinds": [
+    "slab",
+    "slab"
+   ],
+   "area_m2": 0.046,
+   "height_m": 0.25,
+   "volume_m3": 0.011,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-41 · מעקה 30 · ממזרח לחלל ומדרגות, חלק צפוני [roof:RW5]",
+   "other": "B-5 [roof:B-5]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.02,
+   "height_m": 0.55,
+   "volume_m3": 0.011,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "BW1 [basement:BW1]",
+   "other": "B-33 [found:B-33]",
+   "kinds": [
+    "wall",
+    "beam"
+   ],
+   "area_m2": 0.033,
+   "height_m": 0.25,
+   "volume_m3": 0.008,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "W7 [ground:GW9]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.286,
+   "height_m": 0.02,
+   "volume_m3": 0.006,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · ממ\"ד [ground:GS7]",
+   "other": "K-21 · קיר 30 · ממערב לממ\"ד, חלק צפוני [ground:GW18]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.102,
+   "height_m": 0.05,
+   "volume_m3": 0.005,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "B-42 [found:B-42]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.055,
+   "height_m": 0.09,
+   "volume_m3": 0.005,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-45 [found:B-45]",
+   "other": "B-42 [found:B-42]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.046,
+   "height_m": 0.09,
+   "volume_m3": 0.004,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-11 · רצפת מרתף 25 · O.K -1.50 [basement:BS3]",
+   "other": "B-35 [found:B-35]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.017,
+   "height_m": 0.25,
+   "volume_m3": 0.004,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "BU-1 [found:BU-1]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.013,
+   "height_m": 0.2,
+   "volume_m3": 0.003,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חצר מזרחית [ground:GS6]",
+   "other": "B-53 [found:B-53]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.01,
+   "height_m": 0.25,
+   "volume_m3": 0.003,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "C4 [ground:C4]",
+   "kinds": [
+    "slab",
+    "column"
+   ],
+   "area_m2": 0.1,
+   "height_m": 0.02,
+   "volume_m3": 0.002,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חניה [ground:GS3]",
+   "other": "B-53 [found:B-53]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.007,
+   "height_m": 0.25,
+   "volume_m3": 0.002,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
+   "other": "BU-2 [found:BU-2]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.003,
+   "height_m": 0.2,
+   "volume_m3": 0.001,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-21 · רצפה 25 · חצר דרומית [ground:GS4]",
+   "other": "B-41 [found:B-41]",
+   "kinds": [
+    "slab",
+    "beam"
+   ],
+   "area_m2": 0.002,
+   "height_m": 0.25,
+   "volume_m3": 0.001,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]",
+   "other": "K-41 · מעקה 30 · ממזרח לחדר צפוני [roof:RW2]",
+   "kinds": [
+    "slab",
+    "wall"
+   ],
+   "area_m2": 0.003,
+   "height_m": 0.25,
+   "volume_m3": 0.001,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-34 [found:B-34]",
+   "other": "B-35 [found:B-35]",
+   "kinds": [
+    "beam",
+    "beam"
+   ],
+   "area_m2": 0.002,
+   "height_m": 0.45,
+   "volume_m3": 0.001,
+   "alreadyHandledInModelStats": false
+  }
+ ]
+}

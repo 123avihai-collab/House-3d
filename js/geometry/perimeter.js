@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { sheetName, OURS } from '../core/names.js';
 
 // Perimeter walls (data/structure/perimeter.json, tools/extract_perimeter.py): footing strip on the piles 100–118 + the wall stem.
 // No dimensions here – all from the data. Built in the construction step "חומות" (perimeter).
@@ -26,8 +27,8 @@ export function buildPerimeter(ctx) {
     const m = prism(f.ringITM, f.bottomRel, f.topRel); const g = new THREE.Group(); g.add(m); if (flagged(f.status)) g.add(edges(m));
     stats.footings_m3 += f.area_m2 * f.thickness_m;
     registry.add(g, { floor: 'site', system: 'structure', stage: 'groundBeams', layer: 'perimeterFootings', step: early.has(f.id) ? 'underSlab' : 'perimeterFootings' }, {
-      id: f.id, name: `יסוד חומה ${SIDE[f.side] || f.side} (${f.id})`, status: f.status,
-      rows: [['רוחב / עובי', `${f.width_m.toFixed(2)} / ${f.thickness_m.toFixed(2)} מ'`], ['תחתית / ראש', `${coords.fmtH(coords.H0 + f.bottomRel)} / ${coords.fmtH(coords.H0 + f.topRel)}`],
+      id: f.id, label: sheetName(data, f.id).label, name: `${sheetName(data, f.id).label} (${OURS})`, status: f.status,
+      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, f.id).label], ['רוחב / עובי', `${f.width_m.toFixed(2)} / ${f.thickness_m.toFixed(2)} מ'`], ['תחתית / ראש', `${coords.fmtH(coords.H0 + f.bottomRel)} / ${coords.fmtH(coords.H0 + f.topRel)}`],
         ['כלונסאות', f.piles.join(', ') || '—'], ['נפח בטון', `${(f.area_m2 * f.thickness_m).toFixed(2)} מ"ק`]],
       note: [f.note, early.has(f.id) ? 'נוצק לפני רצפת הקרקע: נושא קורה שהבית נשען עליה (B-58 / B-59).' : ''].filter(Boolean).join(' '), source: f.source,
     });
@@ -42,8 +43,8 @@ export function buildPerimeter(ctx) {
       const o = new CSS2DObject(d); o.position.copy(coords.toLocal(c[0], c[1], coords.H0 + w.topRel + D.labelLift_m)); g.add(o);
     }
     registry.add(g, { floor: 'site', system: 'structure', stage: 'walls', layer: 'perimeterWalls', step: 'perimeterWalls' }, {
-      id: w.id, name: w.post ? `עמוד שער (${w.id})` : `חומה ${SIDE[w.side]} (${w.id})`, status: w.status,
-      rows: [['עובי / אורך', `${w.thickness_m.toFixed(2)} / ${w.length_m.toFixed(2)} מ'`], ['תחתית (ראש היסוד) / ראש', `${coords.fmtH(coords.H0 + w.bottomRel)} / ${coords.fmtH(coords.H0 + w.topRel)}`],
+      id: w.id, label: sheetName(data, w.id).label, name: `${sheetName(data, w.id).label} (${OURS})`, status: w.status,
+      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, w.id).label], ['עובי / אורך', `${w.thickness_m.toFixed(2)} / ${w.length_m.toFixed(2)} מ'`], ['תחתית (ראש היסוד) / ראש', `${coords.fmtH(coords.H0 + w.bottomRel)} / ${coords.fmtH(coords.H0 + w.topRel)}`],
         ['יושב על', w.standsOn || '— (אין יסוד ב-K-400)'], ['נפח בטון', `${v.toFixed(2)} מ"ק`]],
       note: w.topSource, source: w.source,
     });

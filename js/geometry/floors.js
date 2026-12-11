@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { sheetName, OURS } from '../core/names.js';
 
 // Stage 3 – floor skeleton (data/structure/floor-<floor>.json, tools/extract_floor.py): the floor slab, the walls and columns
 // that rise from it, and its ceiling (slab + beams of the sheet above). No dimensions here – all come from the data.
@@ -28,6 +29,9 @@ export function buildFloorSkeleton(ctx, F) {
     const o = new CSS2DObject(d); o.position.copy(coords.toLocal(c[0], c[1], Habs)); return o;
   };
   const conc = materials.get('concrete');
+  // cast slabs lighter concrete, walls / columns / beams the usual concrete with a dark outline, so a wall on a beam reads as two elements (Avihai 11.12.2026)
+  const concWall = materials.get('concreteWall'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab');
+  const outline = (m) => edges(m, D.elementEdgeColor || '#7d848a');
   const flagged = (st) => st === 'provisional' || st === 'approx';
   const stats = { slab_m3: 0, walls_m3: 0, columns_m3: 0, ceiling_m3: 0, beams_m3: 0, beamsMissing: [] };
   const L = (k) => `${floor}${k}`;   // layer ids: groundSlab, groundWalls, groundColumns, groundCeiling, groundCeilingBeams
@@ -36,15 +40,15 @@ export function buildFloorSkeleton(ctx, F) {
   const OUTDOOR = new Set(ctx.data.tags.outdoorZones || []);   // cast after the house shell (step outdoorSlabs)
   for (const s of F.slab) {
     const mamad = s.zone === 'mamad';   // concrete like the house slab; purple edge = per the (missing) shelter plan
-    const m = prism(s.footprintITM, s.holesITM, H(s.bottomRel), H(s.topRel), conc);
+    const m = prism(s.footprintITM, s.holesITM, H(s.bottomRel), H(s.topRel), concSlab);
     const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, mamad ? D.ownerChangeColor : D.provisionalEdgeColor));
     const ghost = false;
     g.add(label(`${s.zoneLabel} · O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
     if (!ghost) stats.slab_m3 += s.area_m2 * s.thickness_m;
     const layer = s.zone === 'mamad' ? L('Mamad') : OUTDOOR.has(s.zone) ? L('OutdoorSlabs') : L('Slab');
     registry.add(g, { floor, system: 'structure', stage: 'slab', layer, ...(OUTDOOR.has(s.zone) ? { step: 'outdoorSlabs' } : {}) }, {
-      id: s.id, name: `${s.zoneLabel} – רצפה ${s.id}`, status: s.status,
-      rows: [['אזור', s.zoneLabel], ['מפלס עליון (O.K)', coords.fmtH(H(s.topRel))], ['עובי', `${Math.round(s.thickness_m * 100)} ס"מ`], ['שטח', `${s.area_m2.toFixed(2)} מ"ר`],
+      id: s.id, label: sheetName(data, s.id).label, name: `${sheetName(data, s.id).label} (${OURS})`, status: s.status,
+      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, s.id).label], ['אזור', s.zoneLabel], ['מפלס עליון (O.K)', coords.fmtH(H(s.topRel))], ['עובי', `${Math.round(s.thickness_m * 100)} ס"מ`], ['שטח', `${s.area_m2.toFixed(2)} מ"ר`],
         ['נפח בטון', `${(s.area_m2 * s.thickness_m).toFixed(2)} מ"ק`]],
       note: s.note || '', source: s.source,
     });
@@ -62,7 +66,7 @@ export function buildFloorSkeleton(ctx, F) {
   }
   // tops of the basement / light-well walls that stop at the ground level (grey fill in K-21): cast with the basement walls
   for (const c of F.basementWallCaps || []) {
-    const m = prism(c.footprintITM, c.holesITM, H(c.bottomRel), H(c.topRel), conc);
+    const m = prism(c.footprintITM, c.holesITM, H(c.bottomRel), H(c.topRel), concWall);
     const g = new THREE.Group(); g.add(m); g.add(edges(m, D.provisionalEdgeColor));
     registry.add(g, { floor: 'ground', system: 'structure', stage: 'slab', layer: 'groundSlab' }, {   // cast with the ground slab (ק9/ק10)
       name: `ראש קיר מרתף (${c.wall}) עד מפלס הקרקע`, status: c.status,
@@ -104,18 +108,20 @@ export function buildFloorSkeleton(ctx, F) {
     for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
     for (const f of w.raisedITM || []) pieces.push([f.ringITM, f.holesITM, f.bottomRel, f.topRel]);   // part with no beam above: up to the slab (ק17)
     for (const [r, h, b, t] of pieces) {
-      const m = prism(r, h, H(b), H(t), conc); g.add(m);
-      if (w.cancelledBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor));
+      const m = prism(r, h, H(b), H(t), concWall); g.add(m);
+      if (w.cancelledBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
     }
     if (w.tag) g.add(label(w.tag, w.footprintITM, H(w.topRel) + D.labelLift_m));
-    if (w.cancelledBy) g.add(label(`מבוטל בהצעה ${w.cancelledBy} – ${w.displayName || w.id}`, w.footprintITM, H(w.topRel) + 2 * D.labelLift_m, 'lbl removed'));
+    const wn = sheetName(data, w.id);   // W8 from the sheet, or our name (no name on the sheet)
+    if (w.cancelledBy) g.add(label(`מבוטל בהצעה ${w.cancelledBy} – ${w.tag ? `קיר ${w.tag}` : wn.label}`, w.footprintITM, H(w.topRel) + 2 * D.labelLift_m, 'lbl removed'));
     stats.walls_m3 += w.area_m2 * (w.topRel - w.bottomRel);
     // mamad walls: cast with the ceiling as one body (Avihai's note 10)
     registry.add(g, { floor, system: 'structure', stage: 'walls', layer: L('Walls'), ...(floor === 'roof' && w.bottomRel < (data.tags.floors.find(f => f.id === 'roof')?.level ?? 99) - 0.5 ? { step: 'firstWalls' } : {}), ...(w.mamad ? { step: 'groundCeiling' } : {}) }, {
       ...(w.cancelledBy ? { variant: { change: w.cancelledBy, show: 'original' } } : {}),
-      // names only from the plans (Avihai's note 2.7): the sheet's wall tag, else "ללא שם בתוכנית"; the model id is internal
-      id: w.id, name: `${w.displayName || (w.tag ? `קיר ${w.tag}` : 'קיר ללא שם בתוכנית')} – ${({ ground: 'קומת קרקע', first: "קומה א'", roof: 'מעל הגג' })[floor] || floor}`, status: w.status,
-      rows: [['שם בתוכנית', w.tag ? `${w.tag}${w.tagK41 ? ` (K-31 ו-K-41: ${w.tagK41})` : ''}` : '— (אין תווית בגיליון)'], ['מזהה פנימי במודל', `${w.id} (לא מהתוכנית)`],
+      // names only from the plans (Avihai's note 2.7, 11.12.2026): the sheet's wall tag, else our name from the plan
+      // (data/structure/our-names.json) marked OURS; the model id is internal and never shown
+      id: w.id, label: wn.label, name: w.tag ? `קיר ${w.tag} – ${({ ground: 'קומת קרקע', first: "קומה א'", roof: 'מעל הגג' })[floor] || floor}` : `${wn.label} (${OURS})`, status: w.status,
+      rows: [['שם בתוכנית', w.tag ? `${w.tag}${w.tagK41 ? ` (K-31 ו-K-41: ${w.tagK41})` : ''}` : '— (אין שם בגיליון)'], ...(w.tag ? [] : [[OURS, wn.label]]),
         ['תחתית / ראש', `${coords.fmtH(H(w.bottomRel))} / ${coords.fmtH(H(w.topRel))}`], ['יושב על', w.standsOn || '— (חסר במקורות)'], ['עובי (מהשרטוט)', `${Math.round(w.thickness_m * 100)} ס"מ`],
         ...(w.noRebar ? [['זיון', 'אין פרט – לא נבנה במודל']] : []),
         ...(w.openings?.length ? [['פתחים', `${w.openings.join(', ')} (אדן / משקוף בטון)`]] : []),
@@ -127,8 +133,8 @@ export function buildFloorSkeleton(ctx, F) {
     scene.add(g);
   }
   for (const c of F.columns) {
-    const m = prism(c.footprintITM, [], H(c.bottomRel), H(c.topRel), conc);
-    const g = new THREE.Group(); g.add(m); if (flagged(c.status)) g.add(edges(m, D.provisionalEdgeColor));
+    const m = prism(c.footprintITM, [], H(c.bottomRel), H(c.topRel), concWall);
+    const g = new THREE.Group(); g.add(m); g.add(flagged(c.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
     g.add(label(`${c.id} ${c.size_cm[0]}/${c.size_cm[1]}`, c.footprintITM, H(c.topRel) + D.labelLift_m));
     stats.columns_m3 += new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()).y * c.size_cm[0] * c.size_cm[1] / 1e4;
     registry.add(g, { floor, system: 'structure', stage: 'walls', layer: L('Columns') }, {
@@ -142,13 +148,13 @@ export function buildFloorSkeleton(ctx, F) {
   const C = F.ceiling;
   if (C) {
     for (const s of C.slab) {
-      const m = prism(s.footprintITM, s.holesITM, H(s.bottomRel), H(s.topRel), conc);
+      const m = prism(s.footprintITM, s.holesITM, H(s.bottomRel), H(s.topRel), concSlab);
       const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, D.provisionalEdgeColor));
       if (s.area_m2 > 2) g.add(label(`${F.ceilingLabel || 'תקרה'} O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
       stats.ceiling_m3 += s.area_m2 * s.thickness_m;
       registry.add(g, { floor, system: 'structure', stage: 'ceiling', layer: L('Ceiling') }, {
-        id: s.id, name: `${F.ceilingLabel || 'תקרת קומת הקרקע'} ${s.id}`, status: s.status,
-        rows: [['מפלס עליון (O.K)', coords.fmtH(H(s.topRel))], ['עובי', `${Math.round(s.thickness_m * 100)} ס"מ`], ['שטח', `${s.area_m2.toFixed(2)} מ"ר`]],
+        id: s.id, label: sheetName(data, s.id).label, name: `${F.ceilingLabel || 'תקרת קומת הקרקע'} – ${sheetName(data, s.id).label} (${OURS})`, status: s.status,
+        rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, s.id).label], ['מפלס עליון (O.K)', coords.fmtH(H(s.topRel))], ['עובי', `${Math.round(s.thickness_m * 100)} ס"מ`], ['שטח', `${s.area_m2.toFixed(2)} מ"ר`]],
         note: (C.mamad?.length ? `כולל תקרת הממ"ד (${C.mamad.map(o => o.area_m2.toFixed(1)).join(', ')} מ"ר) – עובי ומפלס לפי תוכנית הג"א (חסרה). ` : '') + 'האזור המזרחי בלי תקרה ב-+3.70 – חלל כפול (סימון אלכסונים ב-K-31).', source: s.source,
       });
       scene.add(g);
@@ -158,17 +164,18 @@ export function buildFloorSkeleton(ctx, F) {
       const [[E1, N1], [E2, N2]] = b.axisITM;
       const len = Math.hypot(E2 - E1, N2 - N1), ux = (E2 - E1) / len, uy = (N2 - N1) / len, hw = b.width_m / 2;
       const ring = [[E1 - uy * hw, N1 + ux * hw], [E2 - uy * hw, N2 + ux * hw], [E2 + uy * hw, N2 - ux * hw], [E1 + uy * hw, N1 - ux * hw]];
-      const m = prism(ring, [], H(b.bottomRel), H(b.topRel), conc);
-      const g = new THREE.Group(); g.add(m);
-      g.add(label(`${b.pergola ? 'פרגולה · ' : ''}${b.id} ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, ring, H(b.topRel) + D.labelLift_m));
+      const m = prism(ring, [], H(b.bottomRel), H(b.topRel), concBeam);
+      const g = new THREE.Group(); g.add(m); g.add(flagged(b.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
+      const bn = b.numbered === false ? sheetName(data, b.id) : null;   // no number on the sheet: our name
+      g.add(label(`${b.pergola ? 'פרגולה · ' : ''}${bn ? 'ללא מספר' : b.id} ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, ring, H(b.topRel) + D.labelLift_m));
       // volume below / above the slab only (the part inside the slab is counted with the slab)
       const sl = C.slab[0]; const ov = sl && !b.pergola ? Math.max(0, Math.min(b.topRel, sl.topRel) - Math.max(b.bottomRel, sl.bottomRel)) : 0;
       stats.beams_m3 += len * b.width_m * (b.depth_m - ov);
       // perimeter beams of the roof: cast with the parapets as one ring (Avihai's notes 2.4 / 2.5 – step roofWalls)
       registry.add(g, { floor, system: 'structure', stage: 'ceiling', layer: L('CeilingBeams'), ...(b.castWith ? { step: b.castWith } : {}) }, {
         ceilTopRel: C.slab.length ? Math.max(...C.slab.map(x => x.topRel)) : b.topRel,
-        id: b.id, name: `${b.pergola ? 'קורת פרגולה' : 'קורה'} ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} – ${F.ceilingLabel || 'תקרת הקרקע'}`, status: b.status,
-        rows: [['חתך (רוחב/גובה)', `${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} ס"מ`], ['מפלס עליון (O.K)', coords.fmtH(H(b.topRel))],
+        id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS}) – ${F.ceilingLabel || 'תקרת הקרקע'}` : `${b.pergola ? 'קורת פרגולה' : 'קורה'} ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} – ${F.ceilingLabel || 'תקרת הקרקע'}`, status: b.status,
+        rows: [...(bn ? [['שם בתוכנית', '— (רק חתך, בלי מספר קורה)'], [OURS, bn.label]] : []), ['חתך (רוחב/גובה)', `${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} ס"מ`], ['מפלס עליון (O.K)', coords.fmtH(H(b.topRel))],
           ['מפלס תחתון', coords.fmtH(H(b.bottomRel))], ['אורך', `${len.toFixed(2)} מ'`]],
         note: [b.pergola ? 'פרגולה: אין תקרה משני צידי הקורה – מסגרת פתוחה.' : '', C.slab.length && b.topRel > C.slab[0].topRel + 0.01 ? 'קורה הפוכה – בולטת מעל פני התקרה.' : '', b.note || ''].filter(Boolean).join(' '), source: b.source,
       });

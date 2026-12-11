@@ -133,6 +133,8 @@
  "framing": {
   "labelLift_m": 0.3,
   "provisionalEdgeColor": "#ff9800",
+  "elementEdgeColor": "#7d848a",
+  "_docElementEdge": "קו מתאר עדין (מעט כהה מהבטון) סביב כל קיר, עמוד וקורה, כדי שהמפגש בין קיר לקורה ייראה (אביחי 11.12.2026). הצבע עצמו לא משתנה. רצפות ותקרות יצוקות: concreteSlab, אפור בהיר יותר באותו גוון",
   "ownerChangeColor": "#e53935",
   "ownerDrainRadius_m": 0.05,
   "ownerChangeZoneOpacity": 0.18,

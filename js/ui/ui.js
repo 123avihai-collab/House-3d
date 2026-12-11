@@ -2,6 +2,7 @@ import { askConfirm, askText } from '../core/dialog.js';
 import * as THREE from 'three';
 import { fmtMin } from '../tools/sun.js';
 import { STATUS_HE } from '../tools/proposals.js';
+import { idOf } from '../core/names.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -68,7 +69,7 @@ export class UI {
       const r = app.tools.search.find(q);
       if (go && r.length === 1) { results.classList.add('hidden'); app.tools.search.show(r[0]); return; }
       results.replaceChildren(...(r.length ? r.map(it => h('button', { class: 'li', onclick: () => { results.classList.add('hidden'); app.tools.search.show(it); } },
-        h('b', {}, it.meta.id || ''), ' ', it.meta.name || '', h('small', {}, app.tools.search.describe(it)))) : [h('div', { class: 'muted' }, q ? 'לא נמצא אלמנט בשם הזה' : '')]));
+        h('b', {}, idOf(it.meta)), ' ', it.meta.name || '', h('small', {}, app.tools.search.describe(it)))) : [h('div', { class: 'muted' }, q ? 'לא נמצא אלמנט בשם הזה' : '')]));
       results.classList.toggle('hidden', !q);
     };
     const sInput = h('input', { type: 'search', class: 'search', placeholder: '🔍 חיפוש: B7, C9…', title: 'חיפוש אלמנט לפי שם / מזהה – מסמן אותו במודל',
@@ -737,16 +738,16 @@ export class UI {
       list.length ? h('ol', { class: 'notes rebar' }, list.map(({ item, info, key }) => {
         const c = T.checks[key] || {};
         return h('li', { class: c.ok ? 'done' : '' },
-          h('div', {}, h('b', {}, item.meta.id || ''), ' ', item.meta.name || ''),
+          h('div', {}, h('b', {}, idOf(item.meta)), ' ', item.meta.name || ''),
           h('table', { class: 'kv' }, info.map(([k, v]) => tr(k, v))),
           c.note ? h('div', { class: 'fix-reply' }, `הערה: ${c.note}`) : null,
           c.at && c.ok ? h('small', {}, `נבדק ${new Date(c.at).toLocaleString('he-IL')}`) : null,
           h('div', { class: 'btns' },
-            h('button', { class: 'small' + (c.ok ? ' on' : ''), onclick: () => T.setCheck(key, { ok: !c.ok, element: item.meta.id || '', name: item.meta.name || '', step: seq[i]?.id }) }, c.ok ? '✓ נבדק' : 'סמן נבדק'),
-            h('button', { class: 'small', onclick: async () => { const t = await askText('הערת ביקורת:', c.note || ''); if (t != null) T.setCheck(key, { note: t.trim(), element: item.meta.id || '', name: item.meta.name || '', step: seq[i]?.id }); } }, 'הערה'),
+            h('button', { class: 'small' + (c.ok ? ' on' : ''), onclick: () => T.setCheck(key, { ok: !c.ok, element: idOf(item.meta), name: item.meta.name || '', step: seq[i]?.id }) }, c.ok ? '✓ נבדק' : 'סמן נבדק'),
+            h('button', { class: 'small', onclick: async () => { const t = await askText('הערת ביקורת:', c.note || ''); if (t != null) T.setCheck(key, { note: t.trim(), element: idOf(item.meta), name: item.meta.name || '', step: seq[i]?.id }); } }, 'הערה'),
             h('button', { class: 'small', onclick: () => app.tools.search.show(item) }, 'הצג')));
       })) : h('p', { class: 'muted' }, 'אין בשלב הזה אלמנטים עם נתוני ברזל (חפירה, מילוי, צנרת, פיתוח – או שהאלמנטים עוד בלי גיליון ברזל).'),
-      h('div', { class: 'btns' }, h('button', { onclick: () => this.copy(list.map(({ item, info, key }) => `${T.checks[key]?.ok ? '✓' : '☐'} ${item.meta.id || ''} ${item.meta.name || ''}\n` + info.map(([k, v]) => `   ${k}: ${v}`).join('\n') + (T.checks[key]?.note ? `\n   הערה: ${T.checks[key].note}` : '')).join('\n'), 'רשימת הביקורת הועתקה') }, '📋 העתק רשימה')));
+      h('div', { class: 'btns' }, h('button', { onclick: () => this.copy(list.map(({ item, info, key }) => `${T.checks[key]?.ok ? '✓' : '☐'} ${idOf(item.meta)} ${item.meta.name || ''}\n` + info.map(([k, v]) => `   ${k}: ${v}`).join('\n') + (T.checks[key]?.note ? `\n   הערה: ${T.checks[key].note}` : '')).join('\n'), 'רשימת הביקורת הועתקה') }, '📋 העתק רשימה')));
   }
 
   panel_tiling() { return this.app.modules?.finishes?.tiling?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני ריצוף'); }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { nearestOnSegment } from '../geometry/tin.js';
+import { shown } from '../core/names.js';
 
 // Dimensions tool: click a component -> its dimensions, reinforcement (rebar sheets), source, and distances from the clicked
 // point to the nearest lot lines and to the nearest concrete walls at that level.
@@ -72,7 +73,7 @@ export class InspectTool {
     d.sort((a, b) => a.dist - b.dist);
     rows.push(['מרחק לגבולות מגרש 5187', d.slice(0, 2).map(x => `${x.dist.toFixed(3)} מ'`).join(' · ')]);
     const wn = this.wallsNear(P.E, P.N, P.H - coords.H0).filter(w => w.id !== m.id).slice(0, 2);
-    if (wn.length) rows.push(['מרחק לקירות בטון (באותו גובה)', wn.map(w => `${w.id}: ${w.dist.toFixed(3)} מ'`).join(' · ')]);
+    if (wn.length) rows.push(['מרחק לקירות בטון (באותו גובה)', wn.map(w => `${shown(this.app.data, w.id)}: ${w.dist.toFixed(3)} מ'`).join(' · ')]);
     for (const x of noLines ? [] : d.slice(0, 2)) {
       const a = hit.point.clone(), b = coords.toLocal(x.x, x.y, P.H);
       const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: '#ffea00', depthTest: false }));

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-// Search an element by its name / id ("B7" = "B-7", "gw19", "c9", "PF5", "BW1"): the matches are listed, the chosen one is
+// Search an element by its sheet name or our name ("B7" = "B-7", "W9", "c9", "קיר 20 בין סלון"): the matches are listed, the chosen one is
 // outlined, its labels shown, the camera flies to it, and – if it is hidden by the step / layer / floor – it is made visible.
 export class SearchTool {
   constructor(app) {
@@ -15,6 +15,7 @@ export class SearchTool {
       const id = SearchTool.norm(m.id), nm = SearchTool.norm(m.name);
       let score = 0;
       if (id && id === n) score = 100;
+      else if (m.label && SearchTool.norm(m.label) === n) score = 90;   // sheet name (W9) or our name (K-21 · קיר 20 · …)
       else if (id && id.startsWith(n) && /\d$/.test(n) === false) score = 50;
       else if (nm.includes(n) && n.length >= 2) score = 10 + (new RegExp(`(^|[^0-9A-Z])${n}([^0-9]|$)`).test(nm) ? 20 : 0);
       if (score && (!res.has(it) || res.get(it) < score)) res.set(it, score);

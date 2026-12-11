@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { shown } from '../core/names.js';
 
 // Piles from data/structure/piles.json: cylinders from head level down to head − L.
 export function buildPiles(ctx) {
@@ -46,9 +47,9 @@ export function buildPiles(ctx) {
         ['עומס תכנוני', `${p.designLoad_t} טון`],
         ['עומס מותר (דוח קרקע 6.4)', x ? `${x.allowed} טון · ניצול ${util.toFixed(0)}%` : '—'],
         ['הצלבה מול טבלת הכלונסאות', x ? (x.match ? '✔ תואם' : '✘ לא תואם') : 'לא בטבלה'],
-        ['מה יושב על הראש', !bg ? '—' : bg.status === 'nothing' ? 'אין אלמנט בנתונים' : bg.above.map(a => `${a.id} (תחתית ${coords.fmtH(coords.H0 + a.bottomRel)})`).join(', ') + (gap ? ` · ✘ פער ${Math.round(bg.gap_m * 100)} ס"מ` : ' · ✔')],
+        ['מה יושב על הראש', !bg ? '—' : bg.status === 'nothing' ? 'אין אלמנט בנתונים' : bg.above.map(a => `${shown(data, a.id)} (תחתית ${coords.fmtH(coords.H0 + a.bottomRel)})`).join(', ') + (gap ? ` · ✘ פער ${Math.round(bg.gap_m * 100)} ס"מ` : ' · ✔')],
       ],
-      note: gap ? `שום דבר לא יושב על ראש הכלונס: ראש ${coords.fmtH(headAbs)} (K-400 + טבלת הכלונסאות), תחתית ${bg.above.map(a => a.id).join(', ')} ${coords.fmtH(coords.H0 + Math.min(...bg.above.map(a => a.bottomRel)))} – פער ${Math.round(bg.gap_m * 100)} ס"מ בלי אלמנט בגיליונות. לבירור מול הקונסטרוקטור (open-issues #PB1)` : p.overAllowed ? `מבוצע כמו בתוכנית K-400 (N=${p.designLoad_t} ט'). עומס תכנוני מעל המותר בדוח הקרקע (${x?.allowed} ט') – לבדיקה מול הקונסטרוקטור (open-issues #17)` : p.tipNote,
+      note: gap ? `שום דבר לא יושב על ראש הכלונס: ראש ${coords.fmtH(headAbs)} (K-400 + טבלת הכלונסאות), תחתית ${bg.above.map(a => shown(data, a.id)).join(', ')} ${coords.fmtH(coords.H0 + Math.min(...bg.above.map(a => a.bottomRel)))} – פער ${Math.round(bg.gap_m * 100)} ס"מ בלי אלמנט בגיליונות. לבירור מול הקונסטרוקטור (open-issues #PB1)` : p.overAllowed ? `מבוצע כמו בתוכנית K-400 (N=${p.designLoad_t} ט'). עומס תכנוני מעל המותר בדוח הקרקע (${x?.allowed} ט') – לבדיקה מול הקונסטרוקטור (open-issues #17)` : p.tipNote,
       source: p.source,
     });
     scene.add(g);

@@ -1,3 +1,4 @@
+import { shown } from '../core/names.js';
 // Live checks of the proposal routes (stage 3): clash with columns / beams / concrete (by plan footprint AND level),
 // wall crossing not square to the wall, drainage slope (against the run's design slope / a set minimum, reverse fall),
 // open ends and consumption points without a water connection. Obstacles come from the structure JSON only
@@ -16,7 +17,7 @@ function segX(a, b, c, d) {   // intersection parameter t on a→b with c→d, o
 export function buildObstacles(D, fr) {
   const L = (P) => P.map(([E, N]) => fr.toLocal(E, N)), out = [];
   const beamPoly = (b, w) => { const [[e1, n1], [e2, n2]] = b.axisITM, l = Math.hypot(e2 - e1, n2 - n1); if (!l) return null; const ux = (e2 - e1) / l, uy = (n2 - n1) / l, h = w / 2; return [[e1 - uy * h, n1 + ux * h], [e2 - uy * h, n2 + ux * h], [e2 + uy * h, n2 - ux * h], [e1 + uy * h, n1 - ux * h]]; };
-  const add = (cat, label, r, polyITM, src) => { if (!polyITM || polyITM.length < 3 || r.bottomRel == null || r.topRel == null) return; const poly = L(polyITM); out.push({ cat, label, id: r.id, poly, holes: (r.holesITM || []).map(L), bb: bbox(poly), lo: r.bottomRel, hi: r.topRel, status: r.status, source: src }); };
+  const add = (cat, label, r, polyITM, src) => { if (!polyITM || polyITM.length < 3 || r.bottomRel == null || r.topRel == null) return; const poly = L(polyITM); out.push({ cat, label, id: r.id, nm: shown(D, r.id), poly, holes: (r.holesITM || []).map(L), bb: bbox(poly), lo: r.bottomRel, hi: r.topRel, status: r.status, source: src }); };
   for (const [F, name] of [[D.floorGround, 'floor-ground'], [D.floorFirst, 'floor-first'], [D.floorRoof, 'floor-roof']]) {
     for (const c of F.columns) add('column', 'עמוד', c, c.footprintITM, `data/structure/${name}.json`);
     for (const w of F.walls) add('wall', 'קיר בטון', w, w.footprintITM, `data/structure/${name}.json`);
@@ -61,8 +62,8 @@ export function checkRun(run, ctx) {
       if (o.cat === 'wall' && !vertical) continue;               // horizontal through a concrete wall = a sleeve: angle check below
       const key = o.cat + o.id + o.lo + o.hi + (vertical ? 'v' : 'h'); if (seen.has(key)) continue; seen.add(key);   // a beam split in pieces: one finding
       push('error', o.cat === 'beam' ? 'clashBeam' : o.cat === 'column' ? 'clashColumn' : 'inConcrete',
-        o.cat === 'beam' ? `חוצה קורה ${o.id} (${fmt(o.lo)}…${fmt(o.hi)}) במפלס ${fmt(hit.z)}` :
-        o.cat === 'column' ? `חוצה עמוד ${o.id} במפלס ${fmt(hit.z)}` : `${vertical ? 'קטע אנכי' : 'קטע'} בתוך ${o.label} ${o.id}`, [hit.x, hit.y], o);
+        o.cat === 'beam' ? `חוצה קורה ${o.nm} (${fmt(o.lo)}…${fmt(o.hi)}) במפלס ${fmt(hit.z)}` :
+        o.cat === 'column' ? `חוצה עמוד ${o.nm} במפלס ${fmt(hit.z)}` : `${vertical ? 'קטע אנכי' : 'קטע'} בתוך ${o.label} ${o.nm}`, [hit.x, hit.y], o);
     }
   }
   // 1b. English courtyard: any piece of the run inside the courtyard footprint, whatever its level
@@ -87,7 +88,7 @@ export function checkRun(run, ctx) {
         if (z != null && (z + R <= o.lo || z - R >= o.hi)) continue;
         const ang = Math.abs(Math.atan2((b.xy[0] - a.xy[0]) * (d[1] - c[1]) - (b.xy[1] - a.xy[1]) * (d[0] - c[0]), (b.xy[0] - a.xy[0]) * (d[0] - c[0]) + (b.xy[1] - a.xy[1]) * (d[1] - c[1]))) * 180 / Math.PI;
         const off = Math.abs(90 - Math.min(ang, 180 - ang));
-        const key = 'ang' + o.id + i; if (off > C.wallPerpTol_deg && !seen.has(key)) { seen.add(key); push('warn', 'wallAngle', `חוצה ${o.label} ${o.id} בזווית ${(90 - off).toFixed(1)}° (לא בניצב)`, [a.xy[0] + (b.xy[0] - a.xy[0]) * X.t, a.xy[1] + (b.xy[1] - a.xy[1]) * X.t], o); }
+        const key = 'ang' + o.id + i; if (off > C.wallPerpTol_deg && !seen.has(key)) { seen.add(key); push('warn', 'wallAngle', `חוצה ${o.label} ${o.nm} בזווית ${(90 - off).toFixed(1)}° (לא בניצב)`, [a.xy[0] + (b.xy[0] - a.xy[0]) * X.t, a.xy[1] + (b.xy[1] - a.xy[1]) * X.t], o); }
       }
     }
   }

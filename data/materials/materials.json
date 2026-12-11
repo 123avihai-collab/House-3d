@@ -70,6 +70,22 @@
       "roughness": 0.95,
       "envMapIntensity": 0.8
     },
+    "concreteWall": {
+      "_doc": "קירות ועמודי בטון – גוון הבטון הרגיל של המודל (אביחי 11.12.2026: לא לשנות את צבע הקירות, העמודים והקורות). ההפרדה בין קיר לקורה – בקו מתאר כהה (display.json framing.elementEdgeColor)",
+      "texture": "assets/textures/concrete_floor_01",
+      "size_m": 2.0,
+      "tint": "#a7adb2",
+      "roughness": 0.95,
+      "envMapIntensity": 0.8
+    },
+    "concreteBeam": {
+      "_doc": "קורות בטון – גוון הבטון הרגיל של המודל (אביחי 11.12.2026)",
+      "texture": "assets/textures/concrete_floor_01",
+      "size_m": 2.0,
+      "tint": "#a7adb2",
+      "roughness": 0.95,
+      "envMapIntensity": 0.8
+    },
     "soilPit": {
       "texture": "assets/textures/dry_ground_01",
       "size_m": 4.0,
@@ -81,6 +97,14 @@
       "texture": "assets/textures/concrete_floor_01",
       "size_m": 2.0,
       "tint": "#e8a46a",
+      "roughness": 0.95,
+      "envMapIntensity": 0.8
+    },
+    "concreteSlab": {
+      "_doc": "רצפות ותקרות יצוקות – אותו צבע ואותו גוון כמו הבטון של הקירות, העמודים והקורות (#a7adb2), רק אפור בהיר יותר, כדי להבדיל ביניהם (בקשת אביחי 11.12.2026)",
+      "texture": "assets/textures/concrete_floor_01",
+      "size_m": 2.0,
+      "tint": "#d9dcde",
       "roughness": 0.95,
       "envMapIntensity": 0.8
     },

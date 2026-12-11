@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { idOf } from '../core/names.js';
 
 // Edit mode – correction notes for Claude (model fixes only; questions for the architect / engineer stay in "הערות").
 // Click an element: it is highlighted and a note is written with what to fix. Notes are kept in the artifact's database
@@ -62,7 +63,7 @@ export class FixTool {
     const P = this.app.coords.fromLocal(hit.point);
     const step = this.app.data.tags.sequence[this.app.store.get().stageIndex];
     const ctx = {
-      elementId: m.id || (String(m.name || '').match(ID_RE) || [''])[0], elementName: m.name || 'רכיב',
+      elementId: m.id ? idOf(m) : (String(m.name || '').match(ID_RE) || [''])[0], elementName: m.name || 'רכיב',
       layer: t.layer || '', floor: t.floor || '', stage: t.stage || '', system: t.system || '', status: m.status || '',
       source: m.source || '', E: +P.E.toFixed(3), N: +P.N.toFixed(3), H: +P.H.toFixed(3), step: step?.label || '',
     };

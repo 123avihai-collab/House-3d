@@ -35,6 +35,7 @@
   "floorRoof": "data/structure/floor-roof.json",
   "stairs": "data/structure/stairs.json",
   "perimeter": "data/structure/perimeter.json",
+  "ourNames": "data/structure/our-names.json",
   "openings": "data/architecture/openings.json",
   "mamad": "data/architecture/mamad.json",
   "envLots": "data/environment/lots.json",

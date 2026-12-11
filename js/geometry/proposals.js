@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { shown } from '../core/names.js';
 
 // Owner-change proposals that cancel a wall (data/changes/owner-changes.json "cancelsWall"; the wall is flagged cancelledBy
 // in floor-*.json by tools/extract_floor.py). The wall itself stays in floors.js as the "original" variant (as in the
@@ -30,7 +31,7 @@ export function buildWallProposals(ctx) {
       const g = new THREE.Group(); g.add(prism(w.footprintITM, w.bottomRel, w.topRel, ghostM));
       g.add(label(`${c.id} · ${c.removedLabel}`, cE, cN, H(w.topRel) + D.labelLift_m, 'lbl removed'));
       registry.add(g, { floor, system: 'structure', stage: 'walls', layer: 'ownerChanges', ...(w.bottomRel < 6 ? { step: 'firstWalls' } : {}) }, {
-        id: `${c.id}-wall`, name: `מבוטל (${c.id}): ${w.displayName || w.id}`, status: 'provisional', variant: { change: c.id, show: 'changed' },
+        id: `${c.id}-wall`, name: `מבוטל (${c.id}): ${w.tag ? 'קיר ' + w.tag : w.displayName || shown(data, w.id)}`, status: 'provisional', variant: { change: c.id, show: 'changed' },
         rows: [['תחתית / ראש (לפי התוכניות)', `${coords.fmtH(H(w.bottomRel))} / ${coords.fmtH(H(w.topRel))}`], ['סטטוס', 'ממתין לאישור קונסטרוקטור']],
         note: c.description, source: c.source,
       });
@@ -57,7 +58,7 @@ export function buildWallProposals(ctx) {
         qg.add(label(`? ${rb.id}: הקצה נשען על הקיר המבוטל – מה התמיכה? (שאלה לקונסטרוקטור)`, E, N, H(rb.topRel) + D.labelLift_m, 'lbl removed-q'));
         registry.add(qg, { floor: 'roof', system: 'structure', stage: 'ceiling', layer: 'ownerChanges', step: 'roofWalls' }, {
           id: `${c.id}-${rb.id}`, name: `שאלה (${c.id}): תמיכת הקצה של ${rb.id}`, status: 'provisional', variant: { change: c.id, show: 'changed' },
-          rows: [['קורה', `${rb.id} (O.K ${coords.fmtH(H(rb.topRel))})`], ['נשענה על', `${w.displayName || w.id} – מבוטל בהצעה`]],
+          rows: [['קורה', `${rb.id} (O.K ${coords.fmtH(H(rb.topRel))})`], ['נשענה על', `${w.tag ? 'קיר ' + w.tag : w.displayName || shown(data, w.id)} – מבוטל בהצעה`]],
           note: `בהצעה ${c.id} הקיר מבוטל ו-${rb.id} נשארת בלי תמיכה בקצה הזה. נדרשת החלטת קונסטרוקטור (זיז נוסף בגג / עמוד / שינוי הקורה).`, source: c.source,
         });
         scene.add(qg); n++;

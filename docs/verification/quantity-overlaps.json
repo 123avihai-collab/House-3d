@@ -571,7 +571,7 @@
    "alreadyHandledInModelStats": true
   },
   {
-   "owner": "K-31 · קיר-קורה 60 · פינת הפרגולה, בין B-28 ל-B-30 [roof:RW21]",
+   "owner": "K-31 · קיר 60 · פינת הפרגולה, בין B-28 ל-B-30 [roof:RW21]",
    "other": "B-4 [roof:B-4]",
    "kinds": [
     "wall",
@@ -1286,7 +1286,7 @@
    "alreadyHandledInModelStats": false
   },
   {
-   "owner": "K-31 · קיר-קורה 60 · פינת הפרגולה, בין B-28 ל-B-30 [roof:RW21]",
+   "owner": "K-31 · קיר 60 · פינת הפרגולה, בין B-28 ל-B-30 [roof:RW21]",
    "other": "B-30 [ground:B-30]",
    "kinds": [
     "wall",

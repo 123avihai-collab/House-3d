@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 12,
+ "model": 13,
  "date": "12.12.2026",
- "time": "00:34",
- "note": "מודל 12: מעקות הגג בטורקיז (להבדיל מהקורות הכחולות), הקיר-קורה בפינת הפרגולה בכחול של הקורות",
+ "time": "00:37",
+ "note": "מודל 13: הקיר בפינת הפרגולה חזר לצבע קיר בטון ובשם קיר 60 (לא קורה), המעקות נשארו בטורקיז",
  "history": [
+  {
+   "model": 13,
+   "date": "12.12.2026",
+   "time": "00:37",
+   "note": "מודל 13: הקיר בפינת הפרגולה חזר לצבע קיר בטון ובשם קיר 60 (לא קורה), המעקות נשארו בטורקיז"
+  },
   {
    "model": 12,
    "date": "12.12.2026",

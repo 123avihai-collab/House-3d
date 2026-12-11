@@ -143,7 +143,7 @@ export function buildFloorSkeleton(ctx, F) {
     for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
     for (const f of w.raisedITM || []) pieces.push([f.ringITM, f.holesITM, f.bottomRel, f.topRel]);   // part with no beam above: up to the slab (ק17)
     for (const [r, h, b, t] of pieces) {
-      const m = prism(r, h, H(b), H(t), w.displayKind === 'parapet' ? concParapet : w.displayKind === 'wallBeam' ? concBeam : concWall); g.add(m);   // display colour only: roof parapets teal, the pergola wall-beam beam blue (Avihai 11.12.2026)
+      const m = prism(r, h, H(b), H(t), w.displayKind === 'parapet' ? concParapet : concWall); g.add(m);   // display colour only: roof parapets teal (Avihai 11.12.2026)
       if (cancelledBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
     }
     if (w.tag) g.add(label(w.tag, w.footprintITM, H(w.topRel) + D.labelLift_m));

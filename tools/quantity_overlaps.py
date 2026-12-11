@@ -44,20 +44,37 @@ def main():
     total = {}
     for e in E:
         e['v'] = e['g'].area * (e['t'] - e['b']); total[e['kind']] = total.get(e['kind'], 0) + e['v']
-    pairs, byKind, minus = [], {}, {k: 0.0 for k in RANK}
-    for a, b in itertools.combinations(E, 2):
-        dz = min(a['t'], b['t']) - max(a['b'], b['b'])
-        if dz <= 0.005: continue
-        ar = a['g'].intersection(b['g']).area
-        if ar < 0.002: continue
-        v = ar * dz
-        if v < 0.0005: continue
-        owner, other = (a, b) if RANK[a['kind']] <= RANK[b['kind']] else (b, a)
+    # Each element loses the space it shares with every element ranked above it, counted once: where three elements meet
+    # (a beam end inside both a slab and a wall), that space is taken once, by the highest-ranked owner.
+    # Same kind (beam/beam, slab/slab): the one listed first owns it.
+    order = {id(e): i for i, e in enumerate(E)}
+    above = lambda a, b: (RANK[a['kind']], order[id(a)]) < (RANK[b['kind']], order[id(b)])
+    pairAcc, byKind, minus = {}, {}, {k: 0.0 for k in RANK}
+    for e in E:
+        hs = [h for h in E if h is not e and above(h, e) and min(h['t'], e['t']) - max(h['b'], e['b']) > 0.005 and h['g'].intersects(e['g'])]
+        if not hs: continue
+        hs.sort(key=lambda h: (RANK[h['kind']], order[id(h)]))
+        zs = sorted({e['b'], e['t']} | {z for h in hs for z in (h['b'], h['t']) if e['b'] < z < e['t']})
+        for z0, z1 in zip(zs, zs[1:]):
+            rest = e['g']
+            for h in hs:
+                if h['b'] >= z1 - 1e-9 or h['t'] <= z0 + 1e-9: continue
+                cut = rest.intersection(h['g'])
+                if cut.area < 1e-6: continue
+                rest = rest.difference(h['g'])
+                k = (id(h), id(e)); pairAcc[k] = pairAcc.get(k, 0) + cut.area * (z1 - z0)
+                pairAcc.setdefault(('a', k), 0); pairAcc[('a', k)] = max(pairAcc[('a', k)], cut.area)
+                if rest.is_empty: break
+    byId = {id(e): e for e in E}
+    pairs = []
+    for k, v in pairAcc.items():
+        if k[0] == 'a' or v < 0.0005: continue
+        owner, other = byId[k[0]], byId[k[1]]
         handled = owner['kind'] == 'slab' and other['kind'] == 'beam' and other['ceil'] is not None
         pairs.append(dict(owner=f"{owner['label']} [{owner['id']}]", other=f"{other['label']} [{other['id']}]", kinds=[owner['kind'], other['kind']],
-                          area_m2=round(ar, 3), height_m=round(dz, 3), volume_m3=round(v, 3), alreadyHandledInModelStats=handled))
-        k = f"{KIND_HE[owner['kind']]} / {KIND_HE[other['kind']]}"
-        byKind[k] = round(byKind.get(k, 0) + v, 3)
+                          area_m2=round(pairAcc[('a', k)], 3), volume_m3=round(v, 3), alreadyHandledInModelStats=handled))
+        kk = f"{KIND_HE[owner['kind']]} / {KIND_HE[other['kind']]}"
+        byKind[kk] = round(byKind.get(kk, 0) + v, 3)
         minus[other['kind']] += v
     pairs.sort(key=lambda p: -p['volume_m3'])
     out = dict(_doc=__doc__.strip().split('\n')[0], rule='רצפה > עמוד > קיר > קורה > ראש כלונס: הנפח המשותף נספר פעם אחת, אצל הראשון ברשימה',

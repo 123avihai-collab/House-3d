@@ -1,11 +1,12 @@
 {
  "_doc": "Concrete counted twice: every pair of cast elements whose volumes overlap, as the quantities count them.",
- "rule": "רצפה > עמוד > קיר > קורה > ראש כלונס: הנפח המשותף נספר פעם אחת, אצל הראשון ברשימה",
+ "rule": "רצפה > עמוד > קיר > קורה > ראש כלונס משותף > כלונס: הנפח המשותף נספר פעם אחת, אצל הראשון ברשימה",
  "before": {
   "קירות": 107.13,
   "עמודים": 5.99,
   "רצפות ותקרות": 182.29,
   "קורות": 47.43,
+  "כלונסאות": 122.37,
   "ראשי כלונסאות": 1.25
  },
  "after": {
@@ -13,9 +14,10 @@
   "עמודים": 5.96,
   "רצפות ותקרות": 182.28,
   "קורות": 33.66,
+  "כלונסאות": 122.27,
   "ראשי כלונסאות": 0.45
  },
- "doubleCounted_m3": 18.15,
+ "doubleCounted_m3": 18.24,
  "byKindPair": {
   "רצפות ותקרות / קירות": 3.549,
   "רצפות ותקרות / עמודים": 0.026,
@@ -24,6 +26,7 @@
   "קירות / קורות": 1.189,
   "עמודים / קורות": 0.079,
   "קורות / קורות": 1.127,
+  "קורות / כלונסאות": 0.095,
   "קורות / ראשי כלונסאות": 0.273,
   "רצפות ותקרות / ראשי כלונסאות": 0.52
  },
@@ -1041,6 +1044,17 @@
    "alreadyHandledInModelStats": false
   },
   {
+   "owner": "B-51 [found:B-51]",
+   "other": "111 [found:111]",
+   "kinds": [
+    "beam",
+    "pile"
+   ],
+   "area_m2": 0.128,
+   "volume_m3": 0.035,
+   "alreadyHandledInModelStats": false
+  },
+  {
    "owner": "K-41 · מעקה 21 · ממזרח לחלל ומדרגות [roof:RW19]",
    "other": "B-5 [roof:B-5]",
    "kinds": [
@@ -1147,6 +1161,17 @@
     "wall"
    ],
    "area_m2": 0.099,
+   "volume_m3": 0.025,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-52 [found:B-52]",
+   "other": "108 [found:108]",
+   "kinds": [
+    "beam",
+    "pile"
+   ],
+   "area_m2": 0.094,
    "volume_m3": 0.025,
    "alreadyHandledInModelStats": false
   },
@@ -1349,6 +1374,17 @@
    "alreadyHandledInModelStats": false
   },
   {
+   "owner": "B-53 [found:B-53]",
+   "other": "8 [found:8]",
+   "kinds": [
+    "beam",
+    "pile"
+   ],
+   "area_m2": 0.172,
+   "volume_m3": 0.012,
+   "alreadyHandledInModelStats": false
+  },
+  {
    "owner": "K-21 · רצפה 25 · הבית [ground:GS1]",
    "other": "C10 [ground:C10]",
    "kinds": [
@@ -1378,6 +1414,28 @@
     "beam"
    ],
    "area_m2": 0.02,
+   "volume_m3": 0.011,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-53 [found:B-53]",
+   "other": "7 [found:7]",
+   "kinds": [
+    "beam",
+    "pile"
+   ],
+   "area_m2": 0.039,
+   "volume_m3": 0.011,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-55 [found:B-55]",
+   "other": "7 [found:7]",
+   "kinds": [
+    "beam",
+    "pile"
+   ],
+   "area_m2": 0.043,
    "volume_m3": 0.011,
    "alreadyHandledInModelStats": false
   },
@@ -1532,6 +1590,17 @@
     "beam"
    ],
    "area_m2": 0.003,
+   "volume_m3": 0.001,
+   "alreadyHandledInModelStats": false
+  },
+  {
+   "owner": "B-60 [found:B-60]",
+   "other": "111 [found:111]",
+   "kinds": [
+    "beam",
+    "pile"
+   ],
+   "area_m2": 0.002,
    "volume_m3": 0.001,
    "alreadyHandledInModelStats": false
   }

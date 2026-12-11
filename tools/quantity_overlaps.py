@@ -16,8 +16,8 @@ from shapely.geometry import Polygon, LineString
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 P = lambda r, h=None: Polygon(r, h or []).buffer(0)
-RANK = {'slab': 0, 'column': 1, 'wall': 2, 'beam': 3, 'cap': 4}   # same order as the constructor dashboard (js/plans)
-KIND_HE = {'slab': 'רצפות ותקרות', 'column': 'עמודים', 'beam': 'קורות', 'wall': 'קירות', 'cap': 'ראשי כלונסאות'}
+RANK = {'slab': 0, 'column': 1, 'wall': 2, 'beam': 3, 'cap': 4, 'pile': 5}   # same order as the constructor dashboard (js/plans)
+KIND_HE = {'slab': 'רצפות ותקרות', 'column': 'עמודים', 'beam': 'קורות', 'wall': 'קירות', 'cap': 'ראשי כלונסאות', 'pile': 'כלונסאות'}
 
 
 def main():
@@ -39,6 +39,9 @@ def main():
         if b.get('axisITM'): add(f'found:{b["id"]}', 'beam', LineString(b['axisITM']).buffer(b['width_m'] / 2, cap_style=2), b['bottomRel'], b['topRel'], label=b['id'])
     for w in fr['basementWalls']: add(f'basement:{w["id"]}', 'wall', P(w['footprintITM'], w.get('holesITM')), w['bottomRel'], w['topRel'], label=w['id'])
     for s in fr['slabs']: add(f'basement:{s["id"]}', 'slab', P(s['outlineITM'], s.get('holesITM')), s['top'] - s['thickness_m'], s['top'])
+    from shapely.geometry import Point
+    for c in J('data/plans/k400.json')['piles']:
+        add(f'found:{c["id"]}', 'pile', Point(c['E'], c['N']).buffer(c['diameter_m'] / 2, 64), c['tipRel'], c['headRel'], label=c['id'])
     for c in fr['pileCaps']: add(f'found:{c["id"]}', 'cap', P(c['ringITM']), c['bottomRel'], c['topRel'], label=c['id'])
 
     total = {}
@@ -77,7 +80,7 @@ def main():
         byKind[kk] = round(byKind.get(kk, 0) + v, 3)
         minus[other['kind']] += v
     pairs.sort(key=lambda p: -p['volume_m3'])
-    out = dict(_doc=__doc__.strip().split('\n')[0], rule='רצפה > עמוד > קיר > קורה > ראש כלונס: הנפח המשותף נספר פעם אחת, אצל הראשון ברשימה',
+    out = dict(_doc=__doc__.strip().split('\n')[0], rule='רצפה > עמוד > קיר > קורה > ראש כלונס משותף > כלונס: הנפח המשותף נספר פעם אחת, אצל הראשון ברשימה',
                before={KIND_HE[k]: round(v, 2) for k, v in total.items()}, after={KIND_HE[k]: round(total[k] - minus[k], 2) for k in total},
                doubleCounted_m3=round(sum(minus.values()), 2), byKindPair=byKind, pairs=pairs)
     json.dump(out, open(os.path.join(ROOT, 'docs/verification/quantity-overlaps.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

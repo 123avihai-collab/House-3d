@@ -49,7 +49,7 @@ export class Viewer {
     this.controls = new OrbitControls(this.camera, r.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
-    this.controls.maxPolarAngle = Math.PI * 0.495;
+    this.controls.maxPolarAngle = THREE.MathUtils.degToRad(c.maxPolarAngle_deg ?? 89.1);   // display.json: 179 = the camera can go below ground (Avihai 11.12.2026)
     this.controls.target.set(0, 0, 0);
     this.controls.addEventListener('change', () => this.invalidate());
 

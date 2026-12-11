@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 2,
- "date": "07.12.2026",
- "time": "19:25",
- "note": "ח4 – תוכנית חשמל: נקודות לכל חדר, צנרת, קרניז LED",
+ "model": 3,
+ "date": "11.12.2026",
+ "time": "23:09",
+ "note": "מצלמה: אפשר לרדת מתחת לקרקע ולהסתכל על הבית מלמטה",
  "history": [
+  {
+   "model": 3,
+   "date": "11.12.2026",
+   "time": "23:09",
+   "note": "מצלמה: אפשר לרדת מתחת לקרקע ולהסתכל על הבית מלמטה"
+  },
   {
    "model": 2,
    "date": "07.12.2026",

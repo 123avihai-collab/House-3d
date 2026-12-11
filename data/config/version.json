@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 14,
+ "model": 15,
  "date": "12.12.2026",
- "time": "00:38",
- "note": "מודל 14: הקיר בפינת הפרגולה באדום בוהק ואטום – השינוי שלך מ-7.11 בהמתנה לקונסטרוקטור",
+ "time": "00:43",
+ "note": "בדיקת מודל מלאה: סימוני בדיקה באדום (G15, F10, U01, U06, U07, B-8, B-40)",
  "history": [
+  {
+   "model": 15,
+   "date": "12.12.2026",
+   "time": "00:43",
+   "note": "בדיקת מודל מלאה: סימוני בדיקה באדום (G15, F10, U01, U06, U07, B-8, B-40)"
+  },
   {
    "model": 14,
    "date": "12.12.2026",

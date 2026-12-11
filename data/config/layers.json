@@ -401,6 +401,11 @@
      "id": "ownerChanges",
      "label": "שינויים של אביחי (סימון אזור)",
      "visible": true
+    },
+    {
+     "id": "attentionMarks",
+     "label": "סימוני בדיקה באדום (סתירות בין גיליונות)",
+     "visible": true
     }
    ]
   },

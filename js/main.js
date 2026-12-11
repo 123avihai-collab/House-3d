@@ -23,6 +23,7 @@ import { buildWallProposals } from './geometry/proposals.js';
 import { buildProps } from './geometry/props.js';
 import { buildBlocks } from './geometry/blocks.js';
 import { buildOwnerElements } from './geometry/ownerElements.js';
+import { buildAttention } from './geometry/attention.js';
 import { buildPlumbing } from '../src/plumbing/index.js';
 import { buildElectrical } from '../src/electrical/index.js';
 import { buildFinishes } from '../src/finishes/index.js';
@@ -69,6 +70,7 @@ async function main() {
     perimeter: tm('perimeter', () => buildPerimeter(ctx)), mamadFrames: tm('mamadFrames', () => buildMamadFrames(ctx)), mamad: tm('mamad', () => buildMamad(ctx)), starters: tm('starters', () => buildStarters(ctx)),
     proposals: tm('proposals', () => buildWallProposals(ctx)), props: tm('props', () => buildProps(ctx)), blocks: tm('blocks', () => buildBlocks(ctx)) };   // windows / doors: on hold (Avihai 07.11 – skeleton first) – only the mamad frames, cast with the walls (ק15); data in data/architecture/openings.json, module js/geometry/openings.js
   buildOwnerChangeZones(ctx);
+  buildAttention(ctx);   // red marks where two sheets disagree (Avihai 11.12.2026)
   buildOwnerElements(ctx);   // OC-12 / OC-13 – elements from the architectural plans, red, for Avihai's check
   const plumbing = tm('plumbing', () => buildPlumbing(ctx));   // plumbing layer (separate module, src/plumbing)
   const electrical = tm('electrical', () => buildElectrical(ctx));

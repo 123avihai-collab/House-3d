@@ -1,0 +1,215 @@
+{
+ "_doc": "Attention marks (Avihai 11.12.2026, end of the call: \"bright solid red for anything needing attention\"): the volumes where\nthe model, built from the sheets, shows a conflict between two sources (architect opening vs structural beam, a beam longer in\none K sheet than the other). Each mark = the conflicting volume (plan ring × levels), solid red in the model, with the question.\nNothing in the model is moved – the marks sit over the elements as drawn. Writes data/verification/attention-marks.json.",
+ "marks": [
+  {
+   "id": "A-G15",
+   "title": "G15 מול קורה B-23",
+   "floor": "ground",
+   "step": "groundCeiling",
+   "whom": "אדריכל + קונסטרוקטור",
+   "what": "חלון המדרגות G15 (תוכנית ההיתר: ראש +3.65) נכנס 20 ס\"מ לקורה B-23 (K-31: 30/60, תחתית +3.45). כמו G20 מול B-27 (OC-4).",
+   "ask": "להנמיך את ראש G15 ל-+3.45 או פחות (כולל ארגז התריס), או לשנות את B-23?",
+   "ringITM": [
+    [
+     179595.976,
+     576234.66
+    ],
+    [
+     179596.088,
+     576234.938
+    ],
+    [
+     179597.303,
+     576234.447
+    ],
+    [
+     179597.19,
+     576234.169
+    ]
+   ],
+   "bottomRel": 3.45,
+   "topRel": 3.65,
+   "source": "sources/architecture (openings.json G15: sources/permit/permit-sheet1-gramushka.dwg: חזית דרומית, חתך ב-ב (מזהה 1071027)); קורה B-23: K-21/K-31"
+  },
+  {
+   "id": "A-F10",
+   "title": "F10 מול קורה B-28",
+   "floor": "first",
+   "step": "groundCeiling",
+   "whom": "אדריכל + קונסטרוקטור",
+   "what": "הוויטרינה F10 בחלל העולה (תוכנית ההיתר: אדן +3.85) יושבת על קו B-28 (K-31: 30/60, ראש +4.05) – הקורה בולטת 20 ס\"מ מעל האדן לכל רוחב הוויטרינה (5.00 מ').",
+   "ask": "סף של 20 ס\"מ בוויטרינה, או להוריד את ראש B-28 לגובה הרצפה?",
+   "ringITM": [
+    [
+     179601.434,
+     576244.263
+    ],
+    [
+     179601.546,
+     576244.542
+    ],
+    [
+     179606.182,
+     576242.67
+    ],
+    [
+     179606.07,
+     576242.392
+    ]
+   ],
+   "bottomRel": 3.85,
+   "topRel": 4.05,
+   "source": "sources/architecture (openings.json F10: sources/permit/permit-sheet1-gramushka.dwg: חזית צפונית, חתך א-א (מזהה 943972)); קורה B-28: K-21/K-31"
+  },
+  {
+   "id": "A-U01",
+   "title": "U01 מול קורת יסוד B-43",
+   "floor": "unit",
+   "step": "groundSlab",
+   "whom": "אדריכל + קונסטרוקטור",
+   "what": "פתח ההזזה U01 במרתף (תוכנית ההיתר: ראש -0.46) נכנס 19 ס\"מ לקורת היסוד B-43 (K-21: 20/50, תחתית -0.65).",
+   "ask": "להנמיך את ראש U01 עד ‎-0.65 או לשנות את B-43?",
+   "ringITM": [
+    [
+     179588.803,
+     576239.572
+    ],
+    [
+     179589.568,
+     576241.465
+    ],
+    [
+     179589.753,
+     576241.39
+    ],
+    [
+     179588.989,
+     576239.498
+    ]
+   ],
+   "bottomRel": -0.65,
+   "topRel": -0.46,
+   "source": "sources/architecture (openings.json U01: sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית, חתך ב-ב (מזהה 929916)); קורת יסוד B-43: K-21/K-31"
+  },
+  {
+   "id": "A-U06",
+   "title": "U06 מול קורת יסוד B-43",
+   "floor": "unit",
+   "step": "groundSlab",
+   "whom": "אדריכל + קונסטרוקטור",
+   "what": "הדלת U06 במרתף (96/210, ראש -0.50) נכנסת 15 ס\"מ לקורת היסוד B-43 (תחתית -0.65).",
+   "ask": "דלת נמוכה יותר (195) או שינוי B-43?",
+   "ringITM": [
+    [
+     179590.017,
+     576242.578
+    ],
+    [
+     179590.202,
+     576242.503
+    ],
+    [
+     179589.843,
+     576241.613
+    ],
+    [
+     179589.657,
+     576241.688
+    ]
+   ],
+   "bottomRel": -0.65,
+   "topRel": -0.5,
+   "source": "sources/architecture (openings.json U06: שם המשפחה \"96_210\" (רוחב_גובה)); קורת יסוד B-43: K-21/K-31"
+  },
+  {
+   "id": "A-U07",
+   "title": "U07 מול הקורה מתחת לקיר הממ\"ד (שם שלנו)",
+   "floor": "unit",
+   "step": "groundSlab",
+   "whom": "אדריכל + קונסטרוקטור",
+   "what": "פתח ההזזה U07 במרתף (ראש -0.50) נכנס 30 ס\"מ לקורה מתחת לקיר הממ\"ד (בלי מספר בגיליון) (K-21: 30/60, תחתית -0.80).",
+   "ask": "להנמיך את ראש U07 עד ‎-0.80 או לשנות את הקורה?",
+   "ringITM": [
+    [
+     179591.496,
+     576244.494
+    ],
+    [
+     179591.774,
+     576244.382
+    ],
+    [
+     179591.369,
+     576243.379
+    ],
+    [
+     179591.091,
+     576243.492
+    ]
+   ],
+   "bottomRel": -0.8,
+   "topRel": -0.5,
+   "source": "sources/architecture (openings.json U07: sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית (מזהה 1082385)); הקורה מתחת לקיר הממ\"ד (שם שלנו): K-21/K-31"
+  },
+  {
+   "id": "A-B8",
+   "title": "B-8: אורך 3.27 או 6.15 מ'",
+   "floor": "roof",
+   "step": "roofWalls",
+   "whom": "קונסטרוקטור",
+   "what": "ב-K-41 רשום ליד B-8 (22/135) אורך 327 ס\"מ מ-B-1 עד מתחת ל-W6. ב-K-42 הקורה משורטטת באורך כ-6.15 מ' עם מוט L=460. המודל לפי K-42; האדום = החלק שמעבר ל-3.27 מ'.",
+   "ask": "מה האורך של B-8 – 3.27 מ' (K-41) או כ-6.15 מ' (K-42)?",
+   "ringITM": [
+    [
+     179591.049,
+     576242.795
+    ],
+    [
+     179590.845,
+     576242.877
+    ],
+    [
+     179591.922,
+     576245.544
+    ],
+    [
+     179592.126,
+     576245.462
+    ]
+   ],
+   "bottomRel": 6.65,
+   "topRel": 8.0,
+   "source": "sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf מידה 327; sources/structure/K-42-קומה גג - פריסת ברזל קורות.pdf B-8"
+  },
+  {
+   "id": "A-B40",
+   "title": "B-40: זיז 1.22 מ' בלי תמיכה",
+   "floor": "ground",
+   "step": "underSlab",
+   "whom": "קונסטרוקטור",
+   "what": "ב-K-21 B-40 (25/60, ראש -0.15) ממשיכה 1.22 מ' צפונה אחרי B-39 עד שפת הרצפה. אין מתחתיה כלונס או קורה בקטע הזה.",
+   "ask": "זה זיז של קורת יסוד שנושא את פינת הרצפה, או שחסר כלונס / קורה?",
+   "ringITM": [
+    [
+     179593.012,
+     576251.656
+    ],
+    [
+     179592.78,
+     576251.75
+    ],
+    [
+     179593.237,
+     576252.881
+    ],
+    [
+     179593.469,
+     576252.787
+    ]
+   ],
+   "bottomRel": -0.75,
+   "topRel": -0.15,
+   "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf B-40; open-issues #236"
+  }
+ ]
+}

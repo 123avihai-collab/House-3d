@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sheetName, OURS } from '../core/names.js';
 
 // Stage 3 – floor skeleton (data/structure/floor-<floor>.json, tools/extract_floor.py): the floor slab, the walls and columns
@@ -21,6 +22,15 @@ export function buildFloorSkeleton(ctx, F) {
       if (ay > 0.5) uv.setXY(i, p.getX(i), p.getZ(i)); else if (ax > 0.5) uv.setXY(i, p.getZ(i), p.getY(i)); else uv.setXY(i, p.getX(i), p.getY(i));
     }
     const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m;
+  };
+  // a cast slab's mesh: its outline minus the beams / walls / columns through its depth (data/structure/slab-display.json,
+  // tools/derive_slab_display.py) – the beam shows its full section and no slab band shows inside it (Avihai 11.12.2026)
+  const slabPrism = (s, zBot, zTop, mat) => {
+    const parts = data.slabDisplay?.slabs?.[s.id];
+    if (!parts?.length) return prism(s.footprintITM, s.holesITM, zBot, zTop, mat);
+    const ms = parts.map(p => prism(p.ringITM, p.holesITM, zBot, zTop, mat));
+    if (ms.length === 1) return ms[0];
+    const m = new THREE.Mesh(mergeGeometries(ms.map(x => x.geometry), false), mat); m.castShadow = m.receiveShadow = true; return m;
   };
   const edges = (mesh, color) => new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), new THREE.LineBasicMaterial({ color }));
   const centroid = (ring) => ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
@@ -50,7 +60,7 @@ export function buildFloorSkeleton(ctx, F) {
   const OUTDOOR = new Set(ctx.data.tags.outdoorZones || []);   // cast after the house shell (step outdoorSlabs)
   for (const s of F.slab) {
     const mamad = s.zone === 'mamad';   // concrete like the house slab; purple edge = per the (missing) shelter plan
-    const m = prism(s.footprintITM, s.holesITM, H(s.bottomRel), H(s.topRel), concSlab);
+    const m = slabPrism(s, H(s.bottomRel), H(s.topRel), concSlab);
     const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, mamad ? D.ownerChangeColor : D.provisionalEdgeColor));
     const ghost = false;
     g.add(label(`${s.zoneLabel} · O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
@@ -185,7 +195,7 @@ export function buildFloorSkeleton(ctx, F) {
   const C = F.ceiling;
   if (C) {
     for (const s of C.slab) {
-      const m = prism(s.footprintITM, s.holesITM, H(s.bottomRel), H(s.topRel), concSlab);
+      const m = slabPrism(s, H(s.bottomRel), H(s.topRel), concSlab);
       const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, D.provisionalEdgeColor));
       if (s.area_m2 > 2) g.add(label(`${F.ceilingLabel || 'תקרה'} O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
       stats.ceiling_m3 += s.area_m2 * s.thickness_m;

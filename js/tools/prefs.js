@@ -88,7 +88,9 @@ export class Prefs {
     const floors = Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, { ...f, opacity: 1 }]));
     // the see-through modes a previous visit left on are off too (Avihai 14.11.2026 – "the grass and the soil look transparent"):
     // pipes x-ray (terrain at 12%), "show hidden" (concrete x-ray) and the system filter of the electrical steps (hides the ground)
-    this.app.store.set({ layers: { ...s.layers, ...Object.fromEntries(ids.map(id => [id, true])) }, floors, partOpacity: {},
+    // layers marked offAtOpen (the neighbours – Avihai 11.12.2026: "תמיד תדאג שזה כבוי") start OFF at every open, whatever was saved
+    const offIds = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id));
+    this.app.store.set({ layers: { ...s.layers, ...Object.fromEntries(offIds.map(id => [id, false])), ...Object.fromEntries(ids.map(id => [id, true])) }, floors, partOpacity: {},
       systemFilter: null, showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) }, { record: false });
     if (p === this.p) this.writeLocal();
   }

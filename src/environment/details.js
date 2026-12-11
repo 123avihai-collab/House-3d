@@ -45,44 +45,21 @@ export function buildDetails(ctx, mats, lots) {
     const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false });
     g.rotateX(-Math.PI / 2); g.translate(0, Y(z0), 0); return g;
   };
-  // clean white render: keep the plaster's relief (normal/roughness/AO maps), drop its stained colour map
-  const plaster = M('nbPlaster'); if (plaster.map) { plaster.map = null; plaster.needsUpdate = true; }
-  const houseMats = [plaster, M('nbWood'), M('nbGlass')];
 
   // ---------------- houses ----------------
-  const H = { walls: [], slab: [], coping: [], glass: [], frames: [], wood: [], door: [] };
+  // plain masses only (Avihai 11.12.2026: "תעשה אותם יותר סטנדרטיים... חוץ מהגבהים"): the sheet-04 outline up to the slab and the
+  // upper mass up to ±0.00+8.00, one neutral material, no windows / cladding / coping – the outline and the heights are what cast the shadow
+  const H = { walls: [] };
   for (const h of D.houses) {
-    // ground floor (full sheet-04 footprint) up to the slab + terrace parapet; upper floor (main mass) up to ±0.00+8.00
-    H.walls.push(extrude(h.ring, h.base, h.slab + 0.9));
+    H.walls.push(extrude(h.ring, h.base, h.slab));
     H.walls.push(extrude(h.upper, h.slab, h.top));
-    const r = h.ring.concat([h.ring[0]]), ru = h.upper.concat([h.upper[0]]);
-    for (let i = 0; i < h.ring.length; i++) {
-      H.slab.push(box(r[i], r[i + 1], h.slab - 0.12, h.slab + 0.12, 0.06, 0.03));
-      H.coping.push(box(r[i], r[i + 1], h.slab + 0.86, h.slab + 0.94, 0.12, 0.02));
-    }
-    for (let i = 0; i < h.upper.length; i++) H.coping.push(box(ru[i], ru[i + 1], h.top - 0.06, h.top + 0.04, 0.14, 0.04));
-    for (const w of [...h.walls, ...(h.wallsUpper || [])]) for (const win of w.windows) {
-      H.frames.push(box(win.a, win.b, win.z0 - 0.05, win.z1 + 0.05, 0.08, 0.0));
-      H.glass.push(box(win.a, win.b, win.z0, win.z1, 0.04, 0.03));
-    }
-    if (h.door) {
-      const d = h.door, ax = d.b[0] - d.a[0], ay = d.b[1] - d.a[1], L = Math.hypot(ax, ay), ux = ax / L, uy = ay / L;
-      H.door.push(box(d.a, d.b, d.z0, d.z1, 0.08, 0.02));
-      // minimalist accent: vertical wood cladding around the entrance, ground to roof
-      H.wood.push(box([d.a[0] - ux * 0.9, d.a[1] - uy * 0.9], [d.b[0] + ux * 0.9, d.b[1] + uy * 0.9], d.z0, h.roof, 0.05, 0.035));
-      // entrance canopy (A_1 §8.4 allows up to 1.20 m beyond the front line)
-      const nx = ay / L, ny = -ax / L;
-      H.coping.push(box([d.a[0] - ux * 0.9 + nx * 0.6, d.a[1] - uy * 0.9 + ny * 0.6], [d.b[0] + ux * 0.9 + nx * 0.6, d.b[1] + uy * 0.9 + ny * 0.6], d.z1 + 0.25, d.z1 + 0.4, 1.2, 0, [nx, ny]));
-    }
+    // ground-floor part outside the upper mass: its roof terrace parapet height as before (slab + 0.9)
+    H.walls.push(extrude(h.ring, h.slab, h.slab + 0.9));
   }
-  const hm = { name: 'בתי השכנים – המחשה (מתאר מגיליון 04, חזיתות המחשה)', kind: 'houses', note: D.houses[0]?.note, source: 'data/environment/details.json' };
-  merged(H.walls, M('nbPlaster'), 'neighborHouses', { ...hm, rows: D.houses.map(h => [`מגרש ${h.lot}`, `${h.area_m2.toFixed(0)} מ"ר · ±0.00 ${h.pm0.toFixed(2)} · גג ${h.top.toFixed(2)}`]) });
-  merged(H.slab, M('nbFrame'), 'neighborHouses', hm);
-  merged(H.coping, M('nbCoping'), 'neighborHouses', hm);
-  merged(H.frames, M('nbFrame'), 'neighborHouses', hm);
-  merged(H.glass, M('nbGlass'), 'neighborHouses', hm, false);
-  merged(H.wood, M('nbWood'), 'neighborHouses', hm);
-  merged(H.door, M('nbDoor'), 'neighborHouses', hm);
+  const massMat = M('nbMass'), houseMats = [massMat];
+  const hm = { name: 'בתי השכנים – גושים פשוטים (מתאר מגיליון 04, גובה ±0.00+8.00)', kind: 'houses', note: D.houses[0]?.note, source: 'data/environment/details.json',
+    rows: D.houses.map(h => [`מגרש ${h.lot}`, `${h.area_m2.toFixed(0)} מ"ר · ±0.00 ${h.pm0.toFixed(2)} · גג ${h.top.toFixed(2)}`]) };
+  merged(H.walls, massMat, 'neighborHouses', hm);
 
   // ---------------- parking structures ----------------
   // carports (נספח 009 'חניה קלה'): grey galvanised columns + perimeter beam + flat roof, open sides
@@ -103,49 +80,11 @@ export function buildDetails(ctx, mats, lots) {
     P.roof.push(extrude(r, p.top - CP.roof_m, p.top));
   }
   const pm = { name: 'חניה מקורה – עמודים, קורה וגג מתכת אפורה', kind: 'parking', note: 'מיקום וגודל מגיליון 04; מבנה לפי נספח 009 פרט "חניה קלה"; גובה 2.70', source: CP.source };
-  merged(P.steel, M('nbSteel'), 'neighborHouses', pm);
-  merged(P.roof, M('nbSteel'), 'neighborHouses', pm);
+  merged([...P.steel, ...P.roof], massMat, 'neighborHouses', pm);
 
-  // ---------------- fences + gates ----------------
-  const F = D.config.fence, Fg = { stone: [], plaster: [], coping: [], gate: [] };
-  for (const f of D.fences) {
-    const c = Math.min(f.claddingTo, f.top - 0.1);
-    Fg.stone.push(box(f.a, f.b, f.base, c, F.thickness_m + 0.032, 0, [0, 0]));
-    if (f.top - F.copingThick_m - c > 0.02) Fg.plaster.push(box(f.a, f.b, c, f.top - F.copingThick_m, F.thickness_m, 0, [0, 0]));
-    Fg.coping.push(box(f.a, f.b, f.top - F.copingThick_m, f.top, F.copingWidth_m, 0, [0, 0]));
-  }
-  for (const g of D.gates) {
-    if (g.kind !== 'ped') continue;
-    const n = 9, ax = g.b[0] - g.a[0], ay = g.b[1] - g.a[1];
-    for (let i = 0; i < n; i++) {
-      const t0 = (i + 0.15) / n, t1 = (i + 0.75) / n;
-      Fg.gate.push(box([g.a[0] + ax * t0, g.a[1] + ay * t0], [g.a[0] + ax * t1, g.a[1] + ay * t1], g.z, g.z + g.height, 0.05, 0, [0, 0]));
-    }
-  }
-  const fm = { name: F.claddingFull ? 'חומות המגרשים – חיפוי אבן מלא, קופינג' : 'חומות המגרשים – חיפוי אבן עד 0.65, טיח, קופינג', note: F.claddingFull ? F.claddingFull_why : null, kind: 'fence', source: D.sources.fence,
-    rows: [['גדר חזית', `${F.frontHeight_m.toFixed(2)} מ' מעל המדרכה (A_1 §14.2.1)`], ['בין שכנים', `${F.neighbourHeight_m.toFixed(2)} מ' מעל המגרש הגבוה (A_1 §14.5)`], ['דירוג', `כל ${F.stepLength_m} מ', בקפיצות ${F.stepRound_m.toFixed(2)}`], ['עובי / קופינג', `${F.thickness_m} / ${F.copingWidth_m}×${F.copingThick_m} (נספח 009 פרט 5.1)`]] };
-  merged(Fg.stone, M('nbStone'), 'neighborFences', fm);
-  merged(Fg.plaster, M('nbPlaster'), 'neighborFences', fm);
-  merged(Fg.coping, M('nbCoping'), 'neighborFences', fm);
-  merged(Fg.gate, M('nbMetal'), 'neighborFences', { name: 'שערי הולכי רגל', kind: 'gate', source: D.gates[0]?.source });
-
-  // ---------------- yards ----------------
+  // neighbours' fences, gates and yards are not built (Avihai 11.12.2026: "תסיר את הכל, תשאיר את החיבורים שלי") – the lot's own
+  // walls are js/geometry/perimeter.js; data/environment/details.json keeps the fence data
   const T = { ...display.terrain, sampleSpacing_m: 1.0 };
-  const lawnG = [], paveG = [], drvG = [];
-  const drapeMesh = (ring, parcel, lift, arr) => {
-    const f = interpOf[parcel]; if (!f) return;
-    const m = regionMesh(ring, f, coords, M('nbGrass'), null, T, []);
-    const mesh = m.children[0]; mesh.geometry.translate(0, lift, 0); arr.push(mesh.geometry);
-  };
-  for (const y of D.yards) drapeMesh(y.ring, y.parcel, 0.02, lawnG);
-  for (const p of D.paths) drapeMesh(p.ring, p.parcel, 0.04, p.kind === 'driveway' ? drvG : paveG);
-  const bedG = [];
-  for (const b of D.beds || []) drapeMesh(b.ring, b.parcel, 0.035, bedG);
-  const ym = { name: 'חצרות השכנים – דשא, ערוגות, שבילים וחניות (המחשה)', kind: 'yard', pickable: true };
-  merged(bedG, M('nbBed'), 'neighborYards', ym, false);
-  merged(lawnG, M('nbGrass'), 'neighborYards', ym, false);
-  merged(paveG, M('nbPaving'), 'neighborYards', ym, false);
-  merged(drvG, M('nbDriveway'), 'neighborYards', ym, false);
 
   // ---------------- street: curbs, bays, islands, trees, lamps ----------------
   const S = { curb: [], lines: [], island: [] };

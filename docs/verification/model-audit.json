@@ -1,0 +1,2889 @@
+{
+ "overlaps": [],
+ "columnSupport": [
+  {
+   "el": "C5 [ground:C5]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-47 [found:B-47]",
+    "B-49 [found:B-49]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "C4 [ground:C4]",
+   "bottom": -0.17,
+   "share": 1.0,
+   "on": [
+    "B-48 [found:B-48]",
+    "B-49 [found:B-49]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "C2 [ground:C2]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-38 [found:B-38]",
+    "B-39 [found:B-39]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "C10 [ground:C10]",
+   "bottom": -0.4,
+   "share": 0.25,
+   "on": [
+    "BW2 [basement:BW2]"
+   ]
+  },
+  {
+   "el": "C9 [ground:C9]",
+   "bottom": -0.15,
+   "share": 0.77,
+   "on": [
+    "B-45 [found:B-45]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "C13 [ground:C13]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-39 [found:B-39]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "C8 [ground:C8]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-43 [found:B-43]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "C7 [ground:C7]",
+   "bottom": 0.2,
+   "share": 0.99,
+   "on": [
+    "B-45 [found:B-45]"
+   ]
+  },
+  {
+   "el": "C5 [first:C5]",
+   "bottom": 4.05,
+   "share": 1.0,
+   "on": [
+    "B-25 [ground:B-25]",
+    "B-26 [ground:B-26]"
+   ]
+  },
+  {
+   "el": "C4 [first:C4]",
+   "bottom": 4.05,
+   "share": 1.0,
+   "on": [
+    "B-24 [ground:B-24]",
+    "B-25 [ground:B-25]"
+   ]
+  },
+  {
+   "el": "C9 [first:C9]",
+   "bottom": 3.45,
+   "share": 0.99,
+   "on": [
+    "C9 [ground:C9]"
+   ]
+  },
+  {
+   "el": "C1 [first:C1]",
+   "bottom": 4.15,
+   "share": 0.6,
+   "on": [
+    "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]"
+   ]
+  }
+ ],
+ "wallSupport": [
+  {
+   "el": "K-21 · קיר 20 · בין סלון-מטבח ליחידת הורים [ground:GW1]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 30 · בין חצר מזרחית לסלון-מטבח [ground:GW2]",
+   "bottom": -0.17,
+   "share": 1.0,
+   "on": [
+    "B-53 [found:B-53]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 25 · בין סלון-מטבח לשירותים [ground:GW3]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-46 [found:B-46]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 20 · בין ממ\"ד לחדר רחצה [ground:GW4]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 20 · בין ממ\"ד לסלון-מטבח [ground:GW5]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "W3 [ground:GW6]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-37 [found:B-37]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]",
+    "PC6-6A [found:PC6-6A]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 30 · בין חדר רחצה לממ\"ד [ground:GW7]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]",
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 30 · בין מרפסת לסלון-מטבח [ground:GW8]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-37 [found:B-37]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "W7 [ground:GW9]",
+   "bottom": -0.17,
+   "share": 1.0,
+   "on": [
+    "B-47 [found:B-47]",
+    "B-53 [found:B-53]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 30 · ממערב לממ\"ד, חלק דרומי [ground:GW10]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 25 · בין סלון-מטבח לממ\"ד, חלק צפוני [ground:GW11]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "W8 [ground:GW12]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "W10 [ground:GW13]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "W4 [ground:GW14]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · כניסה מקורה [ground:GS8]"
+   ]
+  },
+  {
+   "el": "W9 [ground:GW15]",
+   "bottom": 0.2,
+   "share": 1.0,
+   "on": [
+    "B-44 [found:B-44]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 25 · בין סלון-מטבח לממ\"ד, חלק דרומי [ground:GW16]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 20 · בין סלון-מטבח לחדר שינה [ground:GW17]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 30 · ממערב לממ\"ד, חלק צפוני [ground:GW18]",
+   "bottom": -0.2,
+   "share": 1.0,
+   "on": [
+    "BU-1 [found:BU-1]",
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 25 · בין כניסה מקורה לסלון-מטבח [ground:GW19]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "B-57 [found:B-57]",
+    "K-21 · רצפה 25 · כניסה מקורה [ground:GS8]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 25 · ממערב לסלון-מטבח [ground:GW20]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]",
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 20 · בין סלון-מטבח לשירותים [ground:GW21]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
+   ]
+  },
+  {
+   "el": "K-21 · קיר 23 · בין סלון-מטבח לממ\"ד [ground:GW22]",
+   "bottom": -0.15,
+   "share": 1.0,
+   "on": [
+    "K-21 · רצפה 25 · הבית [ground:GS1]",
+    "K-21 · רצפה 25 · ממ\"ד [ground:GS7]"
+   ]
+  },
+  {
+   "el": "K-31 · קיר 30 · ממזרח לחלל ומדרגות, חלק דרומי [first:FW1]",
+   "bottom": 4.05,
+   "share": 1.0,
+   "on": [
+    "B-27 [ground:B-27]",
+    "B-28 [ground:B-28]"
+   ]
+  },
+  {
+   "el": "K-31 · קיר 43 · מדרום לחלל ומדרגות [first:FW2]",
+   "bottom": 3.7,
+   "share": 0.51,
+   "on": [
+    "B-23 [ground:B-23]",
+    "K-21 · קיר 25 · בין כניסה מקורה לסלון-מטבח [ground:GW19]",
+    "K-31 · תקרה 20 · O.K +3.70 [ground:FS2]"
+   ]
+  },
+  {
+   "el": "K-31 · קיר 20 · ממערב לחלל ומדרגות [first:FW3]",
+   "bottom": 3.7,
+   "share": 1.0,
+   "on": [
+    "B-22 [ground:B-22]",
+    "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]"
+   ]
+  },
+  {
+   "el": "W2 [first:FW4]",
+   "bottom": 3.7,
+   "share": 1.0,
+   "on": [
+    "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]"
+   ]
+  },
+  {
+   "el": "W5 [first:FW5]",
+   "bottom": 3.7,
+   "share": 1.0,
+   "on": [
+    "B-61 [ground:B-61]",
+    "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]"
+   ]
+  },
+  {
+   "el": "W6 [first:FW6]",
+   "bottom": 3.7,
+   "share": 1.0,
+   "on": [
+    "B-16 [ground:B-16]",
+    "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]"
+   ]
+  },
+  {
+   "el": "W12 [first:FW7]",
+   "bottom": 4.05,
+   "share": 1.0,
+   "on": [
+    "B-28 [ground:B-28]"
+   ]
+  },
+  {
+   "el": "W7 [first:FW8]",
+   "bottom": 4.05,
+   "share": 0.98,
+   "on": [
+    "B-26 [ground:B-26]",
+    "B-27 [ground:B-27]"
+   ]
+  },
+  {
+   "el": "K-31 · קיר 30 · ממזרח לחלל ומדרגות, חלק צפוני [first:FW9]",
+   "bottom": 4.05,
+   "share": 1.0,
+   "on": [
+    "B-28 [ground:B-28]"
+   ]
+  },
+  {
+   "el": "W4 [first:FW10]",
+   "bottom": 4.05,
+   "share": 1.0,
+   "on": [
+    "B-23 [ground:B-23]"
+   ]
+  },
+  {
+   "el": "K-31 · קיר 20 · ממזרח לחדר דרומי [first:FW11]",
+   "bottom": 3.7,
+   "share": 1.0,
+   "on": [
+    "B-61 [ground:B-61]",
+    "K-31 · תקרה 25 · O.K +3.70 [ground:FS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 23 · מדרום לחדר דרומי [roof:RW1]",
+   "bottom": 6.65,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "K-41 · מעקה 30 · ממזרח לחדר צפוני [roof:RW2]",
+   "bottom": 6.65,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "K-41 · מעקה 21 · מדרום לחלל ומדרגות [roof:RW3]",
+   "bottom": 6.65,
+   "share": 0.32,
+   "on": [
+    "C4 [first:C4]",
+    "C5 [first:C5]",
+    "K-31 · קיר 43 · מדרום לחלל ומדרגות [first:FW2]",
+    "W7 [first:FW8]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · מצפון לחלל ומדרגות, חלק מזרחי [roof:RW4]",
+   "bottom": 6.65,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "K-41 · מעקה 30 · ממזרח לחלל ומדרגות, חלק צפוני [roof:RW5]",
+   "bottom": 6.65,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "K-41 · מעקה 28 · ממזרח לחלל ומדרגות [roof:RW6]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 22 · בין חדר צפוני לחדר רחצה [roof:RW7]",
+   "bottom": 6.65,
+   "share": 0.19,
+   "on": [
+    "C1 [first:C1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 20 · ממערב לחלל ומדרגות [roof:RW8]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · מדרום לחדר דרומי [roof:RW9]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · מצפון לחדר צפוני [roof:RW10]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · מדרום לחלל ומדרגות [roof:RW11]",
+   "bottom": 6.65,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "K-41 · מעקה 20 · מדרום לחלל ומדרגות, חלק צפוני [roof:RW12]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · מצפון לחלל ומדרגות, חלק מערבי [roof:RW13]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · בין חלל ומדרגות לחדר דרומי [roof:RW14]",
+   "bottom": 6.9,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "K-41 · מעקה 30 · ממערב לחלל ומדרגות [roof:RW15]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 30 · ממזרח לחלל ומדרגות, חלק דרומי [roof:RW16]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 23 · מדרום לחלל ומדרגות [roof:RW17]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 22 · מצפון לחדר צפוני [roof:RW18]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 21 · ממזרח לחלל ומדרגות [roof:RW19]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-41 · מעקה 20 · מדרום לחלל ומדרגות, חלק דרומי [roof:RW20]",
+   "bottom": 6.9,
+   "share": 1.0,
+   "on": [
+    "K-41 · תקרת גג 25 · O.K +6.90 [first:RS1]"
+   ]
+  },
+  {
+   "el": "K-31 · קיר 60 · פינת הפרגולה [roof:RW21]",
+   "bottom": 4.05,
+   "share": 0.08,
+   "on": [
+    "B-30 [ground:B-30]"
+   ]
+  },
+  {
+   "el": "BW1 [basement:BW1]",
+   "bottom": -3.0,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "BW2 [basement:BW2]",
+   "bottom": -3.0,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "BW3 [basement:BW3]",
+   "bottom": -3.0,
+   "share": 0.0,
+   "on": []
+  },
+  {
+   "el": "BW4 [basement:BW4]",
+   "bottom": -3.0,
+   "share": 0.0,
+   "on": []
+  }
+ ],
+ "beamEnds": [
+  {
+   "beam": "B-22 [ground:B-22]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 1.181,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-21 [ground:B-21]",
+       "beam",
+       4.15
+      ],
+      [
+       0.67,
+       "C10 [ground:C10]",
+       "column",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.78,
+       "K-21 · קיר 25 · בין סלון-מטבח לשירותים [ground:GW3]",
+       "wall",
+       3.45
+      ],
+      [
+       0.66,
+       "K-31 · קיר 20 · ממערב לחלל ומדרגות [first:FW3]",
+       "wall",
+       6.65
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-18 [ground:B-18]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 7.38,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-17 [ground:B-17]",
+       "beam",
+       4.15
+      ],
+      [
+       0.44,
+       "C7 [ground:C7]",
+       "column",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-21 [ground:B-21]",
+       "beam",
+       4.15
+      ],
+      [
+       0.44,
+       "C10 [ground:C10]",
+       "column",
+       3.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-17 [ground:B-17]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 5.528,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-16 [ground:B-16]",
+       "beam",
+       4.15
+      ],
+      [
+       0.45,
+       "C8 [ground:C8]",
+       "column",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-18 [ground:B-18]",
+       "beam",
+       4.15
+      ],
+      [
+       0.44,
+       "C7 [ground:C7]",
+       "column",
+       3.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-16 [ground:B-16]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 1.054,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-17 [ground:B-17]",
+       "beam",
+       4.15
+      ],
+      [
+       0.45,
+       "C8 [ground:C8]",
+       "column",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+       "beam",
+       3.65
+      ],
+      [
+       0.83,
+       "K-21 · קיר 23 · בין סלון-מטבח לממ\"ד [ground:GW22]",
+       "wall",
+       3.45
+      ],
+      [
+       0.29,
+       "W6 [first:FW6]",
+       "wall",
+       6.65
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-21 [ground:B-21]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 0.901,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-22 [ground:B-22]",
+       "beam",
+       4.15
+      ],
+      [
+       0.67,
+       "C10 [ground:C10]",
+       "column",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-18 [ground:B-18]",
+       "beam",
+       4.15
+      ],
+      [
+       0.44,
+       "C10 [ground:C10]",
+       "column",
+       3.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-29 [ground:B-29]",
+   "size": "35/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 3.402,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.86,
+       "B-10 [ground:B-10]",
+       "beam",
+       4.15
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-10 [ground:B-10]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 10.221,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-11 [ground:B-11]",
+       "beam",
+       4.15
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-29 [ground:B-29]",
+       "beam",
+       4.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-11 [ground:B-11]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 3.164,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-10 [ground:B-10]",
+       "beam",
+       4.15
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-12 [ground:B-12]",
+       "beam",
+       4.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-12 [ground:B-12]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 0.96,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-11 [ground:B-11]",
+       "beam",
+       4.15
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.99,
+       "B-13 [ground:B-13]",
+       "beam",
+       4.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-13 [ground:B-13]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 3.053,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.99,
+       "B-12 [ground:B-12]",
+       "beam",
+       4.15
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]",
+       "beam",
+       4.15
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]",
+   "size": "30/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 1.245,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-13 [ground:B-13]",
+       "beam",
+       4.15
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+       "beam",
+       3.65
+      ],
+      [
+       0.67,
+       "C1 [first:C1]",
+       "column",
+       6.65
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-27 [ground:B-27]",
+   "size": "30/60",
+   "z": [
+    3.45,
+    4.05
+   ],
+   "length": 8.25,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קיר 30 · ממזרח לחלל ומדרגות, חלק דרומי [first:FW1]",
+       "wall",
+       6.65
+      ],
+      [
+       1.0,
+       "K-21 · קיר 30 · בין מרפסת לסלון-מטבח [ground:GW8]",
+       "wall",
+       3.45
+      ],
+      [
+       0.99,
+       "B-28 [ground:B-28]",
+       "beam",
+       4.05
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "W7 [ground:GW9]",
+       "wall",
+       3.45
+      ],
+      [
+       1.0,
+       "W7 [first:FW8]",
+       "wall",
+       6.65
+      ],
+      [
+       0.67,
+       "B-26 [ground:B-26]",
+       "beam",
+       4.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-26 [ground:B-26]",
+   "size": "20/60",
+   "z": [
+    3.45,
+    4.05
+   ],
+   "length": 3.526,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "C5 [ground:C5]",
+       "column",
+       3.45
+      ],
+      [
+       1.0,
+       "C5 [first:C5]",
+       "column",
+       6.65
+      ],
+      [
+       1.0,
+       "B-25 [ground:B-25]",
+       "beam",
+       4.05
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "W7 [ground:GW9]",
+       "wall",
+       3.45
+      ],
+      [
+       1.0,
+       "W7 [first:FW8]",
+       "wall",
+       6.65
+      ],
+      [
+       1.0,
+       "B-27 [ground:B-27]",
+       "beam",
+       4.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-25 [ground:B-25]",
+   "size": "20/60",
+   "z": [
+    3.45,
+    4.05
+   ],
+   "length": 1.709,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-26 [ground:B-26]",
+       "beam",
+       4.05
+      ],
+      [
+       0.99,
+       "C5 [ground:C5]",
+       "column",
+       3.45
+      ],
+      [
+       0.99,
+       "C5 [first:C5]",
+       "column",
+       6.65
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "C4 [ground:C4]",
+       "column",
+       3.45
+      ],
+      [
+       1.0,
+       "C4 [first:C4]",
+       "column",
+       6.65
+      ],
+      [
+       1.0,
+       "B-24 [ground:B-24]",
+       "beam",
+       4.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-24 [ground:B-24]",
+   "size": "20/60",
+   "z": [
+    3.45,
+    4.05
+   ],
+   "length": 2.541,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "C4 [ground:C4]",
+       "column",
+       3.45
+      ],
+      [
+       1.0,
+       "C4 [first:C4]",
+       "column",
+       6.65
+      ],
+      [
+       1.0,
+       "B-25 [ground:B-25]",
+       "beam",
+       4.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-23 [ground:B-23]",
+   "size": "30/60",
+   "z": [
+    3.45,
+    4.05
+   ],
+   "length": 2.238,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "W4 [ground:GW14]",
+       "wall",
+       3.45
+      ],
+      [
+       0.9,
+       "W4 [first:FW10]",
+       "wall",
+       6.65
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קיר 43 · מדרום לחלל ומדרגות [first:FW2]",
+       "wall",
+       6.65
+      ],
+      [
+       1.0,
+       "K-21 · קיר 25 · בין כניסה מקורה לסלון-מטבח [ground:GW19]",
+       "wall",
+       3.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-30 [ground:B-30]",
+   "size": "27/70",
+   "z": [
+    3.45,
+    4.15
+   ],
+   "length": 6.797,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קיר 60 · פינת הפרגולה [roof:RW21]",
+       "wall",
+       8.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-28 [ground:B-28]",
+   "size": "30/60",
+   "z": [
+    3.45,
+    4.05
+   ],
+   "length": 7.58,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "W3 [ground:GW6]",
+       "wall",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קיר 30 · ממזרח לחלל ומדרגות, חלק דרומי [first:FW1]",
+       "wall",
+       6.65
+      ],
+      [
+       1.0,
+       "K-21 · קיר 30 · בין מרפסת לסלון-מטבח [ground:GW8]",
+       "wall",
+       3.45
+      ],
+      [
+       1.0,
+       "B-27 [ground:B-27]",
+       "beam",
+       4.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-9 [ground:B-9]",
+   "size": "50/25",
+   "z": [
+    3.45,
+    3.7
+   ],
+   "length": 7.589,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-61 [ground:B-61]",
+       "beam",
+       3.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "K-31 · קורה 30/60 · ממערב לממ\"ד [ground:קורה ללא מספר 30/60]",
+   "size": "30/60",
+   "z": [
+    3.05,
+    3.65
+   ],
+   "length": 3.805,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.99,
+       "K-31 · קורה 30/70 · בין חדר רחצה לממ\"ד [ground:קורה ללא מספר 30/70]",
+       "beam",
+       4.15
+      ],
+      [
+       0.32,
+       "K-21 · קיר 30 · בין חדר רחצה לממ\"ד [ground:GW7]",
+       "wall",
+       3.05
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-16 [ground:B-16]",
+       "beam",
+       4.15
+      ],
+      [
+       0.83,
+       "K-21 · קיר 23 · בין סלון-מטבח לממ\"ד [ground:GW22]",
+       "wall",
+       3.45
+      ],
+      [
+       0.16,
+       "K-21 · קיר 30 · ממערב לממ\"ד, חלק דרומי [ground:GW10]",
+       "wall",
+       3.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "K-31 · קורה 25/60 · בין סלון-מטבח לממ\"ד [ground:קורה ללא מספר 25/60]",
+   "size": "25/60",
+   "z": [
+    3.05,
+    3.65
+   ],
+   "length": 3.352,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "K-21 · קיר 20 · בין ממ\"ד לסלון-מטבח [ground:GW5]",
+       "wall",
+       3.05
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-21 · קיר 25 · בין סלון-מטבח לממ\"ד, חלק דרומי [ground:GW16]",
+       "wall",
+       3.05
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-61 [ground:B-61]",
+   "size": "50/25",
+   "z": [
+    3.45,
+    3.7
+   ],
+   "length": 3.678,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.53,
+       "W5 [first:FW5]",
+       "wall",
+       6.65
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-9 [ground:B-9]",
+       "beam",
+       3.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-7 [roof:B-7]",
+   "size": "35/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 4.634,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "C9 [first:C9]",
+       "column",
+       7.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-5 [roof:B-5]",
+   "size": "30/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 3.958,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.77,
+       "K-41 · מעקה 30 · ממזרח לחלל ומדרגות, חלק דרומי [roof:RW16]",
+       "wall",
+       8.0
+      ],
+      [
+       0.22,
+       "K-41 · מעקה 30 · ממזרח לחלל ומדרגות, חלק צפוני [roof:RW5]",
+       "wall",
+       8.0
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-6 [roof:B-6]",
+       "beam",
+       8.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-6 [roof:B-6]",
+   "size": "70/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 5.848,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.43,
+       "B-5 [roof:B-5]",
+       "beam",
+       8.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-1 [roof:B-1]",
+   "size": "38/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 7.686,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-2 [roof:B-2]",
+       "beam",
+       8.0
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-4 [roof:B-4]",
+   "size": "27/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 15.793,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-3 [roof:B-3]",
+       "beam",
+       8.0
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-31 · קיר 60 · פינת הפרגולה [roof:RW21]",
+       "wall",
+       8.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-3 [roof:B-3]",
+   "size": "60/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 3.37,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.45,
+       "B-4 [roof:B-4]",
+       "beam",
+       8.0
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-2 [roof:B-2]",
+   "size": "38/55",
+   "z": [
+    7.45,
+    8.0
+   ],
+   "length": 9.42,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-1 [roof:B-1]",
+       "beam",
+       8.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-8 [roof:B-8]",
+   "size": "22/135",
+   "z": [
+    6.65,
+    8.0
+   ],
+   "length": 6.146,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-40 [found:B-40]",
+   "size": "25/60",
+   "z": [
+    -0.75,
+    -0.15
+   ],
+   "length": 4.105,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-39 [found:B-39]",
+   "size": "30/60",
+   "z": [
+    -0.75,
+    -0.15
+   ],
+   "length": 10.892,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-37 [found:B-37]",
+   "size": "30/60",
+   "z": [
+    -0.75,
+    -0.15
+   ],
+   "length": 12.626,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-53 [found:B-53]",
+   "size": "30/90",
+   "z": [
+    -1.07,
+    -0.17
+   ],
+   "length": 7.977,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "K-21 · קיר 30 · בין חצר מזרחית לסלון-מטבח [ground:GW2]",
+       "wall",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.9,
+       "W7 [ground:GW9]",
+       "wall",
+       3.45
+      ],
+      [
+       0.83,
+       "B-54 [found:B-54]",
+       "beam",
+       -0.47
+      ],
+      [
+       0.83,
+       "B-52 [found:B-52]",
+       "beam",
+       -0.47
+      ],
+      [
+       0.83,
+       "B-47 [found:B-47]",
+       "beam",
+       -0.17
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-47 [found:B-47]",
+   "size": "25/90",
+   "z": [
+    -1.07,
+    -0.17
+   ],
+   "length": 3.56,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.64,
+       "B-49 [found:B-49]",
+       "beam",
+       -0.17
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-54 [found:B-54]",
+       "beam",
+       -0.47
+      ],
+      [
+       1.0,
+       "B-53 [found:B-53]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.93,
+       "B-52 [found:B-52]",
+       "beam",
+       -0.47
+      ],
+      [
+       0.88,
+       "W7 [ground:GW9]",
+       "wall",
+       3.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-49 [found:B-49]",
+   "size": "25/90",
+   "z": [
+    -1.07,
+    -0.17
+   ],
+   "length": 1.679,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.64,
+       "B-47 [found:B-47]",
+       "beam",
+       -0.17
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-51 [found:B-51]",
+       "beam",
+       -0.47
+      ],
+      [
+       1.0,
+       "B-48 [found:B-48]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.8,
+       "C4 [ground:C4]",
+       "column",
+       3.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-48 [found:B-48]",
+   "size": "25/90",
+   "z": [
+    -1.07,
+    -0.17
+   ],
+   "length": 2.541,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "B-51 [found:B-51]",
+       "beam",
+       -0.47
+      ],
+      [
+       0.85,
+       "B-49 [found:B-49]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.73,
+       "C4 [ground:C4]",
+       "column",
+       3.45
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-44 [found:B-44]",
+   "size": "20/60",
+   "z": [
+    -0.4,
+    0.2
+   ],
+   "length": 3.423,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "W9 [ground:GW15]",
+       "wall",
+       3.45
+      ],
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-46 [found:B-46]",
+   "size": "20/60",
+   "z": [
+    -0.4,
+    0.2
+   ],
+   "length": 2.159,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "BW2 [basement:BW2]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "K-21 · קיר 25 · בין סלון-מטבח לשירותים [ground:GW3]",
+       "wall",
+       3.45
+      ],
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-45 [found:B-45]",
+   "size": "20/60",
+   "z": [
+    -0.4,
+    0.2
+   ],
+   "length": 6.981,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ],
+      [
+       1.0,
+       "B-42 [found:B-42]",
+       "beam",
+       -0.31
+      ],
+      [
+       0.99,
+       "C7 [ground:C7]",
+       "column",
+       3.45
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-43 [found:B-43]",
+   "size": "20/50",
+   "z": [
+    -0.65,
+    -0.15
+   ],
+   "length": 3.56,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "C8 [ground:C8]",
+       "column",
+       3.45
+      ],
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-60 [found:B-60]",
+   "size": "20/60",
+   "z": [
+    -1.07,
+    -0.47
+   ],
+   "length": 2.846,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-59 [found:B-59]",
+       "beam",
+       -0.47
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.72,
+       "B-51 [found:B-51]",
+       "beam",
+       -0.47
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-54 [found:B-54]",
+   "size": "30/60",
+   "z": [
+    -1.07,
+    -0.47
+   ],
+   "length": 5.836,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.83,
+       "B-53 [found:B-53]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.83,
+       "B-47 [found:B-47]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.77,
+       "B-52 [found:B-52]",
+       "beam",
+       -0.47
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-51 [found:B-51]",
+   "size": "32/60",
+   "z": [
+    -1.07,
+    -0.47
+   ],
+   "length": 5.33,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.78,
+       "B-48 [found:B-48]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.61,
+       "B-49 [found:B-49]",
+       "beam",
+       -0.17
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.62,
+       "B-60 [found:B-60]",
+       "beam",
+       -0.47
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-38 [found:B-38]",
+   "size": "25/60",
+   "z": [
+    -0.75,
+    -0.15
+   ],
+   "length": 5.14,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.8,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-42 [found:B-42]",
+   "size": "25/60",
+   "z": [
+    -0.91,
+    -0.31
+   ],
+   "length": 2.424,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.86,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ],
+      [
+       0.74,
+       "B-45 [found:B-45]",
+       "beam",
+       0.2
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-41 [found:B-41]",
+   "size": "25/60",
+   "z": [
+    -0.86,
+    -0.26
+   ],
+   "length": 1.582,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-52 [found:B-52]",
+   "size": "25/60",
+   "z": [
+    -1.07,
+    -0.47
+   ],
+   "length": 3.59,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "B-53 [found:B-53]",
+       "beam",
+       -0.17
+      ],
+      [
+       0.93,
+       "B-54 [found:B-54]",
+       "beam",
+       -0.47
+      ],
+      [
+       0.93,
+       "B-47 [found:B-47]",
+       "beam",
+       -0.17
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-56 [found:B-56]",
+   "size": "25/75",
+   "z": [
+    -1.06,
+    -0.31
+   ],
+   "length": 2.992,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-57 [found:B-57]",
+   "size": "25/90",
+   "z": [
+    -1.07,
+    -0.17
+   ],
+   "length": 1.07,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-58 [found:B-58]",
+   "size": "25/75",
+   "z": [
+    -1.07,
+    -0.32
+   ],
+   "length": 1.354,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-59 [found:B-59]",
+   "size": "25/60",
+   "z": [
+    -1.07,
+    -0.47
+   ],
+   "length": 1.405,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.79,
+       "B-60 [found:B-60]",
+       "beam",
+       -0.47
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-36 [found:B-36]",
+   "size": "22/60",
+   "z": [
+    -3.0,
+    -2.4
+   ],
+   "length": 2.0,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-32 [found:B-32]",
+   "size": "22/45",
+   "z": [
+    -1.75,
+    -1.3
+   ],
+   "length": 2.735,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-34 [found:B-34]",
+   "size": "20/45",
+   "z": [
+    -1.75,
+    -1.3
+   ],
+   "length": 1.236,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.95,
+       "BW2 [basement:BW2]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-35 [found:B-35]",
+   "size": "22/45",
+   "z": [
+    -1.75,
+    -1.3
+   ],
+   "length": 1.782,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.91,
+       "BW2 [basement:BW2]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.75,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "B-31 [found:B-31]",
+   "size": "40/25",
+   "z": [
+    -3.0,
+    -2.75
+   ],
+   "length": 1.0,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-33 [found:B-33]",
+   "size": "22/25",
+   "z": [
+    -3.0,
+    -2.75
+   ],
+   "length": 1.05,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       0.68,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "B-55 [found:B-55]",
+   "size": "30/90",
+   "z": [
+    -1.05,
+    -0.15
+   ],
+   "length": 1.079,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": []
+    }
+   ]
+  },
+  {
+   "beam": "BU-1 [found:BU-1]",
+   "size": "30/60",
+   "z": [
+    -0.8,
+    -0.2
+   ],
+   "length": 3.333,
+   "ends": [
+    {
+     "end": "start",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       0.99,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "beam": "BU-2 [found:BU-2]",
+   "size": "25/60",
+   "z": [
+    -0.8,
+    -0.2
+   ],
+   "length": 3.418,
+   "ends": [
+    {
+     "end": "start",
+     "supports": []
+    },
+    {
+     "end": "end",
+     "supports": [
+      [
+       1.0,
+       "BW1 [basement:BW1]",
+       "wall",
+       -0.4
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "el": "K-21 · קיר 25 · בין סלון-מטבח לשירותים [ground:GW3]",
+   "vertices": 9,
+   "fill": 0.814,
+   "mrr": [
+    2.749,
+    0.25
+   ],
+   "area": 0.558,
+   "thicknessData": 0.25,
+   "areaOverLength": 0.203
+  },
+  {
+   "el": "K-21 · קיר 20 · בין ממ\"ד לסלון-מטבח [ground:GW5]",
+   "vertices": 6,
+   "fill": 0.357,
+   "mrr": [
+    1.219,
+    1.08
+   ],
+   "area": 0.47,
+   "thicknessData": 0.205,
+   "areaOverLength": 0.386
+  },
+  {
+   "el": "K-21 · קיר 30 · בין חדר רחצה לממ\"ד [ground:GW7]",
+   "vertices": 32,
+   "fill": 0.925,
+   "mrr": [
+    1.095,
+    0.32
+   ],
+   "area": 0.324,
+   "thicknessData": 0.3,
+   "areaOverLength": 0.296
+  },
+  {
+   "el": "W7 [ground:GW9]",
+   "vertices": 6,
+   "fill": 0.575,
+   "mrr": [
+    0.92,
+    0.54
+   ],
+   "area": 0.286,
+   "thicknessData": 0.196,
+   "areaOverLength": 0.311
+  },
+  {
+   "el": "W10 [ground:GW13]",
+   "vertices": 7,
+   "fill": 0.889,
+   "mrr": [
+    1.224,
+    0.173
+   ],
+   "area": 0.189,
+   "thicknessData": 0.173,
+   "areaOverLength": 0.154
+  },
+  {
+   "el": "K-21 · קיר 25 · בין כניסה מקורה לסלון-מטבח [ground:GW19]",
+   "vertices": 20,
+   "fill": 0.583,
+   "mrr": [
+    1.482,
+    0.45
+   ],
+   "area": 0.388,
+   "thicknessData": 0.25,
+   "areaOverLength": 0.262
+  },
+  {
+   "el": "K-21 · קיר 23 · בין סלון-מטבח לממ\"ד [ground:GW22]",
+   "vertices": 70,
+   "fill": 0.812,
+   "mrr": [
+    3.656,
+    0.305
+   ],
+   "area": 0.906,
+   "thicknessData": 0.228,
+   "areaOverLength": 0.248
+  },
+  {
+   "el": "K-31 · קיר 43 · מדרום לחלל ומדרגות [first:FW2]",
+   "vertices": 7,
+   "fill": 0.516,
+   "mrr": [
+    3.211,
+    0.43
+   ],
+   "area": 0.712,
+   "thicknessData": 0.43,
+   "areaOverLength": 0.222
+  },
+  {
+   "el": "W6 [first:FW6]",
+   "vertices": 46,
+   "fill": 0.995,
+   "mrr": [
+    1.299,
+    0.27
+   ],
+   "area": 0.349,
+   "thicknessData": 0.27,
+   "areaOverLength": 0.269
+  },
+  {
+   "el": "W12 [first:FW7]",
+   "vertices": 39,
+   "fill": 0.993,
+   "mrr": [
+    1.001,
+    0.3
+   ],
+   "area": 0.298,
+   "thicknessData": 0.3,
+   "areaOverLength": 0.298
+  },
+  {
+   "el": "W7 [first:FW8]",
+   "vertices": 6,
+   "fill": 0.575,
+   "mrr": [
+    0.92,
+    0.54
+   ],
+   "area": 0.286,
+   "thicknessData": 0.196,
+   "areaOverLength": 0.311
+  },
+  {
+   "el": "K-41 · מעקה 23 · מדרום לחדר דרומי [roof:RW1]",
+   "vertices": 10,
+   "fill": 0.23,
+   "mrr": [
+    7.307,
+    1.55
+   ],
+   "area": 2.608,
+   "thicknessData": 0.233,
+   "areaOverLength": 0.357
+  },
+  {
+   "el": "K-41 · מעקה 21 · מדרום לחלל ומדרגות [roof:RW3]",
+   "vertices": 18,
+   "fill": 0.175,
+   "mrr": [
+    6.46,
+    1.644
+   ],
+   "area": 1.861,
+   "thicknessData": 0.214,
+   "areaOverLength": 0.288
+  },
+  {
+   "el": "K-41 · מעקה 28 · ממזרח לחלל ומדרגות [roof:RW6]",
+   "vertices": 9,
+   "fill": 0.351,
+   "mrr": [
+    3.37,
+    1.041
+   ],
+   "area": 1.232,
+   "thicknessData": 0.28,
+   "areaOverLength": 0.366
+  },
+  {
+   "el": "K-41 · מעקה 20 · ממערב לחלל ומדרגות [roof:RW8]",
+   "vertices": 9,
+   "fill": 0.996,
+   "mrr": [
+    3.461,
+    0.201
+   ],
+   "area": 0.691,
+   "thicknessData": 0.2,
+   "areaOverLength": 0.2
+  },
+  {
+   "el": "K-31 · קיר 60 · פינת הפרגולה [roof:RW21]",
+   "vertices": 15,
+   "fill": 0.915,
+   "mrr": [
+    3.39,
+    0.652
+   ],
+   "area": 2.023,
+   "thicknessData": 0.597,
+   "areaOverLength": 0.597
+  },
+  {
+   "el": "BW1 [basement:BW1]",
+   "vertices": 148,
+   "fill": 0.088,
+   "mrr": [
+    14.924,
+    11.263
+   ],
+   "area": 14.779,
+   "thicknessData": null,
+   "areaOverLength": 0.99
+  },
+  {
+   "el": "BW2 [basement:BW2]",
+   "vertices": 13,
+   "fill": 0.999,
+   "mrr": [
+    1.179,
+    0.2
+   ],
+   "area": 0.236,
+   "thicknessData": null,
+   "areaOverLength": 0.2
+  },
+  {
+   "el": "BW3 [basement:BW3]",
+   "vertices": 12,
+   "fill": 0.998,
+   "mrr": [
+    0.371,
+    0.22
+   ],
+   "area": 0.081,
+   "thicknessData": null,
+   "areaOverLength": 0.219
+  },
+  {
+   "el": "BW4 [basement:BW4]",
+   "vertices": 12,
+   "fill": 0.998,
+   "mrr": [
+    0.31,
+    0.22
+   ],
+   "area": 0.068,
+   "thicknessData": null,
+   "areaOverLength": 0.22
+  }
+ ],
+ "names": []
+}

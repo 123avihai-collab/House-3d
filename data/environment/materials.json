@@ -206,6 +206,12 @@
    "color": "#80858a",
    "roughness": 0.45,
    "envMapIntensity": 1.2
+  },
+  "nbMass": {
+   "color": "#e6e3dc",
+   "roughness": 0.9,
+   "envMapIntensity": 0.8,
+   "_doc": "בתי השכנים כגושים פשוטים, חומר אחד בלי טקסטורה (אביחי 11.12.2026)"
   }
  }
 }

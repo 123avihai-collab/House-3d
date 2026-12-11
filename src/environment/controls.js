@@ -13,7 +13,7 @@ const h = (tag, attrs = {}, ...kids) => {
   return e;
 };
 
-const NEIGHBOUR_LAYERS = ['neighborFences', 'neighborYards'];
+const NEIGHBOUR_LAYERS = ['neighborLots', 'neighborLotLines'];
 const VOL = ['neighborHouses', 'neighborEnvelopes', 'neighborSheet04', 'neighborParking', 'neighborEntrances'];
 // lines and labels that can be switched off together ("הסתר קווים") or one by one
 const LINES = [
@@ -28,18 +28,18 @@ const LINES = [
   ['plotBoundary', 'גבול מגרש 5187 ונקודות'],
 ];
 const MODES = [
-  ['detail', 'מפורט', { neighborHouses: true, neighborEnvelopes: false, neighborSheet04: false, neighborParking: false, neighborEntrances: false }],
+  ['detail', 'גושים', { neighborHouses: true, neighborEnvelopes: false, neighborSheet04: false, neighborParking: false, neighborEntrances: false }],
   ['envelope', 'מעטפות מקס\'', { neighborHouses: false, neighborEnvelopes: true, neighborSheet04: false, neighborParking: true, neighborEntrances: true }],
   ['sheet04', 'גיליון 04', { neighborHouses: false, neighborEnvelopes: false, neighborSheet04: true, neighborParking: true, neighborEntrances: true }],
-  ['both', 'מפורט + מעטפות', { neighborHouses: true, neighborEnvelopes: true, neighborSheet04: false, neighborParking: false, neighborEntrances: false }],
+  ['both', 'גושים + מעטפות', { neighborHouses: true, neighborEnvelopes: true, neighborSheet04: false, neighborParking: false, neighborEntrances: false }],
 ];
 
 // Presets. Default = neighbour levels only (lot surfaces at their final levels, lot lines, ±0.00 / corner labels).
-const ENV_IDS = ['street', 'neighborLots', 'neighborLotLines', 'streetHeightOutline', 'neighborHouses', 'neighborFences', 'neighborYards',
+const ENV_IDS = ['street', 'neighborLots', 'neighborLotLines', 'streetHeightOutline', 'neighborHouses',
   'streetFurniture', 'neighborEnvelopes', 'neighborSheet04', 'neighborParking', 'neighborEntrances', 'neighborBuildingLines', 'neighborLabels'];
 const PRESETS = {
   levels: ['neighborLots', 'neighborLotLines', 'neighborLabels'],
-  full: ['street', 'neighborLots', 'neighborHouses', 'neighborFences', 'neighborYards', 'streetFurniture'],
+  full: ['street', 'neighborLots', 'neighborLotLines', 'neighborHouses', 'streetFurniture'],
   none: [],
 };
 const DEFAULTS_VERSION = 1; // bump to re-apply the default preset once over settings saved in the browser
@@ -49,7 +49,7 @@ export function buildControls(app, env) {
   {
     const s = app.store.get();
     if ((s.environment?.defaultsVersion ?? 0) < DEFAULTS_VERSION) {
-      app.store.set({ layers: preset(s.layers, 'levels'), environment: { ...(s.environment || {}), defaultsVersion: DEFAULTS_VERSION } }, { record: false });
+      app.store.set({ layers: preset(s.layers, 'none'), environment: { ...(s.environment || {}), defaultsVersion: DEFAULTS_VERSION } }, { record: false });
     }
   }
   const D = app.data.envDisplay;
@@ -99,7 +99,7 @@ export function buildControls(app, env) {
         h('div', { class: 'env-seg', role: 'group', 'aria-label': 'מה להציג לשכנים' }, MODES.map(([id, lbl, l]) =>
           h('button', { class: mode === id ? 'on' : '', onclick: () => app.store.set({ layers: { ...app.store.get().layers, ...l } }, { label: 'neighbour mode' }) }, lbl))),
         h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!app.store.get().environment?.housesGhost,
-          onchange: (e) => app.store.set({ environment: { ...(app.store.get().environment || {}), housesGhost: e.target.checked } }, { label: 'houses ghost' }) }), 'בתים מפורטים שקופים (לראות צל)'),
+          onchange: (e) => app.store.set({ environment: { ...(app.store.get().environment || {}), housesGhost: e.target.checked } }, { label: 'houses ghost' }) }), 'גושי הבתים שקופים (לראות צל)'),
         h('label', { class: 'row env-slider' }, `שקיפות מעטפות: ${100 - pct}%`,
           h('input', { type: 'range', min: Math.round(lo * 100), max: Math.round(hi * 100), step: 5, value: pct,
             title: 'אטימות המעטפות. הצל שהמעטפות מטילות נשאר מלא בכל ערך – כך רואים את הצל על המגרש דרך המעטפה',
@@ -113,7 +113,7 @@ export function buildControls(app, env) {
         h('div', { class: 'btns' },
           h('button', { onclick: () => { const v = overviewView(app); app.viewer.flyTo(v.target, v.cam); } }, 'מבט על השכונה'),
           h('button', { onclick: () => app.ui.openTab('sun') }, 'שמש וצל…')),
-        h('p', { class: 'muted' }, 'מפורט = הבית מגיליון 04 (מיושר, בקווי הבניין, ±0.00+8.00) עם חלונות ודלת להמחשה, חומות לפי A_1 §14 ונספח 009, חצר, עצים ותאורה. מעטפת = נפח מקסימלי לפי תמל/1016.'),
+        h('p', { class: 'muted' }, 'השכנים כבויים בכל פתיחה. גושים = הבית מגיליון 04 (מיושר, בקווי הבניין, ±0.00+8.00) כגוש פשוט, בלי חומות וחצרות. מעטפת = נפח מקסימלי לפי תמל/1016.'),
       );
       return wrap;
     },

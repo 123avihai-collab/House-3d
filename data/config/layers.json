@@ -148,12 +148,14 @@
     {
      "id": "neighborLots",
      "label": "מגרשי שכנים (פני קרקע סופיים)",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborLotLines",
      "label": "גבולות מגרשי השכנים",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "streetHeightOutline",
@@ -162,18 +164,9 @@
     },
     {
      "id": "neighborHouses",
-     "label": "בתי השכנים – מפורט (חלונות, דלתות, חניות)",
-     "visible": false
-    },
-    {
-     "id": "neighborFences",
-     "label": "חומות ושערים (חיפוי אבן, טיח, קופינג)",
-     "visible": false
-    },
-    {
-     "id": "neighborYards",
-     "label": "חצרות: דשא, שבילים, חניות",
-     "visible": false
+     "label": "בתי השכנים – גושים פשוטים (מתאר וגובה, לצל)",
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "streetFurniture",
@@ -183,32 +176,38 @@
     {
      "id": "neighborEnvelopes",
      "label": "מעטפות בתי שכנים (תמל/1016, 2 קומות)",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborSheet04",
      "label": "בתי השכנים לפי גיליון 04 (תכנית בינוי)",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborParking",
      "label": "מבני חניה של השכנים (גיליון 04, 2.70 מ')",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborEntrances",
      "label": "כניסות ראשיות של השכנים (גיליון 04)",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborBuildingLines",
      "label": "קווי בניין של השכנים",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborLabels",
      "label": "מספרי מגרשים וגבהים של השכנים",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "contextParcels",

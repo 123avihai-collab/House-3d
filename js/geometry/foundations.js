@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { sheetName, OURS } from '../core/names.js';
 
@@ -122,7 +123,12 @@ export function buildFoundations(ctx) {
       });
       scene.add(g); continue;
     }
-    const m = prism(s.outlineITM, s.holesITM || [], H(s.top - s.thickness_m), H(s.top), concSlab);
+    // display outline minus the basement walls / beams through its depth (data/structure/slab-display.json – Avihai 11.12.2026)
+    const dp = s.variant?.show === 'changed' ? null : data.slabDisplay?.slabs?.[s.id];
+    const m = dp?.length === 1 ? prism(dp[0].ringITM, dp[0].holesITM, H(s.top - s.thickness_m), H(s.top), concSlab)
+      : dp?.length ? new THREE.Mesh(mergeGeometries(dp.map(p => prism(p.ringITM, p.holesITM, H(s.top - s.thickness_m), H(s.top), concSlab).geometry), false), concSlab)
+      : prism(s.outlineITM, s.holesITM || [], H(s.top - s.thickness_m), H(s.top), concSlab);
+    m.castShadow = m.receiveShadow = true;
     const g = new THREE.Group(); g.add(m);
     if (s.change) {
       g.add(edges(m, D.ownerChangeColor));

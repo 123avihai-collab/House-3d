@@ -34,7 +34,7 @@ export function buildEnvironment(ctx) {
   R.defer(['street', 'streetHeightOutline'], () => { env.streets = buildStreets(ctx, mats); });
   R.defer(['neighborEnvelopes'], () => { env.envelopes = buildEnvelopes(ctx, mats, lots); });
   R.defer(['neighborSheet04', 'neighborParking', 'neighborEntrances'], () => { env.sheet04 = buildSheet04(ctx, mats, lots); });
-  R.defer(['neighborHouses', 'neighborFences', 'neighborYards', 'streetFurniture'], () => { env.details = buildDetails(ctx, mats, lots); });
+  R.defer(['neighborHouses', 'streetFurniture'], () => { env.details = buildDetails(ctx, mats, lots); });
   return env;
 }
 

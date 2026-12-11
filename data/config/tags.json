@@ -10,13 +10,11 @@
     {
      "id": "neighbors",
      "label": "שכנים",
-     "note": "מגרשי השכנים, בתים, חומות, חצרות, קווים ותוויות",
+     "note": "מגרשי השכנים, גושי הבתים (מתאר וגובה), קווים ותוויות – כבוי בכל פתיחה",
      "layers": [
       "neighborLots",
       "neighborLotLines",
       "neighborHouses",
-      "neighborFences",
-      "neighborYards",
       "neighborEnvelopes",
       "neighborSheet04",
       "neighborParking",
@@ -28,9 +26,7 @@
       "neighborLots",
       "neighborLotLines",
       "neighborLabels",
-      "neighborHouses",
-      "neighborFences",
-      "neighborYards"
+      "neighborHouses"
      ],
      "anyOn": true
     },

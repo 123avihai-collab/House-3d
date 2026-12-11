@@ -1381,9 +1381,9 @@ def main():
         # one (B-30 +4.15) frames into it – with the highest the wall floated 10 cm over the corner (Avihai's note 2.3)
         bot = min(x[0] for x in sup) if sup else 6.65
         on = ', '.join(x[1] for x in sorted(set(sup))) if sup else None
-        mr = q.minimum_rotated_rectangle; xy = list(mr.exterior.coords)
+        mr = q.minimum_rotated_rectangle; xy = list(mr.exterior.coords)   # thickness = area / length: the 5 cm corner nub inflated the bounding box to 65 (K-31/K-41 dims: 60)
         roof_walls.append({'id': f'RW{len(roof_walls) + 1}', 'tag': None, 'footprintITM': ring(q), 'holesITM': holes(q), 'area_m2': r3(q.area),
-                           'thickness_m': r3(min(math.dist(xy[0], xy[1]), math.dist(xy[1], xy[2]))), 'bottomRel': bot, 'topRel': 8.0, 'standsOn': on,
+                           'thickness_m': r3(q.area / max(math.dist(xy[0], xy[1]), math.dist(xy[1], xy[2]))), 'bottomRel': bot, 'topRel': 8.0, 'standsOn': on,
                            'status': 'approx', 'thick': True, 'displayName': 'קיר 60 בפינת הפרגולה (ללא שם בתוכנית)',
                            'noRebar': True, 'noRebarNote': 'הזיון של הקיר מופיע בגיליון K-32 (פריסת ברזל קורות קומה א\'), בלי שם קיר: "לצקת את הקיר שלושים עם 2 רשתות לכל אורכו ואז לקשור רשת נוספת עם קלמרות" (2 רשתות לכל קיר 30, רשת נוספת ליציקת הקיר), 3Φ16 L=685 ב.ע ו-3Φ16 L=685 ב.ת, "אין לפרק טפסנות לפני קשיחות תקרה!". הזיון עצמו עוד לא נבנה במודל.',
                            'note': 'עמוד-קיר עבה בפינת הפרגולה: מילוי מוקווקו ב-K-41, ב-K-31 הערה "ליציקת הקיר!" – מראש הקורות שמתחתיו (פינת B-27 / B-28 +4.05) עד +8.00; '

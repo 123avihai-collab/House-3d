@@ -1,276 +1,279 @@
 {
-  "_doc": "PBR materials. Textures from Poly Haven (CC0), see assets/CREDITS.json. 'size_m' = real-world size of one texture tile (from Poly Haven asset dimensions), used for world-space UVs. Final finish choices will come from the design-decisions document (materials/colours only).",
-  "materials": {
-    "asphalt": {
-      "texture": "assets/textures/asphalt_02",
-      "size_m": 3.0,
-      "tint": "#ffffff",
-      "roughness": 1.0,
-      "envMapIntensity": 0.8
-    },
-    "pavers": {
-      "texture": "assets/textures/interlocking_concrete_pavers",
-      "size_m": 1.8,
-      "tint": "#e8e2d8",
-      "roughness": 1.0,
-      "envMapIntensity": 0.8
-    },
-    "curb": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#f2f0ea",
-      "roughness": 1.0,
-      "envMapIntensity": 0.8
-    },
-    "soilPlot": {
-      "texture": "assets/textures/dry_ground_01",
-      "size_m": 4.0,
-      "tint": "#ffffff",
-      "roughness": 1.0,
-      "envMapIntensity": 0.7
-    },
-    "soilLot": {
-      "texture": "assets/textures/dry_ground_01",
-      "size_m": 4.0,
-      "tint": "#d9cfc0",
-      "roughness": 1.0,
-      "envMapIntensity": 0.7
-    },
-    "soilCut": {
-      "texture": "assets/textures/excavated_soil_wall",
-      "size_m": 2.0,
-      "tint": "#ffffff",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6
-    },
-    "context": {
-      "color": "#7cc0e6",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6,
-      "_why": "משטח הייחוס סביב השכונה (ללא נתוני גובה) – תכלת בהיר, ממשיך את רקע השמיים (בקשת אביחי 06.12.2026: רקע כחול בהיר ונעים, תכלת). צבע תצוגה בלבד."
-    },
-    "envelope": {
-      "color": "#d7ccc8",
-      "roughness": 0.9,
-      "transparent": true,
-      "opacity": 0.55,
-      "envMapIntensity": 0.8
-    },
-    "existing": {
-      "color": "#4fc3f7",
-      "roughness": 0.6,
-      "transparent": true,
-      "opacity": 0.45,
-      "envMapIntensity": 0.5
-    },
-    "concrete": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#a7adb2",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "concreteWall": {
-      "_doc": "קירות ועמודי בטון – גוון הבטון הרגיל של המודל (אביחי 11.12.2026: לא לשנות את צבע הקירות, העמודים והקורות). ההפרדה בין קיר לקורה – בקו מתאר כהה (display.json framing.elementEdgeColor)",
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#a7adb2",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "concreteBeam": {
-      "_doc": "קורות בטון – גוון בטון כחול, כמו הכחול של הקורות בדשבורד הקונסטרוקטור (בקשת אביחי 11.12.2026). כפתור 'צבע לפי סוג' מחזיר את כולם לבטון אחיד (display.json kindColors)",
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#5b7cc4",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "concreteColumn": {
-      "_doc": "עמודי בטון (C) – גוון בטון בורדו עמום, כדי להבדיל עמוד מקיר (בקשת אביחי 11.12.2026). שונה מהאדום של סימוני הבעיה (#e53935). קירות, קורות ורצפות לא השתנו",
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#8c4f5e",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "soilPit": {
-      "texture": "assets/textures/dry_ground_01",
-      "size_m": 4.0,
-      "tint": "#b9a38a",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6
-    },
-    "shoring": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#e8a46a",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "concreteSlab": {
-      "_doc": "רצפות ותקרות יצוקות – אותו צבע ואותו גוון כמו הבטון של הקירות, העמודים והקורות (#a7adb2), רק אפור בהיר יותר, כדי להבדיל ביניהם (בקשת אביחי 11.12.2026)",
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#d9dcde",
-      "polygonOffset": [2, 4],
-      "_docPolygonOffset": "הרצפה נסוגה מאחורי כל פאה שבמישור אחד איתה: הקורה מוצגת בחתך המלא שלה (למשל 20/60) והרצפה לא חוצה אותה, בלי ריצוד (אביחי 11.12.2026)",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "concreteProvisional": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#e2c6a4",
-      "roughness": 0.95,
-      "envMapIntensity": 0.8
-    },
-    "stairLight": {
-      "color": "#8a7560",
-      "roughness": 0.7,
-      "envMapIntensity": 0.8,
-      "_note": "מדרגות קלות – החומר לפי מסמך העיצוב (חסר); צבע ניטרלי זמני"
-    },
-    "cabinetSteel": {
-      "color": "#b0b6ba",
-      "roughness": 0.45,
-      "envMapIntensity": 1.0,
-      "_note": "ארון חשמל (פח) – צבע ניטרלי זמני"
-    },
-    "glass": {
-      "color": "#a9cfe0",
-      "roughness": 0.05,
-      "transparent": true,
-      "opacity": 0.35,
-      "envMapIntensity": 1.2,
-      "_note": "זכוכית – זמני עד מפרט החלונות"
-    },
-    "windowFrame": {
-      "color": "#3f4448",
-      "roughness": 0.45,
-      "envMapIntensity": 1.0,
-      "_note": "מסגרת אלומיניום – צבע לפי מסמך העיצוב (חסר)"
-    },
-    "doorLeaf": {
-      "color": "#9a7b5c",
-      "roughness": 0.6,
-      "envMapIntensity": 0.9,
-      "_note": "כנף דלת – צבע לפי מסמך העיצוב (חסר)"
-    },
-    "voidFormer": {
-      "color": "#5f5b55",
-      "roughness": 0.9,
-      "envMapIntensity": 0.8,
-      "_note": "ארגזי הפרדה (פוליביד, פלסטיק אפור כהה) מתחת לרצפה התלויה – צבע להמחשה בלבד"
-    },
-    "leanConcrete": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 2.0,
-      "tint": "#d2cfc8",
-      "roughness": 1,
-      "envMapIntensity": 0.8,
-      "_note": "בטון רזה – טקסטורת הבטון בגוון בהיר"
-    },
-    "steelFrame": {
-      "color": "#5b646b",
-      "roughness": 0.45,
-      "envMapIntensity": 1,
-      "_note": "משקוף פלדה של חלון / דלת הממ\"ד, נוצק בקיר – צבע להמחשה"
-    },
-    "blastLeaf": {
-      "color": "#d9dcd8",
-      "roughness": 0.4,
-      "metalness": 0.35,
-      "envMapIntensity": 1,
-      "_note": "כנפי הפלדה של חלון / דלת הממ\"ד – צבע להמחשה (מסמך העיצוב חסר)"
-    },
-    "floorFillSumsum": {
-      "texture": "assets/textures/gravel_stones",
-      "size_m": 1.2,
-      "tint": "#ffffff",
-      "roughness": 1.0,
-      "envMapIntensity": 0.7,
-      "_doc": "שכבת מילוי סומסום וחול מתחת לריצוף – טקסטורת אבנים קטנות (Poly Haven gravel_stones, CC0; מפת הצבע הובהרה לגוון בז' כדי שיהיה שונה מהבטון) כדי לזהות את השכבה; קנה מידה 1.2 מ' – תצוגה, לא מידת אבן"
-    },
-    "envFsWalk": {
-      "texture": "assets/textures/rectangular_paving_grey",
-      "size_m": 1.0,
-      "tint": "#b9b8b5",
-      "roughness": 1.0,
-      "envMapIntensity": 0.8,
-      "_why": "אבן משתלבת 'מלבן' 20/8/10 בגוון אפור (נספח 003 פרט 14 – 'גוון לבחירה, לא ניתן לבחור את גוון הרחוב'); 10 אבנים × 0.10 מ' באריח הטקסטורה = 1.0 מ'"
-    },
-    "envFsLane": {
-      "texture": "assets/textures/rectangular_paving_grey",
-      "size_m": 1.0,
-      "tint": "#3c3c3e",
-      "roughness": 1.0,
-      "envMapIntensity": 0.7,
-      "_why": "אבן משתלבת 'מלבן' שחור 20/8/10 – נתיב הנסיעה (נספח 003 פרט 14)"
-    },
-    "envFsGutter": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 1.0,
-      "tint": "#cfccc4",
-      "roughness": 1.0,
-      "envMapIntensity": 0.8,
-      "_why": "אבן תעלה דו-שיפועית 30/10/50 (בטון)"
-    },
-    "envFsEdge": {
-      "texture": "assets/textures/concrete_floor_01",
-      "size_m": 1.0,
-      "tint": "#a9a7a2",
-      "roughness": 1.0,
-      "envMapIntensity": 0.8,
-      "_why": "אבן גן 'רמות' אפור 12.5/18.75/50"
-    },
-    "envFsIsland": {
-      "texture": "assets/textures/dry_ground_01",
-      "size_m": 2.0,
-      "tint": "#8a6f55",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6,
-      "_why": "אי שתילה – אדמת גן"
-    },
-    "envFsBase": {
-      "texture": "assets/textures/gravel_stones",
-      "size_m": 1.0,
-      "tint": "#d6d0c4",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6,
-      "_why": "שולי הריצוף (מצע) – תצוגה בלבד, שכבות המבנה לא כתובות"
-    },
-    "gardenBase": {
-      "texture": "assets/textures/gravel_stones",
-      "size_m": 1.0,
-      "tint": "#cfc6b4",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6,
-      "_doc": "מצע מהודק בגינה (OC-17) – טקסטורת חצץ (Poly Haven gravel_stones, CC0), תצוגה בלבד"
-    },
-    "soilFillLocal": {
-      "texture": "assets/textures/dry_ground_01",
-      "size_m": 4.0,
-      "tint": "#a88f72",
-      "roughness": 1.0,
-      "envMapIntensity": 0.6,
-      "_doc": "מילוי אדמה מקומית (OC-17) – גוון כהה מפני הקרקע, תצוגה בלבד"
-    },
-    "gardenTurf": {
-      "texture": "assets/textures/leafy_grass",
-      "size_m": 2.0,
-      "tint": "#9fd07a",
-      "roughness": 0.9,
-      "envMapIntensity": 0.7,
-      "_doc": "דשא סינטטי בגינות (OC-17) – טקסטורת דשא (Poly Haven leafy_grass, CC0) בגוון ירוק אחיד, תצוגה בלבד"
-    },
-    "envDriveway": {
-      "texture": "assets/textures/rectangular_paving_grey",
-      "size_m": 1.5,
-      "tint": "#6e6f72",
-      "roughness": 1.0,
-      "envMapIntensity": 0.75,
-      "_why": "אבן משתלבת \"מלבן\" אפור גרפיט 15/30/7 – כניסת החניה בתוך המגרש (נספח פרטי פיתוח 003, פרט 10); אריח הטקסטורה = 10 אבנים × 0.15 מ' = 1.5 מ'; הגוון – קירוב (תצוגה)"
-    }
+ "_doc": "PBR materials. Textures from Poly Haven (CC0), see assets/CREDITS.json. 'size_m' = real-world size of one texture tile (from Poly Haven asset dimensions), used for world-space UVs. Final finish choices will come from the design-decisions document (materials/colours only).",
+ "materials": {
+  "asphalt": {
+   "texture": "assets/textures/asphalt_02",
+   "size_m": 3.0,
+   "tint": "#ffffff",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8
+  },
+  "pavers": {
+   "texture": "assets/textures/interlocking_concrete_pavers",
+   "size_m": 1.8,
+   "tint": "#e8e2d8",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8
+  },
+  "curb": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#f2f0ea",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8
+  },
+  "soilPlot": {
+   "texture": "assets/textures/dry_ground_01",
+   "size_m": 4.0,
+   "tint": "#ffffff",
+   "roughness": 1.0,
+   "envMapIntensity": 0.7
+  },
+  "soilLot": {
+   "texture": "assets/textures/dry_ground_01",
+   "size_m": 4.0,
+   "tint": "#d9cfc0",
+   "roughness": 1.0,
+   "envMapIntensity": 0.7
+  },
+  "soilCut": {
+   "texture": "assets/textures/excavated_soil_wall",
+   "size_m": 2.0,
+   "tint": "#ffffff",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6
+  },
+  "context": {
+   "color": "#7cc0e6",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6,
+   "_why": "משטח הייחוס סביב השכונה (ללא נתוני גובה) – תכלת בהיר, ממשיך את רקע השמיים (בקשת אביחי 06.12.2026: רקע כחול בהיר ונעים, תכלת). צבע תצוגה בלבד."
+  },
+  "envelope": {
+   "color": "#d7ccc8",
+   "roughness": 0.9,
+   "transparent": true,
+   "opacity": 0.55,
+   "envMapIntensity": 0.8
+  },
+  "existing": {
+   "color": "#4fc3f7",
+   "roughness": 0.6,
+   "transparent": true,
+   "opacity": 0.45,
+   "envMapIntensity": 0.5
+  },
+  "concrete": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#a7adb2",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "concreteWall": {
+   "_doc": "קירות בטון מזוין (כל הקירות מגיליונות הקונסטרוקטור K-11…K-41, כולל קירות המרתף) – גוון בטון חול-אוקר עמום, כדי להבדיל אותם מקירות הבלוקים ומהעמודים (בקשת אביחי 11.12.2026). ההפרדה בין קיר לקורה גם בקו מתאר כהה (display.json framing.elementEdgeColor)",
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#b59b6a",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "concreteBeam": {
+   "_doc": "קורות בטון – גוון בטון כחול, כמו הכחול של הקורות בדשבורד הקונסטרוקטור (בקשת אביחי 11.12.2026). כפתור 'צבע לפי סוג' מחזיר את כולם לבטון אחיד (display.json kindColors)",
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#5b7cc4",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "concreteColumn": {
+   "_doc": "עמודי בטון (C) – גוון בטון בורדו עמום, כדי להבדיל עמוד מקיר (בקשת אביחי 11.12.2026). שונה מהאדום של סימוני הבעיה (#e53935). קירות, קורות ורצפות לא השתנו",
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#8c4f5e",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "soilPit": {
+   "texture": "assets/textures/dry_ground_01",
+   "size_m": 4.0,
+   "tint": "#b9a38a",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6
+  },
+  "shoring": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#e8a46a",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "concreteSlab": {
+   "_doc": "רצפות ותקרות יצוקות – אותו צבע ואותו גוון כמו הבטון של הקירות, העמודים והקורות (#a7adb2), רק אפור בהיר יותר, כדי להבדיל ביניהם (בקשת אביחי 11.12.2026)",
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#d9dcde",
+   "polygonOffset": [
+    2,
+    4
+   ],
+   "_docPolygonOffset": "הרצפה נסוגה מאחורי כל פאה שבמישור אחד איתה: הקורה מוצגת בחתך המלא שלה (למשל 20/60) והרצפה לא חוצה אותה, בלי ריצוד (אביחי 11.12.2026)",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "concreteProvisional": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#e2c6a4",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
+  "stairLight": {
+   "color": "#8a7560",
+   "roughness": 0.7,
+   "envMapIntensity": 0.8,
+   "_note": "מדרגות קלות – החומר לפי מסמך העיצוב (חסר); צבע ניטרלי זמני"
+  },
+  "cabinetSteel": {
+   "color": "#b0b6ba",
+   "roughness": 0.45,
+   "envMapIntensity": 1.0,
+   "_note": "ארון חשמל (פח) – צבע ניטרלי זמני"
+  },
+  "glass": {
+   "color": "#a9cfe0",
+   "roughness": 0.05,
+   "transparent": true,
+   "opacity": 0.35,
+   "envMapIntensity": 1.2,
+   "_note": "זכוכית – זמני עד מפרט החלונות"
+  },
+  "windowFrame": {
+   "color": "#3f4448",
+   "roughness": 0.45,
+   "envMapIntensity": 1.0,
+   "_note": "מסגרת אלומיניום – צבע לפי מסמך העיצוב (חסר)"
+  },
+  "doorLeaf": {
+   "color": "#9a7b5c",
+   "roughness": 0.6,
+   "envMapIntensity": 0.9,
+   "_note": "כנף דלת – צבע לפי מסמך העיצוב (חסר)"
+  },
+  "voidFormer": {
+   "color": "#5f5b55",
+   "roughness": 0.9,
+   "envMapIntensity": 0.8,
+   "_note": "ארגזי הפרדה (פוליביד, פלסטיק אפור כהה) מתחת לרצפה התלויה – צבע להמחשה בלבד"
+  },
+  "leanConcrete": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#d2cfc8",
+   "roughness": 1,
+   "envMapIntensity": 0.8,
+   "_note": "בטון רזה – טקסטורת הבטון בגוון בהיר"
+  },
+  "steelFrame": {
+   "color": "#5b646b",
+   "roughness": 0.45,
+   "envMapIntensity": 1,
+   "_note": "משקוף פלדה של חלון / דלת הממ\"ד, נוצק בקיר – צבע להמחשה"
+  },
+  "blastLeaf": {
+   "color": "#d9dcd8",
+   "roughness": 0.4,
+   "metalness": 0.35,
+   "envMapIntensity": 1,
+   "_note": "כנפי הפלדה של חלון / דלת הממ\"ד – צבע להמחשה (מסמך העיצוב חסר)"
+  },
+  "floorFillSumsum": {
+   "texture": "assets/textures/gravel_stones",
+   "size_m": 1.2,
+   "tint": "#ffffff",
+   "roughness": 1.0,
+   "envMapIntensity": 0.7,
+   "_doc": "שכבת מילוי סומסום וחול מתחת לריצוף – טקסטורת אבנים קטנות (Poly Haven gravel_stones, CC0; מפת הצבע הובהרה לגוון בז' כדי שיהיה שונה מהבטון) כדי לזהות את השכבה; קנה מידה 1.2 מ' – תצוגה, לא מידת אבן"
+  },
+  "envFsWalk": {
+   "texture": "assets/textures/rectangular_paving_grey",
+   "size_m": 1.0,
+   "tint": "#b9b8b5",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8,
+   "_why": "אבן משתלבת 'מלבן' 20/8/10 בגוון אפור (נספח 003 פרט 14 – 'גוון לבחירה, לא ניתן לבחור את גוון הרחוב'); 10 אבנים × 0.10 מ' באריח הטקסטורה = 1.0 מ'"
+  },
+  "envFsLane": {
+   "texture": "assets/textures/rectangular_paving_grey",
+   "size_m": 1.0,
+   "tint": "#3c3c3e",
+   "roughness": 1.0,
+   "envMapIntensity": 0.7,
+   "_why": "אבן משתלבת 'מלבן' שחור 20/8/10 – נתיב הנסיעה (נספח 003 פרט 14)"
+  },
+  "envFsGutter": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 1.0,
+   "tint": "#cfccc4",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8,
+   "_why": "אבן תעלה דו-שיפועית 30/10/50 (בטון)"
+  },
+  "envFsEdge": {
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 1.0,
+   "tint": "#a9a7a2",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8,
+   "_why": "אבן גן 'רמות' אפור 12.5/18.75/50"
+  },
+  "envFsIsland": {
+   "texture": "assets/textures/dry_ground_01",
+   "size_m": 2.0,
+   "tint": "#8a6f55",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6,
+   "_why": "אי שתילה – אדמת גן"
+  },
+  "envFsBase": {
+   "texture": "assets/textures/gravel_stones",
+   "size_m": 1.0,
+   "tint": "#d6d0c4",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6,
+   "_why": "שולי הריצוף (מצע) – תצוגה בלבד, שכבות המבנה לא כתובות"
+  },
+  "gardenBase": {
+   "texture": "assets/textures/gravel_stones",
+   "size_m": 1.0,
+   "tint": "#cfc6b4",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6,
+   "_doc": "מצע מהודק בגינה (OC-17) – טקסטורת חצץ (Poly Haven gravel_stones, CC0), תצוגה בלבד"
+  },
+  "soilFillLocal": {
+   "texture": "assets/textures/dry_ground_01",
+   "size_m": 4.0,
+   "tint": "#a88f72",
+   "roughness": 1.0,
+   "envMapIntensity": 0.6,
+   "_doc": "מילוי אדמה מקומית (OC-17) – גוון כהה מפני הקרקע, תצוגה בלבד"
+  },
+  "gardenTurf": {
+   "texture": "assets/textures/leafy_grass",
+   "size_m": 2.0,
+   "tint": "#9fd07a",
+   "roughness": 0.9,
+   "envMapIntensity": 0.7,
+   "_doc": "דשא סינטטי בגינות (OC-17) – טקסטורת דשא (Poly Haven leafy_grass, CC0) בגוון ירוק אחיד, תצוגה בלבד"
+  },
+  "envDriveway": {
+   "texture": "assets/textures/rectangular_paving_grey",
+   "size_m": 1.5,
+   "tint": "#6e6f72",
+   "roughness": 1.0,
+   "envMapIntensity": 0.75,
+   "_why": "אבן משתלבת \"מלבן\" אפור גרפיט 15/30/7 – כניסת החניה בתוך המגרש (נספח פרטי פיתוח 003, פרט 10); אריח הטקסטורה = 10 אבנים × 0.15 מ' = 1.5 מ'; הגוון – קירוב (תצוגה)"
   }
+ }
 }

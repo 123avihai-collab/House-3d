@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 5,
+ "model": 6,
  "date": "11.12.2026",
- "time": "23:47",
- "note": "עמודים בגוון בטון בורדו עמום",
+ "time": "23:55",
+ "note": "קורות כחולות, עמודים רציפים דרך הקורות, רצפה לא חוצה קורה, כפתור צבע לפי סוג, OC-2 חזר לקיר רגיל",
  "history": [
+  {
+   "model": 6,
+   "date": "11.12.2026",
+   "time": "23:55",
+   "note": "קורות כחולות, עמודים רציפים דרך הקורות, רצפה לא חוצה קורה, כפתור צבע לפי סוג, OC-2 חזר לקיר רגיל"
+  },
   {
    "model": 5,
    "date": "11.12.2026",

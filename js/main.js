@@ -97,7 +97,7 @@ async function main() {
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: false, proposalShow: {},
-    quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true },
+    quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true },
   };
   const store = new StateStore(defaults);
   // a step index from a saved state / link / import that does not exist (the sequence changed) must not break the app
@@ -164,6 +164,7 @@ async function main() {
   const concreteMats = ['concrete', 'concreteProvisional', 'leanConcrete'].map(k => { try { return materials.get(k); } catch { return null; } }).filter(Boolean);
   const applyState = (s) => {
     for (const m of concreteMats) { const on = !!s.showHidden; if (m.transparent !== on) { m.transparent = on; m.opacity = on ? display.xray.concreteOpacity : 1; m.depthWrite = !on; m.needsUpdate = true; } }
+    if (display.framing.kindColors && materials.uniform?.on !== (s.quality.kindColors !== false)) materials.setKindColors(display.framing.kindColors, s.quality.kindColors !== false);   // colour by element kind on / off (Avihai 11.12.2026)
     registry.apply(s);
     app.sun.update(s.sun.date, s.sun.minutes);
     viewer.setAO(s.quality.ao);

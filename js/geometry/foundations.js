@@ -145,7 +145,9 @@ export function buildFoundations(ctx) {
     const ring = [[E1 - uy * hw, N1 + ux * hw], [E2 - uy * hw, N2 + ux * hw], [E2 + uy * hw, N2 - ux * hw], [E1 + uy * hw, N1 - ux * hw]];
     // an element marked by an owner query (owner-changes.json kind 'query', highlight: [ids]) – red, with the OC tag (Avihai 09.11)
     const q = (data.ownerChanges?.changes || []).find(c => c.kind === 'query' && (c.highlight || []).includes(b.id));
-    const m = prism(ring, [], H(b.bottomRel), H(b.topRel), q ? new THREE.MeshStandardMaterial({ color: D.ownerChangeColor, roughness: 0.6 }) : concBeam);
+    const EB = D.beamInflate_m ?? 0.003, w2 = hw + EB;   // display only: a hair bigger than the slab around it – full section shown, no slab band through it
+    const ringD = [[E1 - ux * EB - uy * w2, N1 - uy * EB + ux * w2], [E2 + ux * EB - uy * w2, N2 + uy * EB + ux * w2], [E2 + ux * EB + uy * w2, N2 + uy * EB - ux * w2], [E1 - ux * EB + uy * w2, N1 - uy * EB - ux * w2]];
+    const m = prism(ringD, [], H(b.bottomRel) - EB, H(b.topRel) + EB, q ? new THREE.MeshStandardMaterial({ color: D.ownerChangeColor, roughness: 0.6 }) : concBeam);
     const g = new THREE.Group(); g.add(m); g.add(edges(m, q ? D.ownerChangeColor : D.provisionalEdgeColor));
     const bn = /^BU-/.test(b.id) ? sheetName(data, b.id) : null;   // BU-x: our own id, no number on the sheet
     g.add(label(`${bn ? 'ללא מספר' : b.id} ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}${q ? ' · ' + q.id + ' לבדיקה' : ''}`, (E1 + E2) / 2, (N1 + N2) / 2, H(b.topRel) + D.labelLift_m, q ? 'lbl oc-tag' : undefined));
@@ -165,8 +167,9 @@ export function buildFoundations(ctx) {
   // double pile caps (K-400 "80/60; O.K=-0.15" over two piles): cast with the K-21 beams of the zone above
   const outRings = (data.floorGround?.slab || []).filter(s => (data.tags.outdoorZones || []).includes(s.zone)).map(s => s.footprintITM);
   const inR = (E, N, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > N) !== (yj > N) && E < (xj - xi) * (N - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const capMat = materials.get('concrete').clone(); capMat.name = 'concretePileCap'; capMat.polygonOffset = true; capMat.polygonOffsetFactor = 1; capMat.polygonOffsetUnits = 2;
   for (const c of F.pileCaps || []) {
-    const m = prism(c.ringITM, [], H(c.bottomRel), H(c.topRel), concBeam);
+    const m = prism(c.ringITM, [], H(c.bottomRel), H(c.topRel), capMat);   // pile cap: plain concrete, not a beam (beams blue). Behind the beams, in front of the slab
     const g = new THREE.Group(); g.add(m); if (c.status !== 'source') g.add(edges(m, D.provisionalEdgeColor));
     const ce = c.ringITM.reduce((a, p) => [a[0] + p[0] / c.ringITM.length, a[1] + p[1] / c.ringITM.length], [0, 0]);
     g.add(label(`ראש כלונס ${c.piles.join('/')} · ${Math.round(c.width_m * 100)}/${Math.round(c.depth_m * 100)}`, ce[0], ce[1], H(c.topRel) + D.labelLift_m));

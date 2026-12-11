@@ -25,7 +25,7 @@ export function buildWallProposals(ctx) {
   let n = 0;
   for (const [floor, F] of [['ground', data.floorGround], ['first', data.floorFirst], ['roof', data.floorRoof]]) {
     for (const w of F?.walls || []) {
-      const c = OC.find(o => o.id === w.cancelledBy); if (!c) continue;
+      const c = OC.find(o => o.id === w.cancelledBy); if (!c || c.onHold) continue;   // on hold: the wall stays as in the plans, no ghost / cantilever
       const [cE, cN] = centroid(w.footprintITM);
       // 1) the cancelled wall – red ghost
       const g = new THREE.Group(); g.add(prism(w.footprintITM, w.bottomRel, w.topRel, ghostM));

@@ -127,7 +127,9 @@
    "addedLabel": "מוצע: קורת זיז מפינת הבית שתופסת את B-30 (חתך זמני) · B-4 בגג – שאלה",
    "defaultOn": false,
    "showStep": "roofWalls",
-   "proposalStatus": "pending"
+   "proposalStatus": "pending",
+   "onHold": true,
+   "holdNote": "הושהה 11.12.2026 לבקשת אביחי: הקיר מוצג שוב כקיר רגיל, כמו בתוכניות, כדי להבין אותו. הזיון שלו מופיע בגיליון K-32"
   },
   {
    "id": "OC-3",

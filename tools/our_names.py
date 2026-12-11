@@ -124,6 +124,11 @@ for F, fl, sheet, typ in ((ground, 'ground', 'K-21', 'קיר'), (first, 'first',
         if w.get('tag'): continue
         ring = w['footprintITM']; t = 'קיר' if (typ == 'מעקה' and 'מעקה' not in (w.get('displayName') or '')) else typ
         add(w['id'], sheet, t, str(cm(w['thickness_m'])), where(ring, fl), ring)
+# read off the sheet where the outline measure differs (Avihai 11.12.2026): the pergola corner wall is dimensioned 60 on K-31 / K-41
+# (outline 65 cm) and rises from K-31 ("ליציקת הקיר!", rebar in K-32)
+FROM_SHEET = {'RW21': {'sheet': 'K-31', 'size': '60', 'place': 'פינת הפרגולה'}}
+for k, v in FROM_SHEET.items():
+    if k in out: out[k].update(v)
 for w in framing['basementWalls']:
     ring = w['footprintITM']; add(w['id'], 'K-11', 'קיר מרתף', '', where(ring, 'unit'), ring)
 # slabs (no slab has a name on the sheets)

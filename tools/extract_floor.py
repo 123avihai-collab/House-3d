@@ -1385,10 +1385,10 @@ def main():
         roof_walls.append({'id': f'RW{len(roof_walls) + 1}', 'tag': None, 'footprintITM': ring(q), 'holesITM': holes(q), 'area_m2': r3(q.area),
                            'thickness_m': r3(min(math.dist(xy[0], xy[1]), math.dist(xy[1], xy[2]))), 'bottomRel': bot, 'topRel': 8.0, 'standsOn': on,
                            'status': 'approx', 'thick': True, 'displayName': 'קיר 60 בפינת הפרגולה (ללא שם בתוכנית)',
-                           'noRebar': True, 'noRebarNote': 'אין פרט זיון לקיר הזה בגיליונות K-32 / K-42 / K-43 – לא נבנה זיון במודל עד פרט מהקונסטרוקטור (הערת אביחי 2.1): פרט זיון מלא, עיגון לפינה, אישור שמדובר בזיז, K-41 בגרסת P1.',
+                           'noRebar': True, 'noRebarNote': 'הזיון של הקיר מופיע בגיליון K-32 (פריסת ברזל קורות קומה א\'), בלי שם קיר: "לצקת את הקיר שלושים עם 2 רשתות לכל אורכו ואז לקשור רשת נוספת עם קלמרות" (2 רשתות לכל קיר 30, רשת נוספת ליציקת הקיר), 3Φ16 L=685 ב.ע ו-3Φ16 L=685 ב.ת, "אין לפרק טפסנות לפני קשיחות תקרה!". הזיון עצמו עוד לא נבנה במודל.',
                            'note': 'עמוד-קיר עבה בפינת הפרגולה: מילוי מוקווקו ב-K-41, ב-K-31 הערה "ליציקת הקיר!" – מראש הקורות שמתחתיו (פינת B-27 / B-28 +4.05) עד +8.00; '
                                    'אין מתחתיו קיר או עמוד בקומת הקרקע (K-21) – נושא את קצה B-30 ואת קצה B-4 בגג כזיז מהפינה (לאישור הקונסטרוקטור).',
-                           'source': f'{K41P} מילוי מוקווקו (קיר); {K31P} "ליציקת הקיר!"'})
+                           'source': f'{K41P} מילוי מוקווקו (קיר); {K31P} "ליציקת הקיר!"; sources/structure/K-32-קומה א - פריסת ברזל קורות.pdf זיון הקיר'})
         print('thick roof wall', roof_walls[-1]['id'], r3(q.area), bot, on)
     roof_notes(roof_walls, roof_beams, first_walls, first_cols, beams, m41, to)
     import slab_seams   # seams between slab outlines over a beam (Avihai ק19)

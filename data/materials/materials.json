@@ -79,10 +79,10 @@
       "envMapIntensity": 0.8
     },
     "concreteBeam": {
-      "_doc": "קורות בטון – גוון הבטון הרגיל של המודל (אביחי 11.12.2026)",
+      "_doc": "קורות בטון – גוון בטון כחול, כמו הכחול של הקורות בדשבורד הקונסטרוקטור (בקשת אביחי 11.12.2026). כפתור 'צבע לפי סוג' מחזיר את כולם לבטון אחיד (display.json kindColors)",
       "texture": "assets/textures/concrete_floor_01",
       "size_m": 2.0,
-      "tint": "#a7adb2",
+      "tint": "#5b7cc4",
       "roughness": 0.95,
       "envMapIntensity": 0.8
     },
@@ -90,7 +90,7 @@
       "_doc": "עמודי בטון (C) – גוון בטון בורדו עמום, כדי להבדיל עמוד מקיר (בקשת אביחי 11.12.2026). שונה מהאדום של סימוני הבעיה (#e53935). קירות, קורות ורצפות לא השתנו",
       "texture": "assets/textures/concrete_floor_01",
       "size_m": 2.0,
-      "tint": "#b85a7a",
+      "tint": "#8c4f5e",
       "roughness": 0.95,
       "envMapIntensity": 0.8
     },
@@ -113,6 +113,8 @@
       "texture": "assets/textures/concrete_floor_01",
       "size_m": 2.0,
       "tint": "#d9dcde",
+      "polygonOffset": [2, 4],
+      "_docPolygonOffset": "הרצפה נסוגה מאחורי כל פאה שבמישור אחד איתה: הקורה מוצגת בחתך המלא שלה (למשל 20/60) והרצפה לא חוצה אותה, בלי ריצוד (אביחי 11.12.2026)",
       "roughness": 0.95,
       "envMapIntensity": 0.8
     },

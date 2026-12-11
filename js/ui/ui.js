@@ -169,6 +169,18 @@ export class UI {
     more.append(h('button', { 'data-k': 'plan', title: 'מבט תוכנית: ישר מלמעלה בזווית 90°, בלי פרספקטיבה, הקירות לאורך המסך (לחיצה נוספת – יציאה)', onclick: () => app.nav.planView() }, '▣'));
     const setMap = (on) => { const q = app.store.get().quality; app.store.set({ quality: { ...q, minimap: on } }, { label: 'minimap' }); };
     more.append(h('button', { 'data-k': 'minimap', title: 'מפה קטנה: הצגה / הסתרה', onclick: () => setMap(app.store.get().quality.minimap === false) }, '🗺'));
+    // colour by element kind (Avihai 11.12.2026): slabs lighter, columns burgundy, beams blue – or all one plain concrete
+    const KC = app.display.framing.kindColors;
+    if (KC) {
+      const kcTitle = 'צבע לפי סוג: ' + (KC.legend || []).map(([t]) => t).join(', ') + ' – לחיצה: הכול בטון אחיד / חזרה לצבעים';
+      more.append(h('button', { 'data-k': 'kindColors', title: kcTitle, onclick: () => {
+        const q = app.store.get().quality, on = q.kindColors === false;
+        app.store.set({ quality: { ...q, kindColors: on } }, { label: 'kindColors' });
+        this.toast(on ? 'צבע לפי סוג: ' + (KC.legend || []).map(([t, c]) => t).join(' · ') : 'כל הבטון בגוון אחיד');
+      } }, '🎨'));
+      more.lastChild.classList.toggle('on', app.store.get().quality.kindColors !== false);
+      app.store.on((st) => document.querySelector('#toolbar [data-k="kindColors"]')?.classList.toggle('on', st.quality.kindColors !== false));
+    }
     // labels: of the current step -> all -> none
     more.append(h('button', { 'data-k': 'labels', title: 'תוויות: של השלב הנוכחי / כל התוויות / בלי', onclick: () => {
       const q = app.store.get().quality; const mode = !q.labels ? 'step' : (q.labelMode || 'step') === 'step' ? 'all' : 'off';

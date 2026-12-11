@@ -40,8 +40,15 @@ export class MaterialLibrary {
       m.aoMap = tex('ao', false);
       m.aoMapIntensity = 1;
     }
+    if (d.polygonOffset) { m.polygonOffset = true; [m.polygonOffsetFactor, m.polygonOffsetUnits] = d.polygonOffset; }   // faces coplanar with a slab: the slab wins (no flicker)
     m.name = name;
+    if (this.uniform?.names.includes(name) && !this.uniform.on) m.color.set(this.uniform.tint);
     this.cache.set(name, m);
     return m;
+  }
+  // colour by element kind (Avihai 11.12.2026): lighter slabs, burgundy columns, blue beams – or all one plain concrete (display.json kindColors)
+  setKindColors(cfg, on) {
+    this.uniform = { names: cfg.materials || [], tint: cfg.uniformTint, on };
+    for (const n of this.uniform.names) { const m = this.cache.get(n); if (m) m.color.set(on ? (this.def[n].tint || '#ffffff') : cfg.uniformTint); }
   }
 }

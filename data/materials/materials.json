@@ -86,6 +86,14 @@
       "roughness": 0.95,
       "envMapIntensity": 0.8
     },
+    "concreteColumn": {
+      "_doc": "עמודי בטון (C) – גוון בטון בורדו עמום, כדי להבדיל עמוד מקיר (בקשת אביחי 11.12.2026). שונה מהאדום של סימוני הבעיה (#e53935). קירות, קורות ורצפות לא השתנו",
+      "texture": "assets/textures/concrete_floor_01",
+      "size_m": 2.0,
+      "tint": "#b85a7a",
+      "roughness": 0.95,
+      "envMapIntensity": 0.8
+    },
     "soilPit": {
       "texture": "assets/textures/dry_ground_01",
       "size_m": 4.0,

@@ -30,7 +30,7 @@ export function buildFloorSkeleton(ctx, F) {
   };
   const conc = materials.get('concrete');
   // cast slabs lighter concrete, walls / columns / beams the usual concrete with a dark outline, so a wall on a beam reads as two elements (Avihai 11.12.2026)
-  const concWall = materials.get('concreteWall'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab');
+  const concWall = materials.get('concreteWall'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab'), concCol = materials.get('concreteColumn');   // columns muted burgundy concrete (Avihai 11.12.2026)
   const outline = (m) => edges(m, D.elementEdgeColor || '#7d848a');
   const flagged = (st) => st === 'provisional' || st === 'approx';
   const stats = { slab_m3: 0, walls_m3: 0, columns_m3: 0, ceiling_m3: 0, beams_m3: 0, beamsMissing: [] };
@@ -133,7 +133,7 @@ export function buildFloorSkeleton(ctx, F) {
     scene.add(g);
   }
   for (const c of F.columns) {
-    const m = prism(c.footprintITM, [], H(c.bottomRel), H(c.topRel), concWall);
+    const m = prism(c.footprintITM, [], H(c.bottomRel), H(c.topRel), concCol);
     const g = new THREE.Group(); g.add(m); g.add(flagged(c.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
     g.add(label(`${c.id} ${c.size_cm[0]}/${c.size_cm[1]}`, c.footprintITM, H(c.topRel) + D.labelLift_m));
     stats.columns_m3 += new THREE.Box3().setFromObject(m).getSize(new THREE.Vector3()).y * c.size_cm[0] * c.size_cm[1] / 1e4;

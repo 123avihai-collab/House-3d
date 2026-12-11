@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 4,
+ "model": 5,
  "date": "11.12.2026",
- "time": "23:34",
- "note": "שמות לפי התוכניות בלבד (שם שלנו לאלמנט בלי שם בגיליון), רצפות ותקרות יצוקות באפור בהיר יותר, קו מתאר עדין בין קיר לקורה",
+ "time": "23:47",
+ "note": "עמודים בגוון בטון בורדו עמום",
  "history": [
+  {
+   "model": 5,
+   "date": "11.12.2026",
+   "time": "23:47",
+   "note": "עמודים בגוון בטון בורדו עמום"
+  },
   {
    "model": 4,
    "date": "11.12.2026",

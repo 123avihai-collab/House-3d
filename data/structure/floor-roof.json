@@ -55,7 +55,8 @@
    "standsOn": "רצועה ‎+6.65…+8.00 (מפלסי הנקודה \"+8.00 / +6.65\" ב-K-41) – מתחתיה קירות / חלונות קומה א'",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW2",
@@ -86,7 +87,8 @@
    "standsOn": "רצועה ‎+6.65…+8.00 (מפלסי הנקודה \"+8.00 / +6.65\" ב-K-41) – מתחתיה קירות / חלונות קומה א'",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW3",
@@ -173,7 +175,8 @@
    "standsOn": "שפת תקרת הגג (יצוקה עם המעקה) ‎+6.65",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW4",
@@ -213,7 +216,8 @@
    "status": "provisional",
    "note": "ראש +8.00 לפי מפלסי הנקודה שב-K-41 (לא ליד הקיר הזה)",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW5",
@@ -244,7 +248,8 @@
    "standsOn": "רצועה ‎+6.65…+8.00 (מפלסי הנקודה \"+8.00 / +6.65\" ב-K-41) – מתחתיה קירות / חלונות קומה א'",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW6",
@@ -295,7 +300,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW7",
@@ -337,7 +343,8 @@
    "trimmedBy": "B-8",
    "note": "החלק שבקו הקורה B-8 (22/135, +6.65…+8.00) הוא הקורה עצמה – נחתך מהמעקה (הערת אביחי 2.5)",
    "displayName": "מעקה גג (ללא שם בתוכנית)",
-   "geometryFix": "קצה הקיר הוזז 1 ס\"מ לכל היותר כדי לגעת ב-B-8, כמו בגיליון K-41 (רווח שרטוט, לא מידה). 12.12.2026"
+   "geometryFix": "קצה הקיר הוזז 1 ס\"מ לכל היותר כדי לגעת ב-B-8, כמו בגיליון K-41 (רווח שרטוט, לא מידה). 12.12.2026",
+   "displayKind": "parapet"
   },
   {
    "id": "RW8",
@@ -388,7 +395,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW9",
@@ -427,7 +435,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W5)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W5)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW10",
@@ -458,7 +467,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W2)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W2)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW11",
@@ -489,7 +499,8 @@
    "standsOn": "רצועה ‎+6.65…+8.00 (מפלסי הנקודה \"+8.00 / +6.65\" ב-K-41) – מתחתיה קירות / חלונות קומה א'",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW12",
@@ -520,7 +531,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW13",
@@ -552,7 +564,8 @@
    "status": "provisional",
    "note": "ראש +8.00 לפי מפלסי הנקודה שב-K-41 (לא ליד הקיר הזה)",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W12)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W12)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW14",
@@ -583,7 +596,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW15",
@@ -622,7 +636,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W4)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W4)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW16",
@@ -653,7 +668,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W7)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W7)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW17",
@@ -684,7 +700,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית)"
+   "displayName": "מעקה גג (ללא שם בתוכנית)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW18",
@@ -715,7 +732,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W2)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W2)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW19",
@@ -750,7 +768,8 @@
    "standsOn": "תקרת הגג +6.90",
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
-   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W7)"
+   "displayName": "מעקה גג (ללא שם בתוכנית – מעל W7)",
+   "displayKind": "parapet"
   },
   {
    "id": "RW20",
@@ -782,7 +801,8 @@
    "status": "source",
    "source": "sources/structure/k-41.dxf IfcWall \"Beton Ole\"; ראש: מפלס נקודה \"+8.00 / +6.65\" ב-sources/structure/K-41-תוכנית קומה גג - גיאומטריה.pdf",
    "displayName": "מעקה גג (ללא שם בתוכנית)",
-   "geometryFix": "קצה הקיר הוזז 2 ס\"מ לכל היותר כדי לגעת ב-B-6, כמו בגיליון K-41 (רווח שרטוט, לא מידה). 12.12.2026"
+   "geometryFix": "קצה הקיר הוזז 2 ס\"מ לכל היותר כדי לגעת ב-B-6, כמו בגיליון K-41 (רווח שרטוט, לא מידה). 12.12.2026",
+   "displayKind": "parapet"
   },
   {
    "id": "RW21",
@@ -882,7 +902,9 @@
      "bottomRel": 7.45
     }
    ],
-   "cancelledBy": "OC-2"
+   "cancelledBy": "OC-2",
+   "displayKind": "wallBeam",
+   "displayKindNote": "צבע תצוגה בלבד: כחול של הקורות, כי הקיר עובד כקורה (זיז מפינת הבית ל-B-30) – בקשת אביחי 11.12.2026. השם והגיאומטריה לא השתנו"
   }
  ],
  "columns": [],

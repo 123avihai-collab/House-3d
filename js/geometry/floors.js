@@ -52,7 +52,7 @@ export function buildFloorSkeleton(ctx, F) {
   };
   const conc = materials.get('concrete');
   // cast slabs lighter concrete, walls / columns / beams the usual concrete with a dark outline, so a wall on a beam reads as two elements (Avihai 11.12.2026)
-  const concWall = materials.get('concreteWall'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab'), concCol = materials.get('concreteColumn');   // columns muted burgundy concrete (Avihai 11.12.2026)
+  const concWall = materials.get('concreteWall'), concParapet = materials.get('concreteParapet'), concBeam = materials.get('concreteBeam'), concSlab = materials.get('concreteSlab'), concCol = materials.get('concreteColumn');   // columns muted burgundy concrete (Avihai 11.12.2026)
   const outline = (m) => edges(m, D.elementEdgeColor || '#7d848a');
   // display only: beams a hair bigger than the slab, columns a hair bigger than the beams, so where faces meet in one plane the
   // beam shows its full section and the slab never cuts through it (Avihai 11.12.2026). Quantities / labels use the sheet sizes.
@@ -143,7 +143,7 @@ export function buildFloorSkeleton(ctx, F) {
     for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
     for (const f of w.raisedITM || []) pieces.push([f.ringITM, f.holesITM, f.bottomRel, f.topRel]);   // part with no beam above: up to the slab (ק17)
     for (const [r, h, b, t] of pieces) {
-      const m = prism(r, h, H(b), H(t), concWall); g.add(m);
+      const m = prism(r, h, H(b), H(t), w.displayKind === 'parapet' ? concParapet : w.displayKind === 'wallBeam' ? concBeam : concWall); g.add(m);   // display colour only: roof parapets teal, the pergola wall-beam beam blue (Avihai 11.12.2026)
       if (cancelledBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
     }
     if (w.tag) g.add(label(w.tag, w.footprintITM, H(w.topRel) + D.labelLift_m));

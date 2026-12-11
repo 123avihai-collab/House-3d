@@ -86,6 +86,14 @@
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
+  "concreteParapet": {
+   "_doc": "מעקות הגג (K-41) – גוון בטון טורקיז, כדי להבדיל מעקה מקורות ההיקף הכחולות שנוצקות איתו (בקשת אביחי 11.12.2026). כפתור 'צבע לפי סוג' מחזיר לבטון אחיד",
+   "texture": "assets/textures/concrete_floor_01",
+   "size_m": 2.0,
+   "tint": "#3fb5a5",
+   "roughness": 0.95,
+   "envMapIntensity": 0.8
+  },
   "concreteColumn": {
    "_doc": "עמודי בטון (C) – גוון בטון בורדו עמום, כדי להבדיל עמוד מקיר (בקשת אביחי 11.12.2026). שונה מהאדום של סימוני הבעיה (#e53935). קירות, קורות ורצפות לא השתנו",
    "texture": "assets/textures/concrete_floor_01",

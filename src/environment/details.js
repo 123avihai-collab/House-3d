@@ -158,3 +158,28 @@ export function buildDetails(ctx, mats, lots) {
 }
 
 function centre(r) { return r.reduce((s, p) => [s[0] + p[0] / r.length, s[1] + p[1] / r.length], [0, 0]); }
+
+// Neighbours' boundary walls (Avihai 12.12.2026: "בתוך השכנים אני צריך את המפלס גובה שלהם, פלוס החומות שלהם"): one plain mass per
+// wall segment, from its base to its top as stored in data/environment/details.json fences (heights by the A_1 §14 rules, wall 25
+// per נספח 009 פרט 5.1) – no cladding, coping or gates. Built the first time the layer is switched on.
+export function buildFences(ctx, mats) {
+  const { data, coords, registry, scene } = ctx;
+  const D = data.envDetails; if (!D?.fences?.length) return null;
+  const X = (E) => E - coords.E0, Z = (N) => -(N - coords.N0), Y = (H) => H - coords.H0;
+  const t = D.config.fence.thickness_m, geos = [];
+  for (const f of D.fences) {
+    const dx = f.b[0] - f.a[0], dy = f.b[1] - f.a[1], L = Math.hypot(dx, dy);
+    if (L < 1e-3 || f.top - f.base < 1e-3) continue;
+    const g = new THREE.BoxGeometry(L, f.top - f.base, t);
+    g.rotateY(Math.atan2(dy, dx));
+    g.translate(X((f.a[0] + f.b[0]) / 2), Y((f.base + f.top) / 2), Z((f.a[1] + f.b[1]) / 2));
+    geos.push(g);
+  }
+  if (!geos.length) return null;
+  const m = new THREE.Mesh(mergeGeometries(geos, false), mats.get('nbMass')); m.castShadow = true; m.receiveShadow = true;
+  registry.add(m, ENV_TAGS('neighborFences'), {
+    name: 'חומות השכנים', kind: 'fence', source: D.sources.fence,
+    note: 'גובה החומות לפי כללי התב"ע (A_1 §14), לא לפי מדידה', rows: [['עובי', `${t} מ' (נספח 009 פרט 5.1)`], ['קטעים', String(geos.length)]],
+  });
+  scene.add(m); return m;
+}

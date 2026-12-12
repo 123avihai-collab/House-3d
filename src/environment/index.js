@@ -4,7 +4,7 @@ import { buildLots } from './lots.js';
 import { buildStreets } from './streets.js';
 import { buildEnvelopes } from './envelopes.js';
 import { buildSheet04 } from './sheet04.js';
-import { buildDetails } from './details.js';
+import { buildDetails, buildFences } from './details.js';
 import { buildControls } from './controls.js';
 
 // Environment: neighbouring lots, streets and maximum neighbour envelopes (data/environment/*).
@@ -35,6 +35,7 @@ export function buildEnvironment(ctx) {
   R.defer(['neighborEnvelopes'], () => { env.envelopes = buildEnvelopes(ctx, mats, lots); });
   R.defer(['neighborSheet04', 'neighborParking', 'neighborEntrances'], () => { env.sheet04 = buildSheet04(ctx, mats, lots); });
   R.defer(['neighborHouses', 'streetFurniture'], () => { env.details = buildDetails(ctx, mats, lots); });
+  R.defer(['neighborFences'], () => { buildFences(ctx, mats); });
   return env;
 }
 

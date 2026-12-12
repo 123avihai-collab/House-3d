@@ -158,6 +158,12 @@
      "offAtOpen": true
     },
     {
+     "id": "neighborFences",
+     "label": "חומות השכנים (לפי כללי התב\"ע A_1 §14 ונספח 009, לא מדידה)",
+     "visible": false,
+     "offAtOpen": true
+    },
+    {
      "id": "streetHeightOutline",
      "label": "קו כתום – גובה רחוב משוער",
      "visible": false,

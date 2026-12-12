@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 16,
+ "model": 17,
  "date": "12.12.2026",
- "time": "12:14",
- "note": "מרכז תצוגה אחד לפי סדר הבנייה",
+ "time": "12:23",
+ "note": "סביבה: שכנים = מפלס וחומות, עצים ותוספות בפנים לבחירה, הפאנל לא נסגר",
  "history": [
+  {
+   "model": 17,
+   "date": "12.12.2026",
+   "time": "12:23",
+   "note": "סביבה: שכנים = מפלס וחומות, עצים ותוספות בפנים לבחירה, הפאנל לא נסגר"
+  },
   {
    "model": 16,
    "date": "12.12.2026",

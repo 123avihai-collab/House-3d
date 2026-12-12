@@ -374,7 +374,8 @@ export class UI {
     // 3. construction-step timeline + wall-height cut (moved here from the bottom bar)
     // (the timeline + cut sit above this list, outside the rebuilt body, so dragging them is never interrupted)
     // 4. floors
-    wrap.append(h('details', { class: 'cc-sec cc-floors', open: R.some(r => r.k === 'floors') || undefined }, h('summary', {}, 'קומות, תקרות ושקיפות'), this.panel_floors()));
+    { const o = this.ccOpen ||= new Map(), d = h('details', { class: 'cc-sec cc-floors' }, h('summary', {}, 'קומות, תקרות ושקיפות'), this.panel_floors());
+      d.open = o.has('floors') ? o.get('floors') : R.some(r => r.k === 'floors'); d.addEventListener('toggle', () => o.set('floors', d.open)); wrap.append(d); }
     // 5. red marks / proposals: one switch
     const PR = app.proposals;
     if (PR?.list.length) wrap.append(h('div', { class: 'cc-sec cc-row' }, h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) }),
@@ -389,22 +390,32 @@ export class UI {
       return h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('input', { type: 'checkbox', checked: on, onchange: (e) => setL({ [l.id]: e.target.checked }) }),
         h('span', {}, l.label), dark ? h('small', { class: 'cc-dark', title: 'דלוקה אבל לא נראית – ראה "מוסתר עכשיו" למעלה' }, '⚠ לא נראית') : '');
     };
+    // a group stays open / closed as he left it – a click inside never closes it (Avihai 12.12: "תשאיר פתוח עד שאני מחליט לסגור")
+    const keep = (key, el, dflt) => { const o = this.ccOpen ||= new Map(); el.open = o.has(key) ? o.get(key) : !!dflt; el.addEventListener('toggle', () => o.set(key, el.open)); return el; };
     const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'שכבות לפי סדר הבנייה'));
     seq.forEach((st, i) => {
       const L = all.filter(l => !env.has(l.id) && known[l.id] === i); if (!L.length) return;
       const n = L.filter(l => s.layers[l.id] !== false).length, future = i > s.stageIndex;
-      const d = h('details', { class: 'cc-step' + (future ? ' future' : '') + (n < L.length ? ' part' : ''), open: (i === s.stageIndex) || undefined },
+      const d = h('details', { class: 'cc-step' + (future ? ' future' : '') + (n < L.length ? ' part' : '') },
         h('summary', {}, h('span', {}, `${i + 1}. ${st.label}`), h('small', {}, future ? 'עוד לא נבנה בשלב שנבחר' : `${n}/${L.length}`),
           h('button', { class: 'small', onclick: (e) => { e.preventDefault(); setL(Object.fromEntries(L.map(l => [l.id, n < L.length]))); } }, n < L.length ? 'הדלק הכול' : 'כבה הכול')),
         ...L.map(row));
-      box.append(d);
+      box.append(keep('step:' + st.id, d, i === s.stageIndex));
     });
-    const E = all.filter(l => env.has(l.id));
+    // surroundings (Avihai 12.12): one switch for the neighbours = their ground levels + their walls; everything else around the
+    // plot (houses, trees, street, lamps…) is a second, optional switch. Both are off every time the model opens.
+    const E = all.filter(l => env.has(l.id) && l.id !== 'northArrow');
     if (E.length) {
-      const n = E.filter(l => s.layers[l.id] !== false).length;
-      box.append(h('details', { class: 'cc-step env' }, h('summary', {}, h('span', {}, 'סביבה ושכנים (לא חלק מהבנייה)'), h('small', {}, `${n}/${E.length}`),
-        h('button', { class: 'small', onclick: (e) => { e.preventDefault(); setL(Object.fromEntries(E.map(l => [l.id, n === 0]))); } }, n === 0 ? 'הדלק הכול' : 'כבה הכול')),
-        h('div', { class: 'muted' }, 'כבויה בכל פתיחה של המודל.'), ...E.map(row)));
+      const NB = ['neighborLots', 'neighborFences'].filter(id => E.some(l => l.id === id)), DEC = E.map(l => l.id).filter(id => !NB.includes(id));
+      const allOn = (ids) => ids.length && ids.every(id => s.layers[id] === true), someOn = (ids) => ids.some(id => s.layers[id] === true);
+      const sw = (ids, label) => h('label', { class: 'row lrow cc-envsw' + (allOn(ids) ? ' on' : '') }, h('input', { type: 'checkbox', checked: allOn(ids),
+        onchange: (e) => setL(Object.fromEntries(ids.map(id => [id, e.target.checked]))) }), h('span', {}, label), someOn(ids) && !allOn(ids) ? h('small', {}, 'חלקי') : '');
+      const env2 = h('div', { class: 'cc-sec cc-env' }, h('h4', {}, 'סביבה (לא חלק מהבנייה)'),
+        sw(NB, 'שכנים: מפלס הקרקע שלהם והחומות שלהם'),
+        h('div', { class: 'cc-sub' }, sw(DEC, 'בתוך הסביבה, לבחירה: עצי השכונה, בתי השכנים, רחוב ותאורה')),
+        h('div', { class: 'muted' }, 'כבויות בכל פתיחה של המודל.'),
+        keep('env-detail', h('details', { class: 'cc-step env' }, h('summary', {}, h('span', {}, 'פירוט שכבות הסביבה'), h('small', {}, `${E.filter(l => s.layers[l.id] === true).length}/${E.length}`)), ...E.map(row)), false));
+      box.append(env2);
     }
     wrap.append(box);
     return wrap;

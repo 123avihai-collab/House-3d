@@ -488,3 +488,4 @@ body.cc-on #topbar .oc-badge { display: none !important; }
 .cc-env .cc-envsw { font-weight: 600; padding: 4px 0; }
 .cc-env .cc-sub { padding-inline-start: 22px; border-inline-start: 2px solid var(--line); margin: 2px 0 4px 6px; }
 .cc-env .cc-sub .cc-envsw { font-weight: 400; }
+.cc-envnote { margin-top: 4px; font-size: 12px; }

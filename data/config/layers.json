@@ -24,29 +24,9 @@
      "visible": false
     },
     {
-     "id": "contours",
-     "label": "קווי גובה מתוכננים (רחוב)",
-     "visible": false
-    },
-    {
-     "id": "frontStreet",
-     "label": "רחוב בחזית – ריצוף, תעלה, איים, אבן גן",
-     "visible": true
-    },
-    {
      "id": "gateApron",
      "label": "כניסת החניה – אבן משתלבת (בתוך המגרש)",
      "visible": true
-    },
-    {
-     "id": "frontStreetProfile",
-     "label": "קו הרחוב לפי חזית החומה (השוואה)",
-     "visible": true
-    },
-    {
-     "id": "street",
-     "label": "רחובות: רחוב משולב, תעלה, איים, אבני גן",
-     "visible": false
     }
    ]
   },
@@ -121,19 +101,19 @@
    "layers": [
     {
      "id": "gardenTurf",
-     "label": "דשא סינטטי 3 ס\"מ – גינה צפונית + גינה בחזית (OC-17)",
+     "label": "דשא סינטטי 3 ס\"מ – גינה צפונית + גינה בחזית",
      "visible": true,
      "onAtOpen": true
     },
     {
      "id": "gardenBase",
-     "label": "מצע מהודק 10 ס\"מ – שתי הגינות (OC-17)",
+     "label": "מצע מהודק 10 ס\"מ – שתי הגינות",
      "visible": true,
      "onAtOpen": true
     },
     {
      "id": "gardenFill",
-     "label": "מילוי אדמה מקומית – שתי הגינות (OC-17)",
+     "label": "מילוי אדמה מקומית – שתי הגינות",
      "visible": true,
      "onAtOpen": true
     }
@@ -166,6 +146,30 @@
     {
      "id": "streetHeightOutline",
      "label": "קו כתום – גובה רחוב משוער",
+     "visible": false,
+     "offAtOpen": true
+    },
+    {
+     "id": "contours",
+     "label": "קווי גובה מתוכננים (רחוב)",
+     "visible": false,
+     "offAtOpen": true
+    },
+    {
+     "id": "frontStreet",
+     "label": "רחוב בחזית – ריצוף, תעלה, איים, אבן גן",
+     "visible": false,
+     "offAtOpen": true
+    },
+    {
+     "id": "frontStreetProfile",
+     "label": "קו הרחוב לפי חזית החומה (השוואה)",
+     "visible": false,
+     "offAtOpen": true
+    },
+    {
+     "id": "street",
+     "label": "רחובות: רחוב משולב, תעלה, איים, אבני גן",
      "visible": false,
      "offAtOpen": true
     },
@@ -329,7 +333,7 @@
     },
     {
      "id": "stairsProposal",
-     "label": "גרם מדרגות בטון קרקע←א' – הצעה (OC-3)",
+     "label": "גרם מדרגות בטון קרקע←א' – הצעה",
      "visible": true
     },
     {

@@ -341,6 +341,10 @@ export class UI {
     const name = (id) => app.data.layers.groups.flatMap(g => g.layers).find(l => l.id === id)?.label || id;
     const off = Object.keys(D).filter(id => D[id] && !env.has(id) && id in known && s.layers[id] === false);
     if (off.length) R.push({ k: 'layers', t: `${off.length} שכבות כבויות: ${off.slice(0, 5).map(name).join(', ')}${off.length > 5 ? ' ועוד' : ''}`, b: 'הדלק', p: { layers: { ...s.layers, ...Object.fromEntries(off.map(id => [id, true])) } } });
+    // filters of the pipes (floor / findings severity) that are kept in the plumbing state – they hide pipes with no switch in sight
+    const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
+      pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
+    if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
     if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
     return R;
   }
@@ -357,9 +361,13 @@ export class UI {
     // 1. what is hidden now
     const R = this.hiddenNow(s);
     wrap.append(h('div', { class: 'cc-hidden' + (R.length ? ' some' : '') },
-      h('div', { class: 'cc-hhead' }, h('b', {}, R.length ? `מוסתר עכשיו (${R.length})` : '✓ הכול מוצג'),
+      h('div', { class: 'cc-hhead' }, h('b', {}, R.length ? `מוסתר עכשיו (${R.length})` : '✓ כל הבית מוצג'),
         R.length ? h('button', { class: 'primary', onclick: () => this.showAll() }, '👁 הצג הכול') : ''),
-      ...R.map(r => h('div', { class: 'cc-why' }, h('span', {}, r.t), h('button', { class: 'small', onclick: () => app.store.set(r.p, { label: 'show' }) }, r.b)))));
+      ...R.map(r => h('div', { class: 'cc-why' }, h('span', {}, r.t), h('button', { class: 'small', onclick: () => app.store.set(r.p, { label: 'show' }) }, r.b))),
+      // the surroundings are never part of "show everything" (Avihai 12.12: "כבוי תמיד, רק אם אני אחליט להציג את הסביבה") – said here so
+      // "כל הבית מוצג" is not read as "everything around it too"
+      (() => { const E0 = this.envIds().filter(id => id !== 'northArrow'), on = E0.filter(id => s.layers[id] === true).length;
+        return h('div', { class: 'muted cc-envnote' }, on ? `הסביבה: ${on} שכבות דלוקות (בסעיף "סביבה" למטה).` : 'הסביבה כבויה: שכנים, בתים, עצים, מדרכות ורחוב. נדלקת רק מהסעיף "סביבה" למטה, ו"הצג הכול" לא מדליק אותה.'); })()));
     // 2. views – the model opens the way you left it (prefs.last); "הכול" / "רק שלד" / your saved views
     const views = h('div', { class: 'cc-views' },
       h('button', { class: !R.length ? 'on' : '', onclick: () => this.showAll() }, 'הכול'),
@@ -378,23 +386,27 @@ export class UI {
       d.open = o.has('floors') ? o.get('floors') : R.some(r => r.k === 'floors'); d.addEventListener('toggle', () => o.set('floors', d.open)); wrap.append(d); }
     // 5. red marks / proposals: one switch
     const PR = app.proposals;
-    if (PR?.list.length) wrap.append(h('div', { class: 'cc-sec cc-row' }, h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) }),
-      `השינויים שלך שממתינים לאדריכל באדום (${PR.pending().length})`)));
     // 6. every layer under the step it is built in
     const known = this.layerSteps(), env = new Set(this.envIds());
+    // not built on site, so not under a construction step: marks for checking, lines / labels, and the older duplicate sewer display
+    const MARKS = ['ownerChanges', 'attentionMarks', 'plFindings', 'plProposal'],
+      LINES = ['plotBoundary', 'buildingLines', 'plannedHeights', 'pavedEntries', 'surveyPoints2025', 'surveyPoints2023', 'roomLabels', 'itmGrid'],
+      OLD = ['sewagePipes', 'sewageManholes', 'drainChambers'], apart = new Set([...MARKS, ...LINES, ...OLD]);
     const all = app.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && l.id in known).map(l => ({ ...l, g: g.id })));
     const setL = (patch) => app.store.set({ layers: { ...app.store.get().layers, ...patch } }, { label: 'layer' });
     const row = (l) => {
       const on = s.layers[l.id] !== false, its = app.registry.items.filter(i => i.tags.layer === l.id);
       const dark = on && its.length && !its.some(i => i.object.visible);
-      return h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('input', { type: 'checkbox', checked: on, onchange: (e) => setL({ [l.id]: e.target.checked }) }),
+      // the plumbing proposal also needs the plumbing module's own "with proposal" mode – one switch does both
+      const ch = (v) => l.id === 'plProposal' ? app.store.set({ layers: { ...app.store.get().layers, plProposal: v }, plumbing: { ...(app.store.get().plumbing || {}), proposal: v } }, { label: 'layer' }) : setL({ [l.id]: v });
+      return h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('input', { type: 'checkbox', checked: on, onchange: (e) => ch(e.target.checked) }),
         h('span', {}, l.label), dark ? h('small', { class: 'cc-dark', title: 'דלוקה אבל לא נראית – ראה "מוסתר עכשיו" למעלה' }, '⚠ לא נראית') : '');
     };
     // a group stays open / closed as he left it – a click inside never closes it (Avihai 12.12: "תשאיר פתוח עד שאני מחליט לסגור")
     const keep = (key, el, dflt) => { const o = this.ccOpen ||= new Map(); el.open = o.has(key) ? o.get(key) : !!dflt; el.addEventListener('toggle', () => o.set(key, el.open)); return el; };
     const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'שכבות לפי סדר הבנייה'));
     seq.forEach((st, i) => {
-      const L = all.filter(l => !env.has(l.id) && known[l.id] === i); if (!L.length) return;
+      const L = all.filter(l => !env.has(l.id) && !apart.has(l.id) && known[l.id] === i); if (!L.length) return;
       const n = L.filter(l => s.layers[l.id] !== false).length, future = i > s.stageIndex;
       const d = h('details', { class: 'cc-step' + (future ? ' future' : '') + (n < L.length ? ' part' : '') },
         h('summary', {}, h('span', {}, `${i + 1}. ${st.label}`), h('small', {}, future ? 'עוד לא נבנה בשלב שנבחר' : `${n}/${L.length}`),
@@ -402,22 +414,37 @@ export class UI {
         ...L.map(row));
       box.append(keep('step:' + st.id, d, i === s.stageIndex));
     });
-    // surroundings (Avihai 12.12): one switch for the neighbours = their ground levels + their walls; everything else around the
-    // plot (houses, trees, street, lamps…) is a second, optional switch. Both are off every time the model opens.
+    // marks for checking (not built): your changes waiting for the architect, sheet contradictions, plumbing findings, plumbing proposal
+    const MK = all.filter(l => MARKS.includes(l.id));
+    const marks = h('div', { class: 'cc-sec' }, h('h4', {}, 'סימונים לבדיקה (לא נבנים)'),
+      PR?.list.length ? h('label', { class: 'row lrow' + (s.proposals ? ' on' : '') }, h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) }),
+        h('span', {}, `השינויים שלך שממתינים לאדריכל, באדום (${PR.pending().length})`)) : '', ...MK.map(row));
+    // lines, levels and labels (drawn on the plot, not built)
+    const LN = all.filter(l => LINES.includes(l.id) || (l.id in known && LINES.includes(l.id)));
+    const lines = LN.length ? keep('lines', h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, 'קווים, גבהים ותוויות'), h('small', {}, `${LN.filter(l => s.layers[l.id] !== false).length}/${LN.length}`)), ...LN.map(row)), false) : '';
+    // surroundings (Avihai 12.12): three switches, all off at every open and never turned on by "show everything":
+    // the neighbours (their ground level + their walls), their houses (sheet 04), and the trees, sidewalks and street
     const E = all.filter(l => env.has(l.id) && l.id !== 'northArrow');
+    let env2 = '';
     if (E.length) {
-      const NB = ['neighborLots', 'neighborFences'].filter(id => E.some(l => l.id === id)), DEC = E.map(l => l.id).filter(id => !NB.includes(id));
+      const has = (ids) => ids.filter(id => E.some(l => l.id === id));
+      const NB = has(['neighborLots', 'neighborFences']), HS = has(['neighborSheet04', 'neighborParking', 'neighborEntrances']),
+        TR = has(['streetFurniture', 'frontStreet', 'street', 'streetHeightOutline']);
       const allOn = (ids) => ids.length && ids.every(id => s.layers[id] === true), someOn = (ids) => ids.some(id => s.layers[id] === true);
-      const sw = (ids, label) => h('label', { class: 'row lrow cc-envsw' + (allOn(ids) ? ' on' : '') }, h('input', { type: 'checkbox', checked: allOn(ids),
-        onchange: (e) => setL(Object.fromEntries(ids.map(id => [id, e.target.checked]))) }), h('span', {}, label), someOn(ids) && !allOn(ids) ? h('small', {}, 'חלקי') : '');
-      const env2 = h('div', { class: 'cc-sec cc-env' }, h('h4', {}, 'סביבה (לא חלק מהבנייה)'),
+      const sw = (ids, label) => ids.length ? h('label', { class: 'row lrow cc-envsw' + (allOn(ids) ? ' on' : '') }, h('input', { type: 'checkbox', checked: allOn(ids),
+        onchange: (e) => setL(Object.fromEntries(ids.map(id => [id, e.target.checked]))) }), h('span', {}, label), someOn(ids) && !allOn(ids) ? h('small', {}, 'חלקי') : '') : '';
+      env2 = h('div', { class: 'cc-sec cc-env' }, h('h4', {}, 'סביבה (לא חלק מהבנייה)'),
         sw(NB, 'שכנים: מפלס הקרקע שלהם והחומות שלהם'),
-        h('div', { class: 'cc-sub' }, sw(DEC, 'בתוך הסביבה, לבחירה: עצי השכונה, בתי השכנים, רחוב ותאורה')),
-        h('div', { class: 'muted' }, 'כבויות בכל פתיחה של המודל.'),
+        sw(HS, 'בתי השכנים (גיליון 04)'),
+        sw(TR, 'עצים, מדרכות ורחוב'),
+        h('div', { class: 'muted' }, 'כבויים בכל פתיחה של המודל, וגם אחרי בחירת תצוגה שמורה. נדלקים רק כשאתה מסמן כאן.'),
         keep('env-detail', h('details', { class: 'cc-step env' }, h('summary', {}, h('span', {}, 'פירוט שכבות הסביבה'), h('small', {}, `${E.filter(l => s.layers[l.id] === true).length}/${E.length}`)), ...E.map(row)), false));
-      box.append(env2);
     }
-    wrap.append(box);
+    // the older sewer display duplicates the plumbing layers above – kept, off, in one closed list
+    const OL = all.filter(l => OLD.includes(l.id));
+    const old = OL.length ? keep('old', h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, 'תצוגה קודמת של הביוב (כפולה לצנרת, כבויה)'), h('small', {}, `${OL.filter(l => s.layers[l.id] !== false).length}/${OL.length}`)),
+      ...OL.map(l => { const r = row(l); r.querySelector('span').textContent = l.label.replace(/\s*\(תצוגה קודמת\)$/, ''); return r; })), false) : '';
+    wrap.append(box, marks, lines, env2, old);
     return wrap;
   }
 
@@ -555,7 +582,7 @@ export class UI {
       }
       app.store.set(patch, { label: 'siteParts' }); this.refreshPanel();
     };
-    return h('div', { class: 'site-parts' }, (f.parts || []).map(p => {
+    return h('div', { class: 'site-parts' }, (f.parts || []).filter(p => !['neighbors', 'front'].includes(p.id)).map(p => {
       const op = s.partOpacity?.[p.id] ?? 1;
       return h('div', { class: 'site-part', 'data-part': p.id },
         h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: isOn(p), onchange: (e) => set(p, e.target.checked) }), h('b', {}, p.label), h('small', { class: 'muted' }, ` – ${p.note}`)),
@@ -621,22 +648,11 @@ export class UI {
     const { app } = this; const s = app.store.get(); const sec = s.section;
     const set = (patch, key) => app.store.setCoalesced(key || 'sec', { section: { ...app.store.get().section, ...patch } });
     return h('div', {},
-      h('p', { class: 'muted' }, 'מישורי חתך שאפשר להזיז. הגובה יחסי ל-±0.00.'),
-      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.hOn, onchange: (e) => app.store.set({ section: { ...sec, hOn: e.target.checked } }, { label: 'section' }) }), h('b', {}, 'חתך אופקי')),
-      h('label', { class: 'col' }, `מפלס: ${app.coords.fmtRel(sec.hLevel)} (${(sec.hLevel + app.coords.H0).toFixed(2)})`,
-        h('input', { type: 'range', min: -6, max: 12, step: 0.05, value: sec.hLevel, oninput: (e) => set({ hLevel: +e.target.value }, 'secH') })),
-      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.hideBeams === true, onchange: (e) => app.store.set({ section: { ...sec, hideBeams: e.target.checked } }, { label: 'section' }) }),
-        'הסתר את הקורות של הקומה החתוכה'),
+      // only the vertical cut here: the horizontal cut (and its "hide the beams" option) lives once, in the control center ("גובה קיר")
+      h('p', { class: 'muted' }, 'חתך אנכי שאפשר להזיז. חתך אופקי לפי קומה נמצא במרכז התצוגה (ציר הבנייה וחתך).'),
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.fill !== false, onchange: (e) => app.store.set({ section: { ...sec, fill: e.target.checked } }, { label: 'section' }) }),
         'מילוי חתך – אלמנט חתוך נראה מלא, בצבע לפי סוג'),
       h('div', { class: 'cut-legend', style: 'flex-wrap: wrap' }, app.tools.section.legend().map(c => h('span', {}, h('i', { style: c.style }), h('small', {}, c.label)))),
-      (() => {
-        // quick floor plans: cut 1.20 m above the slab of each floor (the floor is shown without its beams)
-        // floor levels: tags.json floors[].level (unit -2.60 finish / ground ±0.00 / first +3.70 / roof +6.90)
-        const plans = app.data.tags.floors.filter(f => f.level != null).map(f => [f.label, f.level]);
-        return h('div', { class: 'btns' }, h('span', { class: 'muted' }, 'תוכנית קומה:'), plans.map(([n, z]) =>
-          h('button', { class: 'small', title: `חתך ב-${app.coords.fmtRel(z + 1.2)} (1.20 מ' מעל הרצפה)`, onclick: () => app.store.set({ section: { ...sec, hOn: true, hideBeams: false, hLevel: +(z + 1.2).toFixed(2) } }, { label: 'section' }) }, n)));
-      })(),
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.vOn, onchange: (e) => app.store.set({ section: { ...sec, vOn: e.target.checked } }, { label: 'section' }) }), h('b', {}, 'חתך אנכי')),
       h('div', { class: 'seg small' },
         h('button', { class: sec.vAxis === 'E' ? 'on' : '', onclick: () => app.store.set({ section: { ...sec, vAxis: 'E' } }, { label: 'section' }) }, 'חתך צפון–דרום'),
@@ -928,7 +944,7 @@ export class UI {
         tr('בדיקות', `${PT.checks.length} · נכשלו ${PT.summary.checksFailed}`),
         ...PT.notPlaced.map(n => tr(`לא הוצב: ${n.name}`, n.why))),
       h('div', { class: 'btns' },
-        h('button', { class: 'small', onclick: () => { const cur = app.store.get(); app.store.set({ layers: { ...cur.layers, elConduits: !cur.layers.elConduits } }, { label: 'elConduits' }); } }, 'צנרת – הצג / הסתר'),
+
         h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
     return h('div', {}, supply, units, points);
   }

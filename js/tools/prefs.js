@@ -161,7 +161,14 @@ export class Prefs {
   update(id) { const x = this.p.presets.find(v => v.id === id); if (!x) return; x.view = this.snapshot(x.withStage); x.savedAt = Date.now(); this.persist(); }
   rename(id, name) { const x = this.p.presets.find(v => v.id === id); if (x && name) { x.name = name; this.persist(); } }
   remove(id) { this.p.presets = this.p.presets.filter(v => v.id !== id); if (this.p.start === id) this.p.start = null; this.persist(); }
-  use(id) { const x = this.p.presets.find(v => v.id === id); if (x) { this.apply(x.view); this.current = id; } }
+  // a saved view never turns the surroundings on (Avihai 12.12.2026: "כבוי תמיד, רק אם אני אחליט להציג את הסביבה") – the
+  // offAtOpen layers stay as they are now; only his own tick in the control center shows them
+  use(id) {
+    const x = this.p.presets.find(v => v.id === id); if (!x) return;
+    const off = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id)), L0 = this.app.store.get().layers;
+    this.apply(x.view); this.current = id;
+    const L = this.app.store.get().layers; this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(k => [k, L0[k] === true])) } }, { record: false });
+  }
   setStart(id) { this.p.start = this.p.start === id ? null : id; this.persist(); }
   // ---- expanded groups ----
   isOpen(g, dflt) { return this.p.open[g] ?? dflt; }

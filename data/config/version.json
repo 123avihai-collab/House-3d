@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 15,
+ "model": 16,
  "date": "12.12.2026",
- "time": "00:43",
- "note": "בדיקת מודל מלאה: סימוני בדיקה באדום (G15, F10, U01, U06, U07, B-8, B-40)",
+ "time": "12:14",
+ "note": "מרכז תצוגה אחד לפי סדר הבנייה",
  "history": [
+  {
+   "model": 16,
+   "date": "12.12.2026",
+   "time": "12:14",
+   "note": "מרכז תצוגה אחד לפי סדר הבנייה"
+  },
   {
    "model": 15,
    "date": "12.12.2026",

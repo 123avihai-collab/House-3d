@@ -10,7 +10,7 @@
 // Stored privately per viewer in the artifact db (data/users/<id>/prefs – nobody else, not even the owner, reads it);
 // outside the claude.ai viewer (or before it answers) in this browser's localStorage.
 const LS = 'house3d-5187-prefs-v1';
-const KEYS = ['layers', 'labelsOff', 'floors', 'stageIndex'];
+const KEYS = ['layers', 'labelsOff', 'floors', 'stageIndex', 'systemFilter'];   // systemFilter: "רק שלד" is remembered too (Avihai 12.12.2026)
 
 export class Prefs {
   constructor(app) {
@@ -63,6 +63,7 @@ export class Prefs {
     if (v.labelsOff) patch.labelsOff = { ...v.labelsOff };
     if (v.floors) patch.floors = Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, { ...f, ...(v.floors[k] || {}) }]));
     if (v.stageIndex != null && v.stageIndex < this.app.data.tags.sequence.length) patch.stageIndex = v.stageIndex;
+    if ('systemFilter' in v) patch.systemFilter = v.systemFilter ? [...v.systemFilter] : null;
     this.app.store.set(patch, { record, label: 'view' });
   }
   // one-time fix (08.11): a "last" saved while the automatic pipe view was on hides the whole skeleton – drop it once
@@ -90,14 +91,24 @@ export class Prefs {
     // pipes x-ray (terrain at 12%), "show hidden" (concrete x-ray) and the system filter of the electrical steps (hides the ground)
     // layers marked offAtOpen (the neighbours – Avihai 11.12.2026: "תמיד תדאג שזה כבוי") start OFF at every open, whatever was saved
     const offIds = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id));
+    // "רק שלד" stays (it is a view you chose); only the electrical steps' filter is dropped. The wall-height cut is a tool: off at open
+    const skel = JSON.stringify(this.app.data.tags.skeletonSystems), keepSys = s.systemFilter && JSON.stringify(s.systemFilter) === skel;
     this.app.store.set({ layers: { ...s.layers, ...Object.fromEntries(offIds.map(id => [id, false])), ...Object.fromEntries(ids.map(id => [id, true])) }, floors, partOpacity: {},
-      systemFilter: null, showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) }, { record: false });
+      systemFilter: keepSys ? s.systemFilter : null, showHidden: false, section: { ...s.section, hOn: false, vOn: false }, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) }, { record: false });
     if (p === this.p) this.writeLocal();
   }
+  // one-time (Avihai 12.12.2026, one control center): nothing stays hidden behind "מוסתרות" / "הוסרו מהמודל" any more – those
+  // menus are gone; every layer is a plain switch in the control center
+  heal3(p) {
+    if (p.healed3) return;
+    p.healed3 = true; p.binned = []; p.dropped = [];
+  }
   restore(p) {
-    this.heal(p); this.heal2(p);
+    this.heal(p); this.heal2(p); this.heal3(p);
+    // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
+    // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);
-    this.apply(start ? start.view : p.last, { record: false });
+    this.apply(p.last || start?.view, { record: false });
     // layers moved to "מוסתרות" / removed from the model stay off even with no saved view
     const L = this.app.store.get().layers, off = [...(p.binned || []), ...(p.dropped || [])].filter(id => L[id] !== false);
     if (off.length) this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(id => [id, false])) } }, { record: false });
@@ -114,7 +125,7 @@ export class Prefs {
       if (snap.exists) {
         const d = snap.data();
         // groups opened / closed before the account answered keep this session's state
-        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2,
+        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2, healed3: d.healed3,
           seen: d.seen || this.p.seen, binned: d.binned || this.p.binned || [], dropped: d.dropped || this.p.dropped || [] };
         this.initLists(this.p);
         this.restore(this.p); this.writeLocal(); this.persist();

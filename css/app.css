@@ -454,3 +454,34 @@ table.elpts td:first-child { text-align: start; }
 table.elpts tr.click { cursor: pointer; }
 table.elpts tr.click:hover { background: rgba(255,255,255,.06); }
 table.elpts td.warn { color: #ff8a65; font-weight: 700; }
+
+/* ---- one control center (Avihai 12.12.2026): the bottom bar and the top badges are inside the panel ---- */
+body.cc-on, body.cc-on.cutrow { --stage-h: 0px; }
+body.cc-on #stagebar { display: none; }
+body.cc-on #topbar .oc-badge { display: none !important; }
+.cc { display: flex; flex-direction: column; gap: 10px; }
+.cc-hidden { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: rgba(46,160,67,.10); }
+.cc-hidden.some { background: rgba(229,57,53,.10); border-color: rgba(229,57,53,.55); }
+.cc-hhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cc-why { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; line-height: 1.35; }
+.cc-why span { flex: 1; }
+.cc-sec h4 { margin: 2px 0 6px; }
+.cc-views { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cc-views button.on { outline: 2px solid var(--accent, #4a90e2); }
+.cc-stage .stg-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cc-stage .stg-sel { flex: 1; min-width: 0; }
+.cc-stage .stg-track { position: relative; margin: 4px 0; }
+.cc-stage .stg-track input[type=range] { width: 100%; direction: rtl; }
+.cc-stage .stg-cut { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.cc-stage .stg-cut input[type=range] { flex: 1; min-width: 120px; }
+.cc-step { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.cc-step > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.cc-step > summary span { flex: 1; font-weight: 600; }
+.cc-step.part > summary span::after { content: ' ●'; color: #e53935; font-size: 10px; }
+.cc-step.future { opacity: .55; }
+.cc-step .lrow { padding-inline-start: 14px; }
+.cc-dark { color: #e53935; margin-inline-start: 6px; }
+.cc-floors > summary { cursor: pointer; font-weight: 600; }
+.cc-stage { padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.cc-stage h4 { margin: 0 0 6px; }
+.cc-stage.hidden { display: none; }

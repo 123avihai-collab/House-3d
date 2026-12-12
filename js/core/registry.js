@@ -67,7 +67,7 @@ export class Registry {
     this.runDeferred(state);
     const si = state.stageIndex;   // index into the step sequence
     const sec = state.section || {};
-    const cutFloor = sec.hOn && sec.hideBeams !== false ? this.cutFloor(sec.hLevel) : null;
+    const cutFloor = sec.hOn && sec.hideBeams === true ? this.cutFloor(sec.hLevel) : null;
     for (const it of this.items) {
       const t = it.tags;
       const [from, to] = this.range(t);

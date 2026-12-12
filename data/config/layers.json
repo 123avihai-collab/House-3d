@@ -160,7 +160,8 @@
     {
      "id": "streetHeightOutline",
      "label": "קו כתום – גובה רחוב משוער",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborHouses",
@@ -171,7 +172,8 @@
     {
      "id": "streetFurniture",
      "label": "פיתוח רחוב: עצים, תאורה, אבני שפה, חניות",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "neighborEnvelopes",
@@ -212,7 +214,8 @@
     {
      "id": "contextParcels",
      "label": "חלקות בסביבה (קווי גבול)",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "northArrow",
@@ -222,7 +225,8 @@
     {
      "id": "itmGrid",
      "label": "רשת ITM",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     }
    ]
   },

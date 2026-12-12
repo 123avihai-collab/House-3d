@@ -20,12 +20,13 @@ const soon = (txt = 'בקרוב') => h('span', { class: 'soon' }, txt);
 export class UI {
   constructor(app) {
     this.app = app;
-    this.tab = 'layers';
+    this.tab = 'control';
     this.$ = (id) => document.getElementById(id);
     this.buildTop();
     this.buildToolbar();
     this.buildPanel();
     this.buildStageBar();
+    this.refreshPanel();   // the control center holds the timeline built just now
     app.store.on(() => { this.refreshPanel(); this.syncStageBar(); this.syncTop(); this.syncWalkSpeed(); });
     this.syncTop();
     if (matchMedia('(pointer: coarse)').matches) this.status('גע ברכיב כדי לראות מידות · ☰ שכבות ותצוגה');
@@ -80,18 +81,18 @@ export class UI {
       this.buildVersionBadge(),
       modes, modeSel, h('div', { class: 'search-wrap' }, sInput, results), ws,
       // proposals layer (js/tools/proposals.js): plan mode / proposals mode – the red markings of changes waiting for the architect
-      (this.ocBadge = h('button', { class: 'oc-badge', title: 'שכבת הצעות לשינוי: מצב תוכנית (לפי תוכנית האדריכל, בלי אדום) / מצב הצעות (השינויים הממתינים – באדום). הרשימה: בקרה ← הערות', onclick: () => {
+      (this.ocBadge_ = h('button', { class: 'oc-badge', title: 'שכבת הצעות לשינוי: מצב תוכנית (לפי תוכנית האדריכל, בלי אדום) / מצב הצעות (השינויים הממתינים – באדום). הרשימה: בקרה ← הערות', onclick: () => {
         const on = !app.store.get().proposals; app.proposals.setMode(on);
         this.toast(on ? 'מצב הצעות – השינויים הממתינים מוצגים באדום' : 'מצב תוכנית – לפי תוכנית האדריכל, בלי סימונים אדומים');
       } }, '')),
       // floors made see-through in the "קומות" tab (saved in the browser): shown here, one click restores
-      (this.opBadge = h('button', { class: 'oc-badge op-badge', title: 'יש קומה שקופה (לשונית "קומות"). לחיצה – החזרת כל הקומות לאטומות', onclick: () => {
+      (this.opBadge_ = h('button', { class: 'oc-badge op-badge', title: 'יש קומה שקופה (לשונית "קומות"). לחיצה – החזרת כל הקומות לאטומות', onclick: () => {
         const f = app.store.get().floors;
         app.store.set({ floors: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { ...v, opacity: 1 }])) }, { label: 'opacityReset' });
         this.toast('כל הקומות אטומות');
       } }, '')),
       // ceilings removed in the "קומות" tab: shown here, one click puts them back
-      (this.ceBadge = h('button', { class: 'oc-badge op-badge', title: 'יש קומה שהתקרה שלה מוסתרת (לשונית "קומות"). לחיצה – החזרת כל התקרות', onclick: () => {
+      (this.ceBadge_ = h('button', { class: 'oc-badge op-badge', title: 'יש קומה שהתקרה שלה מוסתרת (לשונית "קומות"). לחיצה – החזרת כל התקרות', onclick: () => {
         const f = app.store.get().floors;
         app.store.set({ floors: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { ...v, ceiling: true }])) }, { label: 'ceilings' });
         this.toast('כל התקרות מוצגות');
@@ -249,13 +250,15 @@ export class UI {
   buildPanel() {
     const p = this.$('panel');
     this.sections = [
-      { id: 'layers', icon: '▦', label: 'שכבות', tabs: [['layers', 'שכבות']] },
-      { id: 'view', icon: '👁', label: 'תצוגה', tabs: [['floors', 'קומות'], ['sun', 'שמש וצל'], ['section', 'חתך'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
+      // one control center for everything that shows / hides (Avihai 12.12.2026) – the old layers / floors tabs and the bottom bar live in it
+      { id: 'layers', icon: '▦', label: 'מרכז תצוגה', tabs: [['control', 'מרכז תצוגה']] },
+      { id: 'view', icon: '🛠', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: '📋', label: 'בקרה', tabs: [['fixes', 'תיקונים לקלוד'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: '📊', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל']] },
     ];
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
     const placed = new Set(this.sections.flatMap(x => x.tabs.map(t => t[0])));
+    for (const k of ['layers', 'floors']) placed.add(k);   // inside the control center
     for (const k of Object.getOwnPropertyNames(Object.getPrototypeOf(this))) if (k.startsWith('panel_') && !placed.has(k.slice(6))) this.sections[3].tabs.push([k.slice(6), k.slice(6)]);
     this.tabs = this.sections.flatMap(x => x.tabs);
     try { this.lastTab = JSON.parse(localStorage.getItem('panelTabs') || '{}'); } catch { this.lastTab = {}; }
@@ -286,21 +289,125 @@ export class UI {
     requestAnimationFrame(rs); setTimeout(rs, 260);
   }
   openTab(id, show = true) {
+    if (id === 'layers' || id === 'floors') id = 'control';
     this.tab = id;
     const sec = this.sectionOf(id);
     this.lastTab[sec.id] = id; try { localStorage.setItem('panelTabs', JSON.stringify(this.lastTab)); } catch {}
     this.mainBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sec === sec.id));
     this.tabBar.replaceChildren(...(sec.tabs.length > 1 ? sec.tabs.map(([t, label]) => h('button', { 'data-tab': t, class: t === id ? 'on' : '', onclick: () => this.openTab(t) }, label)) : []));
     this.tabBar.classList.toggle('hidden', sec.tabs.length < 2);
+    this.stageBox?.classList.toggle('hidden', id !== 'control');
     if (show && !this.panelOpen()) this.setPanel(true);
     this.refreshPanel();
   }
   refreshPanel(only) {
+    if (only === 'layers' || only === 'floors') only = 'control';
     if (only && only !== this.tab) return;
     const fn = this['panel_' + this.tab];
     const scroll = this.body.scrollTop;
     this.body.replaceChildren(fn ? fn.call(this) : h('div'));
     this.body.scrollTop = scroll;
+  }
+
+  // ---------------- one control center (Avihai 12.12.2026) ----------------
+  // "אין לי מרכז בקרה אחד... לפי סדר כרונולוגי": every switch that hides or shows something is here and nowhere else –
+  // what is hidden now (with one "show everything"), the views (remembered: the model opens the way you left it),
+  // the construction-step timeline, the wall-height cut, the floors, and every layer under the step it is built in.
+  layerSteps() {
+    if (this._lsteps) return this._lsteps;
+    const m = {};
+    for (const it of this.app.registry.items) { const L = it.tags.layer, f = this.app.registry.range(it.tags)[0]; if (L && f >= 0 && (m[L] == null || f < m[L])) m[L] = f; }
+    return (this._lsteps = m);
+  }
+  envIds() { return (this.app.data.layers.groups.find(g => g.id === 'environment')?.layers || []).map(l => l.id); }
+  // the reasons something is hidden right now, each with the patch that undoes it
+  hiddenNow(s = this.app.store.get()) {
+    const { app } = this; const seq = app.data.tags.sequence, last = seq.length - 1, R = [];
+    const FL = (id) => app.data.tags.floors.find(f => f.id === id)?.label || id;
+    if (s.stageIndex < last) R.push({ k: 'stage', t: `ציר הבנייה עומד על שלב ${s.stageIndex + 1} "${seq[s.stageIndex]?.label}" – מה שנבנה אחריו לא מוצג`, b: 'עד הסוף', p: { stageIndex: last } });
+    if (s.systemFilter) R.push({ k: 'sys', t: 'מצב "רק שלד": אינסטלציה, חשמל, גמרים ופיתוח לא מוצגים', b: 'בטל', p: { systemFilter: null } });
+    const sec = s.section || {};
+    if (sec.hOn) R.push({ k: 'cut', t: `חתך בגובה קיר בקומה "${FL(sec.wFloor || 'ground')}" – מה שמעל הגובה ${app.coords.fmtRel(sec.hLevel)} חתוך${sec.hideBeams === true ? ', והקורות של הקומה החתוכה מוסתרות' : ''}`, b: 'בטל חתך', p: { section: { ...sec, hOn: false } } });
+    if (sec.vOn) R.push({ k: 'vcut', t: 'חתך אנכי פעיל – חצי מהמודל חתוך', b: 'בטל חתך', p: { section: { ...sec, vOn: false } } });
+    const fo = Object.entries(s.floors).filter(([, f]) => f.visible === false), ft = Object.entries(s.floors).filter(([, f]) => (f.opacity ?? 1) < 0.999),
+      fc = Object.entries(s.floors).filter(([, f]) => f.ceiling === false), fs = Object.entries(s.floors).filter(([, f]) => f.slab === false);
+    const parts = Object.values(s.partOpacity || {}).some(v => v < 0.999);
+    if (fo.length || ft.length || fc.length || fs.length || parts) {
+      const t = [fo.length && `מוסתרות: ${fo.map(([k]) => FL(k)).join(', ')}`, ft.length && `שקופות: ${ft.map(([k]) => FL(k)).join(', ')}`,
+        fc.length && `בלי תקרה: ${fc.map(([k]) => FL(k)).join(', ')}`, fs.length && `בלי רצפה: ${fs.map(([k]) => FL(k)).join(', ')}`, parts && 'חלקי מגרש שקופים'].filter(Boolean).join(' · ');
+      R.push({ k: 'floors', t: 'קומות – ' + t, b: 'החזר', p: { floors: Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, { ...f, visible: true, opacity: 1, ceiling: true, slab: true }])), partOpacity: {} } });
+    }
+    const env = new Set(this.envIds()), D = app.defaults.layers, known = this.layerSteps();
+    const name = (id) => app.data.layers.groups.flatMap(g => g.layers).find(l => l.id === id)?.label || id;
+    const off = Object.keys(D).filter(id => D[id] && !env.has(id) && id in known && s.layers[id] === false);
+    if (off.length) R.push({ k: 'layers', t: `${off.length} שכבות כבויות: ${off.slice(0, 5).map(name).join(', ')}${off.length > 5 ? ' ועוד' : ''}`, b: 'הדלק', p: { layers: { ...s.layers, ...Object.fromEntries(off.map(id => [id, true])) } } });
+    if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
+    return R;
+  }
+  showAll() {
+    const s = this.app.store.get(); const patch = {};
+    for (const r of this.hiddenNow(s)) Object.assign(patch, r.p);
+    if (Object.keys(patch).length) this.app.store.set(patch, { label: 'showAll' });
+    this.toast('הכול מוצג – עד השלב האחרון, בלי חתך, כל הקומות והשכבות');
+  }
+  panel_control() {
+    const { app } = this; const s = app.store.get(); const P = app.prefs;
+    const seq = app.data.tags.sequence, last = seq.length - 1;
+    const wrap = h('div', { class: 'cc' });
+    // 1. what is hidden now
+    const R = this.hiddenNow(s);
+    wrap.append(h('div', { class: 'cc-hidden' + (R.length ? ' some' : '') },
+      h('div', { class: 'cc-hhead' }, h('b', {}, R.length ? `מוסתר עכשיו (${R.length})` : '✓ הכול מוצג'),
+        R.length ? h('button', { class: 'primary', onclick: () => this.showAll() }, '👁 הצג הכול') : ''),
+      ...R.map(r => h('div', { class: 'cc-why' }, h('span', {}, r.t), h('button', { class: 'small', onclick: () => app.store.set(r.p, { label: 'show' }) }, r.b)))));
+    // 2. views – the model opens the way you left it (prefs.last); "הכול" / "רק שלד" / your saved views
+    const views = h('div', { class: 'cc-views' },
+      h('button', { class: !R.length ? 'on' : '', onclick: () => this.showAll() }, 'הכול'),
+      h('button', { class: s.systemFilter ? 'on' : '', onclick: () => app.store.set({ stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems }, { label: 'skeleton' }) }, 'רק שלד'));
+    if (P) {
+      const vs = P.list();
+      if (vs.length) views.append(h('select', { class: 'vsel', title: 'התצוגות ששמרת', onchange: (e) => { if (e.target.value) { P.use(e.target.value); this.refreshPanel(); } } },
+        h('option', { value: '' }, 'התצוגות שלי…'), vs.map(v => h('option', { value: v.id, selected: v.id === P.current }, v.name))));
+      views.append(h('button', { title: 'שמירת מה שמוצג עכשיו בשם', onclick: async () => { const n = await askText('שם לתצוגה', 'התצוגה שלי'); if (n?.trim()) { P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.refreshPanel(); } } }, '💾'));
+    }
+    wrap.append(h('div', { class: 'cc-sec' }, h('h4', {}, 'תצוגה'), views, h('div', { class: 'muted' }, 'המודל נפתח בדיוק כמו שהשארת אותו.')));
+    // 3. construction-step timeline + wall-height cut (moved here from the bottom bar)
+    // (the timeline + cut sit above this list, outside the rebuilt body, so dragging them is never interrupted)
+    // 4. floors
+    wrap.append(h('details', { class: 'cc-sec cc-floors', open: R.some(r => r.k === 'floors') || undefined }, h('summary', {}, 'קומות, תקרות ושקיפות'), this.panel_floors()));
+    // 5. red marks / proposals: one switch
+    const PR = app.proposals;
+    if (PR?.list.length) wrap.append(h('div', { class: 'cc-sec cc-row' }, h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) }),
+      `השינויים שלך שממתינים לאדריכל באדום (${PR.pending().length})`)));
+    // 6. every layer under the step it is built in
+    const known = this.layerSteps(), env = new Set(this.envIds());
+    const all = app.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && l.id in known).map(l => ({ ...l, g: g.id })));
+    const setL = (patch) => app.store.set({ layers: { ...app.store.get().layers, ...patch } }, { label: 'layer' });
+    const row = (l) => {
+      const on = s.layers[l.id] !== false, its = app.registry.items.filter(i => i.tags.layer === l.id);
+      const dark = on && its.length && !its.some(i => i.object.visible);
+      return h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('input', { type: 'checkbox', checked: on, onchange: (e) => setL({ [l.id]: e.target.checked }) }),
+        h('span', {}, l.label), dark ? h('small', { class: 'cc-dark', title: 'דלוקה אבל לא נראית – ראה "מוסתר עכשיו" למעלה' }, '⚠ לא נראית') : '');
+    };
+    const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'שכבות לפי סדר הבנייה'));
+    seq.forEach((st, i) => {
+      const L = all.filter(l => !env.has(l.id) && known[l.id] === i); if (!L.length) return;
+      const n = L.filter(l => s.layers[l.id] !== false).length, future = i > s.stageIndex;
+      const d = h('details', { class: 'cc-step' + (future ? ' future' : '') + (n < L.length ? ' part' : ''), open: (i === s.stageIndex) || undefined },
+        h('summary', {}, h('span', {}, `${i + 1}. ${st.label}`), h('small', {}, future ? 'עוד לא נבנה בשלב שנבחר' : `${n}/${L.length}`),
+          h('button', { class: 'small', onclick: (e) => { e.preventDefault(); setL(Object.fromEntries(L.map(l => [l.id, n < L.length]))); } }, n < L.length ? 'הדלק הכול' : 'כבה הכול')),
+        ...L.map(row));
+      box.append(d);
+    });
+    const E = all.filter(l => env.has(l.id));
+    if (E.length) {
+      const n = E.filter(l => s.layers[l.id] !== false).length;
+      box.append(h('details', { class: 'cc-step env' }, h('summary', {}, h('span', {}, 'סביבה ושכנים (לא חלק מהבנייה)'), h('small', {}, `${n}/${E.length}`),
+        h('button', { class: 'small', onclick: (e) => { e.preventDefault(); setL(Object.fromEntries(E.map(l => [l.id, n === 0]))); } }, n === 0 ? 'הדלק הכול' : 'כבה הכול')),
+        h('div', { class: 'muted' }, 'כבויה בכל פתיחה של המודל.'), ...E.map(row)));
+    }
+    wrap.append(box);
+    return wrap;
   }
 
   // Layers (Avihai 11.11): a button per domain; clicking it shows below it what is on / off in that domain, with the domain's
@@ -507,7 +614,7 @@ export class UI {
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.hOn, onchange: (e) => app.store.set({ section: { ...sec, hOn: e.target.checked } }, { label: 'section' }) }), h('b', {}, 'חתך אופקי')),
       h('label', { class: 'col' }, `מפלס: ${app.coords.fmtRel(sec.hLevel)} (${(sec.hLevel + app.coords.H0).toFixed(2)})`,
         h('input', { type: 'range', min: -6, max: 12, step: 0.05, value: sec.hLevel, oninput: (e) => set({ hLevel: +e.target.value }, 'secH') })),
-      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.hideBeams !== false, onchange: (e) => app.store.set({ section: { ...sec, hideBeams: e.target.checked } }, { label: 'section' }) }),
+      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.hideBeams === true, onchange: (e) => app.store.set({ section: { ...sec, hideBeams: e.target.checked } }, { label: 'section' }) }),
         'הסתר את הקורות של הקומה החתוכה'),
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.fill !== false, onchange: (e) => app.store.set({ section: { ...sec, fill: e.target.checked } }, { label: 'section' }) }),
         'מילוי חתך – אלמנט חתוך נראה מלא, בצבע לפי סוג'),
@@ -517,7 +624,7 @@ export class UI {
         // floor levels: tags.json floors[].level (unit -2.60 finish / ground ±0.00 / first +3.70 / roof +6.90)
         const plans = app.data.tags.floors.filter(f => f.level != null).map(f => [f.label, f.level]);
         return h('div', { class: 'btns' }, h('span', { class: 'muted' }, 'תוכנית קומה:'), plans.map(([n, z]) =>
-          h('button', { class: 'small', title: `חתך ב-${app.coords.fmtRel(z + 1.2)} (1.20 מ' מעל הרצפה)`, onclick: () => app.store.set({ section: { ...sec, hOn: true, hideBeams: true, hLevel: +(z + 1.2).toFixed(2) } }, { label: 'section' }) }, n)));
+          h('button', { class: 'small', title: `חתך ב-${app.coords.fmtRel(z + 1.2)} (1.20 מ' מעל הרצפה)`, onclick: () => app.store.set({ section: { ...sec, hOn: true, hideBeams: false, hLevel: +(z + 1.2).toFixed(2) } }, { label: 'section' }) }, n)));
       })(),
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: sec.vOn, onchange: (e) => app.store.set({ section: { ...sec, vOn: e.target.checked } }, { label: 'section' }) }), h('b', {}, 'חתך אנכי')),
       h('div', { class: 'seg small' },
@@ -769,7 +876,7 @@ export class UI {
     const S = app.data.electricalSupply, ED = app.data.electricalDisplay, E = app.modules.electrical;
     const goStep = (st) => {   // construction step of the supply + only the systems that matter for it, then frame the feeder
       const cur = app.store.get();   // ground and concrete see-through (the conduits are buried / cast in)
-      app.store.set({ stageIndex: app.registry.stepById(st.step), systemFilter: ED.stepFilter, layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elStep' });
+      app.store.set({ stageIndex: app.registry.stepById(st.step), layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elStep' });
       const it = E?.items.find(i => i.meta.kind === 'elFeeder'); if (it) app.tools.search.show(it);
     };
     const supply = S ? h('div', {},
@@ -788,7 +895,7 @@ export class UI {
       h('table', { class: 'kv' }, ...UN.units.map(u => tr(`${u.panel.id} · ${u.name}`, `ליד ${u.door} · ${u.feeder.protection} · ${u.feeder.length_m.toFixed(1)} מ'${u.warning ? ' · ⚠' : ''}`)),
         tr('מוני משנה', `${UN.subMeter.count} × ${UN.subMeter.type} – ${UN.subMeter.where}`), tr('בדיקות', `${UN.summary.checks} · נכשלו ${UN.summary.failed}`)),
       h('div', { class: 'list' }, UN.units.map(u => h('button', { class: 'li', onclick: () => {
-        const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), systemFilter: ED.stepFilter, layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elUnit' });
+        const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elUnit' });
         const it = E?.items.find(i => i.meta.id === u.panel.id); if (it) app.tools.search.show(it); } }, `הצג את ${u.panel.id}`)))) : null;
     // ח4 – points per room (data/electrical/points.json, src/electrical/points.js)
     const PT = app.data.electricalPoints;
@@ -860,6 +967,11 @@ export class UI {
       h('div', { class: 'stg-track' }, this.stageRange, ticks),
       this.buildCutRow());
     bar.querySelector('.stg-head .btns').prepend(this.cutBtn);
+    // the bottom bar is gone (Avihai 12.12.2026): its timeline and cut move into the control center, the "רק שלד / הכול" buttons are there as views
+    bar.querySelector('.stg-head .btns')?.querySelectorAll('button:not(.cut-btn)').forEach(b => b.remove());
+    this.stageBox = h('div', { class: 'cc-stage' + (this.tab === 'control' ? '' : ' hidden') }, h('h4', {}, 'ציר הבנייה וחתך'), ...bar.childNodes);
+    this.body.before(this.stageBox);
+    document.body.classList.add('cc-on');
     this.syncStageBar();
   }
   // "גובה קיר" (Avihai 13.11.2026): horizontal cut of one floor, from sectionCut.wallCut.min_m above the floor finish up to the
@@ -872,7 +984,7 @@ export class UI {
       const hh = Math.max(W.min_m, Math.min(top, hRel));
       // at full height the plane sits 1 mm under the wall tops: the ceiling slab above is cut away, the walls show their fill
       const lvl = hh >= top ? fl.top - 0.001 : fl.level + hh;
-      app.store.setCoalesced('wallCut', { section: { ...app.store.get().section, hOn: true, hideBeams: true, wFloor: f, hLevel: +lvl.toFixed(3) } });
+      app.store.setCoalesced('wallCut', { section: { ...app.store.get().section, hOn: true, hideBeams: false, wFloor: f, hLevel: +lvl.toFixed(3) } });
     };
     this.cutFloorSel = h('select', { class: 'cut-sel', title: 'הקומה החתוכה', onchange: (e) => setCut(e.target.value, +this.cutRange.value) });
     this.cutRange = h('input', { type: 'range', step: W.step_m, oninput: (e) => setCut(this.cutFloorSel.value, +e.target.value) });
@@ -887,7 +999,7 @@ export class UI {
     // six fixed states (Avihai 13.11.2026): 10 / 40 / 120 cm, lintel band, dropped ceiling, full height
     const goPreset = (p) => {
       const f = this.cutFloorSel.value, lvl = ST.presetLevel(f, p); if (lvl == null) return;
-      app.store.set({ section: { ...app.store.get().section, hOn: true, hideBeams: true, wFloor: f, hLevel: +lvl.toFixed(3) } }, { label: 'wallCut' });
+      app.store.set({ section: { ...app.store.get().section, hOn: true, hideBeams: false, wFloor: f, hLevel: +lvl.toFixed(3) } }, { label: 'wallCut' });
     };
     this.cutPresets = (W.presets || []).map(p => { const b = h('button', { class: 'small cut-pre', onclick: () => goPreset(p) }, p.label); b._p = p; return b; });
     // the dropped-ceiling height of the cut floor – provisional, changed here (finishes module, state.dropCeiling)

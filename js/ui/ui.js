@@ -85,14 +85,14 @@ export class UI {
         const on = !app.store.get().proposals; app.proposals.setMode(on);
         this.toast(on ? 'מצב הצעות – השינויים הממתינים מוצגים באדום' : 'מצב תוכנית – לפי תוכנית האדריכל, בלי סימונים אדומים');
       } }, '')),
-      // floors made see-through in the "קומות" tab (saved in the browser): shown here, one click restores
-      (this.opBadge_ = h('button', { class: 'oc-badge op-badge', title: 'יש קומה שקופה (לשונית "קומות"). לחיצה – החזרת כל הקומות לאטומות', onclick: () => {
+      // floors / soil / garden made see-through in the view modes: shown here, one click restores
+      (this.opBadge_ = h('button', { class: 'oc-badge op-badge', title: 'משהו שקוף (מרכז התצוגה ← מצבי תצוגה). לחיצה – הכול אטום', onclick: () => {
         const f = app.store.get().floors;
-        app.store.set({ floors: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { ...v, opacity: 1 }])) }, { label: 'opacityReset' });
+        app.store.set({ floors: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {} }, { label: 'opacityReset' });
         this.toast('כל הקומות אטומות');
       } }, '')),
-      // ceilings removed in the "קומות" tab: shown here, one click puts them back
-      (this.ceBadge_ = h('button', { class: 'oc-badge op-badge', title: 'יש קומה שהתקרה שלה מוסתרת (לשונית "קומות"). לחיצה – החזרת כל התקרות', onclick: () => {
+      // the ceiling removed in the view modes: shown here, one click puts it back
+      (this.ceBadge_ = h('button', { class: 'oc-badge op-badge', title: 'תקרה מוסתרת (מרכז התצוגה ← מצבי תצוגה). לחיצה – החזרת כל התקרות', onclick: () => {
         const f = app.store.get().floors;
         app.store.set({ floors: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { ...v, ceiling: true }])) }, { label: 'ceilings' });
         this.toast('כל התקרות מוצגות');
@@ -124,9 +124,11 @@ export class UI {
     }
     const s = this.app.store.get();
     if (this.opBadge) {
-      const see = this.app.data.tags.floors.filter(f => (s.floors[f.id]?.opacity ?? 1) < 0.999);
-      this.opBadge.style.display = see.length ? '' : 'none';
-      this.opBadge.textContent = `שקיפות: ${see.map(f => f.label).join(', ')} · איפוס`;
+      // the soil / garden transparency of the view modes counts too – it used to stay see-through with no badge
+      const see = this.app.data.tags.floors.filter(f => (s.floors[f.id]?.opacity ?? 1) < 0.999).map(f => f.label);
+      const parts = this.app.data.tags.floors.flatMap(f => f.parts || []).filter(p => (s.partOpacity?.[p.id] ?? 1) < 0.999).map(p => p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''));
+      this.opBadge.style.display = see.length || parts.length ? '' : 'none';
+      this.opBadge.textContent = `שקיפות: ${[...see, ...parts].join(', ')} · איפוס`;
     }
     if (this.ceBadge) {
       const off = this.app.data.tags.floors.filter(f => f.ceilingLayers && s.floors[f.id]?.ceiling === false);
@@ -723,23 +725,29 @@ export class UI {
         h('button', { class: app.activeTool === 'inspect' ? 'on' : '', onclick: () => app.setTool('inspect') }, '⌖ מידות רכיב')));
   }
 
+  // navigation (13.12.2026, one place for each button): the overview / top / plan view, walking and the minimap are the toolbar
+  // buttons (⌂ ⊙ ▣ 🚶 🗺) and walking speed / view angle show on screen while walking – here only what has no button elsewhere:
+  // the other viewpoints, the plot's corner points and the camera places you saved
   panel_nav() {
     const { app } = this; const s = app.store.get();
-    const vps = app.nav.viewpoints();
+    const vps = app.nav.viewpoints(), quick = new Set(['overview', 'top']);
+    const named = vps.filter(v => !quick.has(v.id) && !v.id.startsWith('pt')), pts = vps.filter(v => v.id.startsWith('pt'));
+    const o = this.ccOpen ||= new Map(), pd = h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, 'נקודות הגבול של המגרש'), h('small', {}, String(pts.length))),
+      h('div', { class: 'list' }, pts.map(v => h('button', { class: 'li', onclick: () => app.nav.goTo(v) }, v.label))));
+    pd.open = !!o.get('nav-pts'); pd.addEventListener('toggle', () => o.set('nav-pts', pd.open));
     return h('div', {},
-      h('h4', {}, 'חדרים'), h('p', { class: 'muted' }, 'רשימת החדרים עם קפיצה לחדר: ', soon(), ' (מתוכניות האדריכל – שלב 4)'),
+      h('p', { class: 'muted' }, 'מבט כללי ⌂, מבט על ⊙, מבט תוכנית ▣, הליכה 🚶 ומפה קטנה 🗺 – בסרגל הכלים שליד המודל (⋯ בטלפון).'),
       h('h4', {}, 'נקודות מבט'),
-      h('div', { class: 'list' }, vps.map(v => h('button', { class: 'li', onclick: () => app.nav.goTo(v) }, v.label))),
-      h('h4', {}, 'מבטים שמורים'),
+      h('div', { class: 'list' }, named.map(v => h('button', { class: 'li', onclick: () => app.nav.goTo(v) }, v.label + (v.stage || v.step ? ' (מזיז את ציר הבנייה)' : '')))),
+      pts.length ? pd : '',
+      h('h4', {}, 'מקומות מצלמה ששמרת'),
+      s.bookmarks.length ? '' : h('p', { class: 'muted' }, 'עוד לא שמרת. שומר רק את מקום המצלמה. לשמירת מה שמוצג (שכבות, שלב) – 💾 במרכז התצוגה.'),
       h('div', { class: 'list' }, s.bookmarks.map((b, i) => h('div', { class: 'li2' },
         h('button', { class: 'li', onclick: () => app.restoreView(b) }, b.name),
         h('button', { class: 'x', title: 'מחק', onclick: () => app.store.set({ bookmarks: s.bookmarks.filter((_, j) => j !== i) }, { label: 'bm' }) }, '✕')))),
-      h('button', { onclick: async () => { const name = await askText('שם למבט:', `מבט ${s.bookmarks.length + 1}`); if (name) app.store.set({ bookmarks: [...s.bookmarks, { name, ...app.currentView() }] }, { label: 'bm' }); } }, '＋ שמור מבט נוכחי'),
+      h('button', { onclick: async () => { const name = await askText('שם למקום המצלמה:', `מבט ${s.bookmarks.length + 1}`); if (name) app.store.set({ bookmarks: [...s.bookmarks, { name, ...app.currentView() }] }, { label: 'bm' }); } }, '＋ שמור את מקום המצלמה'),
       h('h4', {}, 'הליכה'),
-      h('p', { class: 'muted' }, 'הליכה בגובה עיניים על הרצפות, הפודסטים, המדרגות והקרקע (מה שמוצג בשלב הנוכחי), בלי לעבור דרך קירות. מתחילים בנקודה שבמרכז המסך. מחשב: חיצים/WASD, גרירה להסתכלות, 1/2/3 מהירות, Shift האצה. טלפון: ג׳ויסטיק וגרירה.'),
-      h('div', { class: 'seg small' }, (app.display.camera.walkSpeeds_mps || []).map((v, i) => h('button', { class: (s.quality.walkSpeed ?? 1) === i ? 'on' : '', onclick: () => app.nav.setSpeed(i) },
-        `${app.display.camera.walkSpeedLabels?.[i] || ''} ${v} מ'/ש'`))),
-      h('button', { onclick: () => app.nav.walking ? app.nav.stopWalk() : app.nav.startWalk() }, app.nav.walking ? 'יציאה מהליכה' : '🚶 התחל הליכה'));
+      h('p', { class: 'muted' }, 'כפתור 🚶 בסרגל הכלים. הליכה בגובה עיניים על הרצפות, המדרגות והקרקע (מה שמוצג בשלב הנוכחי), בלי לעבור דרך קירות. מתחילים בנקודה שבמרכז המסך. מהירות וזווית ראייה – בפס שמופיע על המסך בזמן ההליכה. מחשב: חיצים/WASD, גרירה להסתכלות, 1/2/3 מהירות, Shift האצה. טלפון: ג׳ויסטיק וגרירה.'));
   }
 
   // the proposals layer: mode switch + the list of changes (name, note, status; click = jump to it) + the queries
@@ -984,19 +992,11 @@ export class UI {
         ...dropped.map(l => h('div', { class: 'row lrow' }, h('span', {}, l.label), h('button', { class: 'small', onclick: () => { P.undrop(l.id); this.refreshPanel('settings'); } }, 'החזר למודל')))) : '',
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: q.ao, onchange: (e) => app.store.set({ quality: { ...q, ao: e.target.checked } }, { label: 'q' }) }), 'Ambient Occlusion'),
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: q.shadows, onchange: (e) => app.store.set({ quality: { ...q, shadows: e.target.checked } }, { label: 'q' }) }), 'צללים'),
-      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: q.labels, onchange: (e) => app.store.set({ quality: { ...q, labels: e.target.checked } }, { label: 'q' }) }), 'תוויות'),
-      h('div', { class: 'seg small' },
-        h('button', { class: (q.labelMode || 'step') === 'step' ? 'on' : '', onclick: () => app.store.set({ quality: { ...q, labels: true, labelMode: 'step' } }, { label: 'q' }) }, 'תוויות השלב הנוכחי'),
-        h('button', { class: q.labelMode === 'all' ? 'on' : '', onclick: () => app.store.set({ quality: { ...q, labels: true, labelMode: 'all' } }, { label: 'q' }) }, 'כל התוויות')),
-      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: q.minimap !== false, onchange: (e) => app.store.set({ quality: { ...q, minimap: e.target.checked } }, { label: 'q' }) }), 'מפה קטנה'),
+      // labels (🏷) and the minimap (🗺) are toolbar buttons – not repeated here (13.12.2026)
+      h('p', { class: 'muted' }, 'תוויות 🏷 ומפה קטנה 🗺 – בסרגל הכלים. ייצוא, ייבוא וצילום מסך – בפס העליון (⤓ ⤒ 📷).'),
       h('label', { class: 'col' }, `חשיפה: ${q.exposure.toFixed(2)}`, h('input', { type: 'range', min: 0.4, max: 1.8, step: 0.05, value: q.exposure, oninput: (e) => app.store.setCoalesced('exp', { quality: { ...app.store.get().quality, exposure: +e.target.value } }) })),
       h('div', { class: 'btns' },
         h('button', { onclick: async () => { if (await askConfirm('לאפס את כל ההגדרות (כולל הערות ומבטים שמורים)?', { ok: 'איפוס', danger: true })) app.store.reset(); } }, 'איפוס הגדרות')),
-      h('h4', {}, 'קבצים'),
-      h('div', { class: 'btns' },
-        h('button', { onclick: () => download(`house3d-5187-settings-${new Date().toISOString().slice(0, 10)}.json`, app.store.exportJson()) }, '⤓ ייצוא הגדרות'),
-        h('button', { onclick: () => document.querySelector('#topbar input[type=file]')?.click() }, '⤒ ייבוא הגדרות'),
-        h('button', { onclick: () => { const a = h('a', { href: app.viewer.screenshot(), download: `house3d-5187-${Date.now()}.png` }); a.click(); } }, '📷 צילום מסך')),
       h('h4', {}, 'מקורות הנתונים'),
       h('p', { class: 'muted' }, 'כל רכיב מציג את קובץ המקור שלו בלחיצה (כלי "מידות"), כולל הברזל מגיליונות הקונסטרוקטור. פירוט: sources/README.md ו-docs/verification/ (שלבים 1, 2, 2ב, 3).'));
   }

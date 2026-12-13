@@ -36,10 +36,10 @@ const MODES = [
 
 // Presets. Default = neighbour levels only (lot surfaces at their final levels, lot lines, ±0.00 / corner labels).
 const ENV_IDS = ['street', 'neighborLots', 'neighborLotLines', 'streetHeightOutline', 'neighborHouses',
-  'streetFurniture', 'neighborEnvelopes', 'neighborSheet04', 'neighborParking', 'neighborEntrances', 'neighborBuildingLines', 'neighborLabels'];
+  'streetFurniture', 'neighborTrees', 'neighborEnvelopes', 'neighborSheet04', 'neighborParking', 'neighborEntrances', 'neighborBuildingLines', 'neighborLabels'];
 const PRESETS = {
   levels: ['neighborLots', 'neighborLotLines', 'neighborLabels'],
-  full: ['street', 'neighborLots', 'neighborLotLines', 'neighborHouses', 'streetFurniture'],
+  full: ['street', 'neighborLots', 'neighborLotLines', 'neighborHouses', 'streetFurniture', 'neighborTrees'],
   none: [],
 };
 const DEFAULTS_VERSION = 1; // bump to re-apply the default preset once over settings saved in the browser

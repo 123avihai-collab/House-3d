@@ -181,7 +181,13 @@
     },
     {
      "id": "streetFurniture",
-     "label": "פיתוח רחוב: עצים, תאורה, אבני שפה, חניות",
+     "label": "פיתוח רחוב: תאורה, אבני שפה, חניות, איי שתילה",
+     "visible": false,
+     "offAtOpen": true
+    },
+    {
+     "id": "neighborTrees",
+     "label": "עצים ושיחים בסביבה (חצרות השכנים והרחוב)",
      "visible": false,
      "offAtOpen": true
     },
@@ -455,22 +461,26 @@
     {
      "id": "plaster_interior",
      "label": "טיח פנים (צמנטי)",
-     "visible": false
+     "visible": false,
+     "buildStep": "plaster"
     },
     {
      "id": "plaster_exterior",
      "label": "טיח חוץ (צמנטי)",
-     "visible": false
+     "visible": false,
+     "buildStep": "plaster"
     },
     {
      "id": "plaster_wet",
      "label": "טיח צמנטי מוחלק (חדרים רטובים)",
-     "visible": false
+     "visible": false,
+     "buildStep": "plaster"
     },
     {
      "id": "plaster_skim",
      "label": "שפכטל (תקרת ממ\"ד)",
-     "visible": false
+     "visible": false,
+     "buildStep": "plaster"
     }
    ]
   },
@@ -483,7 +493,8 @@
     {
      "id": "wetProofing",
      "label": "איטום חדרים רטובים – צמנטי גמיש (מגנטה; רצפה + הגבהה, קירות המקלחת)",
-     "visible": true
+     "visible": true,
+     "buildStep": "wetProofing"
     },
     {
      "id": "waterproofing",
@@ -500,23 +511,27 @@
    "layers": [
     {
      "id": "floorFill",
-     "label": "מילוי סומסום וחול",
-     "visible": false
+     "label": "ריצוף פנים: מילוי סומסום וחול",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "floorScreed",
-     "label": "טיט / מדה",
-     "visible": false
+     "label": "ריצוף פנים: טיט / מדה",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "floorAdhesive",
-     "label": "דבק לאריחים",
-     "visible": false
+     "label": "ריצוף פנים: דבק לאריחים",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "floorTile",
-     "label": "אריחים (סדנת ריצוף)",
-     "visible": false
+     "label": "ריצוף פנים: אריחים (סדנת ריצוף)",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "roomLabels",
@@ -533,38 +548,45 @@
    "layers": [
     {
      "id": "extFill",
-     "label": "בטון שיפועים (עובי משתנה)",
-     "visible": false
+     "label": "ריצוף חוץ: בטון שיפועים (עובי משתנה)",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "extProofing",
-     "label": "איטום צמנטי",
-     "visible": false
+     "label": "ריצוף חוץ: איטום צמנטי",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "extAdhesive",
-     "label": "דבק",
-     "visible": false
+     "label": "ריצוף חוץ: דבק",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "extTile",
-     "label": "אריחים (סדנת ריצוף)",
-     "visible": false
+     "label": "ריצוף חוץ: אריחים (סדנת ריצוף)",
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "poolHatches",
      "label": "מכסי חדר המכונות (נפתחים בלחיצה)",
-     "visible": false
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "poolTile",
      "label": "בריכה: ריצוף (רצפה, קירות, מדרגות)",
-     "visible": false
+     "visible": false,
+     "buildStep": "tiling"
     },
     {
      "id": "poolCoping",
      "label": "בריכה: קופינג",
-     "visible": false
+     "visible": false,
+     "buildStep": "tiling"
     }
    ]
   },
@@ -694,7 +716,8 @@
     {
      "id": "droppedCeiling",
      "label": "הנמכת תקרה – גבס (זמני, ‎+3.10 בקרקע)",
-     "visible": true
+     "visible": true,
+     "buildStep": "finishes"
     }
    ]
   },
@@ -728,7 +751,8 @@
     {
      "id": "claddingStone",
      "label": "חיפוי אבן – באר שבע אפור (חומה לרחוב)",
-     "visible": false
+     "visible": false,
+     "buildStep": "cladding"
     },
     {
      "id": "claddingAluminium",
@@ -743,5 +767,6 @@
    ]
   }
  ],
- "_onAtOpen": "onAtOpen: נדלקת בכל פתיחה של המודל, גם אם במבט השמור היא כבויה / מוסתרת (החלטת אביחי 14.11.2026 – הגינון ופני הקרקע המתוכננים). שקיפות הקומות מתאפסת בכל פתיחה (js/tools/prefs.js)"
+ "_onAtOpen": "onAtOpen: נדלקת בכל פתיחה של המודל, גם אם במבט השמור היא כבויה / מוסתרת (החלטת אביחי 14.11.2026 – הגינון ופני הקרקע המתוכננים). שקיפות הקומות מתאפסת בכל פתיחה (js/tools/prefs.js)",
+ "_docBuildStep": "buildStep: שלב הבנייה של שכבה שנבנית רק כשמדליקים אותה (registry.defer) – כדי שתופיע במרכז התצוגה לפני שנבנתה. נלקח מהשלב שהרכיבים שלה מקבלים כשהם נבנים (בדיקה מלאה 13.12.2026)."
 }

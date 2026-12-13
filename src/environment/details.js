@@ -139,8 +139,8 @@ export function buildDetails(ctx, mats, lots) {
     const g = shrubGeometry(X(sh.at[0]), Y(sh.z), Z(sh.at[1]), sh.r); Tr.leaves.push(...g.leaves);
   }
   const tm = { name: 'עצים ושיחים', kind: 'trees', note: 'עצי חצר: A_1 §12.2 (עץ כל 8 מ\' חזית) ו-§12.4 (עץ לכל 50 מ"ר פנויים). מיקומים, מינים ושיחים – המחשה', source: D.sources.tree };
-  merged(Tr.wood, M('nbBark'), 'streetFurniture', tm);
-  merged(Tr.leaves, M('nbFoliage'), 'streetFurniture', tm);
+  merged(Tr.wood, M('nbBark'), 'neighborTrees', tm);
+  merged(Tr.leaves, M('nbFoliage'), 'neighborTrees', tm);
 
   const Lp = { pole: [], head: [] };
   for (const l of D.lamps) {

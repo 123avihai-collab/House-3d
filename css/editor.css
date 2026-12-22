@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --bg: #eaf6fd; --paper: #fff; --ink: #17456e; --muted: #56748c; --line: #d9eaf5; --accent: #1d78d6;
-  --panel: #ffffff; --chip: #f1f9fe; --chip-on: #1d78d6; --chip-on-ink: #fff; --warn: #a15c00;
+  --panel: #ffffff; --chip: #f1f9fe; --chip-on: #1b3a5f; --chip-on-ink: #fff; --warn: #a15c00;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.35 system-ui, "Segoe UI", Arial, sans-serif; overflow: hidden; }

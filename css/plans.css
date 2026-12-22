@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --bg: #eaf6fd; --paper: #fff; --ink: #17456e; --muted: #56748c; --line: #d9eaf5; --panel: #ffffff;
-  --chip: #f1f9fe; --chip-on: #1d78d6; --chip-on-ink: #ffffff; --accent: #1d78d6; --accent-soft: #dff2fd;
+  --chip: #f1f9fe; --chip-on: #1b3a5f; --chip-on-ink: #ffffff; --accent: #1d78d6; --accent-soft: #dff2fd;
   --warn: #b45309; --warn-soft: #fdf0dc; --ok: #0f766e; --bad: #b91c1c;
   --steel-long: #c0392b; --steel-top: #d97706; --steel-tie: #2563eb; --steel-ring: #059669; --steel-start: #9333ea; --steel-mesh: #0e7490;
   --concrete: #d9dcd6; --concrete-edge: #8a918b; --soil: #c9b38f;

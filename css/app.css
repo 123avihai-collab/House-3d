@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --bg: #eaf6fd; --panel: #fff; --field: #f1f9fe; --line: #d9eaf5; --fg: #17456e; --muted: #56748c;
-  --accent: #1d78d6; --on: #dff2fd; --accent2: #1d78d6; --ok: #12936b; --go: #1fae85; --warn: #a15c00;
+  --accent: #1d78d6; --on: #dff2fd; --accent2: #1d78d6; --ok: #12936b; --go: #1fae85; --press: #1b3a5f; --warn: #a15c00;
   --shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 1px 2px rgba(30, 64, 120, .06), 0 12px 34px rgba(30, 64, 120, .14); --r: 18px;
   --gap: 12px; --top-h: 50px; --below-top: calc(var(--gap) + var(--top-h) + 10px);
   --panel-w: 350px; --dock-r: 0px; --dock-b: 0px;
@@ -15,7 +15,8 @@ button, select, input { font: inherit; color: inherit; }
 button { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 6px 11px; cursor: pointer; }
 button:hover:not(:disabled) { background: var(--field); }
 button:disabled { opacity: .35; cursor: default; }
-button.on, button.on:hover:not(:disabled) { background: var(--on); border-color: #a9d8f5; color: #1565b8; }
+/* the pressed / chosen button: navy (Avihai 22.12.2026) */
+button.on, button.on:hover:not(:disabled) { background: var(--press); border-color: var(--press); color: #fff; }
 button.small { padding: 3px 9px; font-size: 12.5px; }
 button.primary, button.primary:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
 button.na, .row.na { opacity: .55; }
@@ -53,7 +54,7 @@ details.tip > .muted { margin: 2px 0 6px; }
 .narrow-only { display: none; }
 .seg { display: flex; gap: 2px; padding: 3px; background: var(--field); border-radius: 11px; }
 .seg button { border-color: transparent; background: transparent; padding: 5px 12px; white-space: nowrap; }
-.seg button.on, .seg button.on:hover:not(:disabled) { background: #fff; border-color: transparent; color: #1565b8; box-shadow: 0 1px 3px rgba(16, 24, 40, .14); }
+.seg button.on, .seg button.on:hover:not(:disabled) { background: var(--press); border-color: transparent; color: #fff; }
 .seg.small button { font-size: 12.5px; padding: 4px 10px; }
 .ocseg button { border: 0; border-radius: 0; padding: 6px 10px; background: transparent; }
 .search-wrap { position: relative; flex: 0 1 230px; min-width: 90px; }
@@ -291,10 +292,10 @@ ol.notes.rebar table.kv { font-size: 12px; margin: 2px 0; }
 .fix-conn.warn { background: rgba(255,179,0,.18); }
 .fix-reply { font-size: 12px; margin-top: 4px; padding: 4px 6px; border-inline-start: 3px solid var(--accent); background: var(--field); }
 .dlg .chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
-.dlg .chips button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.dlg .chips button.on { background: var(--press); color: #fff; border-color: var(--press); }
 .dlg table.kv { font-size: 12px; margin: 6px 0; }
 .dlg table.kv th { text-align: start; padding-inline-end: 8px; font-weight: 600; opacity: .8; }
-#modes button[data-mode="edit"].on { background: var(--accent); color: #fff; }
+#modes button[data-mode="edit"].on { background: var(--press); color: #fff; }
 /* the info card and the hint stay above the 3D labels / fix pins (ק12 covered the area row) */
 .label-layer { z-index: 4 !important; }
 
@@ -454,7 +455,7 @@ body.cc-on #topbar .oc-badge { display: none !important; }
 .cc-why span { flex: 1; }
 .cc-sec h4 { margin: 2px 0 6px; }
 .cc-views { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.cc-views button.on { outline: 2px solid var(--accent, #4a90e2); }
+.cc-views button.on { outline: 0; }
 .cc-stage .stg-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .cc-stage .stg-sel { flex: 1; min-width: 0; }
 .cc-stage .stg-track { position: relative; margin: 4px 0; }

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { fitOf, jointOf } from './joints.js';
 
 // Stairs + the utilities pillar (data/structure/stairs.json, tools/extract_stairs.py). No dimensions here – all from the data.
 //  ST1 concrete stair basement -> ground (flights = side profile extruded across the flight width; landings = slabs)
@@ -27,7 +28,8 @@ export function buildStairs(ctx) {
   const centroid = (ring) => ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
   // a straight flight: side profile (s along the climb, z level) extruded to the right of the climb by the flight width
   // a tiled flight (ST3 – data/finishes/tiling/exterior.json stairs): the concrete sits inside the finish by tile + adhesive
-  const concreteOf = (f) => (data.tilingExterior?.stairs || []).find(x => x.flight === f.id)?.concreteProfile || f.profile;
+  // – and it stops at the wall / beam it reaches (joints)
+  const concreteOf = (f) => fitOf(data, 'flights', f.id) || (data.tilingExterior?.stairs || []).find(x => x.flight === f.id)?.concreteProfile || f.profile;
   const flightMesh = (f, mat) => {
     const sh = new THREE.Shape(concreteOf(f).map(([s, z]) => new THREE.Vector2(s, z)));
     const g = new THREE.ExtrudeGeometry(sh, { depth: f.width_m, bevelEnabled: false });
@@ -65,7 +67,7 @@ export function buildStairs(ctx) {
       if (st.sidePlaster?.length) buildSidePlaster(st);
     } else {
       for (const t of st.treads) {
-        const m = prism(t.ringITM, null, t.topRel - st.treadThickness_m, t.topRel, light); g.add(m);
+        const m = prism(fitOf(data, 'treads', `${st.id}:${t.n}`) || t.ringITM, null, t.topRel - st.treadThickness_m, t.topRel, light); g.add(m);
         if (flagged(st.status)) g.add(edges(m, D.provisionalEdgeColor));
       }
     }
@@ -186,7 +188,8 @@ export function buildStairs(ctx) {
   const P = S.pillar;
   if (P) {
     const g = new THREE.Group();
-    P.wallsITM.forEach((w, i) => { const m = prism(w, P.wallHolesITM?.[i], P.bottomRel, P.topRel, conc); g.add(m, edges(m, D.provisionalEdgeColor)); });
+    const pcs = jointOf(data, `per:${P.id}`)?.pieces || P.wallsITM.map((ringITM, i) => ({ ringITM, holesITM: P.wallHolesITM?.[i], bottomRel: P.bottomRel, topRel: P.topRel }));
+    for (const p of pcs) { const m = prism(p.ringITM, p.holesITM, p.bottomRel, p.topRel, conc); g.add(m, edges(m, D.provisionalEdgeColor)); }
     const c0 = centroid(P.wallsITM[0]);
     g.add(label(`${P.name} · ראש ${coords.fmtH(coords.H0 + P.topRel)}`, c0[0], c0[1], P.topRel + DS.labelLift_m));
     registry.add(g, { floor: 'site', system: 'site', stage: 'walls', layer: 'pillar', step: P.step }, {

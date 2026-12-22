@@ -5,6 +5,9 @@ import * as THREE from 'three';
 // one component, material and quantities. No dimensions here.
 export const jointOf = (data, key) => data.jointDisplay?.elements?.[key] || null;
 
+// what stands beside the concrete and stops at it (tools/joint_fit.py): kind = flights | treads | blocks | lintels | boxes
+export const fitOf = (data, kind, key) => data.jointDisplay?.fit?.[kind]?.[key] || null;
+
 // one line object of the element's edges: the outlines at each level + the corners of the pieces
 export function jointLines(j, coords, color) {
   const pos = [], v = ([E, N], rel) => { const [x, z] = coords.xz(E, N); pos.push(x, rel, z); };

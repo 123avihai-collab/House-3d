@@ -222,7 +222,8 @@ def context():
         'first': [P(w['footprintITM'], w.get('holesITM')) for w in FF['walls']] + [P(c['footprintITM']) for c in FF['columns']] + [P(w['footprintITM']) for w in FRF['walls'] if w['bottomRel'] < 6],
     }
     under = {
-        'unit': [(P(s.get('outlineITM') or s['footprintITM'], s.get('holesITM')), s['top']) for s in FR['slabs'] if s.get('level') == 'basement'],
+        'unit': [(P(s.get('outlineITM') or s['footprintITM'], s.get('holesITM')), s['top']) for s in FR['slabs'] if s.get('level') == 'basement']
+                + [(bpoly(b).buffer(0.005), b['topRel']) for b in FR['groundBeams'] if b.get('axisITM') and b.get('sheet') == 'K-11'],   # upturned basement beam (B-36 -2.40)
         'ground': [(P(s['footprintITM'], s.get('holesITM')), s['topRel']) for s in FG['slab']]
                   + [(bpoly(b), b['topRel']) for b in FR['groundBeams'] if b.get('axisITM') and b.get('sheet') == 'K-21']   # upturned ground beams (B-45 +0.20)
                   + [(P(c['footprintITM'], c.get('holesITM')), c['topRel']) for c in FG.get('basementWallCaps', [])],

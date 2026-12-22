@@ -87,14 +87,14 @@
    "thickness_cm": 22,
    "firstCourse_m": 2.0,
    "mortar_l": 8.8,
-   "bedJoints_m2": 2.2,
-   "headJoints_m2": 1.28,
-   "adhesive_l": 10.4
+   "bedJoints_m2": 1.76,
+   "headJoints_m2": 0.97,
+   "adhesive_l": 8.2
   }
  ],
  "total": {
   "firstCourse_m": 101.56,
   "mortar_l": 385.4,
-  "adhesive_l": 1068.0
+  "adhesive_l": 1065.8
  }
 }

@@ -2,12 +2,12 @@
  "_doc": "tools/derive_joints.py",
  "byRule": {
   "lean": [
-   95,
-   4.6
+   96,
+   4.607
   ],
   "pile": [
-   6,
-   0.132
+   7,
+   0.147
   ],
   "beam-cross": [
    1,
@@ -49,9 +49,17 @@
    8,
    0.432
   ],
+  "niche": [
+   3,
+   0.1
+  ],
   "slab": [
    1,
    0.007
+  ],
+  "pillar": [
+   3,
+   0.121
   ]
  },
  "stillShared": [],
@@ -85,6 +93,12 @@
    "pile": "pile:114",
    "element": "per:PF5",
    "height_m": 0.2
+  },
+  {
+   "kind": "pile-head",
+   "pile": "pile:115",
+   "element": "per:PIL1",
+   "height_m": 0.35
   },
   {
    "kind": "footing",
@@ -217,6 +231,200 @@
    "a": "found:BU-2",
    "b": "basement:BW1",
    "height_m": 0.4
+  }
+ ],
+ "fitted": [
+  {
+   "a": "ST2:36",
+   "b": "ground:B-9",
+   "kind": "tread",
+   "volume_l": 1.0,
+   "z": [
+    3.625,
+    3.675
+   ]
+  },
+  {
+   "a": "ST2:36",
+   "b": "ground:B-61",
+   "kind": "tread",
+   "volume_l": 0.9,
+   "z": [
+    3.625,
+    3.675
+   ]
+  },
+  {
+   "a": "ST2-B",
+   "b": "ground:B-9",
+   "kind": "flight",
+   "volume_l": 23.8,
+   "z": [
+    3.475,
+    3.675
+   ]
+  },
+  {
+   "a": "ST3-A",
+   "b": "basement:BW1",
+   "kind": "flight",
+   "volume_l": 44.3,
+   "z": [
+    -2.62,
+    -0.4
+   ]
+  },
+  {
+   "a": "BK-G34",
+   "b": "ground:GW1",
+   "kind": "block",
+   "volume_l": 14.1,
+   "z": [
+    -0.15,
+    3.45
+   ]
+  },
+  {
+   "a": "BK-G42",
+   "b": "found:B-44",
+   "kind": "block",
+   "volume_l": 1.2,
+   "z": [
+    -0.15,
+    0.2
+   ]
+  },
+  {
+   "a": "BK-G47",
+   "b": "ground:GW7",
+   "kind": "block",
+   "volume_l": 13.9,
+   "z": [
+    -0.15,
+    3.05
+   ]
+  },
+  {
+   "a": "BK-F53",
+   "b": "ground:קורה ללא מספר 30/70",
+   "kind": "block",
+   "volume_l": 3.5,
+   "z": [
+    3.7,
+    4.15
+   ]
+  },
+  {
+   "a": "BK-F62",
+   "b": "first:FW7",
+   "kind": "block",
+   "volume_l": 10.6,
+   "z": [
+    4.05,
+    6.65
+   ]
+  },
+  {
+   "a": "BK-F63",
+   "b": "ground:B-28",
+   "kind": "block",
+   "volume_l": 2.1,
+   "z": [
+    3.7,
+    4.05
+   ]
+  },
+  {
+   "a": "BK-F62~OC-5",
+   "b": "first:FW7",
+   "kind": "block",
+   "volume_l": 0.8,
+   "z": [
+    6.45,
+    6.65
+   ]
+  },
+  {
+   "a": "LT-OC-5-BK-F62",
+   "b": "first:FW7",
+   "kind": "lintel",
+   "volume_l": 1.0,
+   "z": [
+    6.2,
+    6.45
+   ]
+  },
+  {
+   "a": "BK-F63~OC-5",
+   "b": "ground:B-28",
+   "kind": "block",
+   "volume_l": 2.1,
+   "z": [
+    3.7,
+    4.05
+   ]
+  },
+  {
+   "a": "SB-G15",
+   "b": "ground:GW14",
+   "kind": "box",
+   "volume_l": 1.4,
+   "z": [
+    3.3,
+    3.45
+   ]
+  },
+  {
+   "a": "SB-G19",
+   "b": "ground:C2",
+   "kind": "box",
+   "volume_l": 2.3,
+   "z": [
+    2.5,
+    2.85
+   ]
+  },
+  {
+   "a": "SB-F11",
+   "b": "first:FW2",
+   "kind": "box",
+   "volume_l": 2.9,
+   "z": [
+    6.25,
+    6.6
+   ]
+  },
+  {
+   "a": "LT-F07-L",
+   "b": "LT-F08-F61",
+   "kind": "lintel-lintel",
+   "volume_l": 1.2,
+   "z": [
+    5.95,
+    6.2
+   ]
+  }
+ ],
+ "drawingClashes": [
+  {
+   "a": "SB-G15",
+   "b": "ground:B-23",
+   "kind": "box",
+   "volume_l": 74.9,
+   "z": [
+    3.45,
+    3.65
+   ]
+  },
+  {
+   "a": "SB-G20",
+   "b": "ground:B-27",
+   "kind": "box",
+   "volume_l": 78.3,
+   "z": [
+    3.45,
+    3.65
+   ]
   }
  ],
  "pairs": [
@@ -603,6 +811,14 @@
    "rule": "pile",
    "volume_m3": 0.0388,
    "height_m": 0.2
+  },
+  {
+   "a": "pile:115",
+   "b": "per:PIL1",
+   "owner": "pile:115",
+   "rule": "pile",
+   "volume_m3": 0.0147,
+   "height_m": 0.35
   },
   {
    "a": "pile:116",
@@ -1181,6 +1397,30 @@
    "height_m": 2.6
   },
   {
+   "a": "ground:GW7",
+   "b": "niche:1",
+   "owner": "niche:1",
+   "rule": "niche",
+   "volume_m3": 0.0503,
+   "height_m": 0.953
+  },
+  {
+   "a": "ground:GW10",
+   "b": "niche:0",
+   "owner": "niche:0",
+   "rule": "niche",
+   "volume_m3": 0.0194,
+   "height_m": 0.953
+  },
+  {
+   "a": "ground:GW18",
+   "b": "niche:0",
+   "owner": "niche:0",
+   "rule": "niche",
+   "volume_m3": 0.0309,
+   "height_m": 0.953
+  },
+  {
    "a": "ground:GW19",
    "b": "ground:B-23",
    "owner": "ground:B-23",
@@ -1323,6 +1563,14 @@
    "rule": "yard",
    "volume_m3": 0.0016,
    "height_m": 0.12
+  },
+  {
+   "a": "ground:GS4",
+   "b": "per:PIL1",
+   "owner": "per:PIL1",
+   "rule": "pillar",
+   "volume_m3": 0.0043,
+   "height_m": 0.25
   },
   {
    "a": "ground:B-22",
@@ -1566,6 +1814,14 @@
   },
   {
    "a": "per:PF1",
+   "b": "per:PIL1",
+   "owner": "per:PF1",
+   "rule": "pillar",
+   "volume_m3": 0.0602,
+   "height_m": 0.2
+  },
+  {
+   "a": "per:PF1",
    "b": "lean:8:0",
    "owner": "per:PF1",
    "rule": "lean",
@@ -1717,6 +1973,14 @@
    "height_m": 0.01
   },
   {
+   "a": "per:PF6",
+   "b": "per:PIL1",
+   "owner": "per:PF6",
+   "rule": "pillar",
+   "volume_m3": 0.0573,
+   "height_m": 0.2
+  },
+  {
    "a": "per:PF7",
    "b": "lean:10:1",
    "owner": "per:PF7",
@@ -1747,6 +2011,14 @@
    "rule": "corner",
    "volume_m3": 0.0286,
    "height_m": 2.84
+  },
+  {
+   "a": "per:PIL1",
+   "b": "lean:12:1",
+   "owner": "per:PIL1",
+   "rule": "lean",
+   "volume_m3": 0.0043,
+   "height_m": 0.25
   },
   {
    "a": "lean:19:0",

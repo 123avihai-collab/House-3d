@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { orientedBox } from './orientedBox.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { fitOf } from './joints.js';
 
 // Stage 4a – block walls (data/architecture/blocks.json, tools/extract_blocks.py): every run laid course by course in the
 // owner's block (blocks.json block: Ytong 60×25), half-block bond on every other course, blocks cut at the openings and at
@@ -72,20 +73,35 @@ export function buildBlocks(ctx) {
       }
       k++; z += h;
     }
+    // blocks beside concrete stop at its face (joints): the part inside is left out, the rest of the thickness stays. Counts unchanged
+    const fits = fitOf(data, 'blocks', w.id) || [];
+    const fit = (list) => {
+      let out = list;
+      for (const [s0, s1, z0, z1, t0, t1] of fits) out = out.flatMap((r) => {
+        const [xa, xb, zz, h, ta = -t / 2, tb = t / 2] = r, a = Math.max(xa, s0), b = Math.min(xb, s1), c = Math.max(zz, z0), d = Math.min(zz + h, z1);
+        if (b <= a || d <= c || t1 <= ta || t0 >= tb) return [r];
+        return [[xa, a, zz, h, ta, tb], [b, xb, zz, h, ta, tb], [a, b, zz, c - zz, ta, tb], [a, b, d, zz + h - d, ta, tb], [a, b, c, d - c, ta, t0], [a, b, c, d - c, t1, tb]].filter(p => p[1] - p[0] > 0.005 && p[3] > 0.005 && p[5] - p[4] > 0.005);
+      });
+      return out;
+    };
+    const side = new THREE.Vector3(dir.z, 0, -dir.x);   // across the wall, same sense as the data (left of the axis)
+    const mid = ([xa, xb, zz, h, ta = 0, tb = 0]) => { const c = p0.clone().addScaledVector(dir, (xa + xb) / 2).addScaledVector(side, (ta + tb) / 2); c.y = zz + h / 2; return c; };
     const g = new THREE.Group();
-    for (const [list, mat] of [[full, fullM], [cut, cutM]]) {
+    for (const [list0, mat] of [[full, fullM], [cut, cutM]]) {
+      const list = fit(list0);
       if (!list.length) continue;
       const im = new THREE.InstancedMesh(unit, mat, list.length), M = new THREE.Matrix4(), S = new THREE.Vector3();
-      list.forEach(([xa, xb, zz, h], i) => {
-        const c = p0.clone().addScaledVector(dir, (xa + xb) / 2); c.y = zz + h / 2;
-        S.set((xb - xa) - DB.joint_m, h - DB.joint_m, t); M.compose(c, q, S); im.setMatrixAt(i, M);
+      list.forEach((r, i) => {
+        const [xa, xb, , h, ta = -t / 2, tb = t / 2] = r;
+        S.set((xb - xa) - DB.joint_m, h - DB.joint_m, tb - ta); M.compose(mid(r), q, S); im.setMatrixAt(i, M);
       });
       im.castShadow = im.receiveShadow = true; g.add(im);
     }
-    if (BD) for (const [list, mat, tk, jt] of [[glue, mortM, t * DB.mortarInset, 0], [bed, bedM, t + DB.bedProud_m, 0]]) {
+    if (BD) for (const [list0, mat, tk, jt] of [[glue, mortM, t * DB.mortarInset, 0], [bed, bedM, t + DB.bedProud_m, 0]]) {
+      const list = fit(list0);
       if (!list.length) continue;
       const im = new THREE.InstancedMesh(unit, mat, list.length), M = new THREE.Matrix4(), S = new THREE.Vector3();
-      list.forEach(([xa, xb, zz, h], i) => { const c = p0.clone().addScaledVector(dir, (xa + xb) / 2); c.y = zz + h / 2; S.set(xb - xa - jt, h, tk); M.compose(c, q, S); im.setMatrixAt(i, M); });
+      list.forEach((r, i) => { const [xa, xb, , h, ta = -t / 2, tb = t / 2] = r; S.set(xb - xa - jt, h, tk - t + tb - ta); M.compose(mid(r), q, S); im.setMatrixAt(i, M); });
       im.receiveShadow = true; im.userData.noSnap = true; g.add(im);
     }
     // with the change: the new / changed opening is filled red, half transparent (as the removed beam of OC-2) – Avihai 09.11
@@ -114,8 +130,8 @@ export function buildBlocks(ctx) {
     scene.add(g);
     // lintels (doors and windows): lintel block, one course on the head, bearing into the blocks (tools/extract_blocks.py)
     for (const lt of w.lintels || []) {
-      const c = p0.clone().addScaledVector(dir, (lt.s0 + lt.s1) / 2); c.y = (lt.z0 + lt.z1) / 2;
-      const m = new THREE.Mesh(unit, lintM); m.scale.set(lt.s1 - lt.s0 - DB.joint_m, lt.z1 - lt.z0 - DB.joint_m, t); m.position.copy(c); m.quaternion.copy(q);
+      const [ls0, ls1] = fitOf(data, 'lintels', lt.id) || [lt.s0, lt.s1], c = p0.clone().addScaledVector(dir, (ls0 + ls1) / 2); c.y = (lt.z0 + lt.z1) / 2;
+      const m = new THREE.Mesh(unit, lintM); m.scale.set(ls1 - ls0 - DB.joint_m, lt.z1 - lt.z0 - DB.joint_m, t); m.position.copy(c); m.quaternion.copy(q);
       m.castShadow = m.receiveShadow = true;
       const lg = new THREE.Group(); lg.add(m);   // no outline (Avihai 09.11: the yellow lines around lintels / boxes)
       const net = lt.length_m - lt.bearL_m - lt.bearR_m;
@@ -136,7 +152,7 @@ export function buildBlocks(ctx) {
     const w = B.walls.find(x => x.openings.some(y => y.id === b.opening)); const t = b.depth_m ?? (w ? w.thickness_m : display.openings.defaultWallDepth_m);
     const [E, N] = o.centerITM, c = coords.toLocal(E, N, coords.H0 + b.headRel - b.box_m / 2);
     const [x1, z1] = coords.xz(E + o.axisITM[0], N + o.axisITM[1]), dir = new THREE.Vector3(x1 - c.x, 0, z1 - c.z).normalize();
-    const m = new THREE.Mesh(unit, b.clash ? clashM : b.variant?.show === 'changed' ? ocM : boxM); m.scale.set(o.width_m, b.box_m, t); m.position.copy(c); m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
+    const m = new THREE.Mesh(unit, b.clash ? clashM : b.variant?.show === 'changed' ? ocM : boxM); const bf = fitOf(data, 'boxes', `SB-${b.opening}`) || [-o.width_m / 2, o.width_m / 2]; m.scale.set(bf[1] - bf[0], b.box_m, t); m.position.copy(c).addScaledVector(dir, (bf[0] + bf[1]) / 2); m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
     m.castShadow = true; const g = new THREE.Group(); g.add(m); if (b.ownerChange) g.add(orientedBox(m, DF.ownerChangeColor));
     const d = document.createElement('div'); d.className = 'lbl ' + (b.ownerChange ? 'oc-tag' : 'beam'); d.textContent = b.clash ? `התנגשות: ארגז ${b.opening} חודר ${Math.round(b.clash.into_m * 100)} ס"מ ל-B-27 · ${b.ownerChange}` : `ארגז תריס ${b.opening} · ${Math.round(b.box_m * 100)}${b.variant?.show === 'changed' ? ' · ' + b.ownerChange : ''}`;
     const lo = new CSS2DObject(d); lo.position.copy(c).add(new THREE.Vector3(0, b.box_m / 2 + DB.labelLift_m, 0)); g.add(lo);

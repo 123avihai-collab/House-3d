@@ -9,6 +9,8 @@ each shared space to ONE element, by the order of construction, and the other el
   - two beams: the one that runs on past the other is the main beam, the secondary one stops at its side face; at a corner where
     both end (one cast) the deeper / wider / longer one takes the corner
   - a perimeter footing / wall is cast before the outdoor beams and slabs that reach it, and after the house beams
+  - the ממ"ד window niches are hollow in the walls; the utilities pillar stands on the footings and pile under it
+  - stairs, block walls, lintels and shutter boxes stop at the concrete (tools/joint_fit.py)
   - lean concrete and void formers fill only what is left under the slabs and beams
 Display outlines only: axes, sections, levels and quantities stay as on the sheets. Joints that the sheets do not settle are listed
 in "open" (docs/verification/joints.md, docs/open-issues.md) and nothing is assumed about them beyond the order above.
@@ -19,6 +21,9 @@ Output: data/structure/joint-display.json, docs/verification/joints.json.   Run 
 import json, math, os, sys
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import unary_union
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import joint_fit
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
@@ -69,6 +74,10 @@ def load():
             if b.get('axisITM'): add(f"{f}:{b['id']}", 'cbeam', [(rect(b), b['bottomRel'], b['topRel'])], axis=b['axisITM'], step=f, depth=b['depth_m'], width=b['width_m'])
     for w in per['footings']: add(f"per:{w['id']}", 'footing', [(P(w['ringITM']), w['bottomRel'], w['topRel'])], step='early' if w['id'] in early else 'yard')
     for w in per['walls']: add(f"per:{w['id']}", 'pwall', [(P(w['ringITM']), w['bottomRel'], w['topRel'])], step='yard')
+    pl = J('data/structure/stairs.json')['pillar']
+    add('per:PIL1', 'pillar', [(P(r, (pl.get('wallHolesITM') or [])[i]), pl['bottomRel'], pl['topRel']) for i, r in enumerate(pl['wallsITM'])], step='yard')
+    W = J('data/architecture/mamad.json')['window']
+    for i, n in enumerate(W['niches']): add(f'niche:{i}', 'niche', [(joint_fit.quad(W['originITM'], W['uITM'], W['vITM'], *n['u'], *n['v']), *n['zRel'])])
     U = fl['ground']['underSlab']; tot = sum(x['thickness_m'] for x in U['buildUp'])
     for i, p in enumerate(U['pieces']):
         z = p['topRel'] - tot
@@ -108,6 +117,7 @@ def owner(a, b):
     """(owner, rule) of the space two elements share; None = not cut (reported)"""
     k = {a.kind, b.kind}; pick = lambda kind: a if a.kind == kind else b; first = a if a.order < b.order else b
     if 'lean' in k: return (first if a.kind == b.kind else b if a.kind == 'lean' else a), 'lean'
+    if 'niche' in k: return pick('niche'), 'niche'
     if 'pile' in k: return pick('pile'), 'pile'
     if k == {'cap', 'beam'}: return pick('beam'), 'cap'
     if a.kind == b.kind and a.kind in ('beam', 'cbeam'):
@@ -116,6 +126,7 @@ def owner(a, b):
         if pa != pb: return (a if pa else b), 'beam-main'
         L = lambda e: LineString(e.axis).length
         return max((a, b), key=lambda e: (e.depth, e.width, round(L(e), 3), -e.order)), 'beam-cross' if pa else 'beam-corner'
+    if 'pillar' in k: return (a if b.kind == 'pillar' else b) if k & {'footing', 'pwall'} else pick('pillar'), 'pillar'
     if k & {'footing', 'pwall'} and k & {'beam', 'slab'}:
         y = a if a.kind in ('footing', 'pwall') else b; o = b if y is a else a
         return (y if HOUSE[y.step] < HOUSE[o.step] else o), 'yard'
@@ -187,17 +198,20 @@ def main():
     ask = [dict(kind='pile-head', pile=p['a'], element=p['b'], height_m=p['height_m']) for p in pairs if p['rule'] == 'pile' and p['height_m'] > 0.1 and by[p['b']].kind != 'lean'] \
         + [dict(kind='footing', a=p['a'], b=p['b'], height_m=p['height_m'], volume_m3=p['volume_m3']) for p in pairs if p['rule'] == 'yard' and 'per:PF' in p['a'] + p['b']] \
         + [dict(kind='wall-beam', a=p['a'], b=p['b'], height_m=p['height_m']) for p in pairs if p['rule'] == 'under-beam' and 'basement:BW' in p['a'] + p['b'] and '·' not in p['a'] + p['b'] and by[p['a'] if p['a'].startswith('found') else p['b']].step != 'basement']
+    fitted, done, clash, more, checked = joint_fit.fit(J, P, [(e.key, e.kind, left.get(e.key) or e.parts) for e in E if e.kind not in ('lean', 'niche') and not e.variant])
+    rest += more; print('stairs / mamad / blocks: pairs', checked, 'fitted', len(done), 'clashes in the drawings', [(c['a'], c['b']) for c in clash])
     n = {}
     for p in pairs: n.setdefault(p['rule'], [0, 0.0]); n[p['rule']][0] += 1; n[p['rule']][1] = round(n[p['rule']][1] + p['volume_m3'], 3)
     print('pairs', len(pairs), 'elements cut', len(out), 'pieces', sum(len(x['pieces']) for x in out.values())); print(n); print('still shared:', rest); print('open:', opened); print('ask:', len(ask))
     res = {'_doc': 'Display outlines at the joints (who stops at whom) – generated by tools/derive_joints.py, do not edit. Sizes, axes and quantities stay in the floor / framing files.',
-           'source': 'derived from data/structure (K-11, K-21, K-31, K-41, K-400) by the order of construction in data/config/tags.json', 'columnTops': tops, 'elements': out}
+           'source': 'derived from data/structure (K-11, K-21, K-31, K-41, K-400) by the order of construction in data/config/tags.json', 'columnTops': tops, 'elements': out, 'fit': fitted}
     if '--check' in sys.argv:   # npm test: nothing shared is left, and the saved file has the elements this data gives
         old = J('data/structure/joint-display.json'); stale = sorted(k for k in set(old['elements']) | set(out) if len((old['elements'].get(k) or {}).get('pieces', [])) != len((out.get(k) or {}).get('pieces', [])))
+        if old.get('fit') != json.loads(json.dumps(fitted)): stale.append('fit')
         if stale: print('joint-display.json is out of date – run tools/derive_joints.py:', stale)
         sys.exit(1 if rest or opened or stale else 0)
     json.dump(res, open(os.path.join(ROOT, 'data/structure/joint-display.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    json.dump({'_doc': 'tools/derive_joints.py', 'byRule': n, 'stillShared': rest + opened, 'toAsk': ask, 'pairs': pairs}, open(os.path.join(ROOT, 'docs/verification/joints.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'_doc': 'tools/derive_joints.py', 'byRule': n, 'stillShared': rest + opened, 'toAsk': ask, 'fitted': done, 'drawingClashes': clash, 'pairs': pairs}, open(os.path.join(ROOT, 'docs/verification/joints.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

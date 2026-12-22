@@ -23,7 +23,7 @@
    ],
    "length_m": 2.0,
    "thickness_m": 0.22,
-   "bottomRel": -2.75,
+   "bottomRel": -2.4,
    "topRel": -0.65,
    "openings": [
     {
@@ -40,10 +40,10 @@
      "shutter": false
     }
    ],
-   "courses": 9,
-   "blocksFull": 13,
-   "blocksCut": 11,
-   "area_m2": 2.52,
+   "courses": 7,
+   "blocksFull": 10,
+   "blocksCut": 10,
+   "area_m2": 1.82,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit martef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [],
@@ -51,16 +51,17 @@
    "bond": {
     "p0": 1.588,
     "sign": 1,
-    "g": 0.38
+    "g": 0.08
    },
-   "courseDatum": -2.75,
+   "courseDatum": -2.4,
    "bonding": {
     "firstCourse_m": 2.0,
     "mortar_l": 8.8,
-    "bedJoints_m2": 2.2,
-    "headJoints_m2": 1.276,
-    "adhesive_l": 10.428
-   }
+    "bedJoints_m2": 1.76,
+    "headJoints_m2": 0.968,
+    "adhesive_l": 8.184
+   },
+   "note": "עומד על קורה הפוכה B-36 (ראש ‎-2.40, K-11 / K-12)"
   },
   {
    "id": "BK-G2",
@@ -4598,9 +4599,9 @@
  ],
  "quantities": {
   "unit": {
-   "t22_cut": 11,
-   "t22_full": 13,
-   "t22_m2": 2.52
+   "t22_cut": 10,
+   "t22_full": 10,
+   "t22_m2": 1.82
   },
   "ground": {
    "t10_cut": 416,

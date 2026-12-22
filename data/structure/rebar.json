@@ -1134,6 +1134,19 @@
       2038,
       1066
      ]
+    },
+    {
+     "count": 3,
+     "dia_mm": 12,
+     "spacing_cm": null,
+     "length_cm": 695,
+     "position": "bottom",
+     "text": "3 ï12 L=695 -ב.ת",
+     "pt": [
+      2072,
+      1205
+     ],
+     "countedIn": "B-51"
     }
    ],
    "section": {
@@ -1828,6 +1841,19 @@
       2437,
       1121
      ]
+    },
+    {
+     "count": 3,
+     "dia_mm": 14,
+     "spacing_cm": null,
+     "length_cm": 1200,
+     "position": "bottom",
+     "text": "3 ï14 L=1200 -ב.ת",
+     "pt": [
+      2463,
+      1011
+     ],
+     "countedIn": "B-53"
     }
    ],
    "section": {
@@ -2301,6 +2327,19 @@
       2224,
       919
      ]
+    },
+    {
+     "count": 3,
+     "dia_mm": 12,
+     "spacing_cm": null,
+     "length_cm": 715,
+     "position": "bottom",
+     "text": "3 ï12 L=715 -ב.ת",
+     "pt": [
+      2183,
+      970
+     ],
+     "countedIn": "B-47"
     }
    ],
    "section": {
@@ -2480,6 +2519,19 @@
       1879,
       1187
      ]
+    },
+    {
+     "count": 3,
+     "dia_mm": 12,
+     "spacing_cm": null,
+     "length_cm": 460,
+     "position": "bottom",
+     "text": "3 ï12 L=460 -ב.ת",
+     "pt": [
+      1913,
+      1274
+     ],
+     "countedIn": "B-58"
     }
    ],
    "section": {
@@ -2761,6 +2813,19 @@
       1866,
       1344
      ]
+    },
+    {
+     "count": 3,
+     "dia_mm": 12,
+     "spacing_cm": null,
+     "length_cm": 460,
+     "position": "bottom",
+     "text": "3 ï12 L=460 -ב.ת",
+     "pt": [
+      1913,
+      1274
+     ],
+     "countedIn": "B-58"
     }
    ],
    "section": {
@@ -7030,11 +7095,11 @@
     179594.5,
     576239.72
    ],
-   "leader": false,
+   "leader": true,
    "count": 4,
    "dia_mm": 12,
-   "element": null,
-   "elementKind": null
+   "element": "BW1",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-12",
@@ -7480,11 +7545,11 @@
     179592.86,
     576235.308
    ],
-   "leader": false,
+   "leader": true,
    "count": 10,
    "dia_mm": 12,
-   "element": null,
-   "elementKind": null
+   "element": "BW1",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-12",

@@ -3,7 +3,7 @@
  "byRule": {
   "lean": [
    98,
-   4.623
+   4.519
   ],
   "pile": [
    7,
@@ -14,16 +14,16 @@
    0.045
   ],
   "beam-order": [
-   7,
-   0.254
+   6,
+   0.226
   ],
   "under-beam": [
    34,
-   2.131
+   2.136
   ],
   "yard": [
-   17,
-   0.913
+   13,
+   0.815
   ],
   "cap": [
    1,
@@ -31,7 +31,7 @@
   ],
   "beam-corner": [
    22,
-   1.196
+   1.2
   ],
   "on-beam": [
    6,
@@ -41,13 +41,9 @@
    15,
    0.729
   ],
-  "beam-main": [
-   1,
-   0.038
-  ],
   "corner": [
-   8,
-   0.432
+   4,
+   0.184
   ],
   "niche": [
    3,
@@ -112,35 +108,21 @@
    "a": "found:B-37",
    "b": "per:PF4",
    "height_m": 0.15,
-   "volume_m3": 0.0266
-  },
-  {
-   "kind": "footing",
-   "a": "found:B-60",
-   "b": "per:PF5",
-   "height_m": 0.2,
-   "volume_m3": 0.0858
-  },
-  {
-   "kind": "footing",
-   "a": "found:B-60",
-   "b": "per:PF7",
-   "height_m": 0.2,
-   "volume_m3": 0.0132
+   "volume_m3": 0.0271
   },
   {
    "kind": "footing",
    "a": "found:B-51",
    "b": "per:PF7",
    "height_m": 0.2,
-   "volume_m3": 0.061
+   "volume_m3": 0.0514
   },
   {
    "kind": "footing",
    "a": "found:B-38",
    "b": "per:PF2",
    "height_m": 0.15,
-   "volume_m3": 0.0223
+   "volume_m3": 0.0222
   },
   {
    "kind": "footing",
@@ -168,21 +150,21 @@
    "a": "found:B-59",
    "b": "per:PF5",
    "height_m": 0.2,
-   "volume_m3": 0.04
+   "volume_m3": 0.0376
   },
   {
    "kind": "footing",
    "a": "ground:GS3",
    "b": "per:PF4",
    "height_m": 0.12,
-   "volume_m3": 0.4529
+   "volume_m3": 0.4532
   },
   {
    "kind": "footing",
    "a": "ground:GS3",
    "b": "per:PF7",
    "height_m": 0.12,
-   "volume_m3": 0.0016
+   "volume_m3": 0.0585
   },
   {
    "kind": "wall-beam",
@@ -769,7 +751,7 @@
    "b": "found:B-51",
    "owner": "pile:111",
    "rule": "pile",
-   "volume_m3": 0.0348,
+   "volume_m3": 0.0347,
    "height_m": 0.27
   },
   {
@@ -897,7 +879,7 @@
    "b": "per:PF4",
    "owner": "found:B-37",
    "rule": "yard",
-   "volume_m3": 0.0266,
+   "volume_m3": 0.0271,
    "height_m": 0.15
   },
   {
@@ -905,7 +887,7 @@
    "b": "found:B-54",
    "owner": "found:B-53",
    "rule": "beam-order",
-   "volume_m3": 0.0448,
+   "volume_m3": 0.0473,
    "height_m": 0.6
   },
   {
@@ -913,7 +895,7 @@
    "b": "found:B-52",
    "owner": "found:B-53",
    "rule": "beam-order",
-   "volume_m3": 0.045,
+   "volume_m3": 0.0448,
    "height_m": 0.6
   },
   {
@@ -1013,59 +995,11 @@
    "height_m": 0.25
   },
   {
-   "a": "found:B-60",
-   "b": "found:B-51",
-   "owner": "found:B-60",
-   "rule": "beam-main",
-   "volume_m3": 0.0382,
-   "height_m": 0.6
-  },
-  {
-   "a": "found:B-60",
-   "b": "found:B-59",
-   "owner": "found:B-59",
-   "rule": "beam-order",
-   "volume_m3": 0.0298,
-   "height_m": 0.6
-  },
-  {
-   "a": "found:B-60",
-   "b": "per:PF5",
-   "owner": "per:PF5",
-   "rule": "yard",
-   "volume_m3": 0.0858,
-   "height_m": 0.2
-  },
-  {
-   "a": "found:B-60",
-   "b": "per:PF7",
-   "owner": "per:PF7",
-   "rule": "yard",
-   "volume_m3": 0.0132,
-   "height_m": 0.2
-  },
-  {
-   "a": "found:B-60",
-   "b": "per:PW7",
-   "owner": "per:PW7",
-   "rule": "yard",
-   "volume_m3": 0.0193,
-   "height_m": 0.4
-  },
-  {
-   "a": "found:B-60",
-   "b": "per:PW9",
-   "owner": "per:PW9",
-   "rule": "yard",
-   "volume_m3": 0.008,
-   "height_m": 0.13
-  },
-  {
    "a": "found:B-54",
    "b": "found:B-52",
    "owner": "found:B-54",
    "rule": "beam-corner",
-   "volume_m3": 0.0417,
+   "volume_m3": 0.045,
    "height_m": 0.6
   },
   {
@@ -1073,7 +1007,7 @@
    "b": "per:PF7",
    "owner": "per:PF7",
    "rule": "yard",
-   "volume_m3": 0.061,
+   "volume_m3": 0.0514,
    "height_m": 0.2
   },
   {
@@ -1081,7 +1015,7 @@
    "b": "per:PW9",
    "owner": "per:PW9",
    "rule": "yard",
-   "volume_m3": 0.0079,
+   "volume_m3": 0.0014,
    "height_m": 0.13
   },
   {
@@ -1105,7 +1039,7 @@
    "b": "per:PF2",
    "owner": "per:PF2",
    "rule": "yard",
-   "volume_m3": 0.0223,
+   "volume_m3": 0.0222,
    "height_m": 0.15
   },
   {
@@ -1153,7 +1087,7 @@
    "b": "per:PW7",
    "owner": "per:PW7",
    "rule": "yard",
-   "volume_m3": 0.0287,
+   "volume_m3": 0.026,
    "height_m": 0.56
   },
   {
@@ -1177,7 +1111,7 @@
    "b": "per:PF5",
    "owner": "per:PF5",
    "rule": "yard",
-   "volume_m3": 0.04,
+   "volume_m3": 0.0376,
    "height_m": 0.2
   },
   {
@@ -1185,7 +1119,7 @@
    "b": "per:PW7",
    "owner": "found:B-59",
    "rule": "yard",
-   "volume_m3": 0.0219,
+   "volume_m3": 0.0152,
    "height_m": 0.4
   },
   {
@@ -1297,7 +1231,7 @@
    "b": "basement:BW1",
    "owner": "found:BU-1",
    "rule": "under-beam",
-   "volume_m3": 0.3009,
+   "volume_m3": 0.3033,
    "height_m": 0.4
   },
   {
@@ -1305,7 +1239,7 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:BU-1",
    "rule": "under-beam",
-   "volume_m3": 0.1683,
+   "volume_m3": 0.1708,
    "height_m": 0.4
   },
   {
@@ -1537,7 +1471,7 @@
    "b": "per:PF4",
    "owner": "per:PF4",
    "rule": "yard",
-   "volume_m3": 0.4529,
+   "volume_m3": 0.4532,
    "height_m": 0.12
   },
   {
@@ -1545,7 +1479,7 @@
    "b": "per:PF7",
    "owner": "per:PF7",
    "rule": "yard",
-   "volume_m3": 0.0016,
+   "volume_m3": 0.0585,
    "height_m": 0.12
   },
   {
@@ -1782,14 +1716,6 @@
   },
   {
    "a": "per:PF1",
-   "b": "per:PF2",
-   "owner": "per:PF1",
-   "rule": "corner",
-   "volume_m3": 0.1061,
-   "height_m": 0.2
-  },
-  {
-   "a": "per:PF1",
    "b": "per:PF6",
    "owner": "per:PF1",
    "rule": "corner",
@@ -1825,7 +1751,7 @@
    "b": "lean:12:1",
    "owner": "per:PF1",
    "rule": "lean",
-   "volume_m3": 0.1279,
+   "volume_m3": 0.128,
    "height_m": 0.2
   },
   {
@@ -1833,7 +1759,7 @@
    "b": "lean:15:0",
    "owner": "per:PF1",
    "rule": "lean",
-   "volume_m3": 0.3245,
+   "volume_m3": 0.3247,
    "height_m": 0.04
   },
   {
@@ -1841,7 +1767,7 @@
    "b": "lean:15:1",
    "owner": "per:PF1",
    "rule": "lean",
-   "volume_m3": 1.2979,
+   "volume_m3": 1.2988,
    "height_m": 0.16
   },
   {
@@ -1857,7 +1783,7 @@
    "b": "lean:5:0",
    "owner": "per:PF2",
    "rule": "lean",
-   "volume_m3": 0.0462,
+   "volume_m3": 0.0459,
    "height_m": 0.05
   },
   {
@@ -1865,16 +1791,8 @@
    "b": "lean:5:1",
    "owner": "per:PF2",
    "rule": "lean",
-   "volume_m3": 0.0462,
+   "volume_m3": 0.0459,
    "height_m": 0.05
-  },
-  {
-   "a": "per:PF3",
-   "b": "per:PF4",
-   "owner": "per:PF4",
-   "rule": "corner",
-   "volume_m3": 0.098,
-   "height_m": 0.2
   },
   {
    "a": "per:PF4",
@@ -1913,7 +1831,7 @@
    "b": "lean:11:1",
    "owner": "per:PF4",
    "rule": "lean",
-   "volume_m3": 0.3023,
+   "volume_m3": 0.3025,
    "height_m": 0.08
   },
   {
@@ -1921,7 +1839,7 @@
    "b": "lean:16:1",
    "owner": "per:PF4",
    "rule": "lean",
-   "volume_m3": 0.8147,
+   "volume_m3": 0.8152,
    "height_m": 0.2
   },
   {
@@ -1929,7 +1847,7 @@
    "b": "lean:21:1",
    "owner": "per:PF4",
    "rule": "lean",
-   "volume_m3": 0.0088,
+   "volume_m3": 0.0089,
    "height_m": 0.05
   },
   {
@@ -1937,7 +1855,7 @@
    "b": "lean:10:0",
    "owner": "per:PF5",
    "rule": "lean",
-   "volume_m3": 0.0575,
+   "volume_m3": 0.009,
    "height_m": 0.05
   },
   {
@@ -1945,7 +1863,7 @@
    "b": "lean:10:1",
    "owner": "per:PF5",
    "rule": "lean",
-   "volume_m3": 0.115,
+   "volume_m3": 0.0181,
    "height_m": 0.1
   },
   {
@@ -1969,32 +1887,16 @@
    "b": "lean:10:1",
    "owner": "per:PF7",
    "rule": "lean",
-   "volume_m3": 0.0011,
+   "volume_m3": 0.0386,
    "height_m": 0.08
   },
   {
-   "a": "per:PW1",
-   "b": "per:PW2",
-   "owner": "per:PW2",
+   "a": "per:PW5",
+   "b": "per:PW6",
+   "owner": "per:PW5",
    "rule": "corner",
-   "volume_m3": 0.0215,
-   "height_m": 2.0
-  },
-  {
-   "a": "per:PW2",
-   "b": "per:PW3",
-   "owner": "per:PW3",
-   "rule": "corner",
-   "volume_m3": 0.0022,
-   "height_m": 2.95
-  },
-  {
-   "a": "per:PW3",
-   "b": "per:PW4",
-   "owner": "per:PW3",
-   "rule": "corner",
-   "volume_m3": 0.0286,
-   "height_m": 2.84
+   "volume_m3": 0.0092,
+   "height_m": 1.1
   },
   {
    "a": "per:PIL1",

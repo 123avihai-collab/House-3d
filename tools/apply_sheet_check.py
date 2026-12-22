@@ -47,6 +47,12 @@ WNOTE = {'FW3': 'הקיר נמשך עד קיר חדר השינה (y 665.7): קו
          'FW5': 'W5 באורך 162 ס"מ (K-31, חתך W5 ב-K-42: 162×30); עד 22.12.2026 פוצל במודל לשני קירות (FW5 + FW11)',
          'FW6': 'W6 ‏20×120 ס"מ (K-31, חתך W6 ב-K-42); עד 22.12.2026 היה במודל 27×130', 'FW10': ''}
 BEAMS = {'B-47': ((1516.5, 1842.5, 588.7, 613.7), 'x', 'yY'), 'B-49': ((1516.9, 1541.9, 437.7, 588.7), 'y', 'xX')}
+# ends (cm, end of the axis: coordinate, axis 0 = x / 1 = y, value) moved to the drawn line / wall face they stop at
+ENDS = {'B-37': [(1, 0, 2135.3)], 'B-53': [(1, 1, 588.7)], 'B-54': [(0, 1, 615.0)], 'B-51': [(1, 1, -51.7)], 'B-59': [(1, 1, -57.9)], 'BU-1': [(0, 1, 1172.9)]}
+B60 = ((1316.3, -64.2), (1317.0, -44.3)), ((1436.3, -68.4), (1436.9, -48.4))   # K-21 / K-400: B-60 spans the gate opening, wall to wall
+# one bar drawn over two beams in a row (K-22: the line of the bar runs along both) – counted with the first
+CORNER = {4: (862.0, 686.0), 10: (874.0, 264.0)}   # cm – the wall corners the two arrows end at
+RUNS = [('B-49', 'B-51', 'bottom', 695), ('B-52', 'B-47', 'bottom', 715), ('B-54', 'B-53', 'bottom', 1200), ('B-57', 'B-58', 'bottom', 460), ('B-59', 'B-58', 'bottom', 460)]
 BSRC = 'sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf + K-22 – שני קווי השפה של הקורה'
 
 
@@ -69,8 +75,43 @@ def beams():
         (x0, x1, y0, y1), ax, sides = BEAMS[b['id']]; drawn(L, x0, x1, y0, y1, b['id'], sides)
         b['axisITM'] = [itm(x0, (y0 + y1) / 2), itm(x1, (y0 + y1) / 2)] if ax == 'x' else [itm((x0 + x1) / 2, y1), itm((x0 + x1) / 2, y0)]
         b['status'] = 'source'; b['geometrySource'] = BSRC; b.pop('matchDistance_pt', None)
+    for b in D['groundBeams']:
+        P = [list(C.itm2cm(*q)) for q in b['axisITM']]
+        if b['id'] in ENDS:
+            for i, k, v in ENDS[b['id']]:
+                m = P[i][1 - k]
+                if not any(abs(p[k] - v) < 0.3 and abs(q[k] - v) < 0.3 and min(p[1 - k], q[1 - k]) - 1 <= m <= max(p[1 - k], q[1 - k]) + 1 for p, q in L): raise SystemExit(f"{b['id']}: no drawn line at {v}")
+                P[i][k] = v
+        elif b['id'] == 'B-60': P = [[sum(q[k] for q in e) / 2 for k in (0, 1)] for e in B60]
+        else: continue
+        b['axisITM'] = [itm(*q) for q in P]; b['status'] = 'source'; b['geometrySource'] = BSRC; b.pop('matchDistance_pt', None)
     save('data/structure/framing.json', D)
-    return {b['id']: b for b in D['groundBeams'] if b['id'] in BEAMS}
+    return {b['id']: b for b in D['groundBeams'] if b['id'] in BEAMS or b['id'] in ENDS or b['id'] == 'B-60'}
+
+
+def slabs():
+    """FS2: a 2 cm strip past the face of W1 (x 1287.9 against the wall line 1285.9) is not drawn"""
+    def fix(ring):
+        n = 0
+        for i, q in enumerate(ring):
+            x, y = C.itm2cm(*q)
+            if abs(x - 1287.9) < 0.3 and 280 < y < 480: ring[i] = itm(1285.9, y); n += 1
+        return n
+    D = J('data/structure/floor-ground.json'); n = 0
+    def walk(o):
+        nonlocal n
+        if isinstance(o, dict):
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            if o and isinstance(o[0], list) and len(o[0]) == 2 and isinstance(o[0][0], (int, float)): n += fix(o)
+            else:
+                for v in o: walk(v)
+    walk(D['ceiling']['slab']); save('data/structure/floor-ground.json', D)
+    P = J('data/plans/floors.json')
+    for f in P['floors']:
+        for e in f['elements']:
+            if e['id'] == 'FS2': walk(e.get('rings')); walk(e.get('holesBy'))
+    save('data/plans/floors.json', P); print('FS2 edge points moved', n)
 
 
 def blocks():
@@ -116,6 +157,14 @@ def plans(moved):
     B['B-8']['bars'] += [x for x in B['B-2']['bars'] if x['dia_mm'] == 14]; B['B-2']['bars'] = [x for x in B['B-2']['bars'] if x['dia_mm'] != 14]
     if not any(x['position'] == 'top' for x in B['B-3']['bars']):
         B['B-3']['bars'].append({**next(x for x in B['B-2']['bars'] if x['count'] == 6), 'countedIn': 'B-2'})
+    B22 = {b['id']: b for b in R['beams'] if b['sheet'] == 'K-22'}
+    for bid, host, pos, L in RUNS:
+        x = next(x for x in B22[host]['bars'] if x['position'] == pos and x['length_cm'] == L)
+        if not any(y['position'] == pos for y in B22[bid]['bars']): B22[bid]['bars'].append({**x, 'countedIn': host})
+    # K-12: two more corner concentrations of the basement walls – the arrows point at the corners of BW1
+    for x in R['plan']:
+        if x['sheet'] == 'K-12' and x['kind'] == 'columnBars' and not x.get('element') and x['text'] in ('4ï12', '10ï12'):
+            x['element'], x['elementKind'], x['leader'] = 'BW1', 'wall', True
     save('data/structure/rebar.json', R)
     P = J('data/plans/floors.json'); FL = {f['id']: f for f in P['floors']}; lap = P['lap_d']['value']
     E = {(f, e['id']): e for f in FL for e in FL[f]['elements']}
@@ -150,6 +199,28 @@ def plans(moved):
     c['rebar'][0] = bars(8, 12, L, f'מוטות אורך 8ø12 + חפייה {lap}d', 'K-32 + K-42 חתך "עמוד בחתך 60/44": 8ø12 (בתוכנית K-42 כתוב ליד העמוד 8ø8 – לבירור)'); c['nBars'] = 8
     c = E[('K-21', 'C10@ground')]
     c['rebar'][0] = bars(16, 12, c['height_m'] + lap * 0.012, f'מוטות אורך 16ø12 + חפייה {lap}d', 'K-22 חתך "עמוד בחתך 20/80": 16ø12; K-32: 16ø12 ליד העמוד'); c['nBars'] = 16
+    for i in ('FW4', 'FW10'):       # drawn on K-32 and again on K-42
+        e = E[('K-31', i)]; v = [r for r in e['rebar'] if 'מוטות אנכיים' in r['desc']]
+        if len(v) > 1: e['rebar'].remove(v[1]); v[0]['src'] += ' (אותו ריכוז גם ב-K-42)'
+    e = E[('K-11', 'BW1')]; tags = [x for x in R['plan'] if x['sheet'] == 'K-12' and x['kind'] == 'columnBars' and x.get('element') == 'BW1']
+    for r in e['rebar']:
+        if 'מוטות אנכיים' not in r['desc']: continue
+        k = int(re.search(r'(\d+)ø', r['desc'])[1]); n = sum(1 for x in tags if x['count'] == k)
+        r.update(bars(k * n, r['dia'], r['length_m'], f"מוטות אנכיים {k}ø{r['dia']} × {n} מקומות (קצה / פינה)", f"K-12: {k}ø{r['dia']}, {n} תוויות"))
+    have = {tuple(z['itm']) for z in e['zones']}
+    for x in tags:
+        if tuple(x['itm']) in have: continue
+        w = next(w for w in J('data/structure/framing.json')['basementWalls'] if w['id'] == 'BW1'); at = CORNER[x['count']]
+        if not Polygon(w['footprintITM'], w.get('holesITM') or []).buffer(0.02).contains(Point(itm(*at))): raise SystemExit('BW1 corner')
+        o, u = e['axis']; L = e['length_m']; q = itm(*at)
+        e['zones'].append({**e['zones'][0], 'count': x['count'], 'dia': x['dia_mm'], 'itm': x['itm'], 'snapITM': q,
+                           'along_m': r3(min(L, max(0, sum((q[i] - o[i]) * (u[i] - o[i]) for i in (0, 1)) / L)))})
+    for bid, host, pos, L in RUNS:
+        h = E[('K-21', host)]; t = E[('K-21', bid)]
+        x = next(x for x in h['bars'] if x['position'] == pos and x['length_cm'] == L)
+        if not any(y['position'] == pos for y in t['bars']):
+            t['bars'].append({**x, 'along_m': r3(t['length_m'] / 2), 'countedIn': host})
+            d = x['dia_mm']; t['rebar'].insert(1, {'desc': f"{x['count']}ø{d} L={L} ב.ת – רציף אל {host} (המשקל נספר שם)", 'dia': d, 'count': float(x['count']), 'length_m': L / 100, 'total_m': 0, 'kg': 0, 'src': f"K-22 {x['text']}", 'status': 'source'})
     # K-42: mesh of the parapet walls
     got = {p['element'] for p in R['plan'] if p['sheet'] == 'K-42' and p['kind'] == 'mesh' and p.get('element')}
     for i in sorted(got):
@@ -182,8 +253,16 @@ def plans(moved):
             if 'geometrySource' in t: t['geometrySource'] = BSRC; t.pop('matchDistance_pt', None)
             if abs(dl) > 0.001:
                 for r in t['rebar']:
-                    if r['desc'].startswith('חישוקים'):
-                        r['count'] = 2.0 * (math.ceil(L / 0.2 - 1e-6) + 1); r['total_m'] = r3(r['count'] * r['length_m']); r['kg'] = round(r['total_m'] * KG(8), 1)
+                    if (g := re.match(r'חישוקים (\d*)ø8@(\d+)', r['desc'])):
+                        r['count'] = float(int(g[1] or 1) * (math.ceil(L / (int(g[2]) / 100) - 1e-6) + 1)); r['total_m'] = r3(r['count'] * r['length_m']); r['kg'] = round(r['total_m'] * KG(8), 1)
+    for x in K['beams']:            # the same bars on the live K-400 sheet
+        e = E.get(('K-21', x['id']))
+        if e and x['id'] in {r[0] for r in RUNS}: x['rebar'] = e['rebar']; x['bars'] = [{k: v for k, v in y.items() if k != 'along_m'} for y in e['bars']]
+    w = next(w for w in K['basementWalls'] if w['id'] == 'BW1'); w['rebar'] = E[('K-11', 'BW1')]['rebar']
+    per = J('data/structure/perimeter.json')     # as in tools/plans/build_k400.py
+    old = {f['id']: f for f in K['footings']}; K['footings'] = [dict(f, rebar=old[f['id']]['rebar']) for f in per['footings']]
+    K['perimeterWalls'] = [{k: w[k] for k in ('id', 'side', 'ringITM', 'thickness_m', 'length_m', 'topRel', 'topAbs', 'status', 'topSource') if k in w} for w in per['walls']]
+    for x in K['piles']: x['footings'] = [f['id'] for f in per['footings'] if x['id'] in f.get('piles', [])]
     save('data/plans/k400.json', K)
     for f in P['floors']: f['rebarKg'] = round(sum(r.get('kg') or 0 for e in f['elements'] for r in e['rebar']), 1)
     print('rebarKg', {f['id']: f['rebarKg'] for f in P['floors']})
@@ -191,4 +270,4 @@ def plans(moved):
 
 
 if __name__ == '__main__':
-    walls(); m = beams(); blocks(); plans(m)
+    walls(); slabs(); m = beams(); blocks(); plans(m)

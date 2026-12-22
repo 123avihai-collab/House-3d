@@ -91,17 +91,20 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
         a.setTool('measure'); const m = a.tools.measure; m.clearAll(); m.setOpt('snap', true); m.setOpt('ortho', false); m.setOpt('axes', 'element');
         const el = a.viewer.renderer.domElement.getBoundingClientRect(); const sc = (v) => { const s = m.snapper.toScreen(v); return [s.x + el.left, s.y + el.top]; };
         const item = a.registry.items.find(i => i.meta.id === 'PW3' || /PW3/.test(i.meta.name || ''));
-        return { L: b.L, pts: [sc(pa), sc(pb)], th: w.thickness_m, h: w.topRel - w.bottomRel, hasItem: !!item };
+        const u = [(b.Q[0] - b.P[0]) / b.L, (b.Q[1] - b.P[1]) / b.L], al = w.ringITM.map(q => (q[0] - b.P[0]) * u[0] + (q[1] - b.P[1]) * u[1]);   // mitred corners: the box is as long as the outline along the wall
+        return { L: b.L, Lbox: Math.max(...al) - Math.min(...al), pts: [sc(pa), sc(pb)], mid: sc(C.toLocal(w.ringITM.reduce((q, p) => q + p[0], 0) / w.ringITM.length, w.ringITM.reduce((q, p) => q + p[1], 0) / w.ringITM.length, C.H0 + w.topRel)), th: w.thickness_m, h: w.topRel - w.bottomRel, hasItem: !!item };
       });
       await page.waitForTimeout(600);
       // 5 px from each corner towards the other one (along the wall top)
       const [[x0, y0], [x1, y1]] = t.pts; const L = Math.hypot(x1 - x0, y1 - y0) || 1; const ux = (x1 - x0) / L * 5, uy = (y1 - y0) / L * 5;
-      for (const [x, y] of [[x0 + ux, y0 + uy], [x1 - ux, y1 - uy]]) { await page.mouse.move(x, y); await page.waitForTimeout(80); await page.mouse.click(x, y); await page.waitForTimeout(150); }
+      // and 3 px off the edge towards the middle of the top (exactly on the outer edge the ray can miss the wall)
+      const m = [t.mid[0] - (x0 + x1) / 2, t.mid[1] - (y0 + y1) / 2], ml = Math.hypot(...m) || 1, nx = m[0] / ml * 3, ny = m[1] / ml * 3;
+      for (const [x, y] of [[x0 + ux + nx, y0 + uy + ny], [x1 - ux + nx, y1 - uy + ny]]) { await page.mouse.move(x, y); await page.waitForTimeout(80); await page.mouse.click(x, y); await page.waitForTimeout(150); }
       const r = await page.evaluate(() => { const m = window.__app.tools.measure; const it = m.items[0]; return it && { what: it.what, first: m.items[0]?.A, dx: Math.abs(it.dx), dy: Math.abs(it.dy), d3: it.d3, k: it.ka + '/' + it.kb }; });
       const bx = await page.evaluate(() => { const a = window.__app, m = a.tools.measure; const item = a.registry.items.find(i => i.meta.id === 'PW3' || /PW3/.test(i.meta.name || ''));
         let mesh = null; item.object.traverse(o => { if (!mesh && o.isMesh) mesh = o; }); m.measureElement({ object: mesh }); const it = m.items[m.items.length - 1];
         const res = it?.box && { l: it.box.l, w: it.box.w, h: it.box.h }; m.clearAll(); m.setOpt('axes', 'element'); a.setTool('inspect'); return res; });
-      const ok = r && r.what === 'אורך' && Math.abs(r.dx - t.L) < 0.001 && r.dy < 0.001 && bx && Math.abs(bx.l - t.L) < 0.005 && Math.abs(bx.w - t.th) < 0.005;
+      const ok = r && r.what === 'אורך' && Math.abs(r.dx - t.L) < 0.001 && r.dy < 0.001 && bx && Math.abs(bx.l - t.Lbox) < 0.005 && Math.abs(bx.w - t.th) < 0.005;
       return ok ? 'ok' : JSON.stringify({ src: { L: t.L, th: t.th, h: t.h }, r, bx });
     })();
     if (info.measureElement !== 'ok') errors.push('measure element: ' + info.measureElement);

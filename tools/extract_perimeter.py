@@ -7,6 +7,8 @@ Plan  : sources/structure/K-400 (foundation plan 1:50, georeferenced in stage 2)
         south (street): footing 0…0.80 with the stem on the street side.
 Section: K-400 "חתך חומה 1:25" + table: B = 0.80, b = 0.60 -> row H = 0.50–1.00: a (footing thickness) = 0.20, h = 0.60.
         Footing bottom = head of the piles 100–118 under it (K-400 "O.K= -0.80"; same convention as the ground beams).
+K-21  : the DXF draws the same stems as closed outlines ("IfcWall") – where they stop, the corners and the L-shaped wall by the
+        parking come from there (DXF before PDF); K-400 draws the same outline and the footing outline under it.
 Tops  : architectural wall elevations (sources/architecture/חומה מזרחית + מערבית …, חומה קדמית+ חומה אחורית …).
 Run   : python3 tools/extract_perimeter.py
 """
@@ -69,6 +71,70 @@ def band(path, s0, s1, o0, o1):
     a, b = inner(o0), inner(o1)
     ring = list(a.coords) + list(b.coords)[::-1]
     return Polygon(ring).buffer(0)
+
+
+K21_T = json.load(open(os.path.join(ROOT, 'data/structure/framing.json'), encoding='utf-8'))['placement']['k21dxf']['translation_pt']
+CM = lambda x, y: tuple(F.sheet2itm(x * F.S_CM + K21_T[0], -y * F.S_CM + K21_T[1]))   # cm of the K-21 DXF -> ITM
+# corners of the stems in k-21.dxf (cm); each one is checked to be the end of a drawn "IfcWall" line
+W0, W1, W2, W3 = (-10.0, -0.2), (10.0, 0.2), (-37.5, 2240.9), (-57.9, 2262.1)
+N0, N1, NE0, NE1 = (1178.8, 2189.7), (1179.1, 2169.6), (2081.0, 2267.1), (2062.8, 2245.5)
+SE0, SE1 = (2278.4, -32.1), (2258.5, -33.8)
+GATE_W = [(1316.3, -64.2), (1317.0, -44.3)]                       # the south wall stops here – the gate opening (120 cm)
+LWALL = [(1436.3, -68.4), (1560.9, -72.3), (1560.9, 28.6), (1540.9, 28.6), (1540.9, -51.7), (1436.9, -48.4)]
+# footing outline corners in K-400 (cm, lines of 0.71): the south footing stops at the gate too, the L footing carries pile 111
+FOOT_W = [(1316.2, -64.3), (1319.1, 15.7)]
+LFOOT = [(1436.2, -68.4), (1560.9, -72.4), (1560.9, 28.6), (1480.9, 28.6), (1480.9, 10.2), (1438.8, 11.5)]
+FCORN = {'NW': ((-57.9, 2262.1), (23.9, 2177.2)), 'N': ((1178.8, 2189.6), (1181.8, 2109.6)), 'NE': ((2081.0, 2267.1), (2008.1, 2180.5)), 'SE': ((2278.4, -32.2), (2198.7, -39.0))}
+
+
+def k21_outline(walls, foot):
+    """stems and footings to the drawn outline: closed corners, 0.20 m on the street side, the gate opening, the L wall"""
+    ends = [CM(p.x, p.y) for e in F.read_dxf('sources/structure/k-21.dxf').query('LINE') if e.dxf.layer == 'IfcWall' for p in (e.dxf.start, e.dxf.end)]
+    for c in (W0, W1, W2, W3, N0, N1, NE0, NE1, SE0, SE1, *GATE_W, *LWALL):
+        if min(math.dist(CM(*c), e) for e in ends) > 0.003: raise SystemExit(f'k-21.dxf: no wall corner at {c}')
+    fends = [q for a, b, w in k400_segments() if w == 0.71 for q in (a, b)]
+    for c in (*FOOT_W, *LFOOT, *(q for v in FCORN.values() for q in v)):
+        if min(math.dist(CM(*c), e) for e in fends) > 0.005: raise SystemExit(f'K-400: no footing corner at {c}')
+    W = {w['id']: w for w in walls}; P = {f['id']: f for f in foot}
+    rr = lambda ps: [[r3(x), r3(y)] for x, y in ps]
+    SRC = 'sources/structure/k-21.dxf: קווי "IfcWall" (מתאר הקיר); אותו מתאר גם ב-sources/structure/K-400-תכנית יסודות.pdf'
+    def put(i, ps, mid):
+        w = W[i]; w['ringITM'] = rr(ps); w['length_m'] = r3(mid); w['thickness_m'] = 0.2
+        w['source'] = f'{SRC}; ראש: {w["topSource"]}'
+    ln = lambda *q: sum(math.dist(CM(*q[k]), CM(*q[k + 1])) for k in range(0, len(q), 2)) / (len(q) / 2)   # mean of the two faces
+    put('PW1', [CM(*c) for c in (W2, W1, W0, W3)], ln(W2, W1, W0, W3))
+    put('PW2', [CM(*c) for c in (N0, N1, W2, W3)], ln(N0, W3, N1, W2))
+    put('PW3', [CM(*c) for c in (NE0, NE1, N1, N0)], ln(NE0, N0, NE1, N1))
+    # east: the step 282.74 / 282.53 keeps its place (written chain of the elevation)
+    o0, o1, i0, i1 = (LineString([CM(*a), CM(*b)]) for a, b in ((SE0, NE0), (NE0, SE0), (SE1, NE1), (NE1, SE1)))
+    st = [Point(q) for q in W['PW5']['ringITM'][2:4]]
+    so, si = (l.interpolate(l.project(min(st, key=l.distance))) for l in (o0, i0))
+    c0, c1, c2, c3 = CM(*SE0), CM(*SE1), CM(*NE1), CM(*NE0); so, si = so.coords[0], si.coords[0]
+    put('PW4', [so, si, c2, c3], (math.dist(so, c3) + math.dist(si, c2)) / 2)
+    put('PW5', [c0, c1, si, so], (math.dist(c0, so) + math.dist(c1, si)) / 2)
+    S = LineString(RING[2:15]); s0 = S.project(Point(CM(219.8, -13.7))); s1 = S.project(Point(CM(*GATE_W[0])))
+    g = band(S, s0, s1, 0.0, 0.2); put('PW7', g.exterior.coords[:-1], s1 - s0)
+    w = W['PW9']; w.pop('post', None)
+    w.update(topRel=r3(281.19 - H0), topAbs=281.19, status='source', standsOn='PF7', bottomRel=P['PF7']['topRel'],
+             topSource=f'{FB}: "281.19" ממזרח לשער הכניסה (מעליה גדר קלה עד 281.75 – לא שורטטה)',
+             note='קיר בצורת ר\': 1.25 מ\' לאורך הרחוב ממזרח לשער ופנייה של 1.01 מ\' לאורך החניה')
+    put('PW9', [CM(*c) for c in LWALL], ln(LWALL[0], LWALL[1], LWALL[5], LWALL[4]) + ln(LWALL[1], LWALL[2], LWALL[4], LWALL[3]))
+    w = W['PW6']; w.update(status='provisional', standsOn=None, bottomRel=-0.6)
+    w['source'] = f'{EW}: פילר 281.00; אינו מופיע ב-K-21 וב-K-400 (החומה נעצרת לפניו)'
+    # footings
+    def foot_put(i, ps, note=None):
+        f = P[i]; f['ringITM'] = rr(ps); f['area_m2'] = r3(Polygon(ps).area)
+        if note: f['note'] = (note + ' ' + f['note']).strip()
+    C4 = {k: [CM(*q) for q in v] for k, v in FCORN.items()}
+    f1 = P['PF1']['ringITM']; foot_put('PF1', [C4['NW'][0], C4['NW'][1], *map(tuple, f1[2:4])])
+    foot_put('PF2', [C4['N'][0], C4['N'][1], C4['NW'][1], C4['NW'][0]])
+    foot_put('PF3', [C4['NE'][0], C4['NE'][1], C4['N'][1], C4['N'][0]])
+    foot_put('PF4', [C4['SE'][0], C4['SE'][1], C4['NE'][1], C4['NE'][0]])
+    fs = S.project(Point(CM(*FOOT_W[0]))); foot_put('PF5', band(S, s0, fs, 0.0, 0.8).exterior.coords[:-1], 'נעצר בשער הכניסה.')
+    foot_put('PF7', [CM(*c) for c in LFOOT], "יסוד בצורת ר' מתחת לחומה שליד החניה."); P['PF7']['width_m'] = 0.8
+    P['PF7']['note'] = P['PF7']['note'].replace('ראש כלונס מתחת לשער הכניסה (תיבה ב-K-400). ', '').strip()
+    for i in ('PF1', 'PF2', 'PF3', 'PF4', 'PF5', 'PF7'):
+        P[i]['piles'] = [p['id'] for p in PILES if Polygon(P[i]['ringITM']).buffer(0.05).contains(Point(p['E'], p['N']))]
 
 
 def main():
@@ -164,6 +230,8 @@ def main():
         w['standsOn'] = f['id'] if on else None
         if not on: w['status'] = 'provisional'
         w['source'] = f'{K400}: רצועת הקיר (מקווקו) {w["thickness_m"]:.2f} מ\'; ראש: {w["topSource"]}'
+    walls = [w for w in walls if not (w.get('post') and w['id'] != 'PW9')]   # (PW8: the dashed B-60 strip in the gate opening, not a post)
+    k21_outline(walls, fo_out)
     # owner corrections (edit-mode notes): drop elements, keep walls out of the utilities pillar
     FX = json.load(open(os.path.join(ROOT, 'tools/perimeter-fixes.json'), encoding='utf-8'))
     removed = [{'id': w['id'], 'reason': FX['drop'][w['id']]} for w in walls if w['id'] in FX['drop']]

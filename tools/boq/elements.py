@@ -405,6 +405,11 @@ def column_bars(rb):
     return out
 
 
+def places(rb, sheet, wid, cnt, dia):
+    """how many times the concentration is written along the wall (K-12: the same 4ø12 at nine corners of BW1)"""
+    return sum(1 for p in rb['plan'] if p['kind'] == 'columnBars' and p['sheet'] == sheet and p.get('element') == wid and parse_count_bars(p['text']) == (cnt, dia)) or 1
+
+
 def wall_rebar(wid, rb, bars):
     rows = []
     meshes = {(p['sheet'], p['text']) for p in rb['plan'] if p['kind'] == 'mesh' and p.get('element') == wid}
@@ -415,7 +420,9 @@ def wall_rebar(wid, rb, bars):
     for (sheet, el), s in bars.items():
         if el == wid:
             for cnt, dia in sorted(s):
-                rows.append(dict(desc=f"מוטות אנכיים {cnt}ø{dia} (ריכוז בקצה / בפינה)", dia=dia, count=cnt, length=f"{{H}}+{{P:lap_d}}*{dia}/1000", src=f"{sheet}: {cnt}ø{dia}", status='source'))
+                if sheet == 'K-42' and (cnt, dia) in bars.get(('K-32', wid), ()): continue   # drawn on both sheets – one set of bars
+                n = places(rb, sheet, wid, cnt, dia)
+                rows.append(dict(desc=f"מוטות אנכיים {cnt}ø{dia} (ריכוז בקצה / בפינה)" if n == 1 else f"מוטות אנכיים {cnt}ø{dia} × {n} מקומות (קצה / פינה)", dia=dia, count=cnt * n, length=f"{{H}}+{{P:lap_d}}*{dia}/1000", src=f"{sheet}: {cnt}ø{dia}", status='source'))
     if not rows:
         rows.append(dict(desc='אין פריסת ברזל לקיר – יחס', ratio='wall', src='K-x2/x3 – לא נמצאה תווית לקיר', status='provisional'))
     elif not any(r.get('mesh') for r in rows):

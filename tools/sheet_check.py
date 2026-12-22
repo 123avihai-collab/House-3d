@@ -109,6 +109,7 @@ def dims(sheet, msp, off, faces):
     ax = {0: np.array(sorted({round(l[0][0], 2) for l in faces if abs(l[0][0] - l[1][0]) < 0.5})),
           1: np.array(sorted({round(l[0][1], 2) for l in faces if abs(l[0][1] - l[1][1]) < 0.5}))}
     skew = [l for l in faces if min(abs(l[0][0] - l[1][0]), abs(l[0][1] - l[1][1])) >= 0.5]
+    skew_ends = [sorted({round(p[k], 2) for l in skew for p in l}) for k in (0, 1)]      # corners of the skew plot walls are dimensioned too
     rows = []
     for e in msp.query('DIMENSION'):
         a, b, L = e.dxf.get('defpoint2'), e.dxf.get('defpoint3'), e.dxf.get('actual_measurement')
@@ -118,7 +119,7 @@ def dims(sheet, msp, off, faces):
         if k is None: rows.append({'text': text, 'L_cm': r1(L), 'kind': 'skew'}); continue
         w, m = [], []
         for v in (a, b):
-            q, lev = v[k] + off[k], v[1 - k] + off[1 - k]; w.append(q); cand = list(ax[k])
+            q, lev = v[k] + off[k], v[1 - k] + off[1 - k]; w.append(q); cand = list(ax[k]) + skew_ends[k]
             for p0, p1 in skew:
                 # the witness point sits up to 12 cm off the dimension line (Revit export)
                 for lv in (lev, lev + 12, lev - 12):

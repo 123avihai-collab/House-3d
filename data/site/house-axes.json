@@ -1,0 +1,9 @@
+{
+ "_doc": "צירי הבית (בקשת אביחי 22.12.2026): ראשית צירים בפינה אמיתית של השלד. X = לאורך החזית, ימינה במבט מהרחוב. Y = ניצב ל-X, מהרחוב לעומק המגרש. Z = גובה מ-±0.00. הכיוון עצמו לא רשום כאן: נגזר מקירות קומת הקרקע (js/tools/snap.js houseAxes).",
+ "originElement": "C7",
+ "originCorner": "הפינה הקדמית-שמאלית (לרחוב) של עמוד C7",
+ "originITM": [179588.142, 576237.932],
+ "originRel": 0,
+ "status": "proposal",
+ "source": "sources/structure/k-21.dxf HATCH IfcColumn (data/structure/floor-ground.json columns C7 footprintITM). אין צירי בניין (A/B/1/2) בקובצי ה-DXF של הקונסטרוקציה."
+}

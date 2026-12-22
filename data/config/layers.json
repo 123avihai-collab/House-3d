@@ -240,7 +240,7 @@
     },
     {
      "id": "itmGrid",
-     "label": "רשת ITM",
+     "label": "רשת קואורדינטות ארצית",
      "visible": false,
      "offAtOpen": true
     }

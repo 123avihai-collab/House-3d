@@ -26,8 +26,8 @@ export class MeasureTool {
     this.snapper.pickables = () => app.registry.pickables();
     this.house = houseAxes(app.data, this.C.axisHistogramBinDeg ?? 0.5);
     this.first = null; this.items = []; this.cur = null;
-    let saved = {}; try { saved = JSON.parse(localStorage.getItem('measureOpts') || '{}'); } catch {}
-    this.opts = { snap: saved.snap !== false, ortho: !!saved.ortho, track: saved.track !== false, axes: ['itm', 'house', 'element'].includes(saved.axes) ? saved.axes : 'element' };
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem('measureOpts2') || '{}'); } catch {}
+    this.opts = { snap: saved.snap !== false, ortho: saved.ortho !== false, track: saved.track !== false, axes: ['itm', 'house', 'element'].includes(saved.axes) ? saved.axes : 'house' };
     this.boxMode = false;
     const r = this.C.dotRadius_m ?? 0.06;
     this.dotGeo = new THREE.SphereGeometry(r, 12, 8);
@@ -39,6 +39,11 @@ export class MeasureTool {
     this.preview = null;
   }
 
+  // the three ways to measure (Avihai 22.12.2026, as DIMLINEAR / DIMALIGNED in AutoCAD): 'straight' = locked to X / Y / Z of the house
+  // (default – a slanted click never gives a slanted length), 'along' = locked to the element clicked first, 'free' = point to point
+  mode() { return !this.opts.ortho ? 'free' : this.opts.axes === 'element' ? 'along' : 'straight'; }
+  setMode(m) { this.opts.axes = m === 'along' ? 'element' : 'house'; this.setOpt('ortho', m !== 'free'); this.clearPending(); }
+  namesOf(axes) { return axes === 'itm' ? { x: 'E', y: 'N', z: 'Z' } : axes === 'element' ? { x: 'אורך', y: 'רוחב', z: 'גובה' } : { x: 'X', y: 'Y', z: 'Z' }; }
   axes(it) {
     if (this.opts.axes === 'itm') return axesFromDeg(0);
     if (this.opts.axes === 'element') return (it || this.first)?.ax || this.house;
@@ -46,19 +51,19 @@ export class MeasureTool {
   }
   setOpt(k, v) {
     this.opts[k] = v;
-    try { localStorage.setItem('measureOpts', JSON.stringify(this.opts)); } catch {}
+    try { localStorage.setItem('measureOpts2', JSON.stringify(this.opts)); } catch {}
     this.app.ui.syncMeasureBar?.(); this.app.ui.refreshPanel('tools');
   }
-  axisNames() { return this.opts.axes === 'itm' ? { x: 'E', y: 'N', z: 'Z' } : this.opts.axes === 'element' ? { x: 'אורך', y: 'רוחב', z: 'גובה' } : { x: 'X', y: 'Y', z: 'Z' }; }
+  axisNames() { return this.namesOf(this.opts.axes); }
   // what the line measures: one axis carries >= axisShare of it -> its name, else the direct (diagonal) length
   meaning(sp) {
     const n = this.axisNames(); const sh = this.C.axisShare ?? 0.98;
     const c = [['x', sp.dx], ['y', sp.dy], ['z', sp.dz]].sort((p, q) => Math.abs(q[1]) - Math.abs(p[1]))[0];
-    return sp.d3 > 0 && Math.abs(c[1]) >= sh * sp.d3 ? { k: c[0], name: n[c[0]] } : { k: 'd', name: 'ישיר' };
+    return sp.d3 > 0 && Math.abs(c[1]) >= sh * sp.d3 ? { k: c[0], name: n[c[0]] } : { k: 'd', name: 'אלכסון' };
   }
 
-  activate() { this.first = null; this.app.ui.hint('מדידה: לחץ על נקודה ראשונה – נצמד לפינה ■, לאמצע ▲ או לקצה ◆'); this.app.ui.syncMeasureBar?.(); }
-  deactivate() { this.clearPending(); this.hideMarker(); this.app.ui.syncMeasureBar?.(); }
+  activate() { this.first = null; this.app.ui.hint('לחץ על נקודה ראשונה'); this.app.ui.syncMeasureBar?.(); }
+  deactivate() { this.app.ui.hint(''); this.clearPending(); this.hideMarker(); this.app.ui.syncMeasureBar?.(); }
   clearPending() {
     if (this.first?.dot) this.group.remove(this.first.dot);
     this.first = null; this.clearPreview(); this.app.viewer.invalidate();
@@ -110,7 +115,7 @@ export class MeasureTool {
     const px = { x: e.clientX - r.left, y: e.clientY - r.top };
     this.touch = e.pointerType === 'touch' || e.pointerType === 'pen';
     const s = this.snapper.snap(hit, px, { touch: this.touch, enabled: this.opts.snap, hits: this.app.lastHits });
-    if (s && this.first && this.opts.ortho) { s.point = this.ortho(this.first.p, s.point); s.kind = s.kind + '+ortho'; }
+    if (s && this.first && this.opts.ortho) { s.raw = s.point.clone(); s.point = this.ortho(this.first.p, s.point); s.kind = s.kind + '+ortho'; }
     else if (s && this.first && this.opts.track && s.kind === 'face') {
       // tracking: a free point within trackDeg of an axis (from the first point) locks onto it; snap points stay exact
       const { dx, dy, dz, d3, A } = this.split(this.first.p, s.point); const lim = Math.cos((this.C.trackDeg ?? 3) * Math.PI / 180);
@@ -128,16 +133,15 @@ export class MeasureTool {
     this.markerEl.style.translate = `calc(50% + ${off[0]}px) calc(-50% - ${off[1]}px)`;   // beside the pointer, not under it
     const n = this.axisNames(); const tr = s.kind.match(/track(.)/);
     const head = (this.boxMode ? '📦 ' : '') + { vertex: '■', mid: '▲', edge: '◆', face: '●' }[kind] + ' ' + SNAP_KIND[kind] +
-      (s.kind.includes('ortho') ? ' · אורתו' : '') + (tr ? ` · ${{ x: '∥', y: '⟂', z: '↕' }[tr[1]]} ${n[tr[1]]}` : '');
+      (tr ? ` · ${{ x: '∥', y: '⟂', z: '↕' }[tr[1]]} ${n[tr[1]]}` : '');
     let body;
     if (this.first) {
       const sp = this.split(this.first.p, s.point); const mn = this.meaning(sp);
       const num = (v) => `<bdi dir="ltr">${v}</bdi>`;
-      body = `<b>${mn.name} ${num(this.fmt(mn.k === 'd' ? sp.d3 : Math.abs({ x: sp.dx, y: sp.dy, z: sp.dz }[mn.k])))}</b>` +
-        `<span class="ax-x">${n.x} ${num(this.sgn(sp.dx))}</span><span class="ax-y">${n.y} ${num(this.sgn(sp.dy))}</span><span class="ax-z">${n.z} ${num(this.sgn(sp.dz))}</span>`;
+      body = `<b>${mn.name} ${num(this.fmt(mn.k === 'd' ? sp.d3 : Math.abs({ x: sp.dx, y: sp.dy, z: sp.dz }[mn.k])))}</b>`;
     } else {
-      const P = this.app.coords.fromLocal(s.point);
-      body = `<span dir="ltr">E ${P.E.toFixed(3)}</span><span dir="ltr">N ${P.N.toFixed(3)}</span><span dir="ltr">H ${P.H.toFixed(3)} (${this.sgn(P.H - this.app.coords.H0)})</span>`;
+      const c = this.app.frame.of(s.point);
+      body = `<span dir="ltr">X ${c.X.toFixed(3)}</span><span dir="ltr">Y ${c.Y.toFixed(3)}</span><span dir="ltr">Z ${this.sgn(c.Z)}</span>`;
     }
     this.markerEl.innerHTML = `<div class="h">${head}</div><div class="v">${body}</div>`;
     this.marker.visible = true; this.app.viewer.invalidate();
@@ -150,11 +154,9 @@ export class MeasureTool {
     this.showMarker(s);
     this.clearPreview();
     if (this.first && s) {
-      const a = this.first.p, b = s.point; const sp = this.split(a, b); const n = this.axisNames();
-      this.preview = [this.line([a, b], this.col.preview, { width: 2 }), this.label(`${this.fmt(sp.d3)} מ'`, 'live', a.clone().lerp(b, 0.5))];
+      const a = this.first.p, b = s.point; const sp = this.split(a, b);
+      this.preview = [this.line([a, b], this.col.preview, { width: 2 }), this.label(`${this.fmt(sp.d3)} מ'`, 'live', a.clone().lerp(b, 0.5)), ...(s.raw && s.raw.distanceTo(b) > 0.005 ? [this.line([b, s.raw], this.col.preview, { dashed: true, width: 1.5 })] : [])];   // dashed = from the locked end to the point clicked
       this.preview.forEach(o => this.group.add(o));
-      const I = (t) => this.iso(t);
-      this.app.ui.hint(`ישיר ${I(this.fmt(sp.d3))} · ${I(`${n.x} ${this.sgn(sp.dx)}`)} · ${I(`${n.y} ${this.sgn(sp.dy)}`)} · ${I(`${n.z} ${this.sgn(sp.dz)}`)} – ${SNAP_KIND[s.kind.split('+')[0]]}`);
     }
     this.app.viewer.invalidate();
   }
@@ -168,18 +170,19 @@ export class MeasureTool {
       const dot = this.dot(p); this.group.add(dot);
       const ax = elementAxes(this.snapper, s.hit || hit, this.C.axisHistogramBinDeg ?? 0.5);
       this.first = { p, dot, kind: s.kind, ax: ax || this.house };
-      this.app.ui.hint(`נקודה ראשונה: ${SNAP_KIND[s.kind.split('+')[0]]}. לחץ על נקודה שנייה (F8 = אורתו, Esc = ביטול)`);
+      this.app.ui.hint(`נקודה ראשונה: ${SNAP_KIND[s.kind.split('+')[0]]}. לחץ על נקודה שנייה`);
       this.app.viewer.invalidate(); return;
     }
     this.clearPreview();
     const a = this.first.p, b = p;
     const it = this.build(a, b, this.first.kind, s.kind, [this.first.dot], this.first.ax);
+    if (s.raw && s.raw.distanceTo(b) > 0.005) { const l = this.line([b, s.raw], this.col.direct, { dashed: true, width: 1.5 }); this.group.add(l); it.objs.push(l); }
     this.items.push(it);
     this.first = null;
     const n = this.axisNames();
     const I = (t) => this.iso(t);
     const mn = this.meaning(it);
-    this.app.ui.hint(`${mn.name} ${I(this.fmt(mn.k === 'd' ? it.d3 : Math.abs({ x: it.dx, y: it.dy, z: it.dz }[mn.k])))} מ' · ישיר ${I(this.fmt(it.d3))} · ${I(`${n.x} ${this.fmt(Math.abs(it.dx))}`)} · ${I(`${n.y} ${this.fmt(Math.abs(it.dy))}`)} · ${I(`${n.z} ${this.sgn(it.dz)}`)}. לחץ להמשך מדידה.`);
+this.app.ui.hint(`${mn.name} ${I(this.fmt(mn.k === 'd' ? it.d3 : Math.abs({ x: it.dx, y: it.dy, z: it.dz }[mn.k])))} מ'`);
     this.app.ui.refreshPanel('tools');
     this.app.viewer.invalidate();
   }
@@ -255,14 +258,12 @@ export class MeasureTool {
     this.app.ui.refreshPanel('tools');
   }
   axesText() {
-    if (this.opts.axes === 'element') return 'צירי אלמנט: אורך = כיוון האלמנט שנלחץ ראשון (קיר בכל זווית נמדד לאורכו), רוחב = ניצב לו, גובה = אנכי. נקודה חופשית ננעלת לציר כשהיא קרובה אליו (מעקב צירים).';
-    return this.opts.axes === 'itm' ? 'צירי רשת ITM: E = מזרח, N = צפון'
-      : `צירי הבית: X = כיוון הקירות ${this.house.deg >= 0 ? '' : '−'}${Math.abs(this.house.deg).toFixed(2)}° ממזרח הרשת, Y = ניצב לו, Z = גובה (נגזר מקירות קומת הקרקע)`;
+    return { straight: 'ישר: האורך נמדד רק לאורך ציר של הבית – X לאורך החזית, Y לעומק, Z לגובה', along: 'לאורך אלמנט: הציר הוא כיוון האלמנט שנלחץ ראשון – לקיר שלא ישר עם הבית', free: 'אלכסון: קו ישיר בין שתי הנקודות' }[this.mode()]
+      + `. ראשית הצירים: ${this.app.data.houseAxes.originCorner}, בגובה ±0.00.`;
   }
   toText() {
-    const n = this.axisNames(); const C = this.app.coords;
     return [this.axesText(), ...this.items.map((it, i) => it.box ? `#${i + 1}: ${it.name || 'אלמנט'} – אורך ${this.fmt(it.box.l)} × רוחב ${this.fmt(it.box.w)} × גובה ${this.fmt(it.box.h)} מ' (תיבה בכיוון האלמנט)` :
-      `#${i + 1}: ${it.what !== 'ישיר' ? it.what + ' ' + this.fmt(Math.abs({ אורך: it.dx, רוחב: it.dy, גובה: it.dz, X: it.dx, Y: it.dy, Z: it.dz, E: it.dx, N: it.dy }[it.what] ?? it.d3)) + ' · ' : ''}ישיר ${this.fmt(it.d3)} מ' · אופקי ${this.fmt(it.dh)} · ${n.x} ${this.sgn(it.dx)} · ${n.y} ${this.sgn(it.dy)} · ${n.z} ${this.sgn(it.dz)}\n` +
-      `    מ-${C.fmtEN(it.A.E, it.A.N)} H ${C.fmtH(it.A.H)} (${SNAP_KIND[it.ka.split('+')[0]]}) עד ${C.fmtEN(it.B.E, it.B.N)} H ${C.fmtH(it.B.H)} (${SNAP_KIND[it.kb.split('+')[0]]})`)].join('\n');
+      `#${i + 1}: ${it.what !== 'אלכסון' ? it.what + ' ' + this.fmt(Math.abs({ אורך: it.dx, רוחב: it.dy, גובה: it.dz, X: it.dx, Y: it.dy, Z: it.dz, E: it.dx, N: it.dy }[it.what] ?? it.d3)) + ' · ' : ''}ישיר ${this.fmt(it.d3)} מ' · אופקי ${this.fmt(it.dh)} · ${this.namesOf(it.axes).x} ${this.sgn(it.dx)} · ${this.namesOf(it.axes).y} ${this.sgn(it.dy)} · ${this.namesOf(it.axes).z} ${this.sgn(it.dz)}\n` +
+      `    מ-(${this.app.frame.text(it.a, 3)}) עד (${this.app.frame.text(it.b, 3)})`)].join('\n');
   }
 }

@@ -3,6 +3,9 @@ import * as THREE from 'three';
 import { fmtMin } from '../tools/sun.js';
 import { STATUS_HE } from '../tools/proposals.js';
 import { idOf } from '../core/names.js';
+import { saveFile } from '../core/save.js';
+import { ic } from './icons.js';
+import { tidy } from './tidy.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -29,7 +32,7 @@ export class UI {
     this.refreshPanel();   // the control center holds the timeline built just now
     app.store.on(() => { this.refreshPanel(); this.syncStageBar(); this.syncTop(); this.syncWalkSpeed(); });
     this.syncTop();
-    if (matchMedia('(pointer: coarse)').matches) this.status('גע ברכיב כדי לראות מידות · ☰ שכבות ותצוגה');
+    if (matchMedia('(pointer: coarse)').matches) this.status('');
   }
 
   // ---------------- model number (data/config/version.json, raised by tools/bump_version.py before every publish) ----------------
@@ -48,22 +51,12 @@ export class UI {
   // ---------------- top bar ----------------
   buildTop() {
     const { app } = this; const top = this.$('topbar');
-    // only working modes are buttons (review 13.11.2026: "ריהוט" / "קופינג" were dead buttons that pushed the bar over)
-    const modes = h('div', { class: 'seg', id: 'modes' }, app.data.tools.modes.filter(m => m.implemented).map(m =>
-      h('button', { 'data-mode': m.id, class: m.implemented ? '' : 'na', title: m.implemented ? m.label : `${m.label} – בקרוב`,
-        onclick: () => m.implemented ? app.store.set({ mode: m.id }, { label: 'mode' }) : this.toast(`מצב "${m.label}" – בקרוב`) }, m.label)));
-    const ws = h('select', { class: 'ws', title: 'סדנאות', onchange: (e) => { const w = app.data.tools.workshops.find(x => x.id === e.target.value);
-      if (w?.implemented && w.mode) app.store.set({ mode: w.mode }, { label: 'mode' }); else if (w) this.toast(`סדנת ${w.label} – בקרוב`); e.target.value = ''; } },
-      h('option', { value: '' }, 'סדנאות ▾'), app.data.tools.workshops.map(w => h('option', { value: w.id }, w.implemented ? w.label : `${w.label} (בקרוב)`)));
     const btn = (icon, title, fn, id) => h('button', { class: 'icon', title, onclick: fn, id }, icon);
     const fileIn = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none', onchange: async (e) => {
       const f = e.target.files[0]; if (!f) return;
       try { app.store.importJson(await f.text()); this.toast('ההגדרות יובאו'); } catch (err) { this.toast('ייבוא נכשל: ' + err.message); }
       e.target.value = '';
     } });
-    const modeSel = h('select', { class: 'mode-sel', title: 'מצב', onchange: (e) => app.store.set({ mode: e.target.value }, { label: 'mode' }) },
-      app.data.tools.modes.filter(m => m.implemented).map(m => h('option', { value: m.id }, m.label)));
-    this.modeSel = modeSel;
     // element search: "B7" = "B-7", "gw19", "c9"
     const results = h('div', { class: 'search-res hidden' });
     const runSearch = (q, go) => {
@@ -73,13 +66,23 @@ export class UI {
         h('b', {}, idOf(it.meta)), ' ', it.meta.name || '', h('small', {}, app.tools.search.describe(it)))) : [h('div', { class: 'muted' }, q ? 'לא נמצא אלמנט בשם הזה' : '')]));
       results.classList.toggle('hidden', !q);
     };
-    const sInput = h('input', { type: 'search', class: 'search', placeholder: '🔍 חיפוש: B7, C9…', title: 'חיפוש אלמנט לפי שם / מזהה – מסמן אותו במודל',
+    const sInput = h('input', { type: 'search', class: 'search', placeholder: 'חיפוש: B7, C9', title: 'חיפוש אלמנט לפי שם / מזהה – מסמן אותו במודל',
       oninput: (e) => runSearch(e.target.value, false), onkeydown: (e) => { if (e.key === 'Enter') runSearch(e.target.value, true); if (e.key === 'Escape') { e.target.value = ''; results.classList.add('hidden'); app.tools.search.highlight(null); } } });
     this.searchInput = sInput;
+    const save = async (name, blob) => { const r = await saveFile(name, blob); this.toast({ saved: 'הקובץ נשמר', declined: 'השמירה בוטלה', failed: 'השמירה נכשלה' }[r]); };
+    // rare actions in one menu, in words; undo / redo are here too for a narrow phone, where the bar has no room for them
+    this.topMenu = h('div', { class: 'top-menu hidden' },
+      h('button', { class: 'narrow-only', onclick: () => app.store.undo() }, 'ביטול הפעולה האחרונה'),
+      h('button', { class: 'narrow-only', onclick: () => app.store.redo() }, 'חזרה על הפעולה'),
+      h('button', { onclick: () => this.copy(app.viewLink(), 'הקישור הועתק') }, 'העתקת קישור לתצוגה'),
+      h('button', { onclick: async () => save(`house3d-5187-${Date.now()}.png`, await (await fetch(app.viewer.screenshot())).blob()) }, 'צילום מסך'),
+      h('button', { onclick: () => save(`house3d-5187-settings-${new Date().toISOString().slice(0, 10)}.json`, new Blob([app.store.exportJson()], { type: 'application/json' })) }, 'ייצוא הגדרות'),
+      h('button', { onclick: () => fileIn.click() }, 'ייבוא הגדרות'));
+    document.addEventListener('click', () => this.topMenu.classList.add('hidden'));
     top.append(
-      h('div', { class: 'brand', title: `${app.data.manifest.project.name}\n${app.data.manifest.project.stageLabel}` }, h('b', {}, app.data.manifest.project.name), h('small', {}, app.data.manifest.project.stageLabel)),
+      h('div', { class: 'brand', title: `${app.data.manifest.project.name}\n${app.data.manifest.project.stageLabel}` }, h('b', {}, app.data.manifest.project.name.split(' · ')[0])),
       this.buildVersionBadge(),
-      modes, modeSel, h('div', { class: 'search-wrap' }, sInput, results), ws,
+      h('div', { class: 'search-wrap' }, sInput, results),
       // proposals layer (js/tools/proposals.js): plan mode / proposals mode – the red markings of changes waiting for the architect
       (this.ocBadge_ = h('button', { class: 'oc-badge', title: 'שכבת הצעות לשינוי: מצב תוכנית (לפי תוכנית האדריכל, בלי אדום) / מצב הצעות (השינויים הממתינים – באדום). הרשימה: בקרה ← הערות', onclick: () => {
         const on = !app.store.get().proposals; app.proposals.setMode(on);
@@ -98,21 +101,16 @@ export class UI {
         this.toast('כל התקרות מוצגות');
       } }, '')),
       h('div', { class: 'actions' },
-        btn('↶', 'ביטול (Ctrl+Z)', () => app.store.undo(), 'undo'),
-        btn('↷', 'חזרה (Ctrl+Y)', () => app.store.redo(), 'redo'),
-        btn('⤓', 'ייצוא הגדרות (JSON)', () => download(`house3d-5187-settings-${new Date().toISOString().slice(0, 10)}.json`, app.store.exportJson())),
-        btn('⤒', 'ייבוא הגדרות', () => fileIn.click()),
-        btn('📷', 'צילום מסך (PNG)', () => { const a = h('a', { href: app.viewer.screenshot(), download: `house3d-5187-${Date.now()}.png` }); a.click(); }),
-        btn('🔗', 'העתק קישור לתצוגה הנוכחית', () => this.copy(app.viewLink(), 'הקישור הועתק')),
-        btn('☰', 'פאנל: פתיחה / סגירה', () => this.togglePanel(), 'panelToggle'),
-        fileIn));
-    top.prepend(this.$('panelToggle'));   // panel button at the right edge of the bar (RTL start), next to the panel itself
+        btn(ic('undo'), 'ביטול (Ctrl+Z)', () => app.store.undo(), 'undo'),
+        btn(ic('redo'), 'חזרה (Ctrl+Y)', () => app.store.redo(), 'redo'),
+        btn(ic('more'), 'עוד: קישור, צילום, ייצוא וייבוא הגדרות', (e) => { e.stopPropagation(); this.topMenu.classList.toggle('hidden'); }, 'topMore'),
+        this.topMenu, fileIn));
     window.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) { app.store.undo(); e.preventDefault(); }
       if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyY' || (e.code === 'KeyZ' && e.shiftKey))) { app.store.redo(); e.preventDefault(); }
       if (e.code === 'Escape') { if (app.activeTool === 'measure' && app.tools.measure.undoPoint()) return; app.nav.stopWalk(); app.setTool('inspect'); }
-      if (e.code === 'F8' && app.activeTool === 'measure') { const m = app.tools.measure; m.setOpt('ortho', !m.opts.ortho); this.toast(m.opts.ortho ? 'אורתו: פועל – הנקודה השנייה ננעלת לציר' : 'אורתו: כבוי'); e.preventDefault(); }
+      if (e.code === 'F8' && app.activeTool === 'measure') { const m = app.tools.measure; m.setOpt('ortho', !m.opts.ortho); this.toast(m.opts.ortho ? 'מדידה ישרה' : 'מדידה באלכסון'); e.preventDefault(); }
     });
   }
   syncTop() {
@@ -135,8 +133,6 @@ export class UI {
       this.ceBadge.style.display = off.length ? '' : 'none';
       this.ceBadge.textContent = `בלי תקרה: ${off.map(f => f.label).join(', ')} · החזרה`;
     }
-    document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === s.mode));
-    if (this.modeSel) this.modeSel.value = s.mode;
     this.$('undo').disabled = !this.app.store.canUndo();
     this.$('redo').disabled = !this.app.store.canRedo();
   }
@@ -145,12 +141,13 @@ export class UI {
   buildToolbar() {
     const { app } = this; const tb = this.$('toolbar');
     const tools = [
-      ['inspect', '⌖', 'מידות: לחיצה על רכיב מציגה מידות ומרחקים'],
-      ['measure', '📏', 'מדידה: נצמד לפינות / אמצע / קצוות, מציג קו ישיר + פירוק לצירי הבית X / Y / Z'],
-      ['walk', '🚶', 'הליכה בגובה עיניים'],
+      ['inspect', 'select', 'בחירה', 'מידות: לחיצה על רכיב מציגה מידות ומרחקים'],
+      ['measure', 'measure', 'מדידה', 'מדידה: נצמד לפינות / אמצע / קצוות, מציג קו ישיר + פירוק לצירי הבית X / Y / Z'],
+      ['walk', 'walk', 'הליכה', 'הליכה בגובה עיניים'],
     ];
-    for (const [id, icon, title] of tools) {
-      tb.append(h('button', { 'data-tool': id, title, onclick: () => id === 'walk' ? (app.nav.walking ? app.nav.stopWalk() : app.nav.startWalk()) : app.setTool(id) }, icon));
+    const lbl = (icon, word) => [ic(icon), h('span', {}, word)];
+    for (const [id, icon, word, title] of tools) {
+      tb.append(h('button', { 'data-tool': id, title, onclick: () => id === 'walk' ? (app.nav.walking ? app.nav.stopWalk() : app.nav.startWalk()) : app.setTool(id) }, lbl(icon, word)));
     }
     tb.querySelector('[data-tool="measure"]').addEventListener('click', () => { if (app.activeTool === 'measure' && !this.isMobile()) this.openTab('tools'); });
     // 📝 = quick access to edit mode (Avihai 11.11): click an element -> all its data + write a correction note; again = exit.
@@ -158,20 +155,22 @@ export class UI {
     tb.insertBefore(h('button', { 'data-k': 'edit', title: 'מצב עריכה: לחיצה על אלמנט – כל המידע + כתיבת הערה / תיקון (לחיצה נוספת – יציאה)', onclick: () => {
       const on = app.store.get().mode === 'edit'; app.store.set({ mode: on ? 'view' : 'edit' }, { label: 'mode' });
       if (!on) this.openTab('fixes', !this.isMobile());
-    } }, '📝'), tb.querySelector('[data-tool="walk"]'));
+    } }, lbl('edit', 'תיקון')), tb.querySelector('[data-tool="walk"]'));
     app.store.on((st) => document.querySelector('#toolbar [data-k="edit"]')?.classList.toggle('on', st.mode === 'edit'));
     // view buttons: in a group that folds behind ⋯ on a phone (review 13.11.2026 – nine 40 px buttons filled the screen height)
     const more = h('div', { class: 'tb-more' });
     tb.append(h('button', { 'data-k': 'more', title: 'עוד כלי תצוגה: מבט כללי, מבט על, תוכנית, מפה, תוויות', onclick: () => {
       const on = !document.body.classList.contains('tb-open'); document.body.classList.toggle('tb-open', on);
       tb.querySelector('[data-k="more"]').classList.toggle('on', on);
-    } }, '⋯'), more);
-    more.append(h('button', { title: 'מבט כללי', onclick: () => app.nav.goTo(app.nav.viewpoints()[0]) }, '⌂'));
-    more.append(h('button', { title: 'מבט על', onclick: () => app.nav.goTo(app.nav.viewpoints()[1]) }, '⊙'));
+    } }, lbl('eye', 'מבט')), more);
+    const fold = () => { document.body.classList.remove('tb-open'); tb.querySelector('[data-k="more"]').classList.remove('on'); };
+    document.addEventListener('pointerdown', (e) => { if (!tb.contains(e.target)) fold(); });
+    more.append(h('button', { title: 'מבט כללי', onclick: () => app.nav.goTo(app.nav.viewpoints()[0]) }, 'כללי'));
+    more.append(h('button', { title: 'מבט על', onclick: () => app.nav.goTo(app.nav.viewpoints()[1]) }, 'מלמעלה'));
     // plan view (Avihai 13.11.2026): straight down, no perspective – walls are lines, for furniture planning
-    more.append(h('button', { 'data-k': 'plan', title: 'מבט תוכנית: ישר מלמעלה בזווית 90°, בלי פרספקטיבה, הקירות לאורך המסך (לחיצה נוספת – יציאה)', onclick: () => app.nav.planView() }, '▣'));
+    more.append(h('button', { 'data-k': 'plan', title: 'מבט תוכנית: ישר מלמעלה בזווית 90°, בלי פרספקטיבה, הקירות לאורך המסך (לחיצה נוספת – יציאה)', onclick: () => app.nav.planView() }, 'תוכנית'));
     const setMap = (on) => { const q = app.store.get().quality; app.store.set({ quality: { ...q, minimap: on } }, { label: 'minimap' }); };
-    more.append(h('button', { 'data-k': 'minimap', title: 'מפה קטנה: הצגה / הסתרה', onclick: () => setMap(app.store.get().quality.minimap === false) }, '🗺'));
+    more.append(h('button', { 'data-k': 'minimap', title: 'מפה קטנה: הצגה / הסתרה', onclick: () => setMap(app.store.get().quality.minimap === false) }, 'מפה'));
     // colour by element kind (Avihai 11.12.2026): slabs lighter, columns burgundy, beams blue – or all one plain concrete
     const KC = app.display.framing.kindColors;
     if (KC) {
@@ -180,18 +179,21 @@ export class UI {
         const q = app.store.get().quality, on = q.kindColors === false;
         app.store.set({ quality: { ...q, kindColors: on } }, { label: 'kindColors' });
         this.toast(on ? 'צבע לפי סוג: ' + (KC.legend || []).map(([t, c]) => t).join(' · ') : 'כל הבטון בגוון אחיד');
-      } }, '🎨'));
+      } }, 'צבע לפי סוג'));
       more.lastChild.classList.toggle('on', app.store.get().quality.kindColors !== false);
       app.store.on((st) => document.querySelector('#toolbar [data-k="kindColors"]')?.classList.toggle('on', st.quality.kindColors !== false));
     }
+    more.append(h('button', { 'data-k': 'houseAxes', title: 'צירי הבית X / Y / Z וראשית הצירים', onclick: () => { const q = app.store.get().quality; app.store.set({ quality: { ...q, houseAxes: q.houseAxes === false } }, { label: 'axes' }); } }, 'צירים'));
+    const axOn = (st) => tb.querySelector('[data-k="houseAxes"]').classList.toggle('on', st.quality.houseAxes !== false);
+    axOn(app.store.get()); app.store.on(axOn);
     // labels: of the current step -> all -> none
     more.append(h('button', { 'data-k': 'labels', title: 'תוויות: של השלב הנוכחי / כל התוויות / בלי', onclick: () => {
       const q = app.store.get().quality; const mode = !q.labels ? 'step' : (q.labelMode || 'step') === 'step' ? 'all' : 'off';
       app.store.set({ quality: { ...q, labels: mode !== 'off', labelMode: mode === 'off' ? (q.labelMode || 'step') : mode } }, { label: 'labels' });
       this.toast({ step: 'תוויות: רק של השלב הנוכחי (+ האלמנט שנבחר)', all: 'תוויות: הכול', off: 'בלי תוויות' }[mode]);
-    } }, '🏷'));
+    } }, 'תוויות'));
     // a view button chosen on a phone folds the group again
-    more.addEventListener('click', () => { if (this.isMobile?.()) { document.body.classList.remove('tb-open'); tb.querySelector('[data-k="more"]').classList.remove('on'); } });
+    more.addEventListener('click', () => { if (this.isMobile?.()) fold(); });
     document.getElementById('minimapClose')?.addEventListener('click', () => setMap(false));
     this.buildMeasureBar();
   }
@@ -202,25 +204,24 @@ export class UI {
     const lb = (icon, text) => [h('span', { class: 'i' }, icon), h('span', { class: 't' }, text)];
     const tg = (k, icon, text, title) => h('button', { 'data-o': k, title, onclick: () => { m().setOpt(k, !m().opts[k]); } }, lb(icon, text));
     this.measureBar = h('div', { id: 'measurebar', class: 'hidden' },
-      tg('snap', '🧲', 'הצמדה', 'הצמדה לפינה ■ / אמצע ▲ / קצה ◆ (כבוי = נקודה חופשית על המשטח)'),
-      tg('ortho', '⊾', 'אורתו', 'אורתו (F8): הנקודה השנייה ננעלת לציר הקרוב – X / Y / Z'),
-      tg('track', '∥', 'מעקב', 'מעקב צירים: נקודה חופשית קרובה לציר (עד 3°) ננעלת עליו – אורך / רוחב / גובה'),
-      h('button', { 'data-box': 1, title: 'מידות אלמנט: לחיצה על קיר / קורה / רצפה – אורך × רוחב × גובה בכיוון האלמנט (גם Shift+לחיצה)', onclick: () => { m().boxMode = !m().boxMode; this.syncMeasureBar(); } }, lb('📦', 'אלמנט')),
-      h('div', { class: 'seg small', title: 'צירי הפירוק: כיוון האלמנט שנלחץ (קיר בכל זווית), צירי הבית או רשת ITM' },
-        h('button', { 'data-ax': 'element', onclick: () => { m().setOpt('axes', 'element'); m().redraw(); } }, 'אלמנט'),
-        h('button', { 'data-ax': 'house', onclick: () => { m().setOpt('axes', 'house'); m().redraw(); } }, 'בית'),
-        h('button', { 'data-ax': 'itm', onclick: () => { m().setOpt('axes', 'itm'); m().redraw(); } }, 'ITM')),
-      h('button', { title: 'ביטול הנקודה הראשונה (Esc)', onclick: () => m().undoPoint() }, lb('↶', 'נקודה')),
-      h('button', { title: 'מחיקת כל המדידות', onclick: () => m().clearAll() }, lb('🗑', 'נקה')),
-      h('button', { title: 'סיום מדידה', onclick: () => app.setTool('inspect') }, lb('✓', 'סיום')));
+      h('div', { class: 'seg small' }, this.modeButtons(m)),
+      tg('snap', '', 'הצמדה', 'הצמדה לפינה ■ / אמצע ▲ / קצה ◆ (כבוי = נקודה חופשית על המשטח)'),
+      h('button', { 'data-box': 1, title: 'מידות אלמנט: לחיצה על קיר / קורה / רצפה – אורך × רוחב × גובה בכיוון האלמנט (גם Shift+לחיצה)', onclick: () => { m().boxMode = !m().boxMode; this.syncMeasureBar(); } }, lb('', 'אלמנט שלם')),
+      h('button', { title: 'ביטול הנקודה הראשונה (Esc)', onclick: () => m().undoPoint() }, lb('', 'בטל נקודה')),
+      h('button', { title: 'מחיקת כל המדידות', onclick: () => m().clearAll() }, lb('', 'נקה')),
+      h('button', { title: 'סיום מדידה', onclick: () => app.setTool('inspect') }, lb('', 'סיום')));
     this.$('viewport').append(this.measureBar);
+  }
+  modeButtons(m) {
+    return [['straight', 'ישר', 'נעול לצירי הבית X / Y / Z – ברירת המחדל'], ['along', 'לאורך אלמנט', 'נעול לכיוון האלמנט שנלחץ ראשון'], ['free', 'אלכסון', 'קו ישיר בין שתי נקודות, גם באלכסון']]
+      .map(([id, l, t]) => h('button', { 'data-mm': id, title: t, class: m()?.mode() === id ? 'on' : '', onclick: () => m().setMode(id) }, l));
   }
   syncMeasureBar() {
     const m = this.app.tools.measure; if (!this.measureBar || !m) return;
     this.measureBar.classList.toggle('hidden', this.app.activeTool !== 'measure');
     document.body.classList.toggle('measuring', this.app.activeTool === 'measure');
     this.measureBar.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', !!m.opts[b.dataset.o]));
-    this.measureBar.querySelectorAll('[data-ax]').forEach(b => b.classList.toggle('on', m.opts.axes === b.dataset.ax));
+    this.measureBar.querySelectorAll('[data-mm]').forEach(b => b.classList.toggle('on', m.mode() === b.dataset.mm));
     this.measureBar.querySelector('[data-box]')?.classList.toggle('on', !!m.boxMode);
   }
   setActiveTool(id) { document.querySelectorAll('#toolbar [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === id)); this.syncMeasureBar(); }
@@ -232,7 +233,7 @@ export class UI {
       this.walkSpeedBar = h('div', { id: 'walkspeed', class: 'seg small', title: 'מהירות הליכה (מקשים 1 / 2 / 3)' },
         (C.walkSpeeds_mps || []).map((v, i) => h('button', { 'data-i': i, onclick: () => this.app.nav.setSpeed(i) }, `${C.walkSpeedLabels?.[i] || i + 1}`)));
       // field of view: human / wide / very wide (the mouse wheel in between) – to see more of a narrow room from the same point
-      this.walkSpeedBar.append(h('span', { class: 'wfov-sep' }, '👁'), ...(C.walkFovs_deg || []).map((f, i) => h('button', { 'data-fov': f, title: `זווית ראייה ${f}° (גלגלת – בין ${C.walkFovRange_deg?.join('° ל-')}°)`, onclick: () => this.app.nav.setWalkFov(f) }, C.walkFovLabels?.[i] || `${f}°`)),
+      this.walkSpeedBar.append(h('span', { class: 'wfov-sep' }, 'זווית'), ...(C.walkFovs_deg || []).map((f, i) => h('button', { 'data-fov': f, title: `זווית ראייה ${f}° (גלגלת – בין ${C.walkFovRange_deg?.join('° ל-')}°)`, onclick: () => this.app.nav.setWalkFov(f) }, C.walkFovLabels?.[i] || `${f}°`)),
         this.walkFovVal = h('small', { class: 'wfov-val' }));
       document.getElementById('viewport').append(this.walkSpeedBar);
     }
@@ -253,10 +254,10 @@ export class UI {
     const p = this.$('panel');
     this.sections = [
       // one control center for everything that shows / hides (Avihai 12.12.2026) – the old layers / floors tabs and the bottom bar live in it
-      { id: 'layers', icon: '▦', label: 'מרכז תצוגה', tabs: [['control', 'מרכז תצוגה']] },
-      { id: 'view', icon: '🛠', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
-      { id: 'review', icon: '📋', label: 'בקרה', tabs: [['fixes', 'תיקונים לקלוד'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
-      { id: 'data', icon: '📊', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל']] },
+      { id: 'layers', icon: 'layers', label: 'תצוגה', tabs: [['control', 'מרכז תצוגה']] },
+      { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
+      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'תיקונים לקלוד'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
+      { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל']] },
     ];
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
     const placed = new Set(this.sections.flatMap(x => x.tabs.map(t => t[0])));
@@ -265,12 +266,12 @@ export class UI {
     this.tabs = this.sections.flatMap(x => x.tabs);
     try { this.lastTab = JSON.parse(localStorage.getItem('panelTabs') || '{}'); } catch { this.lastTab = {}; }
     this.mainBar = h('nav', { class: 'mainbar' }, this.sections.map(x => h('button', { 'data-sec': x.id, title: x.tabs.map(t => t[1]).join(' · '),
-      onclick: () => this.openTab(this.lastTab[x.id] && x.tabs.some(t => t[0] === this.lastTab[x.id]) ? this.lastTab[x.id] : x.tabs[0][0]) }, h('span', { class: 'i' }, x.icon), h('span', {}, x.label))));
+      onclick: () => this.panelOpen() && this.sectionOf(this.tab).id === x.id ? this.setPanel(false) : this.openTab(this.lastTab[x.id] && x.tabs.some(t => t[0] === this.lastTab[x.id]) ? this.lastTab[x.id] : x.tabs[0][0]) }, ic(x.icon), h('span', {}, x.label))));
     this.tabBar = h('nav', { class: 'tabs subtabs' });
     this.body = h('div', { class: 'panel-body' });
-    this.wideBtn = h('button', { class: 'small', title: 'הרחבה / כיווץ של הפאנל', onclick: () => this.setPanel(this.panelOpen(), !document.body.classList.contains('panel-wide')) }, '⇤');
-    const head = h('div', { class: 'panel-head' }, h('b', {}, 'פאנל'), this.wideBtn,
-      h('button', { class: 'small', title: 'סגירת הפאנל', onclick: () => this.setPanel(false) }, '✕'));
+    this.wideBtn = h('button', { class: 'small', title: 'הרחבה / כיווץ של הפאנל', onclick: () => this.setPanel(this.panelOpen(), !document.body.classList.contains('panel-wide')) }, ic('wide'));
+    const head = h('div', { class: 'panel-head' }, (this.panelTitle = h('b', {})), this.wideBtn,
+      h('button', { class: 'small', title: 'סגירת הפאנל', onclick: () => this.setPanel(false) }, ic('close')));
     p.append(head, this.mainBar, this.tabBar, this.body);
     let saved = {}; try { saved = JSON.parse(localStorage.getItem('panelState') || '{}'); } catch {}
     this.isMobile = () => window.matchMedia('(max-width: 760px)').matches;
@@ -283,17 +284,22 @@ export class UI {
   setPanel(open, wide = document.body.classList.contains('panel-wide'), persist = true) {
     const b = document.body.classList;
     b.toggle('panel-open', open); b.toggle('panel-closed', !open); b.toggle('panel-wide', wide);
-    this.wideBtn.textContent = wide ? '⇥' : '⇤';
+    this.wideBtn.classList.toggle('on', wide);
     this.wideBtn.title = wide ? 'כיווץ הפאנל' : 'הרחבת הפאנל';
     this.$('panelToggle')?.classList.toggle('on', open);
     if (persist) try { localStorage.setItem('panelState', JSON.stringify({ open, wide })); } catch {}
-    const rs = () => window.dispatchEvent(new Event('resize'));
+    // the model fills the window; the part the panel covers is reported to the viewer, which centres the picture in the free area
+    const rs = () => { const r = this.$('panel').getBoundingClientRect(), on = this.panelOpen(), m = this.isMobile();
+      this.app.viewer.dock = { right: on && !m ? r.width : 0, bottom: on && m && !b.contains('panel-wide') ? r.height : 0 };
+      const st = document.documentElement.style; st.setProperty('--dock-r', (m ? 0 : r.width + 12) + 'px'); st.setProperty('--dock-b', (m ? r.height + 8 : 0) + 'px');
+      window.dispatchEvent(new Event('resize')); };
     requestAnimationFrame(rs); setTimeout(rs, 260);
   }
   openTab(id, show = true) {
     if (id === 'layers' || id === 'floors') id = 'control';
     this.tab = id;
     const sec = this.sectionOf(id);
+    this.panelTitle.textContent = sec.tabs.find(t => t[0] === id)?.[1] || sec.label;
     this.lastTab[sec.id] = id; try { localStorage.setItem('panelTabs', JSON.stringify(this.lastTab)); } catch {}
     this.mainBar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.sec === sec.id));
     this.tabBar.replaceChildren(...(sec.tabs.length > 1 ? sec.tabs.map(([t, label]) => h('button', { 'data-tab': t, class: t === id ? 'on' : '', onclick: () => this.openTab(t) }, label)) : []));
@@ -317,6 +323,7 @@ export class UI {
     const fn = this['panel_' + this.tab];
     const scroll = this.body.scrollTop;
     this.body.replaceChildren(fn ? fn.call(this) : h('div'));
+    tidy(this.body, this.tipOpen ||= new Set());
     this.body.scrollTop = scroll;
   }
 
@@ -368,122 +375,68 @@ export class UI {
     if (Object.keys(patch).length) this.app.store.set(patch, { label: 'showAll' });
     this.toast('הכול מוצג – עד השלב האחרון, בלי חתך, כל הקומות והשכבות');
   }
+  // Control centre (rebuilt shorter 22.12.2026 – "יותר מדי כפתורים כדי להציג את אותם דברים"): one floor row, then one line per subject
+  // with ONE switch; opening a line shows its layers in building order. Every layer is in exactly one place. What is hidden shows
+  // as one line only when something is hidden.
   panel_control() {
-    const { app } = this; const s = app.store.get(); const P = app.prefs;
-    const seq = app.data.tags.sequence, last = seq.length - 1;
+    const { app } = this; const s = app.store.get(), P = app.prefs, PR = app.proposals, seq = app.data.tags.sequence;
     const wrap = h('div', { class: 'cc' });
-    // 1. what is hidden now
-    const R = this.hiddenNow(s);
-    wrap.append(h('div', { class: 'cc-hidden' + (R.length ? ' some' : '') },
-      h('div', { class: 'cc-hhead' }, h('b', {}, R.length ? `מוסתר עכשיו (${R.length})` : '✓ כל הבית מוצג'),
-        R.length ? h('button', { class: 'primary', onclick: () => this.showAll() }, '👁 הצג הכול') : ''),
-      ...R.map(r => h('div', { class: 'cc-why' }, h('span', {}, r.t), h('button', { class: 'small', onclick: () => app.store.set(r.p, { label: 'show' }) }, r.b))),
-      // the surroundings are never part of "show everything" (Avihai 12.12: "כבוי תמיד, רק אם אני אחליט להציג את הסביבה") – said here so
-      // "כל הבית מוצג" is not read as "everything around it too"
-      (() => { const E0 = this.envIds().filter(id => id !== 'northArrow'), on = E0.filter(id => s.layers[id] === true).length;
-        return h('div', { class: 'muted cc-envnote' }, on ? `הסביבה מחוץ למגרש: ${on} שכבות דלוקות (בסעיף "סביבה ושכנים" למטה).` : 'הסביבה מחוץ למגרש כבויה: שכנים, בתים, עצים, מדרכות ורחוב. נדלקת רק מהסעיף "סביבה ושכנים" למטה, ו"הצג הכול" לא מדליק אותה.'); })()));
-    // 2. views – the model opens the way you left it (prefs.last); "רק שלד" (a second press cancels it) and your saved views.
-    // "show everything" is the one button in the box above – not repeated here (13.12.2026: no duplicate buttons)
-    const views = h('div', { class: 'cc-views' },
-      h('button', { class: s.systemFilter ? 'on' : '', title: s.systemFilter ? 'לחיצה – ביטול מצב שלד' : 'רק השלד, עד סוף השלד',
-        onclick: () => s.systemFilter ? app.store.set({ systemFilter: null }, { label: 'skeleton' }) : app.store.set({ stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems }, { label: 'skeleton' }) }, s.systemFilter ? '✓ רק שלד' : 'רק שלד'));
-    if (P) {
-      const vs = P.list();
-      if (vs.length) views.append(h('select', { class: 'vsel', title: 'התצוגות ששמרת', onchange: (e) => { if (e.target.value) { P.use(e.target.value); this.refreshPanel(); } } },
-        h('option', { value: '' }, 'התצוגות שלי…'), vs.map(v => h('option', { value: v.id, selected: v.id === P.current }, v.name))));
-      views.append(h('button', { title: 'שמירת מה שמוצג עכשיו בשם', onclick: async () => { const n = await askText('שם לתצוגה', 'התצוגה שלי'); if (n?.trim()) { P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.refreshPanel(); } } }, '💾'));
-    }
-    wrap.append(h('div', { class: 'cc-sec' }, h('h4', {}, 'תצוגה'), views, h('div', { class: 'muted' }, 'המודל נפתח בדיוק כמו שהשארת אותו.')));
-    // a group stays open / closed as he left it – a click inside never closes it (Avihai 12.12: "תשאיר פתוח עד שאני מחליט לסגור")
     const keep = (key, el, dflt) => { const o = this.ccOpen ||= new Map(); el.open = o.has(key) ? o.get(key) : !!dflt; el.addEventListener('toggle', () => o.set(key, el.open)); return el; };
-    // 3. view modes – floors, the ceiling over the top floor, transparency. Modes switch no layer: every layer has one switch below
-    wrap.append(keep('modes', h('details', { class: 'cc-sec cc-modes' }, h('summary', {}, 'מצבי תצוגה: קומות, תקרה ושקיפות'), this.viewModes()), R.some(r => r.k === 'floors')));
-    // 4. layers – each one in exactly one place (Avihai 13.12.2026: "תמצא כל מה שמכבה את אותם דברים... מה שיש בתוך המגרש ביחד
-    // ומה שיש מחוץ למגרש יהיה בקטגוריה משלו, של סביבה ושכנים"):
-    //   the house by construction step · inside the plot (soil, walls, garden, entrance – never turned off with the surroundings) ·
-    //   surroundings and neighbours (outside the plot) · marks for checking · lines and labels · the older sewer display
-    const PR = app.proposals;
-    const known = this.layerSteps(), env = new Set(this.envIds());
-    const MARKS = ['ownerChanges', 'attentionMarks', 'plFindings', 'plProposal'],
-      LINES = ['plotBoundary', 'buildingLines', 'plannedHeights', 'pavedEntries', 'surveyPoints2025', 'surveyPoints2023', 'roomLabels', 'northArrow'],
-      OLD = ['sewagePipes', 'sewageManholes', 'drainChambers'],
-      PLOT = ['topoExisting2025', 'existingOverlay', 'earthworks', 'backfill', 'perimeterFootings', 'perimeterWalls', 'claddingStone', 'pillar',
-        'topoPlanned', 'gardenFill', 'gardenBase', 'gardenTurf', 'gateApron', 'electricCabinet'],
-      apart = new Set([...MARKS, ...LINES, ...OLD, ...PLOT]);
-    // a layer built only when first switched on has no components yet – it is listed all the same (its switch builds it)
-    const listed = (l) => l.id in known || env.has(l.id) || LINES.includes(l.id) || PLOT.includes(l.id);
-    const all = app.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && listed(l)).map(l => ({ ...l, g: g.id })));
     const setL = (patch) => app.store.set({ layers: { ...app.store.get().layers, ...patch } }, { label: 'layer' });
-    const row = (l, extra) => {
-      const on = s.layers[l.id] !== false, its = app.registry.items.filter(i => i.tags.layer === l.id);
-      const dark = on && its.length && !its.some(i => i.object.visible);
+    // the switch inside a summary: a click on it must not open / close the list
+    const sw = (state, title, fn) => { const i = h('input', { type: 'checkbox', title, 'aria-label': title, checked: state === true, onclick: (e) => e.stopPropagation(), onchange: (e) => fn(e.target.checked) }); i.indeterminate = state === null; return i; };
+
+    // 1. hidden now – only when something is
+    const H = this.hiddenNow(s);
+    if (H.length) wrap.append(h('div', { class: 'cc-hidden some' }, h('div', { class: 'cc-hhead' }, h('b', {}, 'חלק מהבית מוסתר'), h('button', { class: 'primary small', onclick: () => this.showAll() }, 'הצג הכול')),
+      keep('why', h('details', { class: 'cc-more' }, h('summary', {}, `מה מוסתר (${H.length})`), ...H.map(r => h('div', { class: 'cc-why' }, h('span', {}, r.t), h('button', { class: 'small', onclick: () => app.store.set(r.p, { label: 'show' }) }, r.b)))), false)));
+
+    // 2. floors
+    wrap.append(h('div', { class: 'cc-sec' }, h('h4', {}, 'קומות'), this.viewModes(keep)));
+
+    // 3. subjects
+    const known = this.layerSteps(), envSet = new Set(this.envIds()), FOUND = app.registry.stepById('underSlabPlumbing');
+    const MARKS = ['ownerChanges', 'attentionMarks', 'plFindings', 'plProposal'], OLD = ['sewagePipes', 'sewageManholes', 'drainChambers'],
+      LINES = ['plotBoundary', 'buildingLines', 'plannedHeights', 'pavedEntries', 'surveyPoints2025', 'surveyPoints2023', 'roomLabels', 'northArrow'],
+      PLOT = ['topoExisting2025', 'existingOverlay', 'earthworks', 'backfill', 'perimeterFootings', 'perimeterWalls', 'claddingStone', 'pillar', 'topoPlanned', 'gardenFill', 'gardenBase', 'gardenTurf', 'gateApron', 'electricCabinet'];
+    const BY = { blocks: 'walls', plaster: 'fin', waterproofingGroup: 'fin', tilingInterior: 'fin', tilingExterior: 'fin', ceilings: 'fin', cladding: 'fin', plumbing: 'pipes', sewage: 'pipes', drainage: 'pipes', water: 'pipes', electrical: 'el', hvac: 'hvac', site: 'found', terrainStreet: 'plot', gardening: 'plot' };
+    const subject = (l) => MARKS.includes(l.id) ? 'marks' : LINES.includes(l.id) || OLD.includes(l.id) ? 'lines' : PLOT.includes(l.id) ? 'plot' : envSet.has(l.id) ? 'env'
+      : l.g === 'structure' ? ((known[l.id] ?? 99) <= FOUND ? 'found' : 'frame') : BY[l.g] || 'other';
+    // a layer built only when first switched on has no components yet – it is listed all the same (its switch builds it)
+    const all = app.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && (l.id in known || envSet.has(l.id) || LINES.includes(l.id) || PLOT.includes(l.id))).map(l => ({ ...l, g: g.id })));
+    const isOn = (id) => envSet.has(id) && id !== 'northArrow' ? s.layers[id] === true : s.layers[id] !== false;
+    const row = (l) => {
+      const on = isOn(l.id), its = app.registry.items.filter(i => i.tags.layer === l.id), dark = on && its.length && !its.some(i => i.object.visible);
       // the plumbing proposal also needs the plumbing module's own "with proposal" mode – one switch does both
       const ch = (v) => l.id === 'plProposal' ? app.store.set({ layers: { ...app.store.get().layers, plProposal: v }, plumbing: { ...(app.store.get().plumbing || {}), proposal: v } }, { label: 'layer' }) : setL({ [l.id]: v });
-      return h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('input', { type: 'checkbox', checked: on, onchange: (e) => ch(e.target.checked) }),
-        h('span', {}, l.label), extra || '', dark ? h('small', { class: 'cc-dark', title: 'דלוקה אבל לא נראית – ראה "מוסתר עכשיו" למעלה' }, '⚠ לא נראית') : '');
+      return h('label', { class: 'row lrow' + (on ? ' on' : ''), title: known[l.id] != null ? `נבנה בשלב ${known[l.id] + 1}: ${seq[known[l.id]]?.label}` : '' }, h('span', {}, l.label.replace(/\s*\(שלב \d+\)/, '')),
+        dark ? h('small', { class: 'cc-dark', title: 'דלוקה אבל לא נראית: קומה מוסתרת, חתך או שלב בנייה מוקדם' }, 'לא נראית') : '', h('input', { type: 'checkbox', checked: on, onchange: (e) => ch(e.target.checked) }));
     };
-    const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'הבית – שכבות לפי סדר הבנייה'));
-    seq.forEach((st, i) => {
-      const L = all.filter(l => !env.has(l.id) && !apart.has(l.id) && known[l.id] === i); if (!L.length) return;
-      const n = L.filter(l => s.layers[l.id] !== false).length, future = i > s.stageIndex;
-      const d = h('details', { class: 'cc-step' + (future ? ' future' : '') + (n < L.length ? ' part' : '') },
-        h('summary', {}, h('span', {}, `${i + 1}. ${st.label}`), h('small', {}, future ? 'עוד לא נבנה בשלב שנבחר' : `${n}/${L.length}`),
-          h('button', { class: 'small', onclick: (e) => { e.preventDefault(); setL(Object.fromEntries(L.map(l => [l.id, n < L.length]))); } }, n < L.length ? 'הדלק הכול' : 'כבה הכול')),
-        ...L.map(l => row(l)));
-      box.append(keep('step:' + st.id, d, i === s.stageIndex));
-    });
-    // a master switch over a set of layers (on = every one of them on)
-    const master = (ids, label, isOn, cls = '') => h('label', { class: 'row lrow cc-envsw ' + cls + (isOn(ids) ? ' on' : '') }, h('input', { type: 'checkbox', checked: isOn(ids),
-      onchange: (e) => setL(Object.fromEntries(ids.map(id => [id, e.target.checked]))) }), h('span', {}, label));
-    // inside the plot: everything on lot 5187 outside the house, together, in the order it is built – the surroundings switch never touches it
-    const PL = all.filter(l => PLOT.includes(l.id)).sort((a, b) => (known[a.id] ?? 0) - (known[b.id] ?? 0));
-    let plot = '';
-    if (PL.length) {
-      const D = app.defaults.layers, main = PL.filter(l => D[l.id] !== false).map(l => l.id);   // the comparison overlay (off by default) is not part of "all"
-      const allOnD = (ids) => ids.every(id => s.layers[id] !== false);
-      const stepTag = (l) => known[l.id] != null ? h('small', { class: 'cc-stepno', title: seq[known[l.id]]?.label }, `שלב ${known[l.id] + 1}`) : '';
-      plot = h('div', { class: 'cc-sec cc-plot' }, h('h4', {}, 'בתוך המגרש'),
-        master(main, 'כל מה שבתוך המגרש: קרקע, חומות, גינה, כניסה ופילר', allOnD),
-        h('div', { class: 'muted' }, 'לא נכבה כשמכבים את הסביבה. כל שכבה לפי השלב שבו היא נבנית.'),
-        keep('plot', h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, 'פירוט: מה יש בתוך המגרש'), h('small', {}, `${PL.filter(l => s.layers[l.id] !== false).length}/${PL.length}`)),
-          ...PL.map(l => row(l, stepTag(l)))), false));
+    // the surroundings: on = the main sets; the detailed neighbour displays (04 envelopes, lines) stay for their own switches
+    const ENV_ON = ['neighborLots', 'neighborFences', 'neighborSheet04', 'neighborParking', 'neighborEntrances', 'neighborTrees', 'frontStreet', 'street', 'streetFurniture'];
+    const SUBJ = [['found', 'חפירה, יסודות ומרתף'], ['frame', 'שלד'], ['walls', 'קירות בלוקים'], ['pipes', 'אינסטלציה וביוב'], ['el', 'חשמל'], ['hvac', 'מיזוג'], ['fin', 'גמרים'], ['other', 'אחר'], ['plot', 'מגרש, חומות וגינה'], ['env', 'שכנים ורחוב'], ['marks', 'סימונים לבדיקה'], ['lines', 'קווים ותוויות']];
+    const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'מה מוצג'));
+    for (const [id, label] of SUBJ) {
+      const L = all.filter(l => subject(l) === id).sort((a, b) => (known[a.id] ?? 99) - (known[b.id] ?? 99)); if (!L.length) continue;
+      const D = app.defaults.layers, main = id === 'env' ? L.filter(l => ENV_ON.includes(l.id)) : ['plot', 'lines', 'marks', 'pipes', 'found'].includes(id) ? L.filter(l => D[l.id] !== false) : L;
+      const M = (main.length ? main : L).map(l => l.id), n = L.filter(l => isOn(l.id)).length, full = M.every(isOn);
+      const state = !n ? false : full ? true : null;
+      // off = everything in the subject; on = its usual set
+      const set = (v) => setL(Object.fromEntries((v ? M : L.map(l => l.id)).map(x => [x, v])));
+      box.append(keep('s:' + id, h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, label), n && !full ? h('small', {}, 'חלקי') : '', sw(state, `${label}: הצגה / הסתרה`, set)),
+        id === 'marks' && PR?.list.length ? h('label', { class: 'row lrow' + (s.proposals ? ' on' : '') }, h('span', {}, `שינויים שממתינים לאדריכל (${PR.pending().length})`), h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) })) : '',
+        ...L.map(row)), false));
     }
-    // surroundings and neighbours (outside the plot) – off at every open and never turned on by "show everything" (Avihai 12.12)
-    const E = all.filter(l => env.has(l.id) && l.id !== 'northArrow');
-    let env2 = '';
-    if (E.length) {
-      const has = (ids) => ids.filter(id => E.some(l => l.id === id));
-      const SW = [['שכנים: מפלס הקרקע שלהם והחומות שלהם', ['neighborLots', 'neighborFences']],
-        ['בתי השכנים (גיליון 04)', ['neighborSheet04', 'neighborParking', 'neighborEntrances']],
-        ['עצים ושיחים (חצרות השכנים והרחוב)', ['neighborTrees']],
-        ['רחוב ומדרכות: ריצוף, אבני שפה, תאורה, חניות', ['frontStreet', 'street', 'streetFurniture']],
-        ['קווים ותוויות: גבולות, קווי בניין, מספרי מגרשים, קווי גובה', ['neighborLotLines', 'neighborBuildingLines', 'neighborLabels', 'contextParcels', 'contours', 'streetHeightOutline', 'frontStreetProfile', 'itmGrid']]]
-        .map(([t, ids]) => [t, has(ids)]).filter(([, ids]) => ids.length);
-      const allOn = (ids) => ids.length && ids.every(id => s.layers[id] === true), someOn = (ids) => ids.some(id => s.layers[id] === true);
-      const sw = ([label, ids]) => h('label', { class: 'row lrow cc-envsw' + (allOn(ids) ? ' on' : '') }, h('input', { type: 'checkbox', checked: allOn(ids),
-        onchange: (e) => setL(Object.fromEntries(ids.map(id => [id, e.target.checked]))) }), h('span', {}, label), someOn(ids) && !allOn(ids) ? h('small', {}, 'חלקי') : '');
-      const swIds = SW.flatMap(([, ids]) => ids), anyOn = E.some(l => s.layers[l.id] === true);
-      env2 = h('div', { class: 'cc-sec cc-env' }, h('h4', {}, 'סביבה ושכנים (מחוץ למגרש)'),
-        h('label', { class: 'row lrow cc-envsw cc-master' + (anyOn ? ' on' : '') }, h('input', { type: 'checkbox', checked: anyOn,
-          // off = everything outside the plot (also the other house displays in the list below); on = the five switches here
-          onchange: (e) => setL(Object.fromEntries((e.target.checked ? swIds : E.map(l => l.id)).map(id => [id, e.target.checked]))) }), h('span', {}, anyOn ? 'כל הסביבה (לחיצה מכבה הכול)' : 'כל הסביבה')),
-        ...SW.map(sw),
-        h('div', { class: 'muted' }, 'כבויים בכל פתיחה של המודל, וגם אחרי בחירת תצוגה שמורה. נדלקים רק כשאתה מסמן כאן.'),
-        keep('env-detail', h('details', { class: 'cc-step env' }, h('summary', {}, h('span', {}, 'פירוט שכבות הסביבה'), h('small', {}, `${E.filter(l => s.layers[l.id] === true).length}/${E.length}`)), ...E.map(l => row(l))), false));
+    wrap.append(box);
+
+    // 4. saved views – closed
+    if (P) {
+      const vs = P.list();
+      wrap.append(keep('views', h('details', { class: 'cc-more' }, h('summary', {}, 'תצוגות שמורות'), h('div', { class: 'cc-views' },
+        vs.length ? h('select', { class: 'vsel', title: 'התצוגות ששמרת', onchange: (e) => { if (e.target.value) { P.use(e.target.value); this.refreshPanel(); } } },
+          h('option', { value: '' }, 'בחירת תצוגה…'), vs.map(v => h('option', { value: v.id, selected: v.id === P.current }, v.name))) : '',
+        h('button', { title: 'שמירת מה שמוצג עכשיו בשם', onclick: async () => { const n = await askText('שם לתצוגה', 'התצוגה שלי'); if (n?.trim()) { P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.refreshPanel(); } } }, 'שמירת התצוגה'))), false));
     }
-    // marks for checking (not built): your changes waiting for the architect, sheet contradictions, plumbing findings, plumbing proposal
-    const MK = all.filter(l => MARKS.includes(l.id));
-    const marks = h('div', { class: 'cc-sec' }, h('h4', {}, 'סימונים לבדיקה (לא נבנים)'),
-      PR?.list.length ? h('label', { class: 'row lrow' + (s.proposals ? ' on' : '') }, h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) }),
-        h('span', {}, `השינויים שלך שממתינים לאדריכל, באדום (${PR.pending().length})`)) : '', ...MK.map(l => row(l)));
-    // lines, levels and labels of lot 5187 (drawn, not built)
-    const LN = all.filter(l => LINES.includes(l.id));
-    const lines = LN.length ? keep('lines', h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, 'קווים, גבהים ותוויות של המגרש'), h('small', {}, `${LN.filter(l => s.layers[l.id] !== false).length}/${LN.length}`)), ...LN.map(l => row(l))), false) : '';
-    // the older sewer display duplicates the plumbing layers above – kept, off, in one closed list
-    const OL = all.filter(l => OLD.includes(l.id));
-    const old = OL.length ? keep('old', h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, 'תצוגה קודמת של הביוב (כפולה לצנרת, כבויה)'), h('small', {}, `${OL.filter(l => s.layers[l.id] !== false).length}/${OL.length}`)),
-      ...OL.map(l => { const r = row(l); r.querySelector('span').textContent = l.label.replace(/\s*\(תצוגה קודמת\)$/, ''); return r; })), false) : '';
-    wrap.append(box, plot, env2, marks, lines, old);
     return wrap;
   }
 
@@ -606,7 +559,7 @@ export class UI {
   // view modes (Avihai 13.12.2026: "קומות, תקרה, שקיפות... אתה הופך את זה למצבים"): how you look at the house – which floors, the
   // ceiling over the top floor shown, transparency. A mode switches no layer on or off (the old per-floor "רצפה" / "תקרה" ticks
   // duplicated the structure layers, and the "מגרש וסביבה" tick hid the garden together with the neighbours – both are gone)
-  viewModes() {
+  viewModes(keep) {
     const { app } = this; const s = app.store.get();
     const B = app.data.tags.floors.filter(f => f.level != null).sort((a, b) => a.level - b.level);   // the house floors, bottom up
     const ids = B.map(f => f.id), site = app.data.tags.floors.filter(f => f.level == null).map(f => f.id);
@@ -620,10 +573,10 @@ export class UI {
       const top = [...ids].reverse().find(id => visible(id));
       app.store.set({ floors: Object.fromEntries(Object.entries(app.store.get().floors).map(([k, f]) => [k, { ...f, visible: visible(k), slab: true, ceiling: !(cut && k === top) }])) }, { label: 'floorMode' });
     };
-    const short = (f) => f.id === 'ground' ? 'קומת הקרקע' : f.label;
-    const upBtn = (f, i) => h('button', { class: upTo === f.id ? 'on' : '', onclick: () => setFloors(k => site.includes(k) || (ids.indexOf(k) >= 0 && ids.indexOf(k) <= i)) },
-      i === ids.length - 1 ? 'כל הקומות' : `עד ${short(f)}`);
-    const onlyBtn = (f) => h('button', { class: only === f.id ? 'on' : '', onclick: () => setFloors(k => k === f.id) }, short(f));
+    // one row: the whole house, or a floor. "עם מה שמתחת" = the floors below it and the plot stay
+    const cur = upTo === ids.at(-1) ? null : upTo || only, below = !only;
+    const pick = (id, withBelow) => id == null ? setFloors(() => true) : withBelow ? setFloors(k => site.includes(k) || (ids.indexOf(k) >= 0 && ids.indexOf(k) <= ids.indexOf(id))) : setFloors(k => k === id);
+    const FS = { unit: 'מרתף' };
     const op = (id) => s.floors[id]?.opacity ?? 1;
     const pct = (v) => `${Math.round(v * 100)}%`;
     const slider = (label, val, onv) => h('label', { class: 'row vm-op' }, h('span', {}, label),
@@ -634,17 +587,18 @@ export class UI {
     // the plot's own parts that have their own transparency: the soil and the gardens (data/config/tags.json floors[site].parts)
     const parts = app.data.tags.floors.filter(f => f.level == null).flatMap(f => f.parts || []).filter(p => p.opacity !== false && !['neighbors', 'front'].includes(p.id));
     const anyOp = ids.some(id => op(id) < 0.999) || site.some(id => op(id) < 0.999) || Object.values(s.partOpacity || {}).some(v => v < 0.999);
+    const line = (label, on, fn) => h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, label), h('input', { type: 'checkbox', checked: on, onchange: (e) => fn(e.target.checked) }));
+    const skel = !!s.systemFilter;
     return h('div', { class: 'vm' },
-      h('div', { class: 'vm-row' }, h('b', {}, 'קומות מלמטה'), h('div', { class: 'seg small' }, B.map(upBtn))),
-      h('div', { class: 'vm-row' }, h('b', {}, 'רק קומה אחת'), h('div', { class: 'seg small' }, B.map(onlyBtn))),
-      !upTo && !only ? h('div', { class: 'muted' }, 'עכשיו מוצגות: ' + (shown.map(id => B.find(f => f.id === id).label).join(', ') || 'אף קומה') + (siteOn ? ' והמגרש' : '') + '. "כל הקומות" מחזיר הכול.') : '',
-      only ? h('div', { class: 'muted' }, 'במצב "רק קומה אחת" גם המגרש והסביבה מוסתרים.') : '',
-      h('label', { class: 'row lrow' + (topCut ? ' on' : '') }, h('input', { type: 'checkbox', checked: topCut, onchange: (e) => setFloors(vis, e.target.checked) }),
-        h('span', {}, 'בלי התקרה שמעל הקומה העליונה שמוצגת (מבט פנימה מלמעלה)')),
-      h('div', { class: 'vm-row' }, h('b', {}, 'שקיפות'), anyOp ? h('button', { class: 'small', onclick: () => app.store.set({ floors: Object.fromEntries(Object.entries(app.store.get().floors).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {} }, { label: 'opacityReset' }) }, 'הכול אטום') : ''),
-      ...B.map(f => slider(f.label, op(f.id), floorOp(f.id))),
-      ...parts.map(p => slider(p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''), s.partOpacity?.[p.id] ?? 1, partOp(p.id))),
-      h('div', { class: 'muted' }, 'השקיפות חוזרת לאטום בכל פתיחה של המודל.'));
+      h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && shown.length === ids.length ? 'on' : '', onclick: () => pick(null) }, 'הכול'),
+        ...B.map(f => h('button', { class: cur === f.id ? 'on' : '', onclick: () => pick(f.id, below) }, FS[f.id] || f.label))),
+      cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
+      line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
+      line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems } : { systemFilter: null, stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
+      keep('opacity', h('details', { class: 'cc-more' }, h('summary', {}, 'שקיפות'),
+        ...B.map(f => slider(FS[f.id] || f.label, op(f.id), floorOp(f.id))),
+        ...parts.map(p => slider(p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''), s.partOpacity?.[p.id] ?? 1, partOp(p.id))),
+        anyOp ? h('button', { class: 'small', onclick: () => app.store.set({ floors: Object.fromEntries(Object.entries(app.store.get().floors).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {} }, { label: 'opacityReset' }) }, 'הכול אטום') : ''), anyOp));
   }
 
   panel_sun() {
@@ -686,43 +640,22 @@ export class UI {
         h('button', { class: sec.vAxis === 'E' ? 'on' : '', onclick: () => app.store.set({ section: { ...sec, vAxis: 'E' } }, { label: 'section' }) }, 'חתך צפון–דרום'),
         h('button', { class: sec.vAxis === 'N' ? 'on' : '', onclick: () => app.store.set({ section: { ...sec, vAxis: 'N' } }, { label: 'section' }) }, 'חתך מזרח–מערב'),
         h('button', { onclick: () => app.store.set({ section: { ...sec, vFlip: !sec.vFlip } }, { label: 'section' }) }, '⇄ הפוך צד')),
-      h('label', { class: 'col' }, `מיקום: ${sec.vAxis === 'E' ? 'E' : 'N'} ${((sec.vAxis === 'E' ? app.coords.E0 : app.coords.N0) + sec.vPos).toFixed(2)}`,
+      h('label', { class: 'col' }, `מיקום: ${sec.vPos.toFixed(2)} מ' ממרכז המגרש`,
         h('input', { type: 'range', min: -40, max: 40, step: 0.05, value: sec.vPos, oninput: (e) => set({ vPos: +e.target.value }, 'secV') })));
   }
 
   panel_tools() {
-    const { app } = this; const m = app.tools.measure; const n = m.axisNames();
-    const on = app.activeTool === 'measure';
-    const kind = (k) => (({ vertex: '■', mid: '▲', edge: '◆', face: '●', box: '📦' })[k.split('+')[0]] || '') + (k.includes('ortho') ? '⊾' : k.includes('track') ? '∥' : '');
+    const { app } = this; const m = app.tools.measure;
+    const val = (it) => it.what === 'אלכסון' ? it.d3 : Math.max(Math.abs(it.dx), Math.abs(it.dy), Math.abs(it.dz));
     return h('div', { class: 'measure-panel' },
-      h('p', { class: 'muted' }, 'לוחצים על שתי נקודות. הסמן נצמד לפינה ■, לאמצע ▲ או לקצה ◆ (אחרת ● משטח); ליד הסמן מוצגים E / N / H, ואחרי הנקודה הראשונה – הפירוק לצירים. בצירי "אלמנט" הכיוון נלקח מהאלמנט שנלחץ ראשון – קיר בכל זווית נמדד לאורכו, והמידה מקבלת שם: ',
-        h('b', { class: 'ax-x' }, n.x), ' · ', h('b', { class: 'ax-y' }, n.y), ' · ', h('b', { class: 'ax-z' }, n.z), '. 📦 (או Shift+לחיצה) – אורך × רוחב × גובה של אלמנט. אורתו (F8) – נעילה לציר. Esc – ביטול נקודה.'),
-      h('div', { class: 'btns' },
-        h('button', { class: on ? 'on' : 'primary', onclick: () => app.setTool(on ? 'inspect' : 'measure') }, on ? '✓ מודד – לחץ לסיום' : '📏 התחל מדידה'),
-        h('button', { class: m.opts.snap ? 'on' : '', onclick: () => m.setOpt('snap', !m.opts.snap) }, '🧲 הצמדה'),
-        h('button', { class: m.opts.ortho ? 'on' : '', onclick: () => m.setOpt('ortho', !m.opts.ortho) }, '⊾ אורתו'),
-        h('button', { class: m.opts.track ? 'on' : '', onclick: () => m.setOpt('track', !m.opts.track) }, '∥ מעקב'),
-        h('button', { class: m.boxMode ? 'on' : '', onclick: () => { m.boxMode = !m.boxMode; if (!on) app.setTool('measure'); else { this.syncMeasureBar(); this.refreshPanel('tools'); } } }, '📦 מידות אלמנט')),
-      h('div', { class: 'btns' }, h('span', { class: 'muted' }, 'צירים:'),
-        h('div', { class: 'seg small' },
-          h('button', { class: m.opts.axes === 'element' ? 'on' : '', onclick: () => { m.setOpt('axes', 'element'); m.redraw(); } }, 'אלמנט'),
-          h('button', { class: m.opts.axes === 'house' ? 'on' : '', onclick: () => { m.setOpt('axes', 'house'); m.redraw(); } }, 'צירי בית'),
-          h('button', { class: m.opts.axes === 'itm' ? 'on' : '', onclick: () => { m.setOpt('axes', 'itm'); m.redraw(); } }, 'רשת ITM'))),
+      m.items.length ? '' : h('p', { class: 'muted' }, 'מתחילים מ"מדידה" בסרגל הכלים.'),
       h('p', { class: 'muted' }, m.axesText()),
-      m.items.length ? h('table', { class: 'mtable' },
-        h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'מידה'), h('th', {}, 'ישיר'), h('th', { class: 'ax-x' }, n.x), h('th', { class: 'ax-y' }, n.y), h('th', { class: 'ax-z' }, n.z), h('th', {}, ''))),
-        h('tbody', {}, m.items.map((it, i) => h('tr', {},
-          h('td', { title: `מ: ${kind(it.ka)}  עד: ${kind(it.kb)}` }, `${i + 1}`, h('small', {}, ` ${kind(it.ka)}${kind(it.kb)}`)),
-          h('td', { title: it.box ? it.name : '' }, it.box ? '📦 תיבה' : it.what || 'ישיר'),
-          h('td', { title: `אופקי ${it.dh.toFixed(3)}` }, it.box ? '' : h('b', {}, it.d3.toFixed(3))),
-          ...(it.box ? [h('td', {}, h('b', {}, it.box.l.toFixed(3))), h('td', {}, h('b', {}, it.box.w.toFixed(3))), h('td', {}, h('b', {}, it.box.h.toFixed(3)))]
-            : [h('td', {}, Math.abs(it.dx).toFixed(3)), h('td', {}, Math.abs(it.dy).toFixed(3)), h('td', {}, m.sgn(it.dz))]),
-          h('td', { class: 'acts' }, h('button', { class: 'small', title: 'הצג במודל', onclick: () => m.focus(i) }, '👁'), h('button', { class: 'small x', title: 'מחק', onclick: () => m.remove(i) }, '✕'))))))
+      h('h4', {}, 'מדידות'),
+      m.items.length ? h('table', { class: 'mtable' }, h('tbody', {}, m.items.map((it, i) => h('tr', {}, h('td', {}, String(i + 1)), h('td', {}, it.box ? it.name : it.what),
+        h('td', {}, h('b', {}, it.box ? [it.box.l, it.box.w, it.box.h].map(v => v.toFixed(3)).join(' × ') : val(it).toFixed(3))),
+        h('td', { class: 'acts' }, h('button', { class: 'small', onclick: () => m.focus(i) }, 'הצג'), h('button', { class: 'small x', title: 'מחיקה', onclick: () => m.remove(i) }, '✕'))))))
         : h('p', { class: 'muted' }, 'אין מדידות.'),
-      h('div', { class: 'btns' },
-        h('button', { disabled: !m.items.length, onclick: () => this.copy(m.toText(), 'המדידות הועתקו') }, '📋 העתק מדידות'),
-        h('button', { disabled: !m.items.length, onclick: () => m.clearAll() }, '🗑 נקה הכול'),
-        h('button', { class: app.activeTool === 'inspect' ? 'on' : '', onclick: () => app.setTool('inspect') }, '⌖ מידות רכיב')));
+      m.items.length ? h('div', { class: 'btns' }, h('button', { onclick: () => this.copy(m.toText(), 'המדידות הועתקו') }, 'העתקה'), h('button', { onclick: () => m.clearAll() }, 'ניקוי')) : '');
   }
 
   // navigation (13.12.2026, one place for each button): the overview / top / plan view, walking and the minimap are the toolbar
@@ -779,7 +712,11 @@ export class UI {
           h('ul', { class: 'appr' }, ...(c.approvals || []).map(a => h('li', {}, `${a.who}${a.what ? ' – ' + a.what : ''}${a.status === 'pending' ? '' : ' ✔'}`))),
           c.link ? h('div', {}, h('a', { href: c.link.url, target: '_blank', rel: 'noopener' }, c.link.label)) : null));
     };
-    box.append(...P.list.map(row));
+    const isDone = (c) => c.kind === 'applied' || ['approved', 'rejected'].includes(P.status(c.id));
+    const closed = P.list.filter(isDone), o = this.ccOpen ||= new Map();
+    box.append(...P.list.filter(c => !isDone(c)).map(row));
+    if (closed.length) { const d = h('details', { class: 'cc-step done-box' }, h('summary', {}, h('span', {}, 'הוחלט'), h('small', {}, String(closed.length))), closed.map(row));
+      d.open = !!o.get('done:prop'); d.addEventListener('toggle', () => o.set('done:prop', d.open)); box.append(d); }
     const qs = (app.data.ownerChanges?.changes || []).filter(c => c.kind === 'query');
     if (qs.length) box.append(h('h4', {}, 'לבירור (לא בשכבת ההצעות)'), ...qs.map(c => h('div', { class: 'oc query' },
       h('a', { href: '#', class: 'ptitle', onclick: (e) => { e.preventDefault(); P.go(c); } }, `${c.id} · ${c.title}`), h('details', {}, h('summary', {}, 'הערה'), h('div', {}, c.description)))));
@@ -796,13 +733,22 @@ export class UI {
         h('button', { onclick: () => this.copy(app.tools.notes.toText(), 'כל ההערות הועתקו') }, '📋 העתק את כל ההערות')),
       this.proposalsBox(),
       h('h4', {}, 'הערות ותיקונים'),
-      s.notes.length ? h('ol', { class: 'notes' }, s.notes.map((n, i) => h('li', { class: n.done ? 'done' : '' },
+      s.notes.length ? this.foldDone('notes', s.notes, (n, i) => h('li', { class: n.done ? 'done' : '' },
         h('div', {}, n.text), h('small', {}, `${n.component || '—'} · ${app.coords.fmtH(n.H)}`),
         h('div', { class: 'btns' },
           h('button', { class: 'small', onclick: () => app.flyToPoint(n) }, 'הצג'),
           h('button', { class: 'small', onclick: () => app.store.set({ notes: s.notes.map((x, j) => j === i ? { ...x, done: !x.done } : x) }, { label: 'note' }) }, n.done ? 'פתח מחדש' : 'סמן כבוצע'),
           h('button', { class: 'small', onclick: async () => { const t = await askText('עריכת הערה:', n.text); if (t != null) app.store.set({ notes: s.notes.map((x, j) => j === i ? { ...x, text: t } : x) }, { label: 'note' }); } }, 'ערוך'),
-          h('button', { class: 'small x', onclick: () => app.store.set({ notes: s.notes.filter((_, j) => j !== i) }, { label: 'note' }) }, 'מחק'))))) : h('p', { class: 'muted' }, 'אין הערות עדיין.'));
+          h('button', { class: 'small x', onclick: () => app.store.set({ notes: s.notes.filter((_, j) => j !== i) }, { label: 'note' }) }, 'מחק')))) : h('p', { class: 'muted' }, 'אין הערות עדיין.'));
+  }
+
+  // a numbered list: what is open first; what is done sits in one closed line below it (kept, not deleted)
+  foldDone(key, items, li) {
+    const all = items.map((n, i) => { const e = li(n, i); e.value = i + 1; return [n, e]; }), open = all.filter(([n]) => !n.done), done = all.filter(([n]) => n.done);
+    const o = this.ccOpen ||= new Map();
+    const d = done.length ? h('details', { class: 'cc-step done-box' }, h('summary', {}, h('span', {}, 'טופלו'), h('small', {}, String(done.length))), h('ol', { class: `notes ${key}` }, done.map(x => x[1]))) : '';
+    if (d) { d.open = !!o.get('done:' + key); d.addEventListener('toggle', () => o.set('done:' + key, d.open)); }
+    return h('div', {}, open.length ? h('ol', { class: `notes ${key}` }, open.map(x => x[1])) : h('p', { class: 'muted' }, 'אין פריטים פתוחים.'), d);
   }
 
   panel_fixes() {
@@ -824,7 +770,7 @@ export class UI {
         ...[['all', 'הכול'], ['open', 'רק פתוחים'], ['off', 'כבוי']].map(([k, l]) => h('button', { class: 'small' + ((app.store.get().fixPins || 'open') === k ? ' on' : ''),
           onclick: () => { app.store.set({ fixPins: k }, { label: 'fix pins' }); this.refreshPanel('fixes'); } }, l))),
       h('h4', {}, `תיקונים (${list.filter(x => x.state !== 'done').length} פתוחים מתוך ${list.length})`),
-      list.length ? h('ol', { class: 'notes fixes' }, list.map((n, i) => h('li', { class: n.state === 'done' ? 'done' : '' },
+      list.length ? this.foldDone('fixes', list.map(n => ({ ...n, done: n.state === 'done' })), (n, i) => h('li', { class: n.state === 'done' ? 'done' : '' },
         h('div', {}, h('b', {}, `ק${i + 1} · ${A[n.action] || n.action || ''} · ${n.elementId || ''}`), ' ', n.text),
         h('small', {}, `${n.elementName} · ${app.coords.fmtH(n.H)} · שלב: ${n.step || '—'}`),
         n.reply ? h('div', { class: 'fix-reply' }, `קלוד: ${n.reply}`) : null,
@@ -832,7 +778,7 @@ export class UI {
           h('button', { class: 'small', onclick: () => app.flyToPoint(n) }, 'הצג'),
           h('button', { class: 'small', onclick: () => T.patch(n.id, { state: n.state === 'done' ? 'open' : 'done' }) }, n.state === 'done' ? 'פתח מחדש' : 'סמן כתוקן'),
           h('button', { class: 'small', onclick: async () => { const t = await askText('עריכת התיקון:', n.text); if (t != null && t.trim()) T.patch(n.id, { text: t.trim() }); } }, 'ערוך'),
-          h('button', { class: 'small x', onclick: async () => { if (await askConfirm('למחוק את התיקון?', { ok: 'מחק', danger: true })) T.remove(n.id); } }, 'מחק'))))) : h('p', { class: 'muted' }, 'אין תיקונים עדיין.'));
+          h('button', { class: 'small x', onclick: async () => { if (await askConfirm('למחוק את התיקון?', { ok: 'מחק', danger: true })) T.remove(n.id); } }, 'מחק')))) : h('p', { class: 'muted' }, 'אין תיקונים עדיין.'));
   }
 
   panel_quantities() {
@@ -1022,7 +968,7 @@ export class UI {
     bar.querySelector('.stg-head .btns').prepend(this.cutBtn);
     // the bottom bar is gone (Avihai 12.12.2026): its timeline and cut move into the control center, the "רק שלד / הכול" buttons are there as views
     bar.querySelector('.stg-head .btns')?.querySelectorAll('button:not(.cut-btn)').forEach(b => b.remove());
-    this.stageBox = h('div', { class: 'cc-stage' + (this.tab === 'control' ? '' : ' hidden') }, h('h4', {}, 'ציר הבנייה וחתך'), ...bar.childNodes);
+    this.stageBox = h('div', { class: 'cc-stage' + (this.tab === 'control' ? '' : ' hidden') }, h('h4', {}, 'ציר הבנייה'), ...bar.childNodes);
     this.body.before(this.stageBox);
     document.body.classList.add('cc-on');
     this.syncStageBar();
@@ -1047,7 +993,7 @@ export class UI {
       if (sec.hOn) { app.store.set({ section: { ...sec, hOn: false } }, { label: 'wallCut' }); return; }
       const f = (ST.floorAt(sec.hLevel) || ST.wallFloors().find(x => x.id === 'ground'))?.id;
       const fl = ST.wallFloors().find(x => x.id === f); if (fl) setCut(f, fl.top - fl.level);
-    } }, '✂ גובה קיר');
+    } }, 'חתך');
     const legend = h('span', { class: 'cut-legend' }, ST.legend().map(c => h('span', { title: c.label }, h('i', { style: c.style }), h('small', {}, c.label))));
     // six fixed states (Avihai 13.11.2026): 10 / 40 / 120 cm, lintel band, dropped ceiling, full height
     const goPreset = (p) => {
@@ -1116,11 +1062,16 @@ export class UI {
       return `קומה: ${f} · מערכת: ${sy} · שלב: ${sg}`;
     };
     el.replaceChildren(
-      h('button', { class: 'x close', onclick: () => el.classList.add('hidden') }, '✕'),
-      h('h3', {}, info.title), h('div', { class: 'tags' }, tagNames(info.tags)),
-      h('table', { class: 'kv' }, info.rows.map(([k, v]) => tr(k, v))),
-      info.note ? h('div', { class: 'warn' }, '⚠ ', info.note) : '',
-      info.source ? h('div', { class: 'src' }, 'מקור: ', info.source) : '',
+      h('button', { class: 'x close', onclick: () => el.classList.add('hidden') }, ic('close')),
+      h('h3', {}, info.title),
+      info.size ? h('div', { class: 'size' }, ...[['אורך', 0], ['רוחב', 1], ['גובה', 2]].map(([k, i]) => h('div', {}, h('b', {}, info.size[i].toFixed(2)), h('small', {}, k)))) : '',
+      info.place ? h('div', { class: 'place', dir: 'ltr' }, info.place) : '',
+      info.note || info.provisional ? h('div', { class: 'warn' }, info.provisional ? 'ערך זמני' : 'יש הערה בפרטים') : '',
+      (() => { const d = h('details', { class: 'more' }, h('summary', {}, 'פרטים'),
+        info.note ? h('div', { class: 'warn' }, info.note) : '',
+        h('table', { class: 'kv' }, info.rows.map(([k, v]) => tr(k, v))), h('div', { class: 'tags' }, tagNames(info.tags)),
+        info.source ? h('div', { class: 'src' }, 'מקור: ', info.source) : '');
+        d.open = !!this.infoOpen; d.addEventListener('toggle', () => { this.infoOpen = d.open; }); return d; })(),
       info.extra || '');
     el.classList.remove('hidden');
   }
@@ -1154,7 +1105,7 @@ export class UI {
     const dlg = h('div', { class: 'modal' }, h('div', { class: 'dlg' },
       h('h3', {}, 'תיקון לקלוד'),
       h('table', { class: 'kv' }, tr('אלמנט', `${ctx.elementName}${ctx.elementId ? ` (${ctx.elementId})` : ''}`), tr('שכבה / קומה', `${ctx.layer} · ${ctx.floor}`),
-        tr('נקודה', `E ${ctx.E.toFixed(2)} N ${ctx.N.toFixed(2)} · ${app.coords.fmtH(ctx.H)}`), tr('שלב בנייה במסך', ctx.step || '—')),
+        tr('נקודה', app.frame.text(app.coords.toLocal(ctx.E, ctx.N, ctx.H))), tr('שלב בנייה במסך', ctx.step || '—')),
       chips, ta,
       h('div', { class: 'btns' }, h('button', { class: 'primary', onclick: () => { onSave(ta.value, action); close(); } }, 'שמור תיקון'), h('button', { onclick: close }, 'ביטול'))));
     document.body.append(dlg); ta.focus();
@@ -1162,15 +1113,13 @@ export class UI {
   openNoteEditor(ctx, onSave) {
     const ta = h('textarea', { rows: 4, placeholder: 'כתוב הערה / תיקון…' });
     const dlg = h('div', { class: 'modal' }, h('div', { class: 'dlg' },
-      h('h3', {}, 'הערה חדשה'), h('small', {}, `${ctx.component || 'רכיב'} · E ${ctx.E.toFixed(2)} N ${ctx.N.toFixed(2)} · ${this.app.coords.fmtH(ctx.H)}`), ta,
+      h('h3', {}, 'הערה חדשה'), h('small', {}, `${ctx.component || 'רכיב'} · ${this.app.frame.text(this.app.coords.toLocal(ctx.E, ctx.N, ctx.H))}`), ta,
       h('div', { class: 'btns' }, h('button', { class: 'primary', onclick: () => { onSave(ta.value); dlg.remove(); } }, 'שמור'), h('button', { onclick: () => dlg.remove() }, 'ביטול'))));
     document.body.append(dlg); ta.focus();
   }
-  status(text) { this.$('status').textContent = text; }
+  // position line: the element under the pointer + its place in the house axes
+  status(name, place = '') { const e = this.$('status'); e.replaceChildren(h('span', {}, name), place ? h('bdi', { dir: 'ltr' }, place) : ''); e.classList.toggle('hidden', !name && !place); }
 }
 
 function tr(k, v) { return h('tr', {}, h('th', {}, k), h('td', {}, v)); }
-function download(name, text) {
-  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'application/json' })), download: name }); a.click();
-}
 export { h };

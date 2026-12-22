@@ -274,6 +274,7 @@
   "bedProud_m": 0.006
  },
  "measure": {
+  "ucsIcon": { "length_m": 2.0, "head_m": 0.35 },
   "_doc": "js/tools/measure.js + js/tools/snap.js: snap radius on screen (mouse / touch), edge angle that counts as a real edge (not a triangle diagonal), spatial grid cell for the edge search, the largest mesh that gets full edge snapping (bigger – triangle corners only), colors of the direct line and of the house axes X/Y/Z, marker / dot sizes. Display constants, not model dimensions. The house axes are not set here: they are derived at runtime from the ground floor walls (data/structure/floor-ground.json walls[].footprintITM). markerOffsetPx(_touch): the snap label / position HUD sits this far right-up of the pointer (px) so it does not hide the point; trackDeg: a free point within this angle of an axis locks onto it; axisShare: a line with this share of its length on one axis is named after it (length / width / height). Dots: radius = min(dotRadius_m, dotPx pixels at the point, dotShare × the measured length).",
   "snapPx_mouse": 14,
   "snapPx_touch": 30,
@@ -285,9 +286,9 @@
   "dotRadius_m": 0.03,
   "colors": {
    "direct": "#00e5ff",
-   "x": "#ff5252",
-   "y": "#69f0ae",
-   "z": "#448aff",
+   "x": "#d93025",
+   "y": "#1f9d55",
+   "z": "#2f6fde",
    "preview": "#ffd740",
    "horizontal": "#b0bec5"
   },

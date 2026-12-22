@@ -20,8 +20,8 @@
   <main id="viewport">
     <div id="toolbar"></div>
     <canvas id="minimap" title="מפה קטנה – לחיצה לקפיצה"></canvas>
-    <button id="minimapClose" title="סגירת המפה הקטנה (פתיחה מחדש: 🗺 בסרגל הכלים)">✕</button>
-    <div id="compass" title="צפון">▲<span>צ</span></div>
+    <button id="minimapClose" title="סגירת המפה הקטנה (פתיחה מחדש: מבט, מפה)">✕</button>
+    <div id="compass" title="צפון"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 15-5-3.5L7 18z"/></svg><span>צ</span></div>
     <div id="info" class="hidden"></div>
     <div id="hint" class="hidden"></div>
     <div id="joy"><i></i></div>
@@ -29,7 +29,7 @@
   </main>
   <aside id="panel"></aside>
   <footer id="stagebar"></footer>
-  <div id="status">רחף מעל המודל כדי לראות קואורדינטות ITM וגובה</div>
+  <div id="status" class="hidden"></div>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 20,
- "date": "13.12.2026",
- "time": "09:26",
- "note": "model 20: ניקוי כפתורי ניווט ותצוגה",
+ "model": 21,
+ "date": "22.12.2026",
+ "time": "15:27",
+ "note": "מסגרת חדשה: ממשק בהיר עם חלונות צפים, מרכז בקרה מקוצר עם מתג אחד לכל נושא, צירי בית X / Y / Z ומדידה ישרה",
  "history": [
+  {
+   "model": 21,
+   "date": "22.12.2026",
+   "time": "15:27",
+   "note": "מסגרת חדשה: ממשק בהיר עם חלונות צפים, מרכז בקרה מקוצר עם מתג אחד לכל נושא, צירי בית X / Y / Z ומדידה ישרה"
+  },
   {
    "model": 20,
    "date": "13.12.2026",

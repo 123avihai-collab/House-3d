@@ -1,0 +1,8 @@
+# Python packages for `npm test` and the extraction tools (tools/): pip install -r requirements.txt
+ezdxf
+numpy
+openpyxl
+Pillow
+pymupdf
+scipy
+shapely

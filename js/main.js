@@ -41,6 +41,7 @@ import { LabelManager } from './core/labels.js';
 import { Proposals } from './tools/proposals.js';
 import { Navigation, Minimap } from './tools/navigation.js';
 import { UI } from './ui/ui.js';
+import { HouseFrame } from './core/houseFrame.js';
 
 window.__errors = [];
 window.addEventListener('error', e => window.__errors.push(String(e.message)));
@@ -99,7 +100,7 @@ async function main() {
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: false, proposalShow: {},
-    quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true },
+    quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },
   };
   const store = new StateStore(defaults);
   // a step index from a saved state / link / import that does not exist (the sequence changed) must not break the app
@@ -120,6 +121,7 @@ async function main() {
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();
   registry.compactor = (fresh) => { compactRegistry(registry, viewer.scene, fresh); viewer.invalidate(); };   // layers built later (registry.defer) – compacted the same way
+  app.frame = new HouseFrame(app);   // X / Y / Z of the house (origin: data/site/house-axes.json)
   app.tools.section = new SectionTool(app);   // before the UI: the stage bar's "גובה קיר" row reads its floors / fill colours
   app.ui = new UI(app);
   app.nav = new Navigation(app);
@@ -238,8 +240,7 @@ async function main() {
   const hover = (e) => { const now = performance.now(); if (now - hoverT < 50) return; hoverT = now; const hit = pick(e); if (hit) showReadout(hit);
     if (app.activeTool === 'measure' && !down) app.tools.measure.handleHover(hit, e); };   // snap marker + live line (not while orbiting)
   const showReadout = (hit) => {
-    const P = coords.fromLocal(hit.point);
-    app.ui.status(`${coords.fmtEN(P.E, P.N)} · H ${coords.fmtH(P.H)} · ${hit.object.userData.component?.meta?.name || ''}`);
+    app.ui.status(hit.object.userData.component?.meta?.name || '', app.frame.text(hit.point));
   };
 
   // touch joystick for walk mode
@@ -280,7 +281,7 @@ main().catch(err => {
 function glHelp(el, why) {
   el.replaceChildren();
   const b = document.createElement('button'); b.textContent = '↻ נסה שוב'; b.onclick = () => location.reload();
-  b.style.cssText = 'margin-top:12px;padding:8px 18px;font-size:16px;border-radius:8px;border:0;background:#ff7a45;color:#fff';
+  b.style.cssText = 'margin-top:12px;padding:8px 18px;font-size:16px;border-radius:8px;border:0;background:#2f6fde;color:#fff';
   const p = document.createElement('div'); p.style.cssText = 'direction:rtl;text-align:center;line-height:1.6;max-width:520px';
   p.innerHTML = `<b>${why}</b><br>אחרי קריסה של כרטיס הגרפיקה Chrome חוסם את הגרפיקה לאתר עד שהדפדפן נסגר לגמרי – רענון לא מספיק.<br>` +
     '<b>באנדרואיד:</b> הגדרות ← אפליקציות ← Chrome ← <b>עצירה בכפייה</b> (או החלקת Chrome מרשימת האפליקציות הפתוחות), ואז לפתוח מחדש. ' +

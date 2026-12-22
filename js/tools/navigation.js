@@ -86,7 +86,7 @@ export class Navigation {
       this._planNear = () => { const dd = cam.position.distanceTo(v.controls.target); cam.near = Math.max(0.1, dd - C.planNearMargin_m); cam.far = dd + 2 * C.planNearMargin_m; cam.updateProjectionMatrix(); };
       v.controls.addEventListener('change', this._planNear); this._planNear();
       v.controls.update();
-      this.app.ui.hint('מבט תוכנית: ישר מלמעלה, בלי פרספקטיבה · גלגלת = זום, גרירה ימנית = הזזה · ▣ שוב ליציאה');
+      this.app.ui.hint('מבט תוכנית: ישר מלמעלה, בלי פרספקטיבה · גלגלת = זום, גרירה ימנית = הזזה · "תוכנית" שוב ליציאה');
     } else {
       v.controls.removeEventListener('change', this._planNear);
       cam.near = this.plan.near; cam.far = this.plan.far; this.setFov(this.plan.fov);
@@ -308,7 +308,7 @@ export class Minimap {
   sync() {
     this.bar.querySelectorAll('button').forEach(b => {
       const k = b.dataset.k;
-      if (k === 'mode') { b.textContent = this.mode === 'house' ? '🏠 בית' : '🗺 מגרש'; b.classList.toggle('on', this.mode === 'house'); }
+      if (k === 'mode') { b.textContent = this.mode === 'house' ? 'בית' : 'מגרש'; b.classList.toggle('on', this.mode === 'house'); }
       else if (k?.startsWith('f-')) { b.style.display = this.mode === 'house' ? '' : 'none'; b.classList.toggle('on', k === 'f-' + this.floor); }
       else if (k === 'big') b.classList.toggle('on', this.big);
     });
@@ -360,36 +360,36 @@ export class Minimap {
     const { ctx, app } = this; const dpr = devicePixelRatio || 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, this.size, this.size);
-    ctx.fillStyle = 'rgba(30,34,40,0.82)'; ctx.fillRect(0, 0, this.size, this.size);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, this.size, this.size);
     const path = (r) => r.forEach(([E, N], i) => { const [x, z] = app.coords.xz(E, N); const [px, py] = this.toPx(x, z); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
     const ring = (r, stroke, fill, w = 1, holes = []) => {
       ctx.beginPath(); path(r); ctx.closePath(); for (const h of holes) { path(h); ctx.closePath(); }
       if (fill) { ctx.fillStyle = fill; ctx.fill('evenodd'); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); }
     };
     if (this.mode === 'site') {
-      for (const p of app.data.parcels.parcels) ring(p.ring, 'rgba(255,183,77,0.55)', p.use === 'public' ? 'rgba(120,130,140,0.35)' : null);
-      ring(app.data.plot.ring, '#ff3d00', 'rgba(255,61,0,0.25)', 2);
+      for (const p of app.data.parcels.parcels) ring(p.ring, '#c3ccd6', p.use === 'public' ? 'rgba(120,130,140,0.35)' : null);
+      ring(app.data.plot.ring, '#2f6fde', 'rgba(47,111,222,0.18)', 2);
     } else {
       const f = this.curFloor(); const k = this.size / this.view().ext;
-      ring(app.data.plot.ring, 'rgba(255,61,0,0.8)', null, 1.5);
-      for (const s of f.slabs) ring(s.ring, 'rgba(180,190,200,0.35)', 'rgba(200,205,210,0.16)', 1, s.holes);
+      ring(app.data.plot.ring, '#9db4d6', null, 1.5);
+      for (const s of f.slabs) ring(s.ring, '#d5dbe2', '#eef1f5', 1, s.holes);
       // block walls: a band along the axis, minus the door gaps (openings that reach the floor)
       ctx.lineCap = 'butt';
       for (const b of f.blocks) {
         const [A, B] = b.axisITM; const L = Math.hypot(B[0] - A[0], B[1] - A[1]); if (!L) continue;
         const doors = (b.openings || []).filter(o => o.z0 <= b.bottomRel + 0.15).map(o => [o.s0, o.s1]).sort((p, q) => p[0] - q[0]);
         const runs = []; let s0 = 0; for (const [a, c] of doors) { if (a > s0) runs.push([s0, a]); s0 = Math.max(s0, c); } if (s0 < L) runs.push([s0, L]);
-        ctx.strokeStyle = '#d7ccc8'; ctx.lineWidth = Math.max(1.5, b.thickness_m * k);
+        ctx.strokeStyle = '#8b97a5'; ctx.lineWidth = Math.max(1.5, b.thickness_m * k);
         for (const [a, c] of runs) {
           const P = (t) => this.toPx(...app.coords.xz(A[0] + (B[0] - A[0]) * t / L, A[1] + (B[1] - A[1]) * t / L));
           const [x0, y0] = P(a), [x1, y1] = P(c); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         }
       }
-      for (const w of f.walls) ring(w.ring, null, '#eceff1', 1, w.holes);
-      for (const c of f.cols) ring(c.ring, null, '#ffffff', 1);
-      ctx.fillStyle = '#ffd740'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
+      for (const w of f.walls) ring(w.ring, null, '#3a4654', 1, w.holes);
+      for (const c of f.cols) ring(c.ring, null, '#1b2430', 1);
+      ctx.fillStyle = '#5f6b79'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
       ctx.fillText(f.label + (this.floor === 'auto' ? ' · אוטו' : ''), this.size - 6, this.size - 6); ctx.textAlign = 'left';
-      if (this.hover) { const [hx, hy] = this.hover; ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, 6, 0, Math.PI * 2); ctx.stroke(); }
+      if (this.hover) { const [hx, hy] = this.hover; ctx.strokeStyle = '#2f6fde'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, 6, 0, Math.PI * 2); ctx.stroke(); }
     }
     // camera / walker
     const cam = app.viewer.camera; const [px, py] = this.toPx(cam.position.x, cam.position.z);
@@ -397,12 +397,12 @@ export class Minimap {
     const a = Math.atan2(dir.x, dir.z) - this.view().rot;
     if (px > -10 && py > -10 && px < this.size + 10 && py < this.size + 10) {
       ctx.save(); ctx.translate(px, py); ctx.rotate(-a);
-      ctx.fillStyle = app.nav?.walking ? '#76ff03' : '#00e5ff'; ctx.beginPath(); ctx.moveTo(0, 9); ctx.lineTo(5, -5); ctx.lineTo(-5, -5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = app.nav?.walking ? '#1f9d55' : '#2f6fde'; ctx.beginPath(); ctx.moveTo(0, 9); ctx.lineTo(5, -5); ctx.lineTo(-5, -5); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
     // north arrow (turned with the plan)
     const r = this.view().rot; ctx.save(); ctx.translate(14, 16); ctx.rotate(r);
     ctx.fillStyle = '#ef5350'; ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(4, 3); ctx.lineTo(-4, 3); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('צ', 0, 12); ctx.restore(); ctx.textAlign = 'left';
+    ctx.fillStyle = '#5f6b79'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('צ', 0, 12); ctx.restore(); ctx.textAlign = 'left';
   }
 }

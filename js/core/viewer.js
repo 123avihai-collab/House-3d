@@ -156,6 +156,8 @@ export class Viewer {
   resize() {
     const w = this.container.clientWidth, h = this.container.clientHeight;
     this.camera.aspect = w / Math.max(h, 1);
+    // the floating panel covers part of the picture (ui.js setPanel): shift the view so the model stays in the middle of the free part
+    const d = this.dock || {}; if (d.right || d.bottom) this.camera.setViewOffset(w, h, (d.right || 0) / 2, (d.bottom || 0) / 2, w, h); else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.composer.setSize(w, h);

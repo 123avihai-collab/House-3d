@@ -368,7 +368,7 @@ export class Minimap {
     };
     if (this.mode === 'site') {
       for (const p of app.data.parcels.parcels) ring(p.ring, '#c3ccd6', p.use === 'public' ? 'rgba(120,130,140,0.35)' : null);
-      ring(app.data.plot.ring, '#2f6fde', 'rgba(47,111,222,0.18)', 2);
+      ring(app.data.plot.ring, '#1d78d6', 'rgba(29,120,214,0.18)', 2);
     } else {
       const f = this.curFloor(); const k = this.size / this.view().ext;
       ring(app.data.plot.ring, '#9db4d6', null, 1.5);
@@ -386,10 +386,10 @@ export class Minimap {
         }
       }
       for (const w of f.walls) ring(w.ring, null, '#3a4654', 1, w.holes);
-      for (const c of f.cols) ring(c.ring, null, '#1b2430', 1);
+      for (const c of f.cols) ring(c.ring, null, '#17456e', 1);
       ctx.fillStyle = '#5f6b79'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'right';
       ctx.fillText(f.label + (this.floor === 'auto' ? ' · אוטו' : ''), this.size - 6, this.size - 6); ctx.textAlign = 'left';
-      if (this.hover) { const [hx, hy] = this.hover; ctx.strokeStyle = '#2f6fde'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, 6, 0, Math.PI * 2); ctx.stroke(); }
+      if (this.hover) { const [hx, hy] = this.hover; ctx.strokeStyle = '#1d78d6'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(hx, hy, 6, 0, Math.PI * 2); ctx.stroke(); }
     }
     // camera / walker
     const cam = app.viewer.camera; const [px, py] = this.toPx(cam.position.x, cam.position.z);
@@ -397,7 +397,7 @@ export class Minimap {
     const a = Math.atan2(dir.x, dir.z) - this.view().rot;
     if (px > -10 && py > -10 && px < this.size + 10 && py < this.size + 10) {
       ctx.save(); ctx.translate(px, py); ctx.rotate(-a);
-      ctx.fillStyle = app.nav?.walking ? '#1f9d55' : '#2f6fde'; ctx.beginPath(); ctx.moveTo(0, 9); ctx.lineTo(5, -5); ctx.lineTo(-5, -5); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = app.nav?.walking ? '#1f9d55' : '#1d78d6'; ctx.beginPath(); ctx.moveTo(0, 9); ctx.lineTo(5, -5); ctx.lineTo(-5, -5); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
     // north arrow (turned with the plan)

@@ -31,7 +31,7 @@ export function buildPanel(el, L, cfg, sys, counts) {
   };
   el.append(h('h4', {}, 'צנרת – ההצעה (לעריכה)'));
   for (const s of cfg.systems.order) el.append(row('prop.' + s, sys[s].label, sys[s].color));
-  el.append(row('nodes', 'נקודות צריכה ומחלקים', '#1d2329'));
+  el.append(row('nodes', 'נקודות צריכה ומחלקים', '#17456e'));
   el.append(h('h4', {}, 'צנרת – תוכנית היועץ (קריאה בלבד)'));
   for (const s of cfg.systems.order) if (counts['cons.' + s]) el.append(row('cons.' + s, sys[s].label, sys[s].color, { ro: true }));
   el.append(row('cons.superseded', 'גם קווים שההצעה מחליפה (מקווקו)', null, { ro: true }));

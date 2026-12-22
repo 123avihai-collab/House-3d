@@ -79,7 +79,7 @@ export function drawNodes(ctx, v, cfg, nodes, sel, hover) {
     ctx.beginPath();
     if (n.kind === 'manifold') { const s = c.manifoldSize_px; ctx.rect(x - s / 2, y - s / 2, s, s); }
     else ctx.arc(x, y, c.radius_px + (on ? 1.5 : 0), 0, 7);
-    ctx.fillStyle = n.kind === 'manifold' ? '#1d2329' : '#fff'; ctx.fill(); ctx.strokeStyle = c.color; ctx.lineWidth = on ? 2.2 : 1.3; ctx.stroke();
+    ctx.fillStyle = n.kind === 'manifold' ? '#17456e' : '#fff'; ctx.fill(); ctx.strokeStyle = c.color; ctx.lineWidth = on ? 2.2 : 1.3; ctx.stroke();
     if (v.k > 45) { ctx.fillStyle = c.color; ctx.fillText(n.id.split('@')[0], x, y + c.radius_px + 2); }
   }
   ctx.restore();
@@ -112,7 +112,7 @@ export function drawHandles(ctx, v, cfg, S, selV, selSeg, color) {
   S.forEach((q, i) => {
     const x = v.sx(q.x), y = v.sy(q.y), on = i === selV, end = i === 0 || i === S.length - 1;
     ctx.beginPath(); ctx.rect(x - h - (on ? 1.5 : 0), y - h - (on ? 1.5 : 0), 2 * h + (on ? 3 : 0), 2 * h + (on ? 3 : 0));
-    ctx.fillStyle = on ? '#ff6f00' : q.H.length > 1 ? color : '#fff'; ctx.fill(); ctx.lineWidth = end ? 2.2 : 1.4; ctx.strokeStyle = '#1d2329'; ctx.stroke();
+    ctx.fillStyle = on ? '#ff6f00' : q.H.length > 1 ? color : '#fff'; ctx.fill(); ctx.lineWidth = end ? 2.2 : 1.4; ctx.strokeStyle = '#17456e'; ctx.stroke();
   });
   ctx.restore();
 }
@@ -121,7 +121,7 @@ export function drawDraft(ctx, v, pts, cursor, color) {
   if (!pts.length) return; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.setLineDash([7, 4]);
   ctx.beginPath(); ctx.moveTo(v.sx(pts[0][0]), v.sy(pts[0][1])); for (const q of pts.slice(1)) ctx.lineTo(v.sx(q[0]), v.sy(q[1])); if (cursor) ctx.lineTo(v.sx(cursor[0]), v.sy(cursor[1])); ctx.stroke();
   ctx.setLineDash([]); ctx.fillStyle = color; for (const q of pts) { ctx.beginPath(); ctx.arc(v.sx(q[0]), v.sy(q[1]), 3.5, 0, 7); ctx.fill(); }
-  if (cursor && pts.length) { const a = pts[pts.length - 1], L = Math.hypot(cursor[0] - a[0], cursor[1] - a[1]); ctx.font = '11px system-ui'; ctx.fillStyle = '#1d2329'; ctx.fillText(`${L.toFixed(2)} מ'`, v.sx(cursor[0]) + 10, v.sy(cursor[1]) - 8); }
+  if (cursor && pts.length) { const a = pts[pts.length - 1], L = Math.hypot(cursor[0] - a[0], cursor[1] - a[1]); ctx.font = '11px system-ui'; ctx.fillStyle = '#17456e'; ctx.fillText(`${L.toFixed(2)} מ'`, v.sx(cursor[0]) + 10, v.sy(cursor[1]) - 8); }
   ctx.restore();
 }
 
@@ -158,7 +158,7 @@ function drawManifold(ctx, v, cfg, n, on) {
   const P = (a, c) => [cx + ax[0] * a + nm[0] * c, cy + ax[1] * a + nm[1] * c];
   ctx.save();
   ctx.beginPath(); [P(a0, c0), P(a1, c0), P(a1, c1), P(a0, c1)].forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath();
-  ctx.fillStyle = on ? 'rgba(255,193,7,0.35)' : 'rgba(255,255,255,0.85)'; ctx.fill(); ctx.strokeStyle = '#1d2329'; ctx.lineWidth = on ? 2.4 : 1.4; ctx.stroke();
+  ctx.fillStyle = on ? 'rgba(255,193,7,0.35)' : 'rgba(255,255,255,0.85)'; ctx.fill(); ctx.strokeStyle = '#17456e'; ctx.lineWidth = on ? 2.4 : 1.4; ctx.stroke();
   for (const [k, col] of [['cold', '#1f6fd1'], ['hot', '#cf3a2c']]) {
     const row = (n.outletsXY[k] || []).map((_, i) => pos[`${k}:${i}`]); if (!row.length) continue;
     ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(...row[0]); ctx.lineTo(...row[row.length - 1]); ctx.stroke();
@@ -168,7 +168,7 @@ function drawManifold(ctx, v, cfg, n, on) {
   ctx.font = `600 ${C.labelFont_px}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
   const t = `${n.id.split('@')[0]} · ${nc} קרים · ${nh} חמים`, w = ctx.measureText(t).width;
   ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(top[0] - w / 2 - 3, top[1] - C.labelFont_px - 3, w + 6, C.labelFont_px + 4);
-  ctx.fillStyle = '#1d2329'; ctx.fillText(t, top[0], top[1]);
+  ctx.fillStyle = '#17456e'; ctx.fillText(t, top[0], top[1]);
   ctx.restore();
 }
 

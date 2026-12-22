@@ -1,34 +1,15 @@
 /* Interactive structural plans (plans.html) – RTL, phone friendly.
    Layout: plan canvas fills the screen; the element card is a side panel (desktop) / bottom sheet (phone). */
 :root {
-  --bg: #eef1f0; --paper: #fbfcfb; --ink: #17212b; --muted: #5d6974; --line: #d3d9d8; --panel: #ffffff;
-  --chip: #e6ebea; --chip-on: #17212b; --chip-on-ink: #ffffff; --accent: #1d5fa6; --accent-soft: #dbe7f5;
+  color-scheme: light;
+  --bg: #eaf6fd; --paper: #fff; --ink: #17456e; --muted: #56748c; --line: #d9eaf5; --panel: #ffffff;
+  --chip: #f1f9fe; --chip-on: #1d78d6; --chip-on-ink: #ffffff; --accent: #1d78d6; --accent-soft: #dff2fd;
   --warn: #b45309; --warn-soft: #fdf0dc; --ok: #0f766e; --bad: #b91c1c;
   --steel-long: #c0392b; --steel-top: #d97706; --steel-tie: #2563eb; --steel-ring: #059669; --steel-start: #9333ea; --steel-mesh: #0e7490;
   --concrete: #d9dcd6; --concrete-edge: #8a918b; --soil: #c9b38f;
   --font-ui: "Heebo", system-ui, "Segoe UI", Arial, sans-serif;
   --font-num: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --bg-filter: none;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #12171c; --paper: #182027; --ink: #e5eaee; --muted: #9aa6b1; --line: #2e3a44; --panel: #1c252d;
-    --chip: #26313a; --chip-on: #e5eaee; --chip-on-ink: #12171c; --accent: #7fb3ee; --accent-soft: #233a52;
-    --warn: #f0a44b; --warn-soft: #3a2c17; --ok: #4fd1c0; --bad: #f87171;
-    --steel-long: #f2705f; --steel-top: #f6ad55; --steel-tie: #7aa7ff; --steel-ring: #34d399; --steel-start: #c084fc; --steel-mesh: #22d3ee;
-    --concrete: #3a4148; --concrete-edge: #7d8790; --soil: #6b5a40;
-    --bg-filter: invert(1) hue-rotate(180deg);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #12171c; --paper: #182027; --ink: #e5eaee; --muted: #9aa6b1; --line: #2e3a44; --panel: #1c252d;
-  --chip: #26313a; --chip-on: #e5eaee; --chip-on-ink: #12171c; --accent: #7fb3ee; --accent-soft: #233a52;
-  --warn: #f0a44b; --warn-soft: #3a2c17; --ok: #4fd1c0; --bad: #f87171;
-  --steel-long: #f2705f; --steel-top: #f6ad55; --steel-tie: #7aa7ff; --steel-ring: #34d399; --steel-start: #c084fc; --steel-mesh: #22d3ee;
-  --concrete: #3a4148; --concrete-edge: #7d8790; --soil: #6b5a40;
-  --bg-filter: invert(1) hue-rotate(180deg);
-  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

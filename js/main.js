@@ -281,7 +281,7 @@ main().catch(err => {
 function glHelp(el, why) {
   el.replaceChildren();
   const b = document.createElement('button'); b.textContent = '↻ נסה שוב'; b.onclick = () => location.reload();
-  b.style.cssText = 'margin-top:12px;padding:8px 18px;font-size:16px;border-radius:8px;border:0;background:#2f6fde;color:#fff';
+  b.style.cssText = 'margin-top:12px;padding:8px 18px;font-size:16px;border-radius:8px;border:0;background:#1d78d6;color:#fff';
   const p = document.createElement('div'); p.style.cssText = 'direction:rtl;text-align:center;line-height:1.6;max-width:520px';
   p.innerHTML = `<b>${why}</b><br>אחרי קריסה של כרטיס הגרפיקה Chrome חוסם את הגרפיקה לאתר עד שהדפדפן נסגר לגמרי – רענון לא מספיק.<br>` +
     '<b>באנדרואיד:</b> הגדרות ← אפליקציות ← Chrome ← <b>עצירה בכפייה</b> (או החלקת Chrome מרשימת האפליקציות הפתוחות), ואז לפתוח מחדש. ' +

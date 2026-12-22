@@ -396,11 +396,11 @@ export class UI {
 
     // 3. subjects
     const known = this.layerSteps(), envSet = new Set(this.envIds()), FOUND = app.registry.stepById('underSlabPlumbing');
-    const MARKS = ['ownerChanges', 'attentionMarks', 'plFindings', 'plProposal'], OLD = ['sewagePipes', 'sewageManholes', 'drainChambers'],
+    const MARKS = ['ownerChanges', 'attentionMarks'], PIPES_LAST = ['plProposal', 'plFindings', 'sewagePipes', 'sewageManholes', 'drainChambers'],   // all plumbing sits under one subject, also the proposal, its findings and the older sheet (Avihai 22.12.2026)
       LINES = ['plotBoundary', 'buildingLines', 'plannedHeights', 'pavedEntries', 'surveyPoints2025', 'surveyPoints2023', 'roomLabels', 'northArrow'],
       PLOT = ['topoExisting2025', 'existingOverlay', 'earthworks', 'backfill', 'perimeterFootings', 'perimeterWalls', 'claddingStone', 'pillar', 'topoPlanned', 'gardenFill', 'gardenBase', 'gardenTurf', 'gateApron', 'electricCabinet'];
     const BY = { blocks: 'walls', plaster: 'fin', waterproofingGroup: 'fin', tilingInterior: 'fin', tilingExterior: 'fin', ceilings: 'fin', cladding: 'fin', plumbing: 'pipes', sewage: 'pipes', drainage: 'pipes', water: 'pipes', electrical: 'el', hvac: 'hvac', site: 'found', terrainStreet: 'plot', gardening: 'plot' };
-    const subject = (l) => MARKS.includes(l.id) ? 'marks' : LINES.includes(l.id) || OLD.includes(l.id) ? 'lines' : PLOT.includes(l.id) ? 'plot' : envSet.has(l.id) ? 'env'
+    const subject = (l) => MARKS.includes(l.id) ? 'marks' : LINES.includes(l.id) ? 'lines' : PLOT.includes(l.id) ? 'plot' : envSet.has(l.id) ? 'env'
       : l.g === 'structure' ? ((known[l.id] ?? 99) <= FOUND ? 'found' : 'frame') : BY[l.g] || 'other';
     // a layer built only when first switched on has no components yet – it is listed all the same (its switch builds it)
     const all = app.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && (l.id in known || envSet.has(l.id) || LINES.includes(l.id) || PLOT.includes(l.id))).map(l => ({ ...l, g: g.id })));
@@ -417,12 +417,18 @@ export class UI {
     const SUBJ = [['found', 'חפירה, יסודות ומרתף'], ['frame', 'שלד'], ['walls', 'קירות בלוקים'], ['pipes', 'אינסטלציה וביוב'], ['el', 'חשמל'], ['hvac', 'מיזוג'], ['fin', 'גמרים'], ['other', 'אחר'], ['plot', 'מגרש, חומות וגינה'], ['env', 'שכנים ורחוב'], ['marks', 'סימונים לבדיקה'], ['lines', 'קווים ותוויות']];
     const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'מה מוצג'));
     for (const [id, label] of SUBJ) {
-      const L = all.filter(l => subject(l) === id).sort((a, b) => (known[a.id] ?? 99) - (known[b.id] ?? 99)); if (!L.length) continue;
+      const L = all.filter(l => subject(l) === id).sort((a, b) => PIPES_LAST.indexOf(a.id) - PIPES_LAST.indexOf(b.id) || (known[a.id] ?? 99) - (known[b.id] ?? 99)); if (!L.length) continue;
       const D = app.defaults.layers, main = id === 'env' ? L.filter(l => ENV_ON.includes(l.id)) : ['plot', 'lines', 'marks', 'pipes', 'found'].includes(id) ? L.filter(l => D[l.id] !== false) : L;
       const M = (main.length ? main : L).map(l => l.id), n = L.filter(l => isOn(l.id)).length, full = M.every(isOn);
       const state = !n ? false : full ? true : null;
       // off = everything in the subject; on = its usual set
-      const set = (v) => setL(Object.fromEntries((v ? M : L.map(l => l.id)).map(x => [x, v])));
+      // plumbing: off remembers what was shown, so on brings back the proposal too; the module's "with proposal" mode follows its layer
+      const set = id !== 'pipes' ? (v) => setL(Object.fromEntries((v ? M : L.map(l => l.id)).map(x => [x, v]))) : (v) => {
+        const now = L.map(l => l.id).filter(isOn), on = v ? [...new Set([...M, ...now, ...(n ? [] : this.pipesWere || [])])] : [];
+        if (!v) this.pipesWere = now;
+        const st = app.store.get();
+        app.store.set({ layers: { ...st.layers, ...Object.fromEntries(L.map(l => [l.id, on.includes(l.id)])) }, plumbing: { ...(st.plumbing || {}), proposal: on.includes('plProposal') } }, { label: 'layer' });
+      };
       box.append(keep('s:' + id, h('details', { class: 'cc-step' }, h('summary', {}, h('span', {}, label), n && !full ? h('small', {}, 'חלקי') : '', sw(state, `${label}: הצגה / הסתרה`, set)),
         id === 'marks' && PR?.list.length ? h('label', { class: 'row lrow' + (s.proposals ? ' on' : '') }, h('span', {}, `שינויים שממתינים לאדריכל (${PR.pending().length})`), h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) })) : '',
         ...L.map(row)), false));

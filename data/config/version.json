@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 23,
+ "model": 24,
  "date": "22.12.2026",
- "time": "16:00",
- "note": "כפתור לחוץ בנייבי במקום תכלת, בכל המסכים",
+ "time": "16:04",
+ "note": "כל האינסטלציה תחת מתג אחד: גם ההצעה (פיר, מחלקים), הממצאים, הביוב והשוחות",
  "history": [
+  {
+   "model": 24,
+   "date": "22.12.2026",
+   "time": "16:04",
+   "note": "כל האינסטלציה תחת מתג אחד: גם ההצעה (פיר, מחלקים), הממצאים, הביוב והשוחות"
+  },
   {
    "model": 23,
    "date": "22.12.2026",

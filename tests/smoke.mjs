@@ -225,7 +225,15 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const frame = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'שלד').querySelector('summary input');
       a.store.set({ layers: { ...K, groundColumns: true } }); frame().click(); const off = a.store.get().layers.groundColumns; if (off === false) frame().click();
       if (a.store.get().layers.groundColumns !== true) bad.push('subject switch on'); if (off !== false) { frame().click(); if (a.store.get().layers.groundColumns !== false) bad.push('subject switch off'); }
-      a.store.set({ layers: K }, { record: false });
+      // plumbing: everything that belongs to it is under its subject, and its switch hides all of it, proposal and findings too (22.12.2026)
+      const PK = a.store.get().plumbing, SYS = ['plumbing', 'sewage', 'drainage', 'water'], pipes = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'אינסטלציה וביוב');
+      a.store.set({ layers: { ...K, plProposal: true }, plumbing: { ...(PK || {}), proposal: true } }); U.refreshPanel();
+      const seen = () => a.registry.items.filter(i => i.object.visible && SYS.includes(i.tags.system)), before = seen().length;
+      if (!before || pipes().querySelectorAll('label.lrow').length < 11) bad.push('plumbing subject list');
+      if (!pipes().querySelector('summary input').checked) pipes().querySelector('summary input').click();
+      pipes().querySelector('summary input').click(); if (seen().length) bad.push('plumbing off leaves ' + [...new Set(seen().map(i => i.tags.layer))]);
+      pipes().querySelector('summary input').click(); if (!a.store.get().layers.plProposal || !a.store.get().plumbing.proposal || seen().length < before) bad.push('plumbing on: ' + seen().length + '/' + before);
+      a.store.set({ layers: K, plumbing: PK }, { record: false });
       const L0 = { ...a.store.get().layers };
       // saved view without one layer (= saved before it existed) -> applying it turns that layer off, the rest unchanged
       const id = 'groundSlab'; const v = P.snapshot(false); delete v.layers[id]; a.store.set({ layers: { ...L0, [id]: true } });

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 26,
+ "model": 27,
  "date": "22.12.2026",
- "time": "16:21",
- "note": "שלד בהיר: הבטון נראה בצבע שבמקרא, ורק שלד בלי האיטום השחור",
+ "time": "16:28",
+ "note": "בטון חלק אחרי פירוק טפסנות במקום החצץ, וגוון שלד טיפה כהה יותר",
  "history": [
+  {
+   "model": 27,
+   "date": "22.12.2026",
+   "time": "16:28",
+   "note": "בטון חלק אחרי פירוק טפסנות במקום החצץ, וגוון שלד טיפה כהה יותר"
+  },
   {
    "model": 26,
    "date": "22.12.2026",

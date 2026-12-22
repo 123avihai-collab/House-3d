@@ -1,6 +1,7 @@
 {
- "_docTextureMean": "ממוצע הטקסטורה (ליניארי). הגוון מחולק בו, כדי שהבטון ייראה בצבע שרשום ב-tint ולא כהה פי 5 (הטקסטורה עצמה כהה). חושב מ-color.webp (אביחי 22.12.2026: להבהיר את השלד)",
+ "_docTextureMean": "ממוצע הטקסטורה (ליניארי, מחושב מ-color.webp). הגוון מחולק בו, כדי שהבטון ייראה בצבע שרשום ב-tint, ואז מוכפל ב-textureShade (קצת יותר כהה מהמקרא – אביחי 22.12.2026). הטקסטורה: בטון חלק אחרי פירוק טפסנות, בלי חצץ. maps = רק המפות שקיימות בערכה",
  "_doc": "PBR materials. Textures from Poly Haven (CC0), see assets/CREDITS.json. 'size_m' = real-world size of one texture tile (from Poly Haven asset dimensions), used for world-space UVs. Final finish choices will come from the design-decisions document (materials/colours only).",
+ "textureShade": 0.62,
  "materials": {
   "asphalt": {
    "texture": "assets/textures/asphalt_02",
@@ -65,42 +66,42 @@
    "envMapIntensity": 0.5
   },
   "concrete": {
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#a7adb2", "textureMean": [0.194, 0.159, 0.109],
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#a7adb2", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
   "concreteWall": {
    "_doc": "קירות בטון מזוין (כל הקירות מגיליונות הקונסטרוקטור K-11…K-41, כולל קירות המרתף) – גוון בטון חול-אוקר עמום, כדי להבדיל אותם מקירות הבלוקים ומהעמודים (בקשת אביחי 11.12.2026). ההפרדה בין קיר לקורה גם בקו מתאר כהה (display.json framing.elementEdgeColor)",
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#a8875a", "textureMean": [0.194, 0.159, 0.109],
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#a8875a", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
   "concreteBeam": {
    "_doc": "קורות בטון – גוון בטון כחול, כמו הכחול של הקורות בדשבורד הקונסטרוקטור (בקשת אביחי 11.12.2026). כפתור 'צבע לפי סוג' מחזיר את כולם לבטון אחיד (display.json kindColors)",
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#5b7cc4", "textureMean": [0.194, 0.159, 0.109],
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#5b7cc4", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
-  "concretePile": {"_doc": "כלונסאות – גוון בטון ירוק, כדי לראות במרתף מה כלונס ומה קורה (אביחי 22.12.2026)", "texture": "assets/textures/concrete_floor_01", "size_m": 2.0, "tint": "#5fa57a", "textureMean": [0.194, 0.159, 0.109], "roughness": 0.95, "envMapIntensity": 0.8},
+  "concretePile": {"_doc": "כלונסאות – גוון בטון ירוק, כדי לראות במרתף מה כלונס ומה קורה (אביחי 22.12.2026)", "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"], "size_m": 4.0, "tint": "#5fa57a", "textureMean": [0.208, 0.228, 0.244], "roughness": 0.95, "envMapIntensity": 0.8},
   "concreteParapet": {
    "_doc": "מעקות הגג (K-41) – גוון בטון טורקיז, כדי להבדיל מעקה מקורות ההיקף הכחולות שנוצקות איתו (בקשת אביחי 11.12.2026). כפתור 'צבע לפי סוג' מחזיר לבטון אחיד",
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#3fb5a5", "textureMean": [0.194, 0.159, 0.109],
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#3fb5a5", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
   "concreteColumn": {
    "_doc": "עמודי בטון (C) – גוון בטון בורדו עמום, כדי להבדיל עמוד מקיר (בקשת אביחי 11.12.2026). שונה מהאדום של סימוני הבעיה (#e53935). קירות, קורות ורצפות לא השתנו",
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#8c4f5e", "textureMean": [0.194, 0.159, 0.109],
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#8c4f5e", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
@@ -112,7 +113,7 @@
    "envMapIntensity": 0.6
   },
   "shoring": {
-   "texture": "assets/textures/concrete_floor_01",
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
    "size_m": 2.0,
    "tint": "#e8a46a",
    "roughness": 0.95,
@@ -120,9 +121,9 @@
   },
   "concreteSlab": {
    "_doc": "רצפות ותקרות יצוקות – אותו צבע ואותו גוון כמו הבטון של הקירות, העמודים והקורות (#a7adb2), רק אפור בהיר יותר, כדי להבדיל ביניהם (בקשת אביחי 11.12.2026)",
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#d9dcde", "textureMean": [0.194, 0.159, 0.109],
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#d9dcde", "textureMean": [0.208, 0.228, 0.244],
    "polygonOffset": [
     2,
     4
@@ -132,9 +133,9 @@
    "envMapIntensity": 0.8
   },
   "concreteProvisional": {
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#e2c6a4",
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#e2c6a4", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
@@ -177,9 +178,9 @@
    "_note": "ארגזי הפרדה (פוליביד, פלסטיק אפור כהה) מתחת לרצפה התלויה – צבע להמחשה בלבד"
   },
   "leanConcrete": {
-   "texture": "assets/textures/concrete_floor_01",
-   "size_m": 2.0,
-   "tint": "#d2cfc8",
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#d2cfc8", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 1,
    "envMapIntensity": 0.8,
    "_note": "בטון רזה – טקסטורת הבטון בגוון בהיר"
@@ -222,17 +223,17 @@
    "_why": "אבן משתלבת 'מלבן' שחור 20/8/10 – נתיב הנסיעה (נספח 003 פרט 14)"
   },
   "envFsGutter": {
-   "texture": "assets/textures/concrete_floor_01",
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
    "size_m": 1.0,
-   "tint": "#cfccc4",
+   "tint": "#b2b0a9",
    "roughness": 1.0,
    "envMapIntensity": 0.8,
    "_why": "אבן תעלה דו-שיפועית 30/10/50 (בטון)"
   },
   "envFsEdge": {
-   "texture": "assets/textures/concrete_floor_01",
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
    "size_m": 1.0,
-   "tint": "#a9a7a2",
+   "tint": "#91908b",
    "roughness": 1.0,
    "envMapIntensity": 0.8,
    "_why": "אבן גן 'רמות' אפור 12.5/18.75/50"

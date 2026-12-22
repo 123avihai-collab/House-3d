@@ -1,4 +1,12 @@
 {
+ "concrete_016": {
+  "name": "Concrete 016",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Concrete016"
+ },
  "asphalt_02": {
   "name": "Asphalt 02",
   "authors": {

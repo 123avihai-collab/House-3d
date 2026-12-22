@@ -4,7 +4,7 @@ import * as THREE from 'three';
 // (geometry UVs are in metres; each material's texture repeat = 1/size_m).
 export class MaterialLibrary {
   constructor(def, renderer, base = './') {
-    this.def = def.materials;
+    this.def = def.materials; this.shade = def.textureShade ?? 1;
     this.cache = new Map();
     this.loader = new THREE.TextureLoader();
     this.maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), matchMedia('(pointer: coarse)').matches ? 4 : 16);   // less texture memory on tablets / phones
@@ -14,7 +14,7 @@ export class MaterialLibrary {
   // the texture only adds the grain (Avihai 22.12.2026: the frame came out almost black)
   paint(m, tint) {
     m.color.set(tint || '#ffffff'); const t = this.def[m.name]?.textureMean;
-    if (t) m.color.setRGB(m.color.r / t[0], m.color.g / t[1], m.color.b / t[2]);
+    const k = this.shade; if (t) m.color.setRGB(m.color.r * k / t[0], m.color.g * k / t[1], m.color.b * k / t[2]);
     return m;
   }
   get(name) {
@@ -44,8 +44,7 @@ export class MaterialLibrary {
       m.map = tex('color', true);
       m.normalMap = tex('normal', false);
       m.roughnessMap = tex('roughness', false);
-      m.aoMap = tex('ao', false);
-      m.aoMapIntensity = 1;
+      if (!d.maps || d.maps.includes('ao')) { m.aoMap = tex('ao', false); m.aoMapIntensity = 1; }
     }
     if (d.polygonOffset) { m.polygonOffset = true; [m.polygonOffsetFactor, m.polygonOffsetUnits] = d.polygonOffset; }   // faces coplanar with a slab: the slab wins (no flicker)
     m.name = name;

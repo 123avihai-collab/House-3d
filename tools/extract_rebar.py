@@ -408,8 +408,13 @@ def link(out):
     callout_floor = dict(floor_of, **{'K-42': 'first'})
     for p in out['plan']:
         if p['kind'] == 'bar': continue
-        E = elems[callout_floor[p['sheet']]]
         P = Point(p['itm'])
+        # a K-42 mesh is drawn inside the hatched ("צומח") walls – the parapets
+        E = elems['roof' if p['sheet'] == 'K-42' and p['kind'] == 'mesh' else callout_floor[p['sheet']]]
+        # K-32 draws the ground-floor walls and columns under its slab again, with the K-22 callout beside them
+        same = p['sheet'] == 'K-32' and next((q for q in out['plan'] if q['sheet'] == 'K-22' and q['kind'] == p['kind'] and q['text'].replace(' ', '') == p['text'].replace(' ', '')
+                                              and Point(q['itm']).distance(P) < 0.3), None)
+        if same: p['element'] = p['elementKind'] = None; p['repeats'] = f"K-22 {same.get('element') or same['text']}"; continue
         near = min(E, key=lambda e: e[1].distance(P)) if E else None
         p['element'] = near[0] if near and near[1].distance(P) < 0.35 else None
         p['elementKind'] = near[2] if p['element'] else None

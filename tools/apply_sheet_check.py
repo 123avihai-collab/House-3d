@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Corrections found by tools/sheet_check.py (skeleton and reinforcement against the sheets, 22.12.2026).
+
+Runs after the extraction (npm run extract) – idempotent. Every outline below is a rectangle of drawn lines: the script
+looks the four lines up in the sheet's DXF / PDF and stops if one of them is not there (coordinates: cm of the DXF, all
+the K-11…K-41 sheets share them). Derived files are then rebuilt: derive_slab_display, derive_joints, derive_finishes.
+"""
+import json, math, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shapely.geometry import Polygon, Point
+import sheet_check as C
+import extract_framing as F
+import extract_blocks as BK
+import extract_rebar as RB
+
+ROOT, J, r3 = C.ROOT, C.J, lambda v: round(float(v), 3)
+itm = lambda x, y: [r3(v) for v in F.sheet2itm(x * C.S + C.T21[0], -y * C.S + C.T21[1])]
+KG = lambda d: 0.00617 * d * d          # kg per metre, d in mm
+
+
+def save(p, d, **k):
+    old = open(os.path.join(ROOT, p), encoding='utf-8').read()
+    compact = '\n' not in old.strip()
+    s = json.dumps(d, ensure_ascii=False, **({'separators': (',', ':')} if compact else {'indent': 1}))
+    open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(s + ('\n' if old.endswith('\n') else ''))
+
+
+def drawn(lines, x0, x1, y0, y1, what, sides='xXyY'):
+    """the sides of the rectangle are drawn lines (within 0.3 cm)"""
+    for s, c, a, b, ax in (('x', x0, y0, y1, 0), ('X', x1, y0, y1, 0), ('y', y0, x0, x1, 1), ('Y', y1, x0, x1, 1)):
+        if s not in sides: continue
+        seg = sorted((min(p[1 - ax], q[1 - ax]), max(p[1 - ax], q[1 - ax])) for p, q in lines if abs(p[ax] - c) < 0.3 and abs(q[ax] - c) < 0.3)
+        at = a
+        for u, v in seg:
+            if u <= at + 0.3: at = max(at, v)
+        if at < b - 0.3: raise SystemExit(f'{what}: side {s}={c} is not drawn all along ({at} < {b})')
+
+
+def dxf_lines(n):
+    return [((e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)) for e in F.read_dxf(f'sources/structure/{n}.dxf').query('LINE') if e.dxf.layer == 'IfcWall']
+
+
+# ------------------------------------------------------------------ geometry
+WALLS = {'FW3': (1062.02, 1082.02, 319.69, 665.69), 'FW5': (811.87, 973.87, 635.66, 665.66),
+         'FW6': (333.38, 353.38, 837.76, 957.61), 'FW10': (1061.87, 1117.85, 289.69, 319.69)}
+WNOTE = {'FW3': 'הקיר נמשך עד קיר חדר השינה (y 665.7): קווי "Beton Ole" ב-k-31.dxf והאצ\' ב-K-31 וב-K-41; עד 22.12.2026 נעצר במודל 43 ס"מ לפני כן',
+         'FW5': 'W5 באורך 162 ס"מ (K-31, חתך W5 ב-K-42: 162×30); עד 22.12.2026 פוצל במודל לשני קירות (FW5 + FW11)',
+         'FW6': 'W6 ‏20×120 ס"מ (K-31, חתך W6 ב-K-42); עד 22.12.2026 היה במודל 27×130', 'FW10': ''}
+BEAMS = {'B-47': ((1516.5, 1842.5, 588.7, 613.7), 'x', 'yY'), 'B-49': ((1516.9, 1541.9, 437.7, 588.7), 'y', 'xX')}
+BSRC = 'sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf + K-22 – שני קווי השפה של הקורה'
+
+
+def walls():
+    L = dxf_lines('k-31'); D = J('data/structure/floor-first.json')
+    for w in D['walls']:
+        if w['id'] not in WALLS: continue
+        x0, x1, y0, y1 = WALLS[w['id']]; drawn(L, x0, x1, y0, y1, w['id'])
+        w['footprintITM'] = [itm(x0, y0), itm(x0, y1), itm(x1, y1), itm(x1, y0)]; w['holesITM'] = []
+        w['area_m2'] = r3((x1 - x0) * (y1 - y0) / 1e4); w['thickness_m'] = r3(min(x1 - x0, y1 - y0) / 100)
+        if WNOTE[w['id']]: w['note'] = WNOTE[w['id']]
+    D['walls'] = [w for w in D['walls'] if w['id'] != 'FW11']
+    save('data/structure/floor-first.json', D)
+
+
+def beams():
+    L = C.sheet_lines(RB.GEOM_PDF['K-21'], RB.geom_translation('K-21')); D = J('data/structure/framing.json')
+    for b in D['groundBeams']:
+        if b['id'] not in BEAMS: continue
+        (x0, x1, y0, y1), ax, sides = BEAMS[b['id']]; drawn(L, x0, x1, y0, y1, b['id'], sides)
+        b['axisITM'] = [itm(x0, (y0 + y1) / 2), itm(x1, (y0 + y1) / 2)] if ax == 'x' else [itm((x0 + x1) / 2, y1), itm((x0 + x1) / 2, y0)]
+        b['status'] = 'source'; b['geometrySource'] = BSRC; b.pop('matchDistance_pt', None)
+    save('data/structure/framing.json', D)
+    return {b['id']: b for b in D['groundBeams'] if b['id'] in BEAMS}
+
+
+def blocks():
+    """the block walls that met the old outlines: BK-F66 (the 43 cm that are concrete) goes, BK-F54 / BK-F67 reach W6"""
+    D = J('data/architecture/blocks.json'); CFG = J('data/config/blocks.json')
+    BL, BH = D['block']['length_m'], D['block']['height_m']; W = {w['id']: w for w in D['walls']}
+    D['walls'] = [w for w in D['walls'] if w['id'] != 'BK-F66']
+    x0, x1, y0, y1 = WALLS['FW6']
+    for wid, end, face in (('BK-F54', 0, y1), ('BK-F67', 1, y0)):
+        w = W[wid]; P = [C.itm2cm(*p) for p in w['axisITM']]; d = abs(P[end][1] - face) / 100
+        if d < 0.002: continue
+        w['axisITM'][end] = itm(P[end][0], face); L0 = w['length_m']; w['length_m'] = r3(L0 + d)
+        rows = [o for k in ('openings', 'lintels', 'voids', 'segments') for o in w.get(k, [])]
+        if end == 0:
+            w['bond']['p0'] = r3(w['bond']['p0'] - w['bond']['sign'] * d)
+            for o in rows: o['s0'], o['s1'] = r3(o['s0'] + d), r3(o['s1'] + d)
+        else:
+            for o in rows:
+                if abs(o['s1'] - L0) < 0.002:
+                    o['s1'] = w['length_m']
+                    if 'length_m' in o: o['length_m'] = r3(o['s1'] - o['s0'])
+        # the grid shift of the line again (fewest cut blocks, as in extract_blocks.main)
+        n = lambda g: BK.count_blocks(w['length_m'], w['bottomRel'], w['topRel'], w['openings'] + w.get('lintels', []) + w.get('voids', []), BL, BH, {**w['bond'], 'g': g}, w['courseDatum'])[1]
+        w['bond']['g'] = min((n(i / 100), i / 100) for i in range(round(BL * 100)))[1]
+        w['blocksFull'], w['blocksCut'], w['courses'], a = BK.count_blocks(w['length_m'], w['bottomRel'], w['topRel'], w['openings'] + w.get('lintels', []) + w.get('voids', []), BL, BH, w['bond'], w['courseDatum'])
+        w['area_m2'] = r3(a); w['bonding'] = BK.bonding_q(w, BL, BH, CFG['bonding'])
+    Q = {}
+    for w in D['walls']:
+        if (w.get('variant') or {}).get('show') == 'changed': continue
+        q = Q.setdefault(w['floor'], {}); t = f"t{round(w['thickness_m'] * 100)}"
+        for k, v in (('full', w['blocksFull']), ('cut', w['blocksCut']), ('m2', w['area_m2'])): q[f'{t}_{k}'] = q.get(f'{t}_{k}', 0) + v
+    new = {f: {k: round(v, 2) if k.endswith('m2') else int(v) for k, v in sorted(q.items())} for f, q in Q.items()}
+    print('blocks', {f: {k: (D['quantities'].get(f, {}).get(k), v) for k, v in q.items() if D['quantities'].get(f, {}).get(k) != v} for f, q in new.items()})
+    D['quantities'] = new
+    save('data/architecture/blocks.json', D)
+
+
+# ------------------------------------------------------------------ reinforcement
+def plans(moved):
+    R = J('data/structure/rebar.json'); RB.link(R)
+    # K-42, west side: the leaders of the bar lines – 6ø12 L=1010 (top) runs over B-3 and on into B-2; 3ø14 L=460 points at B-8
+    B = {b['id']: b for b in R['beams'] if b['sheet'] == 'K-42'}
+    B['B-8']['bars'] += [x for x in B['B-2']['bars'] if x['dia_mm'] == 14]; B['B-2']['bars'] = [x for x in B['B-2']['bars'] if x['dia_mm'] != 14]
+    if not any(x['position'] == 'top' for x in B['B-3']['bars']):
+        B['B-3']['bars'].append({**next(x for x in B['B-2']['bars'] if x['count'] == 6), 'countedIn': 'B-2'})
+    save('data/structure/rebar.json', R)
+    P = J('data/plans/floors.json'); FL = {f['id']: f for f in P['floors']}; lap = P['lap_d']['value']
+    E = {(f, e['id']): e for f in FL for e in FL[f]['elements']}
+    FW = {w['id']: w for w in J('data/structure/floor-first.json')['walls']}
+    bars = lambda n, d, L, desc, src, **k: {'desc': desc, 'dia': d, 'count': float(n), 'length_m': r3(L), 'total_m': r3(n * L), 'kg': round(n * L * KG(d), 1), 'src': src, 'status': 'source', **k}
+    FL['K-31']['elements'] = [e for e in FL['K-31']['elements'] if e['id'] != 'FW11']
+    for i, w in FW.items():
+        if i not in WALLS: continue
+        e = E[('K-31', i)]; x0, x1, y0, y1 = WALLS[i]; mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        e['rings'] = [w['footprintITM']]; e['holesBy'] = [[]]; e['thickness_m'], e['area_m2'] = w['thickness_m'], w['area_m2']
+        e['length_m'] = r3(max(x1 - x0, y1 - y0) / 100); e['volume_m3'] = r3(w['area_m2'] * e['height_m'])
+        # keep the drawn direction of the axis, so along_m keeps its side
+        a0 = C.itm2cm(*e['axis'][0]); A = [(x0, my), (x1, my)] if x1 - x0 > y1 - y0 else [(mx, y0), (mx, y1)]
+        if math.dist(a0, A[0]) > math.dist(a0, A[1]): A.reverse()
+        e['axis'] = [itm(*p) for p in A]; e['note'] = w.get('note', '')
+        e['name'] = re.sub(r'\(\d+ ס"מ\)', f"({round(w['thickness_m'] * 100)} ס\"מ)", e['name'])
+        for z in e['zones']:
+            q = C.itm2cm(*z['itm']); z['along_m'] = r3(abs(q[0] - A[0][0] if A[0][1] == A[1][1] else q[1] - A[0][1]) / 100)
+            z['snapITM'] = itm(q[0], my) if A[0][1] == A[1][1] else itm(mx, q[1])
+        for r in e['rebar']:
+            if r.get('ratio'): r['volume_m3'] = e['volume_m3']; r['kg'] = round(r['volume_m3'] * r['ratioKgM3'], 1)
+    # the concentration of a wall is drawn on K-32 and again on K-42 – one set of bars, not two
+    for i in ('FW5', 'FW6'):
+        e = E[('K-31', i)]
+        if sum(1 for r in e['rebar'] if 'מוטות אנכיים' in r['desc']) > 1:
+            k42 = next(r for r in e['rebar'] if r['src'].startswith('K-42')); e['rebar'].remove(k42)
+            next(r for r in e['rebar'] if r['src'].startswith('K-32'))['src'] += ' (אותו ריכוז גם ב-K-42)'
+            e['zones'] = [z for z in e['zones'] if z['sheet'] != 'K-42']
+    # K-32 also draws the ground-floor walls / columns under the slab with their bars: 30ø12 is W3 (GW6), 14ø12 is C9 60/65
+    e = E[('K-31', 'FW7')]; e['rebar'] = [r for r in e['rebar'] if not r['src'].startswith('K-32: 30')]; e['zones'] = [z for z in e['zones'] if z['count'] != 30]
+    c = E[('K-31', 'C9@first')]; L = c['rebar'][0]['length_m']
+    c['rebar'][0] = bars(8, 12, L, f'מוטות אורך 8ø12 + חפייה {lap}d', 'K-32 + K-42 חתך "עמוד בחתך 60/44": 8ø12 (בתוכנית K-42 כתוב ליד העמוד 8ø8 – לבירור)'); c['nBars'] = 8
+    c = E[('K-21', 'C10@ground')]
+    c['rebar'][0] = bars(16, 12, c['height_m'] + lap * 0.012, f'מוטות אורך 16ø12 + חפייה {lap}d', 'K-22 חתך "עמוד בחתך 20/80": 16ø12; K-32: 16ø12 ליד העמוד'); c['nBars'] = 16
+    # K-42: mesh of the parapet walls
+    got = {p['element'] for p in R['plan'] if p['sheet'] == 'K-42' and p['kind'] == 'mesh' and p.get('element')}
+    for i in sorted(got):
+        e = E[('K-41', i)]; A = r3(e['volume_m3'] / e['thickness_m']); m = 2 * (100 / 15 + 100 / 15)
+        old = [r for r in e['rebar'] if not r.get('ratio') and not r.get('mesh')]
+        e['rebar'] = [{'desc': 'רשת 2 שכבות ø8@15/15 (שני כיוונים)', 'dia': 8, 'count': None, 'length_m': None, 'mesh': [2, 8, 15, 15], 'pos': None, 'area_m2': A, 'total_m': r3(A * m),
+                       'kg': round(A * m * KG(8), 1), 'src': 'K-42: 2#ø8@15/15', 'status': 'source', 'calc': f"2 שכבות × (100/15 + 100/15) = {m:.2f} מ' מוט למ\"ר × {A:.2f} מ\"ר"}] + old
+    e = E[('K-41', 'RW21')]; r = e['rebar'][0]
+    r['desc'] = '3 רשתות (2 לקיר 30 + רשת נוספת עם קלמרות) – הקוטר והפסיעה לא כתובים, כמות לפי יחס'; r['src'] = 'K-32 תוכנית ברזל והערה ליד הקיר'
+    n = ' ברזל לפי K-32: יוצקים קיר 30 עם 2 רשתות לכל אורכו וקושרים רשת נוספת עם קלמרות; 3ø16 L=685 עליון ותחתון נמשכים לתוכו מ-B-27, ו-3ø16 L=710 עליון ב-K-42; "אין לפרק טפסנות לפני קשיחות תקרה!".'
+    if n not in e['note']: e['note'] += n
+    print('K-42 mesh on', sorted(got))
+    b2, b3, b8 = (E[('K-41', i)] for i in ('B-2', 'B-3', 'B-8'))
+    if any(x['dia_mm'] == 14 for x in b2['bars']):
+        b8['bars'] = [{**x, 'along_m': r3(b8['length_m'] - 2.3)} for x in b2['bars'] if x['dia_mm'] == 14]; b8['rebar'] = [r for r in b2['rebar'] if r['dia'] == 14] + b8['rebar']
+        b2['bars'] = [x for x in b2['bars'] if x['dia_mm'] != 14]; b2['rebar'] = [r for r in b2['rebar'] if r['dia'] != 14]
+    if not any(x['position'] == 'top' for x in b3['bars']):
+        b3['bars'].append({**next(x for x in b2['bars'] if x['count'] == 6), 'along_m': r3(b3['length_m'] / 2)})
+        b3['rebar'].insert(1, {'desc': '6ø12 L=1010 ב.ע – רציף אל B-2 (המשקל נספר שם)', 'dia': 12, 'count': 6.0, 'length_m': 10.1, 'total_m': 0, 'kg': 0, 'src': 'K-42 6 ï12 L=1010 -ב.ע', 'status': 'source'})
+    # beams moved to the drawn lines
+    K = J('data/plans/k400.json')
+    for bid, b in moved.items():
+        a, z = b['axisITM']; L = r3(math.dist(a, z))
+        for t, ax in ((E[('K-21', bid)], 'axis'), (next(x for x in K['beams'] if x['id'] == bid), 'axisITM')):
+            o, dl = t[ax][0], L - t['length_m']; u = [(z[i] - a[i]) / L for i in (0, 1)]
+            shift = sum((o[i] - a[i]) * u[i] for i in (0, 1))
+            for q in t.get('bars', []) + t.get('piles', []):
+                if q.get('along_m') is not None: q['along_m'] = r3(min(L, max(0, q['along_m'] + shift)) if 'text' in q else q['along_m'] + shift)
+            t[ax] = b['axisITM']; t['length_m'] = L; t['volume_m3'] = r3(L * t['width_m'] * t['depth_m']); t['status'] = 'source'
+            if 'geometrySource' in t: t['geometrySource'] = BSRC; t.pop('matchDistance_pt', None)
+            if abs(dl) > 0.001:
+                for r in t['rebar']:
+                    if r['desc'].startswith('חישוקים'):
+                        r['count'] = 2.0 * (math.ceil(L / 0.2 - 1e-6) + 1); r['total_m'] = r3(r['count'] * r['length_m']); r['kg'] = round(r['total_m'] * KG(8), 1)
+    save('data/plans/k400.json', K)
+    for f in P['floors']: f['rebarKg'] = round(sum(r.get('kg') or 0 for e in f['elements'] for r in e['rebar']), 1)
+    print('rebarKg', {f['id']: f['rebarKg'] for f in P['floors']})
+    save('data/plans/floors.json', P)
+
+
+if __name__ == '__main__':
+    walls(); m = beams(); blocks(); plans(m)

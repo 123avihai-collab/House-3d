@@ -2,8 +2,8 @@
  "_doc": "tools/derive_joints.py",
  "byRule": {
   "lean": [
-   96,
-   4.607
+   98,
+   4.623
   ],
   "pile": [
    7,
@@ -14,8 +14,8 @@
    0.045
   ],
   "beam-order": [
-   9,
-   0.342
+   7,
+   0.254
   ],
   "under-beam": [
    34,
@@ -30,12 +30,12 @@
    0.467
   ],
   "beam-corner": [
-   24,
-   1.298
+   22,
+   1.196
   ],
   "on-beam": [
    6,
-   0.159
+   0.151
   ],
   "node": [
    15,
@@ -902,14 +902,6 @@
   },
   {
    "a": "found:B-53",
-   "b": "found:B-47",
-   "owner": "found:B-53",
-   "rule": "beam-corner",
-   "volume_m3": 0.0673,
-   "height_m": 0.9
-  },
-  {
-   "a": "found:B-53",
    "b": "found:B-54",
    "owner": "found:B-53",
    "rule": "beam-order",
@@ -926,34 +918,26 @@
   },
   {
    "a": "found:B-47",
-   "b": "found:B-49",
+   "b": "lean:2:0",
    "owner": "found:B-47",
-   "rule": "beam-corner",
-   "volume_m3": 0.0357,
-   "height_m": 0.9
+   "rule": "lean",
+   "volume_m3": 0.0029,
+   "height_m": 0.05
   },
   {
    "a": "found:B-47",
-   "b": "found:B-54",
+   "b": "lean:2:1",
    "owner": "found:B-47",
-   "rule": "beam-order",
-   "volume_m3": 0.0449,
-   "height_m": 0.6
-  },
-  {
-   "a": "found:B-47",
-   "b": "found:B-52",
-   "owner": "found:B-47",
-   "rule": "beam-order",
-   "volume_m3": 0.0419,
-   "height_m": 0.6
+   "rule": "lean",
+   "volume_m3": 0.0145,
+   "height_m": 0.25
   },
   {
    "a": "found:B-49",
    "b": "found:B-48",
    "owner": "found:B-48",
    "rule": "beam-corner",
-   "volume_m3": 0.0563,
+   "volume_m3": 0.0561,
    "height_m": 0.9
   },
   {
@@ -961,7 +945,7 @@
    "b": "found:B-51",
    "owner": "found:B-49",
    "rule": "beam-order",
-   "volume_m3": 0.0375,
+   "volume_m3": 0.0374,
    "height_m": 0.6
   },
   {
@@ -1633,7 +1617,7 @@
    "b": "first:FW6",
    "owner": "ground:B-16",
    "rule": "on-beam",
-   "volume_m3": 0.0117,
+   "volume_m3": 0.0043,
    "height_m": 0.45
   },
   {

@@ -4911,22 +4911,21 @@
    "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf תווית B-47 (25/90; O.K=-0.17)",
    "axisITM": [
     [
-     179600.863,
-     576236.027
+     179600.867,
+     576236.044
     ],
     [
-     179604.164,
-     576234.693
+     179603.89,
+     576234.824
     ]
    ],
-   "matchDistance_pt": 0.7,
-   "geometrySource": "sources/structure/K-400-תכנית יסודות.pdf פס נקודות בטון (stipple) – ציר ואורך (פס משותף לכמה קורות – חולק בין התוויות)",
-   "status": "provisional",
+   "geometrySource": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf + K-22 – שני קווי השפה של הקורה",
+   "status": "source",
    "overBasement": false,
    "stage": "slab",
    "layer": "groundFloorBeams",
-   "length_m": 3.56,
-   "volume_m3": 0.801,
+   "length_m": 3.26,
+   "volume_m3": 0.733,
    "rebar": [
     {
      "desc": "3ø12 L=715 ב.ת",
@@ -4951,10 +4950,10 @@
     {
      "desc": "חישוקים 2ø8@20 L=230",
      "dia": 8,
-     "count": 38.0,
+     "count": 36.0,
      "length_m": 2.3,
-     "total_m": 87.4,
-     "kg": 34.5,
+     "total_m": 82.8,
+     "kg": 32.7,
      "src": "K-22 חתך B-47: 2 ï8 @20 · ï8 @15 · L=230",
      "status": "source"
     }
@@ -5027,12 +5026,12 @@
    "piles": [
     {
      "id": "9",
-     "along_m": 3.402,
+     "along_m": 3.405,
      "offset_m": 0.01
     },
     {
      "id": "10",
-     "along_m": 0.28,
+     "along_m": 0.283,
      "offset_m": 0.01
     }
    ]
@@ -5051,22 +5050,21 @@
    "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf תווית B-49 (25/90; O.K=-0.17)",
    "axisITM": [
     [
-     179600.968,
-     576236.05
+     179600.94,
+     576235.88
     ],
     [
-     179600.34,
-     576234.493
+     179600.374,
+     576234.48
     ]
    ],
-   "matchDistance_pt": 2.803,
-   "geometrySource": "sources/structure/K-400-תכנית יסודות.pdf פס נקודות בטון (stipple) – ציר ואורך (פס משותף לכמה קורות – חולק בין התוויות)",
-   "status": "provisional",
+   "geometrySource": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf + K-22 – שני קווי השפה של הקורה",
+   "status": "source",
    "overBasement": false,
    "stage": "slab",
    "layer": "groundFloorBeams",
-   "length_m": 1.679,
-   "volume_m3": 0.378,
+   "length_m": 1.51,
+   "volume_m3": 0.34,
    "rebar": [
     {
      "desc": "3ø12 L=210 ב.ע",
@@ -5081,10 +5079,10 @@
     {
      "desc": "חישוקים 2ø8@20 L=230",
      "dia": 8,
-     "count": 20.0,
+     "count": 18.0,
      "length_m": 2.3,
-     "total_m": 46.0,
-     "kg": 18.2,
+     "total_m": 41.4,
+     "kg": 16.3,
      "src": "K-22 חתך B-49: 2 ï8 @20 · ï8 @15 · L=230",
      "status": "source"
     }
@@ -5145,12 +5143,12 @@
    "piles": [
     {
      "id": "10",
-     "along_m": 0.051,
+     "along_m": -0.117,
      "offset_m": 0.191
     },
     {
      "id": "11",
-     "along_m": 1.56,
+     "along_m": 1.392,
      "offset_m": -0.109
     }
    ]

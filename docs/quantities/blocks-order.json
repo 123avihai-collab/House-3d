@@ -80,23 +80,13 @@
   },
   {
    "floor": "first",
-   "thickness_cm": 20,
-   "full": 0,
-   "cutPositions": 18,
-   "cutPieces": 18,
-   "blocksForCuts": 12,
-   "blocks": 12,
-   "area_m2": 1.26
-  },
-  {
-   "floor": "first",
    "thickness_cm": 22,
    "full": 212,
-   "cutPositions": 156,
-   "cutPieces": 160,
-   "blocksForCuts": 96,
-   "blocks": 308,
-   "area_m2": 43.82
+   "cutPositions": 161,
+   "cutPieces": 165,
+   "blocksForCuts": 97,
+   "blocks": 309,
+   "area_m2": 44.08
   },
   {
    "floor": "first",
@@ -111,8 +101,8 @@
  ],
  "total": {
   "full": 1384,
-  "blocksForCuts": 843,
-  "blocks": 2227,
-  "area_m2": 314.38
+  "blocksForCuts": 832,
+  "blocks": 2216,
+  "area_m2": 313.38
  }
 }

@@ -2587,15 +2587,15 @@
    "floor": "first",
    "axisITM": [
     [
-     179591.331,
-     576243.792
+     179591.312,
+     576243.746
     ],
     [
      179592.049,
      576245.571
     ]
    ],
-   "length_m": 1.919,
+   "length_m": 1.969,
    "thickness_m": 0.22,
    "bottomRel": 3.7,
    "topRel": 6.65,
@@ -2603,8 +2603,8 @@
     {
      "id": "F01",
      "kind": "window",
-     "s0": 1.288,
-     "s1": 1.919,
+     "s0": 1.338,
+     "s1": 1.969,
      "z0": 5.15,
      "z1": 5.95,
      "clip": [
@@ -2616,15 +2616,15 @@
    "courses": 12,
    "blocksFull": 23,
    "blocksCut": 21,
-   "area_m2": 4.949,
+   "area_m2": 5.096,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-F01",
      "opening": "F01",
-     "s0": 1.088,
-     "s1": 1.919,
+     "s0": 1.138,
+     "s1": 1.969,
      "z0": 5.95,
      "z1": 6.2,
      "bearL_m": 0.2,
@@ -2642,17 +2642,17 @@
    ],
    "drawnThickness_m": 0.221,
    "bond": {
-    "p0": 6.447,
+    "p0": 6.397,
     "sign": 1,
-    "g": 0.44
+    "g": 0.39
    },
    "courseDatum": 3.7,
    "bonding": {
-    "firstCourse_m": 1.919,
-    "mortar_l": 8.444,
-    "bedJoints_m2": 4.045,
+    "firstCourse_m": 1.969,
+    "mortar_l": 8.664,
+    "bedJoints_m2": 4.166,
     "headJoints_m2": 2.409,
-    "adhesive_l": 19.361
+    "adhesive_l": 19.724
    }
   },
   {
@@ -3214,47 +3214,6 @@
    }
   },
   {
-   "id": "BK-F66",
-   "floor": "first",
-   "axisITM": [
-    [
-     179596.824,
-     576237.911
-    ],
-    [
-     179596.984,
-     576238.308
-    ]
-   ],
-   "length_m": 0.428,
-   "thickness_m": 0.2,
-   "bottomRel": 3.7,
-   "topRel": 6.65,
-   "openings": [],
-   "courses": 12,
-   "blocksFull": 0,
-   "blocksCut": 18,
-   "area_m2": 1.263,
-   "status": "approx",
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "lintels": [],
-   "drawnThickness_m": 0.359,
-   "note": "בדיקה מול תוכנית ההיתר (08.11): בתוכנית ההיתר: פינה – קצה הקיר האדום של חדר השינה ופס כחול (בטון, 20) של קיר חדר המדרגות. ב-K-31 אין שם בטון. לבירור מול הקונסטרוקטור. 09.11 (הערת אביחי ק48): הקטע בעובי 20 בהמשך קו קיר חדר המדרגות FW3 (כמו הפס בתוכנית ההיתר) – בלי בליטה של 16 ס\"מ מקו הקיר; קיר חדר השינה הוארך עד אליו.",
-   "bond": {
-    "p0": 3.05,
-    "sign": 1,
-    "g": 0.0
-   },
-   "courseDatum": 3.7,
-   "bonding": {
-    "firstCourse_m": 0.428,
-    "mortar_l": 1.712,
-    "bedJoints_m2": 0.942,
-    "headJoints_m2": 0.88,
-    "adhesive_l": 5.465
-   }
-  },
-  {
    "id": "BK-F67",
    "floor": "first",
    "axisITM": [
@@ -3263,11 +3222,11 @@
      576239.808
     ],
     [
-     179590.844,
-     576242.588
+     179590.863,
+     576242.635
     ]
    ],
-   "length_m": 2.998,
+   "length_m": 3.048,
    "thickness_m": 0.22,
    "bottomRel": 3.7,
    "topRel": 6.65,
@@ -3287,8 +3246,8 @@
    ],
    "courses": 12,
    "blocksFull": 42,
-   "blocksCut": 23,
-   "area_m2": 8.237,
+   "blocksCut": 28,
+   "area_m2": 8.35,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -3321,10 +3280,10 @@
      "status": "provisional",
      "id": "LT-F02-R",
      "s0": 2.798,
-     "s1": 2.998,
+     "s1": 3.048,
      "bearL_m": 0.0,
      "bearR_m": 0.0,
-     "length_m": 0.2,
+     "length_m": 0.25,
      "stubOf": "LT-F02",
      "onConcrete": [],
      "continues": [],
@@ -3342,7 +3301,7 @@
    "voids": [
     {
      "s0": 2.798,
-     "s1": 2.998,
+     "s1": 3.048,
      "z0": 3.7,
      "z1": 4.15
     }
@@ -3365,7 +3324,7 @@
     {
      "id": "BK-F68",
      "s0": 2.798,
-     "s1": 2.998,
+     "s1": 3.048,
      "bottomRel": 4.15,
      "topRel": 6.65
     }
@@ -3376,11 +3335,11 @@
     "BK-F70"
    ],
    "bonding": {
-    "firstCourse_m": 2.998,
-    "mortar_l": 13.191,
-    "bedJoints_m2": 6.774,
-    "headJoints_m2": 3.608,
-    "adhesive_l": 31.147
+    "firstCourse_m": 3.048,
+    "mortar_l": 13.411,
+    "bedJoints_m2": 6.873,
+    "headJoints_m2": 3.883,
+    "adhesive_l": 32.269
    }
   },
   {
@@ -4615,7 +4574,7 @@
    "t16_m2": 1.26,
    "t22_cut": 385,
    "t22_full": 321,
-   "t22_m2": 74.626,
+   "t22_m2": 74.63,
    "t30_cut": 138,
    "t30_full": 157,
    "t30_m2": 30.19
@@ -4624,12 +4583,9 @@
    "t10_cut": 204,
    "t10_full": 292,
    "t10_m2": 60.97,
-   "t20_cut": 18,
-   "t20_full": 0,
-   "t20_m2": 1.26,
-   "t22_cut": 156,
+   "t22_cut": 161,
    "t22_full": 212,
-   "t22_m2": 43.82,
+   "t22_m2": 44.08,
    "t30_cut": 183,
    "t30_full": 92,
    "t30_m2": 26.64

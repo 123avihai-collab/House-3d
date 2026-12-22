@@ -5067,17 +5067,16 @@
    "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf תווית B-47 (25/90; O.K=-0.17)",
    "axisITM": [
     [
-     179600.863,
-     576236.027
+     179600.867,
+     576236.044
     ],
     [
-     179604.164,
-     576234.693
+     179603.89,
+     576234.824
     ]
    ],
-   "matchDistance_pt": 0.7,
-   "geometrySource": "sources/structure/K-400-תכנית יסודות.pdf פס נקודות בטון (stipple) – ציר ואורך (פס משותף לכמה קורות – חולק בין התוויות)",
-   "status": "provisional",
+   "geometrySource": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf + K-22 – שני קווי השפה של הקורה",
+   "status": "source",
    "overBasement": false,
    "stage": "slab",
    "layer": "groundFloorBeams"
@@ -5096,17 +5095,16 @@
    "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf תווית B-49 (25/90; O.K=-0.17)",
    "axisITM": [
     [
-     179600.968,
-     576236.05
+     179600.94,
+     576235.88
     ],
     [
-     179600.34,
-     576234.493
+     179600.374,
+     576234.48
     ]
    ],
-   "matchDistance_pt": 2.803,
-   "geometrySource": "sources/structure/K-400-תכנית יסודות.pdf פס נקודות בטון (stipple) – ציר ואורך (פס משותף לכמה קורות – חולק בין התוויות)",
-   "status": "provisional",
+   "geometrySource": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf + K-22 – שני קווי השפה של הקורה",
+   "status": "source",
    "overBasement": false,
    "stage": "slab",
    "layer": "groundFloorBeams"

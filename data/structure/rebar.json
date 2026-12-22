@@ -5114,6 +5114,19 @@
       509,
       407
      ]
+    },
+    {
+     "count": 6,
+     "dia_mm": 12,
+     "spacing_cm": null,
+     "length_cm": 1010,
+     "position": "top",
+     "text": "6 ï12 L=1010 -ב.ע",
+     "pt": [
+      463,
+      566
+     ],
+     "countedIn": "B-2"
     }
    ],
    "section": {
@@ -5206,30 +5219,6 @@
       463,
       566
      ]
-    },
-    {
-     "count": 3,
-     "dia_mm": 14,
-     "spacing_cm": null,
-     "length_cm": 460,
-     "position": "bottom",
-     "text": "3 ï14 L=460 -ב.ת",
-     "pt": [
-      443,
-      872
-     ]
-    },
-    {
-     "count": 3,
-     "dia_mm": 14,
-     "spacing_cm": null,
-     "length_cm": 460,
-     "position": "top",
-     "text": "3 ï14 L=460 -ב.ע",
-     "pt": [
-      406,
-      872
-     ]
     }
    ],
    "section": {
@@ -5299,7 +5288,32 @@
     596.0,
     879.8
    ],
-   "bars": [],
+   "bars": [
+    {
+     "count": 3,
+     "dia_mm": 14,
+     "spacing_cm": null,
+     "length_cm": 460,
+     "position": "bottom",
+     "text": "3 ï14 L=460 -ב.ת",
+     "pt": [
+      443,
+      872
+     ]
+    },
+    {
+     "count": 3,
+     "dia_mm": 14,
+     "spacing_cm": null,
+     "length_cm": 460,
+     "position": "top",
+     "text": "3 ï14 L=460 -ב.ע",
+     "pt": [
+      406,
+      872
+     ]
+    }
+   ],
    "section": {
     "stirrups": [
      "ï8 @15",
@@ -7901,8 +7915,9 @@
    "leader": true,
    "count": 10,
    "dia_mm": 12,
-   "element": "C5",
-   "elementKind": "column"
+   "element": null,
+   "elementKind": null,
+   "repeats": "K-22 C5"
   },
   {
    "sheet": "K-32",
@@ -7919,8 +7934,9 @@
    "leader": true,
    "count": 10,
    "dia_mm": 12,
-   "element": "C4",
-   "elementKind": "column"
+   "element": null,
+   "elementKind": null,
+   "repeats": "K-22 C4"
   },
   {
    "sheet": "K-32",
@@ -7937,8 +7953,9 @@
    "leader": true,
    "count": 30,
    "dia_mm": 12,
-   "element": "FW7",
-   "elementKind": "wall"
+   "element": null,
+   "elementKind": null,
+   "repeats": "K-22 GW6"
   },
   {
    "sheet": "K-32",
@@ -8009,8 +8026,9 @@
    "leader": true,
    "count": 10,
    "dia_mm": 12,
-   "element": "FW10",
-   "elementKind": "wall"
+   "element": null,
+   "elementKind": null,
+   "repeats": "K-22 GW14"
   },
   {
    "sheet": "K-32",
@@ -8028,7 +8046,8 @@
    "count": 10,
    "dia_mm": 12,
    "element": null,
-   "elementKind": null
+   "elementKind": null,
+   "repeats": "K-22 C7"
   },
   {
    "sheet": "K-32",
@@ -8046,7 +8065,8 @@
    "count": 10,
    "dia_mm": 12,
    "element": null,
-   "elementKind": null
+   "elementKind": null,
+   "repeats": "K-22 C13"
   },
   {
    "sheet": "K-32",
@@ -8064,7 +8084,8 @@
    "count": 10,
    "dia_mm": 12,
    "element": null,
-   "elementKind": null
+   "elementKind": null,
+   "repeats": "K-22 C8"
   },
   {
    "sheet": "K-32",
@@ -8099,8 +8120,9 @@
    "leader": true,
    "count": 14,
    "dia_mm": 12,
-   "element": "C9",
-   "elementKind": "column"
+   "element": null,
+   "elementKind": null,
+   "repeats": "K-22 C9"
   },
   {
    "sheet": "K-32",
@@ -8135,8 +8157,9 @@
    "leader": true,
    "count": 24,
    "dia_mm": 12,
-   "element": "FW8",
-   "elementKind": "wall"
+   "element": null,
+   "elementKind": null,
+   "repeats": "K-22 GW9"
   },
   {
    "sheet": "K-32",
@@ -8215,8 +8238,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW4",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8237,8 +8260,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW7",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8259,8 +8282,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW3",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8281,8 +8304,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW5",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8303,8 +8326,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW2",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8325,8 +8348,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW3",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8347,8 +8370,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW1",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8369,8 +8392,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW1",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8391,8 +8414,8 @@
     15,
     15
    ],
-   "element": null,
-   "elementKind": null
+   "element": "RW1",
+   "elementKind": "wall"
   },
   {
    "sheet": "K-42",
@@ -8553,7 +8576,7 @@
    "leader": true,
    "count": 10,
    "dia_mm": 12,
-   "element": "FW10",
+   "element": "FW3",
    "elementKind": "wall"
   }
  ],

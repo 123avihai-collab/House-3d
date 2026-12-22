@@ -350,6 +350,7 @@ def beam_rebar(b):
         return [dict(desc='אין פריסת ברזל לקורה – יחס קירות', ratio='wall', src='לא נמצאה בגיליונות K-x2', status='provisional')]
     out = []
     for x in b.get('bars', []):
+        if x.get('countedIn'): continue          # the same bar runs on from the neighbouring beam
         out.append(dict(desc=f"{x['count']}ø{x['dia_mm']} L={x['length_cm']} {'ב.ע' if x['position'] == 'top' else 'ב.ת'}", dia=x['dia_mm'], count=x['count'], length=x['length_cm'] / 100,
                         src=f"{b['sheet']} {x['text']}", status='source'))
     s = parse_stirrup((b.get('section') or {}).get('stirrups'))

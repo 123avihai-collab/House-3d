@@ -59,17 +59,20 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     info.measureSnap = await (async () => {
       const t = await page.evaluate(() => {
         const a = window.__app, C = a.coords; let best = null;
-        for (const w of a.data.floorRoof.walls) { const r = w.footprintITM; for (let i = 0; i < r.length; i++) { const P = r[i], Q = r[(i + 1) % r.length]; const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]); if (!best || L > best.L) best = { L, P, Q, top: w.topRel }; } }
+        for (const w of a.data.floorRoof.walls) { const r = w.footprintITM; for (let i = 0; i < r.length; i++) { const P = r[i], Q = r[(i + 1) % r.length]; const L = Math.hypot(Q[0] - P[0], Q[1] - P[1]); if (!best || L > best.L) best = { L, P, Q, top: w.topRel, r }; } }
         const pa = C.toLocal(best.P[0], best.P[1], C.H0 + best.top), pb = C.toLocal(best.Q[0], best.Q[1], C.H0 + best.top), c = pa.clone().lerp(pb, 0.5);
         a.store.set({ stageIndex: a.data.tags.sequence.length - 1 }, { record: false });
         a.viewer.controls.target.copy(c); a.viewer.camera.position.set(c.x + 6, c.y + 14, c.z + 9); a.viewer.controls.update(); a.viewer.camera.updateMatrixWorld(); a.viewer.invalidate();
         a.setTool('measure'); const m = a.tools.measure; m.clearAll(); m.setOpt('snap', true); m.setOpt('ortho', false);
         const el = a.viewer.renderer.domElement.getBoundingClientRect();
         const sc = (v) => { const s = m.snapper.toScreen(v); return [s.x + el.left, s.y + el.top]; };
-        return { L: best.L, pts: [sc(pa), sc(pb)] };
+        // 6 px from the corner towards the middle of the parapet's top (a fixed +6 / -6 fell off the wall, onto beam B-2 behind it)
+        const n = best.r.length, M = sc(C.toLocal(best.r.reduce((q, p) => q + p[0], 0) / n, best.r.reduce((q, p) => q + p[1], 0) / n, C.H0 + best.top));
+        const near = ([x, y]) => { const d = Math.hypot(M[0] - x, M[1] - y); return [x + 6 * (M[0] - x) / d, y + 6 * (M[1] - y) / d]; };
+        return { L: best.L, pts: [near(sc(pa)), near(sc(pb))] };
       });
       await page.waitForTimeout(600);
-      for (const [x, y] of t.pts) { await page.mouse.move(x + 6, y - 6); await page.waitForTimeout(80); await page.mouse.click(x + 6, y - 6); await page.waitForTimeout(150); }
+      for (const [x, y] of t.pts) { await page.mouse.move(x, y); await page.waitForTimeout(80); await page.mouse.click(x, y); await page.waitForTimeout(150); }
       const r = await page.evaluate(() => { const it = window.__app.tools.measure.items[0]; return it && { d3: it.d3, k: it.ka + '/' + it.kb, dy: it.dy }; });
       await page.evaluate(() => { window.__app.tools.measure.clearAll(); window.__app.setTool('inspect'); });
       return r && Math.abs(r.d3 - t.L) < 0.001 && r.k === 'vertex/vertex' ? 'ok' : JSON.stringify({ src: t.L, r });
@@ -214,8 +217,15 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const a = window.__app, U = a.ui, P = a.prefs, bad = [];
       for (const [id] of U.tabs) { U.openTab(id); if (!document.querySelector(`.mainbar button.on`) || U.tab !== id) bad.push('tab ' + id); }
       if (U.sectionOf('sun').id !== 'view' || U.sectionOf('fixes').id !== 'review' || U.sectionOf('finishes').id !== 'data') bad.push('sections');
-      U.openTab('layers'); U.domain = 'structure'; U.refreshPanel('layers');
-      if (!document.querySelector('.layers .domains .dom.cur') || !document.querySelector('.layers .dhead')) bad.push('domains');
+      // control centre (22.12.2026): one switch per subject, every layer listed exactly once, a subject switch hides and brings back its layers
+      U.openTab('layers'); const steps = [...document.querySelectorAll('.cc .cc-step')], K = { ...a.store.get().layers };
+      if (U.tab !== 'control' || steps.length < 8 || steps.some(d => d.querySelectorAll('summary input').length !== 1)) bad.push('control centre');
+      const names = [...document.querySelectorAll('.cc .cc-step label.lrow > span')].map(e => e.textContent), all = a.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && U.layerSteps()[l.id] != null).map(l => l.label.replace(/\s*\(שלב \d+\)/, '')));
+      if (all.some(n => names.filter(x => x === n).length !== all.filter(x => x === n).length)) bad.push('layer missing or twice: ' + all.filter(n => names.filter(x => x === n).length !== all.filter(x => x === n).length));
+      const frame = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'שלד').querySelector('summary input');
+      a.store.set({ layers: { ...K, groundColumns: true } }); frame().click(); const off = a.store.get().layers.groundColumns; if (off === false) frame().click();
+      if (a.store.get().layers.groundColumns !== true) bad.push('subject switch on'); if (off !== false) { frame().click(); if (a.store.get().layers.groundColumns !== false) bad.push('subject switch off'); }
+      a.store.set({ layers: K }, { record: false });
       const L0 = { ...a.store.get().layers };
       // saved view without one layer (= saved before it existed) -> applying it turns that layer off, the rest unchanged
       const id = 'groundSlab'; const v = P.snapshot(false); delete v.layers[id]; a.store.set({ layers: { ...L0, [id]: true } });

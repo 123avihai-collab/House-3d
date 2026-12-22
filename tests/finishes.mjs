@@ -78,7 +78,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     await F.setWp({ wet: 0.3, shower: 2.0 });
     r.wall1 = +F.totals().extras.waterproofWalls.toFixed(3); r.items1 = a.registry.items.filter(i => i.meta.kind === 'waterproofing').length;
     r.top = Math.max(...F.wpWalls().filter(w => w.shower).map(w => +(w.z1 - w.finish).toFixed(3)));
-    a.ui.openTab('layers'); a.ui.domain = 'waterproofingGroup'; a.ui.refreshPanel('layers');
+    a.ui.openTab('finishes');
     r.inputs = document.querySelectorAll('.wp-ctl input.wp-h').length;
     await F.setWp({ wet: null, shower: null });
     r.wall2 = +F.totals().extras.waterproofWalls.toFixed(3); r.back = { ...F.wpH };

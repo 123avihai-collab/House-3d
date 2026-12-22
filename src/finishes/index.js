@@ -760,10 +760,12 @@ class Finishes {
     const app = this.app, s = app.store.get(), T = this.totals();
     const setLayers = (patch) => app.store.set({ layers: { ...app.store.get().layers, ...patch } }, { label: 'layers' });
     const wrap = h('div', { class: 'finishes' });
-    wrap.append(h('p', { class: 'muted' }, 'כמויות נגזרות מהגיאומטריה של המודל (קירות, פתחים, תקרות, קורות). הצגה / הסתרה של הטיח, האיטום והריצוף – בלשונית "שכבות".'));
+    wrap.append(h('p', { class: 'muted' }, 'כמויות נגזרות מהגיאומטריה של המודל (קירות, פתחים, תקרות, קורות). הצגה / הסתרה של הטיח, האיטום והריצוף – ב"תצוגה".'));
     // legend + quantities + prices
     const priceIn = (id) => h('input', { type: 'number', min: 0, step: 1, class: 'price', placeholder: '₪', value: this.prices[id] ?? '', onchange: (e) => { this.setPrice(id, e.target.value); ui.refreshPanel('finishes'); } });
     const scaf = (ty) => Object.values(T.scaffold).reduce((a, o) => a + (o[ty] || 0), 0);
+    // the wet-room waterproofing heights: their panel (old layers tab) is gone since 12.12.2026, so they are set here
+    wrap.append(h('details', { class: 'grp' }, h('summary', {}, 'גובה איטום בחדרים רטובים'), this.controls('waterproofingGroup').querySelector('.wp-ctl')));
     wrap.append(h('h4', {}, 'מקרא וכמויות'), h('table', { class: 'qty' },
       h('tr', {}, h('th', {}, ''), h('th', {}, 'סוג'), h('th', {}, 'נטו מ"ר'), h('th', {}, 'מזה בפיגום'), h('th', {}, 'מחיר ליח\''), h('th', {}, 'עלות')),
       this.types.map(t => {

@@ -16,6 +16,7 @@ node tools/verify_stage1.mjs   # טבלת אימות שלב 1
 node tools/verify_stage2.mjs   # טבלת אימות שלב 2 (חפירה + כלונסאות)
 python3 tools/environment/extract_environment.py   # סביבה: מגרשים שכנים, רחובות, מעטפות -> data/environment/
 python3 tools/environment/extract_sheet04.py       # גיליון 04 סרוק: בית/חניה/כניסה לכל שכן -> data/environment/sheet04.json (אחריו להריץ שוב extract_environment)
+python3 tools/derive_slab_display.py && python3 tools/derive_joints.py   # קווי העצירה בין רצפות, קורות, קירות ועמודים לפי סדר היציקה -> data/structure/{slab,joint}-display.json (--check ב-npm test)
 python3 tools/environment/derive_details.py        # בינוי ופיתוח מפורטים -> data/environment/details.json
 python3 tools/environment/verify_environment.py    # טבלת אימות סביבה -> docs/verification/environment.md
 python3 tools/verify_stage2b.py # טבלת אימות שלב 2ב (קורות, רצפות, קירות מרתף)
@@ -59,6 +60,7 @@ js/
     site.js                גבול מגרש, נקודות, קווי בניין, קווי גובה, תוויות, חץ צפון, רשת ITM
     frontStreet.js         הרחוב בחזית המגרש (רחוב משולב 960): ריצוף לפי החתך, נתיב, תעלה, איים, אבן גן; קו הרחוב של חזית החומה להשוואה
     gateApron.js           כניסת החניה בתוך המגרש – אבן משתלבת "מלבן" אפור גרפיט 15/30/7 (נספח 003 פרט 10) בין GS3 לקו המגרש; נתונים: python3 tools/derive_gate_apron.py → data/site/gate-apron.json (אחרי derive_exterior.py), [אימות](docs/verification/gate-apron.md)
+    joints.js              אלמנט שנעצר בפאת אלמנט אחר: החלקים וקווי המתאר מ-joint-display.json (docs/verification/joints.md)
     excavation.js          בור החפירה ליחידת הדיור: תחתית, דפנות 1:2, חיתוך בגבול המגרש, דיפון, נפח; הגינות – צפונית ובחזית (OC-17): מילוי אדמה מקומית + מצע מהודק 10 ס"מ עד 2 ס"מ מתחת לריצוף הצמוד (GS2 / GS4) + דשא סינטטי 3 ס"מ – קבוצת שכבות "גינון" (gardenTurf / gardenBase / gardenFill; onAtOpen – דלוקות בכל פתיחה, ושקיפות הקומות מתאפסת בכל פתיחה, js/tools/prefs.js); היקף הגינה בחזית: python3 tools/derive_front_garden.py, [אימות](docs/verification/garden-fill.md)
     piles.js               כלונסאות K-400 (גלילי בטון, תווית לכל כלונס, סימון עומס חריג, שיקוף בשלב כלונסאות)
     foundations.js         קירות מרתף, רצפות מרתף, קורות יסוד (framing.json), בריכה (pool.json); פיר כיסוי הבריכה – לפי התוכנית (רצפה 280.10) / OC-18 מועמק ל-280.02 (46 מתחת לסיפון) באדום + ניקוז לבור האיזון ([אימות](docs/verification/pool-cover-pit.md))

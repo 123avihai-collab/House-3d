@@ -273,6 +273,11 @@
   "mortarInset": 0.985,
   "bedProud_m": 0.006
  },
+ "highlight": {
+  "_doc": "js/tools/inspect.js: האלמנט שנלחץ מסומן במלואו (אורך, רוחב, גובה), גם מאחורי אלמנטים אחרים – אביחי 22.12.2026. ערכי תצוגה בלבד. skipLayers: משטחי קרקע, שסימון שלהם צובע את כל המגרש",
+  "color": "#00b8f0", "edgeColor": "#0077c8", "opacity": 0.55, "behindOpacity": 0.32,
+  "skipLayers": ["topoPlanned", "topoExisting2025", "existingOverlay", "backfill", "earthworks", "excavation"]
+ },
  "measure": {
   "ucsIcon": { "length_m": 2.0, "head_m": 0.35 },
   "_doc": "js/tools/measure.js + js/tools/snap.js: snap radius on screen (mouse / touch), edge angle that counts as a real edge (not a triangle diagonal), spatial grid cell for the edge search, the largest mesh that gets full edge snapping (bigger – triangle corners only), colors of the direct line and of the house axes X/Y/Z, marker / dot sizes. Display constants, not model dimensions. The house axes are not set here: they are derived at runtime from the ground floor walls (data/structure/floor-ground.json walls[].footprintITM). markerOffsetPx(_touch): the snap label / position HUD sits this far right-up of the pointer (px) so it does not hide the point; trackDeg: a free point within this angle of an axis locks onto it; axisShare: a line with this share of its length on one axis is named after it (length / width / height). Dots: radius = min(dotRadius_m, dotPx pixels at the point, dotShare × the measured length).",

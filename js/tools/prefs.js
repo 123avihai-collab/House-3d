@@ -50,6 +50,7 @@ export class Prefs {
   snapshot(withStage) {
     const s = this.app.store.get(), o = {};
     for (const k of KEYS) if (k !== 'stageIndex' || withStage) o[k] = structuredClone(s[k]);
+    o.houseAxes = s.quality?.houseAxes !== false;
     return o;
   }
   apply(v, { record = true } = {}) {
@@ -60,6 +61,7 @@ export class Prefs {
       patch.layers = { ...s.layers, ...v.layers };
       for (const id of this.allIds()) if (!(id in v.layers) || this.hidden?.(id)) patch.layers[id] = false;
     }
+    if ('houseAxes' in v) patch.quality = { ...s.quality, houseAxes: v.houseAxes };   // the X / Y / Z icon stays off once turned off
     if (v.labelsOff) patch.labelsOff = { ...v.labelsOff };
     if (v.floors) patch.floors = Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, { ...f, ...(v.floors[k] || {}) }]));
     if (v.stageIndex != null && v.stageIndex < this.app.data.tags.sequence.length) patch.stageIndex = v.stageIndex;

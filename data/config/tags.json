@@ -254,6 +254,8 @@
  "skeletonSystems": [
   "structure"
  ],
+ "_docSkeletonNotHouse": "'רק שלד' = שלד הבית בלבד: בטון של המגרש שאינו הבית (חומות ויסודותיהן) לא מוצג (אביחי 22.12.2026)",
+ "skeletonNotHouse": ["perimeterFootings", "perimeterWalls"],
  "sequence": [
   {
    "id": "existing",

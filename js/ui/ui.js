@@ -183,9 +183,6 @@ export class UI {
       more.lastChild.classList.toggle('on', app.store.get().quality.kindColors !== false);
       app.store.on((st) => document.querySelector('#toolbar [data-k="kindColors"]')?.classList.toggle('on', st.quality.kindColors !== false));
     }
-    more.append(h('button', { 'data-k': 'houseAxes', title: 'צירי הבית X / Y / Z וראשית הצירים', onclick: () => { const q = app.store.get().quality; app.store.set({ quality: { ...q, houseAxes: q.houseAxes === false } }, { label: 'axes' }); } }, 'צירים'));
-    const axOn = (st) => tb.querySelector('[data-k="houseAxes"]').classList.toggle('on', st.quality.houseAxes !== false);
-    axOn(app.store.get()); app.store.on(axOn);
     // labels: of the current step -> all -> none
     more.append(h('button', { 'data-k': 'labels', title: 'תוויות: של השלב הנוכחי / כל התוויות / בלי', onclick: () => {
       const q = app.store.get().quality; const mode = !q.labels ? 'step' : (q.labelMode || 'step') === 'step' ? 'all' : 'off';
@@ -400,7 +397,7 @@ export class UI {
     const all = app.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false)), label = Object.fromEntries(all.map(l => [l.id, l.label]));
     const listed = new Set(app.data.layers.subjects.flatMap(x => x.rows.flatMap(r => r.layers)));
     const SUBJ = app.data.layers.subjects.map(x => ({ ...x, rows: [...x.rows, ...(x.id === 'more' ? all.filter(l => !listed.has(l.id) && l.id in known).map(l => ({ label: l.label, layers: [l.id] })) : [])]
-      .map(r => ({ ...r, layers: r.layers.filter(i => i in label) })).filter(r => r.layers.length) })).filter(x => x.rows.length);
+      .map(r => ({ ...r, layers: r.layers.filter(i => i in label) })).filter(r => r.layers.length || r.quality) })).filter(x => x.rows.length);
     const isOn = (id) => envSet.has(id) && id !== 'northArrow' ? s.layers[id] === true : s.layers[id] !== false;
     // one tap: anything shown -> all off (what was shown is remembered); off -> back to what was shown, or the usual set the first time
     const flip = (key, ids) => (v) => {
@@ -414,6 +411,7 @@ export class UI {
     for (const x of SUBJ) {
       const ids = x.rows.flatMap(r => r.layers), n = ids.filter(isOn).length;
       const row = (r) => {
+        if (r.quality) { const q = s.quality[r.quality] !== false; return h('label', { class: 'row lrow' + (q ? ' on' : ''), 'data-quality': r.quality }, h('span', {}, r.label), h('input', { type: 'checkbox', checked: q, onchange: (e) => app.store.set({ quality: { ...app.store.get().quality, [r.quality]: e.target.checked } }, { label: r.quality }) })); }
         const on = r.layers.some(isOn), its = on ? app.registry.items.filter(i => r.layers.includes(i.tags.layer)) : [], dark = its.length && !its.some(i => i.object.visible), col = LG.find(([t]) => t === r.colorOf)?.[1];
         return h('label', { class: 'row lrow' + (on ? ' on' : '') + (dark ? ' cc-dark' : ''), 'data-layers': r.layers.join(' '), title: (dark ? 'לא נראה עכשיו: קומה מוסתרת, חתך או שלב בנייה מוקדם\n' : '') + r.layers.map(i => label[i]).join('\n') },
           col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers)(e.target.checked) }));
@@ -955,14 +953,11 @@ export class UI {
       h('button', { class: 'small stg-nav', title: 'השלב הקודם', onclick: () => go(app.store.get().stageIndex - 1) }, '›'),
       this.stageSel,
       h('button', { class: 'small stg-nav', title: 'השלב הבא', onclick: () => go(app.store.get().stageIndex + 1) }, '‹'),
-      h('div', { class: 'btns' },
-        h('button', { class: 'small', onclick: () => app.store.set({ stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems }, { label: 'skeleton' }) }, 'רק שלד'),
-        h('button', { class: 'small', onclick: () => app.store.set({ stageIndex: st.length - 1, systemFilter: null }, { label: 'all' }) }, 'הכול'))),
+      h('div', { class: 'btns' })),
       h('div', { class: 'stg-track' }, this.stageRange, ticks),
       this.buildCutRow());
     bar.querySelector('.stg-head .btns').prepend(this.cutBtn);
-    // the bottom bar is gone (Avihai 12.12.2026): its timeline and cut move into the control center, the "רק שלד / הכול" buttons are there as views
-    bar.querySelector('.stg-head .btns')?.querySelectorAll('button:not(.cut-btn)').forEach(b => b.remove());
+    // the bottom bar is gone (Avihai 12.12.2026): its timeline and cut are in the control center
     this.stageBox = h('div', { class: 'cc-stage' + (this.tab === 'control' ? '' : ' hidden') }, h('h4', {}, 'ציר הבנייה'), ...bar.childNodes);
     this.body.before(this.stageBox);
     document.body.classList.add('cc-on');
@@ -1053,11 +1048,11 @@ export class UI {
       if (!t) return '';
       const f = this.app.data.tags.floors.find(x => x.id === t.floor)?.label;
       const sy = this.app.data.tags.systems.find(x => x.id === t.system)?.label;
-      const sg = this.app.data.tags.stages.find(x => x.id === t.stage)?.label;
-      return `קומה: ${f} · מערכת: ${sy} · שלב: ${sg}`;
+      const n = this.app.registry.range(t)[0], sg = this.app.data.tags.sequence[n]?.label;   // the step on the construction timeline
+      return `קומה: ${f} · מערכת: ${sy} · שלב בנייה ${n + 1}: ${sg}`;
     };
     el.replaceChildren(
-      h('button', { class: 'x close', onclick: () => el.classList.add('hidden') }, ic('close')),
+      h('button', { class: 'x close', onclick: () => { el.classList.add('hidden'); this.app.tools.inspect?.clear(); } }, ic('close')),
       h('h3', {}, info.title),
       info.size ? h('div', { class: 'size' }, ...[['אורך', 0], ['רוחב', 1], ['גובה', 2]].map(([k, i]) => h('div', {}, h('b', {}, info.size[i].toFixed(2)), h('small', {}, k)))) : '',
       info.place ? h('div', { class: 'place', dir: 'ltr' }, info.place) : '',

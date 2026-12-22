@@ -52,6 +52,13 @@ def main():
         vert.append((f"basement:{w['id']}", 'wall', elems[-1][1], w['bottomRel'], w['topRel']))
     for c in floors['ground'].get('basementWallCaps') or []:
         vert.append((f"cap:{c.get('wall')}", 'wall', poly(c['footprintITM'], c.get('holesITM')), c['bottomRel'], c['topRel']))
+        elems.append((f"cap:{c.get('wall')}",) + vert[-1][2:])
+    # the double pile cap and the concrete under / over the openings of the basement walls pass through the slab too (22.12.2026)
+    for c in fr['pileCaps']:
+        elems.append((f"found:{c['id']}", poly(c['ringITM']), c['bottomRel'], c['topRel']))
+    for w in fr['basementWalls']:
+        for x in w.get('infill') or []:
+            elems.append((f"basement:{w['id']}", poly(x['ringITM']), x['bottomRel'], x['topRel']))
 
     slabs = []   # (id, polygon, bottomRel, topRel)
     for f, F in floors.items():

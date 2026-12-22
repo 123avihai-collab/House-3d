@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { sheetName, OURS } from '../core/names.js';
+import { jointOf, jointLines } from './joints.js';
 
 // Stage 2b – basement walls, basement floor slabs and foundation beams from data/structure/framing.json.
 // All sizes and levels come from the data (tools/extract_framing.py). Concrete is grey; provisional records get an orange edge.
@@ -55,7 +56,9 @@ export function buildFoundations(ctx) {
     const own = !w.variant || w.variant.show === 'original';
     const pieces = own && w.partsITM ? w.partsITM.map((p) => [p.ringITM, p.holesITM, w.bottomRel, w.topRel]) : [[w.footprintITM, w.holesITM, w.bottomRel, w.topRel]];
     if (own) for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
-    for (const [r, h, b, t] of pieces) { const m = prism(r, h, H(b), H(t), concWall); g.add(m); g.add(edges(m, w.status === 'provisional' ? D.provisionalEdgeColor : (D.elementEdgeColor || '#7d848a'))); }
+    const jw = jointOf(data, `basement:${w.id}`);   // stops at the beams it carries
+    if (jw) { for (const p of jw.pieces) g.add(prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), concWall)); g.add(jointLines(jw, coords, w.status === 'provisional' ? D.provisionalEdgeColor : D.elementEdgeColor)); }
+    else for (const [r, h, b, t] of pieces) { const m = prism(r, h, H(b), H(t), concWall); g.add(m); g.add(edges(m, w.status === 'provisional' ? D.provisionalEdgeColor : (D.elementEdgeColor || '#7d848a'))); }
     if (w.area_m2 != null && w.variant?.show !== 'changed') stats.walls_m3 += w.area_m2 * (w.topRel - w.bottomRel);
     registry.add(g, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'basementWalls' }, {
       id: w.id, label: sheetName(data, w.id).label, name: `${sheetName(data, w.id).label} (${OURS})${w.variant?.show === 'original' ? ' – לפי התוכניות' : ''}`, status: w.status, variant: w.variant,
@@ -153,8 +156,10 @@ export function buildFoundations(ctx) {
     const q = (data.ownerChanges?.changes || []).find(c => c.kind === 'query' && (c.highlight || []).includes(b.id));
     const EB = D.beamInflate_m ?? 0.003, w2 = hw + EB;   // display only: a hair bigger than the slab around it – full section shown, no slab band through it
     const ringD = [[E1 - ux * EB - uy * w2, N1 - uy * EB + ux * w2], [E2 + ux * EB - uy * w2, N2 + uy * EB + ux * w2], [E2 + ux * EB + uy * w2, N2 + uy * EB - ux * w2], [E1 - ux * EB + uy * w2, N1 - uy * EB - ux * w2]];
-    const m = prism(ringD, [], H(b.bottomRel) - EB, H(b.topRel) + EB, q ? new THREE.MeshStandardMaterial({ color: D.ownerChangeColor, roughness: 0.6 }) : concBeam);
-    const g = new THREE.Group(); g.add(m); g.add(edges(m, q ? D.ownerChangeColor : D.provisionalEdgeColor));
+    const mat = q ? new THREE.MeshStandardMaterial({ color: D.ownerChangeColor, roughness: 0.6 }) : concBeam;
+    const g = new THREE.Group(), jb = jointOf(data, `found:${b.id}`), ec = q ? D.ownerChangeColor : D.provisionalEdgeColor;
+    if (jb) { for (const p of jb.pieces) g.add(prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), mat)); g.add(jointLines(jb, coords, ec)); }
+    else { const m = prism(ringD, [], H(b.bottomRel) - EB, H(b.topRel) + EB, mat); g.add(m); g.add(edges(m, ec)); }
     const bn = /^BU-/.test(b.id) ? sheetName(data, b.id) : null;   // BU-x: our own id, no number on the sheet
     g.add(label(`${bn ? 'ללא מספר' : b.id} ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}${q ? ' · ' + q.id + ' לבדיקה' : ''}`, (E1 + E2) / 2, (N1 + N2) / 2, H(b.topRel) + D.labelLift_m, q ? 'lbl oc-tag' : undefined));
     // a K-21 beam under / in the ground slab: the part inside the slab (its thickness D) is counted with the slab
@@ -163,7 +168,7 @@ export function buildFoundations(ctx) {
     stats.beams_m3 += L * b.width_m * (b.depth_m - ovl); stats.beamsCount++;
     const outdoor = (data.tags.outdoorZones || []).includes(data.floorGround?.beamZones?.[b.id]);   // beam of an outdoor slab
     registry.add(g, { floor: b.sheet === 'K-11' ? 'unit' : 'ground', system: 'structure', stage: b.stage, layer: b.layer || 'groundBeams', ...(outdoor ? { step: 'outdoorBeams' } : {}) }, {
-      id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS})` : `קורה ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, status: b.status,
+      grown: [2 * EB, 2 * EB], id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS})` : `קורה ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, status: b.status,
       rows: [...(bn ? [['שם בתוכנית', '— (אין מספר קורה בגיליון)'], [OURS, bn.label]] : []), ['חתך (רוחב/גובה)', `${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} ס"מ`], ['מפלס עליון (O.K)', coords.fmtH(H(b.topRel))],
         ['מפלס תחתון', coords.fmtH(H(b.bottomRel))], ['אורך (בקירוב)', `${L.toFixed(2)} מ'`], ['גיליון', b.sheet]],
       note: (b.layer === 'ceilingBeams' ? 'קורה של תקרת הקרקע מעל המרתף – יושבת על קיר המרתף. ' : b.layer === 'groundFloorBeams' ? 'קורת קומת הקרקע על כלונסאות – נוצקת אחרי קירות המרתף והמילוי, יחד עם רצפת הקרקע. ' : '') + 'חתך ומפלס – מדויקים, מתווית הקורה. מיקום ואורך – בקירוב, לפי פס הבטון בתכנית K-400 (PDF). יוחלף ב-IFC.', source: `${b.source}; ${b.geometrySource}`,
@@ -175,8 +180,9 @@ export function buildFoundations(ctx) {
   const inR = (E, N, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > N) !== (yj > N) && E < (xj - xi) * (N - yi) / (yj - yi) + xi) c = !c; } return c; };
   const capMat = materials.get('concrete').clone(); capMat.name = 'concretePileCap'; capMat.polygonOffset = true; capMat.polygonOffsetFactor = 1; capMat.polygonOffsetUnits = 2;
   for (const c of F.pileCaps || []) {
-    const m = prism(c.ringITM, [], H(c.bottomRel), H(c.topRel), capMat);   // pile cap: plain concrete, not a beam (beams blue). Behind the beams, in front of the slab
-    const g = new THREE.Group(); g.add(m); if (c.status !== 'source') g.add(edges(m, D.provisionalEdgeColor));
+    const jc = jointOf(data, `found:${c.id}`);
+    const ms = (jc?.pieces || [{ ringITM: c.ringITM, holesITM: [], bottomRel: c.bottomRel, topRel: c.topRel }]).map(p => prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), capMat));   // pile cap: plain concrete, not a beam (beams blue). Behind the beams, in front of the slab
+    const g = new THREE.Group(); for (const m of ms) { g.add(m); if (c.status !== 'source') g.add(edges(m, D.provisionalEdgeColor)); }
     const ce = c.ringITM.reduce((a, p) => [a[0] + p[0] / c.ringITM.length, a[1] + p[1] / c.ringITM.length], [0, 0]);
     g.add(label(`ראש כלונס ${c.piles.join('/')} · ${Math.round(c.width_m * 100)}/${Math.round(c.depth_m * 100)}`, ce[0], ce[1], H(c.topRel) + D.labelLift_m));
     stats.beams_m3 += c.size_m[0] * c.size_m[1] * c.depth_m;

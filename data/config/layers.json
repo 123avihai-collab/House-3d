@@ -2,457 +2,83 @@
  "_doc": "Layer tree for the layers/infrastructure panel. 'implemented': false = placeholder (shown as 'בקרוב'). Each layer id is referenced by geometry builders through component tags.",
  "_docSubjects": "מרכז התצוגה: נושא = מתג אחד, שורה = כמה שכבות יחד (rows[].layers). colorOf = השורה במקרא הצבעים (display.json framing.kindColors.legend). כל שכבה מופיעה בשורה אחת בלבד; שכבה שלא רשומה כאן מוצגת לבד תחת 'להשוואה ומדידות' (אביחי 22.12.2026)",
  "subjects": [
-  {
-   "id": "frame",
-   "label": "שלד",
-   "rows": [
-    {
-     "label": "כלונסאות",
-     "layers": [
-      "piles",
-      "pileCaps"
-     ],
-     "colorOf": "כלונסאות"
-    },
-    {
-     "label": "קורות",
-     "layers": [
-      "groundBeams",
-      "ceilingBeams",
-      "groundFloorBeams",
-      "groundCeilingBeams",
-      "roofCeilingBeams"
-     ],
-     "colorOf": "קורות"
-    },
-    {
-     "label": "קירות בטון",
-     "layers": [
-      "basementWalls",
-      "groundWalls",
-      "firstWalls"
-     ],
-     "colorOf": "קירות בטון מזוין"
-    },
-    {
-     "label": "עמודים",
-     "layers": [
-      "groundColumns",
-      "firstColumns"
-     ],
-     "colorOf": "עמודים"
-    },
-    {
-     "label": "רצפות ותקרות",
-     "layers": [
-      "slabs",
-      "underSlabFormers",
-      "groundSlab",
-      "groundOutdoorSlabs",
-      "groundOpenZones",
-      "groundCeiling",
-      "firstCeiling"
-     ],
-     "colorOf": "רצפות ותקרות"
-    },
-    {
-     "label": "מעקות גג",
-     "layers": [
-      "roofWalls"
-     ],
-     "colorOf": "מעקות גג"
-    },
-    {
-     "label": "ממ\"ד",
-     "layers": [
-      "groundMamad",
-      "mamadFrames",
-      "mamadSleeves",
-      "mamadLeaves"
-     ]
-    },
-    {
-     "label": "מדרגות",
-     "layers": [
-      "stairs",
-      "stairsLight",
-      "stairsProposal"
-     ]
-    },
-    {
-     "label": "בריכה וחדר מכונות",
-     "layers": [
-      "pool"
-     ]
-    },
-    {
-     "label": "תמיכות זמניות וקוצים",
-     "layers": [
-      "props",
-      "starters"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "earth",
-   "label": "אדמה, חפירה וגינה",
-   "rows": [
-    {
-     "label": "פני הקרקע",
-     "layers": [
-      "topoPlanned",
-      "topoExisting2025"
-     ]
-    },
-    {
-     "label": "חפירה ומילוי",
-     "layers": [
-      "excavation",
-      "earthworks",
-      "backfill"
-     ]
-    },
-    {
-     "label": "דיפון זמני",
-     "layers": [
-      "shoring"
-     ]
-    },
-    {
-     "label": "גינות",
-     "layers": [
-      "gardenFill",
-      "gardenBase",
-      "gardenTurf"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "yard",
-   "label": "חומות המגרש ופילר",
-   "rows": [
-    {
-     "label": "חומות ויסודות",
-     "layers": [
-      "perimeterFootings",
-      "perimeterWalls",
-      "claddingStone"
-     ]
-    },
-    {
-     "label": "פילר וארון חשמל",
-     "layers": [
-      "pillar",
-      "electricCabinet"
-     ]
-    },
-    {
-     "label": "כניסת החניה",
-     "layers": [
-      "gateApron"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "neighbors",
-   "label": "שכנים",
-   "rows": [
-    {
-     "label": "מגרשים, חומות ועצים",
-     "layers": [
-      "neighborLots",
-      "neighborFences",
-      "neighborTrees"
-     ]
-    },
-    {
-     "label": "בתים",
-     "layers": [
-      "neighborSheet04",
-      "neighborParking",
-      "neighborEntrances"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "street",
-   "label": "רחוב",
-   "rows": [
-    {
-     "label": "רחוב בחזית",
-     "layers": [
-      "frontStreet"
-     ]
-    },
-    {
-     "label": "שאר הרחובות",
-     "layers": [
-      "street",
-      "streetFurniture"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "walls",
-   "label": "קירות בלוקים",
-   "rows": [
-    {
-     "label": "קירות ומחיצות",
-     "layers": [
-      "blockWalls"
-     ]
-    },
-    {
-     "label": "משקופים",
-     "layers": [
-      "lintels"
-     ]
-    },
-    {
-     "label": "ארגזי תריס",
-     "layers": [
-      "shutterBoxes"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "pipes",
-   "label": "אינסטלציה וביוב",
-   "rows": [
-    {
-     "label": "ביוב ושוחות",
-     "layers": [
-      "plSewage",
-      "plPumped",
-      "plChambers"
-     ]
-    },
-    {
-     "label": "מים קרים",
-     "layers": [
-      "plCold"
-     ]
-    },
-    {
-     "label": "מים חמים",
-     "layers": [
-      "plHot"
-     ]
-    },
-    {
-     "label": "מי גשם",
-     "layers": [
-      "plRain"
-     ]
-    },
-    {
-     "label": "הצעת תכנון: פיר, מחלקים וצנרת",
-     "layers": [
-      "plProposal"
-     ]
-    },
-    {
-     "label": "ממצאים לבדיקה",
-     "layers": [
-      "plFindings"
-     ]
-    },
-    {
-     "label": "ביוב – תצוגה קודמת",
-     "layers": [
-      "sewagePipes",
-      "sewageManholes",
-      "drainChambers"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "el",
-   "label": "חשמל",
-   "rows": [
-    {
-     "label": "הזנה ולוחות",
-     "layers": [
-      "elSupply"
-     ]
-    },
-    {
-     "label": "תאורה",
-     "layers": [
-      "lighting",
-      "elCove"
-     ]
-    },
-    {
-     "label": "שקעים ונקודות כוח",
-     "layers": [
-      "sockets",
-      "elPower"
-     ]
-    },
-    {
-     "label": "מפסקים",
-     "layers": [
-      "switches"
-     ]
-    },
-    {
-     "label": "תקשורת",
-     "layers": [
-      "comm"
-     ]
-    },
-    {
-     "label": "צנרת חשמל",
-     "layers": [
-      "elConduits"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "fin",
-   "label": "גמרים",
-   "rows": [
-    {
-     "label": "טיח",
-     "layers": [
-      "plaster_interior",
-      "plaster_exterior",
-      "plaster_wet",
-      "plaster_skim"
-     ]
-    },
-    {
-     "label": "איטום",
-     "layers": [
-      "waterproofing",
-      "wetProofing"
-     ]
-    },
-    {
-     "label": "ריצוף פנים",
-     "layers": [
-      "floorFill",
-      "floorScreed",
-      "floorAdhesive",
-      "floorTile"
-     ]
-    },
-    {
-     "label": "ריצוף חוץ",
-     "layers": [
-      "extFill",
-      "extProofing",
-      "extAdhesive",
-      "extTile"
-     ]
-    },
-    {
-     "label": "ריצוף הבריכה",
-     "layers": [
-      "poolTile",
-      "poolCoping"
-     ]
-    },
-    {
-     "label": "מכסי חדר המכונות",
-     "layers": [
-      "poolHatches"
-     ]
-    },
-    {
-     "label": "תקרות מונמכות",
-     "layers": [
-      "droppedCeiling"
-     ]
-    },
-    {
-     "label": "חיפוי חוץ",
-     "layers": [
-      "claddingSchlicht",
-      "claddingAluminium",
-      "claddingOther"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "marks",
-   "label": "סימונים וקווים",
-   "rows": [
-    {
-     "label": "לבדיקה (באדום)",
-     "layers": [
-      "ownerChanges",
-      "attentionMarks"
-     ]
-    },
-    {
-     "label": "קווי מגרש וגבהים",
-     "layers": [
-      "plotBoundary",
-      "buildingLines",
-      "plannedHeights",
-      "pavedEntries",
-      "northArrow"
-     ]
-    },
-    {
-     "label": "שמות חדרים",
-     "layers": [
-      "roomLabels"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "more",
-   "label": "להשוואה ומדידות",
-   "rows": [
-    {
-     "label": "קרקע קיימת 2025",
-     "layers": [
-      "existingOverlay"
-     ]
-    },
-    {
-     "label": "נקודות מדידה וקווי גובה",
-     "layers": [
-      "surveyPoints2025",
-      "surveyPoints2023",
-      "contours",
-      "streetHeightOutline",
-      "frontStreetProfile"
-     ]
-    },
-    {
-     "label": "קווים ומספרי מגרשים בסביבה",
-     "layers": [
-      "neighborLotLines",
-      "neighborBuildingLines",
-      "neighborLabels",
-      "contextParcels",
-      "itmGrid"
-     ]
-    },
-    {
-     "label": "בתי שכנים כגושים",
-     "layers": [
-      "neighborHouses",
-      "neighborEnvelopes"
-     ]
-    }
-   ]
-  }
- ],
+    { "id": "earth", "label": "אדמה וחפירה", "rows": [
+      {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},
+      {"label": "דיפון זמני", "layers": ["shoring"]},
+      {"label": "חפירה ומילוי", "layers": ["excavation", "earthworks", "backfill"]} ] },
+    { "id": "frame", "label": "שלד", "rows": [
+      {"label": "כלונסאות", "layers": ["piles", "pileCaps"], "colorOf": "כלונסאות"},
+      {"label": "קורות מרתף", "layers": ["groundBeams"], "colorOf": "קורות"},
+      {"label": "רצפת מרתף", "layers": ["slabs"], "colorOf": "רצפות ותקרות"},
+      {"label": "קירות מרתף", "layers": ["basementWalls"], "colorOf": "קירות בטון מזוין"},
+      {"label": "בריכה וחדר מכונות", "layers": ["pool"]},
+      {"label": "איטום קירות המרתף", "layers": ["waterproofing"]},
+      {"label": "בטון רזה והפרדה", "layers": ["underSlabFormers"]},
+      {"label": "קורות קרקע", "layers": ["groundFloorBeams", "ceilingBeams"], "colorOf": "קורות"},
+      {"label": "רצפת קרקע", "layers": ["groundSlab", "groundOpenZones"], "colorOf": "רצפות ותקרות"},
+      {"label": "מדרגות למרתף ולחצר", "layers": ["stairs"]},
+      {"label": "קירות קרקע", "layers": ["groundWalls"], "colorOf": "קירות בטון מזוין"},
+      {"label": "עמודי קרקע", "layers": ["groundColumns"], "colorOf": "עמודים"},
+      {"label": "ממ\"ד", "layers": ["groundMamad", "mamadFrames", "mamadSleeves", "mamadLeaves"]},
+      {"label": "קורות תקרת הקרקע", "layers": ["groundCeilingBeams"], "colorOf": "קורות"},
+      {"label": "תקרת קרקע", "layers": ["groundCeiling"], "colorOf": "רצפות ותקרות"},
+      {"label": "מדרגות לקומה א'", "layers": ["stairsProposal", "stairsLight"]},
+      {"label": "קירות קומה א'", "layers": ["firstWalls"], "colorOf": "קירות בטון מזוין"},
+      {"label": "עמודי קומה א'", "layers": ["firstColumns"], "colorOf": "עמודים"},
+      {"label": "תקרת הגג", "layers": ["firstCeiling"], "colorOf": "רצפות ותקרות"},
+      {"label": "מעקות וקורות הגג", "layers": ["roofWalls", "roofCeilingBeams"], "colorOf": "מעקות גג"},
+      {"label": "תמיכות זמניות וקוצים", "layers": ["props", "starters"]} ] },
+    { "id": "walls", "label": "קירות בלוקים", "rows": [
+      {"label": "קירות ומחיצות", "layers": ["blockWalls"]},
+      {"label": "משקופים", "layers": ["lintels"]},
+      {"label": "ארגזי תריס", "layers": ["shutterBoxes"]} ] },
+    { "id": "yard", "label": "חומות, רצפות חוץ וגינה", "rows": [
+      {"label": "חומות ויסודות", "layers": ["perimeterFootings", "perimeterWalls", "claddingStone"]},
+      {"label": "פילר וארון חשמל", "layers": ["pillar", "electricCabinet"]},
+      {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
+      {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]} ,
+      {"label": "כניסת החניה", "layers": ["gateApron"]} ] },
+    { "id": "pipes", "label": "אינסטלציה וביוב", "rows": [
+      {"label": "ביוב ושוחות", "layers": ["plSewage", "plPumped", "plChambers"]},
+      {"label": "מים קרים", "layers": ["plCold"]},
+      {"label": "מים חמים", "layers": ["plHot"]},
+      {"label": "מי גשם", "layers": ["plRain"]},
+      {"label": "הצעת תכנון: פיר, מחלקים וצנרת", "layers": ["plProposal"]},
+      {"label": "ממצאים לבדיקה", "layers": ["plFindings"]},
+      {"label": "ביוב – תצוגה קודמת", "layers": ["sewagePipes", "sewageManholes", "drainChambers"]} ] },
+    { "id": "el", "label": "חשמל", "rows": [
+      {"label": "הזנה ולוחות", "layers": ["elSupply"]},
+      {"label": "תאורה", "layers": ["lighting", "elCove"]},
+      {"label": "שקעים ונקודות כוח", "layers": ["sockets", "elPower"]},
+      {"label": "מפסקים", "layers": ["switches"]},
+      {"label": "תקשורת", "layers": ["comm"]},
+      {"label": "צנרת חשמל", "layers": ["elConduits"]} ] },
+    { "id": "fin", "label": "גמרים", "rows": [
+      {"label": "תקרות מונמכות", "layers": ["droppedCeiling"]},
+      {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
+      {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
+      {"label": "ריצוף פנים", "layers": ["floorFill", "floorScreed", "floorAdhesive", "floorTile"]},
+      {"label": "ריצוף חוץ", "layers": ["extFill", "extProofing", "extAdhesive", "extTile"]},
+      {"label": "ריצוף הבריכה", "layers": ["poolTile", "poolCoping"]},
+      {"label": "מכסי חדר המכונות", "layers": ["poolHatches"]},
+      {"label": "חיפוי חוץ", "layers": ["claddingSchlicht", "claddingAluminium", "claddingOther"]} ] },
+    { "id": "marks", "label": "סימונים וקווים", "rows": [
+      {"label": "לבדיקה (באדום)", "layers": ["ownerChanges", "attentionMarks"]},
+      {"label": "קווי מגרש וגבהים", "layers": ["plotBoundary", "buildingLines", "plannedHeights", "pavedEntries", "northArrow"]},
+      {"label": "שמות חדרים", "layers": ["roomLabels"]},
+      {"label": "צירי X / Y / Z", "layers": [], "quality": "houseAxes"} ] },
+    { "id": "neighbors", "label": "שכנים", "rows": [
+      {"label": "מגרשים, חומות ועצים", "layers": ["neighborLots", "neighborFences", "neighborTrees"]},
+      {"label": "בתים", "layers": ["neighborSheet04", "neighborParking", "neighborEntrances"]} ] },
+    { "id": "street", "label": "רחוב", "rows": [
+      {"label": "רחוב בחזית", "layers": ["frontStreet"]},
+      {"label": "שאר הרחובות", "layers": ["street", "streetFurniture"]} ] },
+    { "id": "more", "label": "להשוואה ומדידות", "rows": [
+      {"label": "קרקע קיימת 2025", "layers": ["existingOverlay"]},
+      {"label": "נקודות מדידה וקווי גובה", "layers": ["surveyPoints2025", "surveyPoints2023", "contours", "streetHeightOutline", "frontStreetProfile"]},
+      {"label": "קווים ומספרי מגרשים בסביבה", "layers": ["neighborLotLines", "neighborBuildingLines", "neighborLabels", "contextParcels", "itmGrid"]},
+      {"label": "בתי שכנים כגושים", "layers": ["neighborHouses", "neighborEnvelopes"]} ] }
+  ],
  "groups": [
   {
    "id": "terrainStreet",

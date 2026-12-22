@@ -1,5 +1,5 @@
 // Headless smoke test: serves the site, loads it (desktop + phone), fails on any console error.
-// Usage: node tests/smoke.mjs [--shots dir]
+// Usage: node tests/smoke.mjs [--shots dir] [--only desktop|phone]   (--only: the two parts can run side by side)
 import { createRequire } from 'module';
 import { execSync } from 'child_process';
 const require = createRequire(import.meta.url);
@@ -25,6 +25,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 let failed = false;
 const results = {};
 for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 } }], ['phone', devices['Pixel 7']]]) {
+  if (process.argv.includes('--only') && process.argv[process.argv.indexOf('--only') + 1] !== name) continue;
   const ctx = await browser.newContext(opts);
   const page = await ctx.newPage();
   const errors = [];
@@ -223,7 +224,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const names = [...document.querySelectorAll('.cc .cc-step label[data-layers]')].flatMap(e => e.dataset.layers.split(' ')), all = a.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && U.layerSteps()[l.id] != null).map(l => l.id));
       if (all.some(n => names.filter(x => x === n).length !== 1)) bad.push('layer missing or twice: ' + all.filter(n => names.filter(x => x === n).length !== 1));
       // one tap clears a subject and the next brings back exactly what was shown (22.12.2026): soil, neighbours, street
-      for (const [sid, L] of [['earth', 'topoPlanned excavation backfill shoring gardenTurf'], ['neighbors', 'neighborLots neighborSheet04'], ['street', 'frontStreet street']]) {
+      for (const [sid, L] of [['earth', 'topoPlanned excavation backfill shoring'], ['neighbors', 'neighborLots neighborSheet04'], ['street', 'frontStreet street']]) {
         const box = () => document.querySelector(`.cc [data-subject="${sid}"] summary input`), vis = () => a.registry.items.filter(i => i.object.visible && L.split(' ').includes(i.tags.layer)).length;
         if (!box().checked) box().click(); const n0 = vis(), l0 = JSON.stringify(a.store.get().layers); box().click(); if (!n0 || vis()) bad.push(sid + ' off ' + n0 + '/' + vis());
         box().click(); if (JSON.stringify(a.store.get().layers) !== l0) bad.push(sid + ' back on');
@@ -232,8 +233,18 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       // basement alone: the beams over it stay, and "רק שלד" leaves concrete only
       const F0 = a.store.get().floors; a.store.set({ floors: Object.fromEntries(Object.entries(F0).map(([k, f]) => [k, { ...f, visible: k === 'unit' }])) }, { record: false });
       if (!a.registry.items.some(i => i.object.visible && i.tags.layer === 'ceilingBeams') || a.registry.items.some(i => i.object.visible && i.tags.layer === 'groundSlab')) bad.push('basement frame');
-      a.store.set({ floors: F0, systemFilter: a.data.tags.skeletonSystems }, { record: false }); if (a.registry.items.some(i => i.object.visible && i.tags.system !== 'structure')) bad.push('skeleton only');
+      a.store.set({ floors: F0, systemFilter: a.data.tags.skeletonSystems }, { record: false }); if (a.registry.items.some(i => i.object.visible && (i.tags.system !== 'structure' || /^perimeter/.test(i.tags.layer)))) bad.push('skeleton only');
       a.store.set({ systemFilter: null }, { record: false }); U.refreshPanel();
+      // rows of the skeleton and of the plot stand in the order of construction (22.12.2026)
+      const main = (v) => v.length ? [...new Set(v)].sort((p, q) => v.filter(x => x === q).length - v.filter(x => x === p).length || p - q)[0] : Infinity;   // the step most of the row's parts are built in
+      for (const sid of ['frame', 'yard']) {
+        const st = a.data.layers.subjects.find(x => x.id === sid).rows.map(r => [r.label, main(a.registry.items.filter(i => r.layers.includes(i.tags.layer)).map(i => a.registry.range(i.tags)[0]))]).filter(([l, n]) => isFinite(n) && !/זמניות|מדרגות לקומה/.test(l));
+        st.forEach(([l, n], i) => { if (i && n < st[i - 1][1]) bad.push(`order ${l} ${n + 1} after ${st[i - 1][1] + 1}`); });
+      }
+      // the X / Y / Z icon has its switch; a click marks the whole element and a new click / hiding it clears the mark
+      const ax = () => document.querySelector('.cc [data-quality="houseAxes"] input'); ax().click(); if (a.frame.icon.visible) bad.push('axes off'); U.refreshPanel(); ax().click(); if (!a.frame.icon.visible) bad.push('axes on');
+      const T = a.tools.inspect, bm = a.registry.items.find(i => i.meta.id === 'B-53'); T.showFor(bm); if (T.marked !== bm || T.group.children.length < 3) bad.push('mark');
+      a.store.set({ layers: { ...K, [bm.tags.layer]: false } }, { record: false }); if (T.group.children.length) bad.push('mark stays'); a.store.set({ layers: K }, { record: false }); U.showInfo(null);
       const frame = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'שלד').querySelector('summary input');
       a.store.set({ layers: { ...K, groundColumns: true } }); frame().click(); const off = a.store.get().layers.groundColumns; if (off === false) frame().click();
       if (a.store.get().layers.groundColumns !== true) bad.push('subject switch on'); if (off !== false) { frame().click(); if (a.store.get().layers.groundColumns !== false) bad.push('subject switch off'); }

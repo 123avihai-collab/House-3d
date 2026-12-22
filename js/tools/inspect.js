@@ -1,8 +1,7 @@
 import * as THREE from 'three';
-import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { nearestOnSegment } from '../geometry/tin.js';
 import { shown } from '../core/names.js';
-import { elementAxes, elementBox, elementOf } from './snap.js';
+import { Snapper, elementAxes, elementBox, elementOf } from './snap.js';
 
 // Dimensions tool: click a component -> its dimensions, reinforcement (rebar sheets), source, and distances from the clicked
 // point to the nearest lot lines and to the nearest concrete walls at that level.
@@ -11,11 +10,36 @@ export class InspectTool {
     this.app = app;
     this.group = new THREE.Group();
     app.viewer.scene.add(this.group);
-    this.highlight = null;
+    this.snap = new Snapper(app);
+    app.registry.onChange(() => { if (this.group.children.length && !this.marked?.object.visible) this.clear(); });   // hidden element: its mark goes too
   }
   activate() {  }
   deactivate() { this.clear(); }
-  clear() { this.group.clear(); this.app.viewer.invalidate(); }
+  clear() { for (const o of this.group.children) if (o.userData.own) o.geometry.dispose(); this.group.clear(); this.marked = null; this.app.viewer.invalidate(); }
+  // the whole element that was clicked, over its full length / width / height (Avihai 22.12.2026): its own geometry drawn once more in
+  // the mark colour – strong where it is seen, faint where it runs behind / inside others – and its edges. No copy of the geometry.
+  mark(comp) {
+    const C = this.app.display.highlight, root = comp?.object; if (!root || C.skipLayers.includes(comp.tags.layer)) return;
+    this.mats ||= { seen: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }),
+      behind: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.behindOpacity, depthWrite: false, depthTest: false }),
+      edge: new THREE.LineBasicMaterial({ color: C.edgeColor, transparent: true, depthTest: false }) };
+    root.updateWorldMatrix(true, true); this.marked = comp;
+    const put = (o, src, order) => { o.matrixAutoUpdate = false; o.matrix.copy(src.matrixWorld); o.renderOrder = order; o.raycast = () => {}; this.group.add(o); };
+    const lines = []; root.traverse((o) => { if (o.isLineSegments && o.visible && !o.userData.annotation && !o.material.isLineDashedMaterial) lines.push(o); });
+    for (const l of lines) put(new THREE.LineSegments(l.geometry, this.mats.edge), l, 10);
+    root.traverse((o) => {
+      if (!o.isMesh || !o.visible || o.userData.sectionCap || !o.geometry?.attributes?.position) return;
+      for (const [mat, order] of [[this.mats.behind, 8], [this.mats.seen, 9]]) {
+        const m = o.isInstancedMesh ? new THREE.InstancedMesh(o.geometry, mat, 0) : new THREE.Mesh(o.geometry, mat);
+        if (o.isInstancedMesh) { m.instanceMatrix = o.instanceMatrix; m.count = o.count; m.frustumCulled = false; }
+        put(m, o, order);
+      }
+      if (lines.length || o.isInstancedMesh) return;
+      const E = this.snap.edgesOf(o.geometry); if (!E) return;
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(E.pos, 3));
+      const l = new THREE.LineSegments(g, this.mats.edge); l.userData.own = true; put(l, o, 10);
+    });
+  }
   // the info card of a registry item without a clicked point (search results, rebar checklist)
   showFor(comp) {
     const box = new THREE.Box3().setFromObject(comp.object);
@@ -43,13 +67,14 @@ export class InspectTool {
   size(hit) {
     const root = elementOf(hit), M = this.app.tools.measure; if (!root || !M) return null;
     const ax = elementAxes(M.snapper, hit, this.app.display.measure?.axisHistogramBinDeg ?? 0.5) || M.house;
-    const b = elementBox(root, ax); return b && b.h > 0 ? [b.l, b.w, b.h] : null;
+    const b = elementBox(root, ax); const [g, gh] = hit.object.userData.component?.meta.grown || [0, 0];   // beams / columns are drawn a hair bigger (display.json beamInflate_m)
+    return b && b.h > 0 ? [b.l - g, b.w - g, b.h - gh] : null;
   }
   handleClick(hit, noLines = false) {
     this.clear();
     if (!hit) { this.app.ui.showInfo(null); this.app.labels?.select(null); return; }
     const comp = hit.object.userData.component;
-    this.app.labels?.select(comp);
+    this.app.labels?.select(comp); this.mark(comp);
     const { coords } = this.app;
     const P = coords.fromLocal(hit.point);
     const rows = [];
@@ -75,14 +100,6 @@ export class InspectTool {
     rows.push(['מרחק לגבולות מגרש 5187', d.slice(0, 2).map(x => `${x.dist.toFixed(3)} מ'`).join(' · ')]);
     const wn = this.wallsNear(P.E, P.N, P.H - coords.H0).filter(w => w.id !== m.id).slice(0, 2);
     if (wn.length) rows.push(['מרחק לקירות בטון (באותו גובה)', wn.map(w => `${shown(this.app.data, w.id)}: ${w.dist.toFixed(3)} מ'`).join(' · ')]);
-    for (const x of [] /* no distance lines on a click (22.12.2026: too much on screen) – the distances are in the details */) {
-      const a = hit.point.clone(), b = coords.toLocal(x.x, x.y, P.H);
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), new THREE.LineBasicMaterial({ color: '#ffea00', depthTest: false }));
-      line.renderOrder = 11;
-      const div = document.createElement('div'); div.className = 'lbl measure'; div.textContent = `${x.dist.toFixed(2)} מ'`;
-      const l = new CSS2DObject(div); l.position.copy(a).lerp(b, 0.5);
-      this.group.add(line, l);
-    }
     this.app.ui.showInfo({ title: m.name || 'רכיב', size: comp ? this.size(hit) : null, place: this.app.frame.text(hit.point), provisional: !!m.provisional, rows, tags: comp?.tags, source: m.source, note: m.note });
     this.app.viewer.invalidate();
   }

@@ -76,7 +76,8 @@
   "claddingStone": "data/finishes/cladding/stone.json",
   "gateApron": "data/site/gate-apron.json",
   "version": "data/config/version.json",
-  "slabDisplay": "data/structure/slab-display.json"
+  "slabDisplay": "data/structure/slab-display.json",
+  "jointDisplay": "data/structure/joint-display.json"
  },
  "editorFiles": {
   "_doc": "קבצים שרק עורך הצנרת הדו-ממדי (editor.html) טוען; המודל התלת-ממדי לא טוען אותם.",

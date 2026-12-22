@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sheetName, OURS } from '../core/names.js';
+import { jointOf, jointLines } from './joints.js';
 
 // Stage 3 – floor skeleton (data/structure/floor-<floor>.json, tools/extract_floor.py): the floor slab, the walls and columns
 // that rise from it, and its ceiling (slab + beams of the sheet above). No dimensions here – all come from the data.
@@ -26,9 +27,9 @@ export function buildFloorSkeleton(ctx, F) {
   // a cast slab's mesh: its outline minus the beams / walls / columns through its depth (data/structure/slab-display.json,
   // tools/derive_slab_display.py) – the beam shows its full section and no slab band shows inside it (Avihai 11.12.2026)
   const slabPrism = (s, zBot, zTop, mat) => {
-    const parts = data.slabDisplay?.slabs?.[s.id];
+    const j = jointOf(data, `${floor}:${s.id}`), parts = j ? j.pieces : data.slabDisplay?.slabs?.[s.id];   // j: also stops at a perimeter footing
     if (!parts?.length) return prism(s.footprintITM, s.holesITM, zBot, zTop, mat);
-    const ms = parts.map(p => prism(p.ringITM, p.holesITM, zBot, zTop, mat));
+    const ms = parts.map(p => prism(p.ringITM, p.holesITM, j ? H(p.bottomRel) : zBot, j ? H(p.topRel) : zTop, mat));
     if (ms.length === 1) return ms[0];
     const m = new THREE.Mesh(mergeGeometries(ms.map(x => x.geometry), false), mat); m.castShadow = m.receiveShadow = true; return m;
   };
@@ -120,8 +121,10 @@ export function buildFloorSkeleton(ctx, F) {
         let z = p.topRel - total; area += p.area_m2;
         // the outer face of the void formers is closed by vertical concrete boards (K-400 – "לוחות בטון אנכיים") – side faces in
         // concrete, so no box shows where the slab steps down to a lower one (Avihai's note 1 / ק19)
-        U.buildUp.forEach((b, i) => { const m = prism(p.footprintITM, p.holesITM, H(z), H(z + b.thickness_m), mats[i]);
-          if (mats[i] === formerM) m.material = [formerM, boardM]; g.add(m); z += b.thickness_m; });
+        U.buildUp.forEach((b, i) => {   // what is left around the piles, footings and beams (joints)
+          const n = U.pieces.indexOf(p), js = jointOf(data, `lean:${n}:${i}`)?.pieces || [{ ringITM: p.footprintITM, holesITM: p.holesITM, bottomRel: z, topRel: z + b.thickness_m }];
+          for (const q of js) { const m = prism(q.ringITM, q.holesITM, H(q.bottomRel), H(q.topRel), mats[i]); if (mats[i] === formerM) m.material = [formerM, boardM]; g.add(m); }
+          z += b.thickness_m; });
       }
       registry.add(g, { floor: 'ground', system: 'structure', stage: 'slab', layer: 'underSlabFormers', step: outdoor ? 'outdoorBeams' : 'underSlab' }, {
         name: outdoor ? 'בטון רזה + ארגזי פוליביד – מתחת לרצפות ולקורות החוץ' : 'בטון רזה + ארגזי פוליביד – מתחת לרצפת הבית ולקורות K-21',
@@ -132,6 +135,10 @@ export function buildFloorSkeleton(ctx, F) {
       scene.add(g);
     }
   }
+  // joints between columns, beams and walls: the element that gives way comes in pieces from data/structure/joint-display.json
+  // (tools/derive_joints.py). A column under ceiling beams runs through the node up to the slab (columnTops), the beam stops at its faces.
+  const joint = (id) => jointOf(data, `${floor}:${id}`);
+  const inJoint = (g, j, mat, color) => { for (const p of j.pieces) g.add(prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), mat)); if (color) g.add(jointLines(j, coords, color)); };
   // walls rising from the floor
   const wg = new THREE.Group(); const wNotes = new Set();
   const onHold = new Set((data.ownerChanges?.changes || []).filter(o => o.onHold).map(o => o.id));   // a change put on hold: its wall is shown as a normal wall (Avihai 11.12.2026, OC-2)
@@ -143,8 +150,10 @@ export function buildFloorSkeleton(ctx, F) {
     const pieces = w.partsITM ? w.partsITM.map((p) => [p.ringITM, p.holesITM, w.bottomRel, w.topRel]) : [[w.footprintITM, w.holesITM, w.bottomRel, w.topRel]];
     for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
     for (const f of w.raisedITM || []) pieces.push([f.ringITM, f.holesITM, f.bottomRel, f.topRel]);   // part with no beam above: up to the slab (ק17)
-    for (const [r, h, b, t] of pieces) {
-      const m = prism(r, h, H(b), H(t), heldBy ? changeHeld : w.displayKind === 'parapet' ? concParapet : concWall); g.add(m);   // display colour only: roof parapets teal (Avihai 11.12.2026)
+    const jw = joint(w.id), wmat = heldBy ? changeHeld : w.displayKind === 'parapet' ? concParapet : concWall;   // display colour only: roof parapets teal (Avihai 11.12.2026)
+    if (jw) inJoint(g, jw, wmat, cancelledBy || heldBy ? D.ownerChangeRemovedColor : flagged(w.status) ? D.provisionalEdgeColor : D.elementEdgeColor);
+    else for (const [r, h, b, t] of pieces) {
+      const m = prism(r, h, H(b), H(t), wmat); g.add(m);
       if (cancelledBy || heldBy) g.add(edges(m, D.ownerChangeRemovedColor)); else if (flagged(w.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
     }
     if (w.tag) g.add(label(w.tag, w.footprintITM, H(w.topRel) + D.labelLift_m));
@@ -169,38 +178,17 @@ export function buildFloorSkeleton(ctx, F) {
     if (w.note) wNotes.add(w.note);
     scene.add(g);
   }
-  // beam-column joints (Avihai 11.12.2026, same rule as the constructor dashboard): the column runs through the node up to the
-  // ceiling slab (or the beam top where no slab), the beam stops at the column faces – a column is never hidden by the beam it meets
-  const CB = (F.ceiling?.beams || []).filter(b => b.axisITM), CS = F.ceiling?.slab || [];
-  const inRing = (E, N, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > N) !== (yj > N) && E < (xj - xi) * (N - yi) / (yj - yi) + xi) c = !c; } return c; };
-  const beamFrame = (b) => { const [[E1, N1], [E2, N2]] = b.axisITM, len = Math.hypot(E2 - E1, N2 - N1); return { E1, N1, len, ux: (E2 - E1) / len, uy: (N2 - N1) / len, hw: b.width_m / 2 }; };
-  const nodeTol = 0.01, nodeCover = 0.03;   // a column face up to 3 cm inside the beam's side still stops the beam (drawing tolerance)
-  const nodes = new Map();   // column id -> render top; beam -> list of [t0, t1] cut out along its axis
-  const beamCuts = new Map();
   for (const c of F.columns) {
-    let top = c.topRel;
-    const ce = centroid(c.footprintITM);
-    for (const b of CB) {
-      if (b.bottomRel > c.topRel + nodeTol || b.topRel < c.topRel - nodeTol) continue;   // the beam sits on this column's top
-      const fr = beamFrame(b); let t0 = Infinity, t1 = -Infinity, s0 = Infinity, s1 = -Infinity;
-      for (const [E, N] of c.footprintITM) { const dE = E - fr.E1, dN = N - fr.N1, tt = dE * fr.ux + dN * fr.uy, ss = -dE * fr.uy + dN * fr.ux; t0 = Math.min(t0, tt); t1 = Math.max(t1, tt); s0 = Math.min(s0, ss); s1 = Math.max(s1, ss); }
-      if (t1 < nodeTol || t0 > fr.len - nodeTol || s1 < -fr.hw + nodeTol || s0 > fr.hw - nodeTol) continue;   // not under this beam
-      const slab = CS.find(s => inRing(ce[0], ce[1], s.footprintITM) && !(s.holesITM || []).some(h => inRing(ce[0], ce[1], h)));
-      top = Math.max(top, slab && Math.abs(b.topRel - slab.topRel) < nodeTol ? slab.bottomRel : b.topRel);   // flush beam: up to the slab, which fills the rest. Upstand beam: up to its top
-      if (s0 <= -fr.hw + nodeCover && s1 >= fr.hw - nodeCover) { if (!beamCuts.has(b)) beamCuts.set(b, []); beamCuts.get(b).push([Math.max(0, t0), Math.min(fr.len, t1)]); }   // the column covers the beam's width: the beam stops at its faces
+    const g = new THREE.Group(), jc = joint(c.id), top = data.jointDisplay?.columnTops?.[`${floor}:${c.id}`] ?? c.topRel;
+    if (jc) inJoint(g, jc, concCol, flagged(c.status) ? D.provisionalEdgeColor : D.elementEdgeColor);
+    else {
+      const m = prism(c.footprintITM.length === 4 ? grow(c.footprintITM, EC) : c.footprintITM, [], H(c.bottomRel), H(top) + (top > c.topRel ? EC : 0), concCol);
+      g.add(m); g.add(flagged(c.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
     }
-    const up = ({ ground: data.floorFirst, first: data.floorRoof }[floor]?.columns || []).find(u => u.id === c.id);   // the same column on the floor above starts lower: meet it, don't overlap it
-    if (up && up.bottomRel < top) top = Math.max(c.topRel, up.bottomRel);
-    nodes.set(c, top);
-  }
-  (window.__joints ||= {})[floor] = { columnsThrough: [...nodes].filter(([c, t]) => t > c.topRel + nodeTol).map(([c]) => c.id), beamsCut: [...beamCuts.keys()].map(b => b.id) };
-  for (const c of F.columns) {
-    const m = prism(c.footprintITM.length === 4 ? grow(c.footprintITM, EC) : c.footprintITM, [], H(c.bottomRel), H(nodes.get(c) ?? c.topRel) + (nodes.get(c) > c.topRel ? EC : 0), concCol);
-    const g = new THREE.Group(); g.add(m); g.add(flagged(c.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
     g.add(label(`${c.id} ${c.size_cm[0]}/${c.size_cm[1]}`, c.footprintITM, H(c.topRel) + D.labelLift_m));
     stats.columns_m3 += (c.topRel - c.bottomRel) * c.size_cm[0] * c.size_cm[1] / 1e4;   // quantities as on the sheet (the node above is counted with the beam, as before)
     registry.add(g, { floor, system: 'structure', stage: 'walls', layer: L('Columns') }, {
-      id: c.id, name: `עמוד ${c.id}${c.tagK41 && `C${c.tagK41}` !== c.id ? ` (ב-K-41: "${c.tagK41}")` : ''} ${c.size_cm[0]}/${c.size_cm[1]}${floor === 'first' ? " – קומה א'" : ''}`, status: c.status,
+      grown: [jc || c.footprintITM.length === 4 ? 2 * EC : 0, jc ? 2 * EC : top > c.topRel ? EC : 0], id: c.id, name: `עמוד ${c.id}${c.tagK41 && `C${c.tagK41}` !== c.id ? ` (ב-K-41: "${c.tagK41}")` : ''} ${c.size_cm[0]}/${c.size_cm[1]}${floor === 'first' ? " – קומה א'" : ''}`, status: c.status,
       rows: [...(c.ledge ? [['מדרגה מול ' + c.ledge.beam, `רצועה ${Math.round(c.ledge.width_m * 100)} ס"מ נעצרת ${Math.round(c.ledge.stepHeight_m * 100)} ס"מ מתחת לראש הקורה (כמו ב-K-41)`]] : []), ['חתך', `${c.size_cm[0]}/${c.size_cm[1]} ס"מ (תווית: ${c.tagSize_cm.join('/') || '—'})`], ['תחתית / ראש', `${coords.fmtH(H(c.bottomRel))} / ${coords.fmtH(H(c.topRel))}`], ['יושב על', c.standsOn || '— (חסר במקורות)']],
       note: c.note || '', source: c.source,
     });
@@ -227,15 +215,11 @@ export function buildFloorSkeleton(ctx, F) {
       const [[E1, N1], [E2, N2]] = b.axisITM;
       const len = Math.hypot(E2 - E1, N2 - N1), ux = (E2 - E1) / len, uy = (N2 - N1) / len, hw = b.width_m / 2;
       const ring = [[E1 - uy * hw, N1 + ux * hw], [E2 - uy * hw, N2 + ux * hw], [E2 + uy * hw, N2 - ux * hw], [E1 + uy * hw, N1 - ux * hw]];
-      // the beam in pieces between the columns it meets (beam-column joints above)
-      const cuts = (beamCuts.get(b) || []).sort((p, q) => p[0] - q[0]), parts = []; let t = 0;
-      for (const [c0, c1] of cuts) { if (c0 > t + 0.001) parts.push([t, c0]); t = Math.max(t, c1); }
-      if (len > t + 0.001) parts.push([t, len]);
-      const g = new THREE.Group();
-      for (const [a0, a1] of parts) {
-        const A = [E1 + ux * (a0 - EB), N1 + uy * (a0 - EB)], B = [E1 + ux * (a1 + EB), N1 + uy * (a1 + EB)], w2 = hw + EB;
-        const pr = [[A[0] - uy * w2, A[1] + ux * w2], [B[0] - uy * w2, B[1] + ux * w2], [B[0] + uy * w2, B[1] - ux * w2], [A[0] + uy * w2, A[1] - ux * w2]];
-        const m = prism(pr, [], H(b.bottomRel) - EB, H(b.topRel) + EB, concBeam);
+      const g = new THREE.Group(), jb = joint(b.id);
+      if (jb) inJoint(g, jb, concBeam, flagged(b.status) ? D.provisionalEdgeColor : D.elementEdgeColor);
+      else {
+        const A = [E1 - ux * EB, N1 - uy * EB], B = [E2 + ux * EB, N2 + uy * EB], w2 = hw + EB;
+        const m = prism([[A[0] - uy * w2, A[1] + ux * w2], [B[0] - uy * w2, B[1] + ux * w2], [B[0] + uy * w2, B[1] - ux * w2], [A[0] + uy * w2, A[1] - ux * w2]], [], H(b.bottomRel) - EB, H(b.topRel) + EB, concBeam);
         g.add(m); g.add(flagged(b.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
       }
       const bn = b.numbered === false ? sheetName(data, b.id) : null;   // no number on the sheet: our name
@@ -246,7 +230,7 @@ export function buildFloorSkeleton(ctx, F) {
       // perimeter beams of the roof: cast with the parapets as one ring (Avihai's notes 2.4 / 2.5 – step roofWalls)
       registry.add(g, { floor, system: 'structure', stage: 'ceiling', layer: L('CeilingBeams'), ...(b.castWith ? { step: b.castWith } : {}) }, {
         ceilTopRel: C.slab.length ? Math.max(...C.slab.map(x => x.topRel)) : b.topRel,
-        id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS}) – ${F.ceilingLabel || 'תקרת הקרקע'}` : `${b.pergola ? 'קורת פרגולה' : 'קורה'} ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} – ${F.ceilingLabel || 'תקרת הקרקע'}`, status: b.status,
+        grown: [2 * EB, 2 * EB], id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS}) – ${F.ceilingLabel || 'תקרת הקרקע'}` : `${b.pergola ? 'קורת פרגולה' : 'קורה'} ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} – ${F.ceilingLabel || 'תקרת הקרקע'}`, status: b.status,
         rows: [...(bn ? [['שם בתוכנית', '— (רק חתך, בלי מספר קורה)'], [OURS, bn.label]] : []), ['חתך (רוחב/גובה)', `${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} ס"מ`], ['מפלס עליון (O.K)', coords.fmtH(H(b.topRel))],
           ['מפלס תחתון', coords.fmtH(H(b.bottomRel))], ['אורך', `${len.toFixed(2)} מ'`]],
         note: [b.pergola ? 'פרגולה: אין תקרה משני צידי הקורה – מסגרת פתוחה.' : '', C.slab.length && b.topRel > C.slab[0].topRel + 0.01 ? 'קורה הפוכה – בולטת מעל פני התקרה.' : '', b.note || ''].filter(Boolean).join(' '), source: b.source,

@@ -68,7 +68,7 @@
   "concrete": {
    "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
    "size_m": 4.0,
-   "tint": "#a7adb2", "textureMean": [0.208, 0.228, 0.244],
+   "tint": "#8f979e", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 0.95,
    "envMapIntensity": 0.8
   },
@@ -123,7 +123,7 @@
    "_doc": "רצפות ותקרות יצוקות – אותו צבע ואותו גוון כמו הבטון של הקירות, העמודים והקורות (#a7adb2), רק אפור בהיר יותר, כדי להבדיל ביניהם (בקשת אביחי 11.12.2026)",
    "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
    "size_m": 4.0,
-   "tint": "#d9dcde", "textureMean": [0.208, 0.228, 0.244],
+   "tint": "#b4babf", "textureMean": [0.208, 0.228, 0.244],
    "polygonOffset": [
     2,
     4

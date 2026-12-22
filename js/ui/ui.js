@@ -30,8 +30,8 @@ export class UI {
     this.buildPanel();
     this.buildStageBar();
     this.refreshPanel();   // the control center holds the timeline built just now
-    app.store.on(() => { this.refreshPanel(); this.syncStageBar(); this.syncTop(); this.syncWalkSpeed(); });
-    this.syncTop();
+    app.store.on(() => { this.refreshPanel(); this.syncStageBar(); this.syncTop(); this.syncWalkSpeed(); this.syncChip(); });
+    this.syncTop(); this.syncChip();
     if (matchMedia('(pointer: coarse)').matches) this.status('');
   }
 
@@ -109,7 +109,7 @@ export class UI {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) { app.store.undo(); e.preventDefault(); }
       if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyY' || (e.code === 'KeyZ' && e.shiftKey))) { app.store.redo(); e.preventDefault(); }
-      if (e.code === 'Escape') { if (app.activeTool === 'measure' && app.tools.measure.undoPoint()) return; app.nav.stopWalk(); app.setTool('inspect'); }
+      if (e.code === 'Escape') { if (app.activeTool === 'measure' && app.tools.measure.undoPoint()) return; app.nav.stopWalk(); app.tools.inside.close(); app.setTool('inspect'); }
       if (e.code === 'F8' && app.activeTool === 'measure') { const m = app.tools.measure; m.setOpt('ortho', !m.opts.ortho); this.toast(m.opts.ortho ? 'מדידה ישרה' : 'מדידה באלכסון'); e.preventDefault(); }
     });
   }
@@ -150,13 +150,6 @@ export class UI {
       tb.append(h('button', { 'data-tool': id, title, onclick: () => id === 'walk' ? (app.nav.walking ? app.nav.stopWalk() : app.nav.startWalk()) : app.setTool(id) }, lbl(icon, word)));
     }
     tb.querySelector('[data-tool="measure"]').addEventListener('click', () => { if (app.activeTool === 'measure' && !this.isMobile()) this.openTab('tools'); });
-    // 📝 = quick access to edit mode (Avihai 11.11): click an element -> all its data + write a correction note; again = exit.
-    // A note at a free point stays in "בקרה ← הערות". The section tool is in "תצוגה ← חתך" (no toolbar button).
-    tb.insertBefore(h('button', { 'data-k': 'edit', title: 'מצב עריכה: לחיצה על אלמנט – כל המידע + כתיבת הערה / תיקון (לחיצה נוספת – יציאה)', onclick: () => {
-      const on = app.store.get().mode === 'edit'; app.store.set({ mode: on ? 'view' : 'edit' }, { label: 'mode' });
-      if (!on) this.openTab('fixes', !this.isMobile());
-    } }, lbl('edit', 'תיקון')), tb.querySelector('[data-tool="walk"]'));
-    app.store.on((st) => document.querySelector('#toolbar [data-k="edit"]')?.classList.toggle('on', st.mode === 'edit'));
     // view buttons: in a group that folds behind ⋯ on a phone (review 13.11.2026 – nine 40 px buttons filled the screen height)
     const more = h('div', { class: 'tb-more' });
     tb.append(h('button', { 'data-k': 'more', title: 'עוד כלי תצוגה: מבט כללי, מבט על, תוכנית, מפה, תוויות', onclick: () => {
@@ -253,7 +246,7 @@ export class UI {
       // one control center for everything that shows / hides (Avihai 12.12.2026) – the old layers / floors tabs and the bottom bar live in it
       { id: 'layers', icon: 'layers', label: 'תצוגה', tabs: [['control', 'מרכז תצוגה']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
-      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'תיקונים לקלוד'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
+      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל']] },
     ];
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
@@ -338,12 +331,46 @@ export class UI {
     return (this._lsteps = m);
   }
   envIds() { return (this.app.data.layers.groups.find(g => g.id === 'environment')?.layers || []).map(l => l.id); }
+  // what stops a layer that is switched on from being seen: "רק שלד", an earlier construction step, its floor hidden
+  layerInfo() {
+    const n = this.app.registry.items.length; if (this._li?.n === n) return this._li.m; const m = {};
+    for (const it of this.app.registry.items) { const x = m[it.tags.layer] ||= { sys: new Set(), floors: new Set(), from: Infinity, to: 0 }, f = this.app.registry.range(it.tags)[0]; x.sys.add(it.tags.system); x.floors.add(it.tags.floor); x.from = Math.min(x.from, f); x.to = Math.max(x.to, f); }
+    this._li = { n, m }; return m;
+  }
+  blocked(id, s = this.app.store.get()) {
+    const x = this.layerInfo()[id], from = x?.from ?? this.layerSteps()[id] ?? 0, R = this.app.registry;
+    return { sys: !!s.systemFilter && !s.alsoLayers?.includes(id) && (!x || R.notHouse.has(id) || ![...x.sys].some(k => s.systemFilter.includes(k))),
+      stage: s.stageIndex < from, floor: !!x && [...x.floors].every(f => s.floors[f]?.visible === false) && !R.aboveOf[id]?.some(f => s.floors[f]?.visible) };
+  }
+  // the patch that makes layers really seen when they are switched on (22.12.2026: the switch turned green and nothing came up)
+  unblock(ids, s = this.app.store.get()) {
+    const P = {}, I = this.layerInfo(), B = ids.map(id => [id, this.blocked(id, s)]);
+    const sys = B.filter(([, b]) => b.sys).map(([id]) => id); if (sys.length) P.alsoLayers = [...new Set([...(s.alsoLayers || []), ...sys])];
+    const need = Math.max(...B.map(([id, b]) => b.stage ? I[id]?.to ?? this.layerSteps()[id] ?? 0 : 0)); if (need > s.stageIndex) P.stageIndex = need;
+    const fl = new Set(B.filter(([, b]) => b.floor).flatMap(([id]) => [...I[id].floors])); if (fl.size) P.floors = Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, fl.has(k) ? { ...f, visible: true } : f]));
+    return P;
+  }
+  finishLayers() { return this.app.data.layers.subjects.find(x => x.id === 'fin').rows.flatMap(r => r.layers); }
+  // a small line on the model itself when what is shown is not the whole house, or the finishes cover the concrete – with one button
+  syncChip(s = this.app.store.get()) {
+    if (!this.chip) { this.chip = h('div', { id: 'viewchip', class: 'hidden' }); this.$('viewport').append(this.chip); }
+    const T = this.app.data.tags, H = this.hiddenNow(s).map(r => r.k), W = [], frame = this.app.data.layers.subjects.find(x => x.id === 'frame').rows.flatMap(r => r.layers);
+    if (s.systemFilter) W.push('רק שלד'); if (H.includes('stage') && !s.systemFilter) W.push(`עד שלב ${s.stageIndex + 1} מתוך ${T.sequence.length}`);
+    if (H.includes('cut') || H.includes('vcut')) W.push('חתך פעיל'); if (H.includes('floors')) W.push('חלק מהקומות');
+    if (frame.some(id => this.app.defaults.layers[id] && s.layers[id] === false)) W.push('חלקי שלד כבויים');
+    const cover = !W.length && !s.showHidden && ['plaster_exterior', 'plaster_interior'].some(id => s.layers[id] !== false && this.app.defaults.layers[id] === false && !this.blocked(id, s).stage);
+    this.chip.classList.toggle('hidden', !(W.length || cover)); if (!W.length && !cover) return;
+    this.chip.replaceChildren(h('span', {}, cover ? 'הגמרים מכסים את הבטון' : 'מוצג: ' + W.join(' · ')), h('button', { class: 'small', onclick: () => {
+      if (!cover) return this.showAll(); const D = this.app.defaults.layers, L = this.app.store.get().layers;
+      this.app.store.set({ layers: { ...L, ...Object.fromEntries(this.finishLayers().map(id => [id, L[id] !== false && D[id] !== false])) } }, { label: 'layer' });
+    } }, cover ? 'הצג שלד' : 'הצג הכול'));
+  }
   // the reasons something is hidden right now, each with the patch that undoes it
   hiddenNow(s = this.app.store.get()) {
     const { app } = this; const seq = app.data.tags.sequence, last = seq.length - 1, R = [];
     const FL = (id) => app.data.tags.floors.find(f => f.id === id)?.label || id;
     if (s.stageIndex < last) R.push({ k: 'stage', t: `ציר הבנייה עומד על שלב ${s.stageIndex + 1} "${seq[s.stageIndex]?.label}" – מה שנבנה אחריו לא מוצג`, b: 'עד הסוף', p: { stageIndex: last } });
-    if (s.systemFilter) R.push({ k: 'sys', t: 'מצב "רק שלד": אינסטלציה, חשמל, גמרים ופיתוח לא מוצגים', b: 'בטל', p: { systemFilter: null } });
+    if (s.systemFilter) R.push({ k: 'sys', t: 'מצב "רק שלד": אינסטלציה, חשמל, גמרים ופיתוח לא מוצגים', b: 'בטל', p: { systemFilter: null, alsoLayers: [] } });
     const sec = s.section || {};
     if (sec.hOn) R.push({ k: 'cut', t: `חתך בגובה קיר בקומה "${FL(sec.wFloor || 'ground')}" – מה שמעל הגובה ${app.coords.fmtRel(sec.hLevel)} חתוך${sec.hideBeams === true ? ', והקורות של הקומה החתוכה מוסתרות' : ''}`, b: 'בטל חתך', p: { section: { ...sec, hOn: false } } });
     if (sec.vOn) R.push({ k: 'vcut', t: 'חתך אנכי פעיל – חצי מהמודל חתוך', b: 'בטל חתך', p: { section: { ...sec, vOn: false } } });
@@ -363,7 +390,8 @@ export class UI {
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
-    if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
+    const pipes = app.data.layers.subjects.filter(x => x.seeThrough).flatMap(x => x.rows.flatMap(r => r.layers));   // see-through concrete goes with the pipes switch: not a "hidden" line
+    if ((s.showHidden || s.plumbing?.xray) && !pipes.some(id => s.layers[id] !== false)) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
     return R;
   }
   showAll() {
@@ -398,13 +426,22 @@ export class UI {
     const listed = new Set(app.data.layers.subjects.flatMap(x => x.rows.flatMap(r => r.layers)));
     const SUBJ = app.data.layers.subjects.map(x => ({ ...x, rows: [...x.rows, ...(x.id === 'more' ? all.filter(l => !listed.has(l.id) && l.id in known).map(l => ({ label: l.label, layers: [l.id] })) : [])]
       .map(r => ({ ...r, layers: r.layers.filter(i => i in label) })).filter(r => r.layers.length || r.quality) })).filter(x => x.rows.length);
-    const isOn = (id) => envSet.has(id) && id !== 'northArrow' ? s.layers[id] === true : s.layers[id] !== false;
+    const set = (id) => envSet.has(id) && id !== 'northArrow' ? s.layers[id] === true : s.layers[id] !== false;
+    const isOn = (id) => { if (!set(id)) return false; const b = this.blocked(id, s); return !b.sys && !b.stage && !b.floor; };   // a switch is on only when its layers can be seen
     // one tap: anything shown -> all off (what was shown is remembered); off -> back to what was shown, or the usual set the first time
-    const flip = (key, ids) => (v) => {
-      const st = app.store.get(), W = this.shownWere ||= new Map(), now = ids.filter(isOn); if (!v) W.set(key, now);
-      const usual = ids.filter(i => D[i] !== false), on = v ? (W.get(key)?.length ? W.get(key) : usual.length ? usual : ids) : [];
-      const patch = { layers: { ...st.layers, ...Object.fromEntries(ids.map(i => [i, on.includes(i)])) } };
-      if (ids.includes('plProposal')) patch.plumbing = { ...(st.plumbing || {}), proposal: on.includes('plProposal') };   // the plumbing module's "with proposal" mode follows its layer
+    const flip = (key, ids, x) => (v) => {
+      const st = app.store.get(), W = this.shownWere ||= new Map(), now = ids.filter(isOn), was = ids.filter(set), also = st.alsoLayers || []; let patch;
+      if (v) {
+        const usual = ids.filter(i => D[i] !== false), on = was.length ? was : W.get(key)?.length ? W.get(key) : usual.length ? usual : ids;
+        patch = { layers: { ...st.layers, ...Object.fromEntries(on.map(i => [i, true])) }, ...this.unblock(on, st) };
+        if (x.seeThrough) Object.assign(patch, { showHidden: true, plumbing: { ...(st.plumbing || {}), xray: true, floors: {} } });   // the pipes run inside concrete and soil: both turn see-through with them
+      } else {
+        W.set(key, now); const added = st.systemFilter ? now.filter(i => also.includes(i)) : [];   // added on top of "רק שלד": only taken off it
+        patch = { layers: { ...st.layers, ...Object.fromEntries(now.filter(i => !added.includes(i)).map(i => [i, false])) }, ...(added.length ? { alsoLayers: also.filter(i => !added.includes(i)) } : {}) };
+        const rest = x.seeThrough && x.rows.flatMap(r => r.layers).some(i => isOn(i) && !now.includes(i));
+        if (x.seeThrough && !rest) Object.assign(patch, { showHidden: false, plumbing: { ...(st.plumbing || {}), xray: false } });
+      }
+      if (ids.includes('plProposal')) patch.plumbing = { ...(patch.plumbing || st.plumbing || {}), proposal: patch.layers.plProposal !== false };   // the plumbing module's "with proposal" mode follows its layer
       app.store.set(patch, { label: 'layer' });
     };
     const box = h('div', { class: 'cc-sec' }, h('h4', {}, 'מה מוצג'));
@@ -414,9 +451,9 @@ export class UI {
         if (r.quality) { const q = s.quality[r.quality] !== false; return h('label', { class: 'row lrow' + (q ? ' on' : ''), 'data-quality': r.quality }, h('span', {}, r.label), h('input', { type: 'checkbox', checked: q, onchange: (e) => app.store.set({ quality: { ...app.store.get().quality, [r.quality]: e.target.checked } }, { label: r.quality }) })); }
         const on = r.layers.some(isOn), its = on ? app.registry.items.filter(i => r.layers.includes(i.tags.layer)) : [], dark = its.length && !its.some(i => i.object.visible), col = LG.find(([t]) => t === r.colorOf)?.[1];
         return h('label', { class: 'row lrow' + (on ? ' on' : '') + (dark ? ' cc-dark' : ''), 'data-layers': r.layers.join(' '), title: (dark ? 'לא נראה עכשיו: קומה מוסתרת, חתך או שלב בנייה מוקדם\n' : '') + r.layers.map(i => label[i]).join('\n') },
-          col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers)(e.target.checked) }));
+          col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers, x)(e.target.checked) }));
       };
-      box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids))),
+      box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0 && x.seeThrough && !s.showHidden ? null : n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
         x.id === 'marks' && PR?.list.length ? h('label', { class: 'row lrow' + (s.proposals ? ' on' : '') }, h('span', {}, `שינויים שממתינים לאדריכל (${PR.pending().length})`), h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) })) : '',
         ...x.rows.map(row)), false));
     }
@@ -583,11 +620,11 @@ export class UI {
     const line = (label, on, fn) => h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, label), h('input', { type: 'checkbox', checked: on, onchange: (e) => fn(e.target.checked) }));
     const skel = !!s.systemFilter;
     return h('div', { class: 'vm' },
-      h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && shown.length === ids.length ? 'on' : '', onclick: () => pick(null) }, 'הכול'),
+      h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && !this.hiddenNow(s).some(x => !['layers', 'plf', 'xray'].includes(x.k)) ? 'on' : '', title: 'כל הבית: כל הקומות, כל השלבים, בלי חתך ובלי "רק שלד"', onclick: () => this.showAll() }, 'הכול'),
         ...B.map(f => h('button', { class: cur === f.id ? 'on' : '', onclick: () => pick(f.id, below) }, FS[f.id] || f.label))),
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
-      line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems } : { systemFilter: null, stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
+      line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
       keep('opacity', h('details', { class: 'cc-more' }, h('summary', {}, 'שקיפות'),
         ...B.map(f => slider(FS[f.id] || f.label, op(f.id), floorOp(f.id))),
         ...parts.map(p => slider(p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''), s.partOpacity?.[p.id] ?? 1, partOp(p.id))),
@@ -748,21 +785,19 @@ export class UI {
     const { app } = this; const T = app.tools.fixes; if (!T) return h('div', {});
     const A = Object.fromEntries(T.constructor.actions());
     const st = T.state;
-    const conn = st === 'online' ? ['ok', 'מחובר: התיקונים נשמרים במודל וקלוד קורא אותם ישירות.']
-      : st === 'local' ? ['warn', 'לא מחובר לשרת (פתיחה מחוץ ל-claude.ai): התיקונים נשמרים בדפדפן הזה בלבד – העתק ושלח לקלוד.']
-      : st === 'loading' ? ['', 'מתחבר…'] : st === 'slow' ? ['warn', 'החיבור איטי – התיקונים עלולים לא להתעדכן עדיין.'] : ['warn', 'אין חיבור לשמירת תיקונים.'];
-    const editing = app.store.get().mode === 'edit';
+    const conn = st === 'online' ? ['ok', 'מחובר: ההערות נשמרות במודל וקלוד קורא אותם ישירות.']
+      : st === 'local' ? ['warn', 'לא מחובר לשרת (פתיחה מחוץ ל-claude.ai): ההערות נשמרות בדפדפן הזה בלבד – העתק ושלח לקלוד.']
+      : st === 'loading' ? ['', 'מתחבר…'] : st === 'slow' ? ['warn', 'החיבור איטי – ההערות עלולות לא להתעדכן עדיין.'] : ['warn', 'אין חיבור לשמירת הערות.'];
     const list = T.items;
     return h('div', {},
-      h('p', { class: 'muted' }, 'מצב עריכה לשלד: בוחרים אלמנט (קורה, רצפה, קיר, עמוד) וכותבים לקלוד מה לתקן במודל. שאלות לאדריכל / לקונסטרוקטור – בלשונית "הערות".'),
+      h('p', { class: 'muted' }, 'הערות שנכתבו על אלמנטים. להערה חדשה: לחיצה על האלמנט, פרטים, הערה לקלוד. אפשר גם פשוט להגיד.'),
       h('div', { class: 'fix-conn ' + conn[0] }, conn[1]),
       h('div', { class: 'btns' },
-        h('button', { class: editing ? 'on primary' : 'primary', onclick: () => app.store.set({ mode: editing ? 'view' : 'edit' }, { label: 'mode' }) }, editing ? '✓ מצב עריכה פעיל – לחץ על אלמנט' : '✎ היכנס למצב עריכה'),
-        h('button', { onclick: () => this.copy(T.toText(), 'כל התיקונים הועתקו') }, '📋 העתק הכול')),
-      h('div', { class: 'btns seg', role: 'group', 'aria-label': 'סימני תיקונים במודל' }, h('span', { class: 'muted' }, 'סימני תיקונים במודל:'),
+        h('button', { onclick: () => this.copy(T.toText(), 'כל ההערות הועתקו') }, '📋 העתק הכול')),
+      h('div', { class: 'btns seg', role: 'group', 'aria-label': 'סימון ההערות במודל' }, h('span', { class: 'muted' }, 'סימון ההערות במודל:'),
         ...[['all', 'הכול'], ['open', 'רק פתוחים'], ['off', 'כבוי']].map(([k, l]) => h('button', { class: 'small' + ((app.store.get().fixPins || 'open') === k ? ' on' : ''),
           onclick: () => { app.store.set({ fixPins: k }, { label: 'fix pins' }); this.refreshPanel('fixes'); } }, l))),
-      h('h4', {}, `תיקונים (${list.filter(x => x.state !== 'done').length} פתוחים מתוך ${list.length})`),
+      h('h4', {}, `הערות (${list.filter(x => x.state !== 'done').length} פתוחים מתוך ${list.length})`),
       list.length ? this.foldDone('fixes', list.map(n => ({ ...n, done: n.state === 'done' })), (n, i) => h('li', { class: n.state === 'done' ? 'done' : '' },
         h('div', {}, h('b', {}, `ק${i + 1} · ${A[n.action] || n.action || ''} · ${n.elementId || ''}`), ' ', n.text),
         h('small', {}, `${n.elementName} · ${app.coords.fmtH(n.H)} · שלב: ${n.step || '—'}`),
@@ -770,8 +805,8 @@ export class UI {
         h('div', { class: 'btns' },
           h('button', { class: 'small', onclick: () => app.flyToPoint(n) }, 'הצג'),
           h('button', { class: 'small', onclick: () => T.patch(n.id, { state: n.state === 'done' ? 'open' : 'done' }) }, n.state === 'done' ? 'פתח מחדש' : 'סמן כתוקן'),
-          h('button', { class: 'small', onclick: async () => { const t = await askText('עריכת התיקון:', n.text); if (t != null && t.trim()) T.patch(n.id, { text: t.trim() }); } }, 'ערוך'),
-          h('button', { class: 'small x', onclick: async () => { if (await askConfirm('למחוק את התיקון?', { ok: 'מחק', danger: true })) T.remove(n.id); } }, 'מחק')))) : h('p', { class: 'muted' }, 'אין תיקונים עדיין.'));
+          h('button', { class: 'small', onclick: async () => { const t = await askText('עריכת ההערה:', n.text); if (t != null && t.trim()) T.patch(n.id, { text: t.trim() }); } }, 'ערוך'),
+          h('button', { class: 'small x', onclick: async () => { if (await askConfirm('למחוק את ההערה?', { ok: 'מחק', danger: true })) T.remove(n.id); } }, 'מחק')))) : h('p', { class: 'muted' }, 'אין הערות.'));
   }
 
   panel_quantities() {
@@ -1041,29 +1076,81 @@ export class UI {
   }
 
   // ---------------- info card, hints, toasts, note editor ----------------
+  // the element card (Avihai 22.12.2026): at the side – over the panel on a computer, low at the bottom on a phone – never over the element.
+  // Its number, size, what it belongs to, where it stands, and the way inside. No action buttons: what to change he says to Claude.
   showInfo(info) {
-    const el = this.$('info');
+    const el = this.$('info'); this.app.tools.inside?.close();
+    this.chip?.classList.toggle('low', !!info);
     if (!info) { el.classList.add('hidden'); return; }
-    const tagNames = (t) => {
-      if (!t) return '';
-      const f = this.app.data.tags.floors.find(x => x.id === t.floor)?.label;
-      const sy = this.app.data.tags.systems.find(x => x.id === t.system)?.label;
-      const n = this.app.registry.range(t)[0], sg = this.app.data.tags.sequence[n]?.label;   // the step on the construction timeline
-      return `קומה: ${f} · מערכת: ${sy} · שלב בנייה ${n + 1}: ${sg}`;
-    };
+    const T = this.app.data.tags, t = info.tags, step = t ? this.app.registry.range(t)[0] : -1, name = (list, id) => list.find(x => x.id === id)?.label;
+    const line = (k, v, ltr) => v ? h('div', { class: 'ln' }, h('span', {}, k), h('b', ltr ? { dir: 'ltr' } : {}, v)) : '';
+    const inside = this.app.tools.inside.possible(info.comp);
     el.replaceChildren(
-      h('button', { class: 'x close', onclick: () => { el.classList.add('hidden'); this.app.tools.inspect?.clear(); } }, ic('close')),
+      h('button', { class: 'x close', title: 'סגירה', onclick: () => { el.classList.add('hidden'); this.chip?.classList.remove('low'); this.app.tools.inside.close(); this.app.tools.inspect?.clear(); } }, ic('close')),
+      h('small', { class: 'kick' }, 'אלמנט' + (info.number ? ' ' + info.number : '')),
       h('h3', {}, info.title),
       info.size ? h('div', { class: 'size' }, ...[['אורך', 0], ['רוחב', 1], ['גובה', 2]].map(([k, i]) => h('div', {}, h('b', {}, info.size[i].toFixed(2)), h('small', {}, k)))) : '',
-      info.place ? h('div', { class: 'place', dir: 'ltr' }, info.place) : '',
-      info.note || info.provisional ? h('div', { class: 'warn' }, info.provisional ? 'ערך זמני' : 'יש הערה בפרטים') : '',
-      (() => { const d = h('details', { class: 'more' }, h('summary', {}, 'פרטים'),
+      h('div', { class: 'lines' }, t ? line('שייך ל', [name(T.floors, t.floor), name(T.systems, t.system)].filter(Boolean).join(' · ')) : '',
+        step >= 0 ? line('נבנה בשלב', `${step + 1} · ${T.sequence[step].label}`) : '', line('מיקום', info.place, true)),
+      info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
+      inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
+      (() => { const d = h('details', { class: 'more' }, h('summary', {}, info.note ? 'פרטים והערה' : 'פרטים'),
         info.note ? h('div', { class: 'warn' }, info.note) : '',
-        h('table', { class: 'kv' }, info.rows.map(([k, v]) => tr(k, v))), h('div', { class: 'tags' }, tagNames(info.tags)),
-        info.source ? h('div', { class: 'src' }, 'מקור: ', info.source) : '');
+        h('table', { class: 'kv' }, info.rows.map(([k, v]) => tr(k, v))),
+        info.source ? h('div', { class: 'src' }, 'מקור: ', info.source) : '', info.comp && info.point ? this.noteLine(info) : '');
         d.open = !!this.infoOpen; d.addEventListener('toggle', () => { this.infoOpen = d.open; }); return d; })(),
       info.extra || '');
-    el.classList.remove('hidden');
+    // the close button stays, the text scrolls in its own box
+    const body = h('div', { class: 'ibody' }); body.append(...[...el.childNodes].slice(1)); el.append(body); el.classList.remove('hidden');
+  }
+  // a written note – an option only, one line inside "פרטים"
+  noteLine(info) {
+    const T = this.app.tools.fixes, box = h('div', { class: 'wnote' });
+    const link = h('button', { class: 'small', onclick: () => { const ta = h('textarea', { rows: 2, 'aria-label': 'הערה לקלוד' });
+      box.replaceChildren(ta, h('button', { class: 'small primary', onclick: () => { if (!ta.value.trim()) return; T.add({ ...T.context(info.comp, info.point), text: ta.value, action: 'other' }); box.replaceChildren(link); } }, 'שמירה')); ta.focus(); } }, 'הערה לקלוד');
+    box.append(link); return box;
+  }
+  async openInside(comp, btn) {
+    const box = btn.parentElement; if (this.app.tools.inside.on) { this.app.tools.inside.close(); return; }
+    btn.disabled = true; let r; try { r = await this.app.tools.inside.open(comp); } catch { r = null; } btn.disabled = false;
+    if (!box.isConnected) { this.app.tools.inside.close(); return; }
+    box.querySelectorAll('.in-out').forEach(e => e.remove());
+    if (!r) { box.append(h('div', { class: 'in-out muted' }, 'הנתונים לא נטענו. כדאי לנסות שוב.')); return; }
+    if (r.steel) btn.textContent = 'חזרה לבית';
+    const list = (title, a) => a.length ? h('div', {}, h('small', {}, title), ...a.slice(0, 8).map(x => h('div', { class: 'bar' }, x))) : '';
+    box.append(h('div', { class: 'in-out' },
+      r.steel ? h('div', { class: 'tip' }, 'לחיצה על מוט אומרת מה הוא') : h('div', { class: 'warn' }, r.lines.length ? 'הברזל רשום בגיליון, בלי פריסה שאפשר לצייר' : 'אין לאלמנט הזה פריסת ברזל בתוכניות'),
+      list(`הברזל בגיליון ${r.src || ''}`, r.lines), list('הערכה, לא כתוב בגיליון', r.steel ? r.est : []), ...(r.steel ? r.notes.map(n => h('div', { class: 'warn' }, n)) : [])));
+  }
+  insideTip(text) { const e = this.$('info').querySelector('.in-out .tip'); if (e) { e.textContent = text; e.classList.add('on'); } }
+  insideClosed() { const e = this.$('info'); e.querySelectorAll('.in-out').forEach(x => x.remove()); const b = e.querySelector('.in .go'); if (b) b.textContent = 'מבפנים'; }
+  // the part of the picture nothing covers (panel / card / toolbar), in pixels of the canvas
+  freeArea() {
+    const c = this.app.viewer.renderer.domElement.getBoundingClientRect(), f = { l: 0, r: c.width, t: 0, b: c.height }, m = this.isMobile();
+    for (const id of ['topbar', 'panel', 'info']) {
+      const e = this.$(id); if (!e || e.classList.contains('hidden')) continue; const q = e.getBoundingClientRect(); if (!q.width) continue;
+      if (id === 'topbar') f.t = Math.max(f.t, q.bottom - c.top); else if (m) f.b = Math.min(f.b, q.top - c.top); else f.r = Math.min(f.r, q.left - c.left);
+    }
+    return { ...f, W: c.width, H: c.height, w: Math.max(80, f.r - f.l), h: Math.max(80, f.b - f.t), cx: (f.l + f.r) / 2, cy: (f.t + f.b) / 2 };
+  }
+  // pixels -> scene: move target + camera together so that what is at the middle of the picture comes to (cx, cy)
+  panFor(dist, fromX, fromY, toX, toY, right, up) {
+    const v = this.app.viewer, k = 2 * dist * Math.tan(v.camera.fov * Math.PI / 360) / v.renderer.domElement.clientHeight;
+    return right.clone().multiplyScalar(-(toX - fromX) * k).addScaledVector(up, (toY - fromY) * k);
+  }
+  flyCentred(point, dir, dist) {
+    const v = this.app.viewer, f = this.freeArea(), d = v.dock || {}, right = new THREE.Vector3(0, 1, 0).cross(dir).normalize(), up = dir.clone().cross(right).normalize();
+    const pan = this.panFor(dist, f.W / 2 - (d.right || 0) / 2, f.H / 2 - (d.bottom || 0) / 2, f.cx, f.cy, right, up), t = point.clone().add(pan);
+    v.flyTo(t, t.clone().addScaledVector(dir, dist));
+  }
+  // the clicked point is under the card or the panel: slide the picture until it is in the free part
+  keepVisible(point) {
+    const { app } = this, v = app.viewer; if (app.nav.walking) return;
+    const c = v.camera, q = point.clone().project(c), f = this.freeArea(), x = (q.x + 1) / 2 * f.W, y = (1 - q.y) / 2 * f.H, M = 30;
+    if (x > f.l + M && x < f.r - M && y > f.t + M && y < f.b - M) return;
+    const E = c.matrixWorld.elements, right = new THREE.Vector3(E[0], E[1], E[2]), up = new THREE.Vector3(E[4], E[5], E[6]), fwd = new THREE.Vector3(-E[8], -E[9], -E[10]);
+    const pan = this.panFor(point.clone().sub(c.position).dot(fwd), x, y, f.cx, f.cy, right, up);
+    v.flyTo(v.controls.target.clone().add(pan), c.position.clone().add(pan), 350);
   }
   showInfoFor(item) { this.app.tools.inspect?.showFor(item); }
   // the hint fades by itself (display.json ui.hintFade_ms) – a new hint (a step, a measured point) shows it again
@@ -1085,20 +1172,6 @@ export class UI {
   toast(text) {
     const t = h('div', { class: 'toast' }, text); document.body.append(t);
     setTimeout(() => t.classList.add('out'), 2200); setTimeout(() => t.remove(), 2700);
-  }
-  openFixEditor(ctx, onSave) {
-    const { app } = this; let action = 'other';
-    const ta = h('textarea', { rows: 4, placeholder: 'מה לתקן? למשל: "הקיר צריך להיגמר בקורה B-27", "הרצפה צריכה להיות 20 ס\"מ נמוכה יותר", "למחוק – אין קיר כאן"' });
-    const chips = h('div', { class: 'chips' }, app.tools.fixes.constructor.actions().map(([id, label]) =>
-      h('button', { class: 'small' + (id === action ? ' on' : ''), onclick: (e) => { action = id; chips.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.target.classList.add('on'); } }, label)));
-    const close = () => { dlg.remove(); app.tools.fixes.highlight(null); };
-    const dlg = h('div', { class: 'modal' }, h('div', { class: 'dlg' },
-      h('h3', {}, 'תיקון לקלוד'),
-      h('table', { class: 'kv' }, tr('אלמנט', `${ctx.elementName}${ctx.elementId ? ` (${ctx.elementId})` : ''}`), tr('שכבה / קומה', `${ctx.layer} · ${ctx.floor}`),
-        tr('נקודה', app.frame.text(app.coords.toLocal(ctx.E, ctx.N, ctx.H))), tr('שלב בנייה במסך', ctx.step || '—')),
-      chips, ta,
-      h('div', { class: 'btns' }, h('button', { class: 'primary', onclick: () => { onSave(ta.value, action); close(); } }, 'שמור תיקון'), h('button', { onclick: close }, 'ביטול'))));
-    document.body.append(dlg); ta.focus();
   }
   openNoteEditor(ctx, onSave) {
     const ta = h('textarea', { rows: 4, placeholder: 'כתוב הערה / תיקון…' });

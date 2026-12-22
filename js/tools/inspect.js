@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { nearestOnSegment } from '../geometry/tin.js';
-import { shown } from '../core/names.js';
+import { shown, idOf } from '../core/names.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { Snapper, elementAxes, elementBox, elementOf } from './snap.js';
 
 // Dimensions tool: click a component -> its dimensions, reinforcement (rebar sheets), source, and distances from the clicked
@@ -14,7 +17,7 @@ export class InspectTool {
     app.registry.onChange(() => { if (this.group.children.length && !this.marked?.object.visible) this.clear(); });   // hidden element: its mark goes too
   }
   activate() {  }
-  deactivate() { this.clear(); }
+  deactivate() { this.app.tools.inside?.close(); this.clear(); }
   clear() { for (const o of this.group.children) if (o.userData.own) o.geometry.dispose(); this.group.clear(); this.marked = null; this.app.viewer.invalidate(); }
   // the whole element that was clicked, over its full length / width / height (Avihai 22.12.2026): its own geometry drawn once more in
   // the mark colour – strong where it is seen, faint where it runs behind / inside others – and its edges. No copy of the geometry.
@@ -22,11 +25,13 @@ export class InspectTool {
     const C = this.app.display.highlight, root = comp?.object; if (!root || C.skipLayers.includes(comp.tags.layer)) return;
     this.mats ||= { seen: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }),
       behind: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.behindOpacity, depthWrite: false, depthTest: false }),
-      edge: new THREE.LineBasicMaterial({ color: C.edgeColor, transparent: true, depthTest: false }) };
+      edge: new LineMaterial({ color: C.edgeColor, linewidth: C.edgeWidth_px, transparent: true, depthTest: false }) };
     root.updateWorldMatrix(true, true); this.marked = comp;
     const put = (o, src, order) => { o.matrixAutoUpdate = false; o.matrix.copy(src.matrixWorld); o.renderOrder = order; o.raycast = () => {}; this.group.add(o); };
     const lines = []; root.traverse((o) => { if (o.isLineSegments && o.visible && !o.userData.annotation && !o.material.isLineDashedMaterial) lines.push(o); });
-    for (const l of lines) put(new THREE.LineSegments(l.geometry, this.mats.edge), l, 10);
+    // thick frame around the element: where it starts and where it ends
+    const frame = (pos, src) => { const g = new LineSegmentsGeometry(); g.setPositions(pos); const l = new LineSegments2(g, this.mats.edge); l.userData.own = true; put(l, src, 10); };
+    for (const l of lines) { const g = l.geometry.index ? l.geometry.toNonIndexed() : l.geometry; frame(g.attributes.position.array, l); if (g !== l.geometry) g.dispose(); }
     root.traverse((o) => {
       if (!o.isMesh || !o.visible || o.userData.sectionCap || !o.geometry?.attributes?.position) return;
       for (const [mat, order] of [[this.mats.behind, 8], [this.mats.seen, 9]]) {
@@ -36,8 +41,7 @@ export class InspectTool {
       }
       if (lines.length || o.isInstancedMesh) return;
       const E = this.snap.edgesOf(o.geometry); if (!E) return;
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(E.pos, 3));
-      const l = new THREE.LineSegments(g, this.mats.edge); l.userData.own = true; put(l, o, 10);
+      frame(E.pos, o);
     });
   }
   // the info card of a registry item without a clicked point (search results, rebar checklist)
@@ -100,7 +104,8 @@ export class InspectTool {
     rows.push(['מרחק לגבולות מגרש 5187', d.slice(0, 2).map(x => `${x.dist.toFixed(3)} מ'`).join(' · ')]);
     const wn = this.wallsNear(P.E, P.N, P.H - coords.H0).filter(w => w.id !== m.id).slice(0, 2);
     if (wn.length) rows.push(['מרחק לקירות בטון (באותו גובה)', wn.map(w => `${shown(this.app.data, w.id)}: ${w.dist.toFixed(3)} מ'`).join(' · ')]);
-    this.app.ui.showInfo({ title: m.name || 'רכיב', size: comp ? this.size(hit) : null, place: this.app.frame.text(hit.point), provisional: !!m.provisional, rows, tags: comp?.tags, source: m.source, note: m.note });
+    this.app.ui.showInfo({ title: m.name || 'רכיב', comp, point: hit.point.clone(), number: idOf(m), size: comp ? this.size(hit) : null, place: this.app.frame.text(hit.point), provisional: !!m.provisional, rows, tags: comp?.tags, source: m.source, note: m.note });
+    if (!noLines) this.app.ui.keepVisible(hit.point);
     this.app.viewer.invalidate();
   }
 }

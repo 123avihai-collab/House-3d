@@ -34,6 +34,7 @@ import { SectionTool } from './tools/section.js';
 import { NotesTool } from './tools/notes.js';
 import { FixTool } from './tools/fixes.js';
 import { RebarTool } from './tools/rebar.js';
+import { InsideTool } from './tools/inside.js';
 import { Prefs } from './tools/prefs.js';
 import { compactRegistry } from './core/compact.js';
 import { SearchTool } from './tools/search.js';
@@ -90,7 +91,7 @@ async function main() {
   for (const g of data.layers.groups) for (const l of g.layers) layers[l.id] = g.implemented && l.implemented !== false ? l.visible !== false : false;
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: data.origin.timezone });
   const defaults = {
-    version: 2, mode: 'view', layers,
+    version: 2, mode: 'view', alsoLayers: [], layers,
     floors: Object.fromEntries(data.tags.floors.map(f => [f.id, { visible: true, opacity: 1, ceiling: true, slab: true }])),
     partOpacity: {},   // opacity of the parts of a floor (tags.json floors[].parts), 1 when missing
     stageIndex: data.tags.sequence.length - 1, systemFilter: null,
@@ -130,6 +131,7 @@ async function main() {
   app.tools.notes = new NotesTool(app);
   app.tools.fixes = new FixTool(app);
   app.tools.rebar = new RebarTool(app);
+  app.tools.inside = new InsideTool(app);
   app.tools.search = new SearchTool(app);
   app.labels = new LabelManager(app);
   app.proposals = new Proposals(app);
@@ -137,7 +139,7 @@ async function main() {
   viewer.afterRender = () => { minimap.draw(); updateCompass(); };
 
   app.setTool = (id) => {
-    const map = { inspect: 'inspect', measure: 'measure', note: 'notes', fix: 'fixes' };
+    const map = { inspect: 'inspect', measure: 'measure', note: 'notes' };
     app.tools[map[app.activeTool]]?.deactivate?.();
     app.activeTool = id;
     app.tools[map[id]]?.activate?.();
@@ -164,10 +166,18 @@ async function main() {
   };
 
   // ---------- apply state ----------
-  // "צנרת מוסתרת": the concrete (one shared material) turns half see-through so the pipes in / under it show
-  const concreteMats = ['concrete', 'concreteProvisional', 'leanConcrete'].map(k => { try { return materials.get(k); } catch { return null; } }).filter(Boolean);
+  // the pipes switch: concrete of every colour, blocks, plaster and tiles turn see-through so the pipes in / under them show (22.12.2026: only
+  // the plain "concrete" material did – since the colours by element kind the pipes stayed buried). The shared materials themselves, no copies.
+  const seeThrough = (on) => {
+    const X = display.xray, touched = seeThrough.done ||= new Map();
+    if (on) for (const it of registry.items) {
+      const k = X.systems[it.tags.system]; if (!k) continue;
+      it.object.traverse((o) => { if (!(o.isMesh || o.isLineSegments) || !o.material || o.userData.sectionCap || o.userData.annotation) return; const f = o.isMesh ? k : X.edgeOpacity;
+        for (const m of [o.userData.sharedMat || o.material].flat()) if (!touched.has(m) && !m.transparent) { touched.set(m, { opacity: m.opacity, depthWrite: m.depthWrite }); m.opacity *= f; m.transparent = true; m.depthWrite = false; m.needsUpdate = true; } });
+    } else { for (const [m, v] of touched) { Object.assign(m, v, { transparent: false }); m.needsUpdate = true; } touched.clear(); }
+  };
   const applyState = (s) => {
-    for (const m of concreteMats) { const on = !!s.showHidden; if (m.transparent !== on) { m.transparent = on; m.opacity = on ? display.xray.concreteOpacity : 1; m.depthWrite = !on; m.needsUpdate = true; } }
+    registry.runDeferred(s); seeThrough(!!s.showHidden);
     if (display.framing.kindColors && materials.uniform?.on !== (s.quality.kindColors !== false)) materials.setKindColors(display.framing.kindColors, s.quality.kindColors !== false);   // colour by element kind on / off (Avihai 11.12.2026)
     registry.apply(s);
     app.sun.update(s.sun.date, s.sun.minutes);
@@ -180,18 +190,18 @@ async function main() {
     viewer.invalidate();
   };
   store.on(applyState);
-  // edit mode = skeleton correction notes for Claude
+  // (the edit mode with its correction form is gone, Avihai 22.12.2026: he says what to fix; a written note is an option in the element card)
   let lastMode = store.get().mode;
   store.on((s) => {
     if (s.mode === lastMode) return; const prevMode = lastMode; lastMode = s.mode;
-    if (s.mode === 'edit') { app.setTool('fix'); app.ui.openTab('fixes', !app.ui.isMobile()); } else if (app.activeTool === 'fix') app.setTool('inspect');
     // tiling mode = the tiling workshop (src/tiling): tile layer on, the zone list in "נתונים ← סדנת ריצוף"
     if (s.mode === 'tiling') finishes?.tiling?.enter(); else if (prevMode === 'tiling') finishes?.tiling?.leave();
   });
   applyState(store.get());
   app.prefs = new Prefs(app);   // last layers / saved views – restored on open (Avihai 08.11)
   app.ui.refreshPanel();
-  app.setTool(store.get().mode === 'edit' ? 'fix' : 'inspect');
+  if (store.get().mode === 'edit') store.set({ mode: 'view' }, { record: false });
+  app.setTool('inspect');
   if (store.get().mode === 'tiling') finishes?.tiling?.enter();
 
   // deep link
@@ -222,7 +232,7 @@ async function main() {
   el.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; });
   el.addEventListener('pointermove', (e) => {
     if (app.nav.walking && down) { app.nav.look(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY; return; }
-    if (e.pointerType === 'mouse') hover(e);
+    if (e.pointerType === 'mouse' && !app.tools.inside.on) hover(e);
   });
   el.addEventListener('pointerleave', () => { if (app.activeTool === 'measure') app.tools.measure.hideMarker(); });
   el.addEventListener('pointerup', (e) => {
@@ -230,8 +240,9 @@ async function main() {
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6;
     down = null;
     if (moved) return;   // a drag = orbit / look around; a click works in walk mode too (inspect, note, measure, fix)
+    if (app.tools.inside.on) { pick(e); app.tools.inside.click(ray); return; }
     const hit = pick(e);
-    const map = { inspect: 'inspect', measure: 'measure', note: 'notes', fix: 'fixes' };
+    const map = { inspect: 'inspect', measure: 'measure', note: 'notes' };
     if (app.activeTool === 'measure') app.tools.measure.handleClick(hit, e); else app.tools[map[app.activeTool]]?.handleClick(hit);
     if (hit && app.activeTool === 'inspect' && hit.object.userData.component?.meta.onClick) { hit.object.userData.component.meta.onClick(hit); app.viewer.invalidate(); }   // mamad window / sliding door: open / close
     if (hit) showReadout(hit);

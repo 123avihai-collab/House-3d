@@ -268,10 +268,29 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       a.store.set({ layers: L0 }, { record: false });
       const tb = document.getElementById('toolbar');
       if (tb.querySelector('.pl-tool') || document.querySelector('.pl-fab') || [...tb.querySelectorAll('button')].some(b => b.textContent.trim() === '✂')) bad.push('toolbar pipe / section');
-      tb.querySelector('[data-k="edit"]').click(); if (a.store.get().mode !== 'edit') bad.push('📝 not edit'); tb.querySelector('[data-k="edit"]').click();
-      if (a.store.get().mode === 'edit') bad.push('📝 not off');
+      // model 30: no correction button; a subject switch always brings its layers up, also on top of "רק שלד"; the pipes come with see-through concrete
+      if (tb.querySelector('[data-k="edit"]') || U.openFixEditor) bad.push('correction form is back');
+      const box = (id) => document.querySelector(`.cc [data-subject="${id}"] summary input`), seenIn = (id) => { const L = a.data.layers.subjects.find(x => x.id === id).rows.flatMap(r => r.layers); return a.registry.items.filter(i => i.object.visible && L.includes(i.tags.layer)).length; };
+      const Z = a.store.get(), back = () => a.store.set({ layers: L0, plumbing: Z.plumbing, showHidden: false, systemFilter: null, alsoLayers: [], stageIndex: Z.stageIndex, floors: Z.floors }, { record: false }); U.openTab('control');
+      a.store.set({ layers: { ...L0, neighborLots: false }, systemFilter: a.data.tags.skeletonSystems, stageIndex: a.registry.stepById('skeletonEnd') });
+      for (const id of ['walls', 'pipes', 'el', 'neighbors']) { if (box(id).checked) box(id).click(); box(id).click(); if (!box(id).checked || !seenIn(id)) bad.push(`skeleton + ${id}: ${box(id).checked} ${seenIn(id)}`); box(id).click(); if (box(id).checked || seenIn(id)) bad.push(`skeleton - ${id}`); }
+      back(); if (box('pipes').checked && !box('pipes').indeterminate) box('pipes').click(); box('pipes').click();
+      const conc = ['groundWalls', 'ceilingBeams', 'groundColumns'].map(l => a.registry.items.find(i => i.tags.layer === l)); const op = () => conc.map(i => { let m; i.object.traverse(o => { if (o.isMesh) m ||= [o.material].flat()[0]; }); return m.opacity; });
+      if (op().some(v => v > 0.5)) bad.push('concrete hides the pipes ' + op()); back(); if (op().some(v => v < 1)) bad.push('concrete stays see-through ' + op());
       return bad.length ? bad.join(' | ') : 'ok';
     });
+    // element card: at the side, never over the element; the way inside shows the sheet's steel and comes back
+    info.card = await page.evaluate(async () => {
+      const a = window.__app, bad = [], c = a.registry.items.find(i => i.meta.id === 'C5' && i.tags.floor === 'ground'), n = () => a.registry.items.filter(i => i.object.visible).length, n0 = n(), T = a.tools;
+      const box = c.object.children[0].geometry.boundingBox || (c.object.children[0].geometry.computeBoundingBox(), c.object.children[0].geometry.boundingBox), P = box.getCenter(a.viewer.controls.target.clone()).applyMatrix4(c.object.children[0].matrixWorld);
+      T.inspect.handleClick({ object: c.object.children[0], point: P }); const land = async () => { while (a.viewer.flying) await new Promise(r => setTimeout(r, 50)); a.viewer.controls.update(); a.viewer.camera.updateMatrixWorld(); }; await land();
+      const q = P.clone().project(a.viewer.camera), f = a.ui.freeArea(), x = (q.x + 1) / 2 * f.W, y = (1 - q.y) / 2 * f.H; if (x < f.l || x > f.r || y < f.t || y > f.b) bad.push('card over the element ' + [x, y, f.l, f.r, f.t, f.b].map(Math.round));
+      const el = document.getElementById('info'); if (!/C5/.test(el.textContent) || !/שלד/.test(el.textContent) || el.querySelectorAll('.size b').length !== 3) bad.push('card text');
+      const r = await T.inside.open(c); if (!r.steel || !r.bars || n() !== 0) bad.push('inside ' + JSON.stringify([r.steel, r.bars, n()])); T.inside.close(); if (n() !== n0 || document.body.classList.contains('inside')) bad.push('not back from inside');
+      const w = await T.inside.open(a.registry.items.find(i => i.meta.id === 'GW1')); if (w.steel || n() !== n0) bad.push('steel made up for GW1'); a.ui.showInfo(null); T.inspect.clear(); await land();
+      return bad.length ? bad.join(' | ') : 'ok';
+    });
+    if (info.card !== 'ok') errors.push('card: ' + info.card);
     if (info.panel !== 'ok') errors.push('panel: ' + info.panel);
     // mamad (data/architecture/mamad.json): a real click on the window opens it – each steel leaf slides its full travel into
     // its niche inside the wall; the sliding door leaf moves its travel along the wall; a second click closes both

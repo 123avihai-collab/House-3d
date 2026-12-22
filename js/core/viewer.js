@@ -133,6 +133,7 @@ export class Viewer {
     this.composer.addPass(this.gtao);
     this.composer.addPass(new OutputPass());
 
+    this.controls.addEventListener('start', () => { this.flying = null; });
     this.timer = new THREE.Timer();
     window.addEventListener('resize', () => this.resize());
     this.resize();
@@ -179,15 +180,16 @@ export class Viewer {
     this.shadowCenter = center.clone();
   }
   flyTo(target, position, ms = 700) {
-    const t0 = performance.now();
+    const t0 = performance.now(), id = this.flying = {};   // one flight at a time: a new one, or a drag, takes over
     const p0 = this.camera.position.clone(), q0 = this.controls.target.clone();
     const step = () => {
+      if (this.flying !== id) return;
       const k = Math.min(1, (performance.now() - t0) / ms);
       const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       this.camera.position.lerpVectors(p0, position, e);
       this.controls.target.lerpVectors(q0, target, e);
       this.invalidate();
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step); else this.flying = null;
     };
     step();
   }

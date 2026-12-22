@@ -215,51 +215,11 @@ export function slabSpec(el, cover, E0, N0) {
   return S;
 }
 
-/* ------------------------------------------------------------------ viewer */
-let active = null;
-export function disposeActive() { if (active) { active.dispose(); active = null; } }
-
-export async function mount(box, spec) {
-  disposeActive();
-  box.innerHTML = '<div class="r3d-load">טוען תלת-ממד…</div>';
-  const THREE = await lib();
-  if (!box.isConnected) return;
-  box.innerHTML = '';
-  const W = () => box.clientWidth || 320, Hh = () => box.clientHeight || 300;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W(), Hh());
-  box.appendChild(renderer.domElement);
-  const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 2.2));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
-  const cam = new THREE.PerspectiveCamera(40, W() / Hh(), 0.01, 500);
-  const ctl = new OC(cam, renderer.domElement); ctl.enableDamping = true;
-  const root = new THREE.Group(); scene.add(root);
-  const pick = [];
-
-  // concrete
-  const cMat = new THREE.MeshStandardMaterial({ color: css('--concrete'), transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, roughness: 0.95 });
-  const eMat = new THREE.LineBasicMaterial({ color: css('--concrete-edge'), transparent: true, opacity: 0.8 });
-  const conc = new THREE.Group(); root.add(conc);
-  for (const c of spec.concrete) {
-    let g;
-    if (c.box) g = new THREE.BoxGeometry(...c.box);
-    else if (c.cyl) g = new THREE.CylinderGeometry(c.cyl[0], c.cyl[0], c.cyl[1], 48, 1, true);
-    else if (c.shape) {
-      const sh = new THREE.Shape(c.shape.map(([x, z]) => new THREE.Vector2(x, -z)));
-      for (const h of c.holes || []) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z))));
-      g = new THREE.ExtrudeGeometry(sh, { depth: c.y1 - c.y0, bevelEnabled: false });
-      g.rotateX(-Math.PI / 2); g.translate(0, c.y0, 0);
-    }
-    const m = new THREE.Mesh(g, cMat); if (c.at) m.position.set(...c.at); conc.add(m);
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), eMat); e.position.copy(m.position); conc.add(e);
-  }
-
-  const mats = {};
-  const mat = (r) => mats[r] || (mats[r] = new THREE.MeshStandardMaterial({ color: css(ROLE_CSS[r] || '--steel-long'), roughness: 0.45, metalness: 0.35 }));
+/* ------------------------------------------------------------------ steel meshes of a spec (shared by plans.html and js/tools/inside.js) */
+// mat(role) / ghostMat(role) -> material. ghosts = the parts that continue into the neighbouring element (hidden until asked for)
+export function buildSteel(THREE, spec, mat, ghostMat) {
+  const root = new THREE.Group(), ghosts = new THREE.Group(), pick = []; ghosts.visible = false; root.add(ghosts);
   // straight bars → one instanced cylinder per (role, diameter)
-  const ghostMat = (r) => mats['g' + r] || (mats['g' + r] = new THREE.MeshStandardMaterial({ color: css(ROLE_CSS[r] || '--steel-long'), transparent: true, opacity: 0.28, depthWrite: false, roughness: 0.6 }));
-  const ghosts = new THREE.Group(); ghosts.visible = false; root.add(ghosts);
   const groups = {};
   for (const b of spec.bars) (groups[(b.ghost ? 'g' : '') + b.role + '|' + b.d] ||= []).push(b);
   const up = new THREE.Vector3(0, 1, 0), tmp = new THREE.Object3D();
@@ -288,9 +248,55 @@ export async function mount(box, spec) {
     const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, h.d / 2, 5, false), mat(h.role));
     m.userData.labels = [h.label]; root.add(m); pick.push(m);
   }
+  return { root, ghosts, pick };
+}
+
+/* ------------------------------------------------------------------ viewer */
+let active = null;
+export function disposeActive() { if (active) { active.dispose(); active = null; } }
+
+export async function mount(box, spec) {
+  disposeActive();
+  box.innerHTML = '<div class="r3d-load">טוען תלת-ממד…</div>';
+  const THREE = await lib();
+  if (!box.isConnected) return;
+  box.innerHTML = '';
+  const W = () => box.clientWidth || 320, Hh = () => box.clientHeight || 300;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setSize(W(), Hh());
+  box.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x667788, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
+  const cam = new THREE.PerspectiveCamera(40, W() / Hh(), 0.01, 500);
+  const ctl = new OC(cam, renderer.domElement); ctl.enableDamping = true;
+  const root = new THREE.Group(); scene.add(root);
+
+  // concrete
+  const cMat = new THREE.MeshStandardMaterial({ color: css('--concrete'), transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, roughness: 0.95 });
+  const eMat = new THREE.LineBasicMaterial({ color: css('--concrete-edge'), transparent: true, opacity: 0.8 });
+  const conc = new THREE.Group(); root.add(conc);
+  for (const c of spec.concrete) {
+    let g;
+    if (c.box) g = new THREE.BoxGeometry(...c.box);
+    else if (c.cyl) g = new THREE.CylinderGeometry(c.cyl[0], c.cyl[0], c.cyl[1], 48, 1, true);
+    else if (c.shape) {
+      const sh = new THREE.Shape(c.shape.map(([x, z]) => new THREE.Vector2(x, -z)));
+      for (const h of c.holes || []) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z))));
+      g = new THREE.ExtrudeGeometry(sh, { depth: c.y1 - c.y0, bevelEnabled: false });
+      g.rotateX(-Math.PI / 2); g.translate(0, c.y0, 0);
+    }
+    const m = new THREE.Mesh(g, cMat); if (c.at) m.position.set(...c.at); conc.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), eMat); e.position.copy(m.position); conc.add(e);
+  }
+
+  const mats = {};
+  const mat = (r) => mats[r] || (mats[r] = new THREE.MeshStandardMaterial({ color: css(ROLE_CSS[r] || '--steel-long'), roughness: 0.45, metalness: 0.35 }));
+  const ghostMat = (r) => mats['g' + r] || (mats['g' + r] = new THREE.MeshStandardMaterial({ color: css(ROLE_CSS[r] || '--steel-long'), transparent: true, opacity: 0.28, depthWrite: false, roughness: 0.6 }));
+  const { root: steel, ghosts, pick } = buildSteel(THREE, spec, mat, ghostMat); root.add(steel);
 
   // frame the camera
-  root.remove(ghosts); const bb = new THREE.Box3().setFromObject(root); root.add(ghosts); const ctr = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+  steel.remove(ghosts); const bb = new THREE.Box3().setFromObject(root); steel.add(ghosts); const ctr = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
   const R = Math.max(sz.length() / 2, 0.3);
   ctl.target.copy(ctr);
   const home = (all) => {

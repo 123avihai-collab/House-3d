@@ -133,7 +133,7 @@
  "framing": {
   "labelLift_m": 0.3,
   "provisionalEdgeColor": "#ff9800",
-  "elementEdgeColor": "#7d848a",
+  "elementEdgeColor": "#36424e",
   "beamInflate_m": 0.003,
   "columnInflate_m": 0.005,
   "_docInflate": "תצוגה בלבד: קורה גדולה ב-3 מ\"מ מכל צד ועמוד ב-5 מ\"מ, כדי שבמקום שפאות נפגשות במישור אחד הקורה תוצג בחתך המלא שלה, העמוד יעבור דרכה, והרצפה לא תחצה אותה (אביחי 11.12.2026). הכמויות והתוויות לפי מידות הגיליון",
@@ -146,11 +146,11 @@
     "concreteWall",
     "concreteParapet", "concretePile"
    ],
-   "uniformTint": "#a7adb2",
+   "uniformTint": "#8f979e",
    "legend": [["כלונסאות", "#5fa57a"], 
     [
      "רצפות ותקרות",
-     "#d9dcde"
+     "#b4babf"
     ],
     [
      "עמודים",
@@ -226,8 +226,8 @@
   "sleeveBoreRatio": 0.86
  },
  "xray": {
-  "_doc": "כפתור \"צנרת מוסתרת\" – שקיפות הבטון (קבוע תצוגה)",
-  "concreteOpacity": 0.35
+  "_doc": "מתג האינסטלציה: שקיפות לפי מערכת, כדי שיראו את הצנרת בתוך הבטון, הבלוקים והטיח (קבועי תצוגה)",
+  "systems": { "structure": 0.2, "walls": 0.1, "finishes": 0.08 }, "edgeOpacity": 0.3
  },
  "earthworks": {
   "_doc": "צבעים לשכבות העפר והאיטום – קבועי תצוגה",
@@ -275,8 +275,13 @@
  },
  "highlight": {
   "_doc": "js/tools/inspect.js: האלמנט שנלחץ מסומן במלואו (אורך, רוחב, גובה), גם מאחורי אלמנטים אחרים – אביחי 22.12.2026. ערכי תצוגה בלבד. skipLayers: משטחי קרקע, שסימון שלהם צובע את כל המגרש",
-  "color": "#00b8f0", "edgeColor": "#0077c8", "opacity": 0.55, "behindOpacity": 0.32,
+  "color": "#ff8a1f", "edgeColor": "#d14900", "opacity": 0.85, "behindOpacity": 0.35, "edgeWidth_px": 2,
   "skipLayers": ["topoPlanned", "topoExisting2025", "existingOverlay", "backfill", "earthworks", "excavation"]
+ },
+ "inside": {
+  "_doc": "js/tools/inside.js: מבט מבפנים - האלמנט לבדו, הבטון שקוף והברזל מגיליונות הקונסטרוקטור. צבעי תצוגה בלבד, כמו ב-plans.html",
+  "concreteOpacity": 0.3, "edgeColor": "#36424e", "fitMargin": 1.25,
+  "colors": { "long": "#c0392b", "top": "#d97706", "tie": "#2563eb", "ring": "#059669", "start": "#9333ea", "mesh": "#0e7490", "anchor": "#d97706" }
  },
  "measure": {
   "ucsIcon": { "length_m": 2.0, "head_m": 0.35 },

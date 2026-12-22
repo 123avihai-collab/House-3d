@@ -78,7 +78,7 @@ export class Registry {
       const layerOn = state.layers[t.layer] !== false;
       const own = state.floors[t.floor] || { visible: true, opacity: 1 }, below = own.visible ? null : this.aboveOf[t.layer]?.map(f => state.floors[f]).find(f => f?.visible);
       const floor = below || own;
-      const sysOn = !state.systemFilter || (state.systemFilter.includes(t.system) && !this.notHouse.has(t.layer));
+      const sysOn = !state.systemFilter || (state.systemFilter.includes(t.system) && !this.notHouse.has(t.layer)) || !!state.alsoLayers?.includes(t.layer);   // alsoLayers: switched on by hand on top of "רק שלד"
       // owner-change variants: "original" shows while the change is off, "changed" while it is on
       const v = it.meta.variant;
       // variant.all = several changes at once (a zone touched by two owner changes): every condition must match

@@ -74,7 +74,7 @@ export function buildFloorSkeleton(ctx, F) {
   for (const s of F.slab) {
     const mamad = s.zone === 'mamad';   // concrete like the house slab; purple edge = per the (missing) shelter plan
     const m = slabPrism(s, H(s.bottomRel), H(s.topRel), concSlab);
-    const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, mamad ? D.ownerChangeColor : D.provisionalEdgeColor));
+    const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, mamad ? D.ownerChangeColor : D.provisionalEdgeColor)); else g.add(outline(m));
     slabBands(g, s, H(s.bottomRel), H(s.topRel));
     const ghost = false;
     g.add(label(`${s.zoneLabel} · O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
@@ -199,7 +199,7 @@ export function buildFloorSkeleton(ctx, F) {
   if (C) {
     for (const s of C.slab) {
       const m = slabPrism(s, H(s.bottomRel), H(s.topRel), concSlab);
-      const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, D.provisionalEdgeColor));
+      const g = new THREE.Group(); g.add(m); if (flagged(s.status)) g.add(edges(m, D.provisionalEdgeColor)); else g.add(outline(m));
       slabBands(g, s, H(s.bottomRel), H(s.topRel));
       if (s.area_m2 > 2) g.add(label(`${F.ceilingLabel || 'תקרה'} O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
       stats.ceiling_m3 += s.area_m2 * s.thickness_m;

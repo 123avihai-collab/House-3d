@@ -38,7 +38,7 @@
       {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
       {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]} ,
       {"label": "כניסת החניה", "layers": ["gateApron"]} ] },
-    { "id": "pipes", "label": "אינסטלציה וביוב", "rows": [
+    { "id": "pipes", "seeThrough": true, "label": "אינסטלציה וביוב", "rows": [
       {"label": "ביוב ושוחות", "layers": ["plSewage", "plPumped", "plChambers"]},
       {"label": "מים קרים", "layers": ["plCold"]},
       {"label": "מים חמים", "layers": ["plHot"]},

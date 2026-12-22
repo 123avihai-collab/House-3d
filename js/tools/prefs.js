@@ -105,8 +105,14 @@ export class Prefs {
     if (p.healed3) return;
     p.healed3 = true; p.binned = []; p.dropped = [];
   }
+  // one-time (Avihai 22.12.2026: "חסר לי כל האלמנטים", "איפה הקורה העליונה"): the last view had every plaster, ceiling and tile layer on and they
+  // covered the beams and columns. The finishes that are off by default go off once; from then on the model opens as it was left
+  heal4(p) {
+    if (p.healed4) return; p.healed4 = true; const L = p.last?.layers; if (!L) return;
+    const D = this.app.defaults.layers; for (const id of this.app.data.layers.subjects.find(x => x.id === 'fin').rows.flatMap(r => r.layers)) if (D[id] === false && L[id]) L[id] = false;
+  }
   restore(p) {
-    this.heal(p); this.heal2(p); this.heal3(p);
+    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);
@@ -127,7 +133,7 @@ export class Prefs {
       if (snap.exists) {
         const d = snap.data();
         // groups opened / closed before the account answered keep this session's state
-        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2, healed3: d.healed3,
+        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2, healed3: d.healed3, healed4: d.healed4,
           seen: d.seen || this.p.seen, binned: d.binned || this.p.binned || [], dropped: d.dropped || this.p.dropped || [] };
         this.initLists(this.p);
         this.restore(this.p); this.writeLocal(); this.persist();

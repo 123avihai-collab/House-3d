@@ -104,14 +104,22 @@ body.tb-open #toolbar .tb-more { display: flex; }
 #mapbar { position: absolute; right: calc(var(--dock-r) + 12px); bottom: calc(var(--gap) + 6px + var(--mm-size, 180px)); width: var(--mm-size, 180px); display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; z-index: 6; }
 #mapbar button { font-size: 11px; padding: 3px 7px; border-color: transparent; border-radius: 7px; box-shadow: 0 1px 4px rgba(16, 24, 40, .12); }
 body.no-minimap #minimap, body.no-minimap #minimapClose, body.no-minimap #mapbar { display: none; }
-#info { position: absolute; top: var(--below-top); right: calc(var(--dock-r) + 12px); width: 270px; max-height: calc(100% - 330px); overflow: auto; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 12px 14px; z-index: 30; font-size: 13px; }
-body:has(#info:not(.hidden)) #compass { display: none; }
+#info { position: fixed; top: var(--below-top); right: var(--gap); width: calc(max(var(--dock-r), 300px) - var(--gap)); max-height: calc(100% - var(--below-top) - var(--gap)); overflow: hidden; display: flex; flex-direction: column; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); z-index: 30; font-size: 13px; }
+#info.hidden { display: none; } #info .ibody { overflow: auto; min-height: 0; padding: 12px 14px; }
 #info h3 { margin: 0; font-size: 15px; padding-inline-end: 30px; }
 #info .size { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
 #info .size div { background: var(--field); border-radius: 9px; padding: 6px 2px; }
 #info .size b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
 #info .size small, #info .tags { color: var(--muted); font-size: 11.5px; }
-#info .place { margin-top: 8px; font-size: 12.5px; color: var(--muted); text-align: center; white-space: pre; font-variant-numeric: tabular-nums; }
+#info .kick { color: var(--accent); font-size: 12px; }
+#info .lines { margin-top: 10px; display: grid; gap: 5px; } #info .ln { display: flex; justify-content: space-between; gap: 12px; } #info .ln span { color: var(--muted); flex: none; } #info .ln b { font-weight: 600; text-align: left; font-variant-numeric: tabular-nums; }
+#info .in { margin-top: 10px; } #info .in .go { width: 100%; padding: 8px; }
+#info .in-out small { display: block; margin-top: 8px; color: var(--muted); } #info .in-out .bar { padding: 3px 0; border-bottom: 1px solid var(--line, #e6ebf1); font-size: 12.5px; }
+#info .in-out .tip { margin-top: 8px; font-size: 12.5px; color: var(--muted); } #info .in-out .tip.on { color: var(--fg); font-weight: 600; }
+#info .wnote { margin-top: 8px; display: grid; gap: 6px; justify-items: start; } #info .wnote textarea { width: 100%; font: inherit; }
+#viewchip { position: absolute; bottom: var(--gap); left: calc((100% - var(--dock-r)) / 2); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; box-shadow: var(--shadow); padding: 5px 6px 5px 14px; padding-inline: 14px 6px; font-size: 12.5px; z-index: 6; max-width: 46%; }
+#viewchip.hidden, body.inside #viewchip, body.measuring #viewchip { display: none; } #viewchip button { flex: none; border-radius: 999px; }
+body.inside :is(#minimap, #minimapClose, #mapbar, #status, .lbl) { display: none !important; }
 #info .more { margin-top: 8px; } #info .more > summary { cursor: pointer; color: var(--accent); }
 #info .src { color: var(--muted); font-size: 11px; direction: ltr; text-align: left; word-break: break-all; margin-top: 6px; }
 #info .warn { background: #fff6e0; color: #7a4a00; border-radius: 8px; padding: 5px 8px; margin-top: 8px; font-size: 12px; }
@@ -160,7 +168,8 @@ body.walking #walkspeed { display: flex; }
   #minimapClose { right: 12px; bottom: calc(var(--dock-b) + var(--mm-size, 120px) - 26px); }
   #mapbar { right: 8px; bottom: calc(var(--dock-b) + 8px + var(--mm-size, 120px)); width: auto; max-width: calc(100vw - 90px); }
   body.panel-open :is(#minimap, #minimapClose, #mapbar), body.measuring :is(#minimap, #minimapClose, #mapbar) { display: none; }
-  #info { top: auto; bottom: calc(var(--dock-b) + 2px); inset-inline: 8px; width: auto; max-height: 45dvh; }
+  #info { top: auto; bottom: 8px; inset-inline: 8px; width: auto; max-height: 42dvh; }
+  #viewchip { bottom: calc(var(--dock-b) + 6px); left: 8px; transform: none; max-width: calc(100vw - 150px); } #viewchip.low { display: none; }
   body:has(#info:not(.hidden)) :is(#minimap, #minimapClose, #mapbar) { display: none; }
   #measurebar { bottom: calc(var(--dock-b) + 2px); left: 8px; right: 8px; max-width: none; justify-content: center; }
   #walkspeed { left: auto; right: 8px; }

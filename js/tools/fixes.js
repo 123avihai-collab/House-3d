@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { idOf } from '../core/names.js';
 
-// Edit mode – correction notes for Claude (model fixes only; questions for the architect / engineer stay in "הערות").
-// Click an element: it is highlighted and a note is written with what to fix. Notes are kept in the artifact's database
+// Written notes on an element for Claude – an option only (Avihai 22.12.2026: "אתה יכול להשאיר את זה כאופציה, אבל אני אעדיף לדבר"):
+// typed in the element card ("פרטים"), no form and no action buttons. ACTIONS = the names of the actions of older notes. Notes are kept in the artifact's database
 // (collection "fixes", read by Claude with ArtifactData); outside the claude.ai viewer they fall back to this browser.
 const ACTIONS = [
   ['move', 'להזיז'], ['delete', 'למחוק'], ['height', 'לשנות גובה / מפלס'], ['size', 'לשנות מידה / עובי'],
@@ -17,8 +17,8 @@ export class FixTool {
     this.app = app;
     this.items = [];
     this.online = false; this.state = 'loading';
-    this.group = new THREE.Group(); this.sel = new THREE.Group();
-    app.viewer.scene.add(this.group, this.sel);
+    this.group = new THREE.Group();
+    app.viewer.scene.add(this.group);
     this.local = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch { return []; } };
     this.saveLocal = (arr) => { try { localStorage.setItem(LS, JSON.stringify(arr)); } catch {} };
     this.items = this.local(); this.render();
@@ -43,31 +43,15 @@ export class FixTool {
       this.online = true; this.state = 'online'; this.render(); this.app.ui.refreshPanel('fixes');
     }, (e) => { clearTimeout(timer); this.state = 'error:' + e.code; this.app.ui.refreshPanel('fixes'); });
   }
-  activate() { this.app.ui.hint('מצב עריכה: לחץ על קורה / רצפה / קיר / עמוד כדי לכתוב הוראת תיקון לקלוד'); }
-  deactivate() { this.sel.clear(); this.app.viewer.invalidate(); }
-  highlight(obj) {
-    this.sel.clear();
-    if (!obj) return;
-    obj.updateMatrixWorld(true);
-    obj.traverse(o => {
-      if (!o.isMesh) return;
-      const e = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), new THREE.LineBasicMaterial({ color: '#00e5ff', depthTest: false }));
-      e.applyMatrix4(o.matrixWorld); e.renderOrder = 20; this.sel.add(e);
-    });
-    this.app.viewer.invalidate();
-  }
-  handleClick(hit) {
-    if (!hit) { this.sel.clear(); this.app.viewer.invalidate(); return; }
-    const comp = hit.object.userData.component; const m = comp?.meta || {}; const t = comp?.tags || {};
-    this.highlight(comp?.object);
-    const P = this.app.coords.fromLocal(hit.point);
+  // the element and the point a written note belongs to (the note itself is typed in the element card, js/ui/ui.js)
+  context(comp, point) {
+    const m = comp?.meta || {}, t = comp?.tags || {}, P = this.app.coords.fromLocal(point);
     const step = this.app.data.tags.sequence[this.app.store.get().stageIndex];
-    const ctx = {
+    return {
       elementId: m.id ? idOf(m) : (String(m.name || '').match(ID_RE) || [''])[0], elementName: m.name || 'רכיב',
       layer: t.layer || '', floor: t.floor || '', stage: t.stage || '', system: t.system || '', status: m.status || '',
       source: m.source || '', E: +P.E.toFixed(3), N: +P.N.toFixed(3), H: +P.H.toFixed(3), step: step?.label || '',
     };
-    this.app.ui.openFixEditor(ctx, (text, action) => this.add({ ...ctx, text, action }));
   }
   async add(f) {
     if (!f.text.trim()) return;

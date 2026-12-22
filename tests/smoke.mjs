@@ -220,8 +220,20 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       // control centre (22.12.2026): one switch per subject, every layer listed exactly once, a subject switch hides and brings back its layers
       U.openTab('layers'); const steps = [...document.querySelectorAll('.cc .cc-step')], K = { ...a.store.get().layers };
       if (U.tab !== 'control' || steps.length < 8 || steps.some(d => d.querySelectorAll('summary input').length !== 1)) bad.push('control centre');
-      const names = [...document.querySelectorAll('.cc .cc-step label.lrow > span')].map(e => e.textContent), all = a.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && U.layerSteps()[l.id] != null).map(l => l.label.replace(/\s*\(שלב \d+\)/, '')));
-      if (all.some(n => names.filter(x => x === n).length !== all.filter(x => x === n).length)) bad.push('layer missing or twice: ' + all.filter(n => names.filter(x => x === n).length !== all.filter(x => x === n).length));
+      const names = [...document.querySelectorAll('.cc .cc-step label[data-layers]')].flatMap(e => e.dataset.layers.split(' ')), all = a.data.layers.groups.filter(g => g.implemented).flatMap(g => g.layers.filter(l => l.implemented !== false && U.layerSteps()[l.id] != null).map(l => l.id));
+      if (all.some(n => names.filter(x => x === n).length !== 1)) bad.push('layer missing or twice: ' + all.filter(n => names.filter(x => x === n).length !== 1));
+      // one tap clears a subject and the next brings back exactly what was shown (22.12.2026): soil, neighbours, street
+      for (const [sid, L] of [['earth', 'topoPlanned excavation backfill shoring gardenTurf'], ['neighbors', 'neighborLots neighborSheet04'], ['street', 'frontStreet street']]) {
+        const box = () => document.querySelector(`.cc [data-subject="${sid}"] summary input`), vis = () => a.registry.items.filter(i => i.object.visible && L.split(' ').includes(i.tags.layer)).length;
+        if (!box().checked) box().click(); const n0 = vis(), l0 = JSON.stringify(a.store.get().layers); box().click(); if (!n0 || vis()) bad.push(sid + ' off ' + n0 + '/' + vis());
+        box().click(); if (JSON.stringify(a.store.get().layers) !== l0) bad.push(sid + ' back on');
+      }
+      a.store.set({ layers: K }, { record: false });
+      // basement alone: the beams over it stay, and "רק שלד" leaves concrete only
+      const F0 = a.store.get().floors; a.store.set({ floors: Object.fromEntries(Object.entries(F0).map(([k, f]) => [k, { ...f, visible: k === 'unit' }])) }, { record: false });
+      if (!a.registry.items.some(i => i.object.visible && i.tags.layer === 'ceilingBeams') || a.registry.items.some(i => i.object.visible && i.tags.layer === 'groundSlab')) bad.push('basement frame');
+      a.store.set({ floors: F0, systemFilter: a.data.tags.skeletonSystems }, { record: false }); if (a.registry.items.some(i => i.object.visible && i.tags.system !== 'structure')) bad.push('skeleton only');
+      a.store.set({ systemFilter: null }, { record: false }); U.refreshPanel();
       const frame = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'שלד').querySelector('summary input');
       a.store.set({ layers: { ...K, groundColumns: true } }); frame().click(); const off = a.store.get().layers.groundColumns; if (off === false) frame().click();
       if (a.store.get().layers.groundColumns !== true) bad.push('subject switch on'); if (off !== false) { frame().click(); if (a.store.get().layers.groundColumns !== false) bad.push('subject switch off'); }
@@ -229,7 +241,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const PK = a.store.get().plumbing, SYS = ['plumbing', 'sewage', 'drainage', 'water'], pipes = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'אינסטלציה וביוב');
       a.store.set({ layers: { ...K, plProposal: true }, plumbing: { ...(PK || {}), proposal: true } }); U.refreshPanel();
       const seen = () => a.registry.items.filter(i => i.object.visible && SYS.includes(i.tags.system)), before = seen().length;
-      if (!before || pipes().querySelectorAll('label.lrow').length < 11) bad.push('plumbing subject list');
+      if (!before || pipes().querySelectorAll('label.lrow').length < 7) bad.push('plumbing subject list');
       if (!pipes().querySelector('summary input').checked) pipes().querySelector('summary input').click();
       pipes().querySelector('summary input').click(); if (seen().length) bad.push('plumbing off leaves ' + [...new Set(seen().map(i => i.tags.layer))]);
       pipes().querySelector('summary input').click(); if (!a.store.get().layers.plProposal || !a.store.get().plumbing.proposal || seen().length < before) bad.push('plumbing on: ' + seen().length + '/' + before);

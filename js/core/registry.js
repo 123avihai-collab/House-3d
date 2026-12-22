@@ -15,6 +15,9 @@ export class Registry {
     }
     // parts of a floor (tags.json floors[].parts – "שכנים" / "אדמת המגרש" / "גינון" of מגרש וסביבה): layer -> part id,
     // each part has its own opacity (state.partOpacity[id]) on top of the floor's
+    // layers of the floor above that belong to a floor's own frame (beams over the basement): layer -> floors that also show it
+    this.aboveOf = {};
+    for (const f of tagsConfig.floors) for (const l of f.aboveLayers || []) (this.aboveOf[l] ||= []).push(f.id);
     this.partOf = {};
     for (const f of tagsConfig.floors) for (const p of f.parts || []) if (p.opacity !== false) for (const l of p.layers) this.partOf[l] = p.id;
   }
@@ -72,7 +75,8 @@ export class Registry {
       const t = it.tags;
       const [from, to] = this.range(t);
       const layerOn = state.layers[t.layer] !== false;
-      const floor = state.floors[t.floor] || { visible: true, opacity: 1 };
+      const own = state.floors[t.floor] || { visible: true, opacity: 1 }, below = own.visible ? null : this.aboveOf[t.layer]?.map(f => state.floors[f]).find(f => f?.visible);
+      const floor = below || own;
       const sysOn = !state.systemFilter || state.systemFilter.includes(t.system);
       // owner-change variants: "original" shows while the change is off, "changed" while it is on
       const v = it.meta.variant;

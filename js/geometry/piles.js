@@ -6,7 +6,7 @@ import { shown } from '../core/names.js';
 export function buildPiles(ctx) {
   const { data, coords, registry, scene, materials, display } = ctx;
   const P = display.piles;
-  const mat = materials.get('concrete');
+  const mat = materials.get('concretePile');
   const over = materials.get('concrete').clone(); over.color.set(display.framing.ownerChangeColor);   // OC-6 (data/changes): load over the allowed – red, query to the engineer
   // "x-ray" copy drawn on top of the soil, so piles hidden under the ground stay visible
   const ghost = new THREE.MeshBasicMaterial({ color: P.ghostColor, transparent: true, opacity: P.ghostOpacity, depthTest: false, depthWrite: false });

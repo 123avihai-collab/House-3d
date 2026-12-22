@@ -144,10 +144,10 @@
     "concreteColumn",
     "concreteBeam",
     "concreteWall",
-    "concreteParapet"
+    "concreteParapet", "concretePile"
    ],
    "uniformTint": "#a7adb2",
-   "legend": [
+   "legend": [["כלונסאות", "#5fa57a"], 
     [
      "רצפות ותקרות",
      "#d9dcde"

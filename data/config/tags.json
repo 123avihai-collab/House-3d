@@ -77,6 +77,10 @@
     "pileCaps"
    ],
    "ceilingLabel": "רצפת הקרקע K-21 + קורות K-21 (גם רצפת קומת הקרקע)",
+   "aboveLayers": [
+    "ceilingBeams"
+   ],
+   "_docAbove": "קורות מעל המרתף רשומות בקומת הקרקע (אותה יציקה). כשמציגים מרתף בלי הקרקע הן נשארות, כדי לראות את כל שלד המרתף (אביחי 22.12.2026)",
    "floorLayers": [
     "slabs",
     "groundBeams"
@@ -246,9 +250,8 @@
   "walls",
   "ceiling"
  ],
+ "_docSkeleton": "רק שלד = בטון בלבד, בלי אדמה, שכנים ורחוב (אביחי 22.12.2026)",
  "skeletonSystems": [
-  "site",
-  "environment",
   "structure"
  ],
  "sequence": [

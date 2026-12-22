@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 24,
+ "model": 25,
  "date": "22.12.2026",
- "time": "16:04",
- "note": "כל האינסטלציה תחת מתג אחד: גם ההצעה (פיר, מחלקים), הממצאים, הביוב והשוחות",
+ "time": "16:11",
+ "note": "סידור מה מוצג: כל השלד במקום אחד כולל מרתף, מתג אחד לאדמה, לשכנים ולרחוב, פחות שורות",
  "history": [
+  {
+   "model": 25,
+   "date": "22.12.2026",
+   "time": "16:11",
+   "note": "סידור מה מוצג: כל השלד במקום אחד כולל מרתף, מתג אחד לאדמה, לשכנים ולרחוב, פחות שורות"
+  },
   {
    "model": 24,
    "date": "22.12.2026",

@@ -328,7 +328,7 @@ const exMeta = {
     const geo = new THREE.ExtrudeGeometry(sh, { depth: WP.topRel - WP.bottomRel, bevelEnabled: false }); geo.rotateX(-Math.PI / 2); geo.translate(0, WP.bottomRel, 0);
     const wm = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: display.earthworks.waterproofingColor, roughness: 0.6 })); wm.castShadow = wm.receiveShadow = true;
     const gw = new THREE.Group(); gw.add(wm); gw.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: display.framing.provisionalEdgeColor })));
-    registry.add(gw, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'waterproofing', step: 'waterproofing' }, {
+    registry.add(gw, { floor: 'unit', system: 'finishes', stage: 'walls', layer: 'waterproofing', step: 'waterproofing' }, {
       name: 'איטום חיצוני לקירות המרתף (זמני)', status: 'provisional',
       rows: [['שכבות', WP.layers.join(' · ')], ['שטח', `${WP.area_m2.toFixed(1)} מ"ר (${WP.perimeter_m.toFixed(1)} מ' × גובה הקיר)`], ['גובה', `${coords.fmtH(coords.H0 + WP.bottomRel)} – ${coords.fmtH(coords.H0 + WP.topRel)}`]],
       note: 'אין פרט איטום במקורות – מבנה זמני עד פרט מהאדריכל / יועץ איטום. העובי בתצוגה – להמחשה.', source: WP.source });

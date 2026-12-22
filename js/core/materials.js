@@ -10,6 +10,13 @@ export class MaterialLibrary {
     this.maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), matchMedia('(pointer: coarse)').matches ? 4 : 16);   // less texture memory on tablets / phones
     this.base = base;
   }
+  // colour of a textured material: the tint divided by the texture's own mean (textureMean), so the surface reads as the tint and
+  // the texture only adds the grain (Avihai 22.12.2026: the frame came out almost black)
+  paint(m, tint) {
+    m.color.set(tint || '#ffffff'); const t = this.def[m.name]?.textureMean;
+    if (t) m.color.setRGB(m.color.r / t[0], m.color.g / t[1], m.color.b / t[2]);
+    return m;
+  }
   get(name) {
     if (this.cache.has(name)) return this.cache.get(name);
     const d = this.def[name];
@@ -42,13 +49,13 @@ export class MaterialLibrary {
     }
     if (d.polygonOffset) { m.polygonOffset = true; [m.polygonOffsetFactor, m.polygonOffsetUnits] = d.polygonOffset; }   // faces coplanar with a slab: the slab wins (no flicker)
     m.name = name;
-    if (this.uniform?.names.includes(name) && !this.uniform.on) m.color.set(this.uniform.tint);
+    this.paint(m, this.uniform?.names.includes(name) && !this.uniform.on ? this.uniform.tint : d.tint || d.color);
     this.cache.set(name, m);
     return m;
   }
   // colour by element kind (Avihai 11.12.2026): lighter slabs, burgundy columns, blue beams – or all one plain concrete (display.json kindColors)
   setKindColors(cfg, on) {
     this.uniform = { names: cfg.materials || [], tint: cfg.uniformTint, on };
-    for (const n of this.uniform.names) { const m = this.cache.get(n); if (m) m.color.set(on ? (this.def[n].tint || '#ffffff') : cfg.uniformTint); }
+    for (const n of this.uniform.names) { const m = this.cache.get(n); if (m) this.paint(m, on ? this.def[n].tint : cfg.uniformTint); }
   }
 }

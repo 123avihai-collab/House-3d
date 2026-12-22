@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 25,
+ "model": 26,
  "date": "22.12.2026",
- "time": "16:11",
- "note": "סידור מה מוצג: כל השלד במקום אחד כולל מרתף, מתג אחד לאדמה, לשכנים ולרחוב, פחות שורות",
+ "time": "16:21",
+ "note": "שלד בהיר: הבטון נראה בצבע שבמקרא, ורק שלד בלי האיטום השחור",
  "history": [
+  {
+   "model": 26,
+   "date": "22.12.2026",
+   "time": "16:21",
+   "note": "שלד בהיר: הבטון נראה בצבע שבמקרא, ורק שלד בלי האיטום השחור"
+  },
   {
    "model": 25,
    "date": "22.12.2026",

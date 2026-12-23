@@ -26,7 +26,10 @@ for c in F.get('pileCaps', []): els.append((c['id'], 'cap', Polygon(c['ringITM']
 for w in F['basementWalls']:
     for part in (w.get('partsITM') or [{'ringITM': w['footprintITM']}]):
         els.append((w['id'], 'basementWall', Polygon(part['ringITM']).buffer(0), part.get('bottomRel', w['bottomRel'])))
-for ft in PER['footings']: els.append((ft['id'], 'footing', Polygon(ft['ringITM']).buffer(0), ft['bottomRel']))
+for ft in PER['footings']:
+    sd = ft.get('stepDown'); g = Polygon(ft['ringITM']).buffer(0)
+    if sd: els.append((ft['id'], 'footing', Polygon(sd['ringITM']).buffer(0), sd['bottomRel'])); g = g.difference(Polygon(sd['ringITM']).buffer(0.02))
+    els.append((ft['id'], 'footing', g, ft['bottomRel']))
 
 out = []
 for p in piles:

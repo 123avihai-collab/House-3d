@@ -69,8 +69,24 @@ export function buildMamadFrames(ctx) {
   for (const o of OP) {
     const C = o.castFrame, [P0, P1, P2, P3] = C.ringITM, W = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]), k = f / W;
     const g = new THREE.Group();
-    g.add(prism([P0, lerp(P0, P1, k), lerp(P3, P2, k), P3], C.bottomRel, C.topRel));                 // jambs
-    g.add(prism([lerp(P0, P1, 1 - k), P1, P2, lerp(P3, P2, 1 - k)], C.bottomRel, C.topRel));
+    // jambs – slotted where a steel leaf slides through them into its niche in the wall (data/architecture/mamad.json, 23.12.2026)
+    const N = data.mamad?.window?.id === o.id ? data.mamad.window : null;
+    const across = (n) => {   // the niche mouth as a range across the frame (0 at the P0-P1 face, 1 at P3-P2) and in level
+      const w = [P3[0] - P0[0], P3[1] - P0[1]], L2 = w[0] ** 2 + w[1] ** 2;
+      const r = n.v.map(v => ((N.originITM[0] + N.vITM[0] * v - P0[0]) * w[0] + (N.originITM[1] + N.vITM[1] * v - P0[1]) * w[1]) / L2).sort((x, y) => x - y);
+      return { r, z: n.zRel };
+    };
+    const jamb = (a, b, c, d, n) => {   // a-b inner face … d-c outer face
+      if (!n) { g.add(prism([a, b, c, d], C.bottomRel, C.topRel)); return; }
+      const { r: [t0, t1], z } = across(n), z0 = Math.max(z[0], C.bottomRel), z1 = Math.min(z[1], C.topRel - f);
+      const part = (s0, s1, lo, hi) => { if (s1 - s0 > 1e-4 && hi - lo > 1e-4) g.add(prism([lerp(a, d, s0), lerp(b, c, s0), lerp(b, c, s1), lerp(a, d, s1)], lo, hi)); };
+      part(0, t0, C.bottomRel, C.topRel); part(t1, 1, C.bottomRel, C.topRel); part(t0, t1, C.bottomRel, z0); part(t0, t1, z1, C.topRel);
+    };
+    // the niche on each side of the opening: by its distance to the jamb
+    const uAt = (p) => (p[0] - (N?.originITM[0] ?? 0)) * (N?.uITM[0] ?? 0) + (p[1] - (N?.originITM[1] ?? 0)) * (N?.uITM[1] ?? 0);
+    const side = (p) => N?.niches.reduce((m, n) => { const e = Math.min(...n.u.map(u => Math.abs(u - uAt(p)))); return !m || e < m.e ? { e, n } : m; }, null)?.n;
+    jamb(P0, lerp(P0, P1, k), lerp(P3, P2, k), P3, side(P0));
+    jamb(lerp(P0, P1, 1 - k), P1, P2, lerp(P3, P2, 1 - k), side(P1));
     g.add(prism(C.ringITM, C.topRel - f, C.topRel));                                                  // head
     if (o.kind !== 'door') g.add(prism(C.ringITM, C.bottomRel, C.bottomRel + f));                    // sill
     if (C.pocketITM) g.add(prism(C.pocketITM, C.bottomRel, C.topRel));                               // shutter pocket (steel box)

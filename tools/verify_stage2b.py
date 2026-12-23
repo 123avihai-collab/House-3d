@@ -80,7 +80,7 @@ out += ['## 6. בריכה, תעלת גלישה, תעלת כיסוי וחדר מ�
         f"| מרחק תעלת הכיסוי מהבריכה | {ch.distance(pp):.3f} | K-400: 14.0 pt = 0.247 | {abs(ch.distance(pp) - 0.247):.3f} |",
         f"| תעלת כיסוי – רוחב חוץ × אורך | {dims(ch)} | K-400: 48.3 × 298.5 pt = 0.85×5.27 | — |",
         f"| תעלת כיסוי – רצפה / תחתית | {PO['channel']['floor']} / {PO['channel']['bottom']} | חתך ב (1:50) | — |",
-        f"| תעלת גלישה – רוחב / רצפה | {PO['gutter']['width_m']} / {PO['gutter']['floor']} | K-400 0.247 · חתך א 280.13 | — |", '']
+        f"| תעלת גלישה – רוחב / רצפה | {PO['gutter']['width_m']} / {PO['gutter']['floor']} | K-400 0.247 · חתכים א, ב 280.25 | — |", '']
 os.makedirs(os.path.join(ROOT, 'docs/verification'), exist_ok=True)
 open(os.path.join(ROOT, 'docs/verification/stage-2b.md'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print(f'beams vs piles: ok {ok}, bad {bad}; missing beams {missing}')

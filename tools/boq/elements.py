@@ -315,7 +315,7 @@ def collect():
     e = add('pool', id='BR-G', name='תעלת גלישה + שפה', floor='site', step='basementWalls', loc=loc(*centroid(g['ringOuterITM']), 'בריכה'),
             H=r3(g['lipTop'] - g['bottom']), A=r3(gA * g['lipWidth_m'] / (g['width_m'] + g['lipWidth_m'])), L=None, W=None, shape='A(שפה)·H + רצפת תעלה',
             waste='concreteCast', price='concrete_b30', status=g['status'], source=g['source'],
-            note='השפה (20 ס"מ) בגובה מלא + רצפת התעלה 25 ס"מ × 8 ס"מ')
+            note='השפה (20 ס"מ) בגובה מלא + רצפת התעלה 25 ס"מ × 20 ס"מ')
     e['extra'] = f"+{r3(gA * g['width_m'] / (g['width_m'] + g['lipWidth_m']))}*{r3(g['floor'] - g['bottom'])}"
     e['Lw'] = ('A/t', g['lipWidth_m'])
     e['fw'] = [('walls', '2*{A}/{t}*{H}', 'שני צדי השפה')]
@@ -323,7 +323,7 @@ def collect():
     ch = pool['channel']
     for i, ring in enumerate(ch['wallsITM']):
         e = add('pool', id=f"BR-C{i+1}", name='קיר תעלת תריס כיסוי', floor='site', step='basementWalls', loc=loc(*centroid(ring), 'תעלת תריס'),
-                H=r3(ch['top'] - ch['bottom']), A=r3(ring_area(ring)), L=None, W=None, shape='A·H', waste='concreteCast', price='concrete_b30', status=ch['status'], source=ch['source'])
+                H=r3(pl['deckSlabTop'] - ch['bottom']), A=r3(ring_area(ring)), L=None, W=None, shape='A·H', waste='concreteCast', price='concrete_b30', status=ch['status'], source=ch['source'])
         e['Lw'] = ('A/t', 0.2)
         e['fw'] = [('walls', '2*{A}/{t}*{H}', 'שני צדי הקיר')]
         e['rb'] = [dict(desc='ברזל – יחס', ratio='pool', src='אין פרט', status='provisional')]

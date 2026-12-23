@@ -15,6 +15,7 @@ const LS = 'house3d.proposals';
 export const STATUS_HE = { pending: 'ממתין לאדריכל', approved: 'אושר', rejected: 'נדחה' };
 const LABEL_RE = /\b(oc-tag|removed|removed-q|change)\b/;
 const OC_RE = /OC-?(\d+)/;
+const RED = 'red';   // red lines / labels of the skeleton that belong to no change (provisional slab, opening outlines)
 
 export class Proposals {
   constructor(app) {
@@ -27,7 +28,12 @@ export class Proposals {
     // open questions (kind 'query'): their elements (marks: [{ layer?, id }]) get a red copy on top – the element itself keeps its look.
     // One switch for everything red (Avihai 23.12.2026: "איך מדליקים, מכבים"): state.proposals
     this.queries = (app.data.ownerChanges?.changes || []).filter(c => c.kind === 'query');
-    this.qById = Object.fromEntries(this.queries.map(c => [c.id, c]));
+    // … and with them: a wall whose change is on hold, a pile nothing bears on (Avihai 23.12.2026: "להידלק ביחד ולהתכבות ביחד")
+    const walls = [app.data.floorGround, app.data.floorFirst, app.data.floorRoof].flatMap(F => F?.walls || []);
+    this.gaps = (app.data.pileBearing?.piles || []).filter(b => b.status === 'gap').map(b => ({ id: `gap-${b.id}`, tag: `${b.id} · לא נתמך`, marks: [{ layer: 'piles', id: b.id }] }));
+    this.held = this.list.filter(c => c.onHold).map(c => ({ id: `held-${c.id}`, tag: `${c.id} · בהמתנה לקונסטרוקטור`, marks: walls.filter(w => w.cancelledBy === c.id).map(w => ({ id: w.id })) }));
+    this.marked = [...this.queries, ...this.gaps, ...this.held];
+    this.qById = Object.fromEntries(this.marked.map(c => [c.id, c]));
     this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
     this.live = {};   // id -> status changed in the model
     try { this.live = JSON.parse(localStorage.getItem(LS) || '{}').status || {}; } catch {}
@@ -50,7 +56,7 @@ export class Proposals {
     return (c.proposalVariant || 'changed') === 'changed' ? on : !on;
   }
   // red marks show only for a waiting change in proposals mode
-  marksOn(id, s = this.app.store.get()) { return !!s.proposals && (id in this.qById || this.status(id) === 'pending'); }
+  marksOn(id, s = this.app.store.get()) { return !!s.proposals && (id === RED || id in this.qById || this.status(id) === 'pending'); }
 
   // ---------------------------------------------------------------- the red parts of each item of a change
   changeOf(it) {
@@ -61,7 +67,7 @@ export class Proposals {
     if (m && (this.byId['OC-' + m[1]] || this.qById['OC-' + m[1]])) return 'OC-' + m[1];
     return this.markOf(it)?.id || null;
   }
-  markOf(it) { return it.meta.kind === 'ghost' || it.meta.id == null ? null : this.queries.find(c => c.marks?.some(k => String(k.id) === String(it.meta.id) && (!k.layer || k.layer === it.tags.layer))); }
+  markOf(it) { return it.meta.kind === 'ghost' || it.meta.id == null ? null : this.marked.find(c => c.marks?.some(k => String(k.id) === String(it.meta.id) && (!k.layer || k.layer === it.tags.layer))); }
   // the red copy of a marked element + its tag
   addMark(it, c) {
     const ms = []; it.object.traverse(o => { if (o.isMesh && !o.userData.sectionCap) ms.push(o); });
@@ -71,13 +77,18 @@ export class Proposals {
     for (const o of ms) {
       const m = new THREE.Mesh(o.geometry, this.markM); m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; box.expandByObject(o); o.add(m); it._oc.basic.push(m);
     }
-    const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = `${c.id} · ${c.markLabel || 'לבדיקה'}`;
+    const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = c.tag || `${c.id} · ${c.markLabel || 'לבדיקה'}`;
     const l = new CSS2DObject(d); box.getCenter(l.position); l.position.y = box.max.y + this.app.display.framing.labelLift_m; it.object.worldToLocal(l.position);
     it.object.add(l); it._oc.labels.push(l); it._labels = null;
   }
   scan(it) {
     it._oc = { id: this.changeOf(it), lines: [], basic: [], meshes: [], labels: [] };
-    if (!it._oc.id) return;
+    if (!it._oc.id) {
+      if (it.tags.system !== 'structure') return;
+      it.object.traverse(o => { if (o.isCSS2DObject) { if (LABEL_RE.test(o.element.className)) it._oc.labels.push(o); } else if ((o.isLine || o.isLineSegments) && this.red.has(o.material?.color?.getHex())) it._oc.lines.push(o); });
+      if (it._oc.lines.length || it._oc.labels.length) it._oc.id = RED;
+      return;
+    }
     it.object.traverse(o => {
       if (o.isCSS2DObject) { if (LABEL_RE.test(o.element.className)) it._oc.labels.push(o); return; }
       const m = o.material; if (!m || Array.isArray(m) || !m.color || !this.red.has(m.color.getHex())) return;
@@ -127,7 +138,7 @@ export class Proposals {
   refresh() { const a = this.app; a.registry.apply(a.store.get()); a.viewer.invalidate(); a.ui.syncTop?.(); a.ui.refreshPanel('notes'); a.ui.refreshPanel('layers'); }
   // the red marks on / off: on also lights their layers
   setMode(on) { const L = this.app.store.get().layers; this.app.store.set({ proposals: !!on, ...(on ? { layers: { ...L, ownerChanges: true, attentionMarks: true } } : {}) }, { label: 'proposals' }); }
-  count() { return this.pending().length + this.queries.length + (this.app.data.attentionMarks?.marks || []).length; }
+  count() { return this.pending().length + this.queries.length + this.gaps.length + (this.app.data.attentionMarks?.marks || []).length; }
 
   // ---------------------------------------------------------------- jump to a change (its step and place)
   go(c, t = c) {

@@ -339,8 +339,8 @@ export function buildPool(ctx) {
   const PL = data.pool; if (!PL) return null;
   const D = display.framing; const conc = materials.get('concrete');
   const toV = ([E, N]) => { const [x, z] = coords.xz(E, N); return new THREE.Vector2(x, -z); };
-  const prism = (ring, z0, z1, hole) => {
-    const sh = new THREE.Shape(ring.map(toV)); if (hole) sh.holes.push(new THREE.Path(hole.map(toV)));
+  const prism = (ring, z0, z1, ...holes) => {
+    const sh = new THREE.Shape(ring.map(toV)); for (const h of holes) if (h) sh.holes.push(new THREE.Path(h.map(toV)));
     const g = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false });
     g.rotateX(-Math.PI / 2); g.translate(0, z0 - coords.H0, 0);
     const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) + p.getY(i), p.getZ(i) + p.getY(i));
@@ -350,32 +350,32 @@ export function buildPool(ctx) {
   };
   const lbl = (text, ring, z) => { const c = ring.reduce((a, p) => [a[0] + p[0] / ring.length, a[1] + p[1] / ring.length], [0, 0]);
     const d = document.createElement('div'); d.className = 'lbl beam'; d.textContent = text; const o = new CSS2DObject(d); o.position.copy(coords.toLocal(c[0], c[1], z)); return o; };
+  // one concrete, one outline: the parts share no volume and there is no line between them (tools/derive_joints.py pool_parts)
+  const B = data.jointDisplay.bodies;
+  const body = (key, only) => { const j = B[key], g = new THREE.Group();
+    for (const p of j.pieces) if (!only || only(p)) { const m = prism(p.ringITM, coords.H0 + p.bottomRel, coords.H0 + p.topRel, ...(p.holesITM || [])); if (j.lines.length) m.remove(m.children[1]); g.add(m); }
+    if (j.lines.length) g.add(jointLines(j, coords, D.provisionalEdgeColor)); return g; };
   const P = PL.pool, T = PL.tank;
-  const poolBottom = Math.min(P.slabUndersideWest, P.slabUndersideEast);
   // slabs
-  const ps = prism(P.outerITM, poolBottom, P.floorFinish); ps.add(lbl(`בריכה · רצפה ${P.floorFinish.toFixed(2)} · תחתית ${P.slabUndersideWest.toFixed(2)}/${P.slabUndersideEast.toFixed(2)}`, P.outerITM, P.floorFinish + 0.4));
+  const ps = body('pool:slabs', p => coords.H0 + p.topRel > T.floorFinish + 0.01); ps.add(lbl(`בריכה · רצפה ${P.floorFinish.toFixed(2)} · תחתית ${P.slabUndersideWest.toFixed(2)}/${P.slabUndersideEast.toFixed(2)}`, P.outerITM, P.floorFinish + 0.4));
   registry.add(ps, { floor: 'unit', system: 'structure', stage: 'slab', layer: 'pool' }, { name: 'רצפת הבריכה (זמני)', status: 'provisional',
     rows: [['מפלס רצפה (גמר)', coords.fmtH(P.floorFinish)], ['תחתית (ראשי כלונסאות)', `${coords.fmtH(P.slabUndersideWest)} מערב · ${coords.fmtH(P.slabUndersideEast)} מזרח`],
       ['מפלס סיפון', coords.fmtH(P.deck)], ['שטח חוץ', `${P.area_m2.toFixed(2)} מ"ר`]], note: P.note, source: P.source });
   scene.add(ps);
-  const ts = prism(T.outerITM, T.slabUnderside, T.floorFinish); ts.add(lbl(`חדר מכונות / בור איזון · רצפה ${T.floorFinish.toFixed(2)}`, T.outerITM, T.floorFinish + 0.4));
+  const ts = body('pool:slabs', p => coords.H0 + p.topRel <= T.floorFinish + 0.01); ts.add(lbl(`חדר מכונות / בור איזון · רצפה ${T.floorFinish.toFixed(2)}`, T.outerITM, T.floorFinish + 0.4));
   registry.add(ts, { floor: 'unit', system: 'structure', stage: 'slab', layer: 'pool' }, { name: 'רצפת חדר מכונות / בור איזון (זמני)', status: 'provisional',
     rows: [['רצפה (גמר)', coords.fmtH(T.floorFinish)], ['עובי רצפה', `${Math.round(T.slabThickness_m * 100)} ס"מ`], ['ראש כלונס 32', coords.fmtH(T.pile32Head)]], note: T.note, source: T.source });
   scene.add(ts);
   // walls (from the slab underside up to the deck)
-  const wg = new THREE.Group();
-  for (const w of P.wallsITM) wg.add(prism(w, poolBottom, P.deck));
-  for (const w of T.wallsITM) wg.add(prism(w, T.slabUnderside, T.top));
-  for (const w of T.underGutterWallsITM || []) wg.add(prism(w, T.slabUnderside, T.underGutterWallsTop));   // under the gutter – stop at its underside
-  if (PL.channel) buildPoolChannel(ctx, prism, lbl);
+  const RF = data.hatches.roof;   // the machine-room roof slab rests on the walls: section A draws it in one line with the deck slab around
+  const wg = body('pool:walls');
+  if (PL.channel) buildPoolChannel(ctx, body, lbl);
   // entry steps + lounge platform at the west end (solid concrete on the pool floor)
   for (const st of P.steps || []) wg.add(prism(st.ringITM, P.floorFinish, st.top));
   if (P.platform) { wg.add(prism(P.platform.ringITM, P.floorFinish, P.platform.top)); wg.add(lbl(`משטח רביצה ${P.platform.top.toFixed(2)}`, P.platform.ringITM, P.platform.top + 0.3)); }
   if (P.steps?.length) wg.add(lbl(`מדרגות ${P.steps.length} × 28`, P.steps[2].ringITM, P.steps[2].top + 0.3));
   const G = PL.gutter;
-  if (G) {   // overflow gutter: trough floor (pool wall -> outer lip) + outer lip wall, all round the pool
-    wg.add(prism(G.ringOuterITM, G.bottom, G.floor, P.outerITM));
-    wg.add(prism(G.ringOuterITM, G.bottom, G.lipTop, G.ringInnerITM));
+  if (G) {   // label of the overflow gutter
     const o = G.ringOuterITM, mid = [[(o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2]];
     wg.add(lbl('תעלת גלישה', mid, G.lipTop + 0.3));
   }
@@ -384,24 +384,28 @@ export function buildPool(ctx) {
       ['תעלת כיסוי – רצפה / תחתית', PL.channel ? `${coords.fmtH(PL.channel.floor)} · ${coords.fmtH(PL.channel.bottom)}` : '—'], ['חדר מכונות – תחתית', coords.fmtH(T.slabUnderside)]],
     note: `${P.note} ${P.stepsNote || ''} ${G?.note || ''} ${T.note} ${T.joinedToPool || ''} ${PL.channel?.note || ''}`, source: `${P.source}; ${T.source}` });
   scene.add(wg);
+  {
+    const rg = prism(RF.ringITM, RF.bottom, RF.top, ...data.hatches.hatches.map(h => h.openingITM));
+    registry.add(rg, { floor: 'ground', system: 'structure', stage: 'slab', step: 'outdoorSlabs', layer: 'pool' }, { name: 'תקרת חדר המכונות – עם 2 פתחים למכסים (זמני)', status: 'provisional',
+      rows: [['תחתית / ראש', `${RF.bottom.toFixed(2)} / ${RF.top.toFixed(2)} (${Math.round(RF.thickness_m * 100)} ס"מ)`], ['פתחים', data.hatches.hatches.map(h => `${h.label} ${Math.round(h.clear_m[0] * 100)}×${Math.round(h.clear_m[1] * 100)}`).join(' · ')]],
+      source: RF.source, note: 'בחתך א התקרה מצוירת ברצף עם רצפת המשטח ונוצקת איתה. עובי לפי "גובה פנים 180" – זמני (open-issues #216).' });
+    scene.add(rg);
+  }
   return { poolArea_m2: P.area_m2, tankArea_m2: T.area_m2 };
 }
 
 // Pool-cover pit (data/structure/pool.json channel). An owner change with a poolChannel block (owner-changes.json, OC-18 –
 // deeper pit) gives two variants: 'original' = as the plans (concrete + red outline of the pit void), 'changed' = the
 // deepened pit in red, with its floor drain and the line to the balance tank. No dimensions here – all from the data.
-function buildPoolChannel(ctx, prism, lbl) {
+function buildPoolChannel(ctx, body, lbl) {
   const { data, coords, registry, scene, display } = ctx;
   const C = data.pool.channel, D = display.framing;
   const oc = (data.ownerChanges?.changes || []).find(c => c.poolChannel);
   const H0 = coords.H0;
   const tags = { floor: 'unit', system: 'structure', stage: 'walls', layer: 'pool' };
-  const rowsOf = (floor, bottom) => [['מידות פנים', `${Math.round(C.innerWidth_m * 100)} × ${Math.round(C.innerLength_m * 100)} ס"מ (k-21)`], ['רצפת הפיר', coords.fmtH(floor)], ['תחתית', coords.fmtH(bottom)], ['ראש (סיפון)', coords.fmtH(C.top)], ['עומק מהסיפון', `${Math.round((C.top - floor) * 100)} ס"מ`]];
-  const pit = (floor, bottom) => { const g = new THREE.Group();
-    for (const w of C.wallsITM) g.add(prism(w, bottom, C.top));
-    g.add(prism(C.outerITM, bottom, floor)); return g; };
+  const rowsOf = (floor, bottom) => [['מידות פנים', `${Math.round(C.innerWidth_m * 100)} × ${Math.round(C.innerLength_m * 100)} ס"מ (k-21)`], ['רצפת הפיר', coords.fmtH(floor)], ['תחתית', coords.fmtH(bottom)], ['ראש הבטון', coords.fmtH(data.pool.pool.deckSlabTop)], ['סיפון (ריצוף)', coords.fmtH(C.top)], ['עומק מהסיפון', `${Math.round((C.top - floor) * 100)} ס"מ`]];
   // as the plans
-  const g0 = pit(C.floor, C.bottom);
+  const g0 = body('pool:pit:orig');
   g0.add(lbl(`פיר כיסוי הבריכה · רצפה ${C.floor.toFixed(2)}`, C.outerITM, C.top + 0.4));
   if (oc) {   // red outline of the pit void (inside the walls) (shown in proposals mode only – js/tools/proposals.js)
     const v = (C.innerITM || C.outerITM).map(([E, N]) => { const [x, z] = coords.xz(E, N); return new THREE.Vector2(x, -z); });
@@ -416,7 +420,7 @@ function buildPoolChannel(ctx, prism, lbl) {
   // with the change: the deepened pit, in red
   const X = oc.poolChannel, floor = C.top - X.lidThickness_m - X.clearUnderLid_m, bottom = floor - X.slabThickness_m;
   const red = new THREE.MeshStandardMaterial({ color: D.ownerChangeColor, roughness: 0.6, transparent: true, opacity: 0.75, depthWrite: false });
-  const g1 = pit(floor, bottom);
+  const g1 = body(`pool:pit:${oc.id}`);
   g1.traverse(o => { if (o.isMesh) { o.material = red; o.renderOrder = 3; } if (o.isLineSegments) o.material = new THREE.LineBasicMaterial({ color: D.ownerChangeColor }); });
   const tag = (text, pos) => { const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = text; const o = new CSS2DObject(d); o.position.copy(pos); return o; };
   const c = C.outerITM.reduce((a, p) => [a[0] + p[0] / C.outerITM.length, a[1] + p[1] / C.outerITM.length], [0, 0]);

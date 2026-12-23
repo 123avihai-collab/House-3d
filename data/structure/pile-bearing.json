@@ -714,12 +714,12 @@
   },
   {
    "id": "115",
-   "headRel": -0.8,
+   "headRel": -1.35,
    "above": [
     {
      "id": "PF1",
      "kind": "footing",
-     "bottomRel": -0.8
+     "bottomRel": -1.35
     }
    ],
    "gap_m": 0.0,

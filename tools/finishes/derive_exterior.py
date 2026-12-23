@@ -135,11 +135,16 @@ def concrete_tops():
 
 
 def main():
-    zones, checks = [], []
+    zones, checks, yardSteps = [], [], []
     CT = concrete_tops()
     for sl in GF['slab']:
         if sl['id'] not in BU['slabs']: continue
         P = Polygon(sl['footprintITM'], sl.get('holesITM') or [])
+        for ys in BU.get('yardSteps', []):   # a step poured with this slab: its own tread, lower than the yard paving
+            if ys['slab'] != sl['id']: continue
+            ag = Polygon(next(x['footprintITM'] for x in GF['slab'] if x['id'] == ys['against']))
+            cut = P.intersection(ag.buffer(ys['depth_m'], join_style=2)); cut = max(getattr(cut, 'geoms', [cut]), key=lambda g: g.area)
+            P = P.difference(cut).buffer(-0.01, join_style=2).buffer(0.01, join_style=2); yardSteps.append((ys, cut, sl))
         ZO0 = BU.get('zones', {}).get(sl['id'], {})
         slabParts = []
         if ZO0.get('extendPoolDeck'):   # the pool deck joins this slab's zone – one surface (Avihai 13.11)
@@ -299,6 +304,18 @@ def main():
                               spots=[], dropped=[], layers=lay, fillVolume_m3=r3(land.area * lay[0]['thickness_m']), tileType=None, status='provisional', slabStatus=bs.get('status', 'source'),
                               check=dict(minFill_m=BU['minFill_m'], ok=lay[0]['thickness_m'] >= 0, fillMin_m=lay[0]['thickness_m'], fillMax_m=lay[0]['thickness_m']),
                               source=f"{L['_doc']} שכבות – data/finishes/floors/buildup.json"))
+    # ---- steps poured with a yard slab (yardSteps): one level tread halfway between the two permit levels (provisional)
+    for ys, cut, sl in yardSteps:
+        zs = [next(q['z'] for q in DH['spots'] if q['handle'] == h) for h in ys['between']]; fin, top = r3(sum(zs) / 2 - H0), sl['topRel']
+        fixed = sum(l['thickness_m'] for l in BU['layers'] if l['thickness_m'] is not None); lay, zc = [], top
+        for l in BU['layers']:
+            th = l['thickness_m'] if l['thickness_m'] is not None else fin - top - fixed
+            lay.append(dict(id=l['id'], z0=r3(zc), z1=r3(zc + th), thickness_m=r3(th), status=l['status'])); zc += th
+        zones.append(dict(room='ext:' + ys['id'], floor='ground', outdoor=True, step=True, roomName=ys['label'], roomType='paving', slab=sl['id'],
+                          area=r3(cut.area), void_m2=0.0, slabTop=top, finishRel=fin, finishMin=fin, finishMax=fin, buildUp_m=r3(fin - top), skirting_m=0, wallTiling=None,
+                          parts=[dict(ringITM=[[r3(x), r3(y)] for x, y in list(cut.exterior.coords)[:-1]], holesITM=[])], surface=None, planeSlope_pct=0, planeFallAzimuth_deg=None,
+                          spots=[], dropped=[], layers=lay, fillVolume_m3=r3(cut.area * lay[0]['thickness_m']), tileType=None, status='provisional', slabStatus=sl['status'],
+                          check=dict(minFill_m=BU['minFill_m'], ok=lay[0]['thickness_m'] >= BU['minFill_m'], fillMin_m=lay[0]['thickness_m'], fillMax_m=lay[0]['thickness_m']), source=ys['_doc']))
     # ---- step treads: exterior concrete tops left in no zone (a strip of the house slab GS1 outside the walls – Avihai 14.11:
     # "the cladding over the beam is missing") – adhesive + tile directly on the concrete, in the shared joint grid
     ST = BU.get('steps', {})

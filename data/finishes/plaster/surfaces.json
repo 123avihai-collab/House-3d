@@ -1514,7 +1514,7 @@
    "key": "unit|BW1|in|179591.00,576245.00#8",
    "type": "exterior",
    "overridden": false,
-   "shift": 0.002
+   "shift": 0.001
   },
   {
    "kind": "wall",
@@ -5295,9 +5295,9 @@
    "length": 0.098,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 0.354,
+   "gross": 0.353,
    "openingsArea": 0.0,
-   "net": 0.354,
+   "net": 0.353,
    "openings": [],
    "floorSlab": "GS1",
    "ceilingSlab": "FS1",
@@ -6866,7 +6866,8 @@
    "typeReason": "קיר פנים – טיח צמנטי",
    "key": "ground|BK-G40|in|179596.50,576247.50#1",
    "type": "interior",
-   "overridden": false
+   "overridden": false,
+   "shift": 0.001
   },
   {
    "kind": "wall",
@@ -6948,12 +6949,12 @@
     -0.927,
     0.374
    ],
-   "length": 2.0,
+   "length": 2.001,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 7.201,
+   "gross": 7.202,
    "openingsArea": 0.0,
-   "net": 7.201,
+   "net": 7.202,
    "openings": [],
    "floorSlab": "GS1",
    "ceilingSlab": "FS1",
@@ -6963,7 +6964,7 @@
    "scaffoldArea": 0.0,
    "meshV_m": 3.6,
    "beads_m": 0.0,
-   "meshH_m": 2.0,
+   "meshH_m": 2.001,
    "defaultType": "wet",
    "typeReason": "חדר רטוב – טיח צמנטי מוחלק (לא גבס), האיטום מעליו",
    "key": "ground|BK-G41|in|179593.00,576246.75#1",
@@ -6987,7 +6988,7 @@
    ],
    "b": [
     179593.763,
-    576245.294
+    576245.293
    ],
    "normal": [
     0.927,
@@ -6996,9 +6997,9 @@
    "length": 2.0,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 7.201,
+   "gross": 7.202,
    "openingsArea": 0.0,
-   "net": 7.201,
+   "net": 7.202,
    "openings": [],
    "floorSlab": "GS1",
    "ceilingSlab": "FS1",
@@ -7032,19 +7033,19 @@
     576248.06
    ],
    "b": [
-    179591.493,
-    576246.207
+    179591.494,
+    576246.209
    ],
    "normal": [
     0.927,
     -0.374
    ],
-   "length": 1.998,
+   "length": 1.996,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 7.194,
+   "gross": 7.185,
    "openingsArea": 0.528,
-   "net": 6.666,
+   "net": 6.657,
    "openings": [
     {
      "id": "G13",
@@ -7064,9 +7065,9 @@
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "scaffold": false,
    "scaffoldArea": 0.0,
-   "meshV_m": 0.0,
+   "meshV_m": 3.6,
    "beads_m": 0.0,
-   "meshH_m": 1.998,
+   "meshH_m": 1.996,
    "defaultType": "wet",
    "typeReason": "חדר רטוב – טיח צמנטי מוחלק (לא גבס), האיטום מעליו",
    "key": "ground|BK-G42|in|179593.00,576246.75#1",
@@ -7096,12 +7097,12 @@
     0.927,
     -0.374
    ],
-   "length": 0.638,
+   "length": 0.639,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 2.297,
+   "gross": 2.299,
    "openingsArea": 0.0,
-   "net": 2.297,
+   "net": 2.299,
    "openings": [],
    "floorSlab": "GS1",
    "ceilingSlab": "FS1",
@@ -7111,7 +7112,7 @@
    "scaffoldArea": 0.0,
    "meshV_m": 0.0,
    "beads_m": 0.0,
-   "meshH_m": 0.638,
+   "meshH_m": 0.639,
    "defaultType": "interior",
    "typeReason": "קיר פנים – טיח צמנטי",
    "key": "ground|BK-G42|in|179596.50,576247.50#1",
@@ -7202,9 +7203,9 @@
    "length": 1.359,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 4.894,
+   "gross": 4.893,
    "openingsArea": 1.71,
-   "net": 3.184,
+   "net": 3.183,
    "openings": [
     {
      "id": "G05",
@@ -7232,55 +7233,6 @@
    "key": "ground|BK-G43|in|179593.00,576246.75#1",
    "type": "wet",
    "overridden": false
-  },
-  {
-   "kind": "wall",
-   "floor": "ground",
-   "side": "in",
-   "room": "ground@179593.00,576246.75",
-   "roomName": "חדר רחצה (לפי כלים בתוכנית האינסטלציה)",
-   "roomType": "wet",
-   "owner": "BK-G47",
-   "ownerKind": "block",
-   "ownerFloor": "ground",
-   "thickness": 0.22,
-   "a": [
-    179591.493,
-    576246.207
-   ],
-   "b": [
-    179592.371,
-    576245.86
-   ],
-   "normal": [
-    0.367,
-    0.93
-   ],
-   "length": 0.945,
-   "z0": -0.15,
-   "z1": 3.45,
-   "gross": 3.401,
-   "openingsArea": 0.0,
-   "net": 3.401,
-   "openings": [],
-   "floorSlab": "GS1",
-   "ceilingSlab": "FS1",
-   "standing": 0.0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "scaffold": false,
-   "scaffoldArea": 0.0,
-   "meshV_m": 0.0,
-   "beads_m": 0.0,
-   "meshH_m": 0.945,
-   "defaultType": "wet",
-   "typeReason": "חדר רטוב – טיח צמנטי מוחלק (לא גבס), האיטום מעליו",
-   "key": "ground|BK-G47|in|179593.00,576246.75#1",
-   "type": "wet",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.001
-   ]
   },
   {
    "kind": "wall",
@@ -9225,9 +9177,9 @@
    "length": 0.699,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 2.517,
+   "gross": 2.515,
    "openingsArea": 0.0,
-   "net": 2.517,
+   "net": 2.515,
    "openings": [],
    "floorSlab": "GS1",
    "ceilingSlab": "FS1",
@@ -10354,23 +10306,23 @@
    "ownerFloor": "ground",
    "thickness": 0.2,
    "a": [
-    179592.37,
-    576245.856
+    179591.494,
+    576246.209
    ],
    "b": [
     179593.67,
     576245.331
    ],
    "normal": [
-    0.375,
+    0.374,
     0.927
    ],
-   "length": 1.403,
+   "length": 2.347,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 5.049,
+   "gross": 8.45,
    "openingsArea": 0.0,
-   "net": 5.049,
+   "net": 8.45,
    "openings": [],
    "floorSlab": "GS1",
    "ceilingSlab": "FS1",
@@ -10385,8 +10337,7 @@
    "typeReason": "חדר רטוב – טיח צמנטי מוחלק (לא גבס), האיטום מעליו",
    "key": "ground|GW4|in|179593.00,576246.75#1",
    "type": "wet",
-   "overridden": false,
-   "shift": 0.01
+   "overridden": false
   },
   {
    "kind": "wall",
@@ -10401,14 +10352,14 @@
    "thickness": 0.2,
    "a": [
     179593.763,
-    576245.294
+    576245.293
    ],
    "b": [
     179594.671,
     576244.927
    ],
    "normal": [
-    0.375,
+    0.374,
     0.927
    ],
    "length": 0.979,
@@ -10435,8 +10386,7 @@
    "ext": [
     0.0,
     0.02
-   ],
-   "shift": 0.001
+   ]
   },
   {
    "kind": "wall",
@@ -10451,22 +10401,22 @@
    "thickness": 0.2,
    "a": [
     179594.596,
-    576244.742
+    576244.741
    ],
    "b": [
-    179592.296,
-    576245.67
+    179592.294,
+    576245.671
    ],
    "normal": [
-    -0.374,
+    -0.375,
     -0.927
    ],
-   "length": 2.48,
+   "length": 2.483,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 8.928,
+   "gross": 8.939,
    "openingsArea": 0.0,
-   "net": 8.928,
+   "net": 8.939,
    "openings": [],
    "floorSlab": "GS7",
    "ceilingSlab": "FS1",
@@ -10527,8 +10477,7 @@
    "typeReason": "קיר פנים – טיח צמנטי",
    "key": "ground|GW5|in|179596.50,576247.50#1",
    "type": "interior",
-   "overridden": false,
-   "shift": 0.001
+   "overridden": false
   },
   {
    "kind": "wall",
@@ -10603,12 +10552,12 @@
     -0.375,
     -0.927
    ],
-   "length": 0.83,
+   "length": 0.829,
    "z0": -0.15,
    "z1": 3.05,
-   "gross": 2.654,
+   "gross": 2.653,
    "openingsArea": 0.0,
-   "net": 2.654,
+   "net": 2.653,
    "openings": [],
    "floorSlab": "GS7",
    "ceilingSlab": "FS1",
@@ -10623,7 +10572,8 @@
    "typeReason": "קיר פנים – טיח צמנטי",
    "key": "ground|GW5|in|179593.25,576243.50#2",
    "type": "interior",
-   "overridden": false
+   "overridden": false,
+   "shift": 0.002
   },
   {
    "kind": "wall",
@@ -10877,6 +10827,51 @@
    "type": "interior",
    "overridden": false,
    "shift": 0.003
+  },
+  {
+   "kind": "wall",
+   "floor": "ground",
+   "side": "in",
+   "room": "ground@179593.25,576243.50",
+   "roomName": "ממ",
+   "roomType": "mamad",
+   "owner": "GW7",
+   "ownerKind": "concrete",
+   "ownerFloor": "ground",
+   "thickness": 0.3,
+   "a": [
+    179592.294,
+    576245.671
+   ],
+   "b": [
+    179592.283,
+    576245.642
+   ],
+   "normal": [
+    0.938,
+    -0.347
+   ],
+   "length": 0.031,
+   "z0": -0.15,
+   "z1": 3.45,
+   "gross": 0.111,
+   "openingsArea": 0.0,
+   "net": 0.111,
+   "openings": [],
+   "floorSlab": "GS7",
+   "ceilingSlab": "FS1",
+   "standing": 0.0,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "scaffold": false,
+   "scaffoldArea": 0.0,
+   "meshV_m": 0.0,
+   "beads_m": 0.0,
+   "meshH_m": 0.0,
+   "defaultType": "interior",
+   "typeReason": "קיר פנים – טיח צמנטי",
+   "key": "ground|GW7|in|179593.25,576243.50#4",
+   "type": "interior",
+   "overridden": false
   },
   {
    "kind": "wall",
@@ -11752,28 +11747,28 @@
    "ownerFloor": "ground",
    "thickness": 0.22,
    "a": [
-    179591.206,
-    576246.085
+    179591.29,
+    576246.292
    ],
    "b": [
     179592.313,
-    576248.827
+    576248.828
    ],
    "normal": [
     -0.927,
     0.374
    ],
-   "length": 2.957,
+   "length": 2.735,
    "z0": -0.072,
    "z1": 3.45,
-   "gross": 10.415,
+   "gross": 9.633,
    "openingsArea": 0.528,
-   "net": 9.887,
+   "net": 9.105,
    "openings": [
     {
      "id": "G13",
-     "s0": 1.379,
-     "s1": 2.039,
+     "s0": 1.156,
+     "s1": 1.816,
      "z0": 1.5,
      "z1": 2.3,
      "kind": "window",
@@ -11787,7 +11782,7 @@
    "standing": -1.5,
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "scaffold": true,
-   "scaffoldArea": 4.07,
+   "scaffoldArea": 3.748,
    "facade": "W",
    "meshV_m": 0.0,
    "beads_m": 0.0,
@@ -11798,108 +11793,7 @@
    "key": "ground|BK-G42|out|W#1",
    "type": "exterior",
    "overridden": false,
-   "ext": [
-    0.007,
-    0.0
-   ],
    "shift": 0.005
-  },
-  {
-   "kind": "wall",
-   "floor": "ground",
-   "side": "out",
-   "room": null,
-   "roomName": null,
-   "roomType": "outdoor",
-   "owner": "BK-G42",
-   "ownerKind": "block",
-   "ownerFloor": "ground",
-   "thickness": 0.22,
-   "a": [
-    179591.41,
-    576246.003
-   ],
-   "b": [
-    179591.206,
-    576246.085
-   ],
-   "normal": [
-    -0.374,
-    -0.927
-   ],
-   "length": 0.22,
-   "z0": -0.15,
-   "z1": 3.45,
-   "gross": 0.792,
-   "openingsArea": 0.0,
-   "net": 0.792,
-   "openings": [],
-   "floorSlab": "BS2",
-   "ceilingSlab": "FS1",
-   "standing": -1.5,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "scaffold": true,
-   "scaffoldArea": 0.319,
-   "facade": "S",
-   "meshV_m": 0.0,
-   "beads_m": 3.6,
-   "meshH_m": 0.0,
-   "defaultType": "exterior",
-   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
-   "key": "ground|BK-G42|out|S#1",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.011
-   ],
-   "shift": 0.001
-  },
-  {
-   "kind": "wall",
-   "floor": "ground",
-   "side": "out",
-   "room": null,
-   "roomName": null,
-   "roomType": "outdoor",
-   "owner": "BK-G47",
-   "ownerKind": "block",
-   "ownerFloor": "ground",
-   "thickness": 0.22,
-   "a": [
-    179592.001,
-    576245.77
-   ],
-   "b": [
-    179591.41,
-    576246.003
-   ],
-   "normal": [
-    -0.367,
-    -0.93
-   ],
-   "length": 0.635,
-   "z0": -0.15,
-   "z1": 3.45,
-   "gross": 2.286,
-   "openingsArea": 0.0,
-   "net": 2.286,
-   "openings": [],
-   "floorSlab": "BS2",
-   "ceilingSlab": "FS1",
-   "standing": -1.5,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "scaffold": true,
-   "scaffoldArea": 0.921,
-   "facade": "S",
-   "meshV_m": 0.0,
-   "beads_m": 0.0,
-   "meshH_m": 0.0,
-   "defaultType": "exterior",
-   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
-   "key": "ground|BK-G47|out|S#1",
-   "type": "exterior",
-   "overridden": false
   },
   {
    "kind": "wall",
@@ -11946,11 +11840,7 @@
    "zSource": "פני הריצוף שלפני הקיר 280.40",
    "key": "ground|BK-G49|out|W#1",
    "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.001
-   ]
+   "overridden": false
   },
   {
    "kind": "wall",
@@ -12082,46 +11972,24 @@
     576238.124
    ],
    "b": [
-    179589.931,
-    576242.418
+    179588.627,
+    576239.19
    ],
    "normal": [
     -0.927,
     0.374
    ],
-   "length": 4.631,
+   "length": 1.149,
    "z0": -0.15,
    "z1": 3.45,
-   "gross": 16.672,
-   "openingsArea": 2.766,
-   "net": 13.906,
+   "gross": 4.136,
+   "openingsArea": 0.505,
+   "net": 3.631,
    "openings": [
-    {
-     "id": "G08",
-     "s0": 3.226,
-     "s1": 3.986,
-     "z0": -0.15,
-     "z1": 2.1,
-     "kind": "door",
-     "width": 0.76,
-     "sill": 0.0,
-     "head": 2.1
-    },
-    {
-     "id": "G10",
-     "s0": 2.336,
-     "s1": 2.996,
-     "z0": 1.5,
-     "z1": 2.3,
-     "kind": "window",
-     "width": 0.66,
-     "sill": 1.5,
-     "head": 2.3
-    },
     {
      "id": "G11",
      "s0": 0.518,
-     "s1": 1.178,
+     "s1": 1.149,
      "z0": 1.5,
      "z1": 2.3,
      "kind": "window",
@@ -12135,7 +12003,7 @@
    "standing": -0.15,
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "scaffold": true,
-   "scaffoldArea": 0.386,
+   "scaffoldArea": 0.101,
    "facade": "W",
    "meshV_m": 0.0,
    "beads_m": 0.0,
@@ -12143,6 +12011,87 @@
    "defaultType": "exterior",
    "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
    "key": "ground|BK-G7|out|W#1",
+   "type": "exterior",
+   "overridden": false,
+   "shift": 0.006
+  },
+  {
+   "kind": "wall",
+   "floor": "ground",
+   "side": "out",
+   "room": null,
+   "roomName": null,
+   "roomType": "outdoor",
+   "owner": "BK-G7",
+   "ownerKind": "block",
+   "ownerFloor": "ground",
+   "thickness": 0.22,
+   "a": [
+    179588.627,
+    576239.19
+   ],
+   "b": [
+    179589.931,
+    576242.418
+   ],
+   "normal": [
+    -0.927,
+    0.374
+   ],
+   "length": 3.482,
+   "z0": -0.15,
+   "z1": 3.45,
+   "gross": 12.535,
+   "openingsArea": 2.261,
+   "net": 10.274,
+   "openings": [
+    {
+     "id": "G08",
+     "s0": 2.077,
+     "s1": 2.837,
+     "z0": -0.15,
+     "z1": 2.1,
+     "kind": "door",
+     "width": 0.76,
+     "sill": 0.0,
+     "head": 2.1
+    },
+    {
+     "id": "G10",
+     "s0": 1.187,
+     "s1": 1.847,
+     "z0": 1.5,
+     "z1": 2.3,
+     "kind": "window",
+     "width": 0.66,
+     "sill": 1.5,
+     "head": 2.3
+    },
+    {
+     "id": "G11",
+     "s0": 0.0,
+     "s1": 0.029,
+     "z0": 1.5,
+     "z1": 2.3,
+     "kind": "window",
+     "width": 0.66,
+     "sill": 1.5,
+     "head": 2.3
+    }
+   ],
+   "floorSlab": "GS1",
+   "ceilingSlab": "FS1",
+   "standing": -0.15,
+   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
+   "scaffold": true,
+   "scaffoldArea": 0.285,
+   "facade": "W",
+   "meshV_m": 0.0,
+   "beads_m": 0.0,
+   "meshH_m": 0.0,
+   "defaultType": "exterior",
+   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
+   "key": "ground|BK-G7|out|W#2",
    "type": "exterior",
    "overridden": false,
    "ext": [
@@ -12265,7 +12214,7 @@
    "thickness": 0.2,
    "a": [
     179593.28,
-    576251.224
+    576251.223
    ],
    "b": [
     179593.355,
@@ -13625,6 +13574,109 @@
    "room": null,
    "roomName": null,
    "roomType": "outdoor",
+   "owner": "GW4",
+   "ownerKind": "concrete",
+   "ownerFloor": "ground",
+   "thickness": 0.2,
+   "a": [
+    179591.214,
+    576246.107
+   ],
+   "b": [
+    179591.289,
+    576246.292
+   ],
+   "normal": [
+    -0.927,
+    0.376
+   ],
+   "length": 0.2,
+   "z0": -0.033,
+   "z1": 3.45,
+   "gross": 0.697,
+   "openingsArea": 0.0,
+   "net": 0.697,
+   "openings": [],
+   "floorSlab": "GS1",
+   "ceilingSlab": "FS1",
+   "standing": -0.15,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "scaffold": true,
+   "scaffoldArea": 0.02,
+   "facade": "W",
+   "meshV_m": 0.0,
+   "beads_m": 0.0,
+   "meshH_m": 0.0,
+   "defaultType": "exterior",
+   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
+   "zSource": "פני הריצוף שלפני הקיר 280.47",
+   "key": "ground|GW4|out|W#1",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.029,
+    0.0
+   ],
+   "shift": 0.004
+  },
+  {
+   "kind": "wall",
+   "floor": "ground",
+   "side": "out",
+   "room": null,
+   "roomName": null,
+   "roomType": "outdoor",
+   "owner": "GW4",
+   "ownerKind": "concrete",
+   "ownerFloor": "ground",
+   "thickness": 0.2,
+   "a": [
+    179592.02,
+    576245.782
+   ],
+   "b": [
+    179591.214,
+    576246.107
+   ],
+   "normal": [
+    -0.375,
+    -0.927
+   ],
+   "length": 0.869,
+   "z0": -0.15,
+   "z1": 3.45,
+   "gross": 3.128,
+   "openingsArea": 0.0,
+   "net": 3.128,
+   "openings": [],
+   "floorSlab": "BS2",
+   "ceilingSlab": "FS1",
+   "standing": -1.5,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "scaffold": true,
+   "scaffoldArea": 1.26,
+   "facade": "S",
+   "meshV_m": 0.0,
+   "beads_m": 3.6,
+   "meshH_m": 0.0,
+   "defaultType": "exterior",
+   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
+   "key": "ground|GW4|out|S#1",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.0,
+    0.01
+   ],
+   "shift": 0.023
+  },
+  {
+   "kind": "wall",
+   "floor": "ground",
+   "side": "out",
+   "room": null,
+   "roomName": null,
+   "roomType": "outdoor",
    "owner": "GW6",
    "ownerKind": "concrete",
    "ownerFloor": "ground",
@@ -13812,6 +13864,10 @@
    "key": "ground|GW7|out|W#2",
    "type": "exterior",
    "overridden": false,
+   "ext": [
+    0.0,
+    0.003
+   ],
    "shift": 0.015
   },
   {
@@ -23536,8 +23592,8 @@
      576245.642
     ],
     [
-     179592.296,
-     576245.67
+     179592.294,
+     576245.671
     ],
     [
      179595.365,
@@ -23607,8 +23663,8 @@
    "z": 3.45,
    "ringITM": [
     [
-     179595.917,
-     576238.278
+     179596.114,
+     576238.767
     ],
     [
      179596.179,
@@ -23703,17 +23759,13 @@
      576238.559
     ],
     [
-     179596.826,
-     576237.911
-    ],
-    [
-     179596.734,
-     576237.947
+     179597.023,
+     576238.4
     ]
    ],
    "holesITM": [],
-   "area": 32.792,
-   "net": 32.792,
+   "area": 32.274,
+   "net": 32.274,
    "scaffold": false,
    "scaffoldArea": 0,
    "height": 3.45,
@@ -23721,6 +23773,45 @@
    "typeReason": "תקרה – טיח צמנטי",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179599.75,576240.00#1",
+   "type": "interior",
+   "overridden": false
+  },
+  {
+   "kind": "ceiling",
+   "floor": "ground",
+   "room": "ground@179599.75,576240.00",
+   "roomName": "אוכל / אורחים / חלל עולה / מטבח / סלון",
+   "roomType": "kitchen",
+   "slab": "FS1",
+   "z": 3.45,
+   "ringITM": [
+    [
+     179596.826,
+     576237.911
+    ],
+    [
+     179595.917,
+     576238.278
+    ],
+    [
+     179596.114,
+     576238.767
+    ],
+    [
+     179597.023,
+     576238.4
+    ]
+   ],
+   "holesITM": [],
+   "area": 0.517,
+   "net": 0.517,
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "height": 3.45,
+   "defaultType": "interior",
+   "typeReason": "תקרה – טיח צמנטי",
+   "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
+   "key": "ground|ceil|FS1|179599.75,576240.00#2",
    "type": "interior",
    "overridden": false
   },
@@ -23763,8 +23854,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 3.497,
-   "net": 3.497,
+   "area": 3.496,
+   "net": 3.496,
    "scaffold": false,
    "scaffoldArea": 0,
    "height": 3.5,
@@ -23772,49 +23863,6 @@
    "typeReason": "תקרה – טיח צמנטי",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=20",
    "key": "ground|ceil|FS2|179599.75,576240.00#1",
-   "type": "interior",
-   "overridden": false
-  },
-  {
-   "kind": "ceiling",
-   "floor": "ground",
-   "room": "ground@179599.75,576240.00",
-   "roomName": "אוכל / אורחים / חלל עולה / מטבח / סלון",
-   "roomType": "kitchen",
-   "slab": "RS1",
-   "z": 6.65,
-   "ringITM": [
-    [
-     179597.786,
-     576237.552
-    ],
-    [
-     179596.93,
-     576237.898
-    ],
-    [
-     179596.927,
-     576237.889
-    ],
-    [
-     179597.117,
-     576238.362
-    ],
-    [
-     179597.973,
-     576238.016
-    ]
-   ],
-   "holesITM": [],
-   "area": 0.462,
-   "net": 0.462,
-   "scaffold": true,
-   "scaffoldArea": 0.462,
-   "height": 6.65,
-   "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
-   "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
-   "key": "ground|ceil|RS1|179599.75,576240.00#1",
    "type": "interior",
    "overridden": false
   },
@@ -23873,6 +23921,49 @@
    "net": 51.394,
    "scaffold": true,
    "scaffoldArea": 51.394,
+   "height": 6.65,
+   "defaultType": "interior",
+   "typeReason": "תקרה – טיח צמנטי",
+   "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
+   "key": "ground|ceil|RS1|179599.75,576240.00#1",
+   "type": "interior",
+   "overridden": false
+  },
+  {
+   "kind": "ceiling",
+   "floor": "ground",
+   "room": "ground@179599.75,576240.00",
+   "roomName": "אוכל / אורחים / חלל עולה / מטבח / סלון",
+   "roomType": "kitchen",
+   "slab": "RS1",
+   "z": 6.65,
+   "ringITM": [
+    [
+     179597.973,
+     576238.016
+    ],
+    [
+     179597.786,
+     576237.552
+    ],
+    [
+     179596.93,
+     576237.898
+    ],
+    [
+     179596.927,
+     576237.889
+    ],
+    [
+     179597.117,
+     576238.362
+    ]
+   ],
+   "holesITM": [],
+   "area": 0.462,
+   "net": 0.462,
+   "scaffold": true,
+   "scaffoldArea": 0.462,
    "height": 6.65,
    "defaultType": "interior",
    "typeReason": "תקרה – טיח צמנטי",
@@ -23948,7 +24039,7 @@
     ],
     [
      179593.763,
-     576245.294
+     576245.293
     ],
     [
      179594.512,
@@ -23988,8 +24079,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 24.635,
-   "net": 24.635,
+   "area": 24.636,
+   "net": 24.636,
    "scaffold": false,
    "scaffoldArea": 0,
    "height": 3.45,
@@ -24116,16 +24207,8 @@
      576245.331
     ],
     [
-     179592.37,
-     576245.856
-    ],
-    [
-     179592.371,
-     576245.86
-    ],
-    [
-     179591.493,
-     576246.207
+     179591.494,
+     576246.209
     ],
     [
      179592.241,
@@ -24137,8 +24220,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 4.689,
-   "net": 4.689,
+   "area": 4.69,
+   "net": 4.69,
    "scaffold": false,
    "scaffoldArea": 0,
    "height": 3.45,
@@ -24748,12 +24831,12 @@
       576235.384
      ],
      [
-      179598.1343,
-      576235.3823
+      179598.1344,
+      576235.3824
      ],
      [
-      179600.4903,
-      576234.4313
+      179600.4904,
+      576234.4314
      ]
     ],
     [
@@ -27425,7 +27508,7 @@
       ],
       [
        179598.369,
-       576235.288,
+       576235.289,
        2.1
       ],
       [
@@ -27450,7 +27533,7 @@
       ],
       [
        179599.623,
-       576234.782,
+       576234.783,
        2.1
       ],
       [
@@ -27475,12 +27558,12 @@
       ],
       [
        179599.623,
-       576234.782,
+       576234.783,
        2.1
       ],
       [
        179598.369,
-       576235.288,
+       576235.289,
        2.1
       ]
      ]
@@ -29720,12 +29803,12 @@
       ],
       [
        179588.385,
-       576238.607,
+       576238.606,
        1.5
       ],
       [
        179588.385,
-       576238.607,
+       576238.606,
        2.3
       ],
       [
@@ -29750,7 +29833,7 @@
       ],
       [
        179588.385,
-       576238.607,
+       576238.606,
        2.3
       ],
       [
@@ -29795,12 +29878,12 @@
       ],
       [
        179588.387,
-       576238.606,
+       576238.605,
        2.3
       ],
       [
        179588.387,
-       576238.606,
+       576238.605,
        3.45
       ],
       [
@@ -33259,7 +33342,7 @@
       ],
       [
        179592.313,
-       576248.827
+       576248.828
       ],
       [
        179592.208,
@@ -33398,28 +33481,20 @@
      "z": 4.15,
      "ringITM": [
       [
-       179591.493,
-       576246.207
+       179591.494,
+       576246.209
       ],
       [
-       179592.24,
-       576248.06
+       179591.289,
+       576246.292
       ],
       [
-       179592.036,
-       576248.142
+       179591.214,
+       576246.107
       ],
       [
-       179591.206,
-       576246.085
-      ],
-      [
-       179591.41,
-       576246.003
-      ],
-      [
-       179591.486,
-       576246.19
+       179591.42,
+       576246.024
       ],
       [
        179591.382,
@@ -33443,14 +33518,14 @@
       ],
       [
        179592.241,
-       576248.06
+       576248.061
       ],
       [
        179592.524,
        576248.762
       ]
      ],
-     "area": 0.236,
+     "area": 0.242,
      "room": null,
      "grow": [
       [
@@ -33492,8 +33567,8 @@
      ]
     }
    ],
-   "area": 3.74,
-   "net": 3.74,
+   "area": 3.746,
+   "net": 3.746,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "exterior",
@@ -33643,24 +33718,12 @@
        576245.931
       ],
       [
-       179591.437,
-       576246.067
+       179591.42,
+       576246.024
       ],
       [
-       179591.412,
-       576246.003
-      ],
-      [
-       179592.01,
-       576245.767
-      ],
-      [
-       179592.089,
-       576245.968
-      ],
-      [
-       179592.111,
-       576245.959
+       179592.037,
+       576245.775
       ],
       [
        179591.999,
@@ -33671,7 +33734,7 @@
        576246.043
       ]
      ],
-     "area": 0.059,
+     "area": 0.067,
      "room": null,
      "grow": [
       [
@@ -33712,8 +33775,8 @@
       ],
       [
        [
-        179592.111,
-        576245.959
+        179592.037,
+        576245.775
        ],
        [
         179591.999,
@@ -33724,8 +33787,8 @@
         576245.6978
        ],
        [
-        179592.0695,
-        576245.9758
+        179591.9955,
+        576245.7918
        ]
       ],
       [
@@ -33747,70 +33810,10 @@
        ]
       ]
      ]
-    },
-    {
-     "part": "top",
-     "z": 4.15,
-     "ringITM": [
-      [
-       179592.37,
-       576245.855
-      ],
-      [
-       179592.313,
-       576245.713
-      ],
-      [
-       179592.24,
-       576245.742
-      ],
-      [
-       179592.202,
-       576245.65
-      ],
-      [
-       179592.275,
-       576245.62
-      ],
-      [
-       179592.258,
-       576245.577
-      ],
-      [
-       179592.184,
-       576245.607
-      ],
-      [
-       179592.297,
-       576245.885
-      ]
-     ],
-     "area": 0.016,
-     "room": "first@179596.50,576244.25",
-     "grow": [
-      [
-       [
-        179592.202,
-        576245.65
-       ],
-       [
-        179592.275,
-        576245.62
-       ],
-       [
-        179592.2574,
-        576245.5765
-       ],
-       [
-        179592.1844,
-        576245.6065
-       ]
-      ]
-     ]
     }
    ],
-   "area": 1.589,
-   "net": 1.589,
+   "area": 1.581,
+   "net": 1.581,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "interior",
@@ -36553,24 +36556,28 @@
      "z": -0.17,
      "ringITM": [
       [
-       179607.103,
-       576241.975
+       179604.124,
+       576234.595
       ],
       [
-       179604.571,
-       576235.708
+       179604.463,
+       576235.442
       ],
       [
        179607.102,
        576241.975
+      ],
+      [
+       179607.103,
+       576241.975
       ]
      ],
-     "area": 0.005,
+     "area": 0.016,
      "room": null
     }
    ],
-   "area": 0.565,
-   "net": 0.565,
+   "area": 0.576,
+   "net": 0.576,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "interior",
@@ -37967,25 +37974,6 @@
      "area": 0.366,
      "room": null,
      "shift": 0.023
-    },
-    {
-     "a": [
-      179591.483,
-      576244.463
-     ],
-     "b": [
-      179592.016,
-      576245.783
-     ],
-     "normal": [
-      -0.927,
-      0.374
-     ],
-     "z0": -0.4,
-     "z1": -0.2,
-     "area": 0.285,
-     "room": null,
-     "shift": 0.023
     }
    ],
    "flats": [
@@ -38023,24 +38011,6 @@
      "grow": [
       [
        [
-        179591.983,
-        576245.702
-       ],
-       [
-        179591.482,
-        576244.456
-       ],
-       [
-        179591.4609,
-        576244.4645
-       ],
-       [
-        179591.9619,
-        576245.7105
-       ]
-      ],
-      [
-       [
         179591.758,
         576244.344
        ],
@@ -38060,8 +38030,8 @@
      ]
     }
    ],
-   "area": 1.442,
-   "net": 1.442,
+   "area": 1.157,
+   "net": 1.157,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "interior",
@@ -41240,30 +41210,26 @@
    "sides": [
     {
      "a": [
-      179595.486,
-      576234.857
+      179595.599,
+      576235.135
      ],
      "b": [
       179595.742,
       576235.49
      ],
      "normal": [
-      -0.927,
-      0.375
+      -0.928,
+      0.374
      ],
      "z0": -0.4,
      "z1": -0.15,
-     "area": 0.171,
+     "area": 0.096,
      "room": null,
-     "ext": [
-      0.016,
-      0.0
-     ],
-     "shift": 0.01
+     "shift": 0.011
     }
    ],
-   "area": 0.171,
-   "net": 0.171,
+   "area": 0.096,
+   "net": 0.096,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "exterior",
@@ -41915,7 +41881,8 @@
      "z0": -0.4,
      "z1": -0.15,
      "area": 0.062,
-     "room": null
+     "room": null,
+     "shift": 0.001
     }
    ],
    "area": 0.062,
@@ -42045,8 +42012,7 @@
      "z0": -0.4,
      "z1": -0.15,
      "area": 0.158,
-     "room": null,
-     "shift": 0.005
+     "room": null
     }
    ],
    "area": 0.158,
@@ -42254,50 +42220,6 @@
    "sides": [
     {
      "a": [
-      179591.985,
-      576248.015
-     ],
-     "b": [
-      179592.163,
-      576248.456
-     ],
-     "normal": [
-      -0.927,
-      0.374
-     ],
-     "z0": -0.4,
-     "z1": -0.15,
-     "area": 0.119,
-     "room": null,
-     "shift": 0.005
-    }
-   ],
-   "area": 0.119,
-   "net": 0.119,
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "defaultType": "exterior",
-   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#31",
-   "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "slabEdge",
-   "edge": true,
-   "beam": "GS1",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "width": null,
-   "bottom": -0.4,
-   "top": -0.15,
-   "pergola": false,
-   "flats": [],
-   "sides": [
-    {
-     "a": [
       179592.163,
       576248.456
      ],
@@ -42323,7 +42245,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#32",
+   "key": "unit|beam|GS1#31",
    "type": "exterior",
    "overridden": false
   },
@@ -42367,7 +42289,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#33",
+   "key": "unit|beam|GS1#32",
    "type": "exterior",
    "overridden": false
   },
@@ -42410,7 +42332,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#34",
+   "key": "unit|beam|GS1#33",
    "type": "exterior",
    "overridden": false
   },
@@ -42453,7 +42375,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#35",
+   "key": "unit|beam|GS1#34",
    "type": "exterior",
    "overridden": false
   },
@@ -42496,7 +42418,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#36",
+   "key": "unit|beam|GS1#35",
    "type": "exterior",
    "overridden": false
   },
@@ -42540,7 +42462,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#37",
+   "key": "unit|beam|GS1#36",
    "type": "exterior",
    "overridden": false
   },
@@ -42584,7 +42506,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#38",
+   "key": "unit|beam|GS1#37",
    "type": "exterior",
    "overridden": false
   },
@@ -42628,7 +42550,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#39",
+   "key": "unit|beam|GS1#38",
    "type": "exterior",
    "overridden": false
   },
@@ -42667,6 +42589,50 @@
    ],
    "area": 0.075,
    "net": 0.075,
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "defaultType": "exterior",
+   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|beam|GS1#39",
+   "type": "exterior",
+   "overridden": false
+  },
+  {
+   "kind": "slabEdge",
+   "edge": true,
+   "beam": "GS1",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "width": null,
+   "bottom": -0.4,
+   "top": -0.15,
+   "pergola": false,
+   "flats": [],
+   "sides": [
+    {
+     "a": [
+      179591.985,
+      576248.015
+     ],
+     "b": [
+      179592.163,
+      576248.456
+     ],
+     "normal": [
+      -0.927,
+      0.374
+     ],
+     "z0": -0.4,
+     "z1": -0.15,
+     "area": 0.119,
+     "room": null,
+     "shift": 0.005
+    }
+   ],
+   "area": 0.119,
+   "net": 0.119,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "exterior",
@@ -43320,7 +43286,7 @@
      "room": null,
      "ext": [
       0.0,
-      0.017
+      0.016
      ],
      "shift": 0.01
     }
@@ -44208,29 +44174,49 @@
    "z": 4.15,
    "ringITM": [
     [
-     179591.493,
-     576246.239
+     179592.214,
+     576248.55
     ],
     [
-     179591.403,
-     576246.019
-    ],
-    [
-     179591.222,
-     576246.092
-    ],
-    [
-     179592.043,
-     576248.126
+     179592.219,
+     576248.563
     ],
     [
      179592.224,
-     576248.053
+     576248.574
+    ],
+    [
+     179592.318,
+     576248.809
+    ],
+    [
+     179592.325,
+     576248.809
+    ],
+    [
+     179592.337,
+     576248.804
+    ],
+    [
+     179592.35,
+     576248.833
+    ],
+    [
+     179592.513,
+     576248.767
+    ],
+    [
+     179592.234,
+     576248.077
+    ],
+    [
+     179592.053,
+     576248.15
     ]
    ],
    "holesITM": [],
-   "area": 0.430447,
-   "net": 0.430447,
+   "area": 0.145455,
+   "net": 0.145455,
    "owner": "B-13",
    "ownerKind": "beam",
    "floor": "first",
@@ -44243,91 +44229,12 @@
    "source": "sources/structure/K-31-תוכנית קומה א' - גיאומטריה.pdf תווית B-13 (30/70; O.K=+4.15) + שני קווי השפה של הקורה",
    "key": "first|patch|B-13|top#1",
    "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": false,
-   "part": "top",
-   "up": true,
-   "z": 4.15,
-   "ringITM": [
-    [
-     179592.219,
-     576248.563
-    ],
-    [
-     179592.319,
-     576248.809
-    ],
-    [
-     179592.325,
-     576248.809
-    ],
-    [
-     179592.337,
-     576248.805
-    ],
-    [
-     179592.35,
-     576248.833
-    ],
-    [
-     179592.424,
-     576248.803
-    ],
-    [
-     179592.513,
-     576248.767
-    ],
-    [
-     179592.234,
-     576248.076
-    ],
-    [
-     179592.053,
-     576248.15
-    ]
-   ],
-   "holesITM": [],
-   "area": 0.145641,
-   "net": 0.145641,
-   "owner": "B-13",
-   "ownerKind": "beam",
-   "floor": "first",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/K-31-תוכנית קומה א' - גיאומטריה.pdf תווית B-13 (30/70; O.K=+4.15) + שני קווי השפה של הקורה",
-   "key": "first|patch|B-13|top#2",
-   "type": "exterior",
    "overridden": false,
    "grow": [
     [
      [
       179592.35,
       576248.833
-     ],
-     [
-      179592.424,
-      576248.803
-     ],
-     [
-      179592.4244,
-      576248.8041
-     ],
-     [
-      179592.3504,
-      576248.8341
-     ]
-    ],
-    [
-     [
-      179592.424,
-      576248.803
      ],
      [
       179592.513,
@@ -44338,8 +44245,8 @@
       576248.7681
      ],
      [
-      179592.4244,
-      576248.8041
+      179592.3504,
+      576248.8341
      ]
     ]
    ]
@@ -53398,12 +53305,12 @@
       576234.628
      ],
      [
-      179600.0083,
-      576234.6263
+      179600.0084,
+      576234.6264
      ],
      [
-      179600.4903,
-      576234.4313
+      179600.4904,
+      576234.4314
      ]
     ],
     [
@@ -53417,11 +53324,11 @@
      ],
      [
       179600.4721,
-      576234.4394
+      576234.4395
      ],
      [
       179600.0081,
-      576234.6264
+      576234.6265
      ]
     ],
     [
@@ -55376,37 +55283,57 @@
    "z": 4.15,
    "ringITM": [
     [
-     179591.482,
-     576246.147
+     179591.436,
+     576246.031
     ],
     [
-     179591.482,
-     576246.147
+     179591.436,
+     576246.031
+    ],
+    [
+     179591.424,
+     576246.035
+    ],
+    [
+     179591.413,
+     576246.04
+    ],
+    [
+     179591.233,
+     576246.112
+    ],
+    [
+     179591.233,
+     576246.122
+    ],
+    [
+     179591.296,
+     576246.276
+    ],
+    [
+     179591.501,
+     576246.193
     ],
     [
      179591.505,
      576246.204
     ],
     [
-     179592.078,
-     576245.973
+     179592.111,
+     576245.959
     ],
     [
-     179592.003,
-     576245.783
+     179592.043,
+     576245.789
     ],
     [
-     179591.428,
-     576246.01
-    ],
-    [
-     179591.462,
-     576246.098
+     179592.034,
+     576245.789
     ]
    ],
    "holesITM": [],
-   "area": 0.12803,
-   "net": 0.12803,
+   "area": 0.161012,
+   "net": 0.161012,
    "owner": "קורה ללא מספר 30/70",
    "ownerKind": "beam",
    "floor": "first",
@@ -55419,6 +55346,206 @@
    "source": "sources/structure/K-31-תוכנית קומה א' - גיאומטריה.pdf תווית B-?30/70@787,545 (30/70; O.K=+4.15) + שני קווי השפה של הקורה",
    "key": "first|patch|קורה ללא מספר 30/70|top#1",
    "type": "exterior",
+   "overridden": false,
+   "grow": [
+    [
+     [
+      179592.111,
+      576245.959
+     ],
+     [
+      179592.043,
+      576245.789
+     ],
+     [
+      179592.0015,
+      576245.8058
+     ],
+     [
+      179592.0695,
+      576245.9758
+     ]
+    ]
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": false,
+   "part": "top",
+   "up": true,
+   "z": 4.15,
+   "ringITM": [
+    [
+     179592.201,
+     576245.647
+    ],
+    [
+     179592.209,
+     576245.647
+    ],
+    [
+     179592.215,
+     576245.644
+    ],
+    [
+     179592.274,
+     576245.621
+    ],
+    [
+     179592.274,
+     576245.618
+    ],
+    [
+     179592.258,
+     576245.577
+    ],
+    [
+     179592.184,
+     576245.607
+    ]
+   ],
+   "holesITM": [],
+   "area": 0.003687,
+   "net": 0.003687,
+   "owner": "קורה ללא מספר 30/70",
+   "ownerKind": "beam",
+   "floor": "first",
+   "room": "first@179592.25,576243.25",
+   "roomType": "wet",
+   "defaultType": "wet",
+   "typeReason": "השלמה – חדר רטוב",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/K-31-תוכנית קומה א' - גיאומטריה.pdf תווית B-?30/70@787,545 (30/70; O.K=+4.15) + שני קווי השפה של הקורה",
+   "key": "first|patch|קורה ללא מספר 30/70|top#2",
+   "type": "wet",
+   "overridden": false,
+   "grow": [
+    [
+     [
+      179592.201,
+      576245.647
+     ],
+     [
+      179592.209,
+      576245.647
+     ],
+     [
+      179592.1914,
+      576245.6035
+     ],
+     [
+      179592.1834,
+      576245.6035
+     ]
+    ],
+    [
+     [
+      179592.209,
+      576245.647
+     ],
+     [
+      179592.215,
+      576245.644
+     ],
+     [
+      179592.1974,
+      576245.6005
+     ],
+     [
+      179592.1914,
+      576245.6035
+     ]
+    ],
+    [
+     [
+      179592.215,
+      576245.644
+     ],
+     [
+      179592.274,
+      576245.621
+     ],
+     [
+      179592.2564,
+      576245.5775
+     ],
+     [
+      179592.1974,
+      576245.6005
+     ]
+    ],
+    [
+     [
+      179592.274,
+      576245.621
+     ],
+     [
+      179592.274,
+      576245.618
+     ],
+     [
+      179592.2564,
+      576245.5745
+     ],
+     [
+      179592.2564,
+      576245.5775
+     ]
+    ]
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": false,
+   "part": "top",
+   "up": true,
+   "z": 4.15,
+   "ringITM": [
+    [
+     179592.239,
+     576245.743
+    ],
+    [
+     179592.296,
+     576245.883
+    ],
+    [
+     179592.301,
+     576245.883
+    ],
+    [
+     179592.303,
+     576245.882
+    ],
+    [
+     179592.369,
+     576245.855
+    ],
+    [
+     179592.369,
+     576245.853
+    ],
+    [
+     179592.313,
+     576245.713
+    ]
+   ],
+   "holesITM": [],
+   "area": 0.012162,
+   "net": 0.012162,
+   "owner": "קורה ללא מספר 30/70",
+   "ownerKind": "beam",
+   "floor": "first",
+   "room": "first@179596.50,576244.25",
+   "roomType": "dry",
+   "defaultType": "interior",
+   "typeReason": "השלמה – פן חשוף בחדר",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/K-31-תוכנית קומה א' - גיאומטריה.pdf תווית B-?30/70@787,545 (30/70; O.K=+4.15) + שני קווי השפה של הקורה",
+   "key": "first|patch|קורה ללא מספר 30/70|top#3",
+   "type": "interior",
    "overridden": false
   },
   {
@@ -56592,7 +56719,7 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179591.317,
+    179591.318,
     576246.31
    ],
    "b": [
@@ -56606,8 +56733,8 @@
    "z0": -0.15,
    "z1": -0.092,
    "length": 0.856,
-   "area": 0.049961,
-   "net": 0.049961,
+   "area": 0.049956,
+   "net": 0.049956,
    "owner": "B-44",
    "ownerKind": "beam",
    "floor": "ground",
@@ -56625,7 +56752,7 @@
     0.0,
     0.006
    ],
-   "shift": 0.023
+   "shift": 0.024
   },
   {
    "kind": "patch",
@@ -57368,24 +57495,12 @@
      576234.926
     ],
     [
-     179596.116,
-     576234.926
-    ],
-    [
-     179596.116,
-     576234.926
-    ],
-    [
      179597.274,
      576234.459
     ],
     [
      179597.274,
      576234.453
-    ],
-    [
-     179597.244,
-     576234.379
     ],
     [
      179597.163,
@@ -57402,6 +57517,14 @@
     [
      179596.004,
      576234.648
+    ],
+    [
+     179596.116,
+     576234.926
+    ],
+    [
+     179596.116,
+     576234.926
     ]
    ],
    "holesITM": [],
@@ -57421,42 +57544,6 @@
    "type": "exterior",
    "overridden": false,
    "grow": [
-    [
-     [
-      179596.116,
-      576234.926
-     ],
-     [
-      179596.116,
-      576234.926
-     ],
-     [
-      179596.1167,
-      576234.9277
-     ],
-     [
-      179596.1167,
-      576234.9277
-     ]
-    ],
-    [
-     [
-      179596.116,
-      576234.926
-     ],
-     [
-      179596.116,
-      576234.926
-     ],
-     [
-      179596.1167,
-      576234.9277
-     ],
-     [
-      179596.1167,
-      576234.9277
-     ]
-    ],
     [
      [
       179596.116,
@@ -57546,6 +57633,42 @@
       179597.1613,
       576234.1758
      ]
+    ],
+    [
+     [
+      179596.116,
+      576234.926
+     ],
+     [
+      179596.116,
+      576234.926
+     ],
+     [
+      179596.1167,
+      576234.9277
+     ],
+     [
+      179596.1167,
+      576234.9277
+     ]
+    ],
+    [
+     [
+      179596.116,
+      576234.926
+     ],
+     [
+      179596.116,
+      576234.926
+     ],
+     [
+      179596.1167,
+      576234.9277
+     ],
+     [
+      179596.1167,
+      576234.9277
+     ]
     ]
    ]
   },
@@ -57574,8 +57697,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.393001,
-   "net": 0.393001,
+   "area": 0.393,
+   "net": 0.393,
    "owner": "BK-G25",
    "ownerKind": "block",
    "floor": "ground",
@@ -57988,12 +58111,12 @@
       576235.383
      ],
      [
-      179598.1346,
-      576235.382
+      179598.1341,
+      576235.3808
      ],
      [
-      179600.0076,
-      576234.626
+      179600.0071,
+      576234.6248
      ]
     ],
     [
@@ -58006,12 +58129,12 @@
       576235.384
      ],
      [
-      179598.1346,
-      576235.383
+      179598.1364,
+      576235.3834
      ],
      [
-      179598.1346,
-      576235.382
+      179598.1364,
+      576235.3824
      ]
     ]
    ]
@@ -58254,6 +58377,10 @@
    "z": 0.4,
    "ringITM": [
     [
+     179600.157,
+     576245.103
+    ],
+    [
      179600.045,
      576244.825
     ],
@@ -58264,10 +58391,6 @@
     [
      179598.599,
      576245.732
-    ],
-    [
-     179600.157,
-     576245.103
     ]
    ],
    "holesITM": [],
@@ -58372,6 +58495,18 @@
    "z": 0.2,
    "ringITM": [
     [
+     179595.771,
+     576235.694
+    ],
+    [
+     179595.771,
+     576235.694
+    ],
+    [
+     179595.771,
+     576235.694
+    ],
+    [
      179595.092,
      576235.968
     ],
@@ -58382,22 +58517,6 @@
     [
      179595.778,
      576235.711
-    ],
-    [
-     179595.773,
-     576235.697
-    ],
-    [
-     179595.771,
-     576235.694
-    ],
-    [
-     179595.771,
-     576235.694
-    ],
-    [
-     179595.771,
-     576235.694
     ]
    ],
    "holesITM": [],
@@ -58482,10 +58601,6 @@
      576235.961
     ],
     [
-     179595.179,
-     576235.953
-    ],
-    [
      179595.764,
      576235.717
     ]
@@ -58549,24 +58664,6 @@
       576235.961
      ],
      [
-      179595.179,
-      576235.953
-     ],
-     [
-      179595.1795,
-      576235.9543
-     ],
-     [
-      179595.1585,
-      576235.9623
-     ]
-    ],
-    [
-     [
-      179595.179,
-      576235.953
-     ],
-     [
       179595.764,
       576235.717
      ],
@@ -58575,8 +58672,8 @@
       576235.7183
      ],
      [
-      179595.1795,
-      576235.9543
+      179595.1585,
+      576235.9623
      ]
     ]
    ]
@@ -58586,8 +58683,8 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179591.285,
-    576246.281
+    179591.29,
+    576246.292
    ],
    "b": [
     179591.3,
@@ -58598,10 +58695,10 @@
     0.374
    ],
    "z0": -0.15,
-   "z1": -0.09,
-   "length": 0.038,
-   "area": 0.002308,
-   "net": 0.002308,
+   "z1": -0.092,
+   "length": 0.028,
+   "area": 0.001606,
+   "net": 0.001606,
    "owner": "BK-G42",
    "ownerKind": "block",
    "floor": "ground",
@@ -58615,7 +58712,7 @@
    "key": "ground|patch|BK-G42|side#1",
    "type": "exterior",
    "overridden": false,
-   "shift": 0.004
+   "shift": 0.005
   },
   {
    "kind": "patch",
@@ -58626,7 +58723,7 @@
     576246.317
    ],
    "b": [
-    179591.317,
+    179591.318,
     576246.31
    ],
    "normal": [
@@ -58636,8 +58733,8 @@
    "z0": -0.15,
    "z1": 0.2,
    "length": 0.019,
-   "area": 0.006747,
-   "net": 0.006747,
+   "area": 0.006609,
+   "net": 0.006609,
    "owner": "BK-G42",
    "ownerKind": "block",
    "floor": "ground",
@@ -58666,14 +58763,14 @@
     ],
     [
      179592.313,
-     576248.827
+     576248.828
     ],
     [
      179592.331,
      576248.82
     ],
     [
-     179591.317,
+     179591.318,
      576246.31
     ],
     [
@@ -58686,8 +58783,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.051782,
-   "net": 0.051782,
+   "area": 0.051247,
+   "net": 0.051247,
    "owner": "BK-G42",
    "ownerKind": "block",
    "floor": "ground",
@@ -58709,7 +58806,7 @@
    "part": "side",
    "a": [
     179592.313,
-    576248.827
+    576248.828
    ],
    "b": [
     179592.331,
@@ -58722,8 +58819,8 @@
    "z0": 0.2,
    "z1": 3.45,
    "length": 0.02,
-   "area": 0.064203,
-   "net": 0.064203,
+   "area": 0.064202,
+   "net": 0.064202,
    "owner": "BK-G42",
    "ownerKind": "block",
    "floor": "ground",
@@ -58747,20 +58844,20 @@
    "z": 1.5,
    "ringITM": [
     [
-     179591.926,
+     179592.174,
+     576247.894
+    ],
+    [
+     179591.927,
      576247.282
     ],
     [
-     179591.722,
+     179591.723,
      576247.364
     ],
     [
-     179591.969,
+     179591.97,
      576247.976
-    ],
-    [
-     179592.173,
-     576247.894
     ]
    ],
    "holesITM": [],
@@ -58782,176 +58879,23 @@
    "grow": [
     [
      [
-      179591.722,
+      179591.723,
       576247.364
      ],
      [
-      179591.969,
+      179591.97,
       576247.976
      ],
      [
-      179591.9647,
+      179591.9657,
       576247.9777
      ],
      [
-      179591.7177,
+      179591.7187,
       576247.3657
      ]
     ]
    ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179592.296,
-    576245.67
-   ],
-   "b": [
-    179592.291,
-    576245.656
-   ],
-   "normal": [
-    0.93,
-    -0.367
-   ],
-   "z0": -0.15,
-   "z1": 3.05,
-   "length": 0.015,
-   "area": 0.04894,
-   "net": 0.04894,
-   "owner": "BK-G47",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": "ground@179593.25,576243.50",
-   "roomType": "mamad",
-   "defaultType": "interior",
-   "typeReason": "השלמה – פן חשוף בחדר",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G47|side#1",
-   "type": "interior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.02
-   ],
-   "shift": 0.012
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179592.371,
-    576245.86
-   ],
-   "b": [
-    179592.37,
-    576245.856
-   ],
-   "normal": [
-    0.93,
-    -0.367
-   ],
-   "z0": -0.15,
-   "z1": 3.05,
-   "length": 0.004,
-   "area": 0.013275,
-   "net": 0.013275,
-   "owner": "BK-G47",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": "ground@179593.00,576246.75",
-   "roomType": "wet",
-   "defaultType": "wet",
-   "typeReason": "השלמה – חדר רטוב",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G47|side#2",
-   "type": "wet",
-   "overridden": false,
-   "hidden": true
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179592.09,
-    576245.962
-   ],
-   "b": [
-    179592.093,
-    576245.969
-   ],
-   "normal": [
-    0.927,
-    -0.374
-   ],
-   "z0": 3.05,
-   "z1": 3.45,
-   "length": 0.008,
-   "area": 0.003283,
-   "net": 0.003283,
-   "owner": "BK-G47",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G47|side#3",
-   "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": false,
-   "part": "top",
-   "up": true,
-   "z": 3.05,
-   "ringITM": [
-    [
-     179592.298,
-     576245.886
-    ],
-    [
-     179592.278,
-     576245.894
-    ],
-    [
-     179592.278,
-     576245.898
-    ],
-    [
-     179592.298,
-     576245.89
-    ]
-   ],
-   "holesITM": [],
-   "area": 7.8e-05,
-   "net": 7.8e-05,
-   "owner": "BK-G47",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G47|top#1",
-   "type": "exterior",
-   "overridden": false,
-   "hidden": true
   },
   {
    "kind": "patch",
@@ -59005,11 +58949,11 @@
     0.374,
     0.927
    ],
-   "z0": -0.033,
-   "z1": 0.2,
+   "z0": -0.03,
+   "z1": 3.45,
    "length": 0.005,
-   "area": 0.001056,
-   "net": 0.001056,
+   "area": 0.01575,
+   "net": 0.01575,
    "owner": "BK-G49",
    "ownerKind": "block",
    "floor": "ground",
@@ -59038,7 +58982,7 @@
     576249.477
    ],
    "normal": [
-    -0.375,
+    -0.374,
     -0.927
    ],
    "z0": 0.2,
@@ -59063,83 +59007,19 @@
   },
   {
    "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179593.276,
-    576251.225
-   ],
-   "b": [
-    179593.28,
-    576251.224
-   ],
-   "normal": [
-    0.374,
-    0.927
-   ],
-   "z0": 0.2,
-   "z1": 2.1,
-   "length": 0.005,
-   "area": 0.008599,
-   "net": 0.008599,
-   "owner": "BK-G49",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G49|side#4",
-   "type": "exterior",
-   "overridden": false,
-   "hidden": true
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179593.276,
-    576251.225
-   ],
-   "b": [
-    179593.28,
-    576251.223
-   ],
-   "normal": [
-    0.374,
-    0.927
-   ],
-   "z0": 2.1,
-   "z1": 3.45,
-   "length": 0.005,
-   "area": 0.00611,
-   "net": 0.00611,
-   "owner": "BK-G49",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G49|side#5",
-   "type": "exterior",
-   "overridden": false,
-   "hidden": true
-  },
-  {
-   "kind": "patch",
    "vertical": false,
    "part": "soffit",
    "up": false,
    "z": 0.2,
    "ringITM": [
+    [
+     179593.87,
+     576235.597
+    ],
+    [
+     179593.877,
+     576235.615
+    ],
     [
      179594.614,
      576235.317
@@ -59147,18 +59027,6 @@
     [
      179594.607,
      576235.299
-    ],
-    [
-     179593.87,
-     576235.597
-    ],
-    [
-     179593.873,
-     576235.606
-    ],
-    [
-     179593.877,
-     576235.615
     ]
    ],
    "holesITM": [],
@@ -59234,8 +59102,8 @@
    "z0": 0.2,
    "z1": 3.45,
    "length": 0.02,
-   "area": 0.066,
-   "net": 0.066,
+   "area": 0.066002,
+   "net": 0.066002,
    "owner": "BK-G6",
    "ownerKind": "block",
    "floor": "ground",
@@ -59284,8 +59152,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.096107,
-   "net": 0.096107,
+   "area": 0.096109,
+   "net": 0.096109,
    "owner": "BK-G6",
    "ownerKind": "block",
    "floor": "ground",
@@ -59326,8 +59194,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.288199,
-   "net": 0.288199,
+   "area": 0.2882,
+   "net": 0.2882,
    "owner": "BK-G6",
    "ownerKind": "block",
    "floor": "ground",
@@ -59453,8 +59321,8 @@
    "z0": 0.2,
    "z1": 3.45,
    "length": 0.021,
-   "area": 0.069009,
-   "net": 0.069009,
+   "area": 0.069008,
+   "net": 0.069008,
    "owner": "BK-G7",
    "ownerKind": "block",
    "floor": "ground",
@@ -59482,10 +59350,6 @@
      576239.107
     ],
     [
-     179588.831,
-     576239.106
-    ],
-    [
      179588.595,
      576238.522
     ],
@@ -59499,11 +59363,11 @@
     ],
     [
      179588.627,
-     576239.19
+     576239.189
     ],
     [
-     179588.737,
-     576239.145
+     179588.627,
+     576239.19
     ]
    ],
    "holesITM": [],
@@ -59533,12 +59397,12 @@
       576239.188
      ],
      [
-      179588.6206,
-      576239.1906
+      179588.6213,
+      576239.1903
      ],
      [
-      179588.3846,
-      576238.6076
+      179588.3853,
+      576238.6073
      ]
     ],
     [
@@ -59548,15 +59412,33 @@
      ],
      [
       179588.627,
+      576239.189
+     ],
+     [
+      179588.6213,
+      576239.1913
+     ],
+     [
+      179588.6213,
+      576239.1903
+     ]
+    ],
+    [
+     [
+      179588.627,
+      576239.189
+     ],
+     [
+      179588.627,
       576239.19
      ],
      [
-      179588.6206,
-      576239.1926
+      179588.6213,
+      576239.1923
      ],
      [
-      179588.6206,
-      576239.1906
+      179588.6213,
+      576239.1913
      ]
     ]
    ]
@@ -59569,20 +59451,20 @@
    "z": 1.5,
    "ringITM": [
     [
-     179589.276,
-     576240.208
-    ],
-    [
-     179589.072,
-     576240.29
-    ],
-    [
      179589.319,
      576240.902
     ],
     [
      179589.523,
      576240.82
+    ],
+    [
+     179589.276,
+     576240.208
+    ],
+    [
+     179589.072,
+     576240.29
     ]
    ],
    "holesITM": [],
@@ -59627,42 +59509,6 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179588.627,
-    576239.19
-   ],
-   "b": [
-    179588.635,
-    576239.208
-   ],
-   "normal": [
-    -0.927,
-    0.374
-   ],
-   "z0": 1.52,
-   "z1": 2.28,
-   "length": 0.02,
-   "area": 0.015084,
-   "net": 0.015084,
-   "owner": "BK-G7",
-   "ownerKind": "block",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G7|side#4",
-   "type": "exterior",
-   "overridden": false,
-   "shift": 0.006
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
     179588.839,
     576239.126
    ],
@@ -59689,7 +59535,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "key": "ground|patch|BK-G7|side#5",
+   "key": "ground|patch|BK-G7|side#4",
    "type": "wet",
    "overridden": false
   },
@@ -59908,6 +59754,41 @@
    "vertical": true,
    "part": "side",
    "a": [
+    179591.49,
+    576244.48
+   ],
+   "b": [
+    179591.602,
+    576244.758
+   ],
+   "normal": [
+    0.927,
+    -0.374
+   ],
+   "z0": -0.4,
+   "z1": -0.2,
+   "length": 0.299,
+   "area": 0.059885,
+   "net": 0.059885,
+   "owner": "BU-1",
+   "ownerKind": "beam",
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/K-22-קומה קרקע - פריסת ברזל קורות.pdf קורה ללא מספר 30/60 (ממ\"ד)",
+   "key": "ground|patch|BU-1|side#7",
+   "type": "exterior",
+   "overridden": false
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
     179591.983,
     576245.702
    ],
@@ -59934,7 +59815,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/K-22-קומה קרקע - פריסת ברזל קורות.pdf קורה ללא מספר 30/60 (ממ\"ד)",
-   "key": "ground|patch|BU-1|side#7",
+   "key": "ground|patch|BU-1|side#8",
    "type": "exterior",
    "overridden": false,
    "hidden": true
@@ -60820,12 +60701,12 @@
       576238.124
      ],
      [
-      179588.1906,
-      576238.1266
+      179588.1913,
+      576238.1263
      ],
      [
-      179588.6206,
-      576239.1926
+      179588.6213,
+      576239.1923
      ]
     ],
     [
@@ -61193,11 +61074,11 @@
     ],
     [
      179592.313,
-     576248.827
+     576248.828
     ],
     [
      179592.036,
-     576248.141
+     576248.142
     ],
     [
      179591.356,
@@ -61205,23 +61086,31 @@
     ],
     [
      179591.3,
-     576246.317
+     576246.316
     ],
     [
-     179591.206,
-     576246.085
+     179591.29,
+     576246.292
     ],
     [
-     179591.41,
-     576246.003
+     179591.289,
+     576246.292
     ],
     [
-     179591.41,
-     576246.003
+     179591.214,
+     576246.107
     ],
     [
-     179592.011,
-     576245.766
+     179592.013,
+     576245.784
+    ],
+    [
+     179592.013,
+     576245.771
+    ],
+    [
+     179592.001,
+     576245.741
     ],
     [
      179591.98,
@@ -61233,8 +61122,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 14.315954,
-   "net": 14.315954,
+   "area": 14.334483,
+   "net": 14.334483,
    "owner": "FS1",
    "ownerKind": "slab",
    "floor": "ground",
@@ -61673,12 +61562,12 @@
       576251.223
      ],
      [
-      179593.2753,
-      576251.2249
+      179593.2752,
+      576251.225
      ],
      [
-      179593.3503,
-      576251.4109
+      179593.3502,
+      576251.411
      ]
     ],
     [
@@ -61691,12 +61580,12 @@
       576251.225
      ],
      [
-      179593.2713,
-      576251.2269
+      179593.2712,
+      576251.227
      ],
      [
-      179593.2753,
-      576251.2249
+      179593.2752,
+      576251.225
      ]
     ],
     [
@@ -61720,25 +61609,25 @@
     [
      [
       179592.313,
-      576248.827
+      576248.828
      ],
      [
       179592.036,
-      576248.141
+      576248.142
      ],
      [
       179592.0317,
-      576248.1427
+      576248.1437
      ],
      [
       179592.3087,
-      576248.8287
+      576248.8297
      ]
     ],
     [
      [
       179592.036,
-      576248.141
+      576248.142
      ],
      [
       179591.356,
@@ -61750,7 +61639,7 @@
      ],
      [
       179592.0317,
-      576248.1427
+      576248.1437
      ]
     ],
     [
@@ -61760,11 +61649,11 @@
      ],
      [
       179591.3,
-      576246.317
+      576246.316
      ],
      [
       179591.2957,
-      576246.3187
+      576246.3177
      ],
      [
       179591.3517,
@@ -61774,19 +61663,91 @@
     [
      [
       179591.3,
-      576246.317
+      576246.316
      ],
      [
-      179591.206,
-      576246.085
+      179591.29,
+      576246.292
      ],
      [
-      179591.2017,
-      576246.0867
+      179591.2857,
+      576246.2937
      ],
      [
       179591.2957,
-      576246.3187
+      576246.3177
+     ]
+    ],
+    [
+     [
+      179591.29,
+      576246.292
+     ],
+     [
+      179591.289,
+      576246.292
+     ],
+     [
+      179591.2847,
+      576246.2937
+     ],
+     [
+      179591.2857,
+      576246.2937
+     ]
+    ],
+    [
+     [
+      179591.289,
+      576246.292
+     ],
+     [
+      179591.214,
+      576246.107
+     ],
+     [
+      179591.2107,
+      576246.1084
+     ],
+     [
+      179591.2857,
+      576246.2934
+     ]
+    ],
+    [
+     [
+      179591.214,
+      576246.107
+     ],
+     [
+      179592.013,
+      576245.784
+     ],
+     [
+      179592.0044,
+      576245.7627
+     ],
+     [
+      179591.2054,
+      576246.0857
+     ]
+    ],
+    [
+     [
+      179592.013,
+      576245.784
+     ],
+     [
+      179592.013,
+      576245.771
+     ],
+     [
+      179591.9899,
+      576245.7803
+     ],
+     [
+      179591.9899,
+      576245.7933
      ]
     ],
     [
@@ -62287,10 +62248,6 @@
      576244.374
     ],
     [
-     179595.553,
-     576244.361
-    ],
-    [
      179595.56,
      576244.358
     ]
@@ -62441,7 +62398,7 @@
    "overridden": false,
    "ext": [
     0.0,
-    0.011
+    0.01
    ]
   },
   {
@@ -62882,10 +62839,6 @@
      576244.658
     ],
     [
-     179591.885,
-     576244.658
-    ],
-    [
      179591.886,
      576244.657
     ],
@@ -62931,24 +62884,6 @@
    "type": "exterior",
    "overridden": false,
    "grow": [
-    [
-     [
-      179591.885,
-      576244.658
-     ],
-     [
-      179591.885,
-      576244.658
-     ],
-     [
-      179591.8984,
-      576244.6526
-     ],
-     [
-      179591.8984,
-      576244.6526
-     ]
-    ],
     [
      [
       179591.885,
@@ -63794,64 +63729,20 @@
      576243.486
     ],
     [
-     179595.033,
-     576243.466
+     179595.012,
+     576243.475
     ],
     [
-     179595.033,
-     576243.459
+     179595.014,
+     576243.474
     ],
     [
-     179595.051,
-     576243.459
+     179595.009,
+     576243.463
     ],
     [
-     179595.073,
-     576243.45
-    ],
-    [
-     179595.073,
-     576243.439
-    ],
-    [
-     179595.101,
-     576243.439
-    ],
-    [
-     179595.133,
-     576243.426
-    ],
-    [
-     179595.133,
-     576243.419
-    ],
-    [
-     179595.15,
-     576243.419
-    ],
-    [
-     179595.164,
-     576243.414
-    ],
-    [
-     179595.173,
-     576243.41
-    ],
-    [
-     179595.173,
-     576243.399
-    ],
-    [
-     179595.2,
-     576243.399
-    ],
-    [
-     179595.213,
-     576243.394
-    ],
-    [
-     179595.213,
-     576243.386
+     179595.211,
+     576243.382
     ],
     [
      179594.915,
@@ -63863,8 +63754,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.200148,
-   "net": 0.200148,
+   "area": 0.198029,
+   "net": 0.198029,
    "owner": "GW11",
    "ownerKind": "concrete",
    "floor": "ground",
@@ -63917,20 +63808,20 @@
     ],
     [
      [
-      179595.213,
-      576243.394
+      179595.211,
+      576243.382
      ],
      [
-      179595.213,
-      576243.386
+      179594.915,
+      576242.649
      ],
      [
-      179595.2151,
-      576243.3851
+      179594.916,
+      576242.6486
      ],
      [
-      179595.2151,
-      576243.3931
+      179595.212,
+      576243.3816
      ]
     ],
     [
@@ -64334,10 +64225,10 @@
     0.447
    ],
    "z0": -0.4,
-   "z1": 0.2,
+   "z1": 3.45,
    "length": 0.004,
-   "area": 0.002683,
-   "net": 0.002683,
+   "area": 0.017218,
+   "net": 0.017218,
    "owner": "GW22",
    "ownerKind": "concrete",
    "floor": "ground",
@@ -64677,41 +64568,6 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179590.742,
-    576242.661
-   ],
-   "b": [
-    179590.74,
-    576242.665
-   ],
-   "normal": [
-    -0.894,
-    -0.447
-   ],
-   "z0": 2.1,
-   "z1": 3.45,
-   "length": 0.004,
-   "area": 0.006037,
-   "net": 0.006037,
-   "owner": "GW22",
-   "ownerKind": "concrete",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf מילוי קיר מקווקו; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "ground|patch|GW22|side#12",
-   "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
     179590.758,
     576242.689
    ],
@@ -64738,9 +64594,48 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf מילוי קיר מקווקו; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "ground|patch|GW22|side#13",
+   "key": "ground|patch|GW22|side#12",
    "type": "exterior",
    "overridden": false
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179592.078,
+    576245.75
+   ],
+   "b": [
+    179592.141,
+    576245.73
+   ],
+   "normal": [
+    -0.303,
+    -0.953
+   ],
+   "z0": -0.15,
+   "z1": 3.05,
+   "length": 0.066,
+   "area": 0.210149,
+   "net": 0.210149,
+   "owner": "GW4",
+   "ownerKind": "concrete",
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "key": "ground|patch|GW4|side#1",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.1,
+    0.0
+   ]
   },
   {
    "kind": "patch",
@@ -64906,7 +64801,7 @@
     576244.433
    ],
    "b": [
-    179594.614,
+    179594.615,
     576244.735
    ],
    "normal": [
@@ -64916,8 +64811,8 @@
    "z0": 3.05,
    "z1": 3.45,
    "length": 0.805,
-   "area": 0.322162,
-   "net": 0.322162,
+   "area": 0.322016,
+   "net": 0.322016,
    "owner": "GW5",
    "ownerKind": "concrete",
    "floor": "ground",
@@ -64933,9 +64828,9 @@
    "overridden": false,
    "ext": [
     0.0,
-    0.019
+    0.02
    ],
-   "shift": 0.001
+   "shift": 0.003
   },
   {
    "kind": "patch",
@@ -65072,8 +64967,7 @@
    "ext": [
     0.0,
     0.02
-   ],
-   "shift": 0.001
+   ]
   },
   {
    "kind": "patch",
@@ -65116,6 +65010,85 @@
    "vertical": true,
    "part": "side",
    "a": [
+    179592.081,
+    576245.757
+   ],
+   "b": [
+    179592.078,
+    576245.75
+   ],
+   "normal": [
+    -0.928,
+    0.371
+   ],
+   "z0": -0.15,
+   "z1": 3.05,
+   "length": 0.007,
+   "area": 0.02382,
+   "net": 0.02382,
+   "owner": "GW7",
+   "ownerKind": "concrete",
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "key": "ground|patch|GW7|side#2",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.008,
+    0.013
+   ],
+   "shift": 0.093
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179592.141,
+    576245.732
+   ],
+   "b": [
+    179592.081,
+    576245.757
+   ],
+   "normal": [
+    0.375,
+    0.927
+   ],
+   "z0": -0.15,
+   "z1": 3.05,
+   "length": 0.065,
+   "area": 0.209317,
+   "net": 0.209317,
+   "owner": "GW7",
+   "ownerKind": "concrete",
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "key": "ground|patch|GW7|side#3",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.0,
+    0.099
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
     179592.272,
     576245.585
    ],
@@ -65142,10 +65115,46 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "ground|patch|GW7|side#2",
+   "key": "ground|patch|GW7|side#4",
    "type": "interior",
    "overridden": false,
    "hidden": true
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179592.015,
+    576245.77
+   ],
+   "b": [
+    179592.02,
+    576245.782
+   ],
+   "normal": [
+    -0.928,
+    0.371
+   ],
+   "z0": -0.01,
+   "z1": 3.05,
+   "length": 0.012,
+   "area": 0.038229,
+   "net": 0.038229,
+   "owner": "GW7",
+   "ownerKind": "concrete",
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
+   "key": "ground|patch|GW7|side#5",
+   "type": "exterior",
+   "overridden": false,
+   "shift": 0.027
   },
   {
    "kind": "patch",
@@ -65157,10 +65166,6 @@
     [
      179591.997,
      576245.731
-    ],
-    [
-     179591.996,
-     576245.729
     ],
     [
      179591.985,
@@ -65504,22 +65509,22 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179592.09,
-    576245.971
+    179592.01,
+    576245.764
    ],
    "b": [
-    179592.087,
-    576245.963
+    179592.018,
+    576245.782
    ],
    "normal": [
-    -0.93,
-    0.367
+    -0.927,
+    0.374
    ],
    "z0": 3.05,
    "z1": 3.45,
-   "length": 0.009,
-   "area": 0.003692,
-   "net": 0.003692,
+   "length": 0.02,
+   "area": 0.007979,
+   "net": 0.007979,
    "owner": "קורה ללא מספר 30/60",
    "ownerKind": "beam",
    "floor": "ground",
@@ -65533,47 +65538,48 @@
    "key": "ground|patch|קורה ללא מספר 30/60|side#1",
    "type": "exterior",
    "overridden": false,
-   "shift": 0.021
+   "shift": 0.025
   },
   {
    "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179592.296,
-    576245.67
+   "vertical": false,
+   "part": "soffit",
+   "up": false,
+   "z": 3.05,
+   "ringITM": [
+    [
+     179592.093,
+     576245.752
+    ],
+    [
+     179592.132,
+     576245.736
+    ],
+    [
+     179592.131,
+     576245.733
+    ],
+    [
+     179592.093,
+     576245.745
+    ]
    ],
-   "b": [
-    179592.288,
-    576245.652
-   ],
-   "normal": [
-    0.927,
-    -0.374
-   ],
-   "z0": 3.05,
-   "z1": 3.45,
-   "length": 0.02,
-   "area": 0.007971,
-   "net": 0.007971,
+   "holesITM": [],
+   "area": 0.000196,
+   "net": 0.000196,
    "owner": "קורה ללא מספר 30/60",
    "ownerKind": "beam",
    "floor": "ground",
-   "room": "ground@179593.25,576243.50",
-   "roomType": "mamad",
-   "defaultType": "interior",
-   "typeReason": "השלמה – פן חשוף בחדר",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/K-31-תוכנית קומה א' - גיאומטריה.pdf תווית B-?30/60@827,630 (30/60; O.K=+3.65) + שני קווי השפה של הקורה",
-   "key": "ground|patch|קורה ללא מספר 30/60|side#2",
-   "type": "interior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.015
-   ],
-   "shift": 0.013
+   "key": "ground|patch|קורה ללא מספר 30/60|soffit#1",
+   "type": "exterior",
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -68923,6 +68929,10 @@
      576236.699
     ],
     [
+     179584.714,
+     576236.672
+    ],
+    [
      179584.748,
      576236.656
     ],
@@ -69108,8 +69118,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.799913,
-   "net": 0.799913,
+   "area": 0.799911,
+   "net": 0.799911,
    "owner": "PIL1",
    "ownerKind": "concrete",
    "floor": "site",
@@ -70153,10 +70163,10 @@
     0.294
    ],
    "z0": -0.47,
-   "z1": -0.435,
+   "z1": -0.43,
    "length": 0.519,
-   "area": 0.018178,
-   "net": 0.018178,
+   "area": 0.020753,
+   "net": 0.020753,
    "owner": "PW5",
    "ownerKind": "perimeter",
    "floor": "site",
@@ -70191,8 +70201,8 @@
    "z0": 0.5,
    "z1": 2.03,
    "length": 0.2,
-   "area": 0.305856,
-   "net": 0.305856,
+   "area": 0.305855,
+   "net": 0.305855,
    "owner": "PW5",
    "ownerKind": "perimeter",
    "floor": "site",
@@ -79474,6 +79484,18 @@
    "z": -0.15,
    "ringITM": [
     [
+     179593.709,
+     576235.199
+    ],
+    [
+     179593.704,
+     576235.201
+    ],
+    [
+     179593.704,
+     576235.201
+    ],
+    [
      179593.524,
      576235.274
     ],
@@ -79510,20 +79532,8 @@
      576235.38
     ],
     [
-     179593.709,
-     576235.199
-    ],
-    [
-     179593.706,
-     576235.2
-    ],
-    [
-     179593.704,
-     576235.201
-    ],
-    [
-     179593.664,
-     576235.217
+     179593.724,
+     576235.236
     ]
    ],
    "holesITM": [],
@@ -79543,6 +79553,60 @@
    "type": "exterior",
    "overridden": false,
    "grow": [
+    [
+     [
+      179593.709,
+      576235.199
+     ],
+     [
+      179593.704,
+      576235.201
+     ],
+     [
+      179593.7019,
+      576235.1959
+     ],
+     [
+      179593.7069,
+      576235.1939
+     ]
+    ],
+    [
+     [
+      179593.704,
+      576235.201
+     ],
+     [
+      179593.704,
+      576235.201
+     ],
+     [
+      179593.7019,
+      576235.1959
+     ],
+     [
+      179593.7019,
+      576235.1959
+     ]
+    ],
+    [
+     [
+      179593.704,
+      576235.201
+     ],
+     [
+      179593.524,
+      576235.274
+     ],
+     [
+      179593.5219,
+      576235.2689
+     ],
+     [
+      179593.7019,
+      576235.1959
+     ]
+    ],
     [
      [
       179593.524,
@@ -79577,78 +79641,6 @@
      [
       179593.6757,
       576235.6644
-     ]
-    ],
-    [
-     [
-      179593.709,
-      576235.199
-     ],
-     [
-      179593.706,
-      576235.2
-     ],
-     [
-      179593.7039,
-      576235.1949
-     ],
-     [
-      179593.7069,
-      576235.1939
-     ]
-    ],
-    [
-     [
-      179593.706,
-      576235.2
-     ],
-     [
-      179593.704,
-      576235.201
-     ],
-     [
-      179593.7019,
-      576235.1959
-     ],
-     [
-      179593.7039,
-      576235.1949
-     ]
-    ],
-    [
-     [
-      179593.704,
-      576235.201
-     ],
-     [
-      179593.664,
-      576235.217
-     ],
-     [
-      179593.6619,
-      576235.2119
-     ],
-     [
-      179593.7019,
-      576235.1959
-     ]
-    ],
-    [
-     [
-      179593.664,
-      576235.217
-     ],
-     [
-      179593.524,
-      576235.274
-     ],
-     [
-      179593.5219,
-      576235.2689
-     ],
-     [
-      179593.6619,
-      576235.2119
      ]
     ]
    ]
@@ -79774,16 +79766,12 @@
      576242.68
     ],
     [
-     179590.739,
-     576242.681
-    ],
-    [
      179590.741,
      576242.683
     ],
     [
-     179590.746,
-     576242.685
+     179590.744,
+     576242.684
     ],
     [
      179590.747,
@@ -92834,22 +92822,22 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179607.475,
-    576234.228
+    179604.347,
+    576235.147
    ],
    "b": [
-    179606.459,
-    576234.638
+    179604.332,
+    576235.111
    ],
    "normal": [
-    -0.374,
-    -0.927
+    0.927,
+    -0.374
    ],
-   "z0": -0.381,
-   "z1": -0.17,
-   "length": 1.095,
-   "area": 0.230803,
-   "net": 0.230803,
+   "z0": -0.37,
+   "z1": -0.31,
+   "length": 0.04,
+   "area": 0.002384,
+   "net": 0.002384,
    "owner": "GS1",
    "ownerKind": "slab",
    "floor": "unit",
@@ -92862,82 +92850,12 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS1|side#3",
    "type": "none",
-   "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179604.347,
-    576235.147
-   ],
-   "b": [
-    179604.332,
-    576235.111
-   ],
-   "normal": [
-    0.927,
-    -0.374
-   ],
-   "z0": -0.362,
-   "z1": -0.323,
-   "length": 0.04,
-   "area": 0.001523,
-   "net": 0.001523,
-   "owner": "GS1",
-   "ownerKind": "slab",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "none",
-   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#4",
-   "type": "none",
    "overridden": false,
    "ext": [
     0.0,
     0.007
    ],
    "shift": 0.025
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179606.459,
-    576234.638
-   ],
-   "b": [
-    179604.466,
-    576235.442
-   ],
-   "normal": [
-    -0.374,
-    -0.927
-   ],
-   "z0": -0.362,
-   "z1": -0.17,
-   "length": 2.15,
-   "area": 0.412012,
-   "net": 0.412012,
-   "owner": "GS1",
-   "ownerKind": "slab",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "none",
-   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#5",
-   "type": "none",
-   "overridden": false
   },
   {
    "kind": "patch",
@@ -92970,45 +92888,10 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#6",
+   "key": "unit|patch|GS1|side#4",
    "type": "none",
    "overridden": false,
    "shift": 0.001
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179607.475,
-    576234.228
-   ],
-   "b": [
-    179604.464,
-    576235.443
-   ],
-   "normal": [
-    -0.374,
-    -0.927
-   ],
-   "z0": -0.17,
-   "z1": -0.15,
-   "length": 3.247,
-   "area": 0.064933,
-   "net": 0.064933,
-   "owner": "GS1",
-   "ownerKind": "slab",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "none",
-   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#7",
-   "type": "none",
-   "overridden": false
   },
   {
    "kind": "patch",
@@ -93041,7 +92924,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#8",
+   "key": "unit|patch|GS1|side#5",
    "type": "none",
    "overridden": false,
    "ext": [
@@ -93829,6 +93712,148 @@
     0.0
    ],
    "shift": 0.003
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179607.475,
+    576234.228
+   ],
+   "b": [
+    179607.382,
+    576234.265
+   ],
+   "normal": [
+    -0.374,
+    -0.927
+   ],
+   "z0": -0.39,
+   "z1": -0.31,
+   "length": 0.1,
+   "area": 0.007962,
+   "net": 0.007962,
+   "owner": "GS6",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "none",
+   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|patch|GS6|side#1",
+   "type": "none",
+   "overridden": false
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179604.817,
+    576235.301
+   ],
+   "b": [
+    179604.466,
+    576235.442
+   ],
+   "normal": [
+    -0.374,
+    -0.927
+   ],
+   "z0": -0.37,
+   "z1": -0.31,
+   "length": 0.378,
+   "area": 0.022691,
+   "net": 0.022691,
+   "owner": "GS6",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "none",
+   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|patch|GS6|side#2",
+   "type": "none",
+   "overridden": false,
+   "shift": 0.001
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179607.382,
+    576234.265
+   ],
+   "b": [
+    179605.666,
+    576234.958
+   ],
+   "normal": [
+    -0.374,
+    -0.927
+   ],
+   "z0": -0.37,
+   "z1": -0.31,
+   "length": 1.851,
+   "area": 0.111064,
+   "net": 0.111064,
+   "owner": "GS6",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "none",
+   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|patch|GS6|side#3",
+   "type": "none",
+   "overridden": false
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179605.666,
+    576234.958
+   ],
+   "b": [
+    179604.817,
+    576235.301
+   ],
+   "normal": [
+    -0.374,
+    -0.927
+   ],
+   "z0": -0.35,
+   "z1": -0.31,
+   "length": 0.916,
+   "area": 0.036623,
+   "net": 0.036623,
+   "owner": "GS6",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "none",
+   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|patch|GS6|side#4",
+   "type": "none",
+   "overridden": false,
+   "shift": 0.001
   },
   {
    "kind": "patch",
@@ -95614,6 +95639,36 @@
    "kind": "filler",
    "vertical": true,
    "a": [
+    179591.4847,
+    576244.4669
+   ],
+   "b": [
+    179591.6042,
+    576244.7631
+   ],
+   "normal": [
+    0.9273,
+    -0.3743
+   ],
+   "z0": -0.42,
+   "z1": -0.4,
+   "length": 0.319,
+   "area": 0,
+   "net": 0,
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "type": "exterior",
+   "defaultType": "exterior",
+   "overridden": false,
+   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
+   "source": "tools/finishes/flatten.py fillers()",
+   "key": "ground|fill#43"
+  },
+  {
+   "kind": "filler",
+   "vertical": true,
+   "a": [
     179591.4921,
     576244.4854
    ],
@@ -95638,7 +95693,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#43"
+   "key": "ground|fill#44"
   },
   {
    "kind": "filler",
@@ -95668,7 +95723,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#44"
+   "key": "ground|fill#45"
   },
   {
    "kind": "filler",
@@ -95698,7 +95753,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#45"
+   "key": "ground|fill#46"
   },
   {
    "kind": "filler",
@@ -95728,7 +95783,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#46"
+   "key": "ground|fill#47"
   },
   {
    "kind": "filler",
@@ -95758,7 +95813,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#47"
+   "key": "ground|fill#48"
   },
   {
    "kind": "filler",
@@ -95788,7 +95843,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#48"
+   "key": "ground|fill#49"
   },
   {
    "kind": "filler",
@@ -95818,7 +95873,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#49"
+   "key": "ground|fill#50"
   },
   {
    "kind": "filler",
@@ -95848,7 +95903,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#50"
+   "key": "ground|fill#51"
   },
   {
    "kind": "filler",
@@ -95878,7 +95933,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#51"
+   "key": "ground|fill#52"
   },
   {
    "kind": "filler",
@@ -95908,7 +95963,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#52"
+   "key": "ground|fill#53"
   },
   {
    "kind": "filler",
@@ -95938,7 +95993,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#53"
+   "key": "unit|fill#54"
   },
   {
    "kind": "filler",
@@ -95968,7 +96023,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#54"
+   "key": "unit|fill#55"
   },
   {
    "kind": "filler",
@@ -95998,29 +96053,29 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#55"
+   "key": "ground|fill#56"
   },
   {
    "kind": "filler",
    "vertical": true,
    "a": [
-    179605.3881,
-    576227.437
+    179604.3472,
+    576235.1474
    ],
    "b": [
-    179605.5407,
-    576227.9335
+    179604.3323,
+    576235.1106
    ],
    "normal": [
-    -0.9559,
-    0.2937
+    0.9273,
+    -0.3743
    ],
-   "z0": -0.435,
-   "z1": -0.418,
-   "length": 0.519,
+   "z0": -0.33,
+   "z1": -0.31,
+   "length": 0.04,
    "area": 0,
    "net": 0,
-   "floor": "site",
+   "floor": "roof",
    "room": null,
    "roomType": "outdoor",
    "type": "exterior",
@@ -96028,7 +96083,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#56"
+   "key": "roof|fill#57"
   },
   {
    "kind": "filler",
@@ -96058,37 +96113,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#57"
-  },
-  {
-   "kind": "filler",
-   "vertical": true,
-   "a": [
-    179604.3472,
-    576235.1474
-   ],
-   "b": [
-    179604.3323,
-    576235.1106
-   ],
-   "normal": [
-    0.9273,
-    -0.3743
-   ],
-   "z0": -0.323,
-   "z1": -0.304,
-   "length": 0.04,
-   "area": 0,
-   "net": 0,
-   "floor": "roof",
-   "room": null,
-   "roomType": "outdoor",
-   "type": "exterior",
-   "defaultType": "exterior",
-   "overridden": false,
-   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
-   "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#58"
+   "key": "site|fill#58"
   },
   {
    "kind": "filler",
@@ -96124,8 +96149,8 @@
    "kind": "filler",
    "vertical": true,
    "a": [
-    179600.2121,
-    576234.5448
+    179600.2116,
+    576234.5449
    ],
    "b": [
     179600.1937,
@@ -96137,7 +96162,7 @@
    ],
    "z0": -0.382,
    "z1": -0.31,
-   "length": 0.02,
+   "length": 0.019,
    "area": 0,
    "net": 0,
    "floor": "roof",
@@ -96394,12 +96419,72 @@
    "kind": "filler",
    "vertical": true,
    "a": [
-    179600.2112,
-    576234.5451
+    179591.4825,
+    576244.4616
    ],
    "b": [
-    179600.1927,
-    576234.5526
+    179591.49,
+    576244.4801
+   ],
+   "normal": [
+    0.9273,
+    -0.3743
+   ],
+   "z0": -0.4,
+   "z1": -0.2,
+   "length": 0.02,
+   "area": 0,
+   "net": 0,
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "type": "exterior",
+   "defaultType": "exterior",
+   "overridden": false,
+   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
+   "source": "tools/finishes/flatten.py fillers()",
+   "key": "ground|fill#69"
+  },
+  {
+   "kind": "filler",
+   "vertical": true,
+   "a": [
+    179591.6021,
+    576244.7578
+   ],
+   "b": [
+    179591.6095,
+    576244.7763
+   ],
+   "normal": [
+    0.9273,
+    -0.3743
+   ],
+   "z0": -0.4,
+   "z1": -0.2,
+   "length": 0.02,
+   "area": 0,
+   "net": 0,
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "type": "exterior",
+   "defaultType": "exterior",
+   "overridden": false,
+   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
+   "source": "tools/finishes/flatten.py fillers()",
+   "key": "unit|fill#70"
+  },
+  {
+   "kind": "filler",
+   "vertical": true,
+   "a": [
+    179600.2077,
+    576234.5465
+   ],
+   "b": [
+    179600.1894,
+    576234.5539
    ],
    "normal": [
     -0.3743,
@@ -96418,7 +96503,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#69"
+   "key": "roof|fill#71"
   },
   {
    "kind": "filler",
@@ -96448,7 +96533,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#70"
+   "key": "ground|fill#72"
   },
   {
    "kind": "filler",
@@ -96478,7 +96563,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#71"
+   "key": "site|fill#73"
   },
   {
    "kind": "filler",
@@ -96508,7 +96593,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#72"
+   "key": "site|fill#74"
   },
   {
    "kind": "filler",
@@ -96538,7 +96623,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#73"
+   "key": "site|fill#75"
   },
   {
    "kind": "filler",
@@ -96568,7 +96653,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#74"
+   "key": "site|fill#76"
   },
   {
    "kind": "filler",
@@ -96598,7 +96683,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#75"
+   "key": "site|fill#77"
   },
   {
    "kind": "filler",
@@ -96628,7 +96713,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#76"
+   "key": "ground|fill#78"
   },
   {
    "kind": "filler",
@@ -96658,7 +96743,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#77"
+   "key": "ground|fill#79"
   },
   {
    "kind": "filler",
@@ -96688,7 +96773,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#78"
+   "key": "ground|fill#80"
   },
   {
    "kind": "filler",
@@ -96718,7 +96803,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#79"
+   "key": "unit|fill#81"
   },
   {
    "kind": "filler",
@@ -96748,7 +96833,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#80"
+   "key": "unit|fill#82"
   },
   {
    "kind": "filler",
@@ -96778,7 +96863,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#81"
+   "key": "unit|fill#83"
   },
   {
    "kind": "filler",
@@ -96808,7 +96893,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#82"
+   "key": "unit|fill#84"
   },
   {
    "kind": "filler",
@@ -96838,7 +96923,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#83"
+   "key": "unit|fill#85"
   },
   {
    "kind": "filler",
@@ -96868,7 +96953,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#84"
+   "key": "ground|fill#86"
   },
   {
    "kind": "filler",
@@ -96898,7 +96983,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#85"
+   "key": "ground|fill#87"
   },
   {
    "kind": "filler",
@@ -96928,7 +97013,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#86"
+   "key": "ground|fill#88"
   },
   {
    "kind": "filler",
@@ -96958,7 +97043,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#87"
+   "key": "ground|fill#89"
   },
   {
    "kind": "filler",
@@ -96988,7 +97073,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#88"
+   "key": "ground|fill#90"
   },
   {
    "kind": "filler",
@@ -97018,7 +97103,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#89"
+   "key": "unit|fill#91"
   },
   {
    "kind": "filler",
@@ -97048,7 +97133,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#90"
+   "key": "ground|fill#92"
   },
   {
    "kind": "filler",
@@ -97078,7 +97163,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#91"
+   "key": "ground|fill#93"
   },
   {
    "kind": "filler",
@@ -97108,7 +97193,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#92"
+   "key": "first|fill#94"
   },
   {
    "kind": "filler",
@@ -97138,26 +97223,26 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#93"
+   "key": "first|fill#95"
   },
   {
    "kind": "filler",
    "vertical": true,
    "a": [
-    179591.2852,
-    576246.2813
+    179591.2898,
+    576246.2917
    ],
    "b": [
-    179591.2996,
-    576246.317
+    179591.3001,
+    576246.3172
    ],
    "normal": [
     -0.9273,
-    0.3744
+    0.3742
    ],
-   "z0": -0.09,
-   "z1": -0.07,
-   "length": 0.038,
+   "z0": -0.092,
+   "z1": -0.072,
+   "length": 0.028,
    "area": 0,
    "net": 0,
    "floor": "ground",
@@ -97168,18 +97253,18 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#94"
+   "key": "ground|fill#96"
   },
   {
    "kind": "filler",
    "vertical": true,
    "a": [
-    179591.3175,
-    576246.3098
+    179591.3176,
+    576246.3101
    ],
    "b": [
-    179591.638,
-    576247.104
+    179591.6381,
+    576247.1043
    ],
    "normal": [
     -0.9273,
@@ -97198,7 +97283,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#95"
+   "key": "unit|fill#97"
   },
   {
    "kind": "filler",
@@ -97228,7 +97313,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#96"
+   "key": "ground|fill#98"
   },
   {
    "kind": "filler",
@@ -97258,7 +97343,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#97"
+   "key": "ground|fill#99"
   },
   {
    "kind": "filler",
@@ -97288,7 +97373,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#98"
+   "key": "unit|fill#100"
   },
   {
    "kind": "filler",
@@ -97318,7 +97403,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#99"
+   "key": "unit|fill#101"
   },
   {
    "kind": "filler",
@@ -97348,7 +97433,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#100"
+   "key": "unit|fill#102"
   },
   {
    "kind": "filler",
@@ -97378,7 +97463,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#101"
+   "key": "ground|fill#103"
   },
   {
    "kind": "filler",
@@ -97408,7 +97493,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#102"
+   "key": "ground|fill#104"
   },
   {
    "kind": "filler",
@@ -97438,7 +97523,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#103"
+   "key": "ground|fill#105"
   },
   {
    "kind": "filler",
@@ -97468,7 +97553,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#104"
+   "key": "ground|fill#106"
   },
   {
    "kind": "filler",
@@ -97498,7 +97583,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#105"
+   "key": "site|fill#107"
   },
   {
    "kind": "filler",
@@ -97528,7 +97613,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#106"
+   "key": "unit|fill#108"
   },
   {
    "kind": "filler",
@@ -97558,7 +97643,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#107"
+   "key": "unit|fill#109"
   },
   {
    "kind": "filler",
@@ -97588,7 +97673,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#108"
+   "key": "unit|fill#110"
   },
   {
    "kind": "filler",
@@ -97618,7 +97703,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#109"
+   "key": "unit|fill#111"
   },
   {
    "kind": "filler",
@@ -97648,7 +97733,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#110"
+   "key": "first|fill#112"
   },
   {
    "kind": "filler",
@@ -97678,7 +97763,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#111"
+   "key": "ground|fill#113"
   },
   {
    "kind": "filler",
@@ -97708,7 +97793,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#112"
+   "key": "ground|fill#114"
   },
   {
    "kind": "filler",
@@ -97738,7 +97823,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#113"
+   "key": "first|fill#115"
   },
   {
    "kind": "filler",
@@ -97768,7 +97853,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#114"
+   "key": "ground|fill#116"
   },
   {
    "kind": "filler",
@@ -97798,7 +97883,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#115"
+   "key": "first|fill#117"
   },
   {
    "kind": "filler",
@@ -97828,7 +97913,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#116"
+   "key": "ground|fill#118"
   },
   {
    "kind": "filler",
@@ -97858,7 +97943,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#117"
+   "key": "first|fill#119"
   },
   {
    "kind": "filler",
@@ -97888,7 +97973,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#118"
+   "key": "ground|fill#120"
   },
   {
    "kind": "filler",
@@ -97918,7 +98003,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#119"
+   "key": "ground|fill#121"
   },
   {
    "kind": "filler",
@@ -97948,7 +98033,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#120"
+   "key": "first|fill#122"
   },
   {
    "kind": "filler",
@@ -97978,7 +98063,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#121"
+   "key": "roof|fill#123"
   }
  ],
  "waterproofing": [
@@ -98298,15 +98383,15 @@
     576248.06
    ],
    "b": [
-    179591.493,
-    576246.207
+    179591.494,
+    576246.209
    ],
    "normal": [
     0.927,
     -0.374
    ],
    "s0": 0.0,
-   "s1": 1.998,
+   "s1": 1.996,
    "z0": -0.15,
    "z1": 0.2,
    "height_m": 0.2,
@@ -98323,64 +98408,32 @@
    "kind": "wall",
    "floor": "ground",
    "room": "ground@179593.00,576246.75",
-   "owner": "BK-G47",
-   "a": [
-    179591.493,
-    576246.207
-   ],
-   "b": [
-    179592.371,
-    576245.86
-   ],
-   "normal": [
-    0.367,
-    0.93
-   ],
-   "s0": 0.0,
-   "s1": 0.945,
-   "z0": -0.15,
-   "z1": 0.2,
-   "height_m": 0.2,
-   "shower": false,
-   "finish": 0.0,
-   "faceTop": 3.45,
-   "area": 0.331,
-   "openings": [],
-   "label": "איטום 20 ס\"מ",
-   "rule": "0.20 מ' מפני הריצוף",
-   "status": "provisional"
-  },
-  {
-   "kind": "wall",
-   "floor": "ground",
-   "room": "ground@179593.00,576246.75",
    "owner": "GW4",
    "a": [
-    179592.37,
-    576245.856
+    179591.494,
+    576246.209
    ],
    "b": [
     179592.803,
     576245.681
    ],
    "normal": [
-    0.375,
+    0.374,
     0.927
    ],
    "s0": 0.0,
-   "s1": 0.467,
+   "s1": 1.412,
    "z0": -0.15,
    "z1": 0.2,
    "height_m": 0.2,
    "shower": false,
    "finish": 0.0,
    "faceTop": 3.45,
-   "area": 0.163,
+   "area": 0.494,
    "openings": [],
    "label": "איטום 20 ס\"מ",
    "rule": "0.20 מ' מפני הריצוף",
-   "status": "provisional",
-   "shift": 0.01
+   "status": "provisional"
   },
   {
    "kind": "wall",
@@ -98396,23 +98449,22 @@
     576245.331
    ],
    "normal": [
-    0.375,
+    0.374,
     0.927
    ],
-   "s0": 0.467,
-   "s1": 1.403,
+   "s0": 1.412,
+   "s1": 2.347,
    "z0": -0.15,
    "z1": 1.5,
    "height_m": 1.5,
    "shower": true,
    "finish": 0.0,
    "faceTop": 3.45,
-   "area": 1.545,
+   "area": 1.543,
    "openings": [],
    "label": "איטום 150 ס\"מ",
    "rule": "אזור מקלחת – עד 1.50 מ' מפני הריצוף",
-   "status": "provisional",
-   "shift": 0.01
+   "status": "provisional"
   },
   {
    "kind": "wall",
@@ -98463,7 +98515,7 @@
     0.374
    ],
    "s0": 0.915,
-   "s1": 2.0,
+   "s1": 2.001,
    "z0": -0.15,
    "z1": 0.2,
    "height_m": 0.2,
@@ -99361,16 +99413,8 @@
      576245.331
     ],
     [
-     179592.37,
-     576245.856
-    ],
-    [
-     179592.371,
-     576245.86
-    ],
-    [
-     179591.493,
-     576246.207
+     179591.494,
+     576246.209
     ],
     [
      179592.241,
@@ -99383,7 +99427,7 @@
    ],
    "holesITM": [],
    "z": -0.015,
-   "area": 4.688,
+   "area": 4.689,
    "rule": "כל רצפת החדר הרטוב (על המדה, מתחת לדבק – זמני)",
    "status": "provisional"
   },
@@ -99474,11 +99518,11 @@
  ],
  "totals": {
   "unit|exterior": {
-   "net": 77.227,
+   "net": 77.152,
    "scaffold": 0.0
   },
   "unit|interior": {
-   "net": 244.241,
+   "net": 243.967,
    "scaffold": 6.611
   },
   "unit|membrane": {
@@ -99486,27 +99530,27 @@
    "scaffold": 0.0
   },
   "ground|interior": {
-   "net": 544.884,
+   "net": 544.948,
    "scaffold": 88.144
   },
   "ground|wet": {
-   "net": 121.187,
+   "net": 121.165,
    "scaffold": 0.0
   },
   "ground|exterior": {
-   "net": 233.714,
-   "scaffold": 44.027
+   "net": 234.229,
+   "scaffold": 43.745
   },
   "first|interior": {
-   "net": 314.685,
+   "net": 314.689,
    "scaffold": 61.428
   },
   "first|wet": {
-   "net": 33.7,
+   "net": 33.704,
    "scaffold": 0.0
   },
   "first|exterior": {
-   "net": 249.022,
+   "net": 248.631,
    "scaffold": 85.5
   },
   "roof|exterior": {
@@ -99518,7 +99562,7 @@
    "scaffold": 5.442
   },
   "site|exterior": {
-   "net": 207.709,
+   "net": 207.712,
    "scaffold": 5.441
   },
   "site|cladding": {
@@ -99530,7 +99574,7 @@
    "scaffold": 0.0
   },
   "unit|none": {
-   "net": 1.309,
+   "net": 0.78,
    "scaffold": 0.0
   }
  },

@@ -15,7 +15,7 @@ each shared space to ONE element, by the order of construction, and the other el
 Display outlines only: axes, sections, levels and quantities stay as on the sheets. Joints that the sheets do not settle are listed
 in "open" (docs/verification/joints.md, docs/open-issues.md) and nothing is assumed about them beyond the order above.
 
-Input : data/structure/{framing,floor-*,perimeter,piles,slab-display}.json, data/config/{display,tags}.json, data/changes/owner-changes-geometry.json
+Input : data/structure/{framing,floor-*,perimeter,piles,pool,slab-display}.json, data/finishes/exterior/hatches.json, data/config/{display,tags}.json, data/changes/owner-changes-geometry.json
 Output: data/structure/joint-display.json, docs/verification/joints.json.   Run after tools/derive_slab_display.py.  --check = report only
 """
 import json, math, os, sys
@@ -72,18 +72,46 @@ def load():
         for s in (F.get('slab') or []) + C.get('slab', []): sl(f"{f}:{s['id']}", (s['bottomRel'], s['topRel']), (s['footprintITM'], s.get('holesITM')), s.get('zone'))
         for b in C.get('beams', []):
             if b.get('axisITM'): add(f"{f}:{b['id']}", 'cbeam', [(rect(b), b['bottomRel'], b['topRel'])], axis=b['axisITM'], step=f, depth=b['depth_m'], width=b['width_m'])
-    for w in per['footings']: add(f"per:{w['id']}", 'footing', [(P(w['ringITM']), w['bottomRel'], w['topRel'])], step='early' if w['id'] in early else 'yard')
-    for w in per['walls']: add(f"per:{w['id']}", 'pwall', [(P(w['ringITM']), w['bottomRel'], w['topRel'])], step='yard')
+    def stepped(w):   # a footing / wall with a part at another level (stepDown – the west footing inside the utilities pillar, OC-19)
+        q = w.get('stepDown'); full = P(w['ringITM'])
+        if not q: return [(full, w['bottomRel'], w['topRel'])]
+        s = P(q['ringITM']); return [(full.difference(s.buffer(0.001, join_style=2)), w['bottomRel'], w['topRel']), (s, q['bottomRel'], q['topRel'])]
+    for w in per['footings']: add(f"per:{w['id']}", 'footing', stepped(w), step='early' if w['id'] in early else 'yard')
+    for w in per['walls']: add(f"per:{w['id']}", 'pwall', stepped(w), step='yard')
     pl = J('data/structure/stairs.json')['pillar']
     add('per:PIL1', 'pillar', [(P(r, (pl.get('wallHolesITM') or [])[i]), pl['bottomRel'], pl['topRel']) for i, r in enumerate(pl['wallsITM'])], step='yard')
     W = J('data/architecture/mamad.json')['window']
     for i, n in enumerate(W['niches']): add(f'niche:{i}', 'niche', [(joint_fit.quad(W['originITM'], W['uITM'], W['vITM'], *n['u'], *n['v']), *n['zRel'])])
+    pool = pool_parts(); add('pool:walls', 'pool', pool['walls'], step='basement'); add('pool:slabs', 'pool', pool['slabs'], step='basement')
     U = fl['ground']['underSlab']; tot = sum(x['thickness_m'] for x in U['buildUp'])
     for i, p in enumerate(U['pieces']):
         z = p['topRel'] - tot
         for j, x in enumerate(U['buildUp']):
             add(f'lean:{i}:{j}', 'lean', [(P(p['footprintITM'], p['holesITM']), z, z + x['thickness_m'])]); z += x['thickness_m']
     return E, fl
+
+
+def pool_parts():
+    """the pool, its overflow gutter, the machine room under the deck and the cover pit (pool.json, sections A / B): concrete up to the deck
+    slab 280.33 (the pool walls up to the deck). The slabs lie between the walls; the pit shares the gutter's outer lip"""
+    PL = J('data/structure/pool.json'); H0 = J('data/site/origin.json')['H0']; q, g, t, c = (PL[k] for k in ('pool', 'gutter', 'tank', 'channel')); z = lambda v: round(v - H0, 4)
+    roof = J('data/finishes/exterior/hatches.json')['roof']['bottom']; low = min(q['slabUndersideWest'], q['slabUndersideEast'])
+    pw = unary_union([P(w).buffer(0.004, join_style=2) for w in q['wallsITM']]).buffer(-0.004, join_style=2); pin = P(q['outerITM']).difference(pw.buffer(0.002))
+    pin = max(polys(pin), key=lambda x: x.area); pw = P(q['outerITM']).difference(pin); lip = P(g['ringOuterITM'], [g['ringInnerITM']]); trough = P(g['ringInnerITM'], [q['outerITM']])
+    tank, tw = P(t['outerITM']), unary_union([P(w).buffer(0.004, join_style=2) for w in t['wallsITM']]).buffer(-0.004, join_style=2).difference(lip)
+    # the strip under the gutter is one room with the machine room (its side walls run on to the pool wall)
+    room = P(t['pitITM']).difference(pw)
+    walls = [(pw, z(low), z(q['deck'])), (lip, z(g['bottom']), z(g['lipTop'])), (trough, z(g['bottom']), z(g['floor']))] \
+        + [(x, z(t['slabUnderside']), z(roof)) for x in polys(tw)] + [(x, z(t['slabUnderside']), z(g['bottom'])) for x in polys(tank.intersection(lip))] \
+        + [(P(w).difference(pw), z(t['slabUnderside']), z(t['underGutterWallsTop'])) for w in t['underGutterWallsITM']]
+    def pit(f, b):   # floor over the whole outline (under the lip too), walls beside the lip
+        out, inn = P(c['outerITM']), P(c['innerITM']).difference(lip); ring = out.difference(lip)
+        return [(out, z(b), min(z(f), z(g['bottom'])))] + ([(ring, z(g['bottom']), z(f))] if f > g['bottom'] else []) + ([(out.intersection(lip), z(f), z(g['bottom']))] if f < g['bottom'] else []) + [(ring.difference(inn), z(f), z(q['deckSlabTop']))]
+    pits = {'orig': pit(c['floor'], c['bottom'])}
+    for x in J('data/changes/owner-changes.json')['changes']:
+        y = x.get('poolChannel')
+        if y: f = c['top'] - y['lidThickness_m'] - y['clearUnderLid_m']; pits[x['id']] = pit(f, f - y['slabThickness_m'])
+    return dict(walls=walls, pits=pits, slabs=[(pin, z(low), z(q['floorFinish'])), (room.difference(unary_union([w[0] for w in walls[3:]])), z(t['slabUnderside']), z(t['floorFinish']))])
 
 
 def column_tops(E, fl):
@@ -118,6 +146,7 @@ def owner(a, b):
     k = {a.kind, b.kind}; pick = lambda kind: a if a.kind == kind else b; first = a if a.order < b.order else b
     if 'lean' in k: return (first if a.kind == b.kind else b if a.kind == 'lean' else a), 'lean'
     if 'niche' in k: return pick('niche'), 'niche'
+    if 'pool' in k: return pick('pool'), 'pool'   # cast with the basement, before the outdoor beams and slabs that reach it
     if 'pile' in k: return pick('pile'), 'pile'
     if k == {'cap', 'beam'}: return pick('beam'), 'cap'
     if a.kind == b.kind and a.kind in ('beam', 'cbeam'):
@@ -225,12 +254,18 @@ def main():
         for b in E[i + 1:]:
             if a.key == b.key or a.variant and b.variant or a.t <= b.b or b.t <= a.b or not a.g.intersects(b.g): continue
             if (a.variant or b.variant) and {a.kind, b.kind} == {'wall'}: continue
+            if {a.kind, b.kind} in ({'pool'}, {'pool', 'pile'}): continue   # the pile heads against the pool slab: docs/open-issues.md #43, #95
             v = sum(x[0].intersection(y[0]).area * (min(x[2], y[2]) - max(x[1], y[1])) for x in a.parts for y in b.parts if min(x[2], y[2]) - max(x[1], y[1]) > MIN_H and x[0].intersection(y[0]).area > MIN_A)
             if v < 0.001: continue
             o, rule = owner(a, b)
             pairs.append(dict(a=a.key, b=b.key, owner=o and o.key, rule=rule, volume_m3=round(v, 4), height_m=round(min(a.t, b.t) - max(a.b, b.b), 3)))
             if o is None: opened.append(pairs[-1]); continue
             cut.setdefault((b if o is a else a).key, []).append(o)
+            # a beam that rests on a wall footing does not go on under it: it stops at the footing's side, and so does the lean concrete / void former under it (B-41, Avihai 23.12.2026)
+            m = b if o is a else a
+            if rule == 'yard' and o.kind == 'footing' and m.kind == 'beam' and m.b < o.b - 0.005:
+                under = El(f'under:{o.key}', 'under', [(o.g, m.b - 1, o.b)]); zone = m.g.intersection(o.g).buffer(0.02)
+                for e in [m, *[e for e in E if e.kind == 'lean' and e.b < o.b and e.g.intersection(zone).area > 0.003]]: cut.setdefault(e.key, []).append(under)
     out, by = {}, {e.key: e for e in E}; r4 = lambda c: [[round(x, 4), round(y, 4)] for x, y in c][:-1]
     ring = lambda q: dict(ringITM=r4(q.exterior.coords), holesITM=[r4(h.coords) for h in q.interiors])
     left = {}
@@ -279,6 +314,11 @@ def main():
         parts = [y for y in left.get(e.key) or e.parts] + [(P(x['ringITM']), S['bottomRel'], S['topRel'])]
         shape, vol = one_body(parts); bodies[e.key] = dict(shape, kind='slab', change=ch)
         print(f"one slab {S['id']} + {ch}: {sum(g.area for g, *_ in parts):.3f} -> {vol / S['thickness_m']:.3f} m2, pieces {len(shape['pieces'])}")
+    pool = pool_parts()
+    for k, parts in [('pool:walls', pool['walls'])] + [(f'pool:pit:{v}', x) for v, x in pool['pits'].items()]:
+        shape, vol = one_body(parts); raw = sum(g.area * (t - b) for g, b, t in parts); bodies[k] = dict(shape, kind='pool'); print(f'one pour {k}: {raw:.3f} -> {vol:.3f} m3')
+        if abs(vol - raw) > 0.02 * raw + 0.01: print('  !! volume')
+    bodies['pool:slabs'] = dict(pieces=[dict(ringITM=r4(q.exterior.coords), holesITM=[], bottomRel=b, topRel=t) for g, b, t in pool['slabs'] for q in polys(g)], lines=[], kind='pool')
     # proof: what is still shared after the cut
     rest = []
     for p in pairs:

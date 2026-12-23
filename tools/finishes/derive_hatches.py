@@ -12,6 +12,7 @@ Output: data/finishes/exterior/hatches.json.  Run from the repo root:  python3 t
 """
 import json, math, os
 import pymupdf
+from shapely.geometry import Polygon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
@@ -65,12 +66,15 @@ for (x0, y0, x1, y1), H in zip(sorted(rects, key=lambda r: r[0]), CFG['hatches']
                         fromPoolInnerFaces_m=dict(west=[r3(a0), r3(a1)], south=[r3(b0), r3(b1)]), hinge=H['hinge'],
                         status='provisional', source=f"{PDF}: מלבן הפתח (וקטור, נק' {x0}–{x1} × {y0}–{y1}), קנ\"מ {K:.2f} נק'/מ' (מאומת מול הבריכה ב-K-21); מיקום – ממישורי הפנים של הבריכה (data/structure/pool.json outerITM, קיר 0.20)"))
 
+# the roof slab ends at the outer lip of the overflow gutter (section A: the lip is poured with the pool, up to the same 280.33)
+_g = Polygon(T['outerITM']).difference(Polygon(PL['gutter']['ringOuterITM']).buffer(0.0005, join_style=2)); _g = max(getattr(_g, 'geoms', [_g]), key=lambda q: q.area)
+ROOF = [[r3(x), r3(y)] for x, y in list(_g.exterior.coords)[:-1]]
 roofBottom = T['floorFinish'] + CFG['roof']['innerHeight_m']
 out = dict(_doc='מכסי ריצוף מעל חדר המכונות של הבריכה (אביחי 13.11.2026): מכסה שקוע מרוצף – מסגרת נירוסטה, מגש שממולא בריצוף באותה פריסה כמו הריצוף מסביב, ציר בצד אחד, פתיחה ל-95° בבוכנות. נוצר ע"י tools/finishes/derive_hatches.py – לא לערוך ידנית.',
            source=f'{PDF}; data/structure/pool.json; data/finishes/exterior/hatches-config.json', status='provisional',
            scale=dict(pt_per_m=r3(K), ratio=f'1:{100 * 28.3465 / K:.1f}', fromPoolLength=r3(kx), fromPoolWidth=r3(ky), check='מישורי הפנים של הבריכה בתוכנית מול הבריכה ב-K-21 (pool.json, פחות קירות 0.20) – בשני הצירים',
                       note=f'מידות החניה בתוכנית (600 / 500) לא תואמות את קווי המידה שלהן ב-1:100 ({k600:.2f} / {k500:.2f} נק\'/מ\') – לא שימשו'),
-           roof=dict(ringITM=T['outerITM'], bottom=r3(roofBottom), top=T['top'], thickness_m=r3(T['top'] - roofBottom), status='provisional',
+           roof=dict(ringITM=ROOF, bottom=r3(roofBottom), top=T['top'], thickness_m=r3(T['top'] - roofBottom), status='provisional',
                      source=f"data/structure/pool.json tank: floorFinish {T['floorFinish']} + 'גובה פנים 180' (חתך א) = תחתית התקרה; ראש = ראש הקירות {T['top']}"),
            product=CFG['product'], hatches=hatches)
 json.dump(out, open(os.path.join(ROOT, 'data/finishes/exterior/hatches.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

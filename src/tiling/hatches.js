@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // Tiled access hatches over the pool machine room (Avihai 13.11.2026): a recessed tile-insert cover – stainless frame in the
 // slab opening, a tray holding the same tiles as the paving around (the tiles are laid by the tiling workshop in the shared
 // joint grid – zones ext:H1 / ext:H2 – and attached here to the lid), hinged on one side, opening to 95° on two struts.
-// Click a hatch to open / close it. Also the machine-room roof slab with the two openings (structure, provisional).
+// Click a hatch to open / close it. The machine-room roof slab: js/geometry/foundations.js buildPool.
 // Data: data/finishes/exterior/hatches.json (tools/finishes/derive_hatches.py); look: data/config/display.json → hatches.
 // No dimension is written here.
 
@@ -40,14 +40,6 @@ export class Hatches {
         const bis = [n1[0] + n2[0], n1[1] + n2[1]], bl = Math.hypot(...bis), k = d / Math.max(0.2, (bis[0] / bl) * n1[0] + (bis[1] / bl) * n1[1]);
         return [p[0] + s * bis[0] / bl * k, p[1] + s * bis[1] / bl * k]; });
     };
-    // the machine-room roof slab with the openings
-    const R = this.H.roof, rel = (z) => z - F.ctx.coords.H0;
-    const roof = mk(box(R.ringITM, this.H.hatches.map(h => h.openingITM), () => rel(R.bottom), () => rel(R.top)), F.ctx.materials?.get?.('concrete') || fill);
-    const rg = new THREE.Group(); rg.add(roof);
-    this.items.push(F.ctx.registry.add(rg, { floor: 'ground', system: 'structure', stage: 'walls', layer: 'pool' }, { name: 'תקרת חדר המכונות – עם 2 פתחים למכסים (זמני)', status: 'provisional',
-      rows: [['תחתית / ראש', `${R.bottom.toFixed(2)} / ${R.top.toFixed(2)} (${Math.round(R.thickness_m * 100)} ס"מ)`], ['פתחים', this.H.hatches.map(h => `${h.label} ${Math.round(h.clear_m[0] * 100)}×${Math.round(h.clear_m[1] * 100)}`).join(' · ')]],
-      source: R.source, note: 'עובי התקרה לפי "גובה פנים 180" בחתך א – זמני (open-issues #216)' }));
-    F.ctx.scene.add(rg);
     for (const [id, L] of Object.entries(this.lids)) {
       const h = L.h, ring = h.openingITM, lid = inset(ring, P.frameTop_m);
       const top = (E, N) => this.zTop(id, E, N), depth = (E, N) => top(E, N) - P.frameDepth_m;

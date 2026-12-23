@@ -1041,9 +1041,9 @@
    "diameter_m": 0.5,
    "E": 179585.002,
    "N": 576236.325,
-   "headRel": -0.8,
+   "headRel": -1.35,
    "length_m": 11.0,
-   "tipRel": -11.8,
+   "tipRel": -12.35,
    "designLoad_t": 15.0,
    "zone": "ground",
    "tipNote": "מפלס תחתית = מפלס ראש פחות L. לפי דוח הקרקע (6.5) L הוא האורך בקרקע טבעית – לבקרה",
@@ -1056,7 +1056,9 @@
     "match": true
    },
    "overAllowed": false,
-   "source": "sources/structure/K-400-תכנית יסודות.pdf – pile circle (centre voting r=50cm) + tag \"O.K= -0.80 L=11m N= 15 ton\""
+   "source": "sources/structure/K-400-תכנית יסודות.pdf – pile circle (centre voting r=50cm) + tag \"O.K= -0.80 L=11m N= 15 ton\"",
+   "sheetHeadRel": -0.8,
+   "headNote": "K-400: ראש ‎-0.80. הונמך עם יסוד החומה בתוך הפילר (OC-19) – זמני, לאישור הקונסטרוקטור."
   },
   {
    "id": "116",

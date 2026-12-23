@@ -2,12 +2,12 @@
  "_doc": "tools/derive_joints.py",
  "byRule": {
   "lean": [
-   98,
-   4.519
+   97,
+   4.522
   ],
   "pile": [
-   7,
-   0.147
+   6,
+   0.132
   ],
   "beam-cross": [
    1,
@@ -18,8 +18,8 @@
    0.226
   ],
   "under-beam": [
-   34,
-   2.136
+   35,
+   2.16
   ],
   "yard": [
    13,
@@ -41,6 +41,10 @@
    15,
    0.729
   ],
+  "pool": [
+   2,
+   0.043
+  ],
   "corner": [
    3,
    0.044
@@ -54,8 +58,8 @@
    0.007
   ],
   "pillar": [
-   2,
-   0.064
+   1,
+   0.004
   ]
  },
  "stillShared": [],
@@ -91,12 +95,6 @@
    "height_m": 0.2
   },
   {
-   "kind": "pile-head",
-   "pile": "pile:115",
-   "element": "per:PIL1",
-   "height_m": 0.35
-  },
-  {
    "kind": "footing",
    "a": "found:B-39",
    "b": "per:PF1",
@@ -128,7 +126,7 @@
    "kind": "footing",
    "a": "found:B-41",
    "b": "per:PF1",
-   "height_m": 0.2,
+   "height_m": 0.26,
    "volume_m3": 0.0301
   },
   {
@@ -274,16 +272,6 @@
    "z": [
     -0.15,
     0.2
-   ]
-  },
-  {
-   "a": "BK-G47",
-   "b": "ground:GW7",
-   "kind": "block",
-   "volume_l": 13.9,
-   "z": [
-    -0.15,
-    3.05
    ]
   },
   {
@@ -795,14 +783,6 @@
    "height_m": 0.2
   },
   {
-   "a": "pile:115",
-   "b": "per:PIL1",
-   "owner": "pile:115",
-   "rule": "pile",
-   "volume_m3": 0.0147,
-   "height_m": 0.35
-  },
-  {
    "a": "pile:116",
    "b": "lean:15:0",
    "owner": "pile:116",
@@ -1064,7 +1044,7 @@
    "owner": "per:PF1",
    "rule": "yard",
    "volume_m3": 0.0301,
-   "height_m": 0.2
+   "height_m": 0.26
   },
   {
    "a": "found:B-52",
@@ -1227,6 +1207,14 @@
    "height_m": 0.25
   },
   {
+   "a": "found:B-55",
+   "b": "pool:walls",
+   "owner": "pool:walls",
+   "rule": "pool",
+   "volume_m3": 0.0409,
+   "height_m": 0.9
+  },
+  {
    "a": "found:BU-1",
    "b": "basement:BW1",
    "owner": "found:BU-1",
@@ -1313,6 +1301,14 @@
    "rule": "corner",
    "volume_m3": 0.0241,
    "height_m": 2.6
+  },
+  {
+   "a": "ground:GW4",
+   "b": "ground:קורה ללא מספר 30/60",
+   "owner": "ground:קורה ללא מספר 30/60",
+   "rule": "under-beam",
+   "volume_m3": 0.024,
+   "height_m": 0.4
   },
   {
    "a": "ground:GW7",
@@ -1465,6 +1461,14 @@
    "rule": "node",
    "volume_m3": 0.028,
    "height_m": 0.7
+  },
+  {
+   "a": "ground:GS2",
+   "b": "pool:walls",
+   "owner": "pool:walls",
+   "rule": "pool",
+   "volume_m3": 0.002,
+   "height_m": 0.25
   },
   {
    "a": "ground:GS3",
@@ -1716,14 +1720,6 @@
   },
   {
    "a": "per:PF1",
-   "b": "per:PIL1",
-   "owner": "per:PF1",
-   "rule": "pillar",
-   "volume_m3": 0.0602,
-   "height_m": 0.2
-  },
-  {
-   "a": "per:PF1",
    "b": "lean:8:0",
    "owner": "per:PF1",
    "rule": "lean",
@@ -1743,8 +1739,8 @@
    "b": "lean:12:1",
    "owner": "per:PF1",
    "rule": "lean",
-   "volume_m3": 0.128,
-   "height_m": 0.2
+   "volume_m3": 0.1147,
+   "height_m": 0.21
   },
   {
    "a": "per:PF1",
@@ -1752,7 +1748,7 @@
    "owner": "per:PF1",
    "rule": "lean",
    "volume_m3": 0.3247,
-   "height_m": 0.04
+   "height_m": 0.05
   },
   {
    "a": "per:PF1",
@@ -1768,7 +1764,7 @@
    "owner": "per:PF1",
    "rule": "lean",
    "volume_m3": 0.009,
-   "height_m": 0.05
+   "height_m": 0.25
   },
   {
    "a": "per:PF2",
@@ -1788,19 +1784,11 @@
   },
   {
    "a": "per:PF4",
-   "b": "lean:3:0",
-   "owner": "per:PF4",
-   "rule": "lean",
-   "volume_m3": 0.0086,
-   "height_m": 0.05
-  },
-  {
-   "a": "per:PF4",
    "b": "lean:3:1",
    "owner": "per:PF4",
    "rule": "lean",
-   "volume_m3": 0.0086,
-   "height_m": 0.05
+   "volume_m3": 0.0345,
+   "height_m": 0.2
   },
   {
    "a": "per:PF4",

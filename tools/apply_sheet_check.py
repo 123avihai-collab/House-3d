@@ -140,6 +140,17 @@ def notches():
     print('C1 foot', [round(Polygon(p['ringITM']).area, 4) for p in c['foot']['pieces']]); save('data/structure/floor-first.json', F1)
 
 
+def quantities(D):
+    Q = {}
+    for w in D['walls']:
+        if (w.get('variant') or {}).get('show') == 'changed': continue
+        q = Q.setdefault(w['floor'], {}); t = f"t{round(w['thickness_m'] * 100)}"
+        for k, v in (('full', w['blocksFull']), ('cut', w['blocksCut']), ('m2', w['area_m2'])): q[f'{t}_{k}'] = q.get(f'{t}_{k}', 0) + v
+    new = {f: {k: round(v, 2) if k.endswith('m2') else int(v) for k, v in sorted(q.items())} for f, q in Q.items()}
+    print('blocks', {f: {k: (D['quantities'].get(f, {}).get(k), v) for k, v in q.items() if D['quantities'].get(f, {}).get(k) != v} for f, q in new.items()})
+    D['quantities'] = new
+
+
 def blocks():
     """the block walls that met the old outlines: BK-F66 (the 43 cm that are concrete) goes, BK-F54 / BK-F67 reach W6"""
     D = J('data/architecture/blocks.json'); CFG = J('data/config/blocks.json')
@@ -164,14 +175,7 @@ def blocks():
         w['bond']['g'] = min((n(i / 100), i / 100) for i in range(round(BL * 100)))[1]
         w['blocksFull'], w['blocksCut'], w['courses'], a = BK.count_blocks(w['length_m'], w['bottomRel'], w['topRel'], w['openings'] + w.get('lintels', []) + w.get('voids', []), BL, BH, w['bond'], w['courseDatum'])
         w['area_m2'] = r3(a); w['bonding'] = BK.bonding_q(w, BL, BH, CFG['bonding'])
-    Q = {}
-    for w in D['walls']:
-        if (w.get('variant') or {}).get('show') == 'changed': continue
-        q = Q.setdefault(w['floor'], {}); t = f"t{round(w['thickness_m'] * 100)}"
-        for k, v in (('full', w['blocksFull']), ('cut', w['blocksCut']), ('m2', w['area_m2'])): q[f'{t}_{k}'] = q.get(f'{t}_{k}', 0) + v
-    new = {f: {k: round(v, 2) if k.endswith('m2') else int(v) for k, v in sorted(q.items())} for f, q in Q.items()}
-    print('blocks', {f: {k: (D['quantities'].get(f, {}).get(k), v) for k, v in q.items() if D['quantities'].get(f, {}).get(k) != v} for f, q in new.items()})
-    D['quantities'] = new
+    quantities(D)
     save('data/architecture/blocks.json', D)
 
 
@@ -295,6 +299,80 @@ def plans(moved):
     save('data/plans/floors.json', P)
 
 
+def mamad_wall():
+    """23.12.2026 (Avihai: "two shelter walls that do not meet"): GW4 is one closed outline in K-21 (Beton Ole, x 244.7–609.4, y 1172.9–1192.9),
+    hatched all along – past the corner with GW7. The model had it only from x 361.4 and a block wall (BK-G47) in its place."""
+    R = (244.7, 609.4, 1172.9, 1192.9); drawn(dxf_lines('k-21'), *R, 'GW4')
+    ring = [itm(R[0], R[2]), itm(R[1], R[2]), itm(R[1], R[3]), itm(R[0], R[3])]; A = Polygon(ring).area
+    G = J('data/structure/floor-ground.json'); w = next(w for w in G['walls'] if w['id'] == 'GW4')
+    if abs(w['area_m2'] - A) < 0.005: return print('GW4: already whole')
+    w['footprintITM'], w['holesITM'], w['area_m2'] = ring, [], r3(A)
+    w['note'] = (w.get('note', '') + ' אורך 365 ס"מ לפי הקו הסגור ב-K-21 – עובר את הפינה עם GW7; עד 23.12.2026 חסרו 117 ס"מ ובמקומם הוצג קיר בלוקים (הערת אביחי).').strip()
+    save('data/structure/floor-ground.json', G)
+    P = J('data/plans/floors.json'); e = next(e for f in P['floors'] if f['id'] == 'K-21' for e in f['elements'] if e['id'] == 'GW4')
+    e['rings'] = [ring]; e['axis'] = [itm(R[1], (R[2] + R[3]) / 2), itm(R[0], (R[2] + R[3]) / 2)]; e['length_m'] = r3((R[1] - R[0]) / 100); e['area_m2'] = r3(A); e['volume_m3'] = r3(A * e['height_m']); e['note'] = w['note']
+    for r in e['rebar']:
+        if r.get('ratio'): r['volume_m3'] = e['volume_m3']; r['kg'] = round(e['volume_m3'] * r['ratioKgM3'], 1)
+    for f in P['floors']: f['rebarKg'] = round(sum(r.get('kg') or 0 for e in f['elements'] for r in e['rebar']), 1)
+    save('data/plans/floors.json', P)
+    # the block walls: BK-G47 is this concrete; BK-G42 starts at its north face
+    D = J('data/architecture/blocks.json'); CFG = J('data/config/blocks.json'); BL, BH = D['block']['length_m'], D['block']['height_m']
+    D['walls'] = [b for b in D['walls'] if b['id'] != 'BK-G47']; b = next(b for b in D['walls'] if b['id'] == 'BK-G42')
+    q = C.itm2cm(*b['axisITM'][0]); d = r3((R[3] - q[1]) / 100); b['axisITM'][0] = itm(q[0], R[3]); b['length_m'] = r3(b['length_m'] - d); b['bond']['p0'] = r3(b['bond']['p0'] + b['bond']['sign'] * d)
+    for k in ('openings', 'lintels', 'voids', 'segments'):
+        for o in b.get(k, []): o['s0'], o['s1'] = r3(max(0, o['s0'] - d)), r3(o['s1'] - d)
+    n = lambda g: BK.count_blocks(b['length_m'], b['bottomRel'], b['topRel'], b['openings'] + b.get('lintels', []) + b.get('voids', []), BL, BH, {**b['bond'], 'g': g}, b['courseDatum'])[1]
+    b['bond']['g'] = min((n(i / 100), i / 100) for i in range(round(BL * 100)))[1]
+    b['blocksFull'], b['blocksCut'], b['courses'], a = BK.count_blocks(b['length_m'], b['bottomRel'], b['topRel'], b['openings'] + b.get('lintels', []) + b.get('voids', []), BL, BH, b['bond'], b['courseDatum'])
+    b['area_m2'] = r3(a); b['bonding'] = BK.bonding_q(b, BL, BH, CFG['bonding']); quantities(D); save('data/architecture/blocks.json', D)
+    print('GW4', e['length_m'], 'm, BK-G47 out, BK-G42', b['length_m'])
+
+
+def pillar_footing():
+    """23.12.2026 (Avihai: "why does the electric pillar have a footing inside it"): K-400 does not show the pillar at all – PF1 (west wall
+    footing) and pile 115 run through its place at -0.80…-0.60, 55 cm above the trash-room floor (= the street, 279.35). In the pillar the
+    footing steps down so that its top is the street level, same section; the pile head follows. A proposal for the engineer (OC-19)."""
+    PM = J('data/structure/perimeter.json'); PL = J('data/structure/piles.json'); T = J('data/structure/stairs.json')['pillar']; fl = T['bottomRel']
+    hull = max((Polygon(r).buffer(0) for r in T['wallsITM']), key=lambda g: g.area).convex_hull
+    f = next(f for f in PM['footings'] if f['id'] == 'PF1'); w = next(w for w in PM['walls'] if w['id'] == 'PW1'); q = next(p for p in PL['piles'] if p['id'] == '115')
+    # the north face of the pillar: the edge of its outline farthest to the north
+    e = list(hull.exterior.coords); n = max(e, key=lambda c: c[1]); i = [c for c in e[:-1]].index(n); nb = max((e[i - 1], e[i + 1]), key=lambda c: math.dist(c, n) if c[0] > n[0] else 0)
+    d = [(nb[k] - n[k]) / math.dist(nb, n) for k in (0, 1)]; at = lambda s, v: (n[0] + d[0] * s + d[1] * v, n[1] + d[1] * s - d[0] * v)
+    half = Polygon([at(-5, 0), at(5, 0), at(5, 6), at(-5, 6)]); src = 'הצעה (OC-19): ראש היסוד בגובה הרחוב 279.35 – '
+    for x, lo, hi in ((f, r3(fl - f['thickness_m']), fl), (w, fl, w['topRel'])):
+        c = Polygon(x['ringITM']).buffer(0).intersection(half); c = max(getattr(c, 'geoms', [c]), key=lambda g: g.area)
+        x['stepDown'] = dict(ringITM=[[r3(a), r3(b)] for a, b in list(c.exterior.coords)[:-1]], bottomRel=lo, topRel=hi, status='provisional', source=src + 'data/structure/stairs.json pillar.bottomRel')
+    f['note'] = 'בתוך הפילר היסוד יורד 55 ס"מ (‎-1.35…‎-1.15), כדי שראשו יהיה בגובה הרחוב. ב-K-400 הוא עובר שם ב-‎-0.80…‎-0.60, כי הפילר לא מופיע בגיליון. זמני – לאישור הקונסטרוקטור (OC-19).'
+    if 'sheetHeadRel' not in q: q['sheetHeadRel'] = q['headRel']
+    q['headRel'] = f['stepDown']['bottomRel']; q['tipRel'] = r3(q['headRel'] - q['length_m']); q['headNote'] = 'K-400: ראש ‎-0.80. הונמך עם יסוד החומה בתוך הפילר (OC-19) – זמני, לאישור הקונסטרוקטור.'
+    save('data/structure/perimeter.json', PM); save('data/structure/piles.json', PL); print('PF1 / pile 115 in the pillar', f['stepDown']['bottomRel'], f['stepDown']['topRel'], round(Polygon(f['stepDown']['ringITM']).area, 2), 'm2')
+
+
+def yard_step():
+    """23.12.2026 (Avihai): the step between the parking and the east yard. K-21 names the 29 cm strip next to B-52 "מדרגה" and puts the
+    O.K=-0.31 D=25 tag on it – it is poured with the yard GS6; the model had it on the house slab GS1 (-0.15), 16 cm too high."""
+    X0, X1, Y0, Y1 = 1872.6, 2198.0, 680.1, 708.7
+    G = J('data/structure/floor-ground.json'); S = {x['id']: x for x in G['slab']}; ring = lambda P: [[r3(a), r3(b)] for a, b in list(P.exterior.coords)[:-1]]
+    a, b = (Polygon(S[i]['footprintITM'], S[i].get('holesITM') or []) for i in ('GS1', 'GS6'))
+    st = a.intersection(Polygon([itm(X0, Y0 - .3), itm(X1, Y0 - .3), itm(X1, Y1 + .3), itm(X0, Y1 + .3)]))
+    st = max(getattr(st, 'geoms', [st]), key=lambda g: g.area)
+    if st.area < 0.5: return print('yard step: already with GS6')
+    a = a.difference(st.buffer(0.001, join_style=2)).buffer(-0.002, join_style=2).buffer(0.002, join_style=2)
+    b = b.union(st).buffer(0.004, join_style=2).buffer(-0.004, join_style=2).simplify(0.002)
+    if a.geom_type != 'Polygon' or b.geom_type != 'Polygon': raise SystemExit('yard step: the outlines do not close')
+    for i, P, n in (('GS1', a, 'הרצועה ליד B-52 (המדרגה לחצר המזרחית) עברה ל-GS6 (23.12.2026).'), ('GS6', b, 'כולל המדרגה ליד B-52: ב-K-21 הרצועה (29 ס"מ) נקראת "מדרגה" ועליה התגית O.K=-0.31 D=25 – נוצקת עם החצר (הערת אביחי 23.12.2026).')):
+        S[i]['footprintITM'] = ring(P); S[i]['holesITM'] = [[[r3(x), r3(y)] for x, y in list(h.coords)[:-1]] for h in P.interiors]; S[i]['area_m2'] = r3(P.area); S[i]['note'] += ' ' + n
+    for p in G['underSlab']['pieces']:      # lean concrete / void formers of the strip: under the yard slab
+        if p['on'] == 'GS1' and Polygon(p['footprintITM']).intersection(st).area > 0.9 * Polygon(p['footprintITM']).area: p.update(on='GS6', zone=S['GS6']['zone'], topRel=S['GS6']['bottomRel'])
+    save('data/structure/floor-ground.json', G)
+    P = J('data/plans/floors.json'); f = next(f for f in P['floors'] if f['id'] == 'K-21')
+    for e in f['elements']:
+        if e['id'] in ('GS1', 'GS6') and e['kind'] == 'slab':
+            s = S[e['id']]; e['ring'] = s['footprintITM']; e['holes'] = s['holesITM']; e['area_m2'] = s['area_m2']; e['volume_m3'] = r3(s['area_m2'] * s['thickness_m'])
+    save('data/plans/floors.json', P); print('yard step', r3(st.area), 'm2 GS1 -> GS6')
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['yard']: mamad_wall(); yard_step(); pillar_footing(); sys.exit()
     if sys.argv[1:] == ['notches']: notches(); sys.exit()
-    walls(); slabs(); m = beams(); blocks(); plans(m); notches()
+    walls(); slabs(); m = beams(); blocks(); plans(m); notches(); mamad_wall(); yard_step(); pillar_footing()

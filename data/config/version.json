@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 32,
- "date": "22.12.2026",
- "time": "21:46",
- "note": "תיקוני שלד וברזל מול התוכניות, סבב שני: חומה ליד החניה, פתח שער 120, יסודות החומה, קצות קורות, ברזל תחתון בקורות יסוד",
+ "model": 33,
+ "date": "23.12.2026",
+ "time": "08:21",
+ "note": "הגינה בחזית נעצרת בקו רצפת החוץ ולא נכנסת לפילר (חדר אשפה ונישת חשמל)",
  "history": [
+  {
+   "model": 33,
+   "date": "23.12.2026",
+   "time": "08:21",
+   "note": "הגינה בחזית נעצרת בקו רצפת החוץ ולא נכנסת לפילר (חדר אשפה ונישת חשמל)"
+  },
   {
    "model": 32,
    "date": "22.12.2026",

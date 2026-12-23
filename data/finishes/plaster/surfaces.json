@@ -3106,13 +3106,13 @@
    ],
    "length": 0.899,
    "z0": -1.5,
-   "z1": 0.2,
-   "gross": 1.528,
+   "z1": -0.4,
+   "gross": 0.989,
    "openingsArea": 0.0,
-   "net": 1.528,
+   "net": 0.989,
    "openings": [],
    "floorSlab": "BS3",
-   "ceilingSlab": "FS1",
+   "ceilingSlab": "GS1",
    "standing": -1.5,
    "source": "sources/structure/k-11.dxf HATCH IfcWall; sources/structure/K-400-תכנית יסודות.pdf; sources/structure/k-21.dxf Floor Tags",
    "scaffold": false,
@@ -3125,10 +3125,6 @@
    "key": "unit|BW2|in|179594.75,576235.50#1",
    "type": "exterior",
    "overridden": false,
-   "ext": [
-    0.0,
-    0.01
-   ],
    "shift": 0.008
   },
   {
@@ -3737,7 +3733,7 @@
    "type": "membrane",
    "overridden": false,
    "ext": [
-    0.006,
+    0.013,
     0.008
    ],
    "shift": 0.001
@@ -3790,7 +3786,8 @@
    "ext": [
     0.0,
     0.007
-   ]
+   ],
+   "shift": 0.007
   },
   {
    "kind": "wall",
@@ -4139,8 +4136,7 @@
    "ext": [
     0.0,
     0.001
-   ],
-   "shift": 0.006
+   ]
   },
   {
    "kind": "wall",
@@ -4191,8 +4187,7 @@
    "ext": [
     0.0,
     0.021
-   ],
-   "shift": 0.006
+   ]
   },
   {
    "kind": "wall",
@@ -7352,19 +7347,19 @@
     0.927
    ],
    "length": 0.795,
-   "z0": -0.4,
+   "z0": -0.15,
    "z1": 3.45,
-   "gross": 3.061,
+   "gross": 2.862,
    "openingsArea": 0.0,
-   "net": 3.061,
+   "net": 2.862,
    "openings": [],
-   "floorSlab": "BS3",
+   "floorSlab": "GS1",
    "ceilingSlab": "FS1",
-   "standing": -1.5,
+   "standing": 0.0,
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
-   "scaffold": true,
-   "scaffoldArea": 1.153,
-   "meshV_m": 3.85,
+   "scaffold": false,
+   "scaffoldArea": 0.0,
+   "meshV_m": 3.6,
    "beads_m": 0.0,
    "meshH_m": 0.795,
    "defaultType": "interior",
@@ -8013,18 +8008,18 @@
     0.374
    ],
    "length": 0.602,
-   "z0": -0.4,
+   "z0": -0.15,
    "z1": 3.45,
-   "gross": 2.318,
+   "gross": 2.168,
    "openingsArea": 0.0,
-   "net": 2.318,
+   "net": 2.168,
    "openings": [],
-   "floorSlab": "BS3",
+   "floorSlab": "GS1",
    "ceilingSlab": "FS1",
-   "standing": -1.5,
+   "standing": 0.0,
    "source": "sources/structure/k-21.dxf HATCH IfcColumn + Structural Column Tags; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "scaffold": true,
-   "scaffoldArea": 0.873,
+   "scaffold": false,
+   "scaffoldArea": 0.0,
    "meshV_m": 0.0,
    "beads_m": 0.0,
    "meshH_m": 0.0,
@@ -11726,7 +11721,7 @@
    "scaffold": true,
    "scaffoldArea": 0.868,
    "facade": "S",
-   "meshV_m": 3.85,
+   "meshV_m": 3.6,
    "beads_m": 0.0,
    "meshH_m": 0.0,
    "defaultType": "exterior",
@@ -11998,10 +11993,9 @@
    "type": "exterior",
    "overridden": false,
    "ext": [
-    0.0,
+    0.006,
     0.006
-   ],
-   "shift": 0.011
+   ]
   },
   {
    "kind": "wall",
@@ -12063,8 +12057,7 @@
    "ext": [
     0.0,
     0.001
-   ],
-   "shift": 0.006
+   ]
   },
   {
    "kind": "wall",
@@ -12175,11 +12168,11 @@
     -0.928
    ],
    "length": 0.199,
-   "z0": -0.4,
+   "z0": -0.15,
    "z1": 3.45,
-   "gross": 0.766,
+   "gross": 0.716,
    "openingsArea": 0.0,
-   "net": 0.766,
+   "net": 0.716,
    "openings": [],
    "floorSlab": "BS3",
    "ceilingSlab": "FS1",
@@ -12197,10 +12190,9 @@
    "type": "exterior",
    "overridden": false,
    "ext": [
-    0.006,
+    0.026,
     0.0
-   ],
-   "shift": 0.033
+   ]
   },
   {
    "kind": "wall",
@@ -12226,11 +12218,11 @@
     -0.375
    ],
    "length": 0.578,
-   "z0": -0.4,
+   "z0": -0.15,
    "z1": 3.45,
-   "gross": 2.225,
+   "gross": 2.081,
    "openingsArea": 0.0,
-   "net": 2.225,
+   "net": 2.081,
    "openings": [],
    "floorSlab": "BS3",
    "ceilingSlab": "FS1",
@@ -12240,7 +12232,7 @@
    "scaffoldArea": 0.838,
    "facade": "E",
    "meshV_m": 0.0,
-   "beads_m": 3.85,
+   "beads_m": 3.6,
    "meshH_m": 0.0,
    "defaultType": "exterior",
    "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
@@ -12249,8 +12241,9 @@
    "overridden": false,
    "ext": [
     0.0,
-    0.039
-   ]
+    0.006
+   ],
+   "shift": 0.02
   },
   {
    "kind": "wall",
@@ -12718,7 +12711,7 @@
    "type": "exterior",
    "overridden": false,
    "ext": [
-    0.028,
+    0.029,
     0.0
    ],
    "shift": 0.027
@@ -12772,7 +12765,7 @@
     0.0,
     0.033
    ],
-   "shift": 0.022
+   "shift": 0.023
   },
   {
    "kind": "wall",
@@ -29094,13 +29087,13 @@
        0.8
       ],
       [
-       179591.523,
-       576236.539,
+       179591.525,
+       576236.545,
        0.8
       ],
       [
-       179591.523,
-       576236.539,
+       179591.525,
+       576236.545,
        3.25
       ],
       [
@@ -29119,13 +29112,13 @@
        0.8
       ],
       [
-       179592.738,
-       576236.048,
+       179592.74,
+       576236.054,
        0.8
       ],
       [
-       179592.738,
-       576236.048,
+       179592.74,
+       576236.054,
        3.25
       ],
       [
@@ -29149,13 +29142,13 @@
        3.25
       ],
       [
-       179592.738,
-       576236.048,
+       179592.74,
+       576236.054,
        3.25
       ],
       [
-       179591.523,
-       576236.539,
+       179591.525,
+       576236.545,
        3.25
       ]
      ]
@@ -29169,13 +29162,13 @@
        3.25
       ],
       [
-       179592.738,
-       576236.05,
+       179592.74,
+       576236.056,
        3.25
       ],
       [
-       179592.738,
-       576236.05,
+       179592.74,
+       576236.056,
        3.45
       ],
       [
@@ -29189,8 +29182,8 @@
      "part": "jamb",
      "q": [
       [
-       179591.523,
-       576236.54,
+       179591.525,
+       576236.546,
        3.25
       ],
       [
@@ -29204,8 +29197,8 @@
        3.45
       ],
       [
-       179591.523,
-       576236.54,
+       179591.525,
+       576236.546,
        3.45
       ]
      ]
@@ -36886,8 +36879,8 @@
     },
     {
      "a": [
-      179594.115,
-      576236.146
+      179594.878,
+      576235.839
      ],
      "b": [
       179593.925,
@@ -36899,13 +36892,12 @@
      ],
      "z0": -0.15,
      "z1": 0.2,
-     "area": 0.072,
+     "area": 0.36,
      "room": "ground@179593.50,576237.50",
      "ext": [
       0.0,
       0.006
-     ],
-     "shift": 0.008
+     ]
     },
     {
      "a": [
@@ -36925,14 +36917,14 @@
      "area": 0.07,
      "room": "ground@179593.50,576237.50",
      "ext": [
-      0.014,
+      0.006,
       0.006
      ]
     }
    ],
    "flats": [],
-   "area": 0.552,
-   "net": 0.552,
+   "area": 0.84,
+   "net": 0.84,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "interior",
@@ -36970,7 +36962,7 @@
      "z1": -0.15,
      "area": 0.051,
      "room": null,
-     "shift": 0.029
+     "shift": 0.001
     },
     {
      "a": [
@@ -41292,8 +41284,8 @@
       576235.49
      ],
      "b": [
-      179595.062,
-      576235.765
+      179595.036,
+      576235.775
      ],
      "normal": [
       -0.374,
@@ -41301,13 +41293,13 @@
      ],
      "z0": -0.4,
      "z1": -0.15,
-     "area": 0.183,
+     "area": 0.19,
      "room": null,
      "shift": 0.008
     }
    ],
-   "area": 0.183,
-   "net": 0.183,
+   "area": 0.19,
+   "net": 0.19,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "exterior",
@@ -41322,8 +41314,8 @@
    "edge": true,
    "beam": "GS1",
    "floor": "unit",
-   "room": "ground@179593.50,576237.50",
-   "roomType": "dry",
+   "room": null,
+   "roomType": "outdoor",
    "width": null,
    "bottom": -0.4,
    "top": -0.15,
@@ -41332,56 +41324,12 @@
    "sides": [
     {
      "a": [
-      179594.867,
-      576235.843
+      179595.036,
+      576235.775
      ],
      "b": [
-      179594.09,
-      576236.157
-     ],
-     "normal": [
-      -0.374,
-      -0.927
-     ],
-     "z0": -0.4,
-     "z1": -0.15,
-     "area": 0.21,
-     "room": "ground@179593.50,576237.50",
-     "shift": 0.008
-    }
-   ],
-   "area": 0.21,
-   "net": 0.21,
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "defaultType": "interior",
-   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#10",
-   "type": "interior",
-   "overridden": false
-  },
-  {
-   "kind": "slabEdge",
-   "edge": true,
-   "beam": "GS1",
-   "floor": "unit",
-   "room": "ground@179593.50,576237.50",
-   "roomType": "dry",
-   "width": null,
-   "bottom": -0.4,
-   "top": -0.15,
-   "pergola": false,
-   "flats": [],
-   "sides": [
-    {
-     "a": [
-      179594.09,
-      576236.157
-     ],
-     "b": [
-      179593.94,
-      576235.786
+      179594.811,
+      576235.218
      ],
      "normal": [
       0.927,
@@ -41389,19 +41337,70 @@
      ],
      "z0": -0.4,
      "z1": -0.15,
-     "area": 0.1,
-     "room": "ground@179593.50,576237.50"
+     "area": 0.15,
+     "room": null,
+     "ext": [
+      0.0,
+      0.006
+     ]
     }
    ],
-   "area": 0.1,
-   "net": 0.1,
+   "area": 0.15,
+   "net": 0.15,
    "scaffold": false,
    "scaffoldArea": 0,
-   "defaultType": "interior",
+   "defaultType": "exterior",
+   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|beam|GS1#10",
+   "type": "exterior",
+   "overridden": false
+  },
+  {
+   "kind": "slabEdge",
+   "edge": true,
+   "beam": "GS1",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "width": null,
+   "bottom": -0.4,
+   "top": -0.15,
+   "pergola": false,
+   "flats": [],
+   "sides": [
+    {
+     "a": [
+      179594.811,
+      576235.218
+     ],
+     "b": [
+      179593.865,
+      576235.6
+     ],
+     "normal": [
+      -0.374,
+      -0.927
+     ],
+     "z0": -0.4,
+     "z1": -0.15,
+     "area": 0.255,
+     "room": null,
+     "ext": [
+      0.006,
+      0.0
+     ]
+    }
+   ],
+   "area": 0.255,
+   "net": 0.255,
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|beam|GS1#11",
-   "type": "interior",
+   "type": "exterior",
    "overridden": false
   },
   {
@@ -41433,8 +41432,7 @@
      "z0": -0.4,
      "z1": -0.15,
      "area": 0.05,
-     "room": null,
-     "shift": 0.011
+     "room": null
     }
    ],
    "area": 0.05,
@@ -42254,50 +42252,6 @@
    "sides": [
     {
      "a": [
-      179591.985,
-      576248.015
-     ],
-     "b": [
-      179592.163,
-      576248.456
-     ],
-     "normal": [
-      -0.927,
-      0.374
-     ],
-     "z0": -0.4,
-     "z1": -0.15,
-     "area": 0.119,
-     "room": null,
-     "shift": 0.005
-    }
-   ],
-   "area": 0.119,
-   "net": 0.119,
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "defaultType": "exterior",
-   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#31",
-   "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "slabEdge",
-   "edge": true,
-   "beam": "GS1",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "width": null,
-   "bottom": -0.4,
-   "top": -0.15,
-   "pergola": false,
-   "flats": [],
-   "sides": [
-    {
-     "a": [
       179592.163,
       576248.456
      ],
@@ -42323,7 +42277,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#32",
+   "key": "unit|beam|GS1#31",
    "type": "exterior",
    "overridden": false
   },
@@ -42367,7 +42321,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#33",
+   "key": "unit|beam|GS1#32",
    "type": "exterior",
    "overridden": false
   },
@@ -42410,7 +42364,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#34",
+   "key": "unit|beam|GS1#33",
    "type": "exterior",
    "overridden": false
   },
@@ -42453,7 +42407,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#35",
+   "key": "unit|beam|GS1#34",
    "type": "exterior",
    "overridden": false
   },
@@ -42496,7 +42450,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#36",
+   "key": "unit|beam|GS1#35",
    "type": "exterior",
    "overridden": false
   },
@@ -42540,7 +42494,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#37",
+   "key": "unit|beam|GS1#36",
    "type": "exterior",
    "overridden": false
   },
@@ -42584,7 +42538,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#38",
+   "key": "unit|beam|GS1#37",
    "type": "exterior",
    "overridden": false
   },
@@ -42628,7 +42582,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#39",
+   "key": "unit|beam|GS1#38",
    "type": "exterior",
    "overridden": false
   },
@@ -42667,6 +42621,50 @@
    ],
    "area": 0.075,
    "net": 0.075,
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "defaultType": "exterior",
+   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|beam|GS1#39",
+   "type": "exterior",
+   "overridden": false
+  },
+  {
+   "kind": "slabEdge",
+   "edge": true,
+   "beam": "GS1",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "width": null,
+   "bottom": -0.4,
+   "top": -0.15,
+   "pergola": false,
+   "flats": [],
+   "sides": [
+    {
+     "a": [
+      179591.985,
+      576248.015
+     ],
+     "b": [
+      179592.163,
+      576248.456
+     ],
+     "normal": [
+      -0.927,
+      0.374
+     ],
+     "z0": -0.4,
+     "z1": -0.15,
+     "area": 0.119,
+     "room": null,
+     "shift": 0.005
+    }
+   ],
+   "area": 0.119,
+   "net": 0.119,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "exterior",
@@ -56629,46 +56627,6 @@
   },
   {
    "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179594.147,
-    576236.134
-   ],
-   "b": [
-    179594.128,
-    576236.141
-   ],
-   "normal": [
-    -0.374,
-    -0.927
-   ],
-   "z0": -0.15,
-   "z1": 0.2,
-   "length": 0.02,
-   "area": 0.00699,
-   "net": 0.00699,
-   "owner": "B-46",
-   "ownerKind": "beam",
-   "floor": "ground",
-   "room": "ground@179593.50,576237.50",
-   "roomType": "dry",
-   "defaultType": "interior",
-   "typeReason": "השלמה – פן חשוף בחדר",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/K-21-תוכנית קרקע- גיאומטריה.pdf תווית B-46 (20/60; O.K=+0.20)",
-   "key": "ground|patch|B-46|side#1",
-   "type": "interior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.014
-   ],
-   "shift": 0.008
-  },
-  {
-   "kind": "patch",
    "vertical": false,
    "part": "top",
    "up": true,
@@ -59176,8 +59134,7 @@
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "key": "ground|patch|BK-G5|soffit#1",
    "type": "exterior",
-   "overridden": false,
-   "hidden": true
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -59213,7 +59170,10 @@
    "key": "ground|patch|BK-G5|side#1",
    "type": "exterior",
    "overridden": false,
-   "hidden": true
+   "ext": [
+    0.0,
+    0.006
+   ]
   },
   {
    "kind": "patch",
@@ -59298,8 +59258,7 @@
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "key": "ground|patch|BK-G6|soffit#1",
    "type": "exterior",
-   "overridden": false,
-   "hidden": true
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -59340,27 +59299,7 @@
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "key": "ground|patch|BK-G6|sill#1",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179592.739,
-      576236.054
-     ],
-     [
-      179591.524,
-      576236.545
-     ],
-     [
-      179591.5217,
-      576236.5393
-     ],
-     [
-      179592.7367,
-      576236.0483
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -60856,12 +60795,12 @@
       576237.857
      ],
      [
-      179588.3188,
-      576237.8367
+      179588.3185,
+      576237.8359
      ],
      [
-      179588.1338,
-      576237.9117
+      179588.1335,
+      576237.9109
      ]
     ],
     [
@@ -60874,66 +60813,12 @@
       576237.745
      ],
      [
-      179588.5978,
-      576237.7247
+      179588.5975,
+      576237.7239
      ],
      [
-      179588.3188,
-      576237.8367
-     ]
-    ],
-    [
-     [
-      179588.599,
-      576237.726
-     ],
-     [
-      179590.209,
-      576237.075
-     ],
-     [
-      179590.2067,
-      576237.0693
-     ],
-     [
-      179588.5967,
-      576237.7203
-     ]
-    ],
-    [
-     [
-      179590.209,
-      576237.075
-     ],
-     [
-      179591.322,
-      576236.626
-     ],
-     [
-      179591.3197,
-      576236.6203
-     ],
-     [
-      179590.2067,
-      576237.0693
-     ]
-    ],
-    [
-     [
-      179591.322,
-      576236.626
-     ],
-     [
-      179593.314,
-      576235.822
-     ],
-     [
-      179593.3117,
-      576235.8163
-     ],
-     [
-      179591.3197,
-      576236.6203
+      179588.3185,
+      576237.8359
      ]
     ],
     [
@@ -61948,38 +61833,20 @@
     ],
     [
      [
-      179593.87,
-      576235.597
-     ],
-     [
-      179594.607,
-      576235.299
-     ],
-     [
-      179594.6029,
-      576235.2888
-     ],
-     [
-      179593.8659,
-      576235.5868
-     ]
-    ],
-    [
-     [
-      179594.615,
-      576235.319
-     ],
-     [
       179594.8,
       576235.245
      ],
      [
-      179594.7876,
-      576235.2139
+      179595.017,
+      576235.781
      ],
      [
-      179594.6026,
-      576235.2879
+      179595.0355,
+      576235.7735
+     ],
+     [
+      179594.8185,
+      576235.2375
      ]
     ],
     [
@@ -74461,7 +74328,7 @@
    "type": "membrane",
    "overridden": false,
    "ext": [
-    0.006,
+    0.013,
     0.0
    ]
   },
@@ -74654,8 +74521,7 @@
    "ext": [
     0.0,
     0.021
-   ],
-   "shift": 0.005
+   ]
   },
   {
    "kind": "patch",
@@ -74875,8 +74741,7 @@
    "source": "sources/structure/k-11.dxf HATCH IfcWall; sources/structure/K-400-תכנית יסודות.pdf; sources/structure/k-21.dxf Floor Tags",
    "key": "unit|patch|BW1|side#12",
    "type": "membrane",
-   "overridden": false,
-   "shift": 0.01
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -75441,7 +75306,7 @@
    "type": "membrane",
    "overridden": false,
    "ext": [
-    0.006,
+    0.013,
     0.007
    ],
    "shift": 0.001
@@ -75481,7 +75346,7 @@
    "type": "membrane",
    "overridden": false,
    "ext": [
-    0.006,
+    0.013,
     0.0
    ],
    "shift": 0.001
@@ -75839,60 +75704,6 @@
    "grow": [
     [
      [
-      179593.679,
-      576235.672
-     ],
-     [
-      179593.679,
-      576235.673
-     ],
-     [
-      179593.6768,
-      576235.6674
-     ],
-     [
-      179593.6768,
-      576235.6664
-     ]
-    ],
-    [
-     [
-      179593.679,
-      576235.673
-     ],
-     [
-      179593.68,
-      576235.675
-     ],
-     [
-      179593.6778,
-      576235.6694
-     ],
-     [
-      179593.6768,
-      576235.6674
-     ]
-    ],
-    [
-     [
-      179593.68,
-      576235.675
-     ],
-     [
-      179593.865,
-      576235.6
-     ],
-     [
-      179593.8607,
-      576235.5894
-     ],
-     [
-      179593.6757,
-      576235.6644
-     ]
-    ],
-    [
-     [
       179593.865,
       576235.6
      ],
@@ -76168,7 +75979,8 @@
    "source": "sources/structure/k-21.dxf HATCH IfcWall SOLID (קיר מפסיק); sources/structure/k-11.dxf (קיר המרתף)",
    "key": "unit|patch|BW1|side#37",
    "type": "exterior",
-   "overridden": false
+   "overridden": false,
+   "shift": 0.007
   },
   {
    "kind": "patch",
@@ -79242,235 +79054,6 @@
    "vertical": false,
    "part": "soffit",
    "up": false,
-   "z": -0.4,
-   "ringITM": [
-    [
-     179593.94,
-     576235.786
-    ],
-    [
-     179593.755,
-     576235.861
-    ],
-    [
-     179593.752,
-     576235.862
-    ],
-    [
-     179593.739,
-     576235.867
-    ],
-    [
-     179593.89,
-     576236.241
-    ],
-    [
-     179593.925,
-     576236.227
-    ],
-    [
-     179593.924,
-     576236.224
-    ],
-    [
-     179594.09,
-     576236.157
-    ],
-    [
-     179593.947,
-     576235.802
-    ],
-    [
-     179594.689,
-     576235.503
-    ],
-    [
-     179594.783,
-     576235.737
-    ],
-    [
-     179594.832,
-     576235.857
-    ],
-    [
-     179594.989,
-     576235.794
-    ],
-    [
-     179594.989,
-     576235.793
-    ],
-    [
-     179595.017,
-     576235.782
-    ],
-    [
-     179594.8,
-     576235.245
-    ],
-    [
-     179594.614,
-     576235.319
-    ],
-    [
-     179594.614,
-     576235.317
-    ],
-    [
-     179593.872,
-     576235.617
-    ]
-   ],
-   "holesITM": [],
-   "area": 0.362963,
-   "net": 0.362963,
-   "owner": "C10",
-   "ownerKind": "column",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf HATCH IfcColumn + Structural Column Tags; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "unit|patch|C10|soffit#1",
-   "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.947,
-      576235.802
-     ],
-     [
-      179594.689,
-      576235.503
-     ],
-     [
-      179594.6897,
-      576235.5047
-     ],
-     [
-      179593.9477,
-      576235.8037
-     ]
-    ],
-    [
-     [
-      179594.689,
-      576235.503
-     ],
-     [
-      179594.783,
-      576235.737
-     ],
-     [
-      179594.7806,
-      576235.738
-     ],
-     [
-      179594.6866,
-      576235.504
-     ]
-    ],
-    [
-     [
-      179594.783,
-      576235.737
-     ],
-     [
-      179594.832,
-      576235.857
-     ],
-     [
-      179594.8296,
-      576235.858
-     ],
-     [
-      179594.7806,
-      576235.738
-     ]
-    ],
-    [
-     [
-      179594.832,
-      576235.857
-     ],
-     [
-      179594.989,
-      576235.794
-     ],
-     [
-      179594.9859,
-      576235.7862
-     ],
-     [
-      179594.8289,
-      576235.8492
-     ]
-    ],
-    [
-     [
-      179594.989,
-      576235.794
-     ],
-     [
-      179594.989,
-      576235.793
-     ],
-     [
-      179594.9859,
-      576235.7852
-     ],
-     [
-      179594.9859,
-      576235.7862
-     ]
-    ],
-    [
-     [
-      179594.8,
-      576235.245
-     ],
-     [
-      179594.614,
-      576235.319
-     ],
-     [
-      179594.6016,
-      576235.2879
-     ],
-     [
-      179594.7876,
-      576235.2139
-     ]
-    ],
-    [
-     [
-      179594.614,
-      576235.319
-     ],
-     [
-      179594.614,
-      576235.317
-     ],
-     [
-      179594.6016,
-      576235.2859
-     ],
-     [
-      179594.6016,
-      576235.2879
-     ]
-    ]
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": false,
-   "part": "soffit",
-   "up": false,
    "z": -0.15,
    "ringITM": [
     [
@@ -79490,20 +79073,20 @@
      576235.6
     ],
     [
-     179593.872,
-     576235.617
+     179593.866,
+     576235.6
     ],
     [
-     179593.874,
-     576235.616
-    ],
-    [
-     179593.877,
-     576235.615
-    ],
-    [
-     179593.87,
+     179593.869,
      576235.598
+    ],
+    [
+     179593.869,
+     576235.596
+    ],
+    [
+     179593.795,
+     576235.413
     ],
     [
      179593.782,
@@ -79527,8 +79110,8 @@
     ]
    ],
    "holesITM": [],
-   "area": 0.088295,
-   "net": 0.088295,
+   "area": 0.088196,
+   "net": 0.088196,
    "owner": "C9",
    "ownerKind": "column",
    "floor": "unit",
@@ -79559,24 +79142,6 @@
      [
       179593.5219,
       576235.2689
-     ]
-    ],
-    [
-     [
-      179593.68,
-      576235.675
-     ],
-     [
-      179593.865,
-      576235.6
-     ],
-     [
-      179593.8607,
-      576235.5894
-     ],
-     [
-      179593.6757,
-      576235.6644
      ]
     ],
     [
@@ -80710,27 +80275,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS1|soffit#17",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.323,
-      576235.819
-     ],
-     [
-      179593.363,
-      576235.803
-     ],
-     [
-      179593.3608,
-      576235.7974
-     ],
-     [
-      179593.3208,
-      576235.8134
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -80852,45 +80397,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS1|soffit#19",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.383,
-      576235.795
-     ],
-     [
-      179593.445,
-      576235.769
-     ],
-     [
-      179593.4428,
-      576235.7634
-     ],
-     [
-      179593.3808,
-      576235.7894
-     ]
-    ],
-    [
-     [
-      179593.445,
-      576235.769
-     ],
-     [
-      179593.463,
-      576235.762
-     ],
-     [
-      179593.4608,
-      576235.7564
-     ],
-     [
-      179593.4428,
-      576235.7634
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -81068,6 +80575,59 @@
    "ringITM": [
     [
      179593.563,
+     576235.426
+    ],
+    [
+     179593.563,
+     576235.466
+    ],
+    [
+     179593.583,
+     576235.466
+    ],
+    [
+     179593.583,
+     576235.506
+    ],
+    [
+     179593.612,
+     576235.506
+    ],
+    [
+     179593.611,
+     576235.504
+    ],
+    [
+     179593.579,
+     576235.426
+    ]
+   ],
+   "holesITM": [],
+   "area": 0.00181,
+   "net": 0.00181,
+   "owner": "GS1",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|patch|GS1|soffit#23",
+   "type": "exterior",
+   "overridden": false
+  },
+  {
+   "kind": "patch",
+   "vertical": false,
+   "part": "soffit",
+   "up": false,
+   "z": -0.4,
+   "ringITM": [
+    [
+     179593.563,
      576235.706
     ],
     [
@@ -81098,97 +80658,6 @@
    "holesITM": [],
    "area": 0.001773,
    "net": 0.001773,
-   "owner": "GS1",
-   "ownerKind": "slab",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#23",
-   "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.483,
-      576235.754
-     ],
-     [
-      179593.508,
-      576235.744
-     ],
-     [
-      179593.5058,
-      576235.7384
-     ],
-     [
-      179593.4808,
-      576235.7484
-     ]
-    ],
-    [
-     [
-      179593.508,
-      576235.744
-     ],
-     [
-      179593.563,
-      576235.722
-     ],
-     [
-      179593.5608,
-      576235.7164
-     ],
-     [
-      179593.5058,
-      576235.7384
-     ]
-    ]
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": false,
-   "part": "soffit",
-   "up": false,
-   "z": -0.4,
-   "ringITM": [
-    [
-     179593.579,
-     576235.426
-    ],
-    [
-     179593.563,
-     576235.426
-    ],
-    [
-     179593.563,
-     576235.466
-    ],
-    [
-     179593.583,
-     576235.466
-    ],
-    [
-     179593.583,
-     576235.506
-    ],
-    [
-     179593.612,
-     576235.506
-    ],
-    [
-     179593.611,
-     576235.504
-    ]
-   ],
-   "holesITM": [],
-   "area": 0.00181,
-   "net": 0.00181,
    "owner": "GS1",
    "ownerKind": "slab",
    "floor": "unit",
@@ -81384,45 +80853,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS1|soffit#27",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.623,
-      576235.698
-     ],
-     [
-      179593.648,
-      576235.688
-     ],
-     [
-      179593.6458,
-      576235.6824
-     ],
-     [
-      179593.6208,
-      576235.6924
-     ]
-    ],
-    [
-     [
-      179593.648,
-      576235.688
-     ],
-     [
-      179593.663,
-      576235.682
-     ],
-     [
-      179593.6608,
-      576235.6764
-     ],
-     [
-      179593.6458,
-      576235.6824
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -81564,25 +80995,67 @@
   },
   {
    "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179593.872,
-    576235.617
+   "vertical": false,
+   "part": "soffit",
+   "up": false,
+   "z": -0.4,
+   "ringITM": [
+    [
+     179593.865,
+     576235.6
+    ],
+    [
+     179593.94,
+     576235.786
+    ],
+    [
+     179593.755,
+     576235.861
+    ],
+    [
+     179593.752,
+     576235.862
+    ],
+    [
+     179593.739,
+     576235.867
+    ],
+    [
+     179593.89,
+     576236.241
+    ],
+    [
+     179593.925,
+     576236.227
+    ],
+    [
+     179593.924,
+     576236.224
+    ],
+    [
+     179594.121,
+     576236.144
+    ],
+    [
+     179594.989,
+     576235.794
+    ],
+    [
+     179594.989,
+     576235.793
+    ],
+    [
+     179595.036,
+     576235.774
+    ],
+    [
+     179594.811,
+     576235.218
+    ]
    ],
-   "b": [
-    179593.865,
-    576235.6
-   ],
-   "normal": [
-    -0.927,
-    0.375
-   ],
-   "z0": -0.4,
-   "z1": -0.15,
-   "length": 0.018,
-   "area": 0.004535,
-   "net": 0.004535,
+   "holesITM": [],
+   "area": 0.699708,
+   "net": 0.699708,
    "owner": "GS1",
    "ownerKind": "slab",
    "floor": "unit",
@@ -81593,10 +81066,29 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#2",
+   "key": "unit|patch|GS1|soffit#30",
    "type": "exterior",
    "overridden": false,
-   "hidden": true
+   "grow": [
+    [
+     [
+      179594.989,
+      576235.794
+     ],
+     [
+      179594.989,
+      576235.793
+     ],
+     [
+      179594.9859,
+      576235.7852
+     ],
+     [
+      179594.9859,
+      576235.7862
+     ]
+    ]
+   ]
   },
   {
    "kind": "patch",
@@ -81635,7 +81127,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#30",
+   "key": "unit|patch|GS1|soffit#31",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -81700,7 +81192,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#31",
+   "key": "unit|patch|GS1|soffit#32",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -81783,7 +81275,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#32",
+   "key": "unit|patch|GS1|soffit#33",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -81866,7 +81358,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#33",
+   "key": "unit|patch|GS1|soffit#34",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -81949,7 +81441,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#34",
+   "key": "unit|patch|GS1|soffit#35",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82036,7 +81528,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#35",
+   "key": "unit|patch|GS1|soffit#36",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82105,7 +81597,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#36",
+   "key": "unit|patch|GS1|soffit#37",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82178,7 +81670,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#37",
+   "key": "unit|patch|GS1|soffit#38",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82265,7 +81757,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#38",
+   "key": "unit|patch|GS1|soffit#39",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82334,7 +81826,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#39",
+   "key": "unit|patch|GS1|soffit#40",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82403,7 +81895,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#40",
+   "key": "unit|patch|GS1|soffit#41",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82468,7 +81960,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#41",
+   "key": "unit|patch|GS1|soffit#42",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82551,7 +82043,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#42",
+   "key": "unit|patch|GS1|soffit#43",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82634,7 +82126,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#43",
+   "key": "unit|patch|GS1|soffit#44",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82713,7 +82205,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#44",
+   "key": "unit|patch|GS1|soffit#45",
    "type": "exterior",
    "overridden": false
   },
@@ -82762,7 +82254,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#45",
+   "key": "unit|patch|GS1|soffit#46",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82831,7 +82323,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#46",
+   "key": "unit|patch|GS1|soffit#47",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82896,7 +82388,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#47",
+   "key": "unit|patch|GS1|soffit#48",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -82979,7 +82471,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#48",
+   "key": "unit|patch|GS1|soffit#49",
    "type": "exterior",
    "overridden": false
   },
@@ -83032,7 +82524,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#49",
+   "key": "unit|patch|GS1|soffit#50",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83119,7 +82611,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#50",
+   "key": "unit|patch|GS1|soffit#51",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83184,7 +82676,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#51",
+   "key": "unit|patch|GS1|soffit#52",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83275,7 +82767,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#52",
+   "key": "unit|patch|GS1|soffit#53",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83358,7 +82850,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#53",
+   "key": "unit|patch|GS1|soffit#54",
    "type": "exterior",
    "overridden": false
   },
@@ -83403,7 +82895,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#54",
+   "key": "unit|patch|GS1|soffit#55",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83482,7 +82974,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#55",
+   "key": "unit|patch|GS1|soffit#56",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83551,7 +83043,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#56",
+   "key": "unit|patch|GS1|soffit#57",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83612,7 +83104,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#57",
+   "key": "unit|patch|GS1|soffit#58",
    "type": "exterior",
    "overridden": false
   },
@@ -83653,7 +83145,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#58",
+   "key": "unit|patch|GS1|soffit#59",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83718,7 +83210,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#59",
+   "key": "unit|patch|GS1|soffit#60",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83805,7 +83297,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#60",
+   "key": "unit|patch|GS1|soffit#61",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83866,7 +83358,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#61",
+   "key": "unit|patch|GS1|soffit#62",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -83931,7 +83423,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#62",
+   "key": "unit|patch|GS1|soffit#63",
    "type": "exterior",
    "overridden": false
   },
@@ -83972,7 +83464,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#63",
+   "key": "unit|patch|GS1|soffit#64",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84041,7 +83533,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#64",
+   "key": "unit|patch|GS1|soffit#65",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84114,7 +83606,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#65",
+   "key": "unit|patch|GS1|soffit#66",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84197,7 +83689,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#66",
+   "key": "unit|patch|GS1|soffit#67",
    "type": "exterior",
    "overridden": false
   },
@@ -84250,7 +83742,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#67",
+   "key": "unit|patch|GS1|soffit#68",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84337,7 +83829,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#68",
+   "key": "unit|patch|GS1|soffit#69",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84406,7 +83898,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#69",
+   "key": "unit|patch|GS1|soffit#70",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84467,7 +83959,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#70",
+   "key": "unit|patch|GS1|soffit#71",
    "type": "exterior",
    "overridden": false
   },
@@ -84520,7 +84012,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#71",
+   "key": "unit|patch|GS1|soffit#72",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84603,7 +84095,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#72",
+   "key": "unit|patch|GS1|soffit#73",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84690,7 +84182,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#73",
+   "key": "unit|patch|GS1|soffit#74",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84751,7 +84243,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#74",
+   "key": "unit|patch|GS1|soffit#75",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84820,7 +84312,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#75",
+   "key": "unit|patch|GS1|soffit#76",
    "type": "exterior",
    "overridden": false
   },
@@ -84861,7 +84353,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#76",
+   "key": "unit|patch|GS1|soffit#77",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -84926,7 +84418,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#77",
+   "key": "unit|patch|GS1|soffit#78",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85017,7 +84509,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#78",
+   "key": "unit|patch|GS1|soffit#79",
    "type": "exterior",
    "overridden": false
   },
@@ -85058,7 +84550,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#79",
+   "key": "unit|patch|GS1|soffit#80",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85123,7 +84615,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#80",
+   "key": "unit|patch|GS1|soffit#81",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85202,7 +84694,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#81",
+   "key": "unit|patch|GS1|soffit#82",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85275,7 +84767,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#82",
+   "key": "unit|patch|GS1|soffit#83",
    "type": "exterior",
    "overridden": false
   },
@@ -85328,7 +84820,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#83",
+   "key": "unit|patch|GS1|soffit#84",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85411,7 +84903,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#84",
+   "key": "unit|patch|GS1|soffit#85",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85498,7 +84990,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#85",
+   "key": "unit|patch|GS1|soffit#86",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85567,7 +85059,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#86",
+   "key": "unit|patch|GS1|soffit#87",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85636,7 +85128,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#87",
+   "key": "unit|patch|GS1|soffit#88",
    "type": "exterior",
    "overridden": false
   },
@@ -85681,7 +85173,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#88",
+   "key": "unit|patch|GS1|soffit#89",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85772,7 +85264,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#89",
+   "key": "unit|patch|GS1|soffit#90",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85851,7 +85343,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#90",
+   "key": "unit|patch|GS1|soffit#91",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85912,7 +85404,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#91",
+   "key": "unit|patch|GS1|soffit#92",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -85977,7 +85469,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#92",
+   "key": "unit|patch|GS1|soffit#93",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86060,7 +85552,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#93",
+   "key": "unit|patch|GS1|soffit#94",
    "type": "exterior",
    "overridden": false
   },
@@ -86105,7 +85597,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#94",
+   "key": "unit|patch|GS1|soffit#95",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86184,7 +85676,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#95",
+   "key": "unit|patch|GS1|soffit#96",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86249,7 +85741,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#96",
+   "key": "unit|patch|GS1|soffit#97",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86328,7 +85820,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#97",
+   "key": "unit|patch|GS1|soffit#98",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86389,7 +85881,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#98",
+   "key": "unit|patch|GS1|soffit#99",
    "type": "exterior",
    "overridden": false
   },
@@ -86434,7 +85926,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#99",
+   "key": "unit|patch|GS1|soffit#100",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86521,7 +86013,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#100",
+   "key": "unit|patch|GS1|soffit#101",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86594,7 +86086,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#101",
+   "key": "unit|patch|GS1|soffit#102",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86677,7 +86169,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#102",
+   "key": "unit|patch|GS1|soffit#103",
    "type": "exterior",
    "overridden": false
   },
@@ -86726,7 +86218,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#103",
+   "key": "unit|patch|GS1|soffit#104",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86799,7 +86291,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#104",
+   "key": "unit|patch|GS1|soffit#105",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86886,7 +86378,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#105",
+   "key": "unit|patch|GS1|soffit#106",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -86951,7 +86443,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#106",
+   "key": "unit|patch|GS1|soffit#107",
    "type": "exterior",
    "overridden": false
   },
@@ -87004,7 +86496,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#107",
+   "key": "unit|patch|GS1|soffit#108",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87091,7 +86583,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#108",
+   "key": "unit|patch|GS1|soffit#109",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87160,7 +86652,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#109",
+   "key": "unit|patch|GS1|soffit#110",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87221,7 +86713,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#110",
+   "key": "unit|patch|GS1|soffit#111",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87282,7 +86774,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#111",
+   "key": "unit|patch|GS1|soffit#112",
    "type": "exterior",
    "overridden": false
   },
@@ -87327,7 +86819,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#112",
+   "key": "unit|patch|GS1|soffit#113",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87406,7 +86898,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#113",
+   "key": "unit|patch|GS1|soffit#114",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87475,7 +86967,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#114",
+   "key": "unit|patch|GS1|soffit#115",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87540,7 +87032,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#115",
+   "key": "unit|patch|GS1|soffit#116",
    "type": "exterior",
    "overridden": false
   },
@@ -87581,7 +87073,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#116",
+   "key": "unit|patch|GS1|soffit#117",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87646,7 +87138,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#117",
+   "key": "unit|patch|GS1|soffit#118",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87733,7 +87225,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#118",
+   "key": "unit|patch|GS1|soffit#119",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87806,7 +87298,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#119",
+   "key": "unit|patch|GS1|soffit#120",
    "type": "exterior",
    "overridden": false
   },
@@ -87855,7 +87347,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#120",
+   "key": "unit|patch|GS1|soffit#121",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87924,7 +87416,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#121",
+   "key": "unit|patch|GS1|soffit#122",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -87997,7 +87489,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#122",
+   "key": "unit|patch|GS1|soffit#123",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88088,7 +87580,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#123",
+   "key": "unit|patch|GS1|soffit#124",
    "type": "exterior",
    "overridden": false
   },
@@ -88133,7 +87625,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#124",
+   "key": "unit|patch|GS1|soffit#125",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88220,7 +87712,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#125",
+   "key": "unit|patch|GS1|soffit#126",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88289,7 +87781,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#126",
+   "key": "unit|patch|GS1|soffit#127",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88358,7 +87850,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#127",
+   "key": "unit|patch|GS1|soffit#128",
    "type": "exterior",
    "overridden": false
   },
@@ -88399,7 +87891,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#128",
+   "key": "unit|patch|GS1|soffit#129",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88464,7 +87956,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#129",
+   "key": "unit|patch|GS1|soffit#130",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88543,7 +88035,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#130",
+   "key": "unit|patch|GS1|soffit#131",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88604,7 +88096,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#131",
+   "key": "unit|patch|GS1|soffit#132",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88677,7 +88169,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#132",
+   "key": "unit|patch|GS1|soffit#133",
    "type": "exterior",
    "overridden": false
   },
@@ -88722,7 +88214,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#133",
+   "key": "unit|patch|GS1|soffit#134",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88801,7 +88293,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#134",
+   "key": "unit|patch|GS1|soffit#135",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88862,7 +88354,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#135",
+   "key": "unit|patch|GS1|soffit#136",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -88935,7 +88427,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#136",
+   "key": "unit|patch|GS1|soffit#137",
    "type": "exterior",
    "overridden": false
   },
@@ -88980,7 +88472,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#137",
+   "key": "unit|patch|GS1|soffit#138",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89067,7 +88559,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#138",
+   "key": "unit|patch|GS1|soffit#139",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89140,7 +88632,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#139",
+   "key": "unit|patch|GS1|soffit#140",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89231,7 +88723,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#140",
+   "key": "unit|patch|GS1|soffit#141",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89314,7 +88806,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#141",
+   "key": "unit|patch|GS1|soffit#142",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89397,7 +88889,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#142",
+   "key": "unit|patch|GS1|soffit#143",
    "type": "exterior",
    "overridden": false
   },
@@ -89446,7 +88938,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#143",
+   "key": "unit|patch|GS1|soffit#144",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89519,7 +89011,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#144",
+   "key": "unit|patch|GS1|soffit#145",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89606,7 +89098,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#145",
+   "key": "unit|patch|GS1|soffit#146",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89671,7 +89163,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#146",
+   "key": "unit|patch|GS1|soffit#147",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89750,7 +89242,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#147",
+   "key": "unit|patch|GS1|soffit#148",
    "type": "exterior",
    "overridden": false
   },
@@ -89791,7 +89283,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#148",
+   "key": "unit|patch|GS1|soffit#149",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89852,7 +89344,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#149",
+   "key": "unit|patch|GS1|soffit#150",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89921,7 +89413,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#150",
+   "key": "unit|patch|GS1|soffit#151",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -89982,7 +89474,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#151",
+   "key": "unit|patch|GS1|soffit#152",
    "type": "exterior",
    "overridden": false
   },
@@ -90027,7 +89519,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#152",
+   "key": "unit|patch|GS1|soffit#153",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90106,7 +89598,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#153",
+   "key": "unit|patch|GS1|soffit#154",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90175,7 +89667,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#154",
+   "key": "unit|patch|GS1|soffit#155",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90240,7 +89732,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#155",
+   "key": "unit|patch|GS1|soffit#156",
    "type": "exterior",
    "overridden": false
   },
@@ -90289,7 +89781,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#156",
+   "key": "unit|patch|GS1|soffit#157",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90354,7 +89846,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#157",
+   "key": "unit|patch|GS1|soffit#158",
    "type": "exterior",
    "overridden": false
   },
@@ -90403,7 +89895,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#158",
+   "key": "unit|patch|GS1|soffit#159",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90464,7 +89956,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#159",
+   "key": "unit|patch|GS1|soffit#160",
    "type": "exterior",
    "overridden": false
   },
@@ -90513,7 +90005,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#160",
+   "key": "unit|patch|GS1|soffit#161",
    "type": "exterior",
    "overridden": false
   },
@@ -90558,7 +90050,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#161",
+   "key": "unit|patch|GS1|soffit#162",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90649,7 +90141,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#162",
+   "key": "unit|patch|GS1|soffit#163",
    "type": "exterior",
    "overridden": false
   },
@@ -90694,7 +90186,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#163",
+   "key": "unit|patch|GS1|soffit#164",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90785,7 +90277,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#164",
+   "key": "unit|patch|GS1|soffit#165",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90876,7 +90368,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#165",
+   "key": "unit|patch|GS1|soffit#166",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -90967,7 +90459,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#166",
+   "key": "unit|patch|GS1|soffit#167",
    "type": "exterior",
    "overridden": false
   },
@@ -91020,7 +90512,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#167",
+   "key": "unit|patch|GS1|soffit#168",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91103,7 +90595,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#168",
+   "key": "unit|patch|GS1|soffit#169",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91190,7 +90682,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#169",
+   "key": "unit|patch|GS1|soffit#170",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91251,7 +90743,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#170",
+   "key": "unit|patch|GS1|soffit#171",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91320,7 +90812,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#171",
+   "key": "unit|patch|GS1|soffit#172",
    "type": "exterior",
    "overridden": false
   },
@@ -91365,7 +90857,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#172",
+   "key": "unit|patch|GS1|soffit#173",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91444,7 +90936,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#173",
+   "key": "unit|patch|GS1|soffit#174",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91509,7 +91001,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#174",
+   "key": "unit|patch|GS1|soffit#175",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91600,7 +91092,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#175",
+   "key": "unit|patch|GS1|soffit#176",
    "type": "exterior",
    "overridden": false
   },
@@ -91645,7 +91137,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#176",
+   "key": "unit|patch|GS1|soffit#177",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91728,7 +91220,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#177",
+   "key": "unit|patch|GS1|soffit#178",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91807,7 +91299,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#178",
+   "key": "unit|patch|GS1|soffit#179",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91868,7 +91360,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#179",
+   "key": "unit|patch|GS1|soffit#180",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91929,7 +91421,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#180",
+   "key": "unit|patch|GS1|soffit#181",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -91994,7 +91486,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#181",
+   "key": "unit|patch|GS1|soffit#182",
    "type": "exterior",
    "overridden": false
   },
@@ -92043,7 +91535,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#182",
+   "key": "unit|patch|GS1|soffit#183",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92116,7 +91608,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#183",
+   "key": "unit|patch|GS1|soffit#184",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92199,7 +91691,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#184",
+   "key": "unit|patch|GS1|soffit#185",
    "type": "exterior",
    "overridden": false
   },
@@ -92252,7 +91744,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#185",
+   "key": "unit|patch|GS1|soffit#186",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92335,7 +91827,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#186",
+   "key": "unit|patch|GS1|soffit#187",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92414,7 +91906,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#187",
+   "key": "unit|patch|GS1|soffit#188",
    "type": "exterior",
    "overridden": false
   },
@@ -92455,7 +91947,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#188",
+   "key": "unit|patch|GS1|soffit#189",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92516,7 +92008,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#189",
+   "key": "unit|patch|GS1|soffit#190",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92577,7 +92069,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#190",
+   "key": "unit|patch|GS1|soffit#191",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92642,7 +92134,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#191",
+   "key": "unit|patch|GS1|soffit#192",
    "type": "exterior",
    "overridden": false
   },
@@ -92683,7 +92175,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#192",
+   "key": "unit|patch|GS1|soffit#193",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92744,7 +92236,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#193",
+   "key": "unit|patch|GS1|soffit#194",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92805,7 +92297,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|soffit#194",
+   "key": "unit|patch|GS1|soffit#195",
    "type": "exterior",
    "overridden": false,
    "grow": [
@@ -92860,7 +92352,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#3",
+   "key": "unit|patch|GS1|side#2",
    "type": "none",
    "overridden": false
   },
@@ -92895,7 +92387,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#4",
+   "key": "unit|patch|GS1|side#3",
    "type": "none",
    "overridden": false,
    "ext": [
@@ -92935,7 +92427,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#5",
+   "key": "unit|patch|GS1|side#4",
    "type": "none",
    "overridden": false
   },
@@ -92970,7 +92462,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#6",
+   "key": "unit|patch|GS1|side#5",
    "type": "none",
    "overridden": false,
    "shift": 0.001
@@ -93006,7 +92498,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#7",
+   "key": "unit|patch|GS1|side#6",
    "type": "none",
    "overridden": false
   },
@@ -93041,7 +92533,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#8",
+   "key": "unit|patch|GS1|side#7",
    "type": "none",
    "overridden": false,
    "ext": [
@@ -93088,27 +92580,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS4|soffit#1",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179588.891,
-      576237.608
-     ],
-     [
-      179588.931,
-      576237.592
-     ],
-     [
-      179588.9288,
-      576237.5864
-     ],
-     [
-      179588.8888,
-      576237.6024
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -93149,27 +92621,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS4|soffit#2",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179589.931,
-      576237.188
-     ],
-     [
-      179589.971,
-      576237.172
-     ],
-     [
-      179589.9688,
-      576237.1664
-     ],
-     [
-      179589.9288,
-      576237.1824
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -93214,45 +92666,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS4|soffit#3",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179590.971,
-      576236.768
-     ],
-     [
-      179590.982,
-      576236.764
-     ],
-     [
-      179590.9798,
-      576236.7584
-     ],
-     [
-      179590.9688,
-      576236.7624
-     ]
-    ],
-    [
-     [
-      179590.982,
-      576236.764
-     ],
-     [
-      179591.011,
-      576236.752
-     ],
-     [
-      179591.0088,
-      576236.7464
-     ],
-     [
-      179590.9798,
-      576236.7584
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -93297,45 +92711,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS4|soffit#4",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179592.011,
-      576236.348
-     ],
-     [
-      179592.042,
-      576236.336
-     ],
-     [
-      179592.0398,
-      576236.3304
-     ],
-     [
-      179592.0088,
-      576236.3424
-     ]
-    ],
-    [
-     [
-      179592.042,
-      576236.336
-     ],
-     [
-      179592.051,
-      576236.332
-     ],
-     [
-      179592.0488,
-      576236.3264
-     ],
-     [
-      179592.0398,
-      576236.3304
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -93376,27 +92752,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS4|soffit#5",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.051,
-      576235.929
-     ],
-     [
-      179593.091,
-      576235.912
-     ],
-     [
-      179593.0888,
-      576235.9064
-     ],
-     [
-      179593.0488,
-      576235.9234
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -93437,27 +92793,7 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.31 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS4|soffit#6",
    "type": "exterior",
-   "overridden": false,
-   "grow": [
-    [
-     [
-      179593.151,
-      576235.888
-     ],
-     [
-      179593.191,
-      576235.872
-     ],
-     [
-      179593.1888,
-      576235.8664
-     ],
-     [
-      179593.1488,
-      576235.8824
-     ]
-    ]
-   ]
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -95044,20 +94380,20 @@
    "kind": "filler",
    "vertical": true,
    "a": [
-    179594.121,
-    576236.144
+    179594.1576,
+    576236.1293
    ],
    "b": [
-    179594.0852,
-    576236.1585
+    179594.1393,
+    576236.1366
    ],
    "normal": [
-    -0.3763,
-    -0.9265
+    -0.3737,
+    -0.9275
    ],
-   "z0": -0.42,
-   "z1": -0.4,
-   "length": 0.039,
+   "z0": -1.3,
+   "z1": -0.5,
+   "length": 0.02,
    "area": 0,
    "net": 0,
    "floor": "unit",
@@ -96394,42 +95730,12 @@
    "kind": "filler",
    "vertical": true,
    "a": [
-    179600.2112,
-    576234.5451
-   ],
-   "b": [
-    179600.1927,
-    576234.5526
-   ],
-   "normal": [
-    -0.3743,
-    -0.9273
-   ],
-   "z0": -0.31,
-   "z1": -0.17,
-   "length": 0.02,
-   "area": 0,
-   "net": 0,
-   "floor": "roof",
-   "room": null,
-   "roomType": "outdoor",
-   "type": "exterior",
-   "defaultType": "exterior",
-   "overridden": false,
-   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
-   "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#69"
-  },
-  {
-   "kind": "filler",
-   "vertical": true,
-   "a": [
     179593.153,
     576235.424
    ],
    "b": [
-    179593.3067,
-    576235.8049
+    179593.314,
+    576235.823
    ],
    "normal": [
     -0.9274,
@@ -96437,7 +95743,7 @@
    ],
    "z0": -0.17,
    "z1": -0.15,
-   "length": 0.411,
+   "length": 0.43,
    "area": 0,
    "net": 0,
    "floor": "ground",
@@ -96448,7 +95754,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#70"
+   "key": "ground|fill#69"
   },
   {
    "kind": "filler",
@@ -96478,7 +95784,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#71"
+   "key": "site|fill#70"
   },
   {
    "kind": "filler",
@@ -96508,7 +95814,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#72"
+   "key": "site|fill#71"
   },
   {
    "kind": "filler",
@@ -96538,7 +95844,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#73"
+   "key": "site|fill#72"
   },
   {
    "kind": "filler",
@@ -96568,7 +95874,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#74"
+   "key": "site|fill#73"
   },
   {
    "kind": "filler",
@@ -96598,7 +95904,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#75"
+   "key": "site|fill#74"
   },
   {
    "kind": "filler",
@@ -96628,7 +95934,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#76"
+   "key": "ground|fill#75"
   },
   {
    "kind": "filler",
@@ -96658,7 +95964,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#77"
+   "key": "ground|fill#76"
   },
   {
    "kind": "filler",
@@ -96688,7 +95994,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#78"
+   "key": "ground|fill#77"
   },
   {
    "kind": "filler",
@@ -96718,7 +96024,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#79"
+   "key": "unit|fill#78"
   },
   {
    "kind": "filler",
@@ -96748,7 +96054,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#80"
+   "key": "unit|fill#79"
   },
   {
    "kind": "filler",
@@ -96778,7 +96084,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#81"
+   "key": "unit|fill#80"
   },
   {
    "kind": "filler",
@@ -96808,7 +96114,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#82"
+   "key": "unit|fill#81"
   },
   {
    "kind": "filler",
@@ -96838,7 +96144,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#83"
+   "key": "unit|fill#82"
   },
   {
    "kind": "filler",
@@ -96868,7 +96174,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#84"
+   "key": "ground|fill#83"
   },
   {
    "kind": "filler",
@@ -96898,7 +96204,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#85"
+   "key": "ground|fill#84"
   },
   {
    "kind": "filler",
@@ -96928,7 +96234,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#86"
+   "key": "ground|fill#85"
   },
   {
    "kind": "filler",
@@ -96958,7 +96264,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#87"
+   "key": "ground|fill#86"
   },
   {
    "kind": "filler",
@@ -96988,7 +96294,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#88"
+   "key": "ground|fill#87"
   },
   {
    "kind": "filler",
@@ -97018,7 +96324,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#89"
+   "key": "unit|fill#88"
   },
   {
    "kind": "filler",
@@ -97048,7 +96354,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#90"
+   "key": "ground|fill#89"
   },
   {
    "kind": "filler",
@@ -97078,7 +96384,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#91"
+   "key": "ground|fill#90"
   },
   {
    "kind": "filler",
@@ -97108,7 +96414,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#92"
+   "key": "first|fill#91"
   },
   {
    "kind": "filler",
@@ -97138,7 +96444,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#93"
+   "key": "first|fill#92"
   },
   {
    "kind": "filler",
@@ -97168,7 +96474,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#94"
+   "key": "ground|fill#93"
   },
   {
    "kind": "filler",
@@ -97198,7 +96504,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#95"
+   "key": "unit|fill#94"
   },
   {
    "kind": "filler",
@@ -97228,7 +96534,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#96"
+   "key": "ground|fill#95"
   },
   {
    "kind": "filler",
@@ -97258,7 +96564,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#97"
+   "key": "ground|fill#96"
   },
   {
    "kind": "filler",
@@ -97288,7 +96594,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#98"
+   "key": "unit|fill#97"
   },
   {
    "kind": "filler",
@@ -97318,7 +96624,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#99"
+   "key": "unit|fill#98"
   },
   {
    "kind": "filler",
@@ -97348,7 +96654,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#100"
+   "key": "unit|fill#99"
   },
   {
    "kind": "filler",
@@ -97378,7 +96684,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#101"
+   "key": "ground|fill#100"
   },
   {
    "kind": "filler",
@@ -97408,7 +96714,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#102"
+   "key": "ground|fill#101"
   },
   {
    "kind": "filler",
@@ -97438,7 +96744,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#103"
+   "key": "ground|fill#102"
   },
   {
    "kind": "filler",
@@ -97468,7 +96774,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#104"
+   "key": "ground|fill#103"
   },
   {
    "kind": "filler",
@@ -97498,7 +96804,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#105"
+   "key": "site|fill#104"
   },
   {
    "kind": "filler",
@@ -97528,7 +96834,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#106"
+   "key": "unit|fill#105"
   },
   {
    "kind": "filler",
@@ -97558,7 +96864,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#107"
+   "key": "unit|fill#106"
   },
   {
    "kind": "filler",
@@ -97588,7 +96894,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#108"
+   "key": "unit|fill#107"
   },
   {
    "kind": "filler",
@@ -97618,7 +96924,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#109"
+   "key": "unit|fill#108"
   },
   {
    "kind": "filler",
@@ -97648,7 +96954,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#110"
+   "key": "first|fill#109"
   },
   {
    "kind": "filler",
@@ -97678,7 +96984,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#111"
+   "key": "ground|fill#110"
   },
   {
    "kind": "filler",
@@ -97708,7 +97014,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#112"
+   "key": "ground|fill#111"
   },
   {
    "kind": "filler",
@@ -97738,7 +97044,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#113"
+   "key": "first|fill#112"
   },
   {
    "kind": "filler",
@@ -97768,7 +97074,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#114"
+   "key": "ground|fill#113"
   },
   {
    "kind": "filler",
@@ -97798,7 +97104,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#115"
+   "key": "first|fill#114"
   },
   {
    "kind": "filler",
@@ -97828,7 +97134,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#116"
+   "key": "ground|fill#115"
   },
   {
    "kind": "filler",
@@ -97858,7 +97164,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#117"
+   "key": "first|fill#116"
   },
   {
    "kind": "filler",
@@ -97888,7 +97194,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#118"
+   "key": "ground|fill#117"
   },
   {
    "kind": "filler",
@@ -97918,7 +97224,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#119"
+   "key": "ground|fill#118"
   },
   {
    "kind": "filler",
@@ -97948,7 +97254,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#120"
+   "key": "first|fill#119"
   },
   {
    "kind": "filler",
@@ -97978,7 +97284,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#121"
+   "key": "roof|fill#120"
   }
  ],
  "waterproofing": [
@@ -99474,11 +98780,11 @@
  ],
  "totals": {
   "unit|exterior": {
-   "net": 77.227,
+   "net": 77.432,
    "scaffold": 0.0
   },
   "unit|interior": {
-   "net": 244.241,
+   "net": 244.219,
    "scaffold": 6.611
   },
   "unit|membrane": {
@@ -99486,15 +98792,15 @@
    "scaffold": 0.0
   },
   "ground|interior": {
-   "net": 544.884,
-   "scaffold": 88.144
+   "net": 544.528,
+   "scaffold": 86.118
   },
   "ground|wet": {
    "net": 121.187,
    "scaffold": 0.0
   },
   "ground|exterior": {
-   "net": 233.714,
+   "net": 233.52,
    "scaffold": 44.027
   },
   "first|interior": {

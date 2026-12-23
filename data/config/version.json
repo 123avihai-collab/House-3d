@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 38,
+ "model": 39,
  "date": "23.12.2026",
- "time": "12:02",
- "note": "יסודות החומה ההיקפית עברו ל\"שלד\", ליד קורות הקרקע, בנפרד מהחומה",
+ "time": "12:14",
+ "note": "עמוד C10: הוחזרה הרצפה שמתחתיו לפי K-21. קורה B-21 מוצגת ברוחב המלא",
  "history": [
+  {
+   "model": 39,
+   "date": "23.12.2026",
+   "time": "12:14",
+   "note": "עמוד C10: הוחזרה הרצפה שמתחתיו לפי K-21. קורה B-21 מוצגת ברוחב המלא"
+  },
   {
    "model": 38,
    "date": "23.12.2026",

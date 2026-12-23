@@ -319,8 +319,7 @@
      "from": 0.0,
      "to": 1.21,
      "by": [
-      "BW2",
-      "C10 K-21"
+      "BW2"
      ]
     },
     {
@@ -353,20 +352,11 @@
       "BW1",
       "BW1 (המשך)"
      ]
-    },
-    {
-     "from": 6.95,
-     "to": 6.98,
-     "by": [
-      "C10 K-21"
-     ]
     }
    ],
-   "spans_m": [
-    0.74
-   ],
+   "spans_m": [],
    "freeStart_m": 0.0,
-   "freeEnd_m": 0.0,
+   "freeEnd_m": 0.77,
    "meets": []
   },
   {
@@ -2521,12 +2511,12 @@
    "id": "C10",
    "floor": "K-21",
    "tag": null,
-   "bottom": -0.4,
+   "bottom": -0.15,
    "area_m2": 0.16,
    "onWall_pct": 25,
    "onBeam_pct": 0,
-   "onSlabOnly_pct": 0,
-   "onNothing_pct": 75,
+   "onSlabOnly_pct": 75,
+   "onNothing_pct": 0,
    "farthestFromSupport_m": 0.58,
    "on": {
     "strong": [
@@ -2534,6 +2524,9 @@
     ],
     "beam": [
      "B-46"
+    ],
+    "slab": [
+     "GS1"
     ]
    }
   },
@@ -4177,10 +4170,10 @@
    "length_m": 2.16,
    "maxSpan_m": 0.57,
    "maxFree_m": 0,
-   "tributary_m2": 0.45,
+   "tributary_m2": 0.65,
    "carries": [],
-   "qu_t_m": 0.77,
-   "M_static_tm": 0.03,
+   "qu_t_m": 0.93,
+   "M_static_tm": 0.04,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
     5.39,
@@ -4194,22 +4187,22 @@
    "sheet": "K-21",
    "size": "20/60",
    "length_m": 6.98,
-   "maxSpan_m": 0.74,
-   "maxFree_m": 0,
-   "tributary_m2": 8.85,
+   "maxSpan_m": 0,
+   "maxFree_m": 0.77,
+   "tributary_m2": 9.25,
    "carries": [
     "C9",
     "C7"
    ],
-   "qu_t_m": 2.96,
-   "M_static_tm": 0.2,
-   "M_free_tm": 0.0,
+   "qu_t_m": 3.06,
+   "M_static_tm": 0.0,
+   "M_free_tm": 0.91,
    "Mr_bottom_top_tm": [
     5.39,
     5.39
    ],
-   "useSpan_pct": 2,
-   "useFree_pct": 0
+   "useSpan_pct": 0,
+   "useFree_pct": 17
   },
   {
    "id": "B-43",
@@ -5255,7 +5248,7 @@
     179601.97,
     576240.03
    ],
-   "area_m2": 169.79
+   "area_m2": 170.39
   },
   {
    "slab": "GS2",

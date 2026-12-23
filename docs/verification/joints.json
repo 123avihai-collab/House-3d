@@ -34,12 +34,8 @@
    1.2
   ],
   "on-beam": [
-   6,
-   0.151
-  ],
-  "node": [
-   15,
-   0.729
+   7,
+   0.165
   ],
   "corner": [
    3,
@@ -48,6 +44,10 @@
   "niche": [
    3,
    0.1
+  ],
+  "node": [
+   11,
+   0.523
   ],
   "slab": [
    1,
@@ -949,10 +949,10 @@
   {
    "a": "found:B-46",
    "b": "ground:C10",
-   "owner": "ground:C10",
-   "rule": "node",
-   "volume_m3": 0.024,
-   "height_m": 0.6
+   "owner": "found:B-46",
+   "rule": "on-beam",
+   "volume_m3": 0.014,
+   "height_m": 0.35
   },
   {
    "a": "found:B-45",
@@ -1400,30 +1400,6 @@
    "owner": "ground:C2",
    "rule": "node",
    "volume_m3": 0.0539,
-   "height_m": 0.7
-  },
-  {
-   "a": "ground:C10",
-   "b": "ground:B-22",
-   "owner": "ground:C10",
-   "rule": "node",
-   "volume_m3": 0.0419,
-   "height_m": 0.7
-  },
-  {
-   "a": "ground:C10",
-   "b": "ground:B-18",
-   "owner": "ground:C10",
-   "rule": "node",
-   "volume_m3": 0.0277,
-   "height_m": 0.7
-  },
-  {
-   "a": "ground:C10",
-   "b": "ground:B-21",
-   "owner": "ground:C10",
-   "rule": "node",
-   "volume_m3": 0.1118,
    "height_m": 0.7
   },
   {

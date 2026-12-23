@@ -30,6 +30,7 @@ J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 P = lambda r, h=None: Polygon(r, h or []).buffer(0)
 MIN_H, MIN_A = 0.01, 0.0005     # shared height / area below this = drawing tolerance
 SLIVER = 0.012                  # strips up to 2 x this left beside a cut are dropped (drawing tolerance)
+ALONG = 0.5                      # share of a beam's area over one column: more than this = the beam runs along the column
 polys = lambda g: [q for q in (g.geoms if hasattr(g, 'geoms') else [g]) if isinstance(q, Polygon) and q.area > 0.002]
 
 
@@ -93,6 +94,8 @@ def column_tops(E, fl):
         C = F.get('ceiling') or {}
         for c in F['columns']:
             e, top = by[f"{f}:{c['id']}"], c['topRel']; ce = Point(sum(p[0] for p in c['footprintITM']) / len(c['footprintITM']), sum(p[1] for p in c['footprintITM']) / len(c['footprintITM']))
+            # a beam that lies along the column (wider than it, over most of its own length) is cast on top of it as a whole beam: B-21 on C10 (K-31, K-32)
+            if any(b.get('axisITM') and abs(b['bottomRel'] - c['topRel']) < 0.01 and e.g.intersection(rect(b)).area > ALONG * rect(b).area for b in C.get('beams', [])): continue
             for b in C.get('beams', []):
                 if not b.get('axisITM') or b['bottomRel'] > c['topRel'] + 0.01 or b['topRel'] < c['topRel'] - 0.01 or e.g.intersection(rect(b)).area < 0.001: continue
                 s = next((s for s in C.get('slab', []) if P(s['footprintITM'], s.get('holesITM')).contains(ce)), None)

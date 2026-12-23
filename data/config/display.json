@@ -149,7 +149,7 @@
    "uniformTint": "#8f979e",
    "legend": [["כלונסאות", "#5fa57a"], 
     ["בטון רזה (בלי זיון)", "#d6ad3c"],
-    ["ארגזי פוליביד", "#dcbf55"],
+    ["ארגזי פוליביד", "#9a86c4"],
      [
      "רצפות ותקרות",
      "#b4babf"
@@ -407,7 +407,9 @@
      "roofCeilingBeams"
     ]
    },
-   {
+   {"id": "lean", "label": "בטון רזה", "color": "#d6ad3c", "layers": ["leanConcrete"]},
+    {"id": "former", "label": "פוליביד", "color": "#9a86c4", "layers": ["underSlabFormers"]},
+    {
     "id": "block",
     "label": "בלוק",
     "color": "#d32f2f",

@@ -7,7 +7,7 @@ export function buildPiles(ctx) {
   const { data, coords, registry, scene, materials, display } = ctx;
   const P = display.piles;
   const mat = materials.get('concretePile');
-  const over = materials.get('concrete').clone(); materials.paint(over, display.framing.ownerChangeColor);   // OC-6 (data/changes): load over the allowed – red, query to the engineer
+  // load over the allowed (OC-6): red with the one switch of the red marks – js/tools/proposals.js, owner-changes.json marks
   // "x-ray" copy drawn on top of the soil, so piles hidden under the ground stay visible
   const ghost = new THREE.MeshBasicMaterial({ color: P.ghostColor, transparent: true, opacity: P.ghostOpacity, depthTest: false, depthWrite: false });
   // nothing bears on the head (tools/check_pile_bearing.py → data/structure/pile-bearing.json) – red, query to the engineer
@@ -21,7 +21,7 @@ export function buildPiles(ctx) {
     // world-metre UVs: u around circumference, v along length
     const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2 * Math.PI * r, uv.getY(i) * len);
     const bg = bearing[p.id], gap = bg?.status === 'gap';
-    const m = new THREE.Mesh(geo, gap ? gapMat : p.overAllowed ? over : mat);
+    const m = new THREE.Mesh(geo, gap ? gapMat : mat);
     m.position.copy(coords.toLocal(p.E, p.N, (headAbs + tipAbs) / 2));
     m.castShadow = true; m.receiveShadow = true;
     const g = new THREE.Group(); g.add(m);
@@ -31,8 +31,8 @@ export function buildPiles(ctx) {
     const step = p.zone === 'basement' ? 'pilesBasement' : 'pilesOutside';   // outside the pit: drilled from existing ground, before the excavation
     registry.add(gg, { floor: p.zone === 'basement' ? 'unit' : 'ground', system: 'structure', stage: 'piles', step, stepTo: step, layer: 'piles' }, { name: `כלונס ${p.id} (שיקוף)`, kind: 'ghost', pickable: false });
     const div = document.createElement('div');
-    div.className = 'lbl pile' + (p.overAllowed || gap ? ' over' : '');
-    div.textContent = gap ? `${p.id} · לא נתמך` : p.overAllowed ? `${p.id} · OC-6` : p.id;
+    div.className = 'lbl pile' + (gap ? ' over' : '');
+    div.textContent = gap ? `${p.id} · לא נתמך` : p.id;
     const l = new CSS2DObject(div); l.position.copy(coords.toLocal(p.E, p.N, headAbs + P.labelLift_m)); g.add(l);
     const x = p.xlsxCheck;
     const util = x ? (p.designLoad_t / x.allowed * 100) : null;

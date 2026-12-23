@@ -296,7 +296,22 @@
      "locationRel": -3.0,
      "showStep": "pilesBasement"
     }
-   ]
+   ],
+   "marks": [
+    {
+     "layer": "piles",
+     "id": "7"
+    },
+    {
+     "layer": "piles",
+     "id": "8"
+    },
+    {
+     "layer": "piles",
+     "id": "16"
+    }
+   ],
+   "markLabel": "עומס מעל המותר"
   },
   {
    "id": "OC-7",
@@ -462,9 +477,6 @@
    ],
    "status": "query",
    "source": "K-21 תווית B-46; K-22 (שרטוט הקורה); הערת אביחי ק38",
-   "highlight": [
-    "B-46"
-   ],
    "locationITM": [
     179594.963,
     576235.912
@@ -475,7 +487,13 @@
     3,
     3,
     4
-   ]
+   ],
+   "marks": [
+    {
+     "id": "B-46"
+    }
+   ],
+   "markLabel": "לבדיקה"
   },
   {
    "id": "OC-12",
@@ -605,9 +623,12 @@
    ],
    "locationRel": 8.0,
    "showStep": "roofBeams",
-   "highlight": [
-    "B-7"
-   ]
+   "marks": [
+    {
+     "id": "B-7"
+    }
+   ],
+   "markLabel": "לבדיקה"
   },
   {
    "id": "OC-16",
@@ -635,7 +656,14 @@
     576230.5
    ],
    "locationRel": -0.47,
-   "showStep": "tiling"
+   "showStep": "outdoorSlabs",
+   "marks": [
+    {
+     "layer": "groundOutdoorSlabs",
+     "id": "GS3"
+    }
+   ],
+   "markLabel": "שיפוע 2%, לקונסטרוקטור"
   },
   {
    "id": "OC-17",
@@ -763,7 +791,18 @@
     -2.2,
     2.6,
     3.4
-   ]
+   ],
+   "marks": [
+    {
+     "layer": "perimeterFootings",
+     "id": "PF1"
+    },
+    {
+     "layer": "piles",
+     "id": "115"
+    }
+   ],
+   "markLabel": "להנמיך, לקונסטרוקטור"
   }
  ],
  "_proposals": "שכבת הצעות (הנחיית צ'אט 11.11.2026, docs/chat-prompts/2026-11-11-שכבת-הצעות-לשינוי.md): מצב תוכנית (ברירת מחדל) – המודל לפי התוכניות, בלי שום סימון אדום; מצב הצעות – השינויים הממתינים מוצגים באדום. proposalStatus: pending (ממתין לאדריכל) / approved (אושר – נכנס לתוכנית הבסיס, בלי אדום, בשני המצבים) / rejected (נדחה – לא מוצג). proposalVariant: הגרסה שהיא ההצעה (ברירת מחדל changed; OC-12 / OC-13 – original: האלמנטים האדומים עצמם הם ההצעה, ובמצב תוכנית הם לא מוצגים). שינוי סטטוס במודל נשמר במסד הארטיפקט (collection proposals) – קלוד מסנכרן לכאן. kind query – לבירור, לא בשכבה."

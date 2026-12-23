@@ -452,7 +452,7 @@
   {
    "a": "pile:7",
    "b": "found:B-53",
-   "owner": "pile:7",
+   "owner": "found:B-53",
    "rule": "pile",
    "volume_m3": 0.0104,
    "height_m": 0.27
@@ -460,7 +460,7 @@
   {
    "a": "pile:7",
    "b": "found:B-55",
-   "owner": "pile:7",
+   "owner": "found:B-55",
    "rule": "pile",
    "volume_m3": 0.0106,
    "height_m": 0.25
@@ -516,7 +516,7 @@
   {
    "a": "pile:8",
    "b": "found:B-53",
-   "owner": "pile:8",
+   "owner": "found:B-53",
    "rule": "pile",
    "volume_m3": 0.012,
    "height_m": 0.07
@@ -700,7 +700,7 @@
   {
    "a": "pile:108",
    "b": "found:B-52",
-   "owner": "pile:108",
+   "owner": "found:B-52",
    "rule": "pile",
    "volume_m3": 0.0251,
    "height_m": 0.27
@@ -756,7 +756,7 @@
   {
    "a": "pile:111",
    "b": "found:B-51",
-   "owner": "pile:111",
+   "owner": "found:B-51",
    "rule": "pile",
    "volume_m3": 0.0347,
    "height_m": 0.27
@@ -796,7 +796,7 @@
   {
    "a": "pile:114",
    "b": "per:PF5",
-   "owner": "pile:114",
+   "owner": "per:PF5",
    "rule": "pile",
    "volume_m3": 0.0388,
    "height_m": 0.2
@@ -1012,7 +1012,7 @@
   {
    "a": "found:B-51",
    "b": "per:PF7",
-   "owner": "per:PF7",
+   "owner": "found:B-51",
    "rule": "yard",
    "volume_m3": 0.0514,
    "height_m": 0.2
@@ -1020,7 +1020,7 @@
   {
    "a": "found:B-51",
    "b": "per:PW9",
-   "owner": "per:PW9",
+   "owner": "found:B-51",
    "rule": "yard",
    "volume_m3": 0.0014,
    "height_m": 0.13
@@ -1044,7 +1044,7 @@
   {
    "a": "found:B-38",
    "b": "per:PF2",
-   "owner": "per:PF2",
+   "owner": "found:B-38",
    "rule": "yard",
    "volume_m3": 0.0222,
    "height_m": 0.15
@@ -1068,7 +1068,7 @@
   {
    "a": "found:B-41",
    "b": "per:PF1",
-   "owner": "per:PF1",
+   "owner": "found:B-41",
    "rule": "yard",
    "volume_m3": 0.0301,
    "height_m": 0.2
@@ -1076,7 +1076,7 @@
   {
    "a": "found:B-52",
    "b": "per:PF4",
-   "owner": "per:PF4",
+   "owner": "found:B-52",
    "rule": "yard",
    "volume_m3": 0.029,
    "height_m": 0.2
@@ -1084,7 +1084,7 @@
   {
    "a": "found:B-56",
    "b": "per:PF5",
-   "owner": "per:PF5",
+   "owner": "found:B-56",
    "rule": "yard",
    "volume_m3": 0.0373,
    "height_m": 0.19
@@ -1092,7 +1092,7 @@
   {
    "a": "found:B-56",
    "b": "per:PW7",
-   "owner": "per:PW7",
+   "owner": "found:B-56",
    "rule": "yard",
    "volume_m3": 0.026,
    "height_m": 0.56
@@ -1116,7 +1116,7 @@
   {
    "a": "found:B-59",
    "b": "per:PF5",
-   "owner": "per:PF5",
+   "owner": "found:B-59",
    "rule": "yard",
    "volume_m3": 0.0376,
    "height_m": 0.2

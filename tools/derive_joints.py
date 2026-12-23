@@ -3,12 +3,13 @@
 
 The sheets give every beam / wall / column its full size, so where two of them meet the same space belongs to both. This gives
 each shared space to ONE element, by the order of construction, and the other element stops at its face:
-  - a pile is cast first: the footing, beam, cap and void former stop at it
+  - a pile ends at the underside of the beam / footing it carries, only its bars go in (K-400, pile head detail); void formers stop at it
   - a wall / column stops at the underside of the beam it carries; a wall / column on top of a beam starts at the beam's top
   - beam-column node under a ceiling: the column runs through up to the slab, the beam stops at the column's faces
   - two beams: the one that runs on past the other is the main beam, the secondary one stops at its side face; at a corner where
     both end (one cast) the deeper / wider / longer one takes the corner
-  - a perimeter footing / wall is cast before the outdoor beams and slabs that reach it, and after the house beams
+  - a beam that reaches a perimeter footing / wall stays whole, the footing joins its sides and the wall stands on it (one pour)
+  - a perimeter footing / wall is cast before the outdoor slabs that reach it, and after the house slabs
   - the ממ"ד window niches are hollow in the walls; the utilities pillar stands on the footings and pile under it
   - stairs, block walls, lintels and shutter boxes stop at the concrete (tools/joint_fit.py)
   - lean concrete and void formers fill only what is left under the slabs and beams
@@ -30,6 +31,7 @@ J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 P = lambda r, h=None: Polygon(r, h or []).buffer(0)
 MIN_H, MIN_A = 0.01, 0.0005     # shared height / area below this = drawing tolerance
 SLIVER = 0.012                  # strips up to 2 x this left beside a cut are dropped (drawing tolerance)
+BEARS = 0.25                     # share of a pile's head under a beam: more than this = the pile carries it
 ALONG = 0.5                      # share of a beam's area over one column: more than this = the beam runs along the column
 polys = lambda g: [q for q in (g.geoms if hasattr(g, 'geoms') else [g]) if isinstance(q, Polygon) and q.area > 0.002]
 
@@ -121,6 +123,7 @@ def owner(a, b):
     k = {a.kind, b.kind}; pick = lambda kind: a if a.kind == kind else b; first = a if a.order < b.order else b
     if 'lean' in k: return (first if a.kind == b.kind else b if a.kind == 'lean' else a), 'lean'
     if 'niche' in k: return pick('niche'), 'niche'
+    if 'pile' in k and k & {'beam', 'footing'}: return (a if b.kind == 'pile' else b), 'pile'   # K-400 pile head detail: only the bars go up into the beam
     if 'pile' in k: return pick('pile'), 'pile'
     if k == {'cap', 'beam'}: return pick('beam'), 'cap'
     if a.kind == b.kind and a.kind in ('beam', 'cbeam'):
@@ -130,7 +133,8 @@ def owner(a, b):
         L = lambda e: LineString(e.axis).length
         return max((a, b), key=lambda e: (e.depth, e.width, round(L(e), 3), -e.order)), 'beam-cross' if pa else 'beam-corner'
     if 'pillar' in k: return (a if b.kind == 'pillar' else b) if k & {'footing', 'pwall'} else pick('pillar'), 'pillar'
-    if k & {'footing', 'pwall'} and k & {'beam', 'slab'}:
+    if k & {'footing', 'pwall'} and 'beam' in k: return pick('beam'), 'yard'   # cast in one pour: the deeper beam is whole, the footing joins its sides (Avihai 23.12.2026: a beam never wraps a footing)
+    if k & {'footing', 'pwall'} and 'slab' in k:
         y = a if a.kind in ('footing', 'pwall') else b; o = b if y is a else a
         return (y if HOUSE[y.step] < HOUSE[o.step] else o), 'yard'
     if k in ({'beam', 'column'}, {'cbeam', 'column'}):
@@ -251,6 +255,8 @@ def main():
                 if lv and lv[-1][0].symmetric_difference(g).area < 0.0005: lv[-1][2] = z1
                 else: lv.append([g, z0, z1])
             if e.kind == 'lean': lv = [[unary_union([q for q in polys(g) if q.area > CRUMB and not q.buffer(-CRUMB_W / 2).is_empty]), z0, z1] for g, z0, z1 in lv]   # no crumbs of lean concrete / void former between two beams
+            if e.kind == 'pile':   # trimmed as a whole under the beam it carries; a beam that only grazes it cuts its side (pile 7)
+                stop = min([c.b for c in near if c.g.intersection(e.g).area > BEARS * e.g.area], default=t); lv = [x for x in lv if x[1] < stop - 1e-6]
             left[key] += [tuple(x) for x in lv if not x[0].is_empty]
             G = [(g.buffer(grow, join_style=2) if grow else g, z0 - (grow if z0 == b else 0), z1 + (grow if z1 == t else 0)) for g, z0, z1 in lv]
             for k, (g, z0, z1) in enumerate(G):

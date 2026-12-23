@@ -81,6 +81,10 @@ def load():
     add('per:PIL1', 'pillar', [(P(r, (pl.get('wallHolesITM') or [])[i]), pl['bottomRel'], pl['topRel']) for i, r in enumerate(pl['wallsITM'])], step='yard')
     W = J('data/architecture/mamad.json')['window']
     for i, n in enumerate(W['niches']): add(f'niche:{i}', 'niche', [(joint_fit.quad(W['originITM'], W['uITM'], W['vITM'], *n['u'], *n['v']), *n['zRel'])])
+    B, H0 = J('data/structure/pool.json'), J('data/site/origin.json')['H0']   # pool and machine room floors, as js/geometry/foundations.js draws them: only for the piles under them
+    B, T = B['pool'], B['tank']
+    add('pool:floor', 'pool', [(P(B['outerITM']), min(B['slabUndersideWest'], B['slabUndersideEast']) - H0, B['floorFinish'] - H0)])
+    add('pool:tank', 'pool', [(P(T['outerITM']), T['slabUnderside'] - H0, T['floorFinish'] - H0)])
     U = fl['ground']['underSlab']; tot = sum(x['thickness_m'] for x in U['buildUp'])
     for i, p in enumerate(U['pieces']):
         z = p['topRel'] - tot
@@ -123,7 +127,7 @@ def owner(a, b):
     k = {a.kind, b.kind}; pick = lambda kind: a if a.kind == kind else b; first = a if a.order < b.order else b
     if 'lean' in k: return (first if a.kind == b.kind else b if a.kind == 'lean' else a), 'lean'
     if 'niche' in k: return pick('niche'), 'niche'
-    if 'pile' in k and k & {'beam', 'footing'}: return (a if b.kind == 'pile' else b), 'pile'   # K-400 pile head detail: only the bars go up into the beam
+    if 'pile' in k and k & {'beam', 'footing', 'pool'}: return (a if b.kind == 'pile' else b), 'pile'   # K-400 pile head detail: only the bars go up into the beam
     if 'pile' in k: return pick('pile'), 'pile'
     if k == {'cap', 'beam'}: return pick('beam'), 'cap'
     if a.kind == b.kind and a.kind in ('beam', 'cbeam'):
@@ -231,6 +235,7 @@ def main():
     for i, a in enumerate(E):
         for b in E[i + 1:]:
             if a.key == b.key or a.variant and b.variant or a.t <= b.b or b.t <= a.b or not a.g.intersects(b.g): continue
+            if 'pool' in (a.kind, b.kind) and 'pile' not in (a.kind, b.kind): continue
             if (a.variant or b.variant) and {a.kind, b.kind} == {'wall'}: continue
             v = sum(x[0].intersection(y[0]).area * (min(x[2], y[2]) - max(x[1], y[1])) for x in a.parts for y in b.parts if min(x[2], y[2]) - max(x[1], y[1]) > MIN_H and x[0].intersection(y[0]).area > MIN_A)
             if v < 0.001: continue
@@ -299,7 +304,7 @@ def main():
     ask = [dict(kind='pile-head', pile=p['a'], element=p['b'], height_m=p['height_m']) for p in pairs if p['rule'] == 'pile' and p['height_m'] > 0.1 and by[p['b']].kind != 'lean'] \
         + [dict(kind='footing', a=p['a'], b=p['b'], height_m=p['height_m'], volume_m3=p['volume_m3']) for p in pairs if p['rule'] == 'yard' and 'per:PF' in p['a'] + p['b']] \
         + [dict(kind='wall-beam', a=p['a'], b=p['b'], height_m=p['height_m']) for p in pairs if p['rule'] == 'under-beam' and 'basement:BW' in p['a'] + p['b'] and '·' not in p['a'] + p['b'] and by[p['a'] if p['a'].startswith('found') else p['b']].step != 'basement']
-    fitted, done, clash, more, checked = joint_fit.fit(J, P, [(e.key, e.kind, left.get(e.key) or e.parts) for e in E if e.kind not in ('lean', 'niche') and not e.variant])
+    fitted, done, clash, more, checked = joint_fit.fit(J, P, [(e.key, e.kind, left.get(e.key) or e.parts) for e in E if e.kind not in ('lean', 'niche', 'pool') and not e.variant])
     rest += more; print('stairs / mamad / blocks: pairs', checked, 'fitted', len(done), 'clashes in the drawings', [(c['a'], c['b']) for c in clash])
     n = {}
     for p in pairs: n.setdefault(p['rule'], [0, 0.0]); n[p['rule']][0] += 1; n[p['rule']][1] = round(n[p['rule']][1] + p['volume_m3'], 3)

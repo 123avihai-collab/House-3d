@@ -6,8 +6,8 @@
    4.514
   ],
   "pile": [
-   7,
-   0.147
+   12,
+   0.346
   ],
   "beam-cross": [
    1,
@@ -71,6 +71,36 @@
    "pile": "pile:7",
    "element": "found:B-55",
    "height_m": 0.25
+  },
+  {
+   "kind": "pile-head",
+   "pile": "pile:28",
+   "element": "pool:floor",
+   "height_m": 0.47
+  },
+  {
+   "kind": "pile-head",
+   "pile": "pile:29",
+   "element": "pool:floor",
+   "height_m": 0.17
+  },
+  {
+   "kind": "pile-head",
+   "pile": "pile:30",
+   "element": "pool:floor",
+   "height_m": 0.47
+  },
+  {
+   "kind": "pile-head",
+   "pile": "pile:31",
+   "element": "pool:floor",
+   "height_m": 0.17
+  },
+  {
+   "kind": "pile-head",
+   "pile": "pile:32",
+   "element": "pool:tank",
+   "height_m": 0.12
   },
   {
    "kind": "pile-head",
@@ -680,6 +710,46 @@
    "rule": "lean",
    "volume_m3": 0.0244,
    "height_m": 0.25
+  },
+  {
+   "a": "pile:28",
+   "b": "pool:floor",
+   "owner": "pool:floor",
+   "rule": "pile",
+   "volume_m3": 0.0682,
+   "height_m": 0.47
+  },
+  {
+   "a": "pile:29",
+   "b": "pool:floor",
+   "owner": "pool:floor",
+   "rule": "pile",
+   "volume_m3": 0.0247,
+   "height_m": 0.17
+  },
+  {
+   "a": "pile:30",
+   "b": "pool:floor",
+   "owner": "pool:floor",
+   "rule": "pile",
+   "volume_m3": 0.0681,
+   "height_m": 0.47
+  },
+  {
+   "a": "pile:31",
+   "b": "pool:floor",
+   "owner": "pool:floor",
+   "rule": "pile",
+   "volume_m3": 0.0246,
+   "height_m": 0.17
+  },
+  {
+   "a": "pile:32",
+   "b": "pool:tank",
+   "owner": "pool:tank",
+   "rule": "pile",
+   "volume_m3": 0.0127,
+   "height_m": 0.12
   },
   {
    "a": "pile:107",

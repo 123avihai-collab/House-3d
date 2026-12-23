@@ -51,7 +51,7 @@ export function buildPiles(ctx) {
         ['קוטר', `${Math.round(p.diameter_m * 100)} ס"מ`],
         ['אורך L', `${p.length_m} מ'`],
         ['מפלס ראש (K-400)', coords.fmtH(headAbs)],
-        ...(cut.length ? [['סיתות עד תחתית הקורה / היסוד – לאישור הקונסטרוקטור', coords.fmtH(shownTop)]] : []),
+        ...(cut.length ? [['סיתות עד תחתית הבטון שמעל – לאישור הקונסטרוקטור', coords.fmtH(shownTop)]] : []),
         ['מפלס תחתית (ראש − L)', coords.fmtH(tipAbs)],
         ['מיקום (ITM)', coords.fmtEN(p.E, p.N)],
         ['עומס תכנוני', `${p.designLoad_t} טון`],

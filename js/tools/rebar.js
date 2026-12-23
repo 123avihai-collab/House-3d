@@ -40,6 +40,10 @@ export class RebarTool {
 
   // ---- reinforcement of one registry item -> rows for the info card
   info(item) {
+    if (item.meta.parts) {   // walls cast as one body: what the sheets give for its parts
+      const rs = item.meta.parts.flatMap(id => this.info({ tags: item.tags, meta: { ...item.meta, id, parts: null } }) || []);
+      return rs.length ? [...new Map(rs.map(r => [r.join('|'), r])).values()] : null;
+    }
     const t = item.tags, m = item.meta, R = this.R;
     const rows = [];
     const sec = (s) => {

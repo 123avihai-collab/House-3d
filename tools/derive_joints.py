@@ -151,6 +151,71 @@ def band(parts, z0, z1, by):
     return r.buffer(-SLIVER, join_style=2).buffer(SLIVER, join_style=2).intersection(g), True
 
 
+def tidy(g):
+    """close the hatch seams, drop corner patches of the extraction (not steps in the wall)"""
+    g = g.buffer(SEAM, join_style=2).buffer(-SEAM - NUB, join_style=2).buffer(NUB, join_style=2); out = []
+    for q in polys(g):
+        def ring(c):   # drop the vertices whose triangle with the neighbours is a few cm2 (Visvalingam)
+            p = list(c.coords)[:-1]
+            while len(p) > 4:
+                a, k = min((Polygon([p[i - 1], p[i], p[(i + 1) % len(p)]]).area, i) for i in range(len(p)))
+                if a > 0.001: break
+                p.pop(k)
+            return p
+        out.append(Polygon(ring(q.exterior), [ring(h) for h in q.interiors if Polygon(h).area > 0.01]).buffer(0))
+    return unary_union(out)
+
+
+def one_body(parts):
+    """one outline for concrete cast together: no seam between the parts – only real corners, openings and steps. The faces come
+    from the outline of the whole body, so the levels lie on the same lines"""
+    zs = []
+    for z in sorted(z for p in parts for z in p[1:]):
+        if not zs or z - zs[-1] > MIN_H: zs.append(z)
+    raw = [(unary_union([p[0] for p in parts if p[1] < z1 - MIN_H and p[2] > z0 + MIN_H]), z0, z1) for z0, z1 in zip(zs, zs[1:])]
+    U = tidy(unary_union([r[0] for r in raw])); lv = []
+    for r, z0, z1 in raw:
+        void = unary_union([q for q in polys(U.difference(r.buffer(SEAM, join_style=2)).buffer(-NUB, join_style=2).buffer(NUB + SEAM, join_style=2))])
+        g = U.difference(void) if not void.is_empty else U
+        if g.is_empty: continue
+        if lv and lv[-1][0].symmetric_difference(g).area < 0.002: lv[-1][2] = z1
+        else: lv.append([g, z0, z1])
+    r4 = lambda c: [[round(x, 4), round(y, 4)] for x, y in c][:-1]
+    pcs = [dict(ringITM=r4(q.exterior.coords), holesITM=[r4(h.coords) for h in q.interiors], bottomRel=round(z0, 4), topRel=round(z1, 4)) for g, z0, z1 in lv for q in polys(g)]
+    lines = []   # horizontal edges only where the section really changes
+    for z, a, b in [(lv[0][1], None, lv[0][0])] + [(y[1], x[0], y[0]) for x, y in zip(lv, lv[1:])] + [(lv[-1][2], lv[-1][0], None)]:
+        d = b if a is None else a if b is None else a.symmetric_difference(b).buffer(-SEAM, join_style=2).buffer(SEAM, join_style=2)
+        lines += [[round(z, 4), r4(c.coords)] for q in polys(d) for c in [q.exterior, *q.interiors]]
+    return dict(pieces=pcs, lines=lines), sum(g.area * (z1 - z0) for g, z0, z1 in lv)
+
+
+def cast_together(fl, by, left):
+    """bodies = what the sheet draws as one continuous concrete in one pour (Avihai 23.12.2026): walls of one floor that touch
+    along a real contact; the mamad walls; the roof parapets (one ring – K-41 3D, K-42). A wall cancelled / held by an owner change stays apart"""
+    out = {}
+    for f, F in fl.items():
+        W = [w for w in F['walls'] if not w.get('cancelledBy')]; p = {w['id']: w['id'] for w in W}
+        def root(i):
+            while p[i] != i: i = p[i]
+            return i
+        for i, a in enumerate(W):
+            for b in W[i + 1:]:
+                if bool(a.get('mamad')) != bool(b.get('mamad')) or min(a['topRel'], b['topRel']) - max(a['bottomRel'], b['bottomRel']) < 0.1: continue
+                if by[f"{f}:{a['id']}"].g.buffer(NUB).intersection(by[f"{f}:{b['id']}"].g.buffer(NUB)).area > 0.1 * 2 * NUB or a.get('mamad'): p[root(b['id'])] = root(a['id'])
+        G = {}
+        for w in W: G.setdefault(root(w['id']), []).append(w)
+        for ws in G.values():
+            if len(ws) < 2: continue
+            parts = [x for w in ws for x in left.get(f"{f}:{w['id']}") or by[f"{f}:{w['id']}"].parts]
+            shape, vol = one_body(parts); raw = sum(g.area * (t - b) for g, b, t in parts); kind = 'mamad' if ws[0].get('mamad') else 'parapet' if f == 'roof' else 'walls'
+            ids = [w['id'] for w in sorted(ws, key=lambda w: -w['area_m2'])]; out[f'{f}:{ids[0]}'] = dict(shape, kind=kind, walls=ids)
+            print(f'one pour {f}: {kind} {ids}: {raw:.3f} -> {vol:.3f} m3, {len(polys(unary_union([P(q["ringITM"], q["holesITM"]) for q in shape["pieces"]]).buffer(0.001)))} in plan')
+            if abs(vol - raw) > 0.02 * raw + 0.01: print('  !! volume')
+    return out
+
+
+NUB = 0.03     # corner patches of the extraction, narrower than 2 x this, are not steps in the wall
+SEAM = 0.012   # the hatch pieces of one wall on K-21 are up to ~1 cm apart in line
 def main():
     E, fl = load(); D = J('data/config/display.json')['framing']; tops = column_tops(E, fl)
     pairs, cut, opened = [], {}, []
@@ -187,6 +252,30 @@ def main():
                 lines += [[round(z0, 4), r4(c.coords)] for q in polys(g if k == 0 else g.symmetric_difference(G[k - 1][0])) for c in [q.exterior, *q.interiors]]
             lines += [[round(G[-1][2], 4), r4(c.coords)] for q in polys(G[-1][0]) for c in [q.exterior, *q.interiors]]
         out[key] = dict(pieces=pcs, lines=lines)
+    bodies = cast_together(fl, by, left)
+    # basement: the short walls that grow out of the main wall are cast with it – as in the plans and with the owner change (its pieces)
+    V = {e.key.split('·')[0] for e in E if e.key.startswith('basement:') and '·' in e.key}
+    stubs = [e for e in E if e.key.startswith('basement:BW') and '·' not in e.key and e.key not in V]
+    versions = [e for e in E if e.key in V], [e for e in E if e.key.startswith('basement:') and '·' in e.key]
+    contact = lambda e, s: e.g.buffer(NUB).intersection(s.g.buffer(NUB)).area
+    stubs = [s for s in stubs if all(max(contact(e, s) for e in v) > 0.1 * 2 * NUB for v in versions)]   # BW2 stands apart once OC-1 opens the wall beside it
+    for version in versions:
+        host = {}
+        for s in stubs:
+            host.setdefault(max(version, key=lambda e: contact(e, s)).key, []).append(s)
+        for k, ss in host.items():
+            parts = [x for e in [by[k], *ss] for x in left.get(e.key) or e.parts]; shape, vol = one_body(parts); raw = sum(g.area * (t - b) for g, b, t in parts)
+            bodies[k] = dict(shape, kind='basement', with_=[s.key.split(':')[1] for s in ss]); print(f'one pour basement: {k} + {bodies[k]["with_"]}: {raw:.3f} -> {vol:.3f} m3')
+            if abs(vol - raw) > 0.02 * raw + 0.01: print('  !! volume')
+    # the strip behind the pool (OC-8) is the same slab as the terrace GS2: same top and thickness, one pour (Avihai 23.12.2026)
+    for ch, G in J('data/changes/owner-changes-geometry.json')['changes'].items():
+        x = G.get('slab') or {}
+        if not x.get('applied') or not x.get('partOf'): continue
+        S = next(q for q in fl['ground']['slab'] if q['id'] == x['partOf']); e = by[f"ground:{S['id']}"]
+        assert abs(S['topRel'] - x['topRel']) < 0.001 and abs(S['thickness_m'] - x['thickness_m']) < 0.001, 'not one slab'
+        parts = [y for y in left.get(e.key) or e.parts] + [(P(x['ringITM']), S['bottomRel'], S['topRel'])]
+        shape, vol = one_body(parts); bodies[e.key] = dict(shape, kind='slab', change=ch)
+        print(f"one slab {S['id']} + {ch}: {sum(g.area for g, *_ in parts):.3f} -> {vol / S['thickness_m']:.3f} m2, pieces {len(shape['pieces'])}")
     # proof: what is still shared after the cut
     rest = []
     for p in pairs:
@@ -204,10 +293,11 @@ def main():
     for p in pairs: n.setdefault(p['rule'], [0, 0.0]); n[p['rule']][0] += 1; n[p['rule']][1] = round(n[p['rule']][1] + p['volume_m3'], 3)
     print('pairs', len(pairs), 'elements cut', len(out), 'pieces', sum(len(x['pieces']) for x in out.values())); print(n); print('still shared:', rest); print('open:', opened); print('ask:', len(ask))
     res = {'_doc': 'Display outlines at the joints (who stops at whom) – generated by tools/derive_joints.py, do not edit. Sizes, axes and quantities stay in the floor / framing files.',
-           'source': 'derived from data/structure (K-11, K-21, K-31, K-41, K-400) by the order of construction in data/config/tags.json', 'columnTops': tops, 'elements': out, 'fit': fitted}
+           'source': 'derived from data/structure (K-11, K-21, K-31, K-41, K-400) by the order of construction in data/config/tags.json', 'columnTops': tops, 'elements': out, 'bodies': bodies, 'fit': fitted}
     if '--check' in sys.argv:   # npm test: nothing shared is left, and the saved file has the elements this data gives
         old = J('data/structure/joint-display.json'); stale = sorted(k for k in set(old['elements']) | set(out) if len((old['elements'].get(k) or {}).get('pieces', [])) != len((out.get(k) or {}).get('pieces', [])))
         if old.get('fit') != json.loads(json.dumps(fitted)): stale.append('fit')
+        if old.get('bodies') != json.loads(json.dumps(bodies)): stale.append('bodies')
         if stale: print('joint-display.json is out of date – run tools/derive_joints.py:', stale)
         sys.exit(1 if rest or opened or stale else 0)
     json.dump(res, open(os.path.join(ROOT, 'data/structure/joint-display.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

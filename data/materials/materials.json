@@ -172,18 +172,26 @@
    "_note": "כנף דלת – צבע לפי מסמך העיצוב (חסר)"
   },
   "voidFormer": {
-   "color": "#5c646b",
+   "tint": "#dcbf55",
    "roughness": 0.9,
    "envMapIntensity": 0.8,
-   "_note": "ארגזי הפרדה (פוליביד, פלסטיק אפור כהה) מתחת לרצפה התלויה – צבע להמחשה בלבד"
+   "_note": "ארגזי הפרדה (פוליביד) מתחת לרצפה התלויה – צהוב בהיר, להמחשה בלבד (אביחי 23.12.2026)"
   },
   "leanConcrete": {
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 4.0,
+   "tint": "#d6ad3c", "textureMean": [0.208, 0.228, 0.244],
+   "roughness": 1,
+   "envMapIntensity": 0.8,
+   "_note": "בטון רזה (יישור, בלי זיון) – צהוב חרדל, כדי שיבלוט ויהיה מופרד מהרצפות עם הזיון (בקשת אביחי 23.12.2026)"
+  },
+  "formerBoard": {
    "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
    "size_m": 4.0,
    "tint": "#b3b8bb", "textureMean": [0.208, 0.228, 0.244],
    "roughness": 1,
    "envMapIntensity": 0.8,
-   "_note": "בטון רזה ולוחות הסגירה של ארגזי ההפרדה – אפור בטון רגיל, ממשפחת הבטון של המודל (אביחי 22.12.2026)"
+   "_note": "לוחות הסגירה של ארגזי ההפרדה – אפור בטון רגיל, ממשפחת הבטון של המודל (אביחי 22.12.2026)"
   },
   "steelFrame": {
    "color": "#5b646b",

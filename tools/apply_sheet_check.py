@@ -114,6 +114,32 @@ def slabs():
     save('data/plans/floors.json', P); print('FS2 edge points moved', n)
 
 
+def notches():
+    """23.12.2026 (Avihai): the outer face of GW19 is one straight line in K-21 (x 1287.9, from the foot up); the hatch of the foot stops 2 cm short of
+    it. C1 (K-31, 20/50) stands on the 30 cm upstand beam B 30/70 (O.K +4.15): what overhangs it is closed down to the slab (provisional)."""
+    X, Y0, Y1 = 1287.89, 289.69, 319.69
+    seg = [(p, q) for p, q in dxf_lines('k-21') if abs(p[0] - X) < 0.1 and abs(q[0] - X) < 0.1 and min(p[1], q[1]) < Y0 + 0.3 and max(p[1], q[1]) > Y1 + 100]
+    if not seg: raise SystemExit('GW19: the outer face is not drawn as one line')
+    G = J('data/structure/floor-ground.json'); w = next(w for w in G['walls'] if w['id'] == 'GW19'); foot = Polygon([itm(1280, Y0), itm(X, Y0), itm(X, Y1 + 3), itm(1280, Y1 + 3)])
+    old = Polygon(w['footprintITM']); new = old.union(foot).buffer(0.004, join_style=2).buffer(-0.004, join_style=2).simplify(0.003)
+    if new.area - old.area > 0.001:
+        w['footprintITM'] = [[r3(a), r3(b)] for a, b in new.exterior.coords[:-1]]; w['area_m2'] = r3(new.area)
+        w['note'] += ' הפנים החיצוניים יושרו: ב-K-21 הקו רציף מהפינה, ורק המילוי המקווקו נעצר 2 ס"מ לפניו (הערת אביחי 23.12.2026).'
+        save('data/structure/floor-ground.json', G)
+        P = J('data/plans/floors.json'); e = next(e for f in P['floors'] if f['id'] == 'K-21' for e in f['elements'] if e['id'] == 'GW19')
+        e['rings'] = [w['footprintITM']]; e['area_m2'] = w['area_m2']; e['volume_m3'] = r3(w['area_m2'] * e['height_m'])
+        for r in e['rebar']:
+            if r.get('ratio'): r['volume_m3'] = e['volume_m3']; r['kg'] = round(r['volume_m3'] * r['ratioKgM3'], 1)
+        save('data/plans/floors.json', P)
+    F1 = J('data/structure/floor-first.json'); c = next(c for c in F1['columns'] if c['id'] == 'C1'); jd = J('data/structure/joint-display.json')['elements']
+    ring = lambda b: Polygon(jd['ground:' + b['id']]['pieces'][0]['ringITM']).buffer(0) if 'ground:' + b['id'] in jd else Polygon()
+    beam = max((b for b in G['ceiling']['beams'] if b['topRel'] == c['bottomRel']), key=lambda b: ring(b).intersection(Polygon(c['footprintITM']).buffer(0)).area)
+    col = Polygon(c['footprintITM']).buffer(0); rest = col.difference(ring(beam).buffer(0.001)); slab = next(s for s in G['ceiling']['slab'] if s['id'] == 'FS1')
+    c['foot'] = {'pieces': [{'ringITM': [[r3(a), r3(b)] for a, b in g.simplify(0.002).exterior.coords[:-1]], 'bottomRel': slab['topRel']} for g in rest.geoms if g.area > 0.001], 'status': 'provisional',
+                 'note': f"העמוד באורך 50 ס\"מ והקורה ההפוכה שמתחתיו ברוחב {round(beam['width_m'] * 100)} ס\"מ. מה שבולט מעבר לקורה נסגר בבטון עד התקרה (+{slab['topRel']:.2f}) – זמני, אין פרט בגיליון (שאלה #263)."}
+    print('C1 foot', [round(Polygon(p['ringITM']).area, 4) for p in c['foot']['pieces']]); save('data/structure/floor-first.json', F1)
+
+
 def blocks():
     """the block walls that met the old outlines: BK-F66 (the 43 cm that are concrete) goes, BK-F54 / BK-F67 reach W6"""
     D = J('data/architecture/blocks.json'); CFG = J('data/config/blocks.json')
@@ -270,4 +296,5 @@ def plans(moved):
 
 
 if __name__ == '__main__':
-    walls(); slabs(); m = beams(); blocks(); plans(m)
+    if sys.argv[1:] == ['notches']: notches(); sys.exit()
+    walls(); slabs(); m = beams(); blocks(); plans(m); notches()

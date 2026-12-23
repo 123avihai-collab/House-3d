@@ -13,7 +13,7 @@
       {"label": "קירות מרתף", "layers": ["basementWalls"], "colorOf": "קירות בטון מזוין"},
       {"label": "בריכה וחדר מכונות", "layers": ["pool"]},
       {"label": "איטום קירות המרתף", "layers": ["waterproofing"]},
-      {"label": "בטון רזה והפרדה", "layers": ["underSlabFormers"]},
+      {"label": "מתחת לרצפה: בטון רזה ופוליביד", "layers": ["leanConcrete", "underSlabFormers"], "colorOf": "בטון רזה (בלי זיון)"},
       {"label": "קורות קרקע", "layers": ["groundFloorBeams", "ceilingBeams"], "colorOf": "קורות"},
       {"label": "רצפת קרקע", "layers": ["groundSlab", "groundOpenZones"], "colorOf": "רצפות ותקרות"},
       {"label": "מדרגות למרתף ולחצר", "layers": ["stairs"]},
@@ -377,8 +377,13 @@
      "visible": true
     },
     {
+     "id": "leanConcrete",
+     "label": "בטון רזה מתחת לרצפת הקרקע (בלי זיון)",
+     "visible": true
+    },
+    {
      "id": "underSlabFormers",
-     "label": "בטון רזה + ארגזי פוליביד מתחת לרצפת הקרקע",
+     "label": "ארגזי פוליביד מתחת לרצפת הקרקע",
      "visible": true
     },
     {

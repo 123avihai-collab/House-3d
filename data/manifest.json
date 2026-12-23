@@ -49,6 +49,7 @@
   "rebar": "data/structure/rebar.json",
   "blocks": "data/architecture/blocks.json",
   "blocksCfg": "data/config/blocks.json",
+  "howBuilt": "data/config/how-built.json",
   "plumbing": "data/plumbing/network.json",
   "plumbingCatalog": "data/plumbing/catalog.json",
   "plumbingDisplay": "data/plumbing/display.json",

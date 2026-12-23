@@ -28,6 +28,26 @@ export function buildBlocks(ctx) {
   const bedM = new THREE.MeshStandardMaterial({ color: DB.bedColor, roughness: 1 });
   const LT = data.blocksCfg?.lintel; const SIDE = { L: 'שמאל', R: 'ימין' };
   const unit = new THREE.BoxGeometry(1, 1, 1);
+  // a lintel is one block bought ready and laid over the opening (Avihai 23.12.2026). In the data it comes in parts where the wall used to be split
+  // into runs – also over two walls in one line (OC-5): the parts of an opening are drawn as one, on the wall of the first part
+  const lintelsOf = (w) => {
+    const out = [], [a, b] = w.axisITM, L = w.length_m, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    const same = B.walls.filter(v => v.floor === w.floor && v.variant?.change === w.variant?.change && v.variant?.show === w.variant?.show);
+    for (const op of new Set((w.lintels || []).map(l => l.opening))) {
+      const parts = same.flatMap(v => (v.lintels || []).filter(l => l.opening === op).map(l => {
+        const [c, d] = v.axisITM, on = (s) => { const k = s / v.length_m, e = c[0] + (d[0] - c[0]) * k - a[0], n = c[1] + (d[1] - c[1]) * k - a[1]; return e * u[0] + n * u[1]; };
+        const S = (fitOf(data, 'lintels', l.id) || [l.s0, l.s1]).map(on), hole = v.openings.filter(o => o.id === op).flatMap(o => [on(o.s0), on(o.s1)]);
+        return { l, v, s0: Math.min(...S), s1: Math.max(...S), hole };
+      }));
+      if (parts[0].v !== w) continue;   // drawn with the wall of its first part
+      const main = parts.find(p => !p.l.stubOf).l, s0 = Math.min(...parts.map(p => p.s0)), s1 = Math.max(...parts.map(p => p.s1)), hole = parts.flatMap(p => p.hole);
+      if (parts.length === 1) { out.push({ ...main, s0, s1 }); continue; }
+      const any = (k) => [...new Set(parts.flatMap(p => p.l[k] || []))];
+      out.push({ ...main, s0, s1, length_m: s1 - s0, bearL_m: hole.length ? Math.max(0, Math.min(...hole) - s0) : main.bearL_m, bearR_m: hole.length ? Math.max(0, s1 - Math.max(...hole)) : main.bearR_m,
+        continues: [], onConcrete: any('onConcrete'), intoCrossWall: any('intoCrossWall'), pier: any('pier'), shortBearing: any('shortBearing') });
+    }
+    return out;
+  };
   const FLOOR = { unit: 'יחידת דיור', ground: 'קומת קרקע', first: "קומה א'" };
   const stats = { full: 0, cut: 0, area_m2: 0, byThickness: {}, boxes: 0 };
   // owner changes that cancel a block wall (owner-changes-geometry.json blocks.removeWalls, e.g. OC-10): the wall is the
@@ -129,18 +149,17 @@ export function buildBlocks(ctx) {
     });
     scene.add(g);
     // lintels (doors and windows): lintel block, one course on the head, bearing into the blocks (tools/extract_blocks.py)
-    for (const lt of w.lintels || []) {
-      const [ls0, ls1] = fitOf(data, 'lintels', lt.id) || [lt.s0, lt.s1], c = p0.clone().addScaledVector(dir, (ls0 + ls1) / 2); c.y = (lt.z0 + lt.z1) / 2;
+    for (const lt of lintelsOf(w)) {
+      const { s0: ls0, s1: ls1 } = lt, c = p0.clone().addScaledVector(dir, (ls0 + ls1) / 2); c.y = (lt.z0 + lt.z1) / 2;
       const m = new THREE.Mesh(unit, lintM); m.scale.set(ls1 - ls0 - DB.joint_m, lt.z1 - lt.z0 - DB.joint_m, t); m.position.copy(c); m.quaternion.copy(q);
       m.castShadow = m.receiveShadow = true;
       const lg = new THREE.Group(); lg.add(m);   // no outline (Avihai 09.11: the yellow lines around lintels / boxes)
-      const net = lt.length_m - lt.bearL_m - lt.bearR_m;
       const bear = [...lt.onConcrete.map(x => `${SIDE[x]} – על הבטון`), ...(lt.continues || []).map(x => `${SIDE[x]} – המשך בקטע הסמוך`), ...(lt.intoCrossWall || []).map(x => `${SIDE[x]} – נכנס לקיר הבלוקים הניצב`), ...(lt.pier || []).map(x => `${SIDE[x]} – עד אמצע הפילר בין שני פתחים`), ...(lt.shortBearing || []).map(x => `${SIDE[x]} – בלי הישענות, לבדיקה`)];
       registry.add(lg, { floor: w.floor, system: 'walls', stage: 'walls', layer: 'lintels', step: 'blockWalls' }, {
         ...vmeta(w), id: lt.id, name: `משקוף ${lt.opening} – ${t >= (LT?.thinBelow_m ?? 0) ? LT?.type : LT?.typeThin}`, status: lt.status,
-        rows: [['אורך משקוף', `${Math.round(lt.length_m * 100)} ס"מ (פתח ${Math.round(net * 100)} + הישענות ${Math.round(lt.bearL_m * 100)} / ${Math.round(lt.bearR_m * 100)})`],
+        rows: [['אורך משקוף', `${Math.round(lt.length_m * 100)} ס"מ (פתח ${Math.round((lt.length_m - lt.bearL_m - lt.bearR_m) * 100)} + הישענות ${Math.round(lt.bearL_m * 100)} / ${Math.round(lt.bearR_m * 100)})`],
           ['חתך', `${Math.round(t * 100)} × ${Math.round((lt.z1 - lt.z0) * 100)} ס"מ (עובי הקיר × נדבך)`], ['תחתית', coords.fmtH(coords.H0 + lt.z0)], ['קיר', w.id],
-          ['הישענות', bear.join('; ') || `${Math.round((LT?.bearing_m?.value ?? 0) * 100)} ס"מ בכל צד`]],
+          ['הישענות', bear.join('; ') || (Math.min(lt.bearL_m, lt.bearR_m) < 0.05 ? 'בלי הישענות על בלוקים, לבדיקה' : `${Math.round(lt.bearL_m * 100)} / ${Math.round(lt.bearR_m * 100)} ס"מ`)]],
         note: `בחירת אביחי: בלוק משקוף כמקובל. הישענות ${Math.round((LT?.bearing_m?.value ?? 0) * 100)} ס"מ – ${LT?.bearing_m?.source || ''}. זיון ויציקה לפי פרט יצרן / מהנדס.`, source: w.source,
       });
       scene.add(lg); if (asDrawn) { stats.lintels = (stats.lintels || 0) + 1; stats.lintel_m = (stats.lintel_m || 0) + lt.length_m; }

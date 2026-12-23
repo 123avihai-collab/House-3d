@@ -123,7 +123,7 @@ export function buildMamad(ctx) {
     }
     const hostW = data.floorGround?.walls?.find(w => w.id === sv.host), inch = Math.round(sv.dia_m / 0.0254);
     registry.add(g, { floor: sv.floor, system: 'structure', stage: 'walls', layer: 'mamadSleeves', ...(hostW?.mamad ? { step: 'groundCeiling' } : {}) }, {
-      id: sv.id, name: `שרוול ${inch}" ביציקה ${inch >= 8 ? '(מערכת סינון)' : '(אוורור)'} – קיר ${sv.host}`, status: sv.status,
+      id: sv.id, name: `שרוול ${inch}" ביציקה ${inch >= 8 ? '(מערכת סינון)' : '(אוורור)'} – קיר הממ"ד`, status: sv.status,
       rows: [['קוטר הצינור', `${Math.round(sv.dia_m * 1000)} מ"מ (${inch}")`], ['גובה מרכז', sv.zRel != null ? abs(sv.zRel) : `לא ידוע – מוצג זמני ב-${abs(z)}`],
         ['אורך כולל אוגנים', cmS(ends[1] - ends[0])], ['אוגנים', sv.flanges.map(fl => `ø${Math.round(fl.dia_m * 100)} × ${cmS(fl.v[1] - fl.v[0])}`).join(' · ')],
         ['קיר', `${sv.host} (${Math.round(sv.hostThickness_m * 100)} ס"מ)`], ['משפחת Revit', sv.name]],

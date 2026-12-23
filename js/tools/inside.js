@@ -18,8 +18,21 @@ export class InsideTool {
     return (this.data ||= Promise.all([get('floors'), get('k400')]).catch((e) => { this.data = null; throw e; }));
   }
   // element record + its steel in the element's own frame + where that frame stands in the scene
-  async find(comp) {
-    const [F, K] = await this.load(), id = String(comp.meta.id), { layer, floor } = comp.tags, { coords } = this.app;
+  // walls cast as one body: the steel of every part, in the frame of the first
+  async findParts(comp) {
+    const rs = (await Promise.all(comp.meta.parts.map(id => this.find(comp, id)))).filter(r => r?.spec); if (!rs.length) return null;
+    const o = rs[0].pos, up = (p, d) => [p[0] + d.x, p[1] + d.y, p[2] + d.z], S = { bars: [], loops: [], helix: [], notes: [] };
+    for (const r of rs) {
+      const d = r.pos.clone().sub(o);
+      for (const b of r.spec.bars) S.bars.push({ ...b, a: up(b.a, d), b: up(b.b, d), H: r.clip + d.y });
+      for (const l of r.spec.loops) S.loops.push({ ...l, at: l.at.map(p => up(p, d)) });
+      S.notes.push(...(r.spec.notes || []));
+    }
+    return { rec: { rebar: rs.flatMap(r => r.rec.rebar || []) }, spec: { ...S, notes: [...new Set(S.notes)] }, pos: o, rotY: 0, src: rs[0].src, clip: rs[0].clip, dir: rs[0].dir };
+  }
+  async find(comp, part) {
+    if (comp.meta.parts && !part) return this.findParts(comp);
+    const [F, K] = await this.load(), id = String(part || comp.meta.id), { layer, floor } = comp.tags, { coords } = this.app;
     const all = F.floors.flatMap(f => f.elements), at = (E, N, rel, rotY = 0) => ({ pos: coords.toLocal(E, N, coords.H0 + rel), rotY });
     if (layer === 'piles') { const p = K.piles.find(x => x.id === id); return p && { rec: p, spec: pileSpec(p, K.pileDetail), ...at(p.E, p.N, p.headRel), src: 'K-400' }; }
     if (layer === 'pileCaps') { const c = K.pileCaps.find(x => x.id === id); return c && { rec: c, src: 'K-400' }; }
@@ -64,7 +77,7 @@ export class InsideTool {
     g.updateMatrixWorld(true);
     const box = new THREE.Box3(); for (const m of body) box.expandByObject(m);
     const frame = new THREE.Group(); frame.position.copy(R.pos); frame.rotation.y = R.rotY; frame.updateMatrixWorld(true);
-    if (R.clip) R.spec.bars = this.clip(R.spec.bars, body, frame, R.clip);
+    if (R.clip) { ghost.side = THREE.DoubleSide; R.spec.bars = this.clip(R.spec.bars, body, frame, R.clip); ghost.side = THREE.BackSide; }   // the rays need both faces, near and far
     const mats = {}, mat = (r) => (mats[r] ||= own(new THREE.MeshStandardMaterial({ color: C.colors[r] || C.colors.long, roughness: 0.5, metalness: 0.2 })));
     const S = buildSteel(THREE, R.spec, mat, mat); this.pick = S.pick; S.root.traverse(o => { if (o.geometry) own(o.geometry); }); frame.add(S.root); g.add(frame);
     // the element alone: everything else is hidden until the way back (registry.apply restores it)
@@ -77,10 +90,10 @@ export class InsideTool {
   }
   // wall bars are laid out on the plan outline over the full height: only the parts inside the drawn concrete stay (door / window openings);
   // a bar that reaches the top of the wall keeps its lap above it
-  clip(bars, body, frame, H) {
+  clip(bars, body, frame, H0) {
     const ray = new THREE.Raycaster(), out = [], A = new THREE.Vector3(), B = new THREE.Vector3(), n = new THREE.Vector3(), PAD = 0.5;
     for (const b of bars) {
-      const top = Math.max(b.a[1], b.b[1]), lap = b.a[1] !== b.b[1] && top > H + 1e-6, end = lap ? [b.b[0], H, b.b[2]] : b.b;
+      const H = b.H ?? H0, top = Math.max(b.a[1], b.b[1]), lap = b.a[1] !== b.b[1] && top > H + 1e-6, end = lap ? [b.b[0], H, b.b[2]] : b.b;
       A.set(...b.a).applyMatrix4(frame.matrixWorld); B.set(...end).applyMatrix4(frame.matrixWorld);
       const d = B.clone().sub(A), L = d.length(); if (L < 1e-3) continue; d.normalize();
       ray.set(A.clone().addScaledVector(d, -PAD), d); ray.far = L + 2 * PAD;

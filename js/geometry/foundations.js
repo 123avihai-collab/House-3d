@@ -50,20 +50,23 @@ export function buildFoundations(ctx) {
     wc.pieces.forEach((p, i) => wallList.push({ ...w, id: `${w.id}·${ch.id}-${i + 1}`, footprintITM: p.footprintITM, holesITM: p.holesITM,
       area_m2: null, variant: { change: ch.id, show: 'changed' }, note: `${w.note} | ${ch.id}: בלי קיר ${ch.openWall.piece} (פתח מעבר)` }));
   }
+  const castWith = new Set(Object.values(data.jointDisplay?.bodies || {}).flatMap(b => b.with_ || []));   // short walls cast with the main wall (Avihai 23.12.2026)
   for (const w of wallList) {
+    if (castWith.has(w.id)) continue;
     // windows / doors (tools/extract_openings.py): the wall around the openings + concrete sill / lintel in them
     const g = new THREE.Group();
     const own = !w.variant || w.variant.show === 'original';
     const pieces = own && w.partsITM ? w.partsITM.map((p) => [p.ringITM, p.holesITM, w.bottomRel, w.topRel]) : [[w.footprintITM, w.holesITM, w.bottomRel, w.topRel]];
     if (own) for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
-    const jw = jointOf(data, `basement:${w.id}`);   // stops at the beams it carries
+    const body = data.jointDisplay?.bodies?.[`basement:${w.id}`], jw = body || jointOf(data, `basement:${w.id}`);   // stops at the beams it carries
     if (jw) { for (const p of jw.pieces) g.add(prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), concWall)); g.add(jointLines(jw, coords, w.status === 'provisional' ? D.provisionalEdgeColor : D.elementEdgeColor)); }
     else for (const [r, h, b, t] of pieces) { const m = prism(r, h, H(b), H(t), concWall); g.add(m); g.add(edges(m, w.status === 'provisional' ? D.provisionalEdgeColor : (D.elementEdgeColor || '#7d848a'))); }
-    if (w.area_m2 != null && w.variant?.show !== 'changed') stats.walls_m3 += w.area_m2 * (w.topRel - w.bottomRel);
+    const area = w.area_m2 == null ? null : w.area_m2 + F.basementWalls.filter(x => body?.with_?.includes(x.id)).reduce((s, x) => s + x.area_m2, 0);
+    if (area != null && w.variant?.show !== 'changed') stats.walls_m3 += area * (w.topRel - w.bottomRel);
     registry.add(g, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'basementWalls' }, {
-      id: w.id, label: sheetName(data, w.id).label, name: `${sheetName(data, w.id).label} (${OURS})${w.variant?.show === 'original' ? ' – לפי התוכניות' : ''}`, status: w.status, variant: w.variant,
-      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, w.id).label], ['תחתית / ראש', `${coords.fmtH(H(w.bottomRel))} / ${coords.fmtH(H(w.topRel))}`]].concat(w.area_m2 != null ? [['שטח חתך אופקי', `${w.area_m2.toFixed(2)} מ"ר`],
-        ['נפח בטון', `${(w.area_m2 * (w.topRel - w.bottomRel)).toFixed(2)} מ"ק`]] : []),
+      id: w.id, ...(body ? { bodyKind: body.kind } : {}), label: sheetName(data, w.id).label, name: `${sheetName(data, w.id).label} (${OURS})${w.variant?.show === 'original' ? ' – לפי התוכניות' : ''}`, status: w.status, variant: w.variant,
+      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, w.id).label], ['תחתית / ראש', `${coords.fmtH(H(w.bottomRel))} / ${coords.fmtH(H(w.topRel))}`]].concat(area != null ? [['שטח חתך אופקי', `${area.toFixed(2)} מ"ר`],
+        ['נפח בטון', `${(area * (w.topRel - w.bottomRel)).toFixed(2)} מ"ק`]] : []),
       note: w.note, source: w.source,
     });
     scene.add(g);

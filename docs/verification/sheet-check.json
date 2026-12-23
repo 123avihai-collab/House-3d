@@ -5941,10 +5941,10 @@
      "line_cm": 65.4,
      "miss_cm": [
       0.0,
-      -0.0
+      1.9
      ],
-     "model_cm": 17.9,
-     "dev_cm": -0.1
+     "model_cm": 19.9,
+     "dev_cm": 1.9
     },
     {
      "text": "2",
@@ -5956,11 +5956,11 @@
      ],
      "line_cm": 65.4,
      "miss_cm": [
-      -0.0,
+      1.9,
       0.0
      ],
-     "model_cm": 2.1,
-     "dev_cm": 0.1
+     "model_cm": 0.1,
+     "dev_cm": -1.9
     },
     {
      "text": "194",
@@ -6216,7 +6216,7 @@
      "kind": "wall",
      "id": "GW19",
      "status": "source",
-     "onLine": 0.996,
+     "onLine": 1.0,
      "off": []
     },
     {
@@ -6968,7 +6968,7 @@
     },
     {
      "layer": "IfcWall",
-     "len_cm": 140.5,
+     "len_cm": 170.0,
      "line_cm": [
       [
        1285.8,
@@ -7010,7 +7010,7 @@
     },
     {
      "layer": "IfcWall",
-     "len_cm": 140.5,
+     "len_cm": 170.0,
      "line_cm": [
       [
        1285.8,

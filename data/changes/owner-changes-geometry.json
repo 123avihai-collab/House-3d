@@ -1528,6 +1528,7 @@
   "OC-8": {
    "slab": {
     "id": "GS-OC8",
+     "partOf": "GS2",
     "ringITM": [
      [
       179603.603,

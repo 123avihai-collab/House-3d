@@ -27,7 +27,7 @@ export function buildFloorSkeleton(ctx, F) {
   // a cast slab's mesh: its outline minus the beams / walls / columns through its depth (data/structure/slab-display.json,
   // tools/derive_slab_display.py) – the beam shows its full section and no slab band shows inside it (Avihai 11.12.2026)
   const slabPrism = (s, zBot, zTop, mat) => {
-    const j = jointOf(data, `${floor}:${s.id}`), parts = j ? j.pieces : data.slabDisplay?.slabs?.[s.id];   // j: also stops at a perimeter footing
+    const j = data.jointDisplay?.bodies?.[`${floor}:${s.id}`] || jointOf(data, `${floor}:${s.id}`), parts = j ? j.pieces : data.slabDisplay?.slabs?.[s.id];   // j: also stops at a perimeter footing
     if (!parts?.length) return prism(s.footprintITM, s.holesITM, zBot, zTop, mat);
     const ms = parts.map(p => prism(p.ringITM, p.holesITM, j ? H(p.bottomRel) : zBot, j ? H(p.topRel) : zTop, mat));
     if (ms.length === 1) return ms[0];
@@ -79,12 +79,15 @@ export function buildFloorSkeleton(ctx, F) {
     const ghost = false;
     g.add(label(`${s.zoneLabel} · O.K=${s.topRel.toFixed(2)} D=${Math.round(s.thickness_m * 100)}`, s.footprintITM, H(s.topRel) + D.labelLift_m));
     if (!ghost) stats.slab_m3 += s.area_m2 * s.thickness_m;
+    const bs = data.jointDisplay?.bodies?.[`${floor}:${s.id}`], ext = bs && data.ownerChangesGeometry?.changes?.[bs.change]?.slab;   // a strip added by Avihai's decision, cast with this slab
+    if (ext) stats.slab_m3 += ext.area_m2 * ext.thickness_m;
+    const area = s.area_m2 + (ext?.area_m2 || 0);
     const layer = s.zone === 'mamad' ? L('Mamad') : OUTDOOR.has(s.zone) ? L('OutdoorSlabs') : L('Slab');
     registry.add(g, { floor, system: 'structure', stage: 'slab', layer, ...(OUTDOOR.has(s.zone) ? { step: 'outdoorSlabs' } : {}) }, {
       id: s.id, label: sheetName(data, s.id).label, name: `${sheetName(data, s.id).label} (${OURS})`, status: s.status,
-      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, s.id).label], ['אזור', s.zoneLabel], ['מפלס עליון (O.K)', coords.fmtH(H(s.topRel))], ['עובי', `${Math.round(s.thickness_m * 100)} ס"מ`], ['שטח', `${s.area_m2.toFixed(2)} מ"ר`],
-        ['נפח בטון', `${(s.area_m2 * s.thickness_m).toFixed(2)} מ"ק`]],
-      note: s.note || '', source: s.source,
+      rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, s.id).label], ['אזור', s.zoneLabel], ['מפלס עליון (O.K)', coords.fmtH(H(s.topRel))], ['עובי', `${Math.round(s.thickness_m * 100)} ס"מ`], ['שטח', `${area.toFixed(2)} מ"ר`],
+        ['נפח בטון', `${(area * s.thickness_m).toFixed(2)} מ"ק`], ...(ext ? [['כולל רצועה', `מאחורי הבריכה עד החומה (${bs.change}), ${ext.area_m2.toFixed(2)} מ"ר – עובי וזיון זמניים, ממתין לקונסטרוקטור`]] : [])],
+      note: s.note || '', source: ext ? `${s.source}; ${ext.source}` : s.source,
     });
     scene.add(g);
   }
@@ -112,9 +115,10 @@ export function buildFloorSkeleton(ctx, F) {
   // the pour – under the house in step "underSlab", under the outdoor slabs / beams with them
   if (F.underSlab?.pieces?.length) {
     const U = F.underSlab, total = U.buildUp.reduce((a, b) => a + b.thickness_m, 0);
-    const formerM = materials.get('voidFormer'), boardM = materials.get('leanConcrete');
-    const mats = U.buildUp.map(b => (/פוליביד|הפרדה/.test(b.item) ? formerM : boardM));
-    for (const outdoor of [false, true]) {
+    const formerM = materials.get('voidFormer'), boardM = materials.get('formerBoard'), leanM = materials.get('leanConcrete');
+    const mats = U.buildUp.map(b => (/פוליביד|הפרדה/.test(b.item) ? formerM : leanM));
+    // the lean concrete (no reinforcement) and the void formers are two elements, each with its own layer and colour (Avihai 23.12.2026)
+    for (const outdoor of [false, true]) for (const lean of [true, false]) {
       const ps = U.pieces.filter(p => OUTDOOR.has(p.zone) === outdoor); if (!ps.length) continue;
       const g = new THREE.Group(); let area = 0;
       for (const p of ps) {
@@ -122,15 +126,16 @@ export function buildFloorSkeleton(ctx, F) {
         // the outer face of the void formers is closed by vertical concrete boards (K-400 – "לוחות בטון אנכיים") – side faces in
         // concrete, so no box shows where the slab steps down to a lower one (Avihai's note 1 / ק19)
         U.buildUp.forEach((b, i) => {   // what is left around the piles, footings and beams (joints)
+          if ((mats[i] === leanM) !== lean) { z += b.thickness_m; return; }
           const n = U.pieces.indexOf(p), js = jointOf(data, `lean:${n}:${i}`)?.pieces || [{ ringITM: p.footprintITM, holesITM: p.holesITM, bottomRel: z, topRel: z + b.thickness_m }];
           for (const q of js) { const m = prism(q.ringITM, q.holesITM, H(q.bottomRel), H(q.topRel), mats[i]); if (mats[i] === formerM) m.material = [formerM, boardM]; g.add(m); }
           z += b.thickness_m; });
       }
-      registry.add(g, { floor: 'ground', system: 'structure', stage: 'slab', layer: 'underSlabFormers', step: outdoor ? 'outdoorBeams' : 'underSlab' }, {
-        name: outdoor ? 'בטון רזה + ארגזי פוליביד – מתחת לרצפות ולקורות החוץ' : 'בטון רזה + ארגזי פוליביד – מתחת לרצפת הבית ולקורות K-21',
-        rows: [...U.buildUp.slice().reverse().map(b => [b.item, `${Math.round(b.thickness_m * 100)} ס"מ`]), ['שטח', `${area.toFixed(1)} מ"ר`],
+      registry.add(g, { floor: 'ground', system: 'structure', stage: 'slab', layer: lean ? 'leanConcrete' : 'underSlabFormers', step: outdoor ? 'outdoorBeams' : 'underSlab' }, {
+        name: `${lean ? 'בטון רזה (בלי זיון)' : 'ארגזי פוליביד'} – ${outdoor ? 'מתחת לרצפות ולקורות החוץ' : 'מתחת לרצפת הבית ולקורות K-21'}`,
+        rows: [...U.buildUp.filter((b, i) => (mats[i] === leanM) === lean).map(b => [b.item, `${Math.round(b.thickness_m * 100)} ס"מ`]), ['שטח', `${area.toFixed(1)} מ"ר`],
           ['מתחת ל-', [...new Set(ps.map(p => p.on))].join(', ')]],
-        note: U.note, source: [...new Set(U.buildUp.map(b => b.source))].join('; '),
+        note: U.note, source: [...new Set(U.buildUp.filter((b, i) => (mats[i] === leanM) === lean).map(b => b.source))].join('; '),
       });
       scene.add(g);
     }
@@ -142,7 +147,32 @@ export function buildFloorSkeleton(ctx, F) {
   // walls rising from the floor
   const wg = new THREE.Group(); const wNotes = new Set();
   const onHold = new Set((data.ownerChanges?.changes || []).filter(o => o.onHold).map(o => o.id));   // a change put on hold: its wall is shown as a normal wall (Avihai 11.12.2026, OC-2)
+  // what the sheet draws as one continuous concrete of one pour is one element (joint-display.json bodies – Avihai 23.12.2026):
+  // touching walls, the mamad walls, the roof parapets. The parts stay in the data (rebar, openings, quantities)
+  const bodies = Object.entries(data.jointDisplay?.bodies || {}).filter(([k, b]) => k.startsWith(`${floor}:`) && b.walls);
+  const inBody = new Set(bodies.flatMap(([, b]) => b.walls)), wallById = new Map(F.walls.map(w => [w.id, w]));
+  for (const [, b] of bodies) {
+    const g = new THREE.Group(), ws = b.walls.map(id => wallById.get(id)), one = (f) => [...new Set(ws.map(f))], sum = (f) => ws.reduce((s, w) => s + f(w), 0);
+    const flag = ws.some(w => flagged(w.status)), tags = ws.filter(w => w.tag), main = ws.find(w => !w.tag);
+    inJoint(g, b, b.kind === 'parapet' ? concParapet : concWall, D.elementEdgeColor);
+    for (const w of tags) g.add(label(w.tag, w.footprintITM, H(w.topRel) + D.labelLift_m));
+    const vol = sum(w => w.area_m2 * (w.topRel - w.bottomRel)); stats.walls_m3 += vol;
+    const ours = main ? sheetName(data, main.id).label : '', sheet = ours.split(' · ')[0];
+    const name = b.kind === 'mamad' ? `${sheet} · קירות הממ"ד – יציקה אחת` : b.kind === 'parapet' ? `${sheet} · מעקות הגג – יציקה אחת` : `${tags.map(w => `קיר ${w.tag} + `).join('')}${ours} (${OURS})`;
+    const range = (f) => { const v = ws.map(f), a = Math.min(...v).toFixed(2), z = Math.max(...v).toFixed(2); return a === z ? a : `${a}–${z}`; };   // the box of an L or a ring says nothing about the wall itself
+    registry.add(g, { floor, system: 'structure', stage: 'walls', layer: L('Walls'), ...(b.kind === 'mamad' ? { step: 'groundCeiling' } : {}) }, {
+      id: b.walls[0], parts: b.walls, bodyKind: b.kind, label: tags.length ? tags.map(w => w.tag).join(' + ') : name, name, status: flag ? 'approx' : ws[0].status,
+      size: [['אורך כולל', sum(w => w.area_m2 / w.thickness_m).toFixed(2)], ['עובי', range(w => w.thickness_m)], ['גובה', range(w => w.topRel - w.bottomRel)]],
+      rows: [['יציקה', 'אלמנט אחד – כך הוא מצויר ברצף בגיליון'], ['תחתית / ראש', `${one(w => coords.fmtH(H(w.bottomRel))).join(' · ')} / ${one(w => coords.fmtH(H(w.topRel))).join(' · ')}`], ['יושב על', one(w => (w.standsOn || '').replace(/ \(מפלסי הנקודה.*$/, '').replace(/^רצפה \w+$/, 'רצפת הקרקע')).filter(Boolean).join(' · ') || '— (חסר במקורות)'],
+        ...(ws.some(w => w.openings?.length) ? [['פתחים', ws.flatMap(w => w.openings || []).join(', ')]] : []), ['נפח בטון', `${vol.toFixed(2)} מ"ק`]],
+      note: b.kind === 'mamad' ? 'כל קירות הממ"ד נוצקים יחד עם התקרה והקורות שמעליהם כגוף אחד (שלב תקרת הקרקע).'
+        : b.kind === 'parapet' ? 'מעקה מעל קיר מתחיל בראש התקרה (+6.90). מעל פתח הוא יורד ל-+6.65 ותופס את שפת התקרה כמו קורה – לפי המפלסים "+8.00 / +6.65" ב-K-41. מפלס הפסקת היציקה לא כתוב בגיליונות.' : one(w => w.note).filter(Boolean).join(' '),
+      source: one(w => w.source).join('; '),
+    });
+    scene.add(g);
+  }
   for (const w of F.walls) {
+    if (inBody.has(w.id)) continue;
     const cancelledBy = w.cancelledBy && !onHold.has(w.cancelledBy) ? w.cancelledBy : null;
     const heldBy = w.cancelledBy && onHold.has(w.cancelledBy) ? w.cancelledBy : null;   // Avihai's change on hold: the wall as in the plans, in bright red (Avihai 11.12.2026)
     // a wall with windows / doors (tools/extract_openings.py): its pieces around the openings + concrete sill / lintel in them
@@ -185,12 +215,13 @@ export function buildFloorSkeleton(ctx, F) {
       const m = prism(c.footprintITM.length === 4 ? grow(c.footprintITM, EC) : c.footprintITM, [], H(c.bottomRel), H(top) + (top > c.topRel ? EC : 0), concCol);
       g.add(m); g.add(flagged(c.status) ? edges(m, D.provisionalEdgeColor) : outline(m));
     }
+    for (const q of c.foot?.pieces || []) { const m = prism(q.ringITM, [], H(q.bottomRel), H(c.bottomRel), concCol); g.add(m); g.add(outline(m)); }   // a column longer than the upstand beam it stands on: closed down to the slab
     g.add(label(`${c.id} ${c.size_cm[0]}/${c.size_cm[1]}`, c.footprintITM, H(c.topRel) + D.labelLift_m));
     stats.columns_m3 += (c.topRel - c.bottomRel) * c.size_cm[0] * c.size_cm[1] / 1e4;   // quantities as on the sheet (the node above is counted with the beam, as before)
     registry.add(g, { floor, system: 'structure', stage: 'walls', layer: L('Columns') }, {
       grown: [jc || c.footprintITM.length === 4 ? 2 * EC : 0, jc ? 2 * EC : top > c.topRel ? EC : 0], id: c.id, name: `עמוד ${c.id}${c.tagK41 && `C${c.tagK41}` !== c.id ? ` (ב-K-41: "${c.tagK41}")` : ''} ${c.size_cm[0]}/${c.size_cm[1]}${floor === 'first' ? " – קומה א'" : ''}`, status: c.status,
       rows: [...(c.ledge ? [['מדרגה מול ' + c.ledge.beam, `רצועה ${Math.round(c.ledge.width_m * 100)} ס"מ נעצרת ${Math.round(c.ledge.stepHeight_m * 100)} ס"מ מתחת לראש הקורה (כמו ב-K-41)`]] : []), ['חתך', `${c.size_cm[0]}/${c.size_cm[1]} ס"מ (תווית: ${c.tagSize_cm.join('/') || '—'})`], ['תחתית / ראש', `${coords.fmtH(H(c.bottomRel))} / ${coords.fmtH(H(c.topRel))}`], ['יושב על', c.standsOn || '— (חסר במקורות)']],
-      note: c.note || '', source: c.source,
+      note: [c.note, c.foot?.note].filter(Boolean).join(' '), source: c.source,
     });
     scene.add(g);
   }

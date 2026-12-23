@@ -125,6 +125,8 @@ export function buildExcavation(ctx) {
   const planned = ground.regions.find(r => r.kind === 'final')?.interp;
   const bsmRing = data.basement?.outlineITM;
   const slabs = (FG?.slab || []).map(s => ({ ring: s.footprintITM, holes: s.holesITM || [], z: coords.H0 + s.bottomRel - below }));
+  // a strip cast with one of these slabs by Avihai's decision (OC-8 with GS2): the soil stays under it already before the pour
+  for (const g of Object.values(data.ownerChangesGeometry?.changes || {})) if (g.slab?.partOf) slabs.push({ ring: g.slab.ringITM, holes: [], z: coords.H0 + g.slab.topRel - g.slab.thickness_m });
   const openRings = (FG?.openZones || []).filter(o => o.zone !== 'garden').map(o => o.footprintITM);
   const inPoly = (E, N, s) => pointInRing(E, N, s.ring) && !s.holes.some(h => pointInRing(E, N, h));
   // working level (Avihai ק8): after the basement the contractor fills and levels the whole lot to the formation of the ground
@@ -423,7 +425,7 @@ const exMeta = {
     if (!z.slab) continue;
     const c = ocById[z.slab.id] || { title: z.slab.id, description: '' };
     z.id = z.slab.id; z.slab = z.slab.s;
-    if (z.slab) {   // the concrete slab of OC-8 (with the change only)
+    if (z.slab && !(z.slab.partOf && data.jointDisplay?.bodies?.[`ground:${z.slab.partOf}`])) {   // a slab of its own (OC-8 is drawn with GS2 – floors.js)
       const toV = ([E, N]) => { const [x, zz] = coords.xz(E, N); return new THREE.Vector2(x, -zz); };
       const geo = new THREE.ExtrudeGeometry(new THREE.Shape(z.ring.map(toV)), { depth: z.slab.thickness_m, bevelEnabled: false });
       geo.rotateX(-Math.PI / 2); geo.translate(0, z.slab.topRel - z.slab.thickness_m, 0);

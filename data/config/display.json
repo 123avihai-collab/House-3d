@@ -144,11 +144,13 @@
     "concreteColumn",
     "concreteBeam",
     "concreteWall",
-    "concreteParapet", "concretePile"
+    "concreteParapet", "concretePile", "leanConcrete", "voidFormer"
    ],
    "uniformTint": "#8f979e",
    "legend": [["כלונסאות", "#5fa57a"], 
-    [
+    ["בטון רזה (בלי זיון)", "#d6ad3c"],
+    ["ארגזי פוליביד", "#dcbf55"],
+     [
      "רצפות ותקרות",
      "#b4babf"
     ],

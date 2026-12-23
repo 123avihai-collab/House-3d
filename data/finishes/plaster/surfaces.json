@@ -9658,8 +9658,8 @@
    "ownerFloor": "ground",
    "thickness": 0.25,
    "a": [
-    179597.493,
-    576234.381
+    179597.489,
+    576234.372
    ],
    "b": [
     179597.931,
@@ -9667,21 +9667,21 @@
    ],
    "normal": [
     -0.927,
-    0.374
+    0.375
    ],
-   "length": 1.17,
+   "length": 1.179,
    "z0": -0.15,
    "z1": 3.7,
-   "gross": 4.503,
+   "gross": 4.541,
    "openingsArea": 0.0,
-   "net": 4.503,
+   "net": 4.541,
    "openings": [],
    "floorSlab": "BS1",
    "ceilingSlab": "RS1",
    "standing": -2.75,
    "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
    "scaffold": true,
-   "scaffoldArea": 3.45,
+   "scaffoldArea": 3.479,
    "meshV_m": 0.0,
    "beads_m": 0.0,
    "meshH_m": 0.0,
@@ -13372,28 +13372,28 @@
    "ownerFloor": "ground",
    "thickness": 0.25,
    "a": [
-    179597.395,
-    576234.087
+    179597.581,
+    576234.012
    ],
    "b": [
     179597.163,
     576234.18
    ],
    "normal": [
-    -0.372,
+    -0.373,
     -0.928
    ],
-   "length": 0.25,
+   "length": 0.451,
    "z0": -0.02,
    "z1": 3.7,
-   "gross": 0.93,
-   "openingsArea": 0.076,
-   "net": 0.854,
+   "gross": 1.678,
+   "openingsArea": 0.074,
+   "net": 1.604,
    "openings": [
     {
      "id": "G15",
-     "s0": 0.22,
-     "s1": 0.25,
+     "s0": 0.421,
+     "s1": 0.45,
      "z0": 1.1,
      "z1": 3.65,
      "kind": "window",
@@ -13407,7 +13407,7 @@
    "standing": -0.15,
    "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
    "scaffold": true,
-   "scaffoldArea": 0.08,
+   "scaffoldArea": 0.151,
    "facade": "S",
    "meshV_m": 0.0,
    "beads_m": 0.0,
@@ -13418,110 +13418,11 @@
    "key": "ground|GW19|out|S#1",
    "type": "exterior",
    "overridden": false,
-   "shift": 0.001
-  },
-  {
-   "kind": "wall",
-   "floor": "ground",
-   "side": "out",
-   "room": null,
-   "roomName": null,
-   "roomType": "outdoor",
-   "owner": "GW19",
-   "ownerKind": "concrete",
-   "ownerFloor": "ground",
-   "thickness": 0.25,
-   "a": [
-    179597.562,
-    576234.019
-   ],
-   "b": [
-    179597.404,
-    576234.083
-   ],
-   "normal": [
-    -0.375,
-    -0.927
-   ],
-   "length": 0.17,
-   "z0": -0.02,
-   "z1": 3.7,
-   "gross": 0.632,
-   "openingsArea": 0.0,
-   "net": 0.632,
-   "openings": [],
-   "floorSlab": "GS8",
-   "ceilingSlab": "FS2",
-   "standing": -0.15,
-   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "scaffold": true,
-   "scaffoldArea": 0.059,
-   "facade": "S",
-   "meshV_m": 0.0,
-   "beads_m": 0.0,
-   "meshH_m": 0.0,
-   "defaultType": "exterior",
-   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
-   "zSource": "פני הריצוף שלפני הקיר 280.48",
-   "key": "ground|GW19|out|S#2",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.028,
-    0.01
-   ]
-  },
-  {
-   "kind": "wall",
-   "floor": "ground",
-   "side": "out",
-   "room": null,
-   "roomName": null,
-   "roomType": "outdoor",
-   "owner": "GW19",
-   "ownerKind": "concrete",
-   "ownerFloor": "ground",
-   "thickness": 0.25,
-   "a": [
-    179597.672,
-    576234.293
-   ],
-   "b": [
-    179597.562,
-    576234.019
-   ],
-   "normal": [
-    0.928,
-    -0.373
-   ],
-   "length": 0.295,
-   "z0": -0.02,
-   "z1": 3.7,
-   "gross": 1.097,
-   "openingsArea": 0.0,
-   "net": 1.097,
-   "openings": [],
-   "floorSlab": "GS8",
-   "ceilingSlab": "FS2",
-   "standing": -0.15,
-   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "scaffold": true,
-   "scaffoldArea": 0.103,
-   "facade": "E",
-   "meshV_m": 0.0,
-   "beads_m": 3.85,
-   "meshH_m": 0.0,
-   "defaultType": "exterior",
-   "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
-   "zSource": "פני הריצוף שלפני הקיר 280.48",
-   "key": "ground|GW19|out|E#1",
-   "type": "exterior",
-   "overridden": false,
    "ext": [
     0.008,
-    0.006
+    0.0
    ],
-   "shift": 0.022
+   "shift": 0.001
   },
   {
    "kind": "wall",
@@ -13539,39 +13440,39 @@
     576235.383
    ],
    "b": [
-    179597.693,
-    576234.29
+    179597.581,
+    576234.012
    ],
    "normal": [
     0.927,
-    -0.375
+    -0.374
    ],
-   "length": 1.179,
+   "length": 1.479,
    "z0": -0.02,
    "z1": 3.7,
-   "gross": 4.386,
+   "gross": 5.502,
    "openingsArea": 0.0,
-   "net": 4.386,
+   "net": 5.502,
    "openings": [],
    "floorSlab": "GS8",
    "ceilingSlab": "FS2",
    "standing": -0.15,
    "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
    "scaffold": true,
-   "scaffoldArea": 0.413,
+   "scaffoldArea": 0.518,
    "facade": "E",
    "meshV_m": 0.0,
-   "beads_m": 0.0,
+   "beads_m": 3.85,
    "meshH_m": 0.0,
    "defaultType": "exterior",
    "typeReason": "קיר חיצוני – טיח צמנטי (השליכט / החיפוי – בקטגוריית חיפויי חוץ)",
    "zSource": "פני הריצוף שלפני הקיר 280.48",
-   "key": "ground|GW19|out|E#2",
+   "key": "ground|GW19|out|E#1",
    "type": "exterior",
    "overridden": false,
    "ext": [
     0.0,
-    0.005
+    0.007
    ],
    "shift": 0.002
   },
@@ -21281,7 +21182,7 @@
    "type": "exterior",
    "overridden": false,
    "ext": [
-    0.008,
+    0.009,
     0.0
    ]
   },
@@ -21334,7 +21235,7 @@
     0.0,
     0.006
    ],
-   "shift": 0.002
+   "shift": 0.003
   },
   {
    "kind": "wall",
@@ -25913,12 +25814,12 @@
       576234.012
      ],
      [
-      179597.5821,
-      576234.0112
+      179597.5828,
+      576234.0109
      ],
      [
-      179597.6941,
-      576234.2892
+      179597.6948,
+      576234.2889
      ]
     ]
    ]
@@ -27444,7 +27345,7 @@
       ],
       [
        179597.191,
-       576234.17,
+       576234.171,
        1.1
       ],
       [
@@ -39766,7 +39667,7 @@
      "area": 0.06,
      "room": null,
      "ext": [
-      0.003,
+      0.0,
       0.006
      ],
      "shift": 0.022
@@ -39815,7 +39716,7 @@
      "room": null,
      "ext": [
       0.028,
-      0.01
+      0.0
      ]
     }
    ],
@@ -57475,16 +57376,16 @@
      576234.926
     ],
     [
-     179596.872,
-     576234.621
-    ],
-    [
      179597.274,
      576234.459
     ],
     [
      179597.274,
      576234.453
+    ],
+    [
+     179597.244,
+     576234.379
     ],
     [
      179597.163,
@@ -57562,24 +57463,6 @@
       576234.926
      ],
      [
-      179596.872,
-      576234.621
-     ],
-     [
-      179596.8727,
-      576234.6227
-     ],
-     [
-      179596.1167,
-      576234.9277
-     ]
-    ],
-    [
-     [
-      179596.872,
-      576234.621
-     ],
-     [
       179597.274,
       576234.459
      ],
@@ -57588,8 +57471,8 @@
       576234.4607
      ],
      [
-      179596.8727,
-      576234.6227
+      179596.1167,
+      576234.9277
      ]
     ],
     [
@@ -58028,6 +57911,10 @@
    "z": 3.45,
    "ringITM": [
     [
+     179598.135,
+     576235.384
+    ],
+    [
      179598.107,
      576235.395
     ],
@@ -58054,19 +57941,11 @@
     [
      179598.135,
      576235.383
-    ],
-    [
-     179598.135,
-     576235.384
-    ],
-    [
-     179598.116,
-     576235.392
     ]
    ],
    "holesITM": [],
-   "area": 0.042793,
-   "net": 0.042793,
+   "area": 0.0428,
+   "net": 0.0428,
    "owner": "BK-G29",
    "ownerKind": "block",
    "floor": "ground",
@@ -58134,24 +58013,6 @@
       179598.1346,
       576235.382
      ]
-    ],
-    [
-     [
-      179598.135,
-      576235.384
-     ],
-     [
-      179598.116,
-      576235.392
-     ],
-     [
-      179598.1151,
-      576235.3897
-     ],
-     [
-      179598.1341,
-      576235.3817
-     ]
     ]
    ]
   },
@@ -58174,8 +58035,8 @@
    "z0": 3.45,
    "z1": 3.5,
    "length": 0.199,
-   "area": 0.009952,
-   "net": 0.009952,
+   "area": 0.009967,
+   "net": 0.009967,
    "owner": "BK-G29",
    "ownerKind": "block",
    "floor": "ground",
@@ -58193,7 +58054,7 @@
     0.0,
     0.021
    ],
-   "shift": 0.032
+   "shift": 0.031
   },
   {
    "kind": "patch",
@@ -58233,7 +58094,7 @@
     0.003,
     0.0
    ],
-   "shift": 0.023
+   "shift": 0.022
   },
   {
    "kind": "patch",
@@ -62453,6 +62314,60 @@
   },
   {
    "kind": "patch",
+   "vertical": false,
+   "part": "soffit",
+   "up": false,
+   "z": 3.5,
+   "ringITM": [
+    [
+     179598.135,
+     576235.384
+    ],
+    [
+     179598.117,
+     576235.391
+    ],
+    [
+     179598.117,
+     576235.394
+    ],
+    [
+     179598.123,
+     576235.409
+    ],
+    [
+     179600.016,
+     576234.645
+    ],
+    [
+     179600.015,
+     576234.625
+    ],
+    [
+     179598.135,
+     576235.384
+    ]
+   ],
+   "holesITM": [],
+   "area": 0.039536,
+   "net": 0.039536,
+   "owner": "FS2",
+   "ownerKind": "slab",
+   "floor": "ground",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=20",
+   "key": "ground|patch|FS2|soffit#1",
+   "type": "exterior",
+   "overridden": false,
+   "hidden": true
+  },
+  {
+   "kind": "patch",
    "vertical": true,
    "part": "side",
    "a": [
@@ -62528,64 +62443,6 @@
     0.0,
     0.011
    ]
-  },
-  {
-   "kind": "patch",
-   "vertical": false,
-   "part": "soffit",
-   "up": false,
-   "z": 3.5,
-   "ringITM": [
-    [
-     179600.016,
-     576234.645
-    ],
-    [
-     179600.015,
-     576234.625
-    ],
-    [
-     179598.135,
-     576235.384
-    ],
-    [
-     179598.135,
-     576235.384
-    ],
-    [
-     179598.12,
-     576235.39
-    ],
-    [
-     179598.117,
-     576235.391
-    ],
-    [
-     179598.117,
-     576235.395
-    ],
-    [
-     179598.123,
-     576235.409
-    ]
-   ],
-   "holesITM": [],
-   "area": 0.039533,
-   "net": 0.039533,
-   "owner": "FS2",
-   "ownerKind": "slab",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=20",
-   "key": "ground|patch|FS2|soffit#1",
-   "type": "exterior",
-   "overridden": false,
-   "hidden": true
   },
   {
    "kind": "patch",
@@ -62792,12 +62649,12 @@
       576235.404
      ],
      [
-      179598.142,
-      576235.3955
+      179598.1415,
+      576235.3957
      ],
      [
-      179598.174,
-      576235.4755
+      179598.1735,
+      576235.4757
      ]
     ]
    ]
@@ -64424,120 +64281,6 @@
    "key": "ground|patch|GW18|side#3",
    "type": "exterior",
    "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179597.679,
-    576234.296
-   ],
-   "b": [
-    179597.675,
-    576234.296
-   ],
-   "normal": [
-    0.0,
-    -1.0
-   ],
-   "z0": -0.014,
-   "z1": 0.2,
-   "length": 0.004,
-   "area": 0.000856,
-   "net": 0.000856,
-   "owner": "GW19",
-   "ownerKind": "concrete",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "ground|patch|GW19|side#1",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.022,
-    0.0
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179597.693,
-    576234.29
-   ],
-   "b": [
-    179597.679,
-    576234.296
-   ],
-   "normal": [
-    -0.394,
-    -0.919
-   ],
-   "z0": -0.01,
-   "z1": 3.7,
-   "length": 0.015,
-   "area": 0.056515,
-   "net": 0.056515,
-   "owner": "GW19",
-   "ownerKind": "concrete",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "ground|patch|GW19|side#2",
-   "type": "exterior",
-   "overridden": false,
-   "hidden": true
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179597.679,
-    576234.296
-   ],
-   "b": [
-    179597.675,
-    576234.296
-   ],
-   "normal": [
-    0.0,
-    -1.0
-   ],
-   "z0": 2.1,
-   "z1": 3.7,
-   "length": 0.004,
-   "area": 0.0064,
-   "net": 0.0064,
-   "owner": "GW19",
-   "ownerKind": "concrete",
-   "floor": "ground",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf HATCH IfcWall; מפלסים: sources/structure/k-21.dxf/sources/structure/k-31.dxf Floor Tags",
-   "key": "ground|patch|GW19|side#3",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.022,
-    0.0
-   ]
   },
   {
    "kind": "patch",
@@ -99723,16 +99466,16 @@
    "scaffold": 0.0
   },
   "ground|interior": {
-   "net": 544.846,
-   "scaffold": 88.115
+   "net": 544.884,
+   "scaffold": 88.144
   },
   "ground|wet": {
    "net": 121.187,
    "scaffold": 0.0
   },
   "ground|exterior": {
-   "net": 233.641,
-   "scaffold": 44.013
+   "net": 233.714,
+   "scaffold": 44.027
   },
   "first|interior": {
    "net": 314.685,

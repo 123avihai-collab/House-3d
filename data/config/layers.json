@@ -15,6 +15,7 @@
       {"label": "איטום קירות המרתף", "layers": ["waterproofing"]},
       {"label": "בטון רזה מתחת לרצפה", "layers": ["leanConcrete"], "colorOf": "בטון רזה (בלי זיון)"},
       {"label": "ארגזי פוליביד", "layers": ["underSlabFormers"], "colorOf": "ארגזי פוליביד"},
+      {"label": "יסודות החומה ההיקפית", "layers": ["perimeterFootings"]},
       {"label": "קורות קרקע", "layers": ["groundFloorBeams", "ceilingBeams"], "colorOf": "קורות"},
       {"label": "רצפת קרקע", "layers": ["groundSlab", "groundOpenZones"], "colorOf": "רצפות ותקרות"},
       {"label": "מדרגות למרתף ולחצר", "layers": ["stairs"]},
@@ -34,7 +35,7 @@
       {"label": "משקופים", "layers": ["lintels"]},
       {"label": "ארגזי תריס", "layers": ["shutterBoxes"]} ] },
     { "id": "yard", "label": "חומות, רצפות חוץ וגינה", "rows": [
-      {"label": "חומות ויסודות", "layers": ["perimeterFootings", "perimeterWalls", "claddingStone"]},
+      {"label": "חומה היקפית", "layers": ["perimeterWalls", "claddingStone"]},
       {"label": "פילר וארון חשמל", "layers": ["pillar", "electricCabinet"]},
       {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
       {"label": "כניסת החניה", "layers": ["gateApron"]},

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 37,
+ "model": 38,
  "date": "23.12.2026",
- "time": "11:08",
- "note": "בדיקת שלד וברזל: קוצי הכלונסאות לפי K-400, ממצאים לפי חומרה ושאלות לקונסטרוקטור",
+ "time": "12:02",
+ "note": "יסודות החומה ההיקפית עברו ל\"שלד\", ליד קורות הקרקע, בנפרד מהחומה",
  "history": [
+  {
+   "model": 38,
+   "date": "23.12.2026",
+   "time": "12:02",
+   "note": "יסודות החומה ההיקפית עברו ל\"שלד\", ליד קורות הקרקע, בנפרד מהחומה"
+  },
   {
    "model": 37,
    "date": "23.12.2026",

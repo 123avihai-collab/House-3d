@@ -7,7 +7,7 @@ export class Registry {
     this.stages = tagsConfig.stages.map(s => s.id);
     this.steps = tagsConfig.sequence;            // construction-step slider (data/config/tags.json)
     this.listeners = [];
-    this.notHouse = new Set(tagsConfig.skeletonNotHouse || []);   // concrete of the plot, not of the house: not part of "רק שלד"
+    this.notHouse = new Set(tagsConfig.skeletonNotHouse || []);   // the perimeter walls: not part of "רק שלד" (their footings are, with the beams – Avihai 23.12.2026)
     // "תקרה" / "רצפה" switches of the floors tab: layer -> [[floor, 'ceiling' | 'slab'], …]
     this.switchOf = {};
     for (const f of tagsConfig.floors) {

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 39,
+ "model": 40,
  "date": "23.12.2026",
- "time": "12:14",
- "note": "עמוד C10: הוחזרה הרצפה שמתחתיו לפי K-21. קורה B-21 מוצגת ברוחב המלא",
+ "time": "12:48",
+ "note": "המדרגה בין החניה לחצר המזרחית: רכיב נפרד לפי K-21 וחתך האדריכל, לא חלק מרצפת הבית",
  "history": [
+  {
+   "model": 40,
+   "date": "23.12.2026",
+   "time": "12:48",
+   "note": "המדרגה בין החניה לחצר המזרחית: רכיב נפרד לפי K-21 וחתך האדריכל, לא חלק מרצפת הבית"
+  },
   {
    "model": 39,
    "date": "23.12.2026",

@@ -42252,50 +42252,6 @@
    "sides": [
     {
      "a": [
-      179592.163,
-      576248.456
-     ],
-     "b": [
-      179592.209,
-      576248.571
-     ],
-     "normal": [
-      -0.928,
-      0.371
-     ],
-     "z0": -0.4,
-     "z1": -0.15,
-     "area": 0.031,
-     "room": null,
-     "shift": 0.004
-    }
-   ],
-   "area": 0.031,
-   "net": 0.031,
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "defaultType": "exterior",
-   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#31",
-   "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "slabEdge",
-   "edge": true,
-   "beam": "GS1",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "width": null,
-   "bottom": -0.4,
-   "top": -0.15,
-   "pergola": false,
-   "flats": [],
-   "sides": [
-    {
-     "a": [
       179592.209,
       576248.571
      ],
@@ -42321,7 +42277,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#32",
+   "key": "unit|beam|GS1#31",
    "type": "exterior",
    "overridden": false
   },
@@ -42364,7 +42320,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#33",
+   "key": "unit|beam|GS1#32",
    "type": "exterior",
    "overridden": false
   },
@@ -42407,7 +42363,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#34",
+   "key": "unit|beam|GS1#33",
    "type": "exterior",
    "overridden": false
   },
@@ -42450,7 +42406,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#35",
+   "key": "unit|beam|GS1#34",
    "type": "exterior",
    "overridden": false
   },
@@ -42494,7 +42450,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#36",
+   "key": "unit|beam|GS1#35",
    "type": "exterior",
    "overridden": false
   },
@@ -42538,7 +42494,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#37",
+   "key": "unit|beam|GS1#36",
    "type": "exterior",
    "overridden": false
   },
@@ -42582,7 +42538,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#38",
+   "key": "unit|beam|GS1#37",
    "type": "exterior",
    "overridden": false
   },
@@ -42626,7 +42582,7 @@
    "defaultType": "exterior",
    "typeReason": "שפת תקרה גלויה – טיח צמנטי",
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|beam|GS1#39",
+   "key": "unit|beam|GS1#38",
    "type": "exterior",
    "overridden": false
   },
@@ -42665,6 +42621,50 @@
    ],
    "area": 0.119,
    "net": 0.119,
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "defaultType": "exterior",
+   "typeReason": "שפת תקרה גלויה – טיח צמנטי",
+   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
+   "key": "unit|beam|GS1#39",
+   "type": "exterior",
+   "overridden": false
+  },
+  {
+   "kind": "slabEdge",
+   "edge": true,
+   "beam": "GS1",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "width": null,
+   "bottom": -0.4,
+   "top": -0.15,
+   "pergola": false,
+   "flats": [],
+   "sides": [
+    {
+     "a": [
+      179592.163,
+      576248.456
+     ],
+     "b": [
+      179592.209,
+      576248.571
+     ],
+     "normal": [
+      -0.928,
+      0.371
+     ],
+     "z0": -0.4,
+     "z1": -0.15,
+     "area": 0.031,
+     "room": null,
+     "shift": 0.004
+    }
+   ],
+   "area": 0.031,
+   "net": 0.031,
    "scaffold": false,
    "scaffoldArea": 0,
    "defaultType": "exterior",
@@ -70020,10 +70020,10 @@
     0.294
    ],
    "z0": -0.47,
-   "z1": -0.435,
+   "z1": -0.43,
    "length": 0.519,
-   "area": 0.018178,
-   "net": 0.018178,
+   "area": 0.020753,
+   "net": 0.020753,
    "owner": "PW5",
    "ownerKind": "perimeter",
    "floor": "site",
@@ -80117,6 +80117,18 @@
    "z": -0.4,
    "ringITM": [
     [
+     179593.324,
+     576250.687
+    ],
+    [
+     179593.324,
+     576250.656
+    ],
+    [
+     179593.296,
+     576250.667
+    ],
+    [
      179593.295,
      576250.668
     ],
@@ -80131,18 +80143,6 @@
     [
      179593.301,
      576250.687
-    ],
-    [
-     179593.324,
-     576250.687
-    ],
-    [
-     179593.324,
-     576250.656
-    ],
-    [
-     179593.296,
-     576250.667
     ]
    ],
    "holesITM": [],
@@ -80162,42 +80162,6 @@
    "type": "exterior",
    "overridden": false,
    "grow": [
-    [
-     [
-      179593.295,
-      576250.668
-     ],
-     [
-      179593.294,
-      576250.669
-     ],
-     [
-      179593.2944,
-      576250.6701
-     ],
-     [
-      179593.2954,
-      576250.6691
-     ]
-    ],
-    [
-     [
-      179593.294,
-      576250.669
-     ],
-     [
-      179593.294,
-      576250.671
-     ],
-     [
-      179593.2944,
-      576250.6721
-     ],
-     [
-      179593.2944,
-      576250.6701
-     ]
-    ],
     [
      [
       179593.324,
@@ -80232,6 +80196,42 @@
      [
       179593.2964,
       576250.6681
+     ]
+    ],
+    [
+     [
+      179593.295,
+      576250.668
+     ],
+     [
+      179593.294,
+      576250.669
+     ],
+     [
+      179593.2944,
+      576250.6701
+     ],
+     [
+      179593.2954,
+      576250.6691
+     ]
+    ],
+    [
+     [
+      179593.294,
+      576250.669
+     ],
+     [
+      179593.294,
+      576250.671
+     ],
+     [
+      179593.2944,
+      576250.6721
+     ],
+     [
+      179593.2944,
+      576250.6701
      ]
     ]
    ]
@@ -92326,22 +92326,22 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179607.475,
-    576234.228
+    179604.347,
+    576235.147
    ],
    "b": [
-    179606.459,
-    576234.638
+    179604.332,
+    576235.11
    ],
    "normal": [
-    -0.374,
-    -0.927
+    0.927,
+    -0.374
    ],
-   "z0": -0.381,
-   "z1": -0.17,
-   "length": 1.095,
-   "area": 0.230803,
-   "net": 0.230803,
+   "z0": -0.37,
+   "z1": -0.33,
+   "length": 0.04,
+   "area": 0.001588,
+   "net": 0.001588,
    "owner": "GS1",
    "ownerKind": "slab",
    "floor": "unit",
@@ -92354,82 +92354,12 @@
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
    "key": "unit|patch|GS1|side#2",
    "type": "none",
-   "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179604.347,
-    576235.147
-   ],
-   "b": [
-    179604.332,
-    576235.111
-   ],
-   "normal": [
-    0.927,
-    -0.374
-   ],
-   "z0": -0.362,
-   "z1": -0.323,
-   "length": 0.04,
-   "area": 0.001523,
-   "net": 0.001523,
-   "owner": "GS1",
-   "ownerKind": "slab",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "none",
-   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#3",
-   "type": "none",
    "overridden": false,
    "ext": [
     0.0,
-    0.007
+    0.006
    ],
-   "shift": 0.025
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179606.459,
-    576234.638
-   ],
-   "b": [
-    179604.466,
-    576235.442
-   ],
-   "normal": [
-    -0.374,
-    -0.927
-   ],
-   "z0": -0.362,
-   "z1": -0.17,
-   "length": 2.15,
-   "area": 0.412012,
-   "net": 0.412012,
-   "owner": "GS1",
-   "ownerKind": "slab",
-   "floor": "unit",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "none",
-   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#4",
-   "type": "none",
-   "overridden": false
+   "shift": 0.024
   },
   {
    "kind": "patch",
@@ -92462,7 +92392,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#5",
+   "key": "unit|patch|GS1|side#3",
    "type": "none",
    "overridden": false,
    "shift": 0.001
@@ -92472,34 +92402,34 @@
    "vertical": true,
    "part": "side",
    "a": [
-    179607.475,
-    576234.228
+    179604.468,
+    576235.441
    ],
    "b": [
     179604.464,
     576235.443
    ],
    "normal": [
-    -0.374,
-    -0.927
+    -0.447,
+    -0.894
    ],
    "z0": -0.17,
    "z1": -0.15,
-   "length": 3.247,
-   "area": 0.064933,
-   "net": 0.064933,
+   "length": 0.004,
+   "area": 8.9e-05,
+   "net": 8.9e-05,
    "owner": "GS1",
    "ownerKind": "slab",
    "floor": "unit",
    "room": null,
    "roomType": "outdoor",
-   "defaultType": "none",
-   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#6",
-   "type": "none",
+   "key": "unit|patch|GS1|side#4",
+   "type": "exterior",
    "overridden": false
   },
   {
@@ -92533,7 +92463,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת); Floor Tag O.K=-0.15 D=25; אזור: sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (זיהוי בלבד); sources/structure/k-21.dxf (קווים, מפלסים)",
-   "key": "unit|patch|GS1|side#7",
+   "key": "unit|patch|GS1|side#5",
    "type": "none",
    "overridden": false,
    "ext": [
@@ -93592,6 +93522,76 @@
     0.0,
     0.007
    ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179607.475,
+    576234.228
+   ],
+   "b": [
+    179606.626,
+    576234.57
+   ],
+   "normal": [
+    -0.374,
+    -0.927
+   ],
+   "z0": -0.382,
+   "z1": -0.31,
+   "length": 0.915,
+   "area": 0.065878,
+   "net": 0.065878,
+   "owner": "GS9",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "none",
+   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab (שני קווים) + IfcAnnotation \"מדרגה\"; sources/architecture/חומה מזרחית + מערבית - מבט על קנמ 1-10.pdf (חתך בחומה המזרחית, 1:100); מפלסים: Floor Tags K-21 ‎-0.31 / ‎-0.47 D=25",
+   "key": "unit|patch|GS9|side#1",
+   "type": "none",
+   "overridden": false
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179606.626,
+    576234.57
+   ],
+   "b": [
+    179604.468,
+    576235.441
+   ],
+   "normal": [
+    -0.374,
+    -0.927
+   ],
+   "z0": -0.364,
+   "z1": -0.31,
+   "length": 2.327,
+   "area": 0.125669,
+   "net": 0.125669,
+   "owner": "GS9",
+   "ownerKind": "slab",
+   "floor": "unit",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "none",
+   "typeReason": "השלמה – רום מדרגה בחוץ (שפת רצפה מעל הריצוף): בלי טיח – חיפוי המדרגה עם הריצוף (ק69, ק72)",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf IfcSlab (שני קווים) + IfcAnnotation \"מדרגה\"; sources/architecture/חומה מזרחית + מערבית - מבט על קנמ 1-10.pdf (חתך בחומה המזרחית, 1:100); מפלסים: Floor Tags K-21 ‎-0.31 / ‎-0.47 D=25",
+   "key": "unit|patch|GS9|side#2",
+   "type": "none",
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -95340,23 +95340,23 @@
    "kind": "filler",
    "vertical": true,
    "a": [
-    179605.3881,
-    576227.437
+    179604.3471,
+    576235.1472
    ],
    "b": [
-    179605.5407,
-    576227.9335
+    179604.3322,
+    576235.1104
    ],
    "normal": [
-    -0.9559,
-    0.2937
+    0.9273,
+    -0.3743
    ],
-   "z0": -0.435,
-   "z1": -0.418,
-   "length": 0.519,
+   "z0": -0.33,
+   "z1": -0.31,
+   "length": 0.04,
    "area": 0,
    "net": 0,
-   "floor": "site",
+   "floor": "roof",
    "room": null,
    "roomType": "outdoor",
    "type": "exterior",
@@ -95364,7 +95364,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#56"
+   "key": "roof|fill#56"
   },
   {
    "kind": "filler",
@@ -95400,36 +95400,6 @@
    "kind": "filler",
    "vertical": true,
    "a": [
-    179604.3472,
-    576235.1474
-   ],
-   "b": [
-    179604.3323,
-    576235.1106
-   ],
-   "normal": [
-    0.9273,
-    -0.3743
-   ],
-   "z0": -0.323,
-   "z1": -0.304,
-   "length": 0.04,
-   "area": 0,
-   "net": 0,
-   "floor": "roof",
-   "room": null,
-   "roomType": "outdoor",
-   "type": "exterior",
-   "defaultType": "exterior",
-   "overridden": false,
-   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
-   "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#58"
-  },
-  {
-   "kind": "filler",
-   "vertical": true,
-   "a": [
     179601.2961,
     576235.735
    ],
@@ -95454,7 +95424,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#59"
+   "key": "unit|fill#58"
   },
   {
    "kind": "filler",
@@ -95484,7 +95454,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#60"
+   "key": "roof|fill#59"
   },
   {
    "kind": "filler",
@@ -95514,7 +95484,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#61"
+   "key": "unit|fill#60"
   },
   {
    "kind": "filler",
@@ -95544,7 +95514,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#62"
+   "key": "unit|fill#61"
   },
   {
    "kind": "filler",
@@ -95574,7 +95544,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#63"
+   "key": "unit|fill#62"
   },
   {
    "kind": "filler",
@@ -95604,7 +95574,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#64"
+   "key": "ground|fill#63"
   },
   {
    "kind": "filler",
@@ -95634,7 +95604,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#65"
+   "key": "unit|fill#64"
   },
   {
    "kind": "filler",
@@ -95664,7 +95634,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#66"
+   "key": "ground|fill#65"
   },
   {
    "kind": "filler",
@@ -95694,7 +95664,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#67"
+   "key": "unit|fill#66"
   },
   {
    "kind": "filler",
@@ -95724,7 +95694,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#68"
+   "key": "unit|fill#67"
   },
   {
    "kind": "filler",
@@ -95754,7 +95724,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#69"
+   "key": "ground|fill#68"
   },
   {
    "kind": "filler",
@@ -95784,7 +95754,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#70"
+   "key": "site|fill#69"
   },
   {
    "kind": "filler",
@@ -95814,7 +95784,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#71"
+   "key": "site|fill#70"
   },
   {
    "kind": "filler",
@@ -95844,7 +95814,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#72"
+   "key": "site|fill#71"
   },
   {
    "kind": "filler",
@@ -95874,7 +95844,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#73"
+   "key": "site|fill#72"
   },
   {
    "kind": "filler",
@@ -95904,7 +95874,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#74"
+   "key": "site|fill#73"
   },
   {
    "kind": "filler",
@@ -95934,7 +95904,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#75"
+   "key": "ground|fill#74"
   },
   {
    "kind": "filler",
@@ -95964,7 +95934,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#76"
+   "key": "ground|fill#75"
   },
   {
    "kind": "filler",
@@ -95994,7 +95964,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#77"
+   "key": "ground|fill#76"
   },
   {
    "kind": "filler",
@@ -96024,7 +95994,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#78"
+   "key": "unit|fill#77"
   },
   {
    "kind": "filler",
@@ -96054,7 +96024,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#79"
+   "key": "unit|fill#78"
   },
   {
    "kind": "filler",
@@ -96084,7 +96054,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#80"
+   "key": "unit|fill#79"
   },
   {
    "kind": "filler",
@@ -96114,7 +96084,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#81"
+   "key": "unit|fill#80"
   },
   {
    "kind": "filler",
@@ -96144,7 +96114,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#82"
+   "key": "unit|fill#81"
   },
   {
    "kind": "filler",
@@ -96174,7 +96144,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#83"
+   "key": "ground|fill#82"
   },
   {
    "kind": "filler",
@@ -96204,7 +96174,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#84"
+   "key": "ground|fill#83"
   },
   {
    "kind": "filler",
@@ -96234,7 +96204,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#85"
+   "key": "ground|fill#84"
   },
   {
    "kind": "filler",
@@ -96264,7 +96234,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#86"
+   "key": "ground|fill#85"
   },
   {
    "kind": "filler",
@@ -96294,7 +96264,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#87"
+   "key": "ground|fill#86"
   },
   {
    "kind": "filler",
@@ -96324,7 +96294,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#88"
+   "key": "unit|fill#87"
   },
   {
    "kind": "filler",
@@ -96354,7 +96324,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#89"
+   "key": "ground|fill#88"
   },
   {
    "kind": "filler",
@@ -96384,7 +96354,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#90"
+   "key": "ground|fill#89"
   },
   {
    "kind": "filler",
@@ -96414,7 +96384,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#91"
+   "key": "first|fill#90"
   },
   {
    "kind": "filler",
@@ -96444,7 +96414,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#92"
+   "key": "first|fill#91"
   },
   {
    "kind": "filler",
@@ -96474,7 +96444,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#93"
+   "key": "ground|fill#92"
   },
   {
    "kind": "filler",
@@ -96504,7 +96474,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#94"
+   "key": "unit|fill#93"
   },
   {
    "kind": "filler",
@@ -96534,7 +96504,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#95"
+   "key": "ground|fill#94"
   },
   {
    "kind": "filler",
@@ -96564,7 +96534,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#96"
+   "key": "ground|fill#95"
   },
   {
    "kind": "filler",
@@ -96594,7 +96564,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#97"
+   "key": "unit|fill#96"
   },
   {
    "kind": "filler",
@@ -96624,7 +96594,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#98"
+   "key": "unit|fill#97"
   },
   {
    "kind": "filler",
@@ -96654,7 +96624,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#99"
+   "key": "unit|fill#98"
   },
   {
    "kind": "filler",
@@ -96684,7 +96654,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#100"
+   "key": "ground|fill#99"
   },
   {
    "kind": "filler",
@@ -96714,7 +96684,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#101"
+   "key": "ground|fill#100"
   },
   {
    "kind": "filler",
@@ -96744,7 +96714,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#102"
+   "key": "ground|fill#101"
   },
   {
    "kind": "filler",
@@ -96774,7 +96744,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#103"
+   "key": "ground|fill#102"
   },
   {
    "kind": "filler",
@@ -96804,7 +96774,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#104"
+   "key": "site|fill#103"
   },
   {
    "kind": "filler",
@@ -96834,7 +96804,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#105"
+   "key": "unit|fill#104"
   },
   {
    "kind": "filler",
@@ -96864,7 +96834,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#106"
+   "key": "unit|fill#105"
   },
   {
    "kind": "filler",
@@ -96894,7 +96864,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#107"
+   "key": "unit|fill#106"
   },
   {
    "kind": "filler",
@@ -96924,7 +96894,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#108"
+   "key": "unit|fill#107"
   },
   {
    "kind": "filler",
@@ -96954,7 +96924,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#109"
+   "key": "first|fill#108"
   },
   {
    "kind": "filler",
@@ -96984,7 +96954,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#110"
+   "key": "ground|fill#109"
   },
   {
    "kind": "filler",
@@ -97014,7 +96984,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#111"
+   "key": "ground|fill#110"
   },
   {
    "kind": "filler",
@@ -97044,7 +97014,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#112"
+   "key": "first|fill#111"
   },
   {
    "kind": "filler",
@@ -97074,7 +97044,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#113"
+   "key": "ground|fill#112"
   },
   {
    "kind": "filler",
@@ -97104,7 +97074,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#114"
+   "key": "first|fill#113"
   },
   {
    "kind": "filler",
@@ -97134,7 +97104,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#115"
+   "key": "ground|fill#114"
   },
   {
    "kind": "filler",
@@ -97164,7 +97134,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#116"
+   "key": "first|fill#115"
   },
   {
    "kind": "filler",
@@ -97194,7 +97164,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#117"
+   "key": "ground|fill#116"
   },
   {
    "kind": "filler",
@@ -97224,7 +97194,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#118"
+   "key": "ground|fill#117"
   },
   {
    "kind": "filler",
@@ -97254,7 +97224,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "first|fill#119"
+   "key": "first|fill#118"
   },
   {
    "kind": "filler",
@@ -97284,7 +97254,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "roof|fill#120"
+   "key": "roof|fill#119"
   }
  ],
  "waterproofing": [
@@ -98824,7 +98794,7 @@
    "scaffold": 5.442
   },
   "site|exterior": {
-   "net": 207.709,
+   "net": 207.712,
    "scaffold": 5.441
   },
   "site|cladding": {
@@ -98836,7 +98806,7 @@
    "scaffold": 0.0
   },
   "unit|none": {
-   "net": 1.309,
+   "net": 0.793,
    "scaffold": 0.0
   }
  },

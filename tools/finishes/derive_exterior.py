@@ -319,15 +319,17 @@ def main():
             for g in getattr(rest, 'geoms', [rest]):
                 if g.area < ST['minArea_m2'] or g.distance(zpoly) > 0.01: continue
                 k += 1; top = sl['topRel']; zc = top; lay = []
-                for lid in ('extAdhesive', 'extTile'):
+                fx = ST.get('finish', {}).get(sl['id'])   # a step whose finished level is drawn: screed up to it, then the usual layers
+                if fx: tt = dict(tt, extFill=r3(fx['finishRel'] - top - STACK))
+                for lid in (('extFill', 'extProofing') if fx else ()) + ('extAdhesive', 'extTile'):
                     lay.append(dict(id=lid, z0=r3(zc), z1=r3(zc + tt[lid]), thickness_m=tt[lid], status='provisional')); zc += tt[lid]
                 fin = r3(zc)
-                zones.append(dict(room=f'ext:STP{k}', floor='ground', outdoor=True, step=True, roomName=f'מדרגה – ראש {sl["id"]} מחוץ לקירות ({k})', roomType='paving', slab=sl['id'],
+                zones.append(dict(room=f'ext:STP{k}', floor='ground', outdoor=True, step=True, roomName=fx['label'] if fx else f'מדרגה – ראש {sl["id"]} מחוץ לקירות ({k})', roomType='paving', slab=sl['id'],
                                   area=r3(g.area), void_m2=0.0, slabTop=top, finishRel=fin, finishMin=fin, finishMax=fin, buildUp_m=r3(fin - top), skirting_m=0, wallTiling=None,
                                   parts=[dict(ringITM=[[r3(x), r3(y)] for x, y in list(g.exterior.coords)[:-1]], holesITM=[])], surface=None, planeSlope_pct=0, planeFallAzimuth_deg=None,
-                                  spots=[], dropped=[], layers=lay, fillVolume_m3=0.0, tileType=None, status='provisional', slabStatus=sl['status'],
-                                  check=dict(minFill_m=BU['minFill_m'], ok=True, fillMin_m=0.0, fillMax_m=0.0),
-                                  source=f"ראש הבטון של {sl['id']} (data/structure/floor-ground.json, {top:+.2f}) מחוץ לקירות ולאזורי הריצוף – דבק + אריח ישר על הבטון (בקשת אביחי 14.11.2026)"))
+                                  spots=[], dropped=[], layers=lay, fillVolume_m3=r3(g.area * tt['extFill']) if fx else 0.0, tileType=None, status='provisional', slabStatus=sl['status'],
+                                  check=dict(minFill_m=BU['minFill_m'], ok=not fx or tt['extFill'] >= BU['minFill_m'], fillMin_m=r3(tt['extFill']) if fx else 0.0, fillMax_m=r3(tt['extFill']) if fx else 0.0),
+                                  source=fx['source'] if fx else f"ראש הבטון של {sl['id']} (data/structure/floor-ground.json, {top:+.2f}) מחוץ לקירות ולאזורי הריצוף – דבק + אריח ישר על הבטון (בקשת אביחי 14.11.2026)"))
     # ---- step fronts (risers): every edge between two paved zones with a level step – cladding from the lower finish to the
     # higher one, on the face of the higher zone (in front of it, over the lower paving); the joints follow the shared grid (JS)
     risers = []

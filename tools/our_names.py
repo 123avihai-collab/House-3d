@@ -92,7 +92,7 @@ for fl, ps in places.items():   # two rooms with one name (the two "חדר" upst
             for p in same: p[0] = f'{nm} {ADJ[side(cen, centroid(p[1]))]}'
 # outdoor zones of K-21 (the slab faces): places for the walls / beams outside the rooms
 for s in ground['slab']:
-    if s['zone'] not in ('house', 'mamad'):
+    if s['zone'] not in ('house', 'mamad', 'eastStep'):   # the step is a part of the east yard, not a place
         places['ground'].append([s['zoneLabel'].split(' / ')[0], s['footprintITM']])
 ZONE = lambda s: 'הבית' if s['zone'] == 'house' else s['zoneLabel'].split(' / ')[0]
 houseC = centroid(ground['slab'][0]['footprintITM'])
@@ -133,6 +133,7 @@ for w in framing['basementWalls']:
     ring = w['footprintITM']; add(w['id'], 'K-11', 'קיר מרתף', '', where(ring, 'unit'), ring)
 # slabs (no slab has a name on the sheets)
 for s in ground['slab']:
+    if s['zone'] == 'eastStep': add(s['id'], 'K-21', 'מדרגה', '', 'בין החניה לחצר המזרחית', s['footprintITM']); continue   # drawn as "מדרגה", no size
     add(s['id'], 'K-21', 'רצפה', str(cm(s['thickness_m'])), ZONE(s), s['footprintITM'])
 for s in ground['ceiling']['slab']:
     add(s['id'], 'K-31', 'תקרה', str(cm(s['thickness_m'])), f"O.K {s['topRel']:+.2f}", s['footprintITM'])

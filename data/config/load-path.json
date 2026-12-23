@@ -2,7 +2,7 @@
  "_doc": "קבועים לבדיקת מסלול העומסים (tools/load_path.py). בדיקת סבירות בלבד – לא חישוב של קונסטרוקטור.",
  "tolerances_m": {"bearing": 0.08, "end": 0.1, "couple": 0.8, "slab": 0.25, "_doc": "bearing – הפרש מפלס שעדיין נחשב נשיאה. end – הארכת הקורה בקצה לזיהוי מפגש. couple – מרחק מינימלי בין שני סמכים. slab – עובי תקרה שהעומס עובר דרכה."},
  "loads": {"concrete": 2500, "dead": 500, "live": 150, "balcony": 350, "unit": "ק\"ג/מ\"ר (בטון: ק\"ג/מ\"ק)", "source": "K-11…K-43, K-400 כותרת: \"עומס קבוע נוסף = 500 / עומס שימושי = 150 / עומס מרפסות = 350 ק\"ג/מ\"ר\". בטון: 25 kN/m³, EN 1991-1-1 טבלה A.1"},
- "balconyZones": ["terrace", "parking", "southYard", "westYard", "eastYard"],
+ "balconyZones": ["terrace", "parking", "southYard", "westYard", "eastYard", "eastStep"],
  "factors": {"G": 1.35, "Q": 1.5, "source": "EN 1990 טבלה A1.2(B). התקן המחייב הוא ת\"י 412 / ת\"י 466 – לא בידינו"},
  "fyd_t_cm2": 4.43, "fcd_t_cm2": 0.204,
  "materialsSource": "ב-30 מהגיליונות. פלדה 500 – הנחה (לא כתובה). EN 1992-1-1 §3.1.6, §3.2.7: fcd = 30/1.5, fyd = 500/1.15 MPa",

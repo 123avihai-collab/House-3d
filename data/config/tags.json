@@ -546,6 +546,7 @@
  "outdoorZones": [
   "terrace",
   "eastYard",
+  "eastStep",
   "southYard",
   "westYard",
   "parking"

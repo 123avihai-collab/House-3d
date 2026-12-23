@@ -68,7 +68,7 @@ def kgm(d):
 
 FLOOR_HE = {'unit': 'יחידת דיור', 'ground': 'קרקע', 'first': "קומה א'", 'roof': 'גג', 'site': 'מגרש'}
 ZONE_HE = {'house': 'בית', 'terrace': 'מרפסת', 'parking': 'חניה', 'southYard': 'חצר דרום', 'westYard': 'חצר מערב',
-           'eastYard': 'חצר מזרח', 'mamad': 'ממ"ד', 'entry': 'כניסה'}
+           'eastYard': 'חצר מזרח', 'eastStep': 'מדרגה לחניה', 'mamad': 'ממ"ד', 'entry': 'כניסה'}
 
 
 def parse_stirrup(texts):
@@ -191,7 +191,7 @@ def collect():
     for s in fg['slab']:
         ce = centroid(s['footprintITM'])
         e = add('slabs', id=s['id'], name=f"רצפת קרקע {s['id']} – {s.get('zoneLabel') or ZONE_HE.get(s['zone'], s['zone'])}", floor='ground',
-                step='groundSlab' if s['zone'] not in ('terrace', 'parking', 'southYard', 'westYard', 'eastYard') else 'outdoorSlabs',
+                step='groundSlab' if s['zone'] not in ('terrace', 'parking', 'southYard', 'westYard', 'eastYard', 'eastStep') else 'outdoorSlabs',
                 loc=loc(*ce, f"O.K {s['topRel']:+.2f}"), H=s['thickness_m'], A=s['area_m2'], P=r3(ring_perim(s['footprintITM'])),
                 shape='A·t', waste='concreteCast', price='concrete_b30', status=s['status'], source=s['source'], L=None, W=None)
         e['fw'] = [('edges', '{P}*{H}', 'שולי רצפה; התחתית על ארגזי הפרדה')]

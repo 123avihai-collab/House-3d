@@ -69,12 +69,18 @@ for (x0, y0, x1, y1), H in zip(sorted(rects, key=lambda r: r[0]), CFG['hatches']
 # the roof slab ends at the outer lip of the overflow gutter (section A: the lip is poured with the pool, up to the same 280.33)
 _g = Polygon(T['outerITM']).difference(Polygon(PL['gutter']['ringOuterITM']).buffer(0.0005, join_style=2)); _g = max(getattr(_g, 'geoms', [_g]), key=lambda q: q.area)
 ROOF = [[r3(x), r3(y)] for x, y in list(_g.exterior.coords)[:-1]]
+# the concrete itself = the outline less the openings. An opening flush with the edge of the slab is a notch, not a hole: as a hole on the
+# outline the slab was drawn as triangles over the openings (model 43)
+_s = Polygon(ROOF)
+for h in hatches: _s = _s.difference(Polygon(h['openingITM']).buffer(0.006, join_style=2))
+_s = _s.buffer(-0.01, join_style=2).buffer(0.01, join_style=2)
+PIECES = [dict(ringITM=[[r3(x), r3(y)] for x, y in list(q.exterior.coords)[:-1]], holesITM=[[[r3(x), r3(y)] for x, y in list(i.coords)[:-1]] for i in q.interiors]) for q in getattr(_s, 'geoms', [_s])]
 roofBottom = T['floorFinish'] + CFG['roof']['innerHeight_m']
 out = dict(_doc='מכסי ריצוף מעל חדר המכונות של הבריכה (אביחי 13.11.2026): מכסה שקוע מרוצף – מסגרת נירוסטה, מגש שממולא בריצוף באותה פריסה כמו הריצוף מסביב, ציר בצד אחד, פתיחה ל-95° בבוכנות. נוצר ע"י tools/finishes/derive_hatches.py – לא לערוך ידנית.',
            source=f'{PDF}; data/structure/pool.json; data/finishes/exterior/hatches-config.json', status='provisional',
            scale=dict(pt_per_m=r3(K), ratio=f'1:{100 * 28.3465 / K:.1f}', fromPoolLength=r3(kx), fromPoolWidth=r3(ky), check='מישורי הפנים של הבריכה בתוכנית מול הבריכה ב-K-21 (pool.json, פחות קירות 0.20) – בשני הצירים',
                       note=f'מידות החניה בתוכנית (600 / 500) לא תואמות את קווי המידה שלהן ב-1:100 ({k600:.2f} / {k500:.2f} נק\'/מ\') – לא שימשו'),
-           roof=dict(ringITM=ROOF, bottom=r3(roofBottom), top=T['top'], thickness_m=r3(T['top'] - roofBottom), status='provisional',
+           roof=dict(ringITM=ROOF, pieces=PIECES, bottom=r3(roofBottom), top=T['top'], thickness_m=r3(T['top'] - roofBottom), status='provisional',
                      source=f"data/structure/pool.json tank: floorFinish {T['floorFinish']} + 'גובה פנים 180' (חתך א) = תחתית התקרה; ראש = ראש הקירות {T['top']}"),
            product=CFG['product'], hatches=hatches)
 json.dump(out, open(os.path.join(ROOT, 'data/finishes/exterior/hatches.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

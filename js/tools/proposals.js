@@ -32,7 +32,9 @@ export class Proposals {
     const walls = [app.data.floorGround, app.data.floorFirst, app.data.floorRoof].flatMap(F => F?.walls || []);
     this.gaps = (app.data.pileBearing?.piles || []).filter(b => b.status === 'gap').map(b => ({ id: `gap-${b.id}`, tag: `${b.id} · לא נתמך`, marks: [{ layer: 'piles', id: b.id }] }));
     this.held = this.list.filter(c => c.onHold).map(c => ({ id: `held-${c.id}`, tag: `${c.id} · בהמתנה לקונסטרוקטור`, marks: walls.filter(w => w.cancelledBy === c.id).map(w => ({ id: w.id })) }));
-    this.marked = [...this.queries, ...this.gaps, ...this.held];
+    // … and every element whose value no sheet confirms (Avihai 23.12.2026: "לסמן דברים שאתה לא בטוח בהם") – data/verification/unsure-marks.json
+    this.unsure = (app.data.unsureMarks?.marks || []).map(u => ({ ...u, tag: `לא מאומת · ${u.title}` }));
+    this.marked = [...this.queries, ...this.gaps, ...this.held, ...this.unsure];
     this.qById = Object.fromEntries(this.marked.map(c => [c.id, c]));
     this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
     this.live = {};   // id -> status changed in the model
@@ -138,7 +140,11 @@ export class Proposals {
   refresh() { const a = this.app; a.registry.apply(a.store.get()); a.viewer.invalidate(); a.ui.syncTop?.(); a.ui.refreshPanel('notes'); a.ui.refreshPanel('layers'); }
   // the red marks on / off: on also lights their layers
   setMode(on) { const L = this.app.store.get().layers; this.app.store.set({ proposals: !!on, ...(on ? { layers: { ...L, ownerChanges: true, attentionMarks: true } } : {}) }, { label: 'proposals' }); }
-  count() { return this.pending().length + this.queries.length + this.gaps.length + (this.app.data.attentionMarks?.marks || []).length; }
+  count() { return this.pending().length + this.queries.length + this.gaps.length + this.unsure.length + (this.app.data.attentionMarks?.marks || []).length; }
+
+  // the unverified value of an element (card), and the way to it (list)
+  unsureOf(it) { return this.unsure.find(u => u.marks.some(k => k.id === String(it?.meta.id) && k.layer === it.tags.layer)) || null; }
+  goUnsure(u) { const it = this.app.registry.items.find(i => this.unsureOf(i) === u); if (!it) return; if (!this.app.store.get().proposals) this.setMode(true); this.app.tools.search.show(it); }
 
   // ---------------------------------------------------------------- jump to a change (its step and place)
   go(c, t = c) {

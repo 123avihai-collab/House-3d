@@ -358,12 +358,12 @@ export function buildPool(ctx) {
   const P = PL.pool, T = PL.tank;
   // slabs
   const ps = body('pool:slabs', p => coords.H0 + p.topRel > T.floorFinish + 0.01); ps.add(lbl(`בריכה · רצפה ${P.floorFinish.toFixed(2)} · תחתית ${P.slabUndersideWest.toFixed(2)}/${P.slabUndersideEast.toFixed(2)}`, P.outerITM, P.floorFinish + 0.4));
-  registry.add(ps, { floor: 'unit', system: 'structure', stage: 'slab', layer: 'pool' }, { name: 'רצפת הבריכה (זמני)', status: 'provisional',
+  registry.add(ps, { floor: 'unit', system: 'structure', stage: 'slab', layer: 'pool' }, { id: 'pool-floor', name: 'רצפת הבריכה (זמני)', status: 'provisional',
     rows: [['מפלס רצפה (גמר)', coords.fmtH(P.floorFinish)], ['תחתית (ראשי כלונסאות)', `${coords.fmtH(P.slabUndersideWest)} מערב · ${coords.fmtH(P.slabUndersideEast)} מזרח`],
       ['מפלס סיפון', coords.fmtH(P.deck)], ['שטח חוץ', `${P.area_m2.toFixed(2)} מ"ר`]], note: P.note, source: P.source });
   scene.add(ps);
   const ts = body('pool:slabs', p => coords.H0 + p.topRel <= T.floorFinish + 0.01); ts.add(lbl(`חדר מכונות / בור איזון · רצפה ${T.floorFinish.toFixed(2)}`, T.outerITM, T.floorFinish + 0.4));
-  registry.add(ts, { floor: 'unit', system: 'structure', stage: 'slab', layer: 'pool' }, { name: 'רצפת חדר מכונות / בור איזון (זמני)', status: 'provisional',
+  registry.add(ts, { floor: 'unit', system: 'structure', stage: 'slab', layer: 'pool' }, { id: 'pool-tank', name: 'רצפת חדר מכונות / בור איזון (זמני)', status: 'provisional',
     rows: [['רצפה (גמר)', coords.fmtH(T.floorFinish)], ['עובי רצפה', `${Math.round(T.slabThickness_m * 100)} ס"מ`], ['ראש כלונס 32', coords.fmtH(T.pile32Head)]], note: T.note, source: T.source });
   scene.add(ts);
   // walls (from the slab underside up to the deck)
@@ -379,14 +379,14 @@ export function buildPool(ctx) {
     const o = G.ringOuterITM, mid = [[(o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2]];
     wg.add(lbl('תעלת גלישה', mid, G.lipTop + 0.3));
   }
-  registry.add(wg, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'pool' }, { name: 'קירות הבריכה, תעלת הגלישה, תעלת הכיסוי וחדר המכונות (זמני)', status: 'provisional',
+  registry.add(wg, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'pool' }, { id: 'pool-walls', name: 'קירות הבריכה, תעלת הגלישה, תעלת הכיסוי וחדר המכונות (זמני)', status: 'provisional',
     rows: [['ראש קיר (סיפון)', coords.fmtH(P.deck)], ['תעלת גלישה – רוחב / רצפה', G ? `${Math.round(G.width_m * 100)} ס"מ · ${coords.fmtH(G.floor)}` : '—'],
       ['תעלת כיסוי – רצפה / תחתית', PL.channel ? `${coords.fmtH(PL.channel.floor)} · ${coords.fmtH(PL.channel.bottom)}` : '—'], ['חדר מכונות – תחתית', coords.fmtH(T.slabUnderside)]],
     note: `${P.note} ${P.stepsNote || ''} ${G?.note || ''} ${T.note} ${T.joinedToPool || ''} ${PL.channel?.note || ''}`, source: `${P.source}; ${T.source}` });
   scene.add(wg);
   {
-    const rg = prism(RF.ringITM, RF.bottom, RF.top, ...data.hatches.hatches.map(h => h.openingITM));
-    registry.add(rg, { floor: 'ground', system: 'structure', stage: 'slab', step: 'outdoorSlabs', layer: 'pool' }, { name: 'תקרת חדר המכונות – עם 2 פתחים למכסים (זמני)', status: 'provisional',
+    const rg = new THREE.Group(); for (const p of RF.pieces) rg.add(prism(p.ringITM, RF.bottom, RF.top, ...p.holesITM));
+    registry.add(rg, { floor: 'ground', system: 'structure', stage: 'slab', step: 'outdoorSlabs', layer: 'pool' }, { id: 'pool-roof', name: 'תקרת חדר המכונות – עם 2 פתחים למכסים (זמני)', status: 'provisional',
       rows: [['תחתית / ראש', `${RF.bottom.toFixed(2)} / ${RF.top.toFixed(2)} (${Math.round(RF.thickness_m * 100)} ס"מ)`], ['פתחים', data.hatches.hatches.map(h => `${h.label} ${Math.round(h.clear_m[0] * 100)}×${Math.round(h.clear_m[1] * 100)}`).join(' · ')]],
       source: RF.source, note: 'בחתך א התקרה מצוירת ברצף עם רצפת המשטח ונוצקת איתה. עובי לפי "גובה פנים 180" – זמני (open-issues #216).' });
     scene.add(rg);

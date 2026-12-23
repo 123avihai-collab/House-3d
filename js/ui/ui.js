@@ -753,6 +753,8 @@ export class UI {
     const qs = (app.data.ownerChanges?.changes || []).filter(c => c.kind === 'query');
     if (qs.length) box.append(h('h4', {}, 'לבירור (לא בשכבת ההצעות)'), ...qs.map(c => h('div', { class: 'oc query' },
       h('a', { href: '#', class: 'ptitle', onclick: (e) => { e.preventDefault(); P.go(c); } }, `${c.id} · ${c.title}`), h('details', {}, h('summary', {}, 'הערה'), h('div', {}, c.description)))));
+    if (P.unsure.length) box.append(h('h4', {}, `לא מאומת מול תוכנית (${P.unsure.length})`), ...P.unsure.map(u => h('div', { class: 'oc query' },
+      h('a', { href: '#', class: 'ptitle', onclick: (e) => { e.preventDefault(); P.goUnsure(u); } }, u.title), h('details', {}, h('summary', {}, u.whom), h('div', {}, u.what)))));
     box.append(h('div', { class: 'muted' }, P.where === 'db' ? 'הסטטוסים נשמרים במסד הארטיפקט – קלוד יסנכרן ל-owner-changes.json.' : 'הסטטוסים נשמרים בדפדפן הזה.'));
     return box;
   }
@@ -1095,6 +1097,7 @@ export class UI {
       info.size ? h('div', { class: 'size' }, ...(info.comp?.meta.size || [['אורך', info.size[0].toFixed(2)], ['רוחב', info.size[1].toFixed(2)], ['גובה', info.size[2].toFixed(2)]]).map(([k, v]) => h('div', {}, h('b', { dir: 'ltr' }, v), h('small', {}, k)))) : '',
       h('div', { class: 'lines' }, t ? line('שייך ל', [name(T.floors, t.floor), name(T.systems, t.system)].filter(Boolean).join(' · ')) : '',
         step >= 0 ? line('נבנה בשלב', `${step + 1} · ${T.sequence[step].label}`) : '', line('מיקום', info.place, true)),
+      (() => { const u = info.comp && this.app.proposals?.unsureOf(info.comp); return u ? h('div', { class: 'warn' }, h('b', {}, `לא מאומת · ${u.whom}: `), u.what) : ''; })(),
       info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)

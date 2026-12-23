@@ -99,8 +99,8 @@ async function main() {
     section: { hOn: false, hLevel: 3, vOn: false, vAxis: 'E', vPos: 0, vFlip: false },
     dropCeiling: {},   // dropped-ceiling heights changed in the model: { floor: rel. level } over data/finishes/dropped-ceiling.json
     notes: [], bookmarks: [], labelsOff: {},
-    // proposals layer (js/tools/proposals.js): false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
-    proposals: false, proposalShow: {},
+    // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
+    proposals: true, proposalShow: {},
     quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },
   };
   const store = new StateStore(defaults);
@@ -151,8 +151,8 @@ async function main() {
   app.flyToPoint = (n) => { const t = coords.toLocal(n.E, n.N, n.H); viewer.flyTo(t, t.clone().add(new THREE.Vector3(6, 6, 6))); };
   app.viewLink = () => {
     const v = app.currentView(); const s = store.get();
-    const oc = s.proposals ? '1' : '';
-    return `${location.origin}${location.pathname}#v=${[...v.cam, ...v.target].join(',')}&stage=${data.tags.sequence[s.stageIndex]?.id || ''}&date=${s.sun.date}&t=${s.sun.minutes}${oc ? '&prop=1' : ''}`;
+    const oc = s.proposals ? '1' : '0';
+    return `${location.origin}${location.pathname}#v=${[...v.cam, ...v.target].join(',')}&stage=${data.tags.sequence[s.stageIndex]?.id || ''}&date=${s.sun.date}&t=${s.sun.minutes}&prop=${oc}`;
   };
   let playTimer = null;
   app.toggleSunPlay = () => {

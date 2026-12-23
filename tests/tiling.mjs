@@ -59,6 +59,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
         item: a.registry.items.some(i => i.meta.kind === 'tiles' && i.meta.variant?.change && i.meta.name.includes(f.name)) }; });
     const nf = r.followers.filter(f => !f.none).length;
     r.tileItems = a.registry.items.filter(i => i.meta.kind === 'tiles').length - nf;
+    a.store.set({ proposals: false });   // counted in plan mode; the model opens with the proposals on since model 44
     r.visibleTiles = a.registry.items.filter(i => i.meta.kind === 'tiles' && i.object.visible).length;
     r.placeholder1 = a.registry.items.filter(i => i.meta.kind === 'floorLayer' && i.tags.layer === 'floorTile').length;
     r.panelRows = document.querySelectorAll('#panel .tiling tr.zone-row').length;

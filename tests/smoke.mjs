@@ -136,6 +136,9 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     info.walkEyeAboveGround = await page.evaluate(() => { const a = window.__app; const c = a.viewer.camera.position; const g = a.nav.groundAt(c.x, c.z, c.y + 5); a.nav.stopWalk(); return g == null ? null : +(c.y - g).toFixed(3); });
     for (const t of ['layers', 'floors', 'sun', 'section', 'tools', 'nav', 'notes', 'electric', 'settings']) await page.evaluate((t) => window.__app.ui.openTab(t), t);
     info.exportOk = await page.evaluate(() => JSON.parse(window.__app.store.exportJson()).app === 'house3d-5187');
+    // the red marks are on when the model opens, and every "not verified" row finds its element (Avihai 23.12.2026)
+    const un = await page.evaluate(() => { const P = window.__app.proposals; return { on: window.__app.store.get().proposals, lost: P.unsure.filter(u => u.marks.some(k => !window.__app.registry.items.some(i => String(i.meta.id) === k.id && i.tags.layer === k.layer))).map(u => u.id) }; });
+    if (!un.on || un.lost.length) errors.push('red marks: ' + JSON.stringify(un));
     // proposals layer (js/tools/proposals.js): plan mode = no waiting change and no red mark; proposals mode = the red ones;
     // approved = joins the plan (shown in plan mode, not red); rejected = never shown
     info.ownerChange = await page.evaluate(() => {

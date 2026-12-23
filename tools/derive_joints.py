@@ -108,8 +108,9 @@ def pool_parts():
         + [(x, z(t['slabUnderside']), z(roof)) for x in polys(tw)] + [(x, z(t['slabUnderside']), z(g['bottom'])) for x in polys(tank.intersection(lip))] \
         + [(P(w).difference(pw), z(t['slabUnderside']), z(t['underGutterWallsTop'])) for w in t['underGutterWallsITM']]
     def pit(f, b):   # floor over the whole outline (under the lip too), walls beside the lip
-        out, inn = P(c['outerITM']), P(c['innerITM']).difference(lip); ring = out.difference(lip)
-        return [(out, z(b), min(z(f), z(g['bottom'])))] + ([(ring, z(g['bottom']), z(f))] if f > g['bottom'] else []) + ([(out.intersection(lip), z(f), z(g['bottom']))] if f < g['bottom'] else []) + [(ring.difference(inn), z(f), z(q['deckSlabTop']))]
+        solid = lambda x: x.buffer(-0.01, join_style=2).buffer(0.01, join_style=2)   # no mm-wide sliver along the lip (drawn as a lid over the pit, model 43)
+        out, inn = P(c['outerITM']), P(c['innerITM']).difference(lip); ring = solid(out.difference(lip))
+        return [(out, z(b), min(z(f), z(g['bottom'])))] + ([(ring, z(g['bottom']), z(f))] if f > g['bottom'] else []) + ([(out.intersection(lip), z(f), z(g['bottom']))] if f < g['bottom'] else []) + [(solid(ring.difference(inn)), z(f), z(q['deckSlabTop']))]
     pits = {'orig': pit(c['floor'], c['bottom'])}
     for x in J('data/changes/owner-changes.json')['changes']:
         y = x.get('poolChannel')
@@ -345,8 +346,12 @@ def main():
         old = J('data/structure/joint-display.json'); stale = sorted(k for k in set(old['elements']) | set(out) if len((old['elements'].get(k) or {}).get('pieces', [])) != len((out.get(k) or {}).get('pieces', [])))
         if old.get('fit') != json.loads(json.dumps(fitted)): stale.append('fit')
         if old.get('bodies') != json.loads(json.dumps(bodies)): stale.append('bodies')
+        # every outline must be a clean polygon: one that crosses or touches itself is drawn as triangles over the opening (model 43, the cover pit and the machine-room roof)
+        rf = J('data/finishes/exterior/hatches.json')['roof']['pieces']
+        broken = [k for S in (out, bodies, {'machine-room roof': dict(pieces=rf)}) for k, v in S.items() for q in v['pieces'] if not Polygon(q['ringITM'], q.get('holesITM') or []).is_valid]
+        if broken: print('outline crosses itself:', sorted(set(broken)))
         if stale: print('joint-display.json is out of date – run tools/derive_joints.py:', stale)
-        sys.exit(1 if rest or opened or stale else 0)
+        sys.exit(1 if rest or opened or stale or broken else 0)
     json.dump(res, open(os.path.join(ROOT, 'data/structure/joint-display.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'_doc': 'tools/derive_joints.py', 'byRule': n, 'stillShared': rest + opened, 'toAsk': ask, 'fitted': done, 'drawingClashes': clash, 'pairs': pairs}, open(os.path.join(ROOT, 'docs/verification/joints.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

@@ -50,7 +50,7 @@ export class Prefs {
   snapshot(withStage) {
     const s = this.app.store.get(), o = {};
     for (const k of KEYS) if (k !== 'stageIndex' || withStage) o[k] = structuredClone(s[k]);
-    o.houseAxes = s.quality?.houseAxes !== false;
+    o.houseAxes = s.quality?.houseAxes !== false; o.proposals = s.proposals !== false;
     return o;
   }
   apply(v, { record = true } = {}) {
@@ -62,6 +62,8 @@ export class Prefs {
       for (const id of this.allIds()) if (!(id in v.layers) || this.hidden?.(id)) patch.layers[id] = false;
     }
     if ('houseAxes' in v) patch.quality = { ...s.quality, houseAxes: v.houseAxes };   // the X / Y / Z icon stays off once turned off
+    patch.proposals = v.proposals !== false;   // the red marks: on, unless turned off by hand (Avihai 23.12.2026); a view saved before = on
+    if (!('proposals' in v)) patch.layers = { ...(patch.layers || s.layers), ownerChanges: true, attentionMarks: true };
     if (v.labelsOff) patch.labelsOff = { ...v.labelsOff };
     if (v.floors) patch.floors = Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, { ...f, ...(v.floors[k] || {}) }]));
     if (v.stageIndex != null && v.stageIndex < this.app.data.tags.sequence.length) patch.stageIndex = v.stageIndex;
@@ -116,7 +118,7 @@ export class Prefs {
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);
-    this.apply(p.last || start?.view, { record: false });
+    this.apply(p.last || start?.view || {}, { record: false });
     // layers moved to "מוסתרות" / removed from the model stay off even with no saved view
     const L = this.app.store.get().layers, off = [...(p.binned || []), ...(p.dropped || [])].filter(id => L[id] !== false);
     if (off.length) this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(id => [id, false])) } }, { record: false });

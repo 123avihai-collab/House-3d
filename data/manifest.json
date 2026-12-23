@@ -31,6 +31,7 @@
   "plumbingFoundations": "data/systems/plumbing-foundations.json",
   "ownerChangesGeometry": "data/changes/owner-changes-geometry.json",
   "attentionMarks": "data/verification/attention-marks.json",
+  "unsureMarks": "data/verification/unsure-marks.json",
   "pool": "data/structure/pool.json",
   "floorGround": "data/structure/floor-ground.json",
   "floorFirst": "data/structure/floor-first.json",

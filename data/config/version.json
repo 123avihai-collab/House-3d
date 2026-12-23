@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 36,
+ "model": 37,
  "date": "23.12.2026",
- "time": "10:54",
- "note": "היציקות לא נכנסות לקורות, הוסרו ריבועים קטנים, פוליביד בסגול, מתג אחד לסימון האדום",
+ "time": "11:08",
+ "note": "בדיקת שלד וברזל: קוצי הכלונסאות לפי K-400, ממצאים לפי חומרה ושאלות לקונסטרוקטור",
  "history": [
+  {
+   "model": 37,
+   "date": "23.12.2026",
+   "time": "11:08",
+   "note": "בדיקת שלד וברזל: קוצי הכלונסאות לפי K-400, ממצאים לפי חומרה ושאלות לקונסטרוקטור"
+  },
   {
    "model": 36,
    "date": "23.12.2026",

@@ -96,7 +96,7 @@ def load():
 
 def pool_parts():
     """the pool, its overflow gutter, the machine room under the deck and the cover pit (pool.json, sections A / B): concrete up to the deck
-    slab 280.33 (the pool walls up to the deck). The slabs lie between the walls; the pit shares the gutter's outer lip"""
+    slab 280.35 (the pool walls up to the deck). The slabs lie between the walls; the pit shares the gutter's outer lip"""
     PL = J('data/structure/pool.json'); H0 = J('data/site/origin.json')['H0']; q, g, t, c = (PL[k] for k in ('pool', 'gutter', 'tank', 'channel')); z = lambda v: round(v - H0, 4)
     roof = J('data/finishes/exterior/hatches.json')['roof']['bottom']; low = min(q['slabUndersideWest'], q['slabUndersideEast'])
     pw = unary_union([P(w).buffer(0.004, join_style=2) for w in q['wallsITM']]).buffer(-0.004, join_style=2); pin = P(q['outerITM']).difference(pw.buffer(0.002))

@@ -146,6 +146,10 @@ if 'frontStreet' in D:
     if abs(F['section']['measuredWidth_m'] - F['section']['total_m']) > 0.05: errors.append('frontStreet width differs from the typical section')
     if abs(F['elevation']['chainOrigin']['endCheck']['deviation_m']) > 0.05: errors.append('frontStreet elevation chain does not close on corner 2420')
     if any(abs(v / F['elevation']['nominal_pt_per_m'] - 1) > 0.01 for v in F['elevation']['segmentScale_pt_per_m']): errors.append('frontStreet elevation scale is not 1:100')
+# the concrete around the pool is the slab tag of K-21 (O.K=-0.15), not a level measured on the architect's section (23.12.2026)
+if 'pool' in D and 'floorGround' in D:
+    gs2 = next((s for s in D['floorGround']['slab'] if s['id'] == 'GS2'), None)
+    if gs2 and abs(D['pool']['pool']['deckSlabTop'] - D['origin']['H0'] - gs2['topRel']) > 0.0005: errors.append('pool deckSlabTop differs from GS2 (K-21)')
 if errors:
     print('DATA ERRORS:'); [print(' -', e) for e in errors]; sys.exit(1)
 print(f'data OK: {len(D)} files')

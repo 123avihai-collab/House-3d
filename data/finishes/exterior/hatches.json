@@ -85,10 +85,10 @@
    }
   ],
   "bottom": 280.13,
-  "top": 280.33,
-  "thickness_m": 0.2,
+  "top": 280.35,
+  "thickness_m": 0.22,
   "status": "provisional",
-  "source": "data/structure/pool.json tank: floorFinish 278.33 + 'גובה פנים 180' (חתך א) = תחתית התקרה; ראש = ראש הקירות 280.33"
+  "source": "data/structure/pool.json tank: floorFinish 278.33 + 'גובה פנים 180' (חתך א) = תחתית התקרה; ראש = הרצפה מסביב 280.35 (K-21, O.K=-0.15)"
  },
  "product": {
   "label": "מכסה שקוע למילוי ריצוף – נירוסטה 316, בוכנות, פתיחה 95°",

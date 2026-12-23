@@ -6,7 +6,7 @@ Openings: the two rectangles "פתח מכונות" / "פתח בור איזון" 
 (sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf, vector rects), measured from the pool's inner east and
 south faces (the pool water rectangle of the same plan). Scale checked on the plan's own dimensions (600 / 500 cm).
 Placed in ITM from data/structure/pool.json (pool outer ring, wall 0.20).
-The machine-room roof slab: its underside from section A ("גובה פנים 180" above the floor 278.33), top = walls top 280.33.
+The machine-room roof slab: its underside from section A ("גובה פנים 180" above the floor 278.33), top = the deck slab around, 280.35 (K-21 O.K=-0.15).
 Product data (frame, tray, struts): data/finishes/exterior/hatches-config.json (provisional – a product type, no supplier yet).
 Output: data/finishes/exterior/hatches.json.  Run from the repo root:  python3 tools/finishes/derive_hatches.py
 """
@@ -66,7 +66,7 @@ for (x0, y0, x1, y1), H in zip(sorted(rects, key=lambda r: r[0]), CFG['hatches']
                         fromPoolInnerFaces_m=dict(west=[r3(a0), r3(a1)], south=[r3(b0), r3(b1)]), hinge=H['hinge'],
                         status='provisional', source=f"{PDF}: מלבן הפתח (וקטור, נק' {x0}–{x1} × {y0}–{y1}), קנ\"מ {K:.2f} נק'/מ' (מאומת מול הבריכה ב-K-21); מיקום – ממישורי הפנים של הבריכה (data/structure/pool.json outerITM, קיר 0.20)"))
 
-# the roof slab ends at the outer lip of the overflow gutter (section A: the lip is poured with the pool, up to the same 280.33)
+# the roof slab ends at the outer lip of the overflow gutter (section A: the lip is poured with the pool, up to the same level)
 _g = Polygon(T['outerITM']).difference(Polygon(PL['gutter']['ringOuterITM']).buffer(0.0005, join_style=2)); _g = max(getattr(_g, 'geoms', [_g]), key=lambda q: q.area)
 ROOF = [[r3(x), r3(y)] for x, y in list(_g.exterior.coords)[:-1]]
 # the concrete itself = the outline less the openings. An opening flush with the edge of the slab is a notch, not a hole: as a hole on the
@@ -81,7 +81,7 @@ out = dict(_doc='מכסי ריצוף מעל חדר המכונות של הברי�
            scale=dict(pt_per_m=r3(K), ratio=f'1:{100 * 28.3465 / K:.1f}', fromPoolLength=r3(kx), fromPoolWidth=r3(ky), check='מישורי הפנים של הבריכה בתוכנית מול הבריכה ב-K-21 (pool.json, פחות קירות 0.20) – בשני הצירים',
                       note=f'מידות החניה בתוכנית (600 / 500) לא תואמות את קווי המידה שלהן ב-1:100 ({k600:.2f} / {k500:.2f} נק\'/מ\') – לא שימשו'),
            roof=dict(ringITM=ROOF, pieces=PIECES, bottom=r3(roofBottom), top=T['top'], thickness_m=r3(T['top'] - roofBottom), status='provisional',
-                     source=f"data/structure/pool.json tank: floorFinish {T['floorFinish']} + 'גובה פנים 180' (חתך א) = תחתית התקרה; ראש = ראש הקירות {T['top']}"),
+                     source=f"data/structure/pool.json tank: floorFinish {T['floorFinish']} + 'גובה פנים 180' (חתך א) = תחתית התקרה; ראש = הרצפה מסביב {T['top']} (K-21, O.K=-0.15)"),
            product=CFG['product'], hatches=hatches)
 json.dump(out, open(os.path.join(ROOT, 'data/finishes/exterior/hatches.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'scale {K:.3f} pt/m = 1:{100 * 28.3465 / K:.1f} (pool length {kx:.3f}, width {ky:.3f}; parking dims 600: {k600:.2f}, 500: {k500:.2f} – not used)')

@@ -21,7 +21,7 @@ TANK_WALL = 0.20          # K-400: 530.8→542.2 pt = 0.20 m
 POOL_FINISH_LAYER = 0.27  # "27": floor finish 279.30 -> structural slab top 279.03 (section A)
 POOL_SLAB_TOP, POOL_SLAB_BOT_E, POOL_SLAB_BOT_W = 279.03, 278.83, 279.03   # 20 cm slab; sloped 4.9% (section B) -> ~0.20 m higher at the shallow end
 POOL_WALL_BOTTOM = 278.13 # section A draws both pool walls down to 278.13 – conflicts with K-400 pile heads 279.30/279.00 (open-issues); model: south wall (shared with the machine room) only
-DECK_SLAB_TOP = 280.33    # deck slab top (finish 280.48)
+DECK_SLAB_TOP = 280.35    # deck slab top: K-21 slab tag O.K=-0.15 beside the pool (and "concrete level -0.15" in the sheet title). The engineer's written level decides; section A / B measure 280.33 (corrected 23.12.2026)
 GUTTER_W, LIP_W, GUTTER_FLOOR, GUTTER_BOT = 0.25, 0.20, 280.25, 280.05   # overflow gutter (תעלת גלישה): width K-400 (0.247) / section A (0.24-0.25); levels section A / B: floor 488.7 pt = 280.25, underside 500.0 pt = 280.05 (deck slab top 484.2 pt = 280.33); corrected 23.12.2026, was 280.13
 CHANNEL_FLOOR, CHANNEL_BOTTOM = 280.10, 279.90               # cover-shutter pit (section B, re-measured 14.11.2026: floor 38 cm below the 280.48 deck, clear 0.34 under the drawn lid line), slab 20 cm
 PLAN = 'sources/structure/pool-walls/בריכה מבט על קמה קנמ 1-10.pdf'
@@ -118,11 +118,11 @@ def main():
                  'stepsSource': f'{PLAN} (מדרגות, משטח); {SEC} (חתך ב – רומים)',
                  'pileHeads': {'west_28_30': r3(min(west)), 'east_29_31': r3(min(east))},
                  'status': 'provisional',
-                 'note': 'מחתכי הבריכה (קנ"מ 1:50 אומת): סיפון 280.48 (משטח בטון 280.33), רצפה 279.30 בעומק 1.20 ("118"), שכבת גמר 27 ס"מ, רצפת בטון 279.03–278.83 (20 ס"מ, משופעת 4.9% – בצד הרדוד גבוהה בכ-20 ס"מ), קירות 20 ס"מ יורדים עד 278.13. תעלת גלישה ברוחב 24 ס"מ מסביב (רצפה 280.25). ראשי כלונסאות 28–31 (279.30/279.00) נכנסים לקירות. מצע מתחת לרצפה – לא כתוב.',
+                 'note': 'מחתכי הבריכה (קנ"מ 1:50 אומת): סיפון 280.48 (משטח בטון 280.35 לפי K-21, O.K=-0.15. בחתך נמדד 280.33), רצפה 279.30 בעומק 1.20 ("118"), שכבת גמר 27 ס"מ, רצפת בטון 279.03–278.83 (20 ס"מ, משופעת 4.9% – בצד הרדוד גבוהה בכ-20 ס"מ), קירות 20 ס"מ יורדים עד 278.13. תעלת גלישה ברוחב 24 ס"מ מסביב (רצפה 280.25). ראשי כלונסאות 28–31 (279.30/279.00) נכנסים לקירות. מצע מתחת לרצפה – לא כתוב.',
                  'source': f'{F.K21} (קירות הבריכה, IfcWall); {SEC} (מפלסים); {F.K400} (ראשי כלונסאות 28–31)'},
         'gutter': {'ringOuterITM': ring(gut), 'ringInnerITM': ring(gut_in), 'width_m': GUTTER_W, 'lipWidth_m': LIP_W,
                    'floor': GUTTER_FLOOR, 'bottom': GUTTER_BOT, 'lipTop': DECK_SLAB_TOP, 'status': 'source',
-                   'note': 'תעלת גלישה סביב הבריכה: רוחב 25 ס"מ + שפה חיצונית 20 ס"מ (K-400: טבעת 45 ס"מ סביב הבריכה; חתך א). רצפת התעלה 280.25–280.05 (20 ס"מ), ראש השפה 280.33. במזרח השפה היא הקיר המערבי של תעלת הכיסוי; בדרום – הקיר הצפוני של חדר המכונות.',
+                   'note': 'תעלת גלישה סביב הבריכה: רוחב 25 ס"מ + שפה חיצונית 20 ס"מ (K-400: טבעת 45 ס"מ סביב הבריכה; חתך א). רצפת התעלה 280.25–280.05 (20 ס"מ), ראש השפה 280.35 (K-21, O.K=-0.15). במזרח השפה היא הקיר המערבי של תעלת הכיסוי; בדרום – הקיר הצפוני של חדר המכונות.',
                    'source': f'{F.K400}; {SEC}'},
         'channel': {'outerITM': ring(ch_outer), 'area_m2': r3(ch_outer.area), 'wallsITM': [ring(q) for q in ch_walls], 'top': DECK,
                     'innerITM': ring(ch_inner), 'innerWidth_m': r3(ch_in_sides[0]), 'innerLength_m': r3(ch_in_sides[1]),

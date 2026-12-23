@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 44,
+ "model": 45,
  "date": "23.12.2026",
- "time": "17:33",
- "note": "סימון אדום דלוק בפתיחה, כולל אלמנטים לא מאומתים. תוקנו תקרת חדר המכונות ופיר כיסוי הבריכה",
+ "time": "20:59",
+ "note": "בדיקת מודל 43 מול הקונסטרוקטור: ראש הבטון סביב הבריכה, הפיר ותקרת חדר המכונות 280.35 לפי K-21",
  "history": [
+  {
+   "model": 45,
+   "date": "23.12.2026",
+   "time": "20:59",
+   "note": "בדיקת מודל 43 מול הקונסטרוקטור: ראש הבטון סביב הבריכה, הפיר ותקרת חדר המכונות 280.35 לפי K-21"
+  },
   {
    "model": 44,
    "date": "23.12.2026",

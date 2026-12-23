@@ -148,7 +148,7 @@ def main():
             U = unary_union([P] + deck).buffer(0.002, join_style=2).buffer(-0.002, join_style=2)
             if U.geom_type != 'Polygon': raise SystemExit(f"{sl['id']}: the pool deck does not join the slab")
             for dp in deck: slabParts.append(dict(ringITM=[[r3(x), r3(y)] for x, y in list(dp.exterior.coords)[:-1]], slabTop=r3(deckTop), area=r3(dp.area),
-                                                 source='data/structure/pool.json pool.deckSlabTop (חתכי הבריכה: "משטח בטון 280.33"); השטח – tools/finishes/derive_exterior.py pool_deck()'))
+                                                 source='data/structure/pool.json pool.deckSlabTop (K-21: O.K=-0.15 = 280.35); השטח – tools/finishes/derive_exterior.py pool_deck()'))
             P = U
         inc = FIT.get('include', {}).get(sl['id'], {}).get('handles', [])
         near = []

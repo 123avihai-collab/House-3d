@@ -490,9 +490,9 @@
        576252.148
       ]
      ],
-     "slabTop": -0.17,
+     "slabTop": -0.15,
      "area": 7.652,
-     "source": "data/structure/pool.json pool.deckSlabTop (חתכי הבריכה: \"משטח בטון 280.33\"); השטח – tools/finishes/derive_exterior.py pool_deck()"
+     "source": "data/structure/pool.json pool.deckSlabTop (K-21: O.K=-0.15 = 280.35); השטח – tools/finishes/derive_exterior.py pool_deck()"
     },
     {
      "ringITM": [
@@ -553,9 +553,9 @@
        576242.782
       ]
      ],
-     "slabTop": -0.17,
+     "slabTop": -0.15,
      "area": 3.748,
-     "source": "data/structure/pool.json pool.deckSlabTop (חתכי הבריכה: \"משטח בטון 280.33\"); השטח – tools/finishes/derive_exterior.py pool_deck()"
+     "source": "data/structure/pool.json pool.deckSlabTop (K-21: O.K=-0.15 = 280.35); השטח – tools/finishes/derive_exterior.py pool_deck()"
     },
     {
      "ringITM": [
@@ -801,18 +801,18 @@
      "dz0": null,
      "dz1": -0.02,
      "z0": -0.15,
-     "z1": -0.04,
-     "thickness_m": 0.11,
+     "z1": -0.044,
+     "thickness_m": 0.106,
      "min_m": 0.09,
-     "max_m": 0.13,
+     "max_m": 0.11,
      "status": "provisional"
     },
     {
      "id": "extProofing",
      "dz0": -0.02,
      "dz1": -0.017,
-     "z0": -0.04,
-     "z1": -0.037,
+     "z0": -0.044,
+     "z1": -0.041,
      "thickness_m": 0.003,
      "status": "provisional"
     },
@@ -820,8 +820,8 @@
      "id": "extAdhesive",
      "dz0": -0.017,
      "dz1": -0.01,
-     "z0": -0.037,
-     "z1": -0.03,
+     "z0": -0.041,
+     "z1": -0.034,
      "thickness_m": 0.007,
      "status": "provisional"
     },
@@ -829,13 +829,13 @@
      "id": "extTile",
      "dz0": -0.01,
      "dz1": -0.0,
-     "z0": -0.03,
-     "z1": -0.02,
+     "z0": -0.034,
+     "z1": -0.024,
      "thickness_m": 0.01,
      "status": "placeholder"
     }
    ],
-   "fillVolume_m3": 6.658,
+   "fillVolume_m3": 6.429,
    "tileType": null,
    "status": "provisional",
    "slabStatus": "approx",
@@ -846,7 +846,7 @@
     "minFill_m": 0.03,
     "ok": true,
     "fillMin_m": 0.09,
-    "fillMax_m": 0.13
+    "fillMax_m": 0.11
    },
    "source": "פני ריצוף: data/site/development-heights.json (sources/permit/permit-sheet1-gramushka.dwg, ישויות 180F7, 180FA, 180FD, 18100, 18160, 18414); פני בטון ופוליגון: data/structure/floor-ground.json GS2 (sources/structure/k-21.dxf IfcSlab + קווי קירות/עמודים (פאה משורטטת)); שכבות: data/finishes/floors/exterior-buildup.json"
   },
@@ -2653,8 +2653,8 @@
      "id": "extTile",
      "dz0": -0.01,
      "dz1": -0.0,
-     "z0": -0.03,
-     "z1": -0.02,
+     "z0": -0.034,
+     "z1": -0.024,
      "thickness_m": 0.01,
      "status": "placeholder"
     }
@@ -2761,8 +2761,8 @@
      "id": "extTile",
      "dz0": -0.01,
      "dz1": -0.0,
-     "z0": -0.03,
-     "z1": -0.02,
+     "z0": -0.034,
+     "z1": -0.024,
      "thickness_m": 0.01,
      "status": "placeholder"
     }

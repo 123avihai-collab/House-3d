@@ -1590,7 +1590,7 @@
    "b": "pool:walls",
    "owner": "pool:walls",
    "rule": "pool",
-   "volume_m3": 0.002,
+   "volume_m3": 0.0022,
    "height_m": 0.25
   },
   {

@@ -492,7 +492,7 @@ export class TilingWorkshop {
   }
   // exterior zone: the finish surface (from the permit spots) and the build-up under the tile
   extInfo(z) {
-    if (z.r.step && z.r.layers.some(l => l.id === 'extSlope' || l.id === 'extFill' || l.id === 'floorFill')) return h('div', { class: 'muted' }, `מדרגה בין החניה לחצר המזרחית: בטון ${z.r.slabTop.toFixed(2)} (K-21), פני ריצוף ${z.r.finishRel.toFixed(3)}. הגובה זמני (open-issues #266).`);
+    if (z.r.step && z.r.layers.some(l => l.id === 'extFill')) return h('div', { class: 'muted' }, `${z.r.roomName}: בטון ${z.r.slabTop.toFixed(2)}, בטון שיפועים ${f2(z.r.check.fillMin_m * 100)} ס"מ, איטום, דבק ואריח – פני ריצוף ${z.r.finishRel.toFixed(3)}, לפי חתך האדריכל. באותה רשת פוגות.`);
     if (z.r.step) return h('div', { class: 'muted' }, `ראש בטון ${z.r.slab} מחוץ לקירות (${z.r.slabTop.toFixed(2)}): דבק + אריח ישר על הבטון, פני ריצוף ${z.r.finishRel.toFixed(3)} – באותה רשת פוגות. הפרונט שלו – חיפוי פרונט מדרגה. זמני (open-issues #217).`);
     if (z.r.stairLanding) return h('div', { class: 'muted' }, `משטח הכניסה ליחידה בתחתית מדרגות החוץ ${z.r.stairLanding}: פני ריצוף ${z.r.finishRel.toFixed(2)} על רצפת המרתף ${z.r.slab} (${z.r.slabTop.toFixed(2)}). שכבות כמו בפנים: ` + z.r.layers.map(l => `${this.F.BU.layers.find(x => x.id === l.id)?.short || l.id} ${f2(l.thickness_m * 100)} ס"מ`).join(' → ') + ' – זמני (open-issues #215).');
     if (z.r.hatch) return h('div', {}, h('div', { class: 'muted' }, `מכסה מרוצף נפתח מעל חדר המכונות (${z.r.hatch}): הריצוף על המכסה – באותה רשת פוגות של האזור ${z.r.slab}. מסגרת ובוכנות – זמני (open-issues #216).`), this.hatchButtons([z.r.hatch]));

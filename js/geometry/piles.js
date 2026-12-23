@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { shown } from '../core/names.js';
+import { jointOf } from './joints.js';
 
 // Piles from data/structure/piles.json: cylinders from head level down to head − L.
 export function buildPiles(ctx) {
@@ -15,15 +16,23 @@ export function buildPiles(ctx) {
   const stats = { count: 0, drill_m: 0, concrete_m3: 0, byType: {} };
   for (const p of data.piles.piles) {
     const headAbs = coords.H0 + p.headRel, tipAbs = coords.H0 + p.tipRel;
-    const len = headAbs - tipAbs, r = p.diameter_m / 2;
+    // the pile ends under the beam it carries (joints, K-400 pile head detail); the level of the sheet stays in the rows below
+    const cut = jointOf(data, `pile:${p.id}`)?.pieces || [], shownTop = cut.length ? coords.H0 + cut[0].topRel : headAbs;
+    const len = shownTop - tipAbs, r = p.diameter_m / 2;
     const geo = new THREE.CylinderGeometry(r, r, len, P.radialSegments, 1);
     // world-metre UVs: u around circumference, v along length
     const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2 * Math.PI * r, uv.getY(i) * len);
     const bg = bearing[p.id], gap = bg?.status === 'gap';
     const m = new THREE.Mesh(geo, mat);
-    m.position.copy(coords.toLocal(p.E, p.N, (headAbs + tipAbs) / 2));
+    m.position.copy(coords.toLocal(p.E, p.N, (shownTop + tipAbs) / 2));
     m.castShadow = true; m.receiveShadow = true;
     const g = new THREE.Group(); g.add(m);
+    for (const q of cut.slice(1)) {   // beside a beam that only touches its side
+      const o = coords.toLocal(p.E, p.N, coords.H0 + q.bottomRel);
+      const sh = new THREE.Shape(q.ringITM.map(([E, N]) => new THREE.Vector2(E - p.E, N - p.N)));
+      const pg = new THREE.ExtrudeGeometry(sh, { depth: q.topRel - q.bottomRel, bevelEnabled: false }); pg.rotateX(-Math.PI / 2);
+      const pm = new THREE.Mesh(pg, m.material); pm.position.copy(o); pm.castShadow = pm.receiveShadow = true; g.add(pm);
+    }
     // x-ray copy only while looking at the piles stage (later stages show beams / slabs in front of the piles)
     const gm = new THREE.Mesh(geo, ghost); gm.position.copy(m.position); gm.renderOrder = 5; gm.raycast = () => {};
     const gg = new THREE.Group(); gg.add(gm); scene.add(gg);
@@ -40,7 +49,8 @@ export function buildPiles(ctx) {
       rows: [
         ['קוטר', `${Math.round(p.diameter_m * 100)} ס"מ`],
         ['אורך L', `${p.length_m} מ'`],
-        ['מפלס ראש', coords.fmtH(headAbs)], ...(p.sheetHeadRel != null ? [['מפלס ראש ב-K-400', coords.fmtH(coords.H0 + p.sheetHeadRel)]] : []),
+        [p.sheetHeadRel != null ? 'מפלס ראש' : 'מפלס ראש (K-400)', coords.fmtH(headAbs)], ...(p.sheetHeadRel != null ? [['מפלס ראש ב-K-400', coords.fmtH(coords.H0 + p.sheetHeadRel)]] : []),
+        ...(cut.length ? [['סיתות עד תחתית הבטון שמעל – לאישור הקונסטרוקטור', coords.fmtH(shownTop)]] : []),
         ['מפלס תחתית (ראש − L)', coords.fmtH(tipAbs)],
         ['מיקום (ITM)', coords.fmtEN(p.E, p.N)],
         ['עומס תכנוני', `${p.designLoad_t} טון`],

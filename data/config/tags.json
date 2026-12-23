@@ -254,8 +254,8 @@
  "skeletonSystems": [
   "structure"
  ],
- "_docSkeletonNotHouse": "'רק שלד' = שלד הבית בלבד: בטון של המגרש שאינו הבית (חומות ויסודותיהן) לא מוצג (אביחי 22.12.2026)",
- "skeletonNotHouse": ["perimeterFootings", "perimeterWalls"],
+ "_docSkeletonNotHouse": "'רק שלד' = שלד הבית בלבד: החומות לא מוצגות (אביחי 22.12.2026). יסודות החומות כן מוצגים, עם הקורות (אביחי 23.12.2026)",
+ "skeletonNotHouse": ["perimeterWalls"],
  "sequence": [
   {
    "id": "existing",
@@ -361,6 +361,12 @@
    "includes": []
   },
   {
+   "id": "perimeterFootings",
+   "label": "יסודות חומות",
+   "hint": "יסודות החומות ההיקפיות על כלונסאות 100–118 (K-400), עם קורות הקרקע. ברזל החומה יוצא מהיסוד, והחומה עצמה נוצקת בהמשך (אביחי 23.12.2026).",
+   "includes": []
+  },
+  {
    "id": "groundSlab",
    "label": "רצפת קרקע",
    "hint": "קורות K-21 של הבית, ראשי קירות המרתף, ראש הכלונס הכפול ורצפת הבית (כולל התקרה מעל המרתף, הכניסה והממ\"ד) – יציקה אחת; מדרגות הבטון מרתף←קרקע.",
@@ -456,12 +462,6 @@
    "includes": []
   },
   {
-   "id": "perimeterFootings",
-   "label": "יסודות חומות",
-   "hint": "יסודות החומות ההיקפיות על כלונסאות 100–118 (K-400).",
-   "includes": []
-  },
-  {
    "id": "perimeterWalls",
    "label": "חומות",
    "hint": "החומות ההיקפיות עד ראש החומה (חזיתות החומות), פילר המערכות וחדר האשפה.",
@@ -546,6 +546,7 @@
  "outdoorZones": [
   "terrace",
   "eastYard",
+  "eastStep",
   "southYard",
   "westYard",
   "parking"

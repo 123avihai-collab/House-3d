@@ -18,6 +18,7 @@ import elements  # noqa: E402
 PDF = ROOT / 'sources/structure/K-400-תכנית יסודות.pdf'
 CFG = json.load(open(ROOT / 'data/config/plans.json', encoding='utf-8'))
 SHEET = CFG['sheets']['K-400']
+ST = json.load(open(ROOT / 'data/quantities/boq-params.json', encoding='utf-8'))['pileStarters']
 P = {k: v['value'] for k, v in json.load(open(ROOT / 'data/quantities/boq-params.json', encoding='utf-8'))['rebar'].items() if isinstance(v, dict) and 'value' in v}
 
 
@@ -128,10 +129,12 @@ def main():
            'pileDetail': {
                'longBars': {'0.5': 7, '0.6': 8, 'source': 'K-400 טבלת כלונסאות (7Φ16 / 8Φ16) + חתך A-A "7Φ16"'},
                'spiral': {'dia_mm': 8, 'pitchDense_m': 0.10, 'pitch_m': 0.20, 'text': 'חישוק לוליני Φ8@10(20)', 'source': 'K-400 חתך A-A'},
-               'denseZone_m': {'value': P['spiralDense_m'], 'status': 'provisional', 'source': 'data/quantities/boq-params.json rebar.spiralDense_m – אורך הקטע הצפוף לא כתוב בגיליון'},
+               'denseZone_m': {'value': P['spiralDense_m'], 'status': 'source', 'source': 'K-400 פרט כלונס טיפוסי: Φ8@10 לאורך 200 ס"מ'},
                'ring': {'dia_mm': 14, 'spacing_m': 3.0, 'text': 'טבעת חיזוק Φ14@300', 'source': 'K-400 פרט כלונס טיפוסי מתחת לקורת יסוד'},
                'cover_m': {'value': 0.075, 'source': 'K-400 חתך A-A: 7.5 משני הצדדים'},
-               'anchor_m': {'value': P['pileAnchor_m'], 'status': 'provisional', 'source': 'data/quantities/boq-params.json rebar.pileAnchor_m – אורך לא כתוב'},
+               'anchor_m': {'value': P['pileAnchor_m'], 'status': 'source', 'source': 'K-400 פרט כלונס טיפוסי: זיון הכלונס נגמר בראש'},
+               'starterEmbed_m': {'value': ST['embed_m'], 'status': 'source', 'source': ST['embedSource']},
+               'starterHook_m': {'value': ST['beam']['hook_m'], 'ids': ST['beam']['ids'], 'status': 'source', 'source': ST['beam']['source']},
                'sleeve': {'text': 'שרוול קרטון 200 ס"מ', 'source': 'K-400 פרט כלונס טיפוסי'},
                'concrete': 'ב-30', 'notes': ['אורך כלוב הזיון יהיה בהתאם לטבלת כלונסאות (K-400)']},
            'beamCover_m': {'value': P['cover_m'], 'source': 'K-23/33/43: עובי כיסוי הבטון יהיה 2.5 ס"מ'},

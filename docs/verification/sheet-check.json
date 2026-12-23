@@ -3061,10 +3061,10 @@
      "line_cm": 2311.3,
      "miss_cm": [
       0.0,
-      -0.9
+      0.0
      ],
-     "model_cm": 27.7,
-     "dev_cm": -0.9
+     "model_cm": 28.6,
+     "dev_cm": 0.0
     },
     {
      "text": "676",
@@ -3076,11 +3076,11 @@
      ],
      "line_cm": 2311.3,
      "miss_cm": [
-      -0.9,
+      0.0,
       0.0
      ],
-     "model_cm": 676.9,
-     "dev_cm": 0.9
+     "model_cm": 676.0,
+     "dev_cm": -0.0
     },
     {
      "text": "30",
@@ -3237,10 +3237,10 @@
      "line_cm": 2348.5,
      "miss_cm": [
       0.0,
-      -0.9
+      0.0
      ],
-     "model_cm": 27.7,
-     "dev_cm": -0.9
+     "model_cm": 28.6,
+     "dev_cm": 0.0
     },
     {
      "text": "794",
@@ -3252,11 +3252,11 @@
      ],
      "line_cm": 2348.5,
      "miss_cm": [
-      -0.9,
+      0.0,
       -0.0
      ],
-     "model_cm": 794.5,
-     "dev_cm": 0.9
+     "model_cm": 793.5,
+     "dev_cm": -0.1
     },
     {
      "text": "126",
@@ -6300,17 +6300,8 @@
      "kind": "slab",
      "id": "GS1",
      "status": "source",
-     "onLine": 0.986,
+     "onLine": 0.989,
      "off": [
-      {
-       "len_cm": 38.1,
-       "mid_cm": [
-        883.9,
-        338.9
-       ],
-       "nearestLine_cm": 19.0,
-       "dir": "y"
-      },
       {
        "len_cm": 10.5,
        "mid_cm": [
@@ -6409,7 +6400,7 @@
      "kind": "slab",
      "id": "GS6",
      "status": "approx",
-     "onLine": 0.87,
+     "onLine": 0.867,
      "off": [
       {
        "len_cm": 262.8,
@@ -6433,6 +6424,13 @@
      "kind": "slab",
      "id": "GS8",
      "status": "source",
+     "onLine": 1.0,
+     "off": []
+    },
+    {
+     "kind": "slab",
+     "id": "GS9",
+     "status": "approx",
      "onLine": 1.0,
      "off": []
     },
@@ -7206,34 +7204,6 @@
     },
     {
      "layer": "IfcSlab",
-     "len_cm": 60.1,
-     "line_cm": [
-      [
-       985.9,
-       357.9
-      ],
-      [
-       985.9,
-       297.8
-      ]
-     ]
-    },
-    {
-     "layer": "IfcSlab",
-     "len_cm": 102.0,
-     "line_cm": [
-      [
-       985.9,
-       297.8
-      ],
-      [
-       863.9,
-       297.8
-      ]
-     ]
-    },
-    {
-     "layer": "IfcSlab",
      "len_cm": 20.0,
      "line_cm": [
       [
@@ -7257,20 +7227,6 @@
       [
        1540.9,
        -71.7
-      ]
-     ]
-    },
-    {
-     "layer": "IfcSlab",
-     "len_cm": 322.1,
-     "line_cm": [
-      [
-       1872.6,
-       708.7
-      ],
-      [
-       2194.8,
-       708.7
       ]
      ]
     }

@@ -236,7 +236,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       // basement alone: the beams over it stay, and "רק שלד" leaves concrete only
       const F0 = a.store.get().floors; a.store.set({ floors: Object.fromEntries(Object.entries(F0).map(([k, f]) => [k, { ...f, visible: k === 'unit' }])) }, { record: false });
       if (!a.registry.items.some(i => i.object.visible && i.tags.layer === 'ceilingBeams') || a.registry.items.some(i => i.object.visible && i.tags.layer === 'groundSlab')) bad.push('basement frame');
-      a.store.set({ floors: F0, systemFilter: a.data.tags.skeletonSystems }, { record: false }); if (a.registry.items.some(i => i.object.visible && (i.tags.system !== 'structure' || /^perimeter/.test(i.tags.layer)))) bad.push('skeleton only');
+      a.store.set({ floors: F0, systemFilter: a.data.tags.skeletonSystems }, { record: false }); if (a.registry.items.some(i => i.object.visible && (i.tags.system !== 'structure' || /^perimeterWalls/.test(i.tags.layer)))) bad.push('skeleton only');
       a.store.set({ systemFilter: null }, { record: false }); U.refreshPanel();
       // rows of the skeleton and of the plot stand in the order of construction (22.12.2026)
       const main = (v) => v.length ? [...new Set(v)].sort((p, q) => v.filter(x => x === q).length - v.filter(x => x === p).length || p - q)[0] : Infinity;   // the step most of the row's parts are built in

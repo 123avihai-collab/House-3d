@@ -607,7 +607,9 @@ def main():
         Z = ZN['zones'][z]
         if not Z['slab']: open21.append({'poly': q, 'zone': z}); continue
         lv = lvl(q)
-        if len(lv) == 1:
+        if Z.get('level'):   # a level set by hand from another sheet (K-21 names the element but gives no level)
+            top, D, st, note = Z['level']['topRel'], Z['level']['thickness_m'], Z['level']['status'], Z['level']['note']
+        elif len(lv) == 1:
             top, D = lv.pop(); st = 'source'; note = ''
         else:
             top, D = near_b['top'], near_b['thickness_m']

@@ -348,31 +348,7 @@ def pillar_footing():
     save('data/structure/perimeter.json', PM); save('data/structure/piles.json', PL); print('PF1 / pile 115 in the pillar', f['stepDown']['bottomRel'], f['stepDown']['topRel'], round(Polygon(f['stepDown']['ringITM']).area, 2), 'm2')
 
 
-def yard_step():
-    """23.12.2026 (Avihai): the step between the parking and the east yard. K-21 names the 29 cm strip next to B-52 "מדרגה" and puts the
-    O.K=-0.31 D=25 tag on it – it is poured with the yard GS6; the model had it on the house slab GS1 (-0.15), 16 cm too high."""
-    X0, X1, Y0, Y1 = 1872.6, 2198.0, 680.1, 708.7
-    G = J('data/structure/floor-ground.json'); S = {x['id']: x for x in G['slab']}; ring = lambda P: [[r3(a), r3(b)] for a, b in list(P.exterior.coords)[:-1]]
-    a, b = (Polygon(S[i]['footprintITM'], S[i].get('holesITM') or []) for i in ('GS1', 'GS6'))
-    st = a.intersection(Polygon([itm(X0, Y0 - .3), itm(X1, Y0 - .3), itm(X1, Y1 + .3), itm(X0, Y1 + .3)]))
-    st = max(getattr(st, 'geoms', [st]), key=lambda g: g.area)
-    if st.area < 0.5: return print('yard step: already with GS6')
-    a = a.difference(st.buffer(0.001, join_style=2)).buffer(-0.002, join_style=2).buffer(0.002, join_style=2)
-    b = b.union(st).buffer(0.004, join_style=2).buffer(-0.004, join_style=2).simplify(0.002)
-    if a.geom_type != 'Polygon' or b.geom_type != 'Polygon': raise SystemExit('yard step: the outlines do not close')
-    for i, P, n in (('GS1', a, 'הרצועה ליד B-52 (המדרגה לחצר המזרחית) עברה ל-GS6 (23.12.2026).'), ('GS6', b, 'כולל המדרגה ליד B-52: ב-K-21 הרצועה (29 ס"מ) נקראת "מדרגה" ועליה התגית O.K=-0.31 D=25 – נוצקת עם החצר (הערת אביחי 23.12.2026).')):
-        S[i]['footprintITM'] = ring(P); S[i]['holesITM'] = [[[r3(x), r3(y)] for x, y in list(h.coords)[:-1]] for h in P.interiors]; S[i]['area_m2'] = r3(P.area); S[i]['note'] += ' ' + n
-    for p in G['underSlab']['pieces']:      # lean concrete / void formers of the strip: under the yard slab
-        if p['on'] == 'GS1' and Polygon(p['footprintITM']).intersection(st).area > 0.9 * Polygon(p['footprintITM']).area: p.update(on='GS6', zone=S['GS6']['zone'], topRel=S['GS6']['bottomRel'])
-    save('data/structure/floor-ground.json', G)
-    P = J('data/plans/floors.json'); f = next(f for f in P['floors'] if f['id'] == 'K-21')
-    for e in f['elements']:
-        if e['id'] in ('GS1', 'GS6') and e['kind'] == 'slab':
-            s = S[e['id']]; e['ring'] = s['footprintITM']; e['holes'] = s['holesITM']; e['area_m2'] = s['area_m2']; e['volume_m3'] = r3(s['area_m2'] * s['thickness_m'])
-    save('data/plans/floors.json', P); print('yard step', r3(st.area), 'm2 GS1 -> GS6')
-
-
 if __name__ == '__main__':
-    if sys.argv[1:] == ['yard']: mamad_wall(); yard_step(); pillar_footing(); sys.exit()
+    if sys.argv[1:] == ['yard']: mamad_wall(); pillar_footing(); sys.exit()
     if sys.argv[1:] == ['notches']: notches(); sys.exit()
-    walls(); slabs(); m = beams(); blocks(); plans(m); notches(); mamad_wall(); yard_step(); pillar_footing()
+    walls(); slabs(); m = beams(); blocks(); plans(m); notches(); mamad_wall(); pillar_footing()

@@ -720,11 +720,6 @@
      "id": "PF1",
      "kind": "footing",
      "bottomRel": -0.8
-    },
-    {
-     "id": "PF6",
-     "kind": "footing",
-     "bottomRel": -0.8
     }
    ],
    "gap_m": 0.0,

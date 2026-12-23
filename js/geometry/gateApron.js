@@ -28,5 +28,17 @@ export function buildGateApron(ctx) {
     note: 'שכבות המצע זמניות; ההפרש לרחוב בקו המגרש – באבן הגן (docs/open-issues.md)', source: G.source,
   });
   scene.add(m);
+  // the fill under the pavers: from the underside of the stones down to the underside of the lean concrete of the parking slab (from the data);
+  // from the development step on, the final soil of the lot takes its place
+  if (G.fill) {
+    const under = (E, N) => f(E, N) - G.paver.thickness_m, lo = coords.H0 + G.fill.bottomRel, soil = materials.get('soilFillLocal');
+    const c = regionMesh(G.ringITM, under, coords, soil, soil, { ...T, skirtDepthBelowMin_m: Math.min(...G.ringITM.map(([E, N]) => under(E, N))) - lo }, []);
+    registry.add(c, { floor: 'site', system: 'site', stage: 'finishes', layer: 'gateApron', step: 'outdoorSlabs', stepTo: 'outdoorSlabs' }, {
+      name: `כניסת החניה – ${G.fill.label}`, kind: 'fill', id: 'gateApronFill', provisional: true,
+      rows: [['פני המילוי', `${(G.finishMin - G.paver.thickness_m).toFixed(2)}–${(G.finishMax - G.paver.thickness_m).toFixed(2)}`], ['תחתית במודל', `${lo.toFixed(2)} (תחתית הבטון הרזה של רצפת החניה)`]],
+      note: 'עובי המצעים וההידוק – אין פרט (docs/open-issues.md #218)', source: G.fill.source,
+    });
+    scene.add(c);
+  }
   return { area: G.area_m2 };
 }

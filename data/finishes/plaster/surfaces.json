@@ -67582,6 +67582,45 @@
    "vertical": true,
    "part": "side",
    "a": [
+    179585.062,
+    576235.886
+   ],
+   "b": [
+    179585.072,
+    576235.907
+   ],
+   "normal": [
+    -0.903,
+    0.43
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.023,
+   "area": 0.033959,
+   "net": 0.033959,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#2",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.006,
+    0.0
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
     179585.189,
     576235.824
    ],
@@ -67608,13 +67647,92 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#2",
+   "key": "site|patch|PIL1|side#3",
    "type": "exterior",
    "overridden": false,
    "ext": [
     0.006,
     0.006
    ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179585.2,
+    576235.846
+   ],
+   "b": [
+    179585.189,
+    576235.824
+   ],
+   "normal": [
+    0.894,
+    -0.447
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.025,
+   "area": 0.035911,
+   "net": 0.035911,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#4",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.0,
+    0.006
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179585.232,
+    576235.913
+   ],
+   "b": [
+    179585.2,
+    576235.846
+   ],
+   "normal": [
+    0.902,
+    -0.431
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.074,
+   "area": 0.108404,
+   "net": 0.108404,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#5",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.006,
+    0.0
+   ],
+   "shift": 0.001
   },
   {
    "kind": "patch",
@@ -67647,13 +67765,165 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#3",
+   "key": "site|patch|PIL1|side#6",
    "type": "exterior",
    "overridden": false,
    "ext": [
     0.007,
     0.006
    ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179585.912,
+    576235.475
+   ],
+   "b": [
+    179585.926,
+    576235.503
+   ],
+   "normal": [
+    -0.894,
+    0.447
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.031,
+   "area": 0.045705,
+   "net": 0.045705,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#7",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.017,
+    0.0
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179585.926,
+    576235.503
+   ],
+   "b": [
+    179585.961,
+    576235.569
+   ],
+   "normal": [
+    -0.883,
+    0.469
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.075,
+   "area": 0.109071,
+   "net": 0.109071,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#8",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.0,
+    0.006
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179585.961,
+    576235.569
+   ],
+   "b": [
+    179586.481,
+    576235.317
+   ],
+   "normal": [
+    0.436,
+    0.9
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.578,
+   "area": 0.843653,
+   "net": 0.843653,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#9",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.006,
+    0.0
+   ]
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179586.484,
+    576235.318
+   ],
+   "b": [
+    179587.231,
+    576236.896
+   ],
+   "normal": [
+    -0.904,
+    0.428
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 1.746,
+   "area": 2.548983,
+   "net": 2.548983,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#10",
+   "type": "exterior",
+   "overridden": false
   },
   {
    "kind": "patch",
@@ -67686,14 +67956,54 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#4",
+   "key": "site|patch|PIL1|side#11",
    "type": "exterior",
    "overridden": false,
    "ext": [
-    0.006,
+    0.014,
     0.006
    ],
    "shift": 0.011
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
+    179586.539,
+    576235.214
+   ],
+   "b": [
+    179586.524,
+    576235.182
+   ],
+   "normal": [
+    0.905,
+    -0.424
+   ],
+   "z0": -0.21,
+   "z1": 1.25,
+   "length": 0.035,
+   "area": 0.051598,
+   "net": 0.051598,
+   "owner": "PIL1",
+   "ownerKind": "concrete",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
+   "key": "site|patch|PIL1|side#12",
+   "type": "exterior",
+   "overridden": false,
+   "ext": [
+    0.0,
+    0.017
+   ],
+   "shift": 0.007
   },
   {
    "kind": "patch",
@@ -67726,9 +68036,10 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#5",
+   "key": "site|patch|PIL1|side#13",
    "type": "exterior",
-   "overridden": false
+   "overridden": false,
+   "shift": 0.004
   },
   {
    "kind": "patch",
@@ -67761,46 +68072,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#6",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.006,
-    0.0
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179585.062,
-    576235.886
-   ],
-   "b": [
-    179585.072,
-    576235.907
-   ],
-   "normal": [
-    -0.903,
-    0.43
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.023,
-   "area": 0.033776,
-   "net": 0.033776,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#7",
+   "key": "site|patch|PIL1|side#14",
    "type": "exterior",
    "overridden": false,
    "ext": [
@@ -67839,7 +68111,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#8",
+   "key": "site|patch|PIL1|side#15",
    "type": "exterior",
    "overridden": false,
    "ext": [
@@ -67878,7 +68150,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#9",
+   "key": "site|patch|PIL1|side#16",
    "type": "exterior",
    "overridden": false
   },
@@ -67913,92 +68185,13 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#10",
+   "key": "site|patch|PIL1|side#17",
    "type": "exterior",
    "overridden": false,
    "ext": [
     0.0,
     0.006
    ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179585.2,
-    576235.846
-   ],
-   "b": [
-    179585.189,
-    576235.824
-   ],
-   "normal": [
-    0.894,
-    -0.447
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.025,
-   "area": 0.035718,
-   "net": 0.035718,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#11",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.006
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179585.232,
-    576235.913
-   ],
-   "b": [
-    179585.2,
-    576235.846
-   ],
-   "normal": [
-    0.902,
-    -0.431
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.074,
-   "area": 0.107822,
-   "net": 0.107822,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#12",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.006,
-    0.0
-   ],
-   "shift": 0.001
   },
   {
    "kind": "patch",
@@ -68031,7 +68224,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#13",
+   "key": "site|patch|PIL1|side#18",
    "type": "exterior",
    "overridden": false,
    "shift": 0.005
@@ -68067,7 +68260,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#14",
+   "key": "site|patch|PIL1|side#19",
    "type": "exterior",
    "overridden": false,
    "ext": [
@@ -68107,7 +68300,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#15",
+   "key": "site|patch|PIL1|side#20",
    "type": "exterior",
    "overridden": false,
    "ext": [
@@ -68115,197 +68308,6 @@
     0.0
    ],
    "shift": 0.058
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179585.912,
-    576235.475
-   ],
-   "b": [
-    179585.926,
-    576235.503
-   ],
-   "normal": [
-    -0.894,
-    0.447
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.031,
-   "area": 0.04546,
-   "net": 0.04546,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#16",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.017,
-    0.0
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179585.926,
-    576235.503
-   ],
-   "b": [
-    179585.961,
-    576235.569
-   ],
-   "normal": [
-    -0.883,
-    0.469
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.075,
-   "area": 0.108484,
-   "net": 0.108484,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#17",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.006
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179585.961,
-    576235.569
-   ],
-   "b": [
-    179586.481,
-    576235.317
-   ],
-   "normal": [
-    0.436,
-    0.9
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.578,
-   "area": 0.839117,
-   "net": 0.839117,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#18",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.006,
-    0.0
-   ]
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179586.484,
-    576235.318
-   ],
-   "b": [
-    179587.231,
-    576236.896
-   ],
-   "normal": [
-    -0.904,
-    0.428
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 1.746,
-   "area": 2.535279,
-   "net": 2.535279,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#19",
-   "type": "exterior",
-   "overridden": false
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179586.539,
-    576235.214
-   ],
-   "b": [
-    179586.524,
-    576235.182
-   ],
-   "normal": [
-    0.905,
-    -0.424
-   ],
-   "z0": -0.202,
-   "z1": 1.25,
-   "length": 0.035,
-   "area": 0.051321,
-   "net": 0.051321,
-   "owner": "PIL1",
-   "ownerKind": "concrete",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf (קווי הפילר, \"אשפה 360 ליטר\", \"ארון חשמל לפי מפה למשתכן\", \"פילר מערכות במגרש\"); sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf (240, 279.35); sources/neighborhood/development-B1/פרט חזית פילרים.PNG",
-   "key": "site|patch|PIL1|side#20",
-   "type": "exterior",
-   "overridden": false,
-   "ext": [
-    0.0,
-    0.017
-   ]
   },
   {
    "kind": "patch",
@@ -69138,6 +69140,24 @@
      [
       179584.6533,
       576236.7004
+     ]
+    ],
+    [
+     [
+      179586.539,
+      576235.214
+     ],
+     [
+      179586.524,
+      576235.182
+     ],
+     [
+      179586.5308,
+      576235.1788
+     ],
+     [
+      179586.5458,
+      576235.2108
      ]
     ],
     [
@@ -70493,6 +70513,42 @@
    "vertical": true,
    "part": "side",
    "a": [
+    179587.276,
+    576235.079
+   ],
+   "b": [
+    179588.067,
+    576234.707
+   ],
+   "normal": [
+    0.425,
+    0.905
+   ],
+   "z0": -0.31,
+   "z1": -0.23,
+   "length": 0.874,
+   "area": 0.069915,
+   "net": 0.069915,
+   "owner": "PW7",
+   "ownerKind": "perimeter",
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "defaultType": "exterior",
+   "typeReason": "השלמה – פן חשוף מבחוץ",
+   "scaffold": false,
+   "scaffoldArea": 0,
+   "source": "sources/structure/k-21.dxf: קווי \"IfcWall\" (מתאר הקיר); אותו מתאר גם ב-sources/structure/K-400-תכנית יסודות.pdf; ראש: sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf: \"גובה חומה מתוכננת 281.19 / חומה בנויה\" (מעליה גדר קלה עד 281.75 – לא שורטטה)",
+   "key": "site|patch|PW7|side#8",
+   "type": "exterior",
+   "overridden": false,
+   "shift": 0.011
+  },
+  {
+   "kind": "patch",
+   "vertical": true,
+   "part": "side",
+   "a": [
     179587.982,
     576234.526
    ],
@@ -70519,7 +70575,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf: קווי \"IfcWall\" (מתאר הקיר); אותו מתאר גם ב-sources/structure/K-400-תכנית יסודות.pdf; ראש: sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf: \"גובה חומה מתוכננת 281.19 / חומה בנויה\" (מעליה גדר קלה עד 281.75 – לא שורטטה)",
-   "key": "site|patch|PW7|side#8",
+   "key": "site|patch|PW7|side#9",
    "type": "cladding",
    "overridden": false,
    "shift": 0.022
@@ -70555,7 +70611,7 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf: קווי \"IfcWall\" (מתאר הקיר); אותו מתאר גם ב-sources/structure/K-400-תכנית יסודות.pdf; ראש: sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf: \"גובה חומה מתוכננת 281.19 / חומה בנויה\" (מעליה גדר קלה עד 281.75 – לא שורטטה)",
-   "key": "site|patch|PW7|side#9",
+   "key": "site|patch|PW7|side#10",
    "type": "exterior",
    "overridden": false,
    "shift": 0.02
@@ -70591,46 +70647,10 @@
    "scaffold": false,
    "scaffoldArea": 0,
    "source": "sources/structure/k-21.dxf: קווי \"IfcWall\" (מתאר הקיר); אותו מתאר גם ב-sources/structure/K-400-תכנית יסודות.pdf; ראש: sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf: \"גובה חומה מתוכננת 281.19 / חומה בנויה\" (מעליה גדר קלה עד 281.75 – לא שורטטה)",
-   "key": "site|patch|PW7|side#10",
+   "key": "site|patch|PW7|side#11",
    "type": "cladding",
    "overridden": false,
    "shift": 0.012
-  },
-  {
-   "kind": "patch",
-   "vertical": true,
-   "part": "side",
-   "a": [
-    179587.276,
-    576235.079
-   ],
-   "b": [
-    179588.067,
-    576234.707
-   ],
-   "normal": [
-    0.425,
-    0.905
-   ],
-   "z0": -0.302,
-   "z1": -0.223,
-   "length": 0.874,
-   "area": 0.069377,
-   "net": 0.069377,
-   "owner": "PW7",
-   "ownerKind": "perimeter",
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "defaultType": "exterior",
-   "typeReason": "השלמה – פן חשוף מבחוץ",
-   "scaffold": false,
-   "scaffoldArea": 0,
-   "source": "sources/structure/k-21.dxf: קווי \"IfcWall\" (מתאר הקיר); אותו מתאר גם ב-sources/structure/K-400-תכנית יסודות.pdf; ראש: sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf: \"גובה חומה מתוכננת 281.19 / חומה בנויה\" (מעליה גדר קלה עד 281.75 – לא שורטטה)",
-   "key": "site|patch|PW7|side#11",
-   "type": "exterior",
-   "overridden": false,
-   "shift": 0.011
   },
   {
    "kind": "patch",
@@ -70648,11 +70668,11 @@
     -0.905,
     0.425
    ],
-   "z0": -0.203,
+   "z0": -0.21,
    "z1": 0.69,
    "length": 0.2,
-   "area": 0.178584,
-   "net": 0.178584,
+   "area": 0.179968,
+   "net": 0.179968,
    "owner": "PW7",
    "ownerKind": "perimeter",
    "floor": "site",
@@ -95084,6 +95104,36 @@
    "kind": "filler",
    "vertical": true,
    "a": [
+    179587.2761,
+    576235.0788
+   ],
+   "b": [
+    179588.067,
+    576234.707
+   ],
+   "normal": [
+    0.4254,
+    0.905
+   ],
+   "z0": -0.23,
+   "z1": -0.21,
+   "length": 0.874,
+   "area": 0,
+   "net": 0,
+   "floor": "site",
+   "room": null,
+   "roomType": "outdoor",
+   "type": "exterior",
+   "defaultType": "exterior",
+   "overridden": false,
+   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
+   "source": "tools/finishes/flatten.py fillers()",
+   "key": "site|fill#26"
+  },
+  {
+   "kind": "filler",
+   "vertical": true,
+   "a": [
     179588.067,
     576234.707
    ],
@@ -95108,7 +95158,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#26"
+   "key": "site|fill#27"
   },
   {
    "kind": "filler",
@@ -95138,7 +95188,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#27"
+   "key": "site|fill#28"
   },
   {
    "kind": "filler",
@@ -95168,7 +95218,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#28"
+   "key": "ground|fill#29"
   },
   {
    "kind": "filler",
@@ -95198,7 +95248,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#29"
+   "key": "ground|fill#30"
   },
   {
    "kind": "filler",
@@ -95228,7 +95278,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#30"
+   "key": "ground|fill#31"
   },
   {
    "kind": "filler",
@@ -95258,7 +95308,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#31"
+   "key": "unit|fill#32"
   },
   {
    "kind": "filler",
@@ -95288,7 +95338,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#32"
+   "key": "unit|fill#33"
   },
   {
    "kind": "filler",
@@ -95318,7 +95368,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#33"
+   "key": "ground|fill#34"
   },
   {
    "kind": "filler",
@@ -95348,7 +95398,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#34"
+   "key": "ground|fill#35"
   },
   {
    "kind": "filler",
@@ -95378,7 +95428,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#35"
+   "key": "ground|fill#36"
   },
   {
    "kind": "filler",
@@ -95408,7 +95458,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#36"
+   "key": "unit|fill#37"
   },
   {
    "kind": "filler",
@@ -95438,7 +95488,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#37"
+   "key": "ground|fill#38"
   },
   {
    "kind": "filler",
@@ -95468,7 +95518,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#38"
+   "key": "ground|fill#39"
   },
   {
    "kind": "filler",
@@ -95498,7 +95548,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#39"
+   "key": "unit|fill#40"
   },
   {
    "kind": "filler",
@@ -95528,7 +95578,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "unit|fill#40"
+   "key": "unit|fill#41"
   },
   {
    "kind": "filler",
@@ -95558,7 +95608,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#41"
+   "key": "ground|fill#42"
   },
   {
    "kind": "filler",
@@ -95588,7 +95638,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#42"
+   "key": "ground|fill#43"
   },
   {
    "kind": "filler",
@@ -95618,7 +95668,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#43"
+   "key": "ground|fill#44"
   },
   {
    "kind": "filler",
@@ -95648,7 +95698,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#44"
+   "key": "ground|fill#45"
   },
   {
    "kind": "filler",
@@ -95678,7 +95728,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#45"
+   "key": "ground|fill#46"
   },
   {
    "kind": "filler",
@@ -95708,7 +95758,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#46"
+   "key": "ground|fill#47"
   },
   {
    "kind": "filler",
@@ -95738,7 +95788,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#47"
+   "key": "ground|fill#48"
   },
   {
    "kind": "filler",
@@ -95768,7 +95818,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#48"
+   "key": "ground|fill#49"
   },
   {
    "kind": "filler",
@@ -95798,7 +95848,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#49"
+   "key": "ground|fill#50"
   },
   {
    "kind": "filler",
@@ -95828,7 +95878,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#50"
+   "key": "ground|fill#51"
   },
   {
    "kind": "filler",
@@ -95858,37 +95908,7 @@
    "overridden": false,
    "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
    "source": "tools/finishes/flatten.py fillers()",
-   "key": "ground|fill#51"
-  },
-  {
-   "kind": "filler",
-   "vertical": true,
-   "a": [
-    179587.2761,
-    576235.0788
-   ],
-   "b": [
-    179588.067,
-    576234.707
-   ],
-   "normal": [
-    0.4254,
-    0.905
-   ],
-   "z0": -0.223,
-   "z1": -0.203,
-   "length": 0.874,
-   "area": 0,
-   "net": 0,
-   "floor": "site",
-   "room": null,
-   "roomType": "outdoor",
-   "type": "exterior",
-   "defaultType": "exterior",
-   "overridden": false,
-   "typeReason": "מילוי תצוגה – סדק של מ\"מ בין שני משטחים (לא בכמויות)",
-   "source": "tools/finishes/flatten.py fillers()",
-   "key": "site|fill#52"
+   "key": "ground|fill#52"
   },
   {
    "kind": "filler",
@@ -99498,7 +99518,7 @@
    "scaffold": 5.442
   },
   "site|exterior": {
-   "net": 207.687,
+   "net": 207.709,
    "scaffold": 5.441
   },
   "site|cladding": {

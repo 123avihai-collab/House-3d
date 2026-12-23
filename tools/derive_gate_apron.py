@@ -27,7 +27,7 @@ CFG = {'sample_m': 0.25, 'opening_m': 0.05, 'touch_m': 0.05}
 GF = J('data/structure/floor-ground.json'); PER = J('data/structure/perimeter.json'); FS = J('data/site/front-street.json')
 EX = J('data/finishes/tiling/exterior.json'); DH = J('data/site/development-heights.json'); H0 = J('data/site/origin.json')['H0']
 lot = Polygon(J('data/site/plot-5187.json')['ring'])
-gs3 = Polygon(next(s for s in GF['slab'] if s['id'] == 'GS3')['footprintITM'])
+slab3 = next(s for s in GF['slab'] if s['id'] == 'GS3'); gs3 = Polygon(slab3['footprintITM'])
 front = LineString(FS['frontLine']['points'])
 
 # ---- outline
@@ -131,6 +131,8 @@ out = {
     'finishMin': r3(min(zs)), 'finishMax': r3(max(zs)), 'lotLineH': r3(lotH), 'acrossFall': fall[::4],
     'material': 'envDriveway', 'paver': {'name': 'אבן משתלבת "מלבן" אפור גרפיט 15/30/7', 'thickness_m': 0.07, 'status': 'source',
                                           'source': 'נספח פרטי פיתוח 003, פרט 10 – "ריצוף בכניסות לחניות, מגרשי בנה ביתך": בתוך המגרש "מלבן" אפור גרפיט 15/30/7; בקו המגרש אבן גן "רמות" (docs/sources-inventory/neighborhood.md ש4)'},
+    'fill': {'label': 'מילוי מקומי מהודק מתחת לאבן', 'bottomRel': r3(slab3['topRel'] - slab3['thickness_m'] - sum(b['thickness_m'] for b in GF['underSlab']['buildUp'])), 'status': 'provisional',
+             'source': 'אביחי 23.12.2026: "כנראה יהיה חול מקומי, כמו שעשית לי ברחוב". תחתית המילוי במודל = תחתית הפוליביד והבטון הרזה שמתחת לרצפת החניה GS3; עובי המצעים וההידוק – אין פרט'},
     'layers': [{'id': 'paver', 'label': 'אבן משתלבת 7 ס"מ', 'thickness_m': 0.07, 'status': 'source'},
                {'id': 'sand', 'label': 'מצע חול', 'thickness_m': None, 'status': 'provisional', '_doc': 'אין פרט שכבות בנספח (פרט 10 הוא תוכנית) – open-issues #218'},
                {'id': 'base', 'label': 'מצע מהודק', 'thickness_m': None, 'status': 'provisional'}],

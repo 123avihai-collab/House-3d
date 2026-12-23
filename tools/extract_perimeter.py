@@ -236,6 +236,10 @@ def main():
     FX = json.load(open(os.path.join(ROOT, 'tools/perimeter-fixes.json'), encoding='utf-8'))
     removed = [{'id': w['id'], 'reason': FX['drop'][w['id']]} for w in walls if w['id'] in FX['drop']]
     walls = [w for w in walls if w['id'] not in FX['drop']]
+    dropF = FX.get('dropFootings', {})
+    removed += [{'id': f['id'], 'reason': dropF[f['id']]} for f in fo_out if f['id'] in dropF]
+    if any(w.get('standsOn') in dropF for w in walls): raise SystemExit('a wall stands on a dropped footing')
+    fo_out = [f for f in fo_out if f['id'] not in dropF]
     pil = json.load(open(os.path.join(ROOT, 'data/structure/stairs.json'), encoding='utf-8'))['pillar']
     pil_u = unary_union([Polygon(r) for r in pil['wallsITM']]).buffer(0)
     for w in walls:

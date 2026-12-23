@@ -36,8 +36,8 @@
       {"label": "חומות ויסודות", "layers": ["perimeterFootings", "perimeterWalls", "claddingStone"]},
       {"label": "פילר וארון חשמל", "layers": ["pillar", "electricCabinet"]},
       {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
-      {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]} ,
-      {"label": "כניסת החניה", "layers": ["gateApron"]} ] },
+      {"label": "כניסת החניה", "layers": ["gateApron"]},
+      {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]} ] },
     { "id": "pipes", "seeThrough": true, "label": "אינסטלציה וביוב", "rows": [
       {"label": "ביוב ושוחות", "layers": ["plSewage", "plPumped", "plChambers"]},
       {"label": "מים קרים", "layers": ["plCold"]},

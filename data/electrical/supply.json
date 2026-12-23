@@ -429,14 +429,6 @@
   },
   {
    "kind": "footing",
-   "ref": "PF6",
-   "clear_m": 0.712,
-   "required_m": 0.1,
-   "ok": true,
-   "note": "תחתית יסוד החומה -0.80"
-  },
-  {
-   "kind": "footing",
    "ref": "קירות הפילר",
    "clear_m": 0.363,
    "required_m": 0.1,
@@ -525,14 +517,6 @@
   },
   {
    "kind": "pit:wall",
-   "ref": "PF6",
-   "clear_m": 0.2,
-   "required_m": 0.05,
-   "ok": true,
-   "note": "תא המשיכה – מרחק אופקי מדופן התא"
-  },
-  {
-   "kind": "pit:wall",
    "ref": "קירות הפילר",
    "clear_m": 0.195,
    "required_m": 0.05,
@@ -566,7 +550,7 @@
  ],
  "summary": {
   "length_m": 20.965,
-  "checks": 30,
+  "checks": 28,
   "failed": 0,
   "bendsTotal_deg": 416.8
  }

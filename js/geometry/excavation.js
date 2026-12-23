@@ -200,7 +200,18 @@ export function buildExcavation(ctx) {
   const ctrlL = ctrlB.filter(p => pointInRing(p.x, p.y, lot));
   const meshC = regionMesh(lot, backfill, coords, materials.get('soilPit'), materials.get('soilCut'), T, ctrlL);
   const meshW = regionMesh(lot, working, coords, materials.get('soilPit'), materials.get('soilCut'), T, ctrlL);
-  const meshF = regionMesh(lot, finalZ, coords, materials.get('soilPlot'), materials.get('soilCut'), T, ctrlL, ocZones.map(z => z.ring));
+  // an applied zone that reaches the lot line (the utilities pillar, open to the street): the lot outline takes its corners and its
+  // level there, so the side of the soil does not stand in front of the opening
+  const EDGE = D.zoneEdgeTol_m, appliedZ = ocZones.filter(z => z.terrain?.g.terrain.applied);
+  const zoneAt = (x, y) => (distToRing(x, y, lot) < EDGE ? appliedZ.find(z => pointInRing(x, y, z.ring) || distToRing(x, y, z.ring) < EDGE) : null);
+  const lotF = lot.flatMap((a, i) => {
+    const b = lot[(i + 1) % lot.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
+    const on = appliedZ.flatMap(z => z.ring).map(q => [(q[0] - a[0]) * u[0] + (q[1] - a[1]) * u[1], Math.abs((q[0] - a[0]) * u[1] - (q[1] - a[1]) * u[0])])
+      .filter(([t, d]) => d < EDGE && t > EDGE && t < L - EDGE).map(([t]) => t).sort((m, n) => m - n).filter((t, k, A) => !k || t - A[k - 1] > EDGE);
+    return [a, ...on.map(t => [a[0] + u[0] * t, a[1] + u[1] * t])];
+  });
+  const finalEdge = (x, y) => { const z = zoneAt(x, y); return z ? z.terrain.fn(x, y) : finalZ(x, y); };
+  const meshF = regionMesh(lotF, finalEdge, coords, materials.get('soilPlot'), materials.get('soilCut'), T, ctrlL, ocZones.map(z => z.ring));
   const meshS = regionMesh(lot, stripped, coords, materials.get('soilPit'), materials.get('soilCut'), T, []);
   const meshL = regionMesh(lot, existing, coords, materials.get('soilPit'), materials.get('soilCut'), T, []);
   // volumes of each earthworks layer on the volume grid (Avihai's note 1: every layer its own m³)

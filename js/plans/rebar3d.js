@@ -80,15 +80,24 @@ function rect(p0, p1) {   // closed rectangle in the y–z plane (x = 0)
 export function pileSpec(p, det, lapAbove) {
   const L = p.length_m, R = p.diameter_m / 2, c = det.cover_m.value;
   const n = det.longBars[String(p.diameter_m)] || 7, d = 0.016, ds = det.spiral.dia_mm / 1000;
-  const anc = det.anchor_m?.value ?? 0.6;
+  const anc = det.anchor_m.value, em = det.starterEmbed_m.value;
+  const hook = det.starterHook_m.ids.includes(p.id) ? det.starterHook_m.value : 0;
   const S = { concrete: [{ cyl: [R, L], at: [0, -L / 2, 0] }], bars: [], loops: [], helix: [], notes: [], dims: `ø${Math.round(p.diameter_m * 100)} · L=${L} מ'` };
   const rs = R - c - ds / 2, rb = rs - ds / 2 - d / 2;
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2;
-    S.bars.push({ a: [rb * Math.cos(a), -L + c, rb * Math.sin(a)], b: [rb * Math.cos(a), anc, rb * Math.sin(a)], d, role: 'long', label: `${n}ø16 – מוטות אורך (בולטים ${anc} מ' לקורה)` });
+    S.bars.push({ a: [rb * Math.cos(a), -L + c, rb * Math.sin(a)], b: [rb * Math.cos(a), anc, rb * Math.sin(a)], d, role: 'long', label: `${n}ø16 – מוטות אורך` });
   }
   const dense = det.denseZone_m.value;
-  S.helix.push({ r: rs, y0: -dense, y1: -0.05, pitch: det.spiral.pitchDense_m, d: ds, role: 'tie', label: `ספירלה ø${det.spiral.dia_mm}@${det.spiral.pitchDense_m * 100} – קטע עליון ${dense} מ' (הערכה)` });
+  S.helix.push({ r: rs, y0: -dense, y1: -0.05, pitch: det.spiral.pitchDense_m, d: ds, role: 'tie', label: `ספירלה ø${det.spiral.dia_mm}@${det.spiral.pitchDense_m * 100} – קטע עליון ${dense} מ' ` });
+  const st = p.rebar.find((r) => /קוצי חיבור/.test(r.desc));
+  if (st) {   // separate starters inside the cage: embedded below the head, the rest rises into the beam / wall
+    const m = Math.round(st.count), dk = st.dia / 1000, rk = rb - d / 2 - dk;
+    for (let i = 0; i < m; i++) {
+      const a = ((i + 0.5) / m) * Math.PI * 2;
+      S.bars.push({ a: [rk * Math.cos(a), -em, rk * Math.sin(a)], b: [rk * Math.cos(a), st.length_m - em - hook, rk * Math.sin(a)], d: dk, role: 'start', label: `${st.desc}, ${em} מ' בתוך הכלונס` });
+    }
+  }
   S.helix.push({ r: rs, y0: -L + c, y1: -dense, pitch: det.spiral.pitch_m, d: ds, role: 'tie', label: `ספירלה ø${det.spiral.dia_mm}@${det.spiral.pitch_m * 100}` });
   const dr = det.ring.dia_mm / 1000, rr = rb - d / 2 - dr / 2;
   const ys = []; for (let y = -det.ring.spacing_m; y > -L + 0.3; y -= det.ring.spacing_m) ys.push([0, y, 0]);

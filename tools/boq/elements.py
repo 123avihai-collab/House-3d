@@ -122,7 +122,7 @@ def collect():
 
     # ---------- piles (K-400) ----------
     cage = {0.5: 7, 0.6: 8}          # K-400 pile table, column with 7Φω16 / 8Φω16 (= section A-A "7Φ16")
-    starters = {0.5: 10, 0.6: 12}    # K-400 "פרט חיבור כלונס לקיר": 10Φ12 / 12Φ12 l=250
+    starters = J('data/quantities/boq-params.json')['pileStarters']   # ø12 bars from the pile head into the wall / beam / cap, per pile of the table
     for p in piles['piles']:
         d = p['diameter_m']
         e = add('piles', id=f"P{p['id']}", name=f"כלונס ø{int(d*100)} L={p['length_m']:g}", floor='site' if p['zone'] != 'basement' else 'unit',
@@ -130,13 +130,16 @@ def collect():
                 L=p['length_m'], W=d, H=None, A=('cyl', d), shape='π/4·d²·L', waste='concretePiles', price='concrete_piles',
                 status='source', source=p['source'], note=f"עומס תכנון {p.get('designLoad_t')} ט'")
         e['rb'] = [
-            dict(desc=f"מוטות אורך {cage[d]}ø16 (L + עיגון)", dia=16, count=cage[d], length=f"{{L}}+{{P:pileAnchor_m}}", src='K-400 טבלת כלונסאות + חתך A-A', status='source'),
-            dict(desc='חישוק לוליני ø8 – קטע עליון @10', dia=8, count=f"{{P:spiralDense_m}}/0.10", length=f"PI()*({{W}}-2*0.075)", src='K-400 חתך A-A "חישוק לוליני ø8@10(20)"; כיסוי 7.5 ס"מ (ספייסרים)', status='provisional'),
+            dict(desc=f"מוטות אורך {cage[d]}ø16", dia=16, count=cage[d], length=f"{{L}}+{{P:pileAnchor_m}}", src='K-400 טבלת כלונסאות + חתך A-A', status='source'),
+            dict(desc='חישוק לוליני ø8 – קטע עליון @10', dia=8, count=f"{{P:spiralDense_m}}/0.10", length=f"PI()*({{W}}-2*0.075)", src='K-400 חתך A-A "חישוק לוליני ø8@10(20)"; כיסוי 7.5 ס"מ (ספייסרים)', status='source'),
             dict(desc='חישוק לוליני ø8 – יתרה @20', dia=8, count=f"({{L}}-{{P:spiralDense_m}})/0.20", length=f"PI()*({{W}}-2*0.075)", src='K-400 חתך A-A', status='source'),
             dict(desc='טבעות חיזוק ø14 @300', dia=14, count=f"ROUNDUP({{L}}/3,0)", length=f"PI()*({{W}}-2*0.075-0.03)", src='K-400 פרט כלונס "טבעת חיזוק Φ14@300"', status='source'),
         ]
-        if p['headRel'] > -2.9:   # outside the basement pit: the pile joins a beam / wall (connection detail)
-            e['rb'].append(dict(desc=f"קוצי חיבור {starters[d]}ø12 l=2.50", dia=12, count=starters[d], length=2.5, src='K-400 "פרט חיבור כלונס לקיר" (10Φ12 / 12Φ12 l=250)', status='provisional'))
+        pst = next((starters[k] for k in ('cap', 'beam') if p['id'] in starters[k]['ids']), None)
+        n = starters['explicit'].get(p['id']) or (pst or starters['wall'])['count']
+        pst = starters['explicit'] if p['id'] in starters['explicit'] else pst or starters['wall']
+        n = n[str(d)] if isinstance(n, dict) else n
+        e['rb'].append(dict(desc=f"קוצי חיבור {n}ø12 l={pst['length_m']:.2f}", dia=12, count=n, length=pst['length_m'], src=pst['source'], status=pst['status']))
     # ---------- basement beams + ground beams + ceiling beams over the basement (K-11 / K-21) ----------
     gD = max(s['thickness_m'] for s in fg['slab'])
     rbBeams = {(b['geomSheet'] if 'geomSheet' in b else b['sheet'].replace('-2', '-1').replace('-3', '-2'), b['id']): b for b in rb['beams']}

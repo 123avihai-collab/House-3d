@@ -33,7 +33,7 @@ node tools/plumbing/editor_findings.mjs            # עורך הצנרת: ממצ
 
 **סקירת נראות וממשק (13.11.2026):** חסימת תוויות מאחורי הבית, ניקוי קווים ונקודות מיותרים, סרגלים מסודרים לטלפון ולמחשב – [docs/verification/ui-review.md](docs/verification/ui-review.md).
 
-**בדיקת שלד וברזל מול התוכניות:** `python3 tools/sheet_check.py` (מידות, תגיות וקווים) ו-`python3 tools/rebar_check.py`. התיקונים: `tools/apply_sheet_check.py`. תוצאות: docs/verification/sheet-check.md.
+**בדיקת שלד וברזל מול התוכניות:** `python3 tools/sheet_check.py` (מידות, תגיות וקווים) ו-`python3 tools/rebar_check.py`. התיקונים: `tools/apply_sheet_check.py`. תוצאות: docs/verification/sheet-check.md. טבלה לכל גיליון: `python3 tools/sheet_tables.py` (docs/verification/sheet-tables.md). מסלול עומסים, כללי דוח הקרקע וניצול קורות: `python3 tools/load_path.py` (קבועים ב-`data/config/load-path.json`). ממצאים לפי חומרה ושאלות לקונסטרוקטור: docs/verification/structure-review.md.
 
 **תוכניות קונסטרוקציה חיות:** `plans.html` – תוכנית K-400 (יסודות וכלונסאות) על הגיליון המקורי: לחיצה על כלונס / קורה / קיר / יסוד פותחת כרטיס עם הסבר פשוט, סקיצת מבט צד וחתך, מידות ומפלסים, השורה מטבלת הכלונסאות ופירוט ברזל (כמות, קוטר, אורך, ק"ג – אותו חישוב של כתב הכמויות). שכבות, צביעה לפי קוטר / מפלס / עומס / אורך, חיפוש, מדידה, קישור ישיר (`#pile-7`). נתונים: `python3 tools/plans/build_k400.py` → `data/plans/k400.json`. אימות: [docs/verification/plans-k400.md](docs/verification/plans-k400.md). גם הגיליונות K-11, K-21, K-31, K-41 (`data/plans/floors.json`), ובכל כרטיס מודל תלת-ממדי של הברזל (`js/plans/rebar3d.js`): המוטות תמיד בתוך הבטון, ההמשך לעיגון באלמנט הסמוך מוצג שקוף בכפתור "המשך עיגון". ארטיפקט נפרד: https://claude.ai/artifact/KZGRehkmopAgbxZPqYMBbP
 

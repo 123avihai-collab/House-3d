@@ -50,7 +50,7 @@ export function pileElevation(p, det, beam, H0) {
   };
   parts.push(zig(y0 + 2, y0 + dz * ky, det.spiral.pitchDense_m), zig(y0 + dz * ky, y1 - 2, det.spiral.pitch_m));
   // longitudinal bars (two visible lines)
-  for (const x of [x0 + cov, x0 + w - cov]) parts.push(`<line x1="${x}" y1="${y0 - (beam ? 10 : 0)}" x2="${x}" y2="${y1 - 3}" stroke="${col('long')}" stroke-width="2.4"/>`);
+  for (const x of [x0 + cov, x0 + w - cov]) parts.push(`<line x1="${x}" y1="${y0 + 2}" x2="${x}" y2="${y1 - 3}" stroke="${col('long')}" stroke-width="2.4"/>`);
   // rings
   for (let z = 0; z <= L + 1e-6; z += det.ring.spacing_m) {
     const y = y0 + z * ky;

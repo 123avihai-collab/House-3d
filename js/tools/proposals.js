@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 // Proposals layer – the red markings (owner changes OC-n not yet approved with the architect) in a layer of their own
 // (chat prompt docs/chat-prompts/2026-11-11-שכבת-הצעות-לשינוי.md):
@@ -23,6 +24,11 @@ export class Proposals {
     this.neutral = new THREE.MeshStandardMaterial({ color: P.approvedColor || '#a7adb2', roughness: 0.8 });
     this.list = (app.data.ownerChanges?.changes || []).filter(c => c.kind !== 'query');
     this.byId = Object.fromEntries(this.list.map(c => [c.id, c]));
+    // open questions (kind 'query'): their elements (marks: [{ layer?, id }]) get a red copy on top – the element itself keeps its look.
+    // One switch for everything red (Avihai 23.12.2026: "איך מדליקים, מכבים"): state.proposals
+    this.queries = (app.data.ownerChanges?.changes || []).filter(c => c.kind === 'query');
+    this.qById = Object.fromEntries(this.queries.map(c => [c.id, c]));
+    this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
     this.live = {};   // id -> status changed in the model
     try { this.live = JSON.parse(localStorage.getItem(LS) || '{}').status || {}; } catch {}
     this.where = 'local';
@@ -44,7 +50,7 @@ export class Proposals {
     return (c.proposalVariant || 'changed') === 'changed' ? on : !on;
   }
   // red marks show only for a waiting change in proposals mode
-  marksOn(id, s = this.app.store.get()) { return !!s.proposals && this.status(id) === 'pending'; }
+  marksOn(id, s = this.app.store.get()) { return !!s.proposals && (id in this.qById || this.status(id) === 'pending'); }
 
   // ---------------------------------------------------------------- the red parts of each item of a change
   changeOf(it) {
@@ -52,7 +58,22 @@ export class Proposals {
     if (v?.change) return v.change;
     if (v?.all) return v.all.map(x => x.change).find(x => this.byId[x]) || null;
     const m = OC_RE.exec(`${it.meta.id || ''} ${it.meta.name || ''}`);
-    return m && this.byId['OC-' + m[1]] ? 'OC-' + m[1] : null;
+    if (m && (this.byId['OC-' + m[1]] || this.qById['OC-' + m[1]])) return 'OC-' + m[1];
+    return this.markOf(it)?.id || null;
+  }
+  markOf(it) { return it.meta.kind === 'ghost' || it.meta.id == null ? null : this.queries.find(c => c.marks?.some(k => String(k.id) === String(it.meta.id) && (!k.layer || k.layer === it.tags.layer))); }
+  // the red copy of a marked element + its tag
+  addMark(it, c) {
+    const ms = []; it.object.traverse(o => { if (o.isMesh && !o.userData.sectionCap) ms.push(o); });
+    if (!ms.length) return;
+    it.object.updateWorldMatrix(true, true);
+    const box = new THREE.Box3();
+    for (const o of ms) {
+      const m = new THREE.Mesh(o.geometry, this.markM); m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; box.expandByObject(o); o.add(m); it._oc.basic.push(m);
+    }
+    const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = `${c.id} · ${c.markLabel || 'לבדיקה'}`;
+    const l = new CSS2DObject(d); box.getCenter(l.position); l.position.y = box.max.y + this.app.display.framing.labelLift_m; it.object.worldToLocal(l.position);
+    it.object.add(l); it._oc.labels.push(l); it._labels = null;
   }
   scan(it) {
     it._oc = { id: this.changeOf(it), lines: [], basic: [], meshes: [], labels: [] };
@@ -64,6 +85,7 @@ export class Proposals {
       else if (o.isMesh && m.isMeshBasicMaterial) it._oc.basic.push(o);               // ghosts / zone boxes / markers
       else if (o.isMesh) it._oc.meshes.push({ o, red: m });   // an element drawn red (new, or the changed one as drawn) – neutral without marks
     });
+    const q = this.markOf(it); if (q) { this.addMark(it, q); return; }
     // an item that is only a red ghost (the removed element, a zone box): hidden once the change is approved
     let other = false; it.object.traverse(o => { if (o.isMesh && !it._oc.basic.includes(o) && !it._oc.meshes.some(x => x.o === o)) other = true; });
     it._oc.ghost = it._oc.basic.length > 0 && !other && !it._oc.meshes.length;
@@ -71,6 +93,7 @@ export class Proposals {
   paint() {
     const s = this.app.store.get();
     for (const it of this.app.registry.items) {
+      if (it.meta.kind === 'attention') { if (!s.proposals) it.object.visible = false; continue; }
       if (!it._oc) this.scan(it);
       const id = it._oc.id; if (!id) continue;
       const on = this.marksOn(id, s);
@@ -102,12 +125,14 @@ export class Proposals {
     if (this.col) { try { await this.col.doc(id).set({ id, status: st, title: c.title, at: new Date().toISOString() }); } catch { this.app.ui.toast('השמירה במסד נכשלה – נשמר בדפדפן'); } }
   }
   refresh() { const a = this.app; a.registry.apply(a.store.get()); a.viewer.invalidate(); a.ui.syncTop?.(); a.ui.refreshPanel('notes'); a.ui.refreshPanel('layers'); }
-  setMode(on) { this.app.store.set({ proposals: !!on }, { label: 'proposals' }); }
+  // the red marks on / off: on also lights their layers
+  setMode(on) { const L = this.app.store.get().layers; this.app.store.set({ proposals: !!on, ...(on ? { layers: { ...L, ownerChanges: true, attentionMarks: true } } : {}) }, { label: 'proposals' }); }
+  count() { return this.pending().length + this.queries.length + (this.app.data.attentionMarks?.marks || []).length; }
 
   // ---------------------------------------------------------------- jump to a change (its step and place)
   go(c, t = c) {
     const a = this.app;
-    if (this.status(c.id) === 'pending' && !a.store.get().proposals) a.store.set({ proposals: true }, { label: 'proposals' });
+    if ((c.id in this.qById || this.status(c.id) === 'pending') && !a.store.get().proposals) this.setMode(true);
     if (a.store.get().proposalShow?.[c.id] === false) a.store.set({ proposalShow: { ...a.store.get().proposalShow, [c.id]: true } }, { label: 'proposals' });
     const si = t.showStep ? a.registry.stepById(t.showStep) : a.registry.stepIndex(t.showStage || c.showStage, 'unit');
     if (si >= 0) a.store.set({ stageIndex: si }, { label: 'stage' });

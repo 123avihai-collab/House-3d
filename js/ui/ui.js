@@ -441,6 +441,7 @@ export class UI {
         const rest = x.seeThrough && x.rows.flatMap(r => r.layers).some(i => isOn(i) && !now.includes(i));
         if (x.seeThrough && !rest) Object.assign(patch, { showHidden: false, plumbing: { ...(st.plumbing || {}), xray: false } });
       }
+      if (ids.includes('ownerChanges')) patch.proposals = v;   // the red marks: one state (redSwitch)
       if (ids.includes('plProposal')) patch.plumbing = { ...(patch.plumbing || st.plumbing || {}), proposal: patch.layers.plProposal !== false };   // the plumbing module's "with proposal" mode follows its layer
       app.store.set(patch, { label: 'layer' });
     };
@@ -448,13 +449,13 @@ export class UI {
     for (const x of SUBJ) {
       const ids = x.rows.flatMap(r => r.layers), n = ids.filter(isOn).length;
       const row = (r) => {
+        if (r.red) return this.redSwitch();
         if (r.quality) { const q = s.quality[r.quality] !== false; return h('label', { class: 'row lrow' + (q ? ' on' : ''), 'data-quality': r.quality }, h('span', {}, r.label), h('input', { type: 'checkbox', checked: q, onchange: (e) => app.store.set({ quality: { ...app.store.get().quality, [r.quality]: e.target.checked } }, { label: r.quality }) })); }
         const on = r.layers.some(isOn), its = on ? app.registry.items.filter(i => r.layers.includes(i.tags.layer)) : [], dark = its.length && !its.some(i => i.object.visible), col = LG.find(([t]) => t === r.colorOf)?.[1];
         return h('label', { class: 'row lrow' + (on ? ' on' : '') + (dark ? ' cc-dark' : ''), 'data-layers': r.layers.join(' '), title: (dark ? 'לא נראה עכשיו: קומה מוסתרת, חתך או שלב בנייה מוקדם\n' : '') + r.layers.map(i => label[i]).join('\n') },
           col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers, x)(e.target.checked) }));
       };
       box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0 && x.seeThrough && !s.showHidden ? null : n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
-        x.id === 'marks' && PR?.list.length ? h('label', { class: 'row lrow' + (s.proposals ? ' on' : '') }, h('span', {}, `שינויים שממתינים לאדריכל (${PR.pending().length})`), h('input', { type: 'checkbox', checked: !!s.proposals, onchange: (e) => PR.setMode(e.target.checked) })) : '',
         ...x.rows.map(row)), false));
     }
     wrap.append(box);
@@ -714,15 +715,17 @@ export class UI {
   }
 
   // the proposals layer: mode switch + the list of changes (name, note, status; click = jump to it) + the queries
+  // the one switch of everything marked red in the model (Avihai 23.12.2026) – same state in "בקרה" and in "תצוגה"
+  redSwitch() {
+    const P = this.app.proposals, on = !!this.app.store.get().proposals; if (!P) return '';
+    return h('label', { class: 'row lrow red-switch' + (on ? ' on' : ''), 'data-layers': 'ownerChanges attentionMarks' }, h('span', {}, `סימון באדום במודל (${P.count()})`), h('input', { type: 'checkbox', checked: on, onchange: (e) => P.setMode(e.target.checked) }));
+  }
   proposalsBox() {
     const { app } = this; const s = app.store.get(), P = app.proposals;
     if (!P) return '';
     const on = !!s.proposals;
     const box = h('div', { class: 'proposals' },
       h('h4', {}, 'הצעות לשינוי (הסימונים האדומים)'),
-      h('div', { class: 'ocseg' },
-        h('button', { class: on ? '' : 'on', onclick: () => P.setMode(false) }, 'מצב תוכנית'),
-        h('button', { class: on ? 'on' : '', onclick: () => P.setMode(true) }, `מצב הצעות (${P.pending().length})`)),
       h('div', { class: 'muted' }, on ? 'מוצגים השינויים שממתינים לאדריכל – באדום. שינוי שאושר – חלק מהתוכנית, בלי אדום. שינוי שנדחה – לא מוצג.'
         : 'המודל לפי תוכנית האדריכל. השינויים הממתינים כבויים; שינוי שאושר כבר בתוכנית הבסיס.'));
     const row = (c) => {
@@ -756,7 +759,7 @@ export class UI {
 
   panel_notes() {
     const { app } = this; const s = app.store.get();
-    return h('div', {},
+    return h('div', {}, this.redSwitch(),
       h('p', { class: 'muted' }, 'הערות ושאלות לאדריכל / לקונסטרוקטור: לחיצה על רכיב במצב "הערה" פותחת חלון כתיבה. הוראות תיקון למודל – בלשונית "תיקונים לקלוד".'),
       h('div', { class: 'btns' },
         h('button', { class: app.activeTool === 'note' ? 'on' : '', onclick: () => app.setTool('note') }, '📝 הוסף הערה'),
@@ -789,7 +792,7 @@ export class UI {
       : st === 'local' ? ['warn', 'לא מחובר לשרת (פתיחה מחוץ ל-claude.ai): ההערות נשמרות בדפדפן הזה בלבד – העתק ושלח לקלוד.']
       : st === 'loading' ? ['', 'מתחבר…'] : st === 'slow' ? ['warn', 'החיבור איטי – ההערות עלולות לא להתעדכן עדיין.'] : ['warn', 'אין חיבור לשמירת הערות.'];
     const list = T.items;
-    return h('div', {},
+    return h('div', {}, this.redSwitch(),
       h('p', { class: 'muted' }, 'הערות שנכתבו על אלמנטים. להערה חדשה: לחיצה על האלמנט, פרטים, הערה לקלוד. אפשר גם פשוט להגיד.'),
       h('div', { class: 'fix-conn ' + conn[0] }, conn[1]),
       h('div', { class: 'btns' },

@@ -63,7 +63,7 @@ def load():
         for x in G.get('wallsChanged') or []:
             w = next(w for w in fr['basementWalls'] if w['id'] == x['replaces'])
             for i, p in enumerate(x['pieces']): add(f"basement:{w['id']}·{ch}-{i + 1}", 'wall', [(P(p['footprintITM'], p.get('holesITM')), w['bottomRel'], w['topRel'])], variant=True)
-    sl = lambda key, s, ring, z: add(key, 'slab', [(P(d['ringITM'], d['holesITM']), s[0], s[1]) for d in sd.get(key.split(':')[1]) or [dict(ringITM=ring[0], holesITM=ring[1])]], step='outdoor' if z in outdoor else 'house')
+    sl = lambda key, s, ring, z: add(key, 'slab', [(P(d['ringITM'], d['holesITM']), d.get('bottomRel', s[0]), d.get('topRel', s[1])) for d in sd.get(key.split(':')[1]) or [dict(ringITM=ring[0], holesITM=ring[1])]], step='outdoor' if z in outdoor else 'house')
     for s in fr['slabs']: sl(f"basement:{s['id']}", (s['top'] - s['thickness_m'], s['top']), (s['outlineITM'], s.get('holesITM')), None)
     for f, F in fl.items():
         for w in F['walls']: add(f"{f}:{w['id']}", 'wall', wp(w))
@@ -207,6 +207,7 @@ def cast_together(fl, by, left):
         for ws in G.values():
             if len(ws) < 2: continue
             parts = [x for w in ws for x in left.get(f"{f}:{w['id']}") or by[f"{f}:{w['id']}"].parts]
+            if f == 'roof': parts += [(P(q['ringITM'], q['holesITM']), q['bottomRel'], q['topRel']) for r in J('data/structure/slab-display.json')['ring'].values() for q in r if q['el'] and any(P(q['ringITM']).intersection(by[f"{f}:{w['id']}"].g).area > 0.003 for w in ws)]   # the ring hangs to the slab underside over the walls too
             shape, vol = one_body(parts); raw = sum(g.area * (t - b) for g, b, t in parts); kind = 'mamad' if ws[0].get('mamad') else 'parapet' if f == 'roof' else 'walls'
             ids = [w['id'] for w in sorted(ws, key=lambda w: -w['area_m2'])]; out[f'{f}:{ids[0]}'] = dict(shape, kind=kind, walls=ids)
             print(f'one pour {f}: {kind} {ids}: {raw:.3f} -> {vol:.3f} m3, {len(polys(unary_union([P(q["ringITM"], q["holesITM"]) for q in shape["pieces"]]).buffer(0.001)))} in plan')
@@ -214,6 +215,7 @@ def cast_together(fl, by, left):
     return out
 
 
+CRUMB, CRUMB_W = 0.06, 0.12   # m2, m: a leftover of lean concrete / void former smaller than this is not laid on site (Avihai 23.12.2026)
 NUB = 0.03     # corner patches of the extraction, narrower than 2 x this, are not steps in the wall
 SEAM = 0.012   # the hatch pieces of one wall on K-21 are up to ~1 cm apart in line
 def main():
@@ -239,12 +241,13 @@ def main():
         for parts in groups:
             b, t = min(p[1] for p in parts), max(p[2] for p in parts)
             near = [c for c in cs if c.g.intersects(unary_union([p[0] for p in parts]))]
-            zs = sorted({round(z, 4) for z in [b, t] + [z for c in near for q in c.parts for z in q[1:] if b + MIN_H < z < t - MIN_H]}); lv = []
+            zs = sorted({round(z, 4) for z in [b, t] + [z for q in parts for z in q[1:] if b + MIN_H < z < t - MIN_H] + [z for c in near for q in c.parts for z in q[1:] if b + MIN_H < z < t - MIN_H]}); lv = []
             for z0, z1 in zip(zs, zs[1:]):
                 g = band(parts, z0, z1, near)[0]
                 g = unary_union([q.simplify(0.0015) for q in polys(g)])
                 if lv and lv[-1][0].symmetric_difference(g).area < 0.0005: lv[-1][2] = z1
                 else: lv.append([g, z0, z1])
+            if e.kind == 'lean': lv = [[unary_union([q for q in polys(g) if q.area > CRUMB and not q.buffer(-CRUMB_W / 2).is_empty]), z0, z1] for g, z0, z1 in lv]   # no crumbs of lean concrete / void former between two beams
             left[key] += [tuple(x) for x in lv if not x[0].is_empty]
             G = [(g.buffer(grow, join_style=2) if grow else g, z0 - (grow if z0 == b else 0), z1 + (grow if z1 == t else 0)) for g, z0, z1 in lv]
             for k, (g, z0, z1) in enumerate(G):

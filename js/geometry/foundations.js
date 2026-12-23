@@ -131,9 +131,8 @@ export function buildFoundations(ctx) {
     }
     // display outline minus the basement walls / beams through its depth (data/structure/slab-display.json – Avihai 11.12.2026)
     const dp = s.variant?.show === 'changed' ? null : data.slabDisplay?.slabs?.[s.id];
-    const m = dp?.length === 1 ? prism(dp[0].ringITM, dp[0].holesITM, H(s.top - s.thickness_m), H(s.top), concSlab)
-      : dp?.length ? new THREE.Mesh(mergeGeometries(dp.map(p => prism(p.ringITM, p.holesITM, H(s.top - s.thickness_m), H(s.top), concSlab).geometry), false), concSlab)
-      : prism(s.outlineITM, s.holesITM || [], H(s.top - s.thickness_m), H(s.top), concSlab);
+    const piece = (p) => prism(p.ringITM, p.holesITM || [], H(p.bottomRel ?? s.top - s.thickness_m), H(p.topRel ?? s.top), concSlab);   // over a lower beam the piece starts at the beam top
+    const m = dp?.length > 1 ? new THREE.Mesh(mergeGeometries(dp.map(p => piece(p).geometry), false), concSlab) : piece(dp?.[0] || { ringITM: s.outlineITM, holesITM: s.holesITM });
     m.castShadow = m.receiveShadow = true;
     const g = new THREE.Group(); g.add(m);
     if (s.change) {
@@ -155,16 +154,14 @@ export function buildFoundations(ctx) {
     const [[E1, N1], [E2, N2]] = b.axisITM;
     const L = Math.hypot(E2 - E1, N2 - N1), ux = (E2 - E1) / L, uy = (N2 - N1) / L, hw = b.width_m / 2;
     const ring = [[E1 - uy * hw, N1 + ux * hw], [E2 - uy * hw, N2 + ux * hw], [E2 + uy * hw, N2 - ux * hw], [E1 + uy * hw, N1 - ux * hw]];
-    // an element marked by an owner query (owner-changes.json kind 'query', highlight: [ids]) – red, with the OC tag (Avihai 09.11)
-    const q = (data.ownerChanges?.changes || []).find(c => c.kind === 'query' && (c.highlight || []).includes(b.id));
     const EB = D.beamInflate_m ?? 0.003, w2 = hw + EB;   // display only: a hair bigger than the slab around it – full section shown, no slab band through it
     const ringD = [[E1 - ux * EB - uy * w2, N1 - uy * EB + ux * w2], [E2 + ux * EB - uy * w2, N2 + uy * EB + ux * w2], [E2 + ux * EB + uy * w2, N2 + uy * EB - ux * w2], [E1 - ux * EB + uy * w2, N1 - uy * EB - ux * w2]];
-    const mat = q ? new THREE.MeshStandardMaterial({ color: D.ownerChangeColor, roughness: 0.6 }) : concBeam;
-    const g = new THREE.Group(), jb = jointOf(data, `found:${b.id}`), ec = q ? D.ownerChangeColor : D.provisionalEdgeColor;
+    const mat = concBeam;   // an owner query (OC-n) paints it red with the one switch: js/tools/proposals.js
+    const g = new THREE.Group(), jb = jointOf(data, `found:${b.id}`), ec = D.provisionalEdgeColor;
     if (jb) { for (const p of jb.pieces) g.add(prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), mat)); g.add(jointLines(jb, coords, ec)); }
     else { const m = prism(ringD, [], H(b.bottomRel) - EB, H(b.topRel) + EB, mat); g.add(m); g.add(edges(m, ec)); }
     const bn = /^BU-/.test(b.id) ? sheetName(data, b.id) : null;   // BU-x: our own id, no number on the sheet
-    g.add(label(`${bn ? 'ללא מספר' : b.id} ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}${q ? ' · ' + q.id + ' לבדיקה' : ''}`, (E1 + E2) / 2, (N1 + N2) / 2, H(b.topRel) + D.labelLift_m, q ? 'lbl oc-tag' : undefined));
+    g.add(label(`${bn ? 'ללא מספר' : b.id} ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, (E1 + E2) / 2, (N1 + N2) / 2, H(b.topRel) + D.labelLift_m));
     // a K-21 beam under / in the ground slab: the part inside the slab (its thickness D) is counted with the slab
     const gD = Math.max(0, ...(data.floorGround?.slab || []).map(s => s.thickness_m));
     const ovl = b.sheet === 'K-21' ? Math.min(gD, b.depth_m) : 0;

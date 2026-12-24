@@ -373,7 +373,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       a.ui.showInfoFor(o.item); for (const m of ['all', 'motor', 'cut']) { V.open(o, m); if (!V.on || n() > 12 || !o.mech.g.children.length) return `look ${m}: ${n()} items`; }
       o.setType('45'); if (o.k.slat !== '45' || document.querySelector('#info .shcard .warn').hidden) return 'slat type not tried'; V.go(W.shutters.find(s => s.it.id === 'G19')); if (!V.on || !document.querySelector('#info h3').textContent.includes('G19')) return 'next shutter';
       V.close(); if (n() !== was || o.k !== o.it.shutter) return `not back: ${n()} / ${was}`;
-      const it = a.registry.items.find(i => i.meta.id === 'SB-G16'); if (it.meta.onClick || !a.registry.items.find(i => i.meta.kind === 'elPoint' && i.meta.id === 'G-LIV-07')?.meta.onClick) return 'runs from the box, not from its switch'; a.registry.items.find(i => i.meta.id === 'G-LIV-07').meta.onClick(); a.tools.inspect.showFor(a.registry.items.find(i => i.meta.id === 'SH-G16'));
+      const it = a.registry.items.find(i => i.meta.id === 'SB-G16'); if (!it.meta.onClick || !a.registry.items.find(i => i.meta.kind === 'elPoint' && i.meta.id === 'G-LIV-07')?.meta.onClick) return 'no click on the box or on the switch'; a.registry.items.find(i => i.meta.id === 'G-LIV-07').meta.onClick(); a.tools.inspect.showFor(a.registry.items.find(i => i.meta.id === 'SH-G16'));
       return document.querySelector('#info .shcard canvas') ? 'ok' : 'no section card';
     });
     if (info.shutters === 'ok') {

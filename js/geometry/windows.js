@@ -6,7 +6,7 @@ import { sectionCard } from '../ui/shutterCard.js';
 // the profiles of data/config/windows.json. Layer subject "חלונות". No dimensions here. The mechanism: js/geometry/shutterMech.js.
 // Shutter: every slat follows one path – up the rails to the slot of the box, straight to the roll, then an Archimedes
 // spiral around the axle (radius after a length l of curtain = sqrt(r0² + t·l/π)) – so the roll grows as it is really wound.
-// It runs from its switch (js/tools/control.js), not from a click on the box (Avihai 24.12.2026); the info card shows the section through the box, live.
+// It runs from its switch (js/tools/control.js), and for now also from a click on the shutter or its box (Avihai 24.12.2026); the info card shows the section through the box, live.
 export function localFrame(coords, e) {
   const [ox, oz] = coords.xz(...e.originITM);
   const [ux, uz] = coords.xz(e.originITM[0] + e.uITM[0], e.originITM[1] + e.uITM[1]), [vx, vz] = coords.xz(e.originITM[0] + e.vITM[0], e.originITM[1] + e.vITM[1]);
@@ -95,11 +95,11 @@ export function buildWindows(ctx) {
     o.time(); o.build(); shutters.push(o);
     const FIT = it.shutter, meta = { name: `תריס גלילה ${it.id}`, status: 'provisional',
       rows: [['שלב', sl.label], ['רוחב × גובה', `${cm(it.width_m)} × ${cm(z[1] - z[0])}`], ['קוטר הגליל כשהתריס פתוח', cm(FIT.roll_d_m)], ['ציר', `${cm(FIT.axle_m)}, מתומן`], ['משקל התריס', `${FIT.kg} ק"ג`], ['מנוע', `${FIT.motor_Nm} ניוטון-מטר`], ['ארגז (גובה × עומק)', `${cm(B.height_m)} × ${cm(B.depth_m)}`], ['מרווח מסביב לגליל', `${cm(FIT.clear_m)} – ${FIT.fits ? 'נכנס' : 'לא נכנס'}`], ['מרווח לפי סוג שלב', FIT.types.map(x => `${x.slat}: ${x.widthOk ? cm(x.clear_m) : 'רחב מדי לשלב'}`).join(' · ')]],
-      note: `מופעל מהמתג שלו ומלשונית "שליטה". ${S.source}. חלון עם תריס: ${S.idsSource}.` };
+      note: `מופעל מהמתג שלו, מלשונית "שליטה", ובינתיים גם בלחיצה על הארגז. ${S.source}. חלון עם תריס: ${S.idsSource}.` };
     const item = add(g, it, 'shutters', 'finishes', `SH-${it.id}`, meta); o.item = item; hooks[`SB-${it.id}${it.variant?.show === 'changed' ? '~' + it.variant.change : ''}`] = o; hookUp(item, o);
   }
   function hookUp(item, o) {
-    Object.assign(item.meta, { toggleState: () => o.target, toggleSettled: () => o.t === o.target, panel: () => sectionCard(o, api) });
+    Object.assign(item.meta, { onClick: o.toggle, toggleState: () => o.target, toggleSettled: () => o.t === o.target, panel: () => sectionCard(o, api) });
   }
   for (const i of registry.items) if (i.tags.layer === 'shutterBoxes' && hooks[i.meta.id]) hookUp(i, hooks[i.meta.id]);
   viewer.updaters.push((dt) => {

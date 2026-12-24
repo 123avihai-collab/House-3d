@@ -72,9 +72,11 @@ export class HouseControl {
     app.viewer.invalidate();
   }
 
-  // ---- the switches in the model. A shutter does not run from a tap on its box any more
+  // ---- the switches in the model. A tap on a shutter or its box works like its switch, power included
   hook() {
     const by = new Map(), pv = () => this.app.ui.panelView; for (const r of this.rooms) { for (const s of r.shutters) by.set(s.id, () => this.press(s)); for (const p of r.switches) by.set(p.id, () => this.pressLight(r, !!p.gangs)); }
+    const own = new Map(); for (const r of this.rooms) for (const s of r.shutters) for (const w of s.windows) for (const o of w.drives) own.set(o, s);
+    for (const it of this.app.registry.items) if (['shutters', 'shutterBoxes'].includes(it.tags.layer) && it.meta.onClick) { const o = this.shutters.find(q => q.item === it || q.toggle === it.meta.onClick); if (own.has(o)) it.meta.onClick = () => this.press(own.get(o)); }
     for (const it of this.app.registry.items) { const f = by.get(it.meta.id); if (it.meta.kind !== 'elPoint' || !f) continue; const old = it.meta.onClick; it.meta.onClick = (hit) => pv()?.shown || this.app.store.get().elCircuit ? old?.(hit) : f(); }
   }
 }

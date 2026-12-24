@@ -50,12 +50,14 @@ export function buildElectricalPoints(ctx, add) {
         b.position.copy(L([p.ITM[0], p.ITM[1], p.H])).addScaledVector(nv, D.wallGap_m + D.boxProud_m); b.quaternion.setFromUnitVectors(Z, nv); b.traverse(o => { if (o.isMesh) { o.userData.keep = true; o.userData.elBox = true; } }); g.add(b); two.push(g);
       }
       const m = new THREE.Mesh(plate, mat('w' + p.type, color, p.type === 'מ' ? D.lightGlow : 0)); m.position.copy(pos); m.quaternion.setFromUnitVectors(Z, nv); g.add(m);
-      if (p.type === 'switch' || p.type === 'ר') { const k = new THREE.Mesh(new THREE.BoxGeometry(D.plate_m * 0.35, D.plate_m * 0.55, 0.008), mat('rk', D.rockerColor)); k.position.copy(pos).addScaledVector(nv, D.plateDepth_m / 2 + 0.003); k.quaternion.copy(m.quaternion); g.add(k); }
+      if (p.type === 'switch' || p.type === 'ר') for (const side of p.gangs ? [-1, 1] : [0]) { const k = new THREE.Mesh(new THREE.BoxGeometry(D.plate_m * 0.35, D.plate_m * 0.55, 0.008), mat('rk', D.rockerColor)); k.quaternion.copy(m.quaternion); k.position.copy(pos).addScaledVector(nv, D.plateDepth_m / 2 + 0.003).add(new THREE.Vector3(side * D.plate_m * 0.2, 0, 0).applyQuaternion(m.quaternion)); g.add(k); }
     }
     g.traverse(o => { o.castShadow = false; });
     const rows = [['מעמד', D.statusLabel], ['סוג', `${p.typeName}${p.type !== 'switch' ? ` (${p.type})` : ''} – ${p.label}`], ['אזור', `${z ? z.name : p.zone} · שורה ${z ? z.excelRow : '—'} באקסל`],
       ['התקנה', p.mount === 'ceiling' ? `בתקרה – ${p.ceiling}` : p.mount === 'plenum' ? `בהנמכה – ${p.plenum}` : p.mount === 'island' ? `באי המטבח, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף – ${p.note}` : p.mount === 'floorBox' ? 'קופסת רצפה' : `בקיר, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף (${heightNote})`],
       ['רום', fmtH(p.H)], ['קו', lineOf[p.id] ? `${lineOf[p.id].id} (${lineOf[p.id].name}) מלוח ${p.panel}` : `—`], ...(boxOf[p.id] ? [['איך מגיע', HOW[boxOf[p.id].host]]] : [])];
+    if (p.gangs) rows.push(['פיצול', 'קו אחד מהמאז נכנס לכאן, ומכאן עולים שני מעגלים לתקרה: תאורה חלשה ותאורה מלאה']);
+    if (p.role === 'bedSwitch') rows.push(['מחליף', 'מדליק ומכבה את התאורה המלאה, יחד עם המפסק שבכניסה לחדר']);
     if (p.window) rows.push(['חלון', `${p.window} – מנוע התריס בראש החלון`]);
     if (p.mamad) rows.push(['⚠ ממ"ד', p.mamad]);
     if (p.exteriorWall === false) rows.push(['הערה', 'קיר פנימי – צנרת גז / ניקוז ארוכה יותר למעבה']);

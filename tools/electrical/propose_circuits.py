@@ -162,7 +162,7 @@ for u in units['units']:
     p = u['panel']; n = p['normalITM']; PANEL[p['id']] = dict(fl='unit', at=loc(p['faceITM']), n=(round(n[0] * V[0] + n[1] * V[1]), round(n[0] * U[0] + n[1] * U[1])), bottom=p['bottomAbs'] - H0, width=p['width_m'], height=p['height_m'])
 pts = {p['id']: p for p in PT['points']}; zoneSwitch = {}
 for p in PT['points']:
-    if p['type'] == 'switch' and p['zone'] != 'G-STAIR': zoneSwitch.setdefault(p['zone'], p)
+    if p['role'] == 'switch' and p['zone'] != 'G-STAIR': zoneSwitch.setdefault(p['zone'], p)
 wetZones = {z['id'] for z in PT['zones'] if any(p['zone'] == z['id'] and 'wet' in str(p.get('heightKey')) for p in PT['points'])} | {'G-LAUN'}
 walls_used = defaultdict(list)   # wall face -> [(s, z0, z1)] of the vertical runs, to keep them apart
 chases, marks, boxes = [], [], []

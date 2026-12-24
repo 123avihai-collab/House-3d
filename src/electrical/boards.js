@@ -71,13 +71,18 @@ export function buildBoards(ctx, add) {
   // ---- the live state in the model
   const zoneLine = {}, PT = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p])), lineOf = {};
   for (const l of C.lines) for (const id of l.points) { lineOf[id] = l.id; const p = PT[id]; if (p?.type === 'מ') zoneLine[p.zone] ||= l.id; }
-  const dead = std(W.dead, { roughness: 0.8 }), lampOff = std(W.lampOff), lampOn = new THREE.MeshBasicMaterial({ color: W.lampOn });
+  const dead = std(W.dead, { roughness: 0.8 }), lampOff = std(W.lampOff), lampOn = new THREE.MeshBasicMaterial({ color: W.lampOn }), lampWeak = new THREE.MeshBasicMaterial({ color: W.lampWeak }), lampDay = new THREE.MeshBasicMaterial({ color: W.lampDay }), haloC = Object.fromEntries(['halo', 'haloWeak', 'haloDay'].map(k => [k, new THREE.Color(W[k])])), coves = new Set((data.electricalPoints?.zones || []).filter(z => z.cove).map(z => z.id));
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
-  const halo = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(cv), color: W.halo, size: W.halo_m, transparent: true, opacity: W.haloOpacity, depthWrite: false, blending: THREE.NormalBlending })); halo.name = 'elHalo'; halo.raycast = () => {}; halo.frustumCulled = false; scene.add(halo);
+  const halo = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(cv), vertexColors: true, size: W.halo_m, transparent: true, opacity: W.haloOpacity, depthWrite: false, blending: THREE.NormalBlending })); halo.name = 'elHalo'; halo.raycast = () => {}; halo.frustumCulled = false; scene.add(halo);
+  // the light of a lit room lies on its floor (only in "שליטה")
+  const pool = new THREE.Group(); pool.name = 'elLight'; scene.add(pool); const pools = (data.electricalPoints?.zones || []).filter(z => z.polyITM?.length > 2).map(z => {
+    const at = z.polyITM.map(q => L([...q, H0])), rel = data.electricalPoints.points.find(p => p.zone === z.id)?.floorRel ?? 0, g = new THREE.ShapeGeometry(new THREE.Shape(at.map(q => new THREE.Vector2(q.x, -q.z)))).rotateX(-Math.PI / 2).translate(0, rel + W.poolUp_m, 0);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.raycast = () => {}; m.visible = false; pool.add(m); return { z, m };
+  });
   const swap = (it, m) => it.object.traverse(o => { if (!o.isMesh || o.userData.elBox) return; if (m) { o.userData.liveM ??= o.material; o.material = m; } else if (o.userData.liveM) { o.material = o.userData.liveM; delete o.userData.liveM; } });
   let was = false, seen = ''; const mx = new THREE.Matrix4(), col = new THREE.Color();
   const paint = (s) => {
-    const A = out.live; if (!A) return; const St = A.state(), on = St.on, { live } = A.now(), k = JSON.stringify(St);
+    const A = out.live; if (!A) return; const St = A.state(), on = St.on, { live } = A.now(), k = JSON.stringify(St), lit = s.elLit;
     if (k !== seen) {
       seen = k;
       for (const { sw, lever, led } of out.levers) {
@@ -85,14 +90,17 @@ export function buildBoards(ctx, add) {
         lever.instanceMatrix.needsUpdate = led.instanceMatrix.needsUpdate = true; if (led.instanceColor) led.instanceColor.needsUpdate = true;
       }
     }
-    if (!on && !was) { halo.visible = false; return; } was = on; const lit = [];
+    for (const { z, m } of pools) { const k = on && s.elLit?.[z.id]; m.visible = !!k && !!s.floors?.[z.floor]?.visible && data.electricalPoints.points.some(p => p.zone === z.id && p.layer === 'lighting' && live.has(lineOf[p.id])); if (m.visible) { const day = k.includes('d'); m.material.color.set(day ? W.poolDay : W.poolWeak); m.material.opacity = day ? W.poolDayOpacity : W.poolWeakOpacity; } }
+    if (!on && !was) { halo.visible = false; return; } was = on; const glow = [], tint = [];
     for (const it of registry.items) {
       const m = it.meta, id = m.kind === 'elLine' ? m.line : m.kind === 'elPoint' ? lineOf[m.id] : m.kind === 'elShutterMotor' ? lineOf[m.switch] : m.kind === 'elCove' ? zoneLine[m.id.replace(/-COVE$/, '')] : null;
       if (!id || !A.N.has(id)) continue; const has = live.has(id), lamp = m.kind === 'elCove' || (m.kind === 'elPoint' && PT[m.id].type === 'מ');
-      swap(it, !on ? null : lamp ? (has ? lampOn : lampOff) : has ? null : dead);
-      if (on && lamp && has && it.object.visible && m.kind === 'elPoint') { const p = PT[m.id]; lit.push(...L([...p.ITM, p.H - (p.mount === 'ceiling' ? 0.06 : 0)]).toArray()); }
+      const z = m.kind === 'elCove' ? m.id.replace(/-COVE$/, '') : PT[m.id]?.zone, mode = !lamp || !has ? '' : lit ? lit[z] || '' : 'wd', cove = m.kind === 'elCove' || PT[m.id]?.role === 'coveFeed';   // weak = the cove; a room without one yet: its lamps, dimmed
+      const lamp1 = cove ? (mode.includes('w') ? 'weak' : '') : mode.includes('d') ? 'day' : mode === 'w' && !coves.has(z) ? 'weak' : '';
+      swap(it, !on ? null : lamp ? (lamp1 ? (lit && lamp1 === 'day' ? lampDay : lit ? lampWeak : lampOn) : lampOff) : has ? null : dead);
+      if (on && lamp1 && it.object.visible && m.kind === 'elPoint') { const p = PT[m.id]; glow.push(...L([...p.ITM, p.H - (p.mount === 'ceiling' ? 0.06 : 0)]).toArray()); tint.push(...haloC[!lit ? 'halo' : lamp1 === 'day' ? 'haloDay' : 'haloWeak'].toArray()); }
     }
-    halo.visible = lit.length > 0; if (lit.length) { halo.geometry.dispose(); halo.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lit, 3)); }
+    halo.visible = glow.length > 0; if (glow.length) { halo.geometry.dispose(); halo.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(glow, 3)).setAttribute('color', new THREE.Float32BufferAttribute(tint, 3)); }
   };
   out.attach = (app) => { out.live = buildLive(C, app.store); ctx.elNow = () => out.live.now(); if (out.live.state().on) app.store.set({ elLive: { ...out.live.state(), on: false } }, { record: false }); registry.onChange(paint); paint(app.store.get()); };
   return out;

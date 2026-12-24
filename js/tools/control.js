@@ -1,0 +1,80 @@
+import * as THREE from 'three';
+import { roomName } from '../../src/electrical/circuits.js';
+
+// Control of the house (Avihai 24.12.2026: "נעשה שליטה ובקרה … כדי להפעיל דברים"): shutters run from their switches, lamps are lit room by room,
+// both only while their breaker is up (src/electrical/live.js). The panel: js/ui/controlPanel.js. Distances of the views: data/config/display.json (control).
+export class HouseControl {
+  constructor(app) {
+    this.app = app; this.K = app.data.display.control; const P = app.data.electricalPoints, E = app.modules.electrical, W = app.modules.windows;
+    if (!P || !E?.boards?.live || !W?.shutters) return;
+    this.live = E.boards.live; this.shutters = W.shutters; this.zones = P.zones; this.rooms = [];
+    const lineOf = {}; for (const l of app.data.electricalCircuits.lines) for (const i of l.points) lineOf[i] = l.id;
+    for (const z of P.zones) {
+      const ps = P.points.filter(p => p.zone === z.id), lamps = ps.filter(p => p.layer === 'lighting'), sw = ps.filter(p => p.type === 'ר').map(p => ({ id: p.id, line: lineOf[p.id], windows: this.windowsOf(p.id) }));
+      this.rooms.push({ z, name: roomName(z), lamps, lines: [...new Set(lamps.map(p => lineOf[p.id]).filter(Boolean))], double: ps.some(p => p.gangs), switches: ps.filter(p => p.type === 'switch'), shutters: sw });
+    }
+    this.hook();
+    app.store.on(() => document.body.classList.toggle('ctl-lit', !!app.store.get().elLit));   // the rooms are lit: the notes of the motor feeds make way
+    app.store.on(() => { for (const o of this.shutters) if (o.t !== o.target && !this.power(o.power?.circuit.id)) this.halt(o); });   // the breaker went down in the middle of a run
+  }
+  // every window a shutter switch serves; with: null = a box without a shutter in the plans
+  windowsOf(id) {
+    const out = new Map(); for (const c of this.app.data.electricalShutters.circuits) for (const m of c.motors) if (m.switch === id && !out.has(m.window)) out.set(m.window, { id: m.window, drives: this.shutters.filter(o => o.it.id === m.window), empty: !!m.prepared });
+    return [...out.values()];
+  }
+  power(line) { return !line || this.live.now().live.has(line); }
+  halt(o) { o.target = o.t; this.app.viewer.invalidate(); }
+
+  // ---- shutters. to: 1 up (open), 0 down (closed), null stop
+  run(sw, to) {
+    const O = sw.windows.flatMap(w => w.drives); if (!O.length) { this.app.ui.toast('הארגז ריק: אין תריס בחלון הזה'); return false; }
+    if (to === null) { O.forEach(o => this.halt(o)); return true; }
+    if (!this.power(sw.line)) { this.app.ui.toast(`אין חשמל: מאז ${sw.line} מורד`); return false; }
+    O.forEach(o => { o.target = to; }); this.app.viewer.invalidate(); return true;
+  }
+  // the switch on the wall: moving -> stop, else the other way
+  press(sw) { const O = sw.windows.flatMap(w => w.drives), o = O[0]; return this.run(sw, !o ? 0 : o.t !== o.target ? null : o.t > 0.5 ? 0 : 1); }
+  all(to) { const S = this.rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)), on = S.filter(s => this.power(s.line)); on.forEach(s => this.run(s, to)); if (on.length < S.length) this.app.ui.toast('חלק מהתריסים בלי חשמל: המאז שלהם מורד'); }
+  stateOf(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return !o ? null : { t: o.t, moving: o.t !== o.target }; }
+
+  // ---- lamps: every room has a weak light (w: the LED cove) and a full daylight one (d: the recessed lamps), one line split at a double switch (E33)
+  lit() { const s = this.app.store.get(); return !s.elLive?.on ? {} : s.elLit || Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, 'wd'])); }
+  isLit(r, k) { const m = this.lit()[r.z.id] || ''; return k ? m.includes(k) : !!m; }
+  hasPower(r) { return r.lines.some(l => this.power(l)); }
+  setLit(map) { const s = this.app.store.get(); this.app.store.set({ elLit: map, elLive: { ...this.live.state(), on: true }, layers: { ...s.layers, lighting: true, elCove: true } }, { label: 'elLit' }); }
+  set(r, mode) { if (mode && !this.hasPower(r)) { this.app.ui.toast(`אין חשמל: מאז ${r.lines.join(', ')} מורד`); return false; } const L = { ...this.lit() }; if (mode) L[r.z.id] = mode; else delete L[r.z.id]; this.setLit(L); return true; }
+  flip(r, k) { const m = this.lit()[r.z.id] || ''; return this.set(r, m.includes(k) ? m.replace(k, '') : k === 'w' ? 'w' + m : m + 'd'); }
+  // the switch at the door goes round: weak, full, off. A single switch and the one beside the bed: the full light on / off
+  pressLight(r, double) { return double ? this.set(r, { '': 'w', w: 'd' }[this.lit()[r.z.id] || ''] || '') : this.flip(r, 'd'); }
+  lights(mode) { this.setLit(mode ? Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, mode])) : {}); }
+  done() { this.show(['unit', 'ground', 'first', 'roof'], null, { elLit: null, elLive: { ...this.live.state(), on: false } }); }
+
+  // ---- where to look
+  show(on, cut, more = {}) {
+    const { app } = this, s = app.store.get(), last = app.registry.steps.length - 1;
+    app.store.set({ stageIndex: last, systemFilter: null, elCircuit: null, elShow: null, section: { ...s.section, hOn: false, vOn: false }, layers: { ...s.layers, ...Object.fromEntries(['lighting', 'elCove', 'switches', 'shutters', 'shutterBoxes', 'windows'].map(l => [l, true])) },
+      floors: Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: 1, slab: true, ceiling: k !== cut }])), ...more }, { label: 'control' });
+  }
+  // the distance from which a size fills the free part of the screen
+  far(size) { const f = this.app.ui.freeArea(); return size / 2 / Math.tan(this.app.viewer.camera.fov * Math.PI / 360) / Math.min(f.w, f.h) * f.H; }
+  lookRoom(r) {
+    const { app, K } = this, order = ['unit', 'ground', 'first', 'roof'], fl = r.z.floor, box = new THREE.Box3(), y = r.lamps[0]?.floorRel ?? 0; this.show(order.slice(0, order.indexOf(fl) + 1), fl, { stageIndex: app.registry.stepById('electricalRough') });   // before the gypsum: the lamps are seen from above
+    for (const p of r.z.polyITM || r.lamps.map(q => q.ITM)) box.expandByPoint(app.coords.toLocal(p[0], p[1], 0).setY(y));
+    const c = box.getCenter(new THREE.Vector3()), size = Math.max(box.getSize(new THREE.Vector3()).length(), K.roomMin_m); app.ui.flyCentred(c, new THREE.Vector3(...K.roomDir).normalize(), this.far(size * K.roomFit)); app.viewer.invalidate();
+  }
+  lookWindow(id) {
+    const { app, K } = this, it = app.data.windows.items.find(i => i.id === id), f = this.shutters.find(o => o.it.id === id)?.f, z = (it.zRel[0] + it.zRel[1]) / 2; this.show(['unit', 'ground', 'first', 'roof'], null);
+    const out = (it.box?.slotV ?? 0) >= (it.wallV[0] + it.wallV[1]) / 2 ? 1 : -1, V = f ? f.V.clone() : new THREE.Vector3(it.vITM[0], 0, -it.vITM[1]), c = app.coords.toLocal(it.originITM[0], it.originITM[1], 0).setY(z), dist = this.far(Math.max(K.windowMin_m, it.width_m * K.windowFit));
+    // from the lowest place that sees the window: over the boundary wall when it stands in between
+    const dir = K.windowUp.map(u => V.clone().multiplyScalar(out).setY(u).normalize()), solid = app.registry.items.filter(i => i.object.visible && ['walls', 'structure', 'site'].includes(i.tags.system)).map(i => i.object), ray = Object.assign(new THREE.Raycaster(), { camera: app.viewer.camera }), near = K.windowNear_m;
+    const free = (d) => { const from = c.clone().addScaledVector(d, near); ray.set(from, d); ray.far = dist - near; return !ray.intersectObjects(solid, true).length; };
+    const d = dir.find(free); if (d) app.ui.flyCentred(c, d, dist); else app.ui.flyCentred(c, V.clone().multiplyScalar(-out).setY(K.windowUp[0] / 2).normalize(), K.windowIn_m);   // nothing outside sees it: from inside the room
+    app.viewer.invalidate();
+  }
+
+  // ---- the switches in the model. A shutter does not run from a tap on its box any more
+  hook() {
+    const by = new Map(), pv = () => this.app.ui.panelView; for (const r of this.rooms) { for (const s of r.shutters) by.set(s.id, () => this.press(s)); for (const p of r.switches) by.set(p.id, () => this.pressLight(r, !!p.gangs)); }
+    for (const it of this.app.registry.items) { const f = by.get(it.meta.id); if (it.meta.kind !== 'elPoint' || !f) continue; const old = it.meta.onClick; it.meta.onClick = (hit) => pv()?.shown || this.app.store.get().elCircuit ? old?.(hit) : f(); }
+  }
+}

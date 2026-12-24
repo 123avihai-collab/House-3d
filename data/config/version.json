@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 53,
+ "model": 54,
  "date": "24.12.2026",
- "time": "16:57",
- "note": "ארון חשמל בלשונית תצוגה: סינון לפי סוג, ולחיצה על מאז מסמנת את החדרים, המאז והקו. החלל מעל הכניסה סגור לפי התוכניות",
+ "time": "17:30",
+ "note": "שליטה: תריסים מהמתג, תאורה חלשה ואור יום לכל חדר, שקע ומפסק משני צדי כל מיטה",
  "history": [
+  {
+   "model": 54,
+   "date": "24.12.2026",
+   "time": "17:30",
+   "note": "שליטה: תריסים מהמתג, תאורה חלשה ואור יום לכל חדר, שקע ומפסק משני צדי כל מיטה"
+  },
   {
    "model": 53,
    "date": "24.12.2026",

@@ -373,14 +373,27 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       a.ui.showInfoFor(o.item); for (const m of ['all', 'motor', 'cut']) { V.open(o, m); if (!V.on || n() > 12 || !o.mech.g.children.length) return `look ${m}: ${n()} items`; }
       o.setType('45'); if (o.k.slat !== '45' || document.querySelector('#info .shcard .warn').hidden) return 'slat type not tried'; V.go(W.shutters.find(s => s.it.id === 'G19')); if (!V.on || !document.querySelector('#info h3').textContent.includes('G19')) return 'next shutter';
       V.close(); if (n() !== was || o.k !== o.it.shutter) return `not back: ${n()} / ${was}`;
-      const it = a.registry.items.find(i => i.meta.id === 'SB-G16'); it.meta.onClick(); a.tools.inspect.showFor(a.registry.items.find(i => i.meta.id === 'SH-G16'));
+      const it = a.registry.items.find(i => i.meta.id === 'SB-G16'); if (it.meta.onClick || !a.registry.items.find(i => i.meta.kind === 'elPoint' && i.meta.id === 'G-LIV-07')?.meta.onClick) return 'runs from the box, not from its switch'; a.registry.items.find(i => i.meta.id === 'G-LIV-07').meta.onClick(); a.tools.inspect.showFor(a.registry.items.find(i => i.meta.id === 'SH-G16'));
       return document.querySelector('#info .shcard canvas') ? 'ok' : 'no section card';
     });
     if (info.shutters === 'ok') {
-      await page.waitForFunction(() => { const s = window.__app.modules.windows.shutters.find(x => x.it.id === 'G16'); return s.target === 1 && s.t > 0.05; }, null, { timeout: 90000 }).catch(() => { info.shutters = 'a click on the box did not start it'; });   // moving is enough – the software renderer is slow, the end positions were checked above
+      await page.waitForFunction(() => { const s = window.__app.modules.windows.shutters.find(x => x.it.id === 'G16'); return s.target === 1 && s.t > 0.05; }, null, { timeout: 90000 }).catch(() => { info.shutters = 'the switch on the wall did not start it'; });   // moving is enough – the software renderer is slow, the end positions were checked above
       await page.evaluate(() => { window.__app.modules.windows.shutters.forEach(s => s.set(0)); document.getElementById('info').classList.add('hidden'); });
     }
     if (info.shutters !== 'ok') errors.push('roller shutters: ' + info.shutters);
+    // control: a breaker that is down stops shutters and lamps, a switch lights only its room, weak / full, both sides of every bed, and back to the house as it was
+    info.control = await page.evaluate(() => {
+      const a = window.__app, C = a.tools.control, P = a.data.electricalPoints.points, keep = a.store.get(), of = (id) => C.rooms.find(r => r.z.id === id), item = (id) => a.registry.items.find(i => i.meta.kind === 'elPoint' && i.meta.id === id); if (!C?.rooms) return 'missing';
+      const beds = ['G-BED', 'G-MAMAD', 'G-MASTER', 'F-R1', 'F-R2'].filter(z => P.filter(p => p.zone === z && p.role === 'bedSocket').length !== 2 || P.filter(p => p.zone === z && p.role === 'bedSwitch').length !== 2 || new Set(P.filter(p => p.zone === z && /^bedS/.test(p.role)).map(p => p.heightAboveFloor)).size !== 1); if (beds.length) return 'beds: ' + beds;
+      const dark = a.data.windows.items.filter(i => i.shutter && !a.data.electricalShutters.circuits.some(c => c.motors.some(m => m.window === i.id && m.cable3d.length > 1))).map(i => i.id); if (dark.length) return 'motor without a feed: ' + dark;
+      const M = of('G-MASTER'); C.lights(''); item('G-MASTER-11').meta.onClick(); if (JSON.stringify(C.lit()) !== '{"G-MASTER":"w"}') return 'door switch: ' + JSON.stringify(C.lit());
+      item('G-MASTER-11').meta.onClick(); if (C.lit()['G-MASTER'] !== 'd') return 'second press'; item('G-MASTER-15').meta.onClick(); if (C.isLit(M)) return 'bed switch';
+      const sw = of('G-BED').shutters[0], o = sw.windows[0].drives[0], s0 = a.store.get(); C.live.toggle ? null : 0; o.set(0);
+      a.store.set({ elLive: { ...C.live.state(), on: true, off: [sw.line, ...M.lines] } }); const down = !C.power(sw.line); if (down && (C.run(sw, 1) || C.set(M, 'd'))) return 'works without power'; if (!down) return 'breaker: ' + JSON.stringify(C.live.state()); a.store.set({ elLive: s0.elLive });
+      for (const t of ['shutters', 'lights', 'doors', 'power']) { const el = a.ui.panel_operate(); const b = [el].flat().find(e => e.querySelector?.('[data-ctl]'))?.querySelector(`[data-ctl=${t}]`); if (!b) return 'tab ' + t; b.click(); }
+      C.lookWindow('G19'); C.done(); if (a.store.get().elLit) return 'not back'; a.store.set(keep, { record: false }); return 'ok';
+    });
+    if (info.control !== 'ok') errors.push('control: ' + info.control);
     // house map: a plan per floor, a click on the ground slab starts walk mode there; a click while walking opens the inspect card
     info.mapWalk = await (async () => {
       const r = await page.evaluate(() => {

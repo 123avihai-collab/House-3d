@@ -266,6 +266,7 @@ def bed_head(bed, edges):
     sides = {'-v': ((v0, (u0 + u1) / 2), (1, 0)), '+v': ((v1, (u0 + u1) / 2), (-1, 0)), '-u': (((v0 + v1) / 2, u0), (0, 1)), '+u': (((v0 + v1) / 2, u1), (0, -1))}
     best = None
     for k, (c, inward) in sides.items():
+        if abs((v1 - v0) - (u1 - u0)) > 0.2 and 'שידות' not in bed['name'] and (k in ('-v', '+v')) != (v1 - v0 > u1 - u0): continue   # the head is at a short side
         s = snap_to_wall(edges, c[0], c[1], inward)
         if s and (best is None or s[0] < best[0]): best = (s[0], k, s[1], s[2])
     return best
@@ -333,22 +334,29 @@ def run_zone(z):
         p['window'] = oid; p['windowHeadRel'] = o.get('headRel')
 
     # beds -> 2 bedside sockets + TV/comm on the opposite wall
-    beds = furn_find(z['floor'], 'bed', zp)
+    beds = furn_find(z['floor'], 'bed', zp); bedSw = []
     for bed in beds[:1]:
         hb = bed_head(bed, edges)
         if not hb: continue
         _, side, (hv, hu), n = hb
         v0, v1, u0, u1 = bed['box']
         along = (0, 1) if side in ('-v', '+v') else (1, 0)
-        half = ((u1 - u0) if side in ('-v', '+v') else (v1 - v0)) / 2 + 0.25
+        table = RU['nightstandMid_m']; half = ((u1 - u0) if side in ('-v', '+v') else (v1 - v0)) / 2 + (-table if 'שידות' in bed['name'] else table)   # over the nightstand, drawn or not
+        whole = real_walls(wall_edges(rp, rp), z['floor'])   # the head wall may run on past the part of the room that is this zone
         for sg in (-1, 1):
             if cnt.get('ש', 0) - placed['ש'] <= 0: break
-            wall_pt('ש', 'bedSocket', 'שקע ליד המיטה', hv + along[0] * sg * half, hu + along[1] * sg * half, n, 'bedSocket')
+            q = (hv + along[0] * sg * half, hu + along[1] * sg * half); m, t = n, (-along[0] * sg, -along[1] * sg); sd = snap_to_wall(whole, *q, n)
+            if not sd or sd[0] > 0.05:   # the bed stands against the wall on this side: on that wall, at the head
+                w = snap_to_wall(edges, q[0] + n[0] * table, q[1] + n[1] * table, t); q, m, t = w[1], t, n
+            p = wall_pt('ש', 'bedSocket', 'שקע ליד המיטה', *q, m, 'bedSocket'); bedSw.append((p['loc'][0] + t[0] * RU['bedSwitchFromSocket_m'], p['loc'][1] + t[1] * RU['bedSwitchFromSocket_m'], p['normalLoc']))
         # opposite wall: comm (TV)
-        opp = (-n[0], -n[1])
-        far = (hv + n[0] * 6, hu + n[1] * 6)
-        s = snap_to_wall(edges, far[0], far[1], opp)
-        if s and z.get('tvShift_m'): s = (s[0], (s[1][0] + along[0] * z['tvShift_m'], s[1][1] + along[1] * z['tvShift_m']), s[2])   # not back to back with the box of the next room
+        opp = (-n[0], -n[1]); c = RU['cornerSetback_m']; s = None
+        for a, b, m in edges:   # the wall the bed looks at: in front of it, the nearest one that faces it
+            L = math.dist(a, b)
+            if m[0] * opp[0] + m[1] * opp[1] < 0.7 or L < 2 * c + 0.25: continue
+            q = nearest_points(LineString([(a[0] + (b[0] - a[0]) * c / L, a[1] + (b[1] - a[1]) * c / L), (b[0] - (b[0] - a[0]) * c / L, b[1] - (b[1] - a[1]) * c / L)]), Point(hv, hu))[0]
+            side_, front = abs((q.x - hv) * along[0] + (q.y - hu) * along[1]), (q.x - hv) * n[0] + (q.y - hu) * n[1]
+            if front > 1.5 and side_ < 1.2 and (s is None or front < s[0]): s = (front, (q.x, q.y), m)
         if s and cnt.get('נ', 0) - placed['נ'] > 0:
             wall_pt('נ', 'tv', 'תקשורת + טלוויזיה (מול המיטה)', s[1][0], s[1][1], s[2], 'comm')
             if cnt.get('ש', 0) - placed['ש'] > 0:
@@ -502,7 +510,11 @@ def run_zone(z):
             area = zp.difference(bad.buffer(0.15)) if not bad.is_empty else zp
             if area.is_empty or area.area < 0.5: area = zp
         lp = kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
-        place_ceiling(z, lp, 'נקודת תאורה בתקרה'); placed['מ'] += len(lp)
+        for p in place_ceiling(z, lp, 'גוף תאורה שקוע בגבס'):
+            if not p['inDrop']: p['label'] = 'גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)'
+        placed['מ'] += len(lp)
+    # beside every bed, on both sides: a light switch next to the socket, two-way with the one at the entrance (last, so the other ids stay)
+    for v, u, n in bedSw: add_point(z, 'switch', 'bedSwitch', 'מפסק תאורה ליד המיטה (מחליף)', v, u, 'bedSocket', 'wall', n)
     # boxes with no motor in the plans (Avihai 24.12.2026: "every shutter box must get power"): a prepared switch, not counted against the Excel
     for oid in z.get('preparedShutters', []):
         o = OPN[oid]; c = to_loc(*o['centerITM']); ax = o['axisITM']; a = (ax[0] * VV[0] + ax[1] * VV[1], ax[0] * UU[0] + ax[1] * UU[1]); keep = placed['ר']
@@ -607,6 +619,11 @@ for p in points:
     if p['mount'] == 'plenum':
         c = ceiling_at(p['floor'], *p['loc'])
         chk(p['id'] + '/plenum', (c[0] - DROP_REL) >= 0.30, f"{p['id']}: חלל ההנמכה {round((c[0] - DROP_REL) * 100)} ס\"מ (מיני מרכזי דורש כ-30)")
+
+# one line to the room, split at a double switch into two circuits of the ceiling: weak / full (E33). Not outdoors, on the stairs or on the roof
+_double = {z['id'] for z in INP['zones'] if not z.get('outdoor') and z['id'] not in ('G-STAIR', 'R-ROOF')}
+for p in points:
+    if p['role'] == 'switch' and p['zone'] in _double: p['gangs'] = ['weak', 'full']; p['label'] = p['label'].replace('מפסקי תאורה', 'מפסק תאורה כפול: חלשה / מלאה')
 
 # ---------------------------------------------------------------- summary
 tot = {k: sum(z['counts'][k] for z in zones_out) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}

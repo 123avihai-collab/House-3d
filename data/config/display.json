@@ -521,7 +521,8 @@
   "profileWidth_px": 2.4,
   "labelLift_m": 0.45
  },
- "hatches": {
+ "control": { "_doc": "שליטה בבית (js/tools/control.js): מאיפה מסתכלים, תצוגה בלבד", "roomDir": [0.35, 1, 0.55], "roomFit": 1.25, "roomMin_m": 4, "windowUp": [0.35, 0.8, 1.4], "windowIn_m": 2.9, "windowNear_m": 0.6, "windowFit": 1.35, "windowMin_m": 4.5 },
+  "hatches": {
   "steelColor": "#c9cdd1",
   "steelMetalness": 0.85,
   "steelRoughness": 0.32,

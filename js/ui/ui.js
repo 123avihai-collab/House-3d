@@ -8,6 +8,7 @@ import { ic } from './icons.js';
 import { tidy } from './tidy.js';
 import { electricBoard } from './electricBoard.js';
 import { cabinet } from './cabinet.js';
+import { controlPanel } from './controlPanel.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -247,6 +248,8 @@ export class UI {
     this.sections = [
       // one control center for everything that shows / hides (Avihai 12.12.2026) – the old layers / floors tabs and the bottom bar live in it
       { id: 'layers', icon: 'layers', label: 'תצוגה', tabs: [['control', 'מרכז תצוגה']] },
+      // what works in the house: shutters, lamps, doors, the breakers (Avihai 24.12.2026)
+      { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל']] },
@@ -915,6 +918,7 @@ export class UI {
 
   panel_tiling() { return this.app.modules?.finishes?.tiling?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני ריצוף'); }
   panel_finishes() { return this.app.modules?.finishes?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני גמרים'); }
+  panel_operate() { return controlPanel(this.app, h); }
   panel_electric() {
     const { app } = this; const el = app.data.tools.electrical;
     const S = app.data.electricalSupply, ED = app.data.electricalDisplay, E = app.modules.electrical;

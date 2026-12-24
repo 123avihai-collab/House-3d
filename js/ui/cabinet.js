@@ -31,8 +31,9 @@ export function whereBox(app, h, id, color) {
   return h('div', { class: 'elwhere' }, h('div', {}, h('b', {}, 'הולך אל'), h('ul', {}, W.rooms.map(r => h('li', {}, `${roomName(r.z)}, ${FL[r.z.floor]}`, r.ps.length ? h('small', { class: 'muted' }, countOf(r.ps)) : ''))), W.rooms.length > 1 && !W.toBoard ? h('small', { class: 'muted' }, `${W.rooms.length} אזורים על אותו מאז`) : ''), h('div', { class: 'elplans' }, W.floors.map(plan)));
 }
 
-export function cabinet(app, h) {
-  const X = app.modules.electrical?.circuits; if (!X) return null; const C = X.C, S = app.store, view = electricView(app), el = h('div', { class: 'elshow' });
+// power: the cabinet of "שליטה" – a lever cuts the power of its line (live.js) instead of hiding it
+export function cabinet(app, h, power = false) {
+  const X = app.modules.electrical?.circuits; if (!X) return null; const C = X.C, S = app.store, A = power ? app.modules.electrical.boards.live : null, view = electricView(app), el = h('div', { class: 'elshow' });
   const ALL = X.KINDS.flatMap(k => k.ids), kindOf = Object.fromEntries(X.KINDS.flatMap(k => k.ids.map(i => [i, k]))), byId = Object.fromEntries(C.lines.map(l => [l.id, l]));
   // the panel is rebuilt when the display changes: the cabinet stays at the same place under the finger, and a chosen breaker is seen with its card
   const steady = (sel) => {
@@ -47,31 +48,34 @@ export function cabinet(app, h) {
   };
   const end = () => { mem.sel = null; S.set({ elShow: null, elCircuit: null, floors: Object.fromEntries(Object.entries(S.get().floors).map(([k, f]) => [k, { ...f, opacity: 1 }])) }, { label: 'elShow' }); draw(); };
   const go = (ids, fl) => { mem.sel = null; steady(); const on = ids.filter(i => X.onFloor(i, fl)); view(fl, null, on.length > 0, on.length ? X.box(on) : null, { ids, fl }); draw(); };
+  const cut = (id) => { const was = A.isOff(id), fell = A.toggle(id); app.ui.toast(fell.length ? `קפץ מעומס: ${fell.map(f => f.id).join(', ')}` : `${id} ${was ? 'הורם' : 'הורד'}`); draw(); };
+  const lever = (id, name) => { const f = A.isOff(id); return h('button', { class: 'cb-main' + (f ? '' : ' up'), 'data-lev': id, 'aria-pressed': String(!f), onclick: () => cut(id) }, h('i', {}, h('span', {})), h('b', {}, name), h('small', {}, f === 'trip' ? 'קפץ' : f ? 'מורד' : A.now().live.has(id) ? 'מורם' : 'אין הזנה')); };
   const draw = () => {
     const s = S.get(), ids = s.elShow || ALL, fl = s.elShow ? s.elShowFl || 'all' : 'all', any = !!s.elShow, B = C.boards.find(b => b.id === mem.board), flip = (i) => go(ids.includes(i) ? ids.filter(x => x !== i) : [...ids, i], fl);
     const full = (k) => any && k.ids.some(i => ids.includes(i)), pickKind = (k) => go(full(k) ? ids.filter(i => !k.ids.includes(i)) : [...(any ? ids : []), ...k.ids], fl);
     const brk = (d) => {
-      const wired = !!kindOf[d.id], up = wired && ids.includes(d.id), W = whereOf(app, d.id), rooms = W.rooms.map(r => roomName(r.z)), named = d.name.includes(':') || W.toBoard;
-      return h('div', { class: 'cb' + (up ? ' up' : '') + (wired ? '' : ' res') + (mem.sel === d.id ? ' sel' : ''), style: `--c:${kindOf[d.id]?.color || C.classes[d.cls]?.color || '#999'}`, 'data-cb': d.id },
-        h('button', { class: 'cb-lev', disabled: !wired, 'aria-pressed': String(up), title: wired ? (up ? 'להסתיר את הקו במודל' : 'להציג את הקו במודל') : 'מקום שמור', onclick: () => flip(d.id) }, h('small', {}, d.text ? iso(d.text.replace(/^(\d×)?(\d+)A ([A-Z])$/, '$1$3$2')) : ''), h('i', {}, h('span', {})), h('b', {}, d.id)),
+      const wired = !!kindOf[d.id], on = wired || (power && A.N.has(d.id) && !d.reserve), up = power ? on && !A.isOff(d.id) : wired && ids.includes(d.id), dead = power && up && !A.now().live.has(d.id), W = whereOf(app, d.id), rooms = W.rooms.map(r => roomName(r.z)), named = d.name.includes(':') || W.toBoard;
+      return h('div', { class: 'cb' + (up ? ' up' : '') + (on ? '' : ' res') + (dead ? ' dead' : '') + (mem.sel === d.id ? ' sel' : ''), style: `--c:${kindOf[d.id]?.color || C.classes[d.cls]?.color || '#999'}`, 'data-cb': d.id },
+        h('button', { class: 'cb-lev', disabled: !on, 'aria-pressed': String(up), title: !on ? 'מקום שמור' : power ? (up ? 'להוריד את המאז' : 'להרים את המאז') : up ? 'להסתיר את הקו במודל' : 'להציג את הקו במודל', onclick: () => power ? cut(d.id) : flip(d.id) }, h('small', {}, d.text ? iso(d.text.replace(/^(\d×)?(\d+)A ([A-Z])$/, '$1$3$2')) : ''), h('i', {}, h('span', {})), h('b', {}, d.id)),
         h('button', { class: 'cb-name', onclick: () => choose(d.id) }, h('span', {}, d.name), h('small', {}, [named ? '' : rooms.join(', '), wired ? W.floors.map(f => FL[f]).join(', ') : 'שמור'].filter(Boolean).join(' · '))));
     };
     const card = () => {
       const i = mem.sel, d = X.dev[i] || byId[i], l = byId[i]; if (!d) return ''; const R = X.C.boards.flatMap(b => b.groups.map(g => ({ b, g }))).find(({ g }) => g.circuits.some(c => c.id === i)), ps = X.pointsOf(i), sw = ps.filter(p => p.role === 'switch').length;
       return h('div', { class: 'cb-card', style: `--c:${kindOf[i]?.color || '#999'}` }, h('b', {}, `${i}: ${d.name}`), whereBox(app, h, i, kindOf[i]?.color || '#999') || (d.reserve ? h('p', { class: 'muted' }, `מקום שמור. ${d.reserve}`) : ''),
-        h('table', { class: 'kv' }, ...(R ? [h('tr', {}, h('td', {}, 'מה מדליק אותו'), h('td', {}, `${R.b.name}${R.g.poles ? `, ${R.g.name}` : ''}, מאז ${i}`))] : []), ...(l ? [h('tr', {}, h('td', {}, 'איפה עובר'), h('td', {}, [...new Set(l.segs.map(x => x.kind))].map(k => `${WAY[k]} (${l.by[k].toFixed(1)} מ')`).join(' ← ')))] : []), ...(sw && l?.cls === 'light' ? [h('tr', {}, h('td', {}, 'בחדר'), h('td', {}, many(sw, 'מתג אחד', 'מתגים') + '. עוד לא נקבע איזה מתג לאיזה גוף'))] : [])),
+        h('table', { class: 'kv' }, ...(R ? [h('tr', {}, h('td', {}, 'מה מדליק אותו'), h('td', {}, `${R.b.name}${R.g.poles ? `, ${R.g.name}` : ''}, מאז ${i}`))] : []), ...(l ? [h('tr', {}, h('td', {}, 'איפה עובר'), h('td', {}, [...new Set(l.segs.map(x => x.kind))].map(k => `${WAY[k]} (${l.by[k].toFixed(1)} מ')`).join(' ← ')))] : []), ...(sw && l?.cls === 'light' ? [h('tr', {}, h('td', {}, 'בחדר'), h('td', {}, many(sw, 'מתג אחד', 'מתגים') + '. כל מתג מדליק את החדר שלו'))] : [])),
         h('div', { class: 'btns' }, X.dev[i] && R ? h('button', { class: 'small', onclick: () => app.ui.panelView.open(R.b.id, i) }, 'בלוח החי') : ''),
         ps.length ? h('details', {}, h('summary', {}, 'כל הנקודות'), h('ul', {}, ps.map(p => h('li', {}, h('a', { href: '#', onclick: (e) => { e.preventDefault(); if (any && !ids.includes(i)) go([...ids, i], fl); const it = app.registry.items.find(x => x.meta.id === p.id); if (it) app.tools.search.show(it); } }, `${roomName(app.data.electricalPoints.zones.find(z => z.id === p.zone))}: ${p.label}`), p.heightAboveFloor ? h('small', { class: 'muted' }, `${iso(Math.round(p.heightAboveFloor * 100))} ס"מ מהריצוף`) : '')))) : '');
     };
-    const grp = (name, list) => h('div', { class: 'cb-grp' }, h('div', { class: 'cb-tag' }, name), h('div', { class: 'cb-rail' }, list.flatMap(d => d.id === mem.sel ? [brk(d), card()] : [brk(d)])));
+    const grp = (name, list, g) => h('div', { class: 'cb-grp' }, power && g?.poles ? lever(g.id, name) : h('div', { class: 'cb-tag' }, name), h('div', { class: 'cb-rail' }, list.flatMap(d => d.id === mem.sel ? [brk(d), card()] : [brk(d)])));
     const comm = C.lines.filter(l => l.cls === 'comm' && l.panel === B.id);
-    el.replaceChildren(
+    const main = power ? B.head.filter(x => ['main'].includes(A.N.get(x.id)?.kind)).map(x => lever(x.id, x.name)) : [];
+    el.replaceChildren(...(power ? [] : [
       h('div', { class: 'elkinds' }, X.KINDS.map(k => h('button', { class: full(k) ? 'on' : '', style: `--c:${k.color}`, 'data-kind': k.id, onclick: () => pickKind(k) }, k.label))),
       h('div', { class: 'btns' }, Object.entries(SEG).map(([f, t]) => h('button', { class: 'small' + (any && fl === f ? ' on' : ''), 'data-fl': f, onclick: () => go(ids, f) }, t))),
-      h('small', { class: 'muted' }, any ? 'עיגול צהוב: גוף תאורה. ריבוע לבן: מתג. ריבוע צבעוני: שקע או מכשיר.' : 'בוחרים סוג ורואים רק אותו: מהלוח, בצינורות, עד כל נקודה. אפשר כמה סוגים יחד.'),
+      h('small', { class: 'muted' }, any ? 'עיגול צהוב: גוף תאורה. ריבוע לבן: מתג. ריבוע צבעוני: שקע או מכשיר.' : 'בוחרים סוג ורואים רק אותו: מהלוח, בצינורות, עד כל נקודה. אפשר כמה סוגים יחד.')]),
       h('div', { class: 'cabinet' }, h('div', { class: 'cb-head' }, C.boards.map(b => h('button', { class: b.id === B.id ? 'on' : '', 'data-board': b.id, onclick: () => { mem.board = b.id; mem.sel = null; draw(); } }, b.short))),
-        h('div', { class: 'cb-all' }, h('span', {}, 'לחיצה על שם: איפה הוא בבית ובלוח. ידית: להציג או להסתיר'), h('button', { class: 'small', onclick: () => go([...ALL], fl) }, 'הרם הכול'), h('button', { class: 'small', onclick: () => go([], fl) }, 'הורד הכול'), any || S.get().elCircuit ? h('button', { class: 'small', onclick: end }, 'סיום') : ''),
-        ...B.groups.map(g => grp(g.name, g.circuits)), comm.length ? grp('תקשורת וצינורות שמורים', comm) : ''),
+        h('div', { class: 'cb-all' }, h('span', {}, power ? 'ידית: מורידה או מרימה את החשמל. לחיצה על שם: איפה הוא בבית ובלוח' : 'לחיצה על שם: איפה הוא בבית ובלוח. ידית: להציג או להסתיר'), ...(power ? [h('button', { class: 'small', onclick: () => { A.act({ off: [], trip: [] }); draw(); } }, 'הרם הכול')] : [h('button', { class: 'small', onclick: () => go([...ALL], fl) }, 'הרם הכול'), h('button', { class: 'small', onclick: () => go([], fl) }, 'הורד הכול')]), any || S.get().elCircuit ? h('button', { class: 'small', onclick: end }, power ? 'הסר סימון' : 'סיום') : ''), ...main,
+        ...B.groups.map(g => grp(g.name, g.circuits, g)), comm.length && !power ? grp('תקשורת וצינורות שמורים', comm) : ''),
       h('small', { class: 'muted' }, 'הצעה, אין תוכנית חשמל. הצבעים הם סימון במודל, לא צבע הצינור באתר.'));
   };
   draw(); return el;

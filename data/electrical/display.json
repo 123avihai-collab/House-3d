@@ -40,7 +40,7 @@
  "unitConduitColor": "#c62828",
  "unitPanelColor": "#e3e5e8",
  "surfaceConduitColor": "#9e9e9e",
- "points": {
+ "points": {"fan": {"_doc": "מאוורר: מידות תצוגה בלבד", "bar_m": 0.08, "barColor": "#4a5157", "rod_m": 0.014, "color": "#3b3f43", "hubR_m": 0.1, "hubH_m": 0.14, "blades": 4, "blade_m": 0.58, "bladeW_m": 0.13, "bladeT_m": 0.012, "pitch": 0.22, "speed": 9},
   "_doc": "ח4 – קבועי תצוגה לנקודות (לא מידות של הבית)",
   "statusLabel": "הצעה לאישור (ח4)",
   "tint": "#ffb74d",

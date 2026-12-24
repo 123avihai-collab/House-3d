@@ -965,7 +965,7 @@ export class UI {
       h('h4', {}, `ח4 – נקודות לכל חדר (הצעה, ${PT.summary.points} נקודות)`),
       h('p', { class: 'muted' }, 'הספירה – מהאקסל (טיוטה). מיקום: ריהוט האדריכל וכללי תכנון; גבהים – טבלה מקובלת (זמני). קרניז LED היקפי בהנמכות קומת הקרקע. לחיצה על חדר – מעבר אליו במודל.'),
       h('table', { class: 'kv elpts' }, h('tr', {}, h('th', {}, 'אזור'), ...T.map(t => h('th', { title: TN[t] }, t))),
-        ...PT.zones.map(z => h('tr', { class: 'click', onclick: () => showZone(z), title: z.note || '' }, h('td', {}, z.name), ...T.map(t => h('td', { class: z.placed[t] !== z.counts[t] ? 'warn' : '' }, String(z.placed[t] || ''))))),
+        ...PT.zones.map(z => h('tr', { class: 'click', onclick: () => showZone(z), title: z.note || '' }, h('td', {}, z.name), ...T.map(t => h('td', { class: z.placed[t] !== z.counts[t] + (z.extra?.[t] || 0) ? 'warn' : '' }, String(z.placed[t] || ''))))),
         h('tr', {}, h('td', {}, h('b', {}, 'סה"כ')), ...T.map(t => h('td', {}, h('b', {}, String(PT.summary.placed[t])))))),
       h('table', { class: 'kv' }, tr('קרניז LED היקפי', `${PT.summary.coves_m.toFixed(1)} מ'`), tr('עמדות מפסקים', String(PT.summary.switchStations)),
         tr('בדיקות', `${PT.checks.length} · נכשלו ${PT.summary.checksFailed}`),

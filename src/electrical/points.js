@@ -11,7 +11,7 @@ export function buildElectricalPoints(ctx, add) {
   if (!P || !D) return [];
   const H0 = coords.H0, fmtH = (H) => coords.fmtH(H);
   const L = (p) => coords.toLocal(p[0], p[1], p[2]);
-  const items = [];
+  const items = [], fans = [];
   const mats = {};
   const mat = (key, color, emissive = 0) => mats[key] || (mats[key] = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05,
     emissive: new THREE.Color(emissive ? color : D.tint), emissiveIntensity: emissive || 0.12 }));
@@ -37,6 +37,13 @@ export function buildElectricalPoints(ctx, add) {
       pos = L([p.ITM[0], p.ITM[1], p.H]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(...(data.hvac?.units.some(u => u.point === p.id) ? D.acBox_m : D.plenumBox_m)), mat('pl', color)); m.position.copy(pos);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(P.frame.v[0], 0, -P.frame.v[1]).normalize()); g.add(m);
+    } else if (p.mount === 'fan') {   // hangs from a light cross beam that is not in the plans
+      const F = D.fan, top = L([...p.hangFrom[0], p.hangH]), end = L([...p.hangFrom[1], p.hangH]), d = end.clone().sub(top), len = d.length(); pos = L([p.ITM[0], p.ITM[1], p.H]);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(F.bar_m, F.bar_m, len), mat('fanBar', F.barColor)); bar.position.copy(top).addScaledVector(d, 0.5); bar.quaternion.setFromUnitVectors(Z, d.normalize()); g.add(bar);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(F.rod_m, F.rod_m, top.y - pos.y, 10), mat('fanRod', F.color)); rod.position.copy(pos).setY((top.y + pos.y) / 2); g.add(rod);
+      const rot = new THREE.Group(); rot.position.copy(pos); const parts = [new THREE.CylinderGeometry(F.hubR_m, F.hubR_m, F.hubH_m, 20).toNonIndexed()];
+      for (let i = 0; i < F.blades; i++) parts.push(new THREE.BoxGeometry(F.blade_m, F.bladeT_m, F.bladeW_m).rotateX(F.pitch).translate(F.hubR_m + F.blade_m / 2, 0, 0).rotateY(i * 2 * Math.PI / F.blades).toNonIndexed());
+      const m = new THREE.Mesh(mergeGeometries(parts), mat('fan', F.color)); m.userData.keep = true; rot.add(m); rot.userData.keep = true; g.add(rot); fans.push({ rot, p });
     } else if (p.mount === 'floorBox') {
       pos = L([p.ITM[0], p.ITM[1], p.H + 0.005]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(D.floorBox_m, 0.01, D.floorBox_m), mat('fb' + p.type, color)); m.position.copy(pos); g.add(m);
@@ -56,13 +63,19 @@ export function buildElectricalPoints(ctx, add) {
     const rows = [['מעמד', D.statusLabel], ['סוג', `${p.typeName}${p.type !== 'switch' ? ` (${p.type})` : ''} – ${p.label}`], ['אזור', `${z ? z.name : p.zone} · שורה ${z ? z.excelRow : '—'} באקסל`],
       ['התקנה', p.mount === 'ceiling' ? `בתקרה – ${p.ceiling}` : p.mount === 'plenum' ? `בהנמכה – ${p.plenum}` : p.mount === 'island' ? `באי המטבח, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף – ${p.note}` : p.mount === 'floorBox' ? 'קופסת רצפה' : `בקיר, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף (${heightNote})`],
       ['רום', fmtH(p.H)], ['קו', lineOf[p.id] ? `${lineOf[p.id].id} (${lineOf[p.id].name}) מלוח ${p.panel}` : `—`], ...(boxOf[p.id] ? [['איך מגיע', HOW[boxOf[p.id].host]]] : [])];
+    if (p.ask) rows.push(['לבירור', p.ask]);
     if (p.gangs) rows.push(['פיצול', 'קו אחד מהמאז נכנס לכאן, ומכאן עולים שני מעגלים לתקרה: תאורה חלשה ותאורה מלאה']);
     if (p.role === 'bedSwitch') rows.push(['מחליף', 'מדליק ומכבה את התאורה המלאה, יחד עם המפסק שבכניסה לחדר']);
     if (p.window) rows.push(['חלון', `${p.window} – מנוע התריס בראש החלון`]);
     if (p.mamad) rows.push(['⚠ ממ"ד', p.mamad]);
     if (p.exteriorWall === false) rows.push(['הערה', 'קיר פנימי – צנרת גז / ניקוז ארוכה יותר למעבה']);
-    items.push(add(g, { floor: p.floor === 'roof' ? 'roof' : p.floor, system: 'electrical', stage: 'finishes', layer: p.layer, step: 'electricalRough' },
+    items.push(add(g, { floor: p.floor, system: 'electrical', stage: 'finishes', layer: p.layer, step: 'electricalRough' },
       { name: `${p.id} · ${p.label}`, kind: 'elPoint', id: p.id, rows, source: P.source, note: 'הצעה בלבד – ממתין לאישור' }, `${p.typeName}: ${stepRows.electricalRough}`));
+  }
+
+  if (fans.length) {   // they turn while the light of their place is on ("שליטה")
+    let on = false, t0 = 0; registry.onChange((s) => { on = !!(s.elLive?.on && s.elLit?.[fans[0].p.zone] && ctx.elNow?.().live.has(lineOf[fans[0].p.id]?.id)); if (on) ctx.viewer.invalidate(); });
+    ctx.viewer.updaters.push(() => { const t = performance.now(); if (on) for (const f of fans) f.rot.rotation.y += D.fan.speed * Math.min(0.05, (t - t0) / 1000); t0 = t; return on; });
   }
 
   // before the plaster: the boxes. From the finishes on: the plates

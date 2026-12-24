@@ -19,7 +19,7 @@ export function buildBoards(ctx, add) {
     const u = data.electricalUnits?.units.find(x => x.panel.id === b.id)?.panel; if (u) return at(u.faceITM, u.normalITM, u.depth_m - V.recess_m, u.bottomAbs, u.height_m);
     return b.at && at(b.at.faceITM, b.at.normalITM, b.id === 'PIL' ? 0 : b.box[2] - V.recess_m, b.at.bottomAbs, b.box[1]);
   };
-  const where = { PIL: ['site', 'elSupply'], MDB: ['ground', 'elSupply'], 'DB-U1': ['unit', 'elSupply'], 'DB-U2': ['unit', 'elSupply'], 'DB-P': ['site', 'elSupply'] };
+  const where = { PIL: ['site', 'elSupply'], MDB: ['ground', 'elSupply'], 'DB-U1': ['unit', 'elSupply'], 'DB-U2': ['unit', 'elSupply'], 'DB-P': ['site', 'elSupply'], 'DB-PL': ['site', 'elSupply'], 'DB-B': ['site', 'elSupply'] };
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...o });
 
   for (const b of C.boards) {
@@ -32,7 +32,7 @@ export function buildBoards(ctx, add) {
       if (e.cls) put(C.classes[e.cls].color, w, V.stripeH_m, V.depth_m * 0.1, x, y - V.height_m / 2 + V.stripeH_m, V.depth_m * 1.05);
     }
     for (let r = 0; r < b.rows; r++) put(K.backBoard, w0, 0.035, 0.007, 0, h0 / 2 - (r + 0.5) * b.rowPitch_m, 0.002);   // the DIN rail
-    if (b.id === 'DB-P') { const m = new THREE.Mesh(new THREE.BoxGeometry(b.box[0], b.box[1], b.box[2] - V.recess_m), std(D.unitPanelColor)); m.position.copy(at.mid).addScaledVector(at.n, -(b.box[2] - V.recess_m) / 2); m.quaternion.copy(q); g.add(m); label(g, at.mid.clone().addScaledVector(UP, b.box[1] / 2 + D.labelOffset_m / 2), b.name); }
+    if (b.at && b.id !== 'PIL') { const m = new THREE.Mesh(new THREE.BoxGeometry(b.box[0], b.box[1], b.box[2] - V.recess_m), std(D.unitPanelColor)); m.position.copy(at.mid).addScaledVector(at.n, -(b.box[2] - V.recess_m) / 2); m.quaternion.copy(q); g.add(m); label(g, at.mid.clone().addScaledVector(UP, b.box[1] / 2 + D.labelOffset_m / 2), b.name); }
     for (const [color, geos] of by) { const m = new THREE.Mesh(mergeGeometries(geos), std(color)); m.position.copy(at.mid); m.quaternion.copy(q); g.add(m); }
     // the levers and the small lights: one instanced mesh each, moved by the live state
     const sw = cells.filter(c => ['breaker', 'rcd', 'main'].includes(c.e.kind)), lever = new THREE.InstancedMesh(new THREE.BoxGeometry(1, V.leverH_m, V.depth_m * 0.45), std(V.lever), sw.length), led = new THREE.InstancedMesh(new THREE.SphereGeometry(W.ledR_m, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff' }), sw.length);
@@ -75,7 +75,7 @@ export function buildBoards(ctx, add) {
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
   const halo = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(cv), vertexColors: true, size: W.halo_m, transparent: true, opacity: W.haloOpacity, depthWrite: false, blending: THREE.NormalBlending })); halo.name = 'elHalo'; halo.raycast = () => {}; halo.frustumCulled = false; scene.add(halo);
   // the light of a lit room lies on its floor (only in "שליטה")
-  const pool = new THREE.Group(); pool.name = 'elLight'; scene.add(pool); const pools = (data.electricalPoints?.zones || []).filter(z => z.polyITM?.length > 2).map(z => {
+  const pool = new THREE.Group(); pool.name = 'elLight'; scene.add(pool); const pools = (data.electricalPoints?.zones || []).filter(z => z.floor !== 'site' && z.polyITM?.length > 2).map(z => {
     const at = z.polyITM.map(q => L([...q, H0])), rel = data.electricalPoints.points.find(p => p.zone === z.id)?.floorRel ?? 0, g = new THREE.ShapeGeometry(new THREE.Shape(at.map(q => new THREE.Vector2(q.x, -q.z)))).rotateX(-Math.PI / 2).translate(0, rel + W.poolUp_m, 0);
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide })); m.raycast = () => {}; m.visible = false; pool.add(m); return { z, m };
   });

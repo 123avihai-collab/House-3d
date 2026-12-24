@@ -11,7 +11,7 @@ export class HouseControl {
     const lineOf = {}; for (const l of app.data.electricalCircuits.lines) for (const i of l.points) lineOf[i] = l.id;
     for (const z of P.zones) {
       const ps = P.points.filter(p => p.zone === z.id), lamps = ps.filter(p => p.layer === 'lighting'), sw = ps.filter(p => p.type === 'ר').map(p => ({ id: p.id, line: lineOf[p.id], windows: this.windowsOf(p.id) }));
-      this.rooms.push({ z, name: roomName(z), lamps, lines: [...new Set(lamps.map(p => lineOf[p.id]).filter(Boolean))], double: ps.some(p => p.gangs), switches: ps.filter(p => p.type === 'switch'), shutters: sw });
+      this.rooms.push({ z, name: roomName(z), lamps, lines: [...new Set(lamps.map(p => lineOf[p.id]).filter(Boolean))], double: ps.some(p => p.gangs), switches: ps.filter(p => p.type === 'switch' && p.role !== 'gateButton'), shutters: sw });
     }
     this.hook(); this.windows = W; this.leaves = W.movers || [];
     // seen from inside, a room is as dark as its shutters make it. The camera went away -> the house as it was
@@ -63,7 +63,8 @@ export class HouseControl {
   far(size) { const f = this.app.ui.freeArea(); return size / 2 / Math.tan(this.app.viewer.camera.fov * Math.PI / 360) / Math.min(f.w, f.h) * f.H; }
   lookRoom(r) {
     this.inside = null;
-    const { app, K } = this, order = ['unit', 'ground', 'first', 'roof'], fl = r.z.floor, box = new THREE.Box3(), y = r.lamps[0]?.floorRel ?? 0; this.show(order.slice(0, order.indexOf(fl) + 1), fl, { stageIndex: app.registry.stepById('electricalRough') });   // before the gypsum: the lamps are seen from above
+    const { app, K } = this, order = ['unit', 'ground', 'first', 'roof'], fl = r.z.floor, box = new THREE.Box3(), y = r.lamps[0]?.floorRel ?? 0; if (fl === 'site') this.show(order, null); else this.show(order.slice(0, order.indexOf(fl) + 1), fl, { stageIndex: app.registry.stepById('electricalRough') });   // before the gypsum: the lamps are seen from above
+    if (r.z.look) { const [e, t] = r.z.look.map(q => app.coords.toLocal(...q)), d = e.clone().sub(t); app.ui.flyCentred(t, d.clone().normalize(), d.length()); app.viewer.invalidate(); return; }   // outside: a place of its own to look from
     for (const p of r.z.polyITM || r.lamps.map(q => q.ITM)) box.expandByPoint(app.coords.toLocal(p[0], p[1], 0).setY(y));
     const c = box.getCenter(new THREE.Vector3()), size = Math.max(box.getSize(new THREE.Vector3()).length(), K.roomMin_m); app.ui.flyCentred(c, new THREE.Vector3(...K.roomDir).normalize(), this.far(size * K.roomFit)); app.viewer.invalidate();
   }

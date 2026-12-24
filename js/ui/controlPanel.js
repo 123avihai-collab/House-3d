@@ -2,7 +2,7 @@ import { cabinet } from './cabinet.js';
 import { fmtMin } from '../tools/sun.js';
 
 // "שליטה": everything that works in the house, in one place. Logic: js/tools/control.js. The breakers: the same cabinet as in js/ui/cabinet.js, here the lever cuts the power.
-const FL = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['roof', 'גג']], mem = { tab: 'shutters' };
+const FL = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['roof', 'גג'], ['site', 'חוץ']], mem = { tab: 'shutters' };
 
 export function controlPanel(app, h) {
   const C = app.tools.control, ui = app.ui; if (!C?.rooms) return h('p', {}, 'אין נתוני חשמל'); const root = h('div', { class: 'ctl' }), marks = [];

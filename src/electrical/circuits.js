@@ -6,9 +6,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // conduits in the floor fill, chases (cut in js/geometry/blocks.js), the riser to the first floor, sleeves, and the devices inside the main panel.
 // Data: data/electrical/circuits.json (tools/electrical/propose_circuits.py), display constants: data/electrical/display.json (circuits). A proposal.
 export const WAY = { panel: 'ירידה מהלוח לרצפה', floor: 'ברצפה, על הבטון ומתחת לריצוף', wallPass: 'דרך תחתית הקיר', chase: 'חציבה בקיר בלוקים', cast: 'בתוך קיר בטון, הונח לפני היציקה', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון, הונח לפני היציקה',
-  riser: "בעלייה לקומה א'", sleeve: 'שרוול דרך התקרה', roof: 'על הגג', island: 'עלייה באי המטבח', floorBox: 'קופסת רצפה', open: 'צמוד לקיר', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ' };
+  riser: "בעלייה לקומה א'", sleeve: 'שרוול דרך התקרה', roof: 'על הגג', island: 'עלייה באי המטבח', floorBox: 'קופסת רצפה', open: 'צמוד לקיר', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', garden: 'באדמה, בגינה', padCast: 'בתוך יציקת רצפת החניה', beam: 'בתוך יציקת הקורה', crossBeam: 'בתוך הקורה הדקה של המאווררים', underGutter: 'מתחת לתעלת הגלישה', poolWall: 'בתוך קיר הבריכה, הונח לפני היציקה' };
 // the same in two or three words, for the signs on the line
-const SHORT = { floor: 'מתחת לריצוף', chase: 'בתוך הקיר, בחציבה', cast: 'בתוך קיר הבטון', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון', riser: "עולה לקומה א'", roof: 'על הגג', island: 'עולה באי', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', open: 'צמוד לקיר' };
+const SHORT = { floor: 'מתחת לריצוף', chase: 'בתוך הקיר, בחציבה', cast: 'בתוך קיר הבטון', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון', riser: "עולה לקומה א'", roof: 'על הגג', island: 'עולה באי', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', garden: 'באדמה', padCast: 'ביציקת רצפת החניה', beam: 'בתוך הקורה', poolWall: 'בתוך קיר הבריכה', open: 'צמוד לקיר' };
 export const roomName = (z) => { const t = z.name.replace(/^(חלל מרכזי|יחידת דיור) – /, '').replace(/ \((?!חדר )[^)]*\)/g, '').split(' – ')[0]; return z.floor === 'unit' ? `יחידת דיור: ${t}` : t; };
 
 export function buildCircuits(ctx, add) {
@@ -30,8 +30,8 @@ export function buildCircuits(ctx, add) {
   };
 
   // which construction step a part belongs to: what is cast goes in before the pour
-  const castWall = { unit: 'basementWalls', ground: 'groundWalls', first: 'firstWalls', roof: 'roofWalls' }, castSlab = { unit: 'groundSlab', ground: 'groundCeiling', first: 'firstCeiling', roof: 'firstCeiling' };
-  const stepOf = (s) => s.kind === 'cast' ? castWall[s.floor] : s.kind === 'slab' ? castSlab[s.floor] : s.kind === 'sleeve' ? (s.floor === 'roof' ? 'firstCeiling' : s.floor === 'ground' || s.floor === 'site' ? 'groundSlab' : 'groundCeiling') : 'electricalRough';
+  const pour = { padCast: 'outdoorSlabs', beam: 'groundCeiling', poolWall: 'basementWalls' }, castWall = { site: 'perimeterWalls', unit: 'basementWalls', ground: 'groundWalls', first: 'firstWalls', roof: 'roofWalls' }, castSlab = { unit: 'groundSlab', ground: 'groundCeiling', first: 'firstCeiling', roof: 'firstCeiling' };
+  const stepOf = (s) => pour[s.kind] || (s.kind === 'cast' ? castWall[s.floor] : s.kind === 'slab' ? castSlab[s.floor] : s.kind === 'sleeve' ? (s.floor === 'roof' ? 'firstCeiling' : s.floor === 'ground' || s.floor === 'site' ? 'groundSlab' : 'groundCeiling') : 'electricalRough');
   const marksOf = {}; for (const m of C.marks) (marksOf[`${m.circuit}|${m.floor}`] ||= []).push(m);
   const dev = Object.fromEntries(C.boards.flatMap(b => [...(b.groups || []).flatMap(g => g.circuits), ...(b.circuits || [])]).map(d => [d.id, d]));
   for (const l of C.lines) {
@@ -47,7 +47,7 @@ export function buildCircuits(ctx, add) {
       add(g, { floor: P.floor, system: 'electrical', stage: 'walls', layer: 'elLines', step: P.step }, { name: `קו ${l.id}: ${l.name}`, kind: 'elLine', id: `EL-${l.id}-${P.floor}-${P.step}`, line: l.id, concealed: P.step !== 'electricalRough', status: 'provisional', rows, source: src, note });
     }
     // in concrete there is no chase: a dashed line on the face shows where the conduit is inside
-    for (const fl of ['unit', 'ground', 'first', 'roof']) {
+    for (const fl of ['site', 'unit', 'ground', 'first', 'roof']) {
       const geos = []; for (const m of marksOf[`${l.id}|${fl}`] || []) {
         const a = L(m.pts[0]), e = L(m.pts[1]).sub(a), n = e.length(); e.normalize();
         for (let x = 0; x < n; x += D.dash_m + D.gap_m) { const w = Math.min(D.dash_m, n - x); geos.push(new THREE.CylinderGeometry(D.markWidth_m / 2, D.markWidth_m / 2, w, 6).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, e)).translate(...a.clone().addScaledVector(e, x + w / 2).toArray())); }
@@ -116,9 +116,9 @@ export function buildCircuits(ctx, add) {
   const focus = (id, dead) => draw(id + dead, [...upOf(id).flatMap(wayOf).map(p => [p, V.feedR_m, dead ? V.dead : V.feedColor]), ...wayOf(id).map(p => [p, D.focusR_m, dead ? V.dead : colorOf(id)])], pointsOf(id).map(p => [p, dead ? V.dead : colorOf(id)]), id);
 
   // by kind (Avihai 24.12.2026: "אם אני מסמן תאורה, אתה מציג לי רק תאורה"): the lamps, the switches and the cables from the board, and nothing else. state.elShow = ids of lines and feeders, state.elShowFl = floor
-  const FEEDS = ['QH', 'QU1', 'QU2', 'Y4'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
-  const KINDS = [{ id: 'feed', label: 'הזנה', color: V.feedColor, ids: FEEDS }, { id: 'light', label: 'תאורה', ids: ids('light') }, { id: 'socket', label: 'שקעים', ids: ids('socket') }, { id: 'power', label: 'מכשירים', ids: ids('power', 'power3') }, { id: 'shutter', label: 'תריסים', ids: ids('shutter') }, { id: 'comm', label: 'תקשורת', ids: ids('comm') }].map(k => ({ color: C.classes[k.id]?.color, ...k }));
-  const onFloor = (id, fl) => { if (fl === 'all') return true; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : fl === 'ground' && !id.startsWith('QU'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
+  const FEEDS = ['QH', 'QU1', 'QU2', 'Y4', 'Y6', 'P-3'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
+  const KINDS = [{ id: 'feed', label: 'הזנה', color: V.feedColor, ids: FEEDS }, { id: 'light', label: 'תאורה', ids: ids('light', 'lv') }, { id: 'socket', label: 'שקעים', ids: ids('socket') }, { id: 'power', label: 'מכשירים', ids: ids('power', 'power3') }, { id: 'shutter', label: 'תריסים', ids: ids('shutter') }, { id: 'comm', label: 'תקשורת', ids: ids('comm') }].map(k => ({ color: C.classes[k.id]?.color, ...k }));
+  const onFloor = (id, fl) => { if (fl === 'all') return true; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : (id === 'QH' ? fl === 'ground' : fl === 'site'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
   const FEED_ITEMS = new Set(['elFeeder', 'elUnitFeeder', 'elTrench', 'elSand', 'elPit', 'elPitCover', 'elCable', 'elSleeve', 'elRise']);
   registry.onChange((s) => {
     document.body.classList.toggle('el-only', !!(s.elCircuit || s.elShow));

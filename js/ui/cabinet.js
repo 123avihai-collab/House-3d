@@ -4,7 +4,7 @@ import { WAY, roomName } from '../../src/electrical/circuits.js';
 // The electric cabinet inside the display tab (Avihai 24.12.2026: "איפה שאני מכבה ומדליק את השכבות, שם אתה פותח לי כמו ארון חשמל … כתוב גם כל מאז לאן הוא הולך").
 // A lever here shows / hides the line in the model: state.elShow (src/electrical/circuits.js). Power on / off is the live board (js/ui/panelView.js).
 // Data: data/electrical/circuits.json, rooms: data/electrical/points.json zones.
-const FL = { ground: 'קרקע', first: "קומה א'", unit: 'יחידות דיור', roof: 'גג', site: 'חוץ' }, SEG = { all: 'כל הבית', ground: 'קומת קרקע', first: "קומה א'", unit: 'יחידות הדיור' };
+const FL = { ground: 'קרקע', first: "קומה א'", unit: 'יחידות דיור', roof: 'גג', site: 'חוץ' }, SEG = { all: 'כל הבית', ground: 'קומת קרקע', first: "קומה א'", unit: 'יחידות הדיור', site: 'חוץ' };
 const iso = (t) => `\u2066${t}\u2069`, esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const many = (n, one, more) => n === 1 ? one : `${n} ${more}`;
 const mem = { board: 'MDB', sel: null };

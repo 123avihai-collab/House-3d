@@ -25,7 +25,7 @@ INP = J('tools/electrical/points-inputs.json')
 H0 = J('data/site/origin.json')['H0']
 FR = INP['frame']; OU, UU, VV = FR['origin'], FR['u'], FR['v']
 RU = INP['rules']; HT = INP['heights']
-FLOOR_REL = {'unit': -2.60, 'ground': 0.0, 'first': 3.85, 'roof': 6.90}
+FLOOR_REL = {'site': 0.0, 'unit': -2.60, 'ground': 0.0, 'first': 3.85, 'roof': 6.90}
 ROOF_TOP_REL = 6.90  # RS1 topRel (data/structure/floor-first.json ceiling) – roof build-up unknown
 
 
@@ -276,6 +276,7 @@ def run_zone(z):
     rp, zp = zone_poly(z)
     note = []
     if z['id'] == 'R-ROOF': return roof_zone(z)
+    if z.get('pts'): return outdoor_zone(z)
     edges = real_walls(wall_edges(rp, zp), z['floor'], z.get('outdoor'))
     cnt = dict(z['counts']); placed = defaultdict(int)
     taken = []
@@ -531,6 +532,31 @@ def run_zone(z):
                       'cove': cove, 'note': z.get('note', ''), 'polyITM': [[r3(c) for c in to_itm(*q)] for q in (zp.exterior.coords if zp.geom_type == 'Polygon' else max(zp.geoms, key=lambda g: g.area).exterior.coords)]})
 
 
+PERIM = {w['id']: lpoly(w['ringITM']) for w in J('data/structure/perimeter.json')['walls']}
+
+
+def wall_face(wid, n, v=None, u=None):
+    """the place on the inner face of a boundary wall at a given v or u"""
+    g = PERIM[wid]; q = g.intersection(LineString([(v, -9), (v, 30)] if u is None else [(-9, u), (30, u)])).bounds
+    if u is None: return (v, q[3] if n[1] > 0 else q[1])
+    return (q[2] if n[0] > 0 else q[0], u)
+
+
+def outdoor_zone(z):
+    """outside the house: every point is placed by hand in points-inputs.json (no plan of the outdoor lighting exists)"""
+    placed = defaultdict(int)
+    for a in z['pts']:
+        at = a.get('at') or wall_face(a['wall'], a['n'], a.get('v'), a.get('u')); fan = a.get('mount') == 'fan'
+        p = add_point(z, a['t'], a['role'], a['label'], *at, 0 if fan else a['h'], a.get('mount', 'wall'), tuple(a['n']) if a.get('n') else None, a.get('floor', 'site'), a.get('base', 0.0))
+        if fan: p['H'] = r3(H0 + a['hang']); p['hangH'] = r3(H0 + HT['pergolaLight']); p['hangFrom'] = [[r3(x) for x in to_itm(at[0], w)] for w in (13.17, 16.275)]
+        for k in ('ask', 'wall', 'beam', 'pool'):
+            if a.get(k): p[k] = a[k]
+        if a['t'] != 'switch': placed[a['t']] += 1
+    T = ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')
+    zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': 'site', 'panel': z['panel'], 'counts': z['counts'], 'extra': {k: z.get('extra', {}).get(k, 0) for k in T},
+                      'placed': {k: placed[k] for k in T}, 'switches': sum(a['t'] == 'switch' for a in z['pts']), 'cove': None, 'note': z.get('why', ''), **({'look': [[*[r3(c) for c in to_itm(q[0], q[1])], r3(H0 + q[2])] for q in z['look']]} if z.get('look') else {}), 'polyITM': [[r3(c) for c in to_itm(*q)] for q in z['poly']] if z.get('poly') else None})
+
+
 def roof_zone(z):
     placed = defaultdict(int)
     H = {h['id']: h for h in proposal['unitHot'].get('heaters', [])} if isinstance(proposal.get('unitHot'), dict) else {}
@@ -602,7 +628,7 @@ def chk(ref, ok, text):
 
 for z in zones_out:
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
-        chk(f"{z['id']}/{k}", z['placed'][k] == z['counts'][k], f"{z['name']}: {TYPE_INFO[k]} – אקסל {z['counts'][k]}, במודל {z['placed'][k]}")
+        chk(f"{z['id']}/{k}", z['placed'][k] == z['counts'][k] + z.get('extra', {}).get(k, 0), f"{z['name']}: {TYPE_INFO[k]} – אקסל {z['counts'][k]}, תוספת {z.get('extra', {}).get(k, 0)}, במודל {z['placed'][k]}")
 for p in points:
     if p['mount'] == 'wall' and p.get('heightKey'):
         chk(p['id'] + '/h', abs(p['heightAboveFloor'] - HT[p['heightKey']]) < 1e-6, f"{p['id']}: גובה {p['heightAboveFloor']} לפי הטבלה ({p['heightKey']})")

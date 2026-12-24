@@ -67,7 +67,16 @@
   "boiler": 0.8,
   "gate": 1.0,
   "wallLight": 2.2,
-  "mirrorLight": 2.0
+  "mirrorLight": 2.0,
+  "stepLight": 0.4,
+  "poolLight": -0.6,
+  "pergolaLight": 3.6,
+  "intercom": 1.4,
+  "lock": 1.0,
+  "charger": 1.2,
+  "barLight": 2.0,
+  "counterOut": 1.1,
+  "intercomGate": 1.05
  },
  "rules": {
   "wallSetback_m": 0.15,
@@ -2881,6 +2890,458 @@
    "switches": 1,
    "cove": null,
    "note": "גיבוי חשמלי ל-3 דודים (data/plumbing/proposal.json: HTR@roof, HTR-UNIT1, HTR-UNIT2); מאור ושקע ליד היציאה לגג",
+   "polyITM": null
+  },
+  {
+   "id": "X-FACE",
+   "excelRow": 28,
+   "name": "תאורת חזיתות",
+   "floor": "site",
+   "panel": "MDB",
+   "counts": {
+    "מ": 6,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 1,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 7,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 0,
+   "cove": null,
+   "note": "אקסל: 6. נוספה אחת ליד הכניסה ליחידה",
+   "look": [
+    [
+     179607.227,
+     576221.574,
+     285.5
+    ],
+    [
+     179601.698,
+     576234.591,
+     282.0
+    ]
+   ],
+   "polyITM": null
+  },
+  {
+   "id": "X-PARK",
+   "excelRow": 27,
+   "name": "חניה, שער וכניסה",
+   "floor": "site",
+   "panel": "MDB",
+   "counts": {
+    "מ": 6,
+    "ש": 1,
+    "כ": 1,
+    "ת": 1,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 2,
+    "ת": 0,
+    "ר": 0,
+    "נ": 3
+   },
+   "placed": {
+    "מ": 6,
+    "ש": 1,
+    "כ": 3,
+    "ת": 1,
+    "ר": 0,
+    "נ": 3
+   },
+   "switches": 1,
+   "cove": null,
+   "note": "נוספו: אינטרקום ומנעולים (אביחי 24.12.2026)",
+   "look": [
+    [
+     179602.594,
+     576224.523,
+     283.9
+    ],
+    [
+     179600.471,
+     576234.223,
+     281.1
+    ]
+   ],
+   "polyITM": [
+    [
+     179598.959,
+     576230.639
+    ],
+    [
+     179605.552,
+     576227.977
+    ],
+    [
+     179607.473,
+     576234.233
+    ],
+    [
+     179604.469,
+     576235.445
+    ],
+    [
+     179604.125,
+     576234.592
+    ],
+    [
+     179601.055,
+     576235.832
+    ]
+   ]
+  },
+  {
+   "id": "X-PERG",
+   "excelRow": 26,
+   "name": "פרגולה ליד הבריכה",
+   "floor": "site",
+   "panel": "MDB",
+   "counts": {
+    "מ": 4,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 2,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 4,
+    "ש": 0,
+    "כ": 2,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 1,
+   "cove": null,
+   "note": "נוספו 2 מאווררים (אביחי 24.12.2026)",
+   "look": [
+    [
+     179610.355,
+     576247.488,
+     282.8
+    ],
+    [
+     179604.293,
+     576244.759,
+     283.5
+    ]
+   ],
+   "polyITM": [
+    [
+     179600.772,
+     576244.854
+    ],
+    [
+     179607.217,
+     576242.252
+    ],
+    [
+     179608.378,
+     576245.126
+    ],
+    [
+     179601.933,
+     576247.728
+    ]
+   ]
+  },
+  {
+   "id": "X-WALLS",
+   "excelRow": 26,
+   "name": "תאורה על החומות",
+   "floor": "site",
+   "panel": "MDB",
+   "counts": {
+    "מ": 6,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 8,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 14,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 0,
+   "cove": null,
+   "note": "תאורה היקפית על החומות (אביחי 24.12.2026)",
+   "look": [
+    [
+     179606.525,
+     576234.26,
+     283.7
+    ],
+    [
+     179610.638,
+     576242.844,
+     280.7
+    ]
+   ],
+   "polyITM": null
+  },
+  {
+   "id": "X-YARD",
+   "excelRow": 26,
+   "name": "שקעים בחצר",
+   "floor": "site",
+   "panel": "MDB",
+   "counts": {
+    "מ": 0,
+    "ש": 3,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 0,
+    "ש": 3,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 0,
+   "cove": null,
+   "note": "",
+   "look": [
+    [
+     179606.525,
+     576234.26,
+     282.7
+    ],
+    [
+     179606.226,
+     576239.664,
+     281.0
+    ]
+   ],
+   "polyITM": null
+  },
+  {
+   "id": "X-BAR",
+   "excelRow": 26,
+   "name": "בר ליד הבריכה",
+   "floor": "site",
+   "panel": "MDB",
+   "counts": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 1,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 1,
+    "ש": 2,
+    "כ": 2,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 1,
+    "ש": 2,
+    "כ": 2,
+    "ת": 1,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 0,
+   "cove": null,
+   "note": "הבר לא מופיע בתוכניות. המקום הנחה: צמוד לחומה המזרחית, רחוק מהמים",
+   "look": [
+    [
+     179607.891,
+     576243.522,
+     282.1
+    ],
+    [
+     179609.122,
+     576239.358,
+     281.2
+    ]
+   ],
+   "polyITM": [
+    [
+     179607.699,
+     576238.638
+    ],
+    [
+     179608.673,
+     576238.245
+    ],
+    [
+     179609.527,
+     576241.028
+    ],
+    [
+     179608.553,
+     576241.421
+    ]
+   ]
+  },
+  {
+   "id": "X-POOL",
+   "excelRow": "תוספת",
+   "name": "בריכה: תאורה בתוך המים, 12V",
+   "floor": "site",
+   "panel": "DB-PL",
+   "counts": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 3,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 3,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 0,
+   "cove": null,
+   "note": "אביחי 24.12.2026: מתח נמוך, ארון משלה",
+   "look": [
+    [
+     179608.094,
+     576248.832,
+     282.1
+    ],
+    [
+     179605.821,
+     576246.407,
+     280.0
+    ]
+   ],
+   "polyITM": [
+    [
+     179601.604,
+     576248.249
+    ],
+    [
+     179609.022,
+     576245.254
+    ],
+    [
+     179610.254,
+     576248.305
+    ],
+    [
+     179602.836,
+     576251.3
+    ]
+   ]
+  },
+  {
+   "id": "X-POOLW",
+   "excelRow": "תוספת",
+   "name": "חומות ליד הבריכה, 12V",
+   "floor": "site",
+   "panel": "DB-PL",
+   "counts": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 6,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "placed": {
+    "מ": 6,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "switches": 0,
+   "cove": null,
+   "note": "קרוב למים, לכן מתח נמוך",
+   "look": [
+    [
+     179602.695,
+     576244.541,
+     283.1
+    ],
+    [
+     179608.376,
+     576249.797,
+     280.6
+    ]
+   ],
    "polyITM": null
   }
  ],
@@ -10154,758 +10615,3064 @@
    "status": "proposal",
    "heightKey": "switch",
    "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-01",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65)",
+   "ITM": [
+    179605.394,
+    576237.736
+   ],
+   "loc": [
+    13.25,
+    8.3
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 2.2,
+   "H": 282.68,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-02",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65)",
+   "ITM": [
+    179606.742,
+    576241.074
+   ],
+   "loc": [
+    13.25,
+    11.9
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 2.2,
+   "H": 282.68,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-03",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65)",
+   "ITM": [
+    179590.563,
+    576236.929
+   ],
+   "loc": [
+    -0.2,
+    2.0
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.2,
+   "heightAboveFloor": 2.2,
+   "H": 282.5,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-04",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65)",
+   "ITM": [
+    179594.235,
+    576235.447
+   ],
+   "loc": [
+    3.76,
+    2.0
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.2,
+   "heightAboveFloor": 2.2,
+   "H": 282.5,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-05",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65)",
+   "ITM": [
+    179591.496,
+    576246.798
+   ],
+   "loc": [
+    -3.03,
+    11.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 2.2,
+   "H": 282.64,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-06",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65)",
+   "ITM": [
+    179595.061,
+    576250.74
+   ],
+   "loc": [
+    -1.2,
+    16.49
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 2.2,
+   "H": 282.68,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-FACE-07",
+   "zone": "X-FACE",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65), ליד הכניסה ליחידה",
+   "ITM": [
+    179589.819,
+    576242.137
+   ],
+   "loc": [
+    -2.84,
+    6.55
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 2.2,
+   "H": 282.64,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-01",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65), ליד הדלת",
+   "ITM": [
+    179598.274,
+    576235.326
+   ],
+   "loc": [
+    7.55,
+    3.4
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 2.2,
+   "H": 282.68,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-02",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65), ליד הדלת",
+   "ITM": [
+    179599.804,
+    576234.708
+   ],
+   "loc": [
+    9.2,
+    3.4
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 2.2,
+   "H": 282.68,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-03",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65), מעל החניה",
+   "ITM": [
+    179601.853,
+    576235.51
+   ],
+   "loc": [
+    10.8,
+    4.91
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 2.2,
+   "H": 282.3,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-04",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קיר הבית, מוגן מים (IP65), מעל החניה",
+   "ITM": [
+    179603.058,
+    576235.023
+   ],
+   "loc": [
+    12.1,
+    4.91
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 2.2,
+   "H": 282.3,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "wallLight",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-05",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65), שביל הכניסה",
+   "ITM": [
+    179598.164,
+    576230.113
+   ],
+   "loc": [
+    9.4,
+    -1.475
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 0.4,
+   "H": 280.5,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW9",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-06",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65), שביל הכניסה",
+   "ITM": [
+    179595.603,
+    576231.249
+   ],
+   "loc": [
+    6.6,
+    -1.38
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.2,
+   "heightAboveFloor": 0.4,
+   "H": 280.7,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW7",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-07",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע מוגן מים, חניה (IP65)",
+   "ITM": [
+    179602.409,
+    576235.285
+   ],
+   "loc": [
+    11.4,
+    4.91
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 0.4,
+   "H": 280.5,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-08",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "gate",
+   "label": "מנוע שער החניה",
+   "ITM": [
+    179598.981,
+    576230.188
+   ],
+   "loc": [
+    10.13,
+    -1.1
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.45,
+   "heightAboveFloor": 1.0,
+   "H": 281.05,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "gate",
+   "ask": "סוג השער לא נקבע: נגרר, כנפיים או מתרומם. ההזנה מתאימה לכולם, המקום לא סופי",
+   "wall": "PW9",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-09",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "ת",
+   "typeName": "תלת פאזי",
+   "role": "charger",
+   "label": "עמדת טעינה לרכב, 11 קילוואט",
+   "ITM": [
+    179602.873,
+    576235.098
+   ],
+   "loc": [
+    11.9,
+    4.91
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 1.2,
+   "H": 281.3,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "charger",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-10",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "lock",
+   "label": "מנעול חשמלי, שער הולכי הרגל",
+   "ITM": [
+    179597.655,
+    576230.227
+   ],
+   "loc": [
+    8.885,
+    -1.56
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.45,
+   "heightAboveFloor": 1.0,
+   "H": 281.05,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "lock",
+   "wall": "PW9",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-11",
+   "zone": "X-PARK",
+   "floor": "ground",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "lock",
+   "label": "מנעול חשמלי, דלת הכניסה",
+   "ITM": [
+    179599.719,
+    576234.98
+   ],
+   "loc": [
+    9.02,
+    3.62
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.0,
+   "H": 281.5,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "lock",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-12",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "נ",
+   "typeName": "תקשורת",
+   "role": "comm",
+   "label": "אינטרקום עם מצלמה ליד השער",
+   "ITM": [
+    179597.997,
+    576229.966
+   ],
+   "loc": [
+    9.3,
+    -1.674
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.5,
+   "heightAboveFloor": 1.05,
+   "H": 281.05,
+   "layer": "comm",
+   "status": "proposal",
+   "heightKey": "intercomGate",
+   "ask": "ראש החומה שם 281.19, ולכן המצלמה בגובה 1.05 מ' בלבד. לגובה רגיל (1.40) צריך עמוד",
+   "wall": "PW9",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-13",
+   "zone": "X-PARK",
+   "floor": "ground",
+   "type": "נ",
+   "typeName": "תקשורת",
+   "role": "comm",
+   "label": "מסך אינטרקום ליד הדלת",
+   "ITM": [
+    179599.886,
+    576234.912
+   ],
+   "loc": [
+    9.2,
+    3.62
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.4,
+   "H": 281.9,
+   "layer": "comm",
+   "status": "proposal",
+   "heightKey": "intercom",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-14",
+   "zone": "X-PARK",
+   "floor": "site",
+   "type": "נ",
+   "typeName": "תקשורת",
+   "role": "comm",
+   "label": "הכנה בצד השני של השער: עין אלקטרונית או מנוע שני",
+   "ITM": [
+    179605.466,
+    576227.677
+   ],
+   "loc": [
+    17.083,
+    -1.0
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.45,
+   "heightAboveFloor": 0.4,
+   "H": 280.45,
+   "layer": "comm",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW5",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PARK-15",
+   "zone": "X-PARK",
+   "floor": "ground",
+   "type": "switch",
+   "typeName": "מפסק",
+   "role": "gateButton",
+   "label": "לחצן שער החניה, ליד הדלת",
+   "ITM": [
+    179600.025,
+    576234.856
+   ],
+   "loc": [
+    9.35,
+    3.62
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.1,
+   "H": 281.6,
+   "layer": "switches",
+   "status": "proposal",
+   "heightKey": "switch",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-01",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קורת הפרגולה (IP65)",
+   "ITM": [
+    179602.627,
+    576244.105
+   ],
+   "loc": [
+    8.3,
+    13.17
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 3.6,
+   "H": 284.08,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "pergolaLight",
+   "beam": "B-28",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-02",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קורת הפרגולה (IP65)",
+   "ITM": [
+    179605.594,
+    576242.907
+   ],
+   "loc": [
+    11.5,
+    13.17
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 3.6,
+   "H": 284.08,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "pergolaLight",
+   "beam": "B-28",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-03",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קורת הפרגולה (IP65)",
+   "ITM": [
+    179603.789,
+    576246.984
+   ],
+   "loc": [
+    8.3,
+    16.275
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 3.6,
+   "H": 284.08,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "pergolaLight",
+   "beam": "B-30",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-04",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה על קורת הפרגולה (IP65)",
+   "ITM": [
+    179606.757,
+    576245.786
+   ],
+   "loc": [
+    11.5,
+    16.275
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 3.6,
+   "H": 284.08,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "pergolaLight",
+   "beam": "B-30",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-05",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "fan",
+   "label": "מאוורר תקרה לחוץ (IP44 לפחות)",
+   "ITM": [
+    179603.207,
+    576245.542
+   ],
+   "loc": [
+    8.3,
+    14.72
+   ],
+   "mount": "fan",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 283.8,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": null,
+   "hangH": 284.1,
+   "hangFrom": [
+    [
+     179602.627,
+     576244.105
+    ],
+    [
+     179603.789,
+     576246.984
+    ]
+   ],
+   "ask": "אין בתוכניות למה לתלות. הקורה הדקה שבציור היא הנחה, לאישור קונסטרוקטור",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-06",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "fan",
+   "label": "מאוורר תקרה לחוץ (IP44 לפחות)",
+   "ITM": [
+    179606.175,
+    576244.344
+   ],
+   "loc": [
+    11.5,
+    14.72
+   ],
+   "mount": "fan",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 283.8,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": null,
+   "hangH": 284.1,
+   "hangFrom": [
+    [
+     179605.594,
+     576242.907
+    ],
+    [
+     179606.757,
+     576245.786
+    ]
+   ],
+   "ask": "אין בתוכניות למה לתלות. הקורה הדקה שבציור היא הנחה, לאישור קונסטרוקטור",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-07",
+   "zone": "X-PERG",
+   "floor": "ground",
+   "type": "switch",
+   "typeName": "מפסק",
+   "role": "switch",
+   "label": "מפסקי פרגולה: תאורה, ומאווררים עם מהירויות",
+   "ITM": [
+    179600.939,
+    576244.465
+   ],
+   "loc": [
+    6.6,
+    12.872
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.1,
+   "H": 281.6,
+   "layer": "switches",
+   "status": "proposal",
+   "heightKey": "switch",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-01",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179585.526,
+    576238.424
+   ],
+   "loc": [
+    -5.431,
+    1.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.2,
+   "heightAboveFloor": 0.4,
+   "H": 280.7,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW1",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-02",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179586.412,
+    576240.762
+   ],
+   "loc": [
+    -5.484,
+    4.0
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 0.4,
+   "H": 280.84,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW1",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-03",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179588.008,
+    576244.971
+   ],
+   "loc": [
+    -5.58,
+    8.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 0.4,
+   "H": 280.84,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW1",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-04",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179589.072,
+    576247.776
+   ],
+   "loc": [
+    -5.643,
+    11.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 0.4,
+   "H": 280.84,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW1",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-05",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179590.137,
+    576250.582
+   ],
+   "loc": [
+    -5.707,
+    14.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 0.4,
+   "H": 280.84,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW1",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-06",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179591.91,
+    576255.258
+   ],
+   "loc": [
+    -5.813,
+    19.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.05,
+   "heightAboveFloor": 0.4,
+   "H": 280.85,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW1",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-07",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179594.727,
+    576256.058
+   ],
+   "loc": [
+    -3.5,
+    21.296
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.05,
+   "heightAboveFloor": 0.4,
+   "H": 280.85,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW2",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-08",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179597.896,
+    576254.557
+   ],
+   "loc": [
+    0.0,
+    21.091
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.05,
+   "heightAboveFloor": 0.4,
+   "H": 280.85,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW2",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-09",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179608.469,
+    576237.465
+   ],
+   "loc": [
+    16.203,
+    9.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 0.4,
+   "H": 280.82,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW4",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-10",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179607.88,
+    576235.546
+   ],
+   "loc": [
+    16.375,
+    7.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 0.4,
+   "H": 280.82,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW4",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-11",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179606.877,
+    576232.284
+   ],
+   "loc": [
+    16.667,
+    3.8
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 0.4,
+   "H": 280.5,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW5",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-12",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179606.111,
+    576229.789
+   ],
+   "loc": [
+    16.89,
+    1.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.4,
+   "heightAboveFloor": 0.4,
+   "H": 280.5,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW5",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-13",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179589.594,
+    576233.995
+   ],
+   "loc": [
+    0.0,
+    -1.084
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.2,
+   "heightAboveFloor": 0.4,
+   "H": 280.7,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW7",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-WALLS-14",
+   "zone": "X-WALLS",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, מוגנת מים (IP65)",
+   "ITM": [
+    179593.78,
+    576232.075
+   ],
+   "loc": [
+    4.6,
+    -1.298
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.2,
+   "heightAboveFloor": 0.4,
+   "H": 280.7,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW7",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-YARD-01",
+   "zone": "X-YARD",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע מוגן מים, חצר מזרחית (IP65)",
+   "ITM": [
+    179606.18,
+    576239.683
+   ],
+   "loc": [
+    13.25,
+    10.4
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 0.4,
+   "H": 280.82,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-YARD-02",
+   "zone": "X-YARD",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע מוגן מים, מרפסת צפונית (IP65)",
+   "ITM": [
+    179594.319,
+    576251.04
+   ],
+   "loc": [
+    -2.0,
+    16.49
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-YARD-03",
+   "zone": "X-YARD",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע מוגן מים, מרווח מערבי (IP65)",
+   "ITM": [
+    179592.132,
+    576248.374
+   ],
+   "loc": [
+    -3.03,
+    13.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.06,
+   "heightAboveFloor": 0.4,
+   "H": 280.84,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-BAR-01",
+   "zone": "X-BAR",
+   "floor": "site",
+   "type": "ת",
+   "typeName": "תלת פאזי",
+   "role": "board",
+   "label": "ארון חשמל לבר, תלת פאזי",
+   "ITM": [
+    179608.764,
+    576238.424
+   ],
+   "loc": [
+    16.117,
+    10.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 1.2,
+   "H": 281.62,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "charger",
+   "wall": "PW4",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-BAR-02",
+   "zone": "X-BAR",
+   "floor": "site",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "fridge",
+   "label": "מקרר בר",
+   "ITM": [
+    179608.97,
+    576239.096
+   ],
+   "loc": [
+    16.057,
+    10.9
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 0.4,
+   "H": 280.82,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "wall": "PW4",
+   "panel": "DB-B"
+  },
+  {
+   "id": "X-BAR-03",
+   "zone": "X-BAR",
+   "floor": "site",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "fryer",
+   "label": "צ'יפסר, קו נפרד",
+   "ITM": [
+    179609.147,
+    576239.671
+   ],
+   "loc": [
+    16.006,
+    11.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 1.1,
+   "H": 281.52,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": "counterOut",
+   "wall": "PW4",
+   "panel": "DB-B"
+  },
+  {
+   "id": "X-BAR-04",
+   "zone": "X-BAR",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע כפול מעל המשטח (IP65)",
+   "ITM": [
+    179609.295,
+    576240.151
+   ],
+   "loc": [
+    15.963,
+    12.0
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 1.1,
+   "H": 281.52,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "counterOut",
+   "wall": "PW4",
+   "panel": "DB-B"
+  },
+  {
+   "id": "X-BAR-05",
+   "zone": "X-BAR",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע כפול מעל המשטח (IP65)",
+   "ITM": [
+    179609.412,
+    576240.535
+   ],
+   "loc": [
+    15.929,
+    12.4
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 1.1,
+   "H": 281.52,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "counterOut",
+   "wall": "PW4",
+   "panel": "DB-B"
+  },
+  {
+   "id": "X-BAR-06",
+   "zone": "X-BAR",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה מעל הבר (IP65)",
+   "ITM": [
+    179609.059,
+    576239.384
+   ],
+   "loc": [
+    16.032,
+    11.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.08,
+   "heightAboveFloor": 2.0,
+   "H": 282.42,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "barLight",
+   "wall": "PW4",
+   "panel": "DB-B"
+  },
+  {
+   "id": "X-POOL-01",
+   "zone": "X-POOL",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה בתוך המים, 12V",
+   "ITM": [
+    179604.015,
+    576247.276
+   ],
+   "loc": [
+    8.4,
+    16.63
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": -0.6,
+   "H": 279.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "poolLight",
+   "pool": true,
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOL-02",
+   "zone": "X-POOL",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה בתוך המים, 12V",
+   "ITM": [
+    179606.055,
+    576246.452
+   ],
+   "loc": [
+    10.6,
+    16.63
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": -0.6,
+   "H": 279.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "poolLight",
+   "pool": true,
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOL-03",
+   "zone": "X-POOL",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "גוף תאורה בתוך המים, 12V",
+   "ITM": [
+    179608.095,
+    576245.629
+   ],
+   "loc": [
+    12.8,
+    16.63
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    0,
+    1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": -0.6,
+   "H": 279.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "poolLight",
+   "pool": true,
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOLW-01",
+   "zone": "X-POOLW",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, 12V",
+   "ITM": [
+    179601.155,
+    576253.014
+   ],
+   "loc": [
+    3.6,
+    20.88
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW2",
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOLW-02",
+   "zone": "X-POOLW",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, 12V",
+   "ITM": [
+    179604.75,
+    576251.501
+   ],
+   "loc": [
+    7.5,
+    20.823
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW3",
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOLW-03",
+   "zone": "X-POOLW",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, 12V",
+   "ITM": [
+    179607.628,
+    576250.616
+   ],
+   "loc": [
+    10.5,
+    21.08
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW3",
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOLW-04",
+   "zone": "X-POOLW",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, 12V",
+   "ITM": [
+    179610.507,
+    576249.732
+   ],
+   "loc": [
+    13.5,
+    21.338
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW3",
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOLW-05",
+   "zone": "X-POOLW",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, 12V",
+   "ITM": [
+    179611.211,
+    576246.387
+   ],
+   "loc": [
+    15.405,
+    18.5
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW4",
+   "panel": "DB-PL"
+  },
+  {
+   "id": "X-POOLW-06",
+   "zone": "X-POOLW",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "wallLight",
+   "label": "תאורה נמוכה בחומה, 12V",
+   "ITM": [
+    179610.179,
+    576243.029
+   ],
+   "loc": [
+    15.705,
+    15.0
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -1,
+    0
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": "stepLight",
+   "wall": "PW4",
+   "panel": "DB-PL"
   }
  ],
  "checks": [
   {
    "ref": "G-LIV/מ",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: תאורה – אקסל 10, במודל 10"
+   "text": "חלל מרכזי – סלון ופינת אוכל: תאורה – אקסל 10, תוספת 0, במודל 10"
   },
   {
    "ref": "G-LIV/ש",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: שקע – אקסל 10, במודל 10"
+   "text": "חלל מרכזי – סלון ופינת אוכל: שקע – אקסל 10, תוספת 0, במודל 10"
   },
   {
    "ref": "G-LIV/כ",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: כוח – אקסל 0, במודל 0"
+   "text": "חלל מרכזי – סלון ופינת אוכל: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-LIV/ת",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: תלת פאזי – אקסל 1, במודל 1"
+   "text": "חלל מרכזי – סלון ופינת אוכל: תלת פאזי – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-LIV/ר",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: תריס – אקסל 3, במודל 3"
+   "text": "חלל מרכזי – סלון ופינת אוכל: תריס – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "G-LIV/נ",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: תקשורת – אקסל 2, במודל 2"
+   "text": "חלל מרכזי – סלון ופינת אוכל: תקשורת – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-KIT/מ",
    "ok": true,
-   "text": "מטבח (בחלל המרכזי): תאורה – אקסל 4, במודל 4"
+   "text": "מטבח (בחלל המרכזי): תאורה – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "G-KIT/ש",
    "ok": true,
-   "text": "מטבח (בחלל המרכזי): שקע – אקסל 8, במודל 8"
+   "text": "מטבח (בחלל המרכזי): שקע – אקסל 8, תוספת 0, במודל 8"
   },
   {
    "ref": "G-KIT/כ",
    "ok": true,
-   "text": "מטבח (בחלל המרכזי): כוח – אקסל 4, במודל 4"
+   "text": "מטבח (בחלל המרכזי): כוח – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "G-KIT/ת",
    "ok": true,
-   "text": "מטבח (בחלל המרכזי): תלת פאזי – אקסל 0, במודל 0"
+   "text": "מטבח (בחלל המרכזי): תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-KIT/ר",
    "ok": true,
-   "text": "מטבח (בחלל המרכזי): תריס – אקסל 0, במודל 0"
+   "text": "מטבח (בחלל המרכזי): תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-KIT/נ",
    "ok": true,
-   "text": "מטבח (בחלל המרכזי): תקשורת – אקסל 0, במודל 0"
+   "text": "מטבח (בחלל המרכזי): תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-ENT/מ",
    "ok": true,
-   "text": "מבואת כניסה: תאורה – אקסל 2, במודל 2"
+   "text": "מבואת כניסה: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-ENT/ש",
    "ok": true,
-   "text": "מבואת כניסה: שקע – אקסל 1, במודל 1"
+   "text": "מבואת כניסה: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-ENT/כ",
    "ok": true,
-   "text": "מבואת כניסה: כוח – אקסל 0, במודל 0"
+   "text": "מבואת כניסה: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-ENT/ת",
    "ok": true,
-   "text": "מבואת כניסה: תלת פאזי – אקסל 0, במודל 0"
+   "text": "מבואת כניסה: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-ENT/ר",
    "ok": true,
-   "text": "מבואת כניסה: תריס – אקסל 0, במודל 0"
+   "text": "מבואת כניסה: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-ENT/נ",
    "ok": true,
-   "text": "מבואת כניסה: תקשורת – אקסל 0, במודל 0"
+   "text": "מבואת כניסה: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-COR/מ",
    "ok": true,
-   "text": "מסדרון: תאורה – אקסל 4, במודל 4"
+   "text": "מסדרון: תאורה – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "G-COR/ש",
    "ok": true,
-   "text": "מסדרון: שקע – אקסל 2, במודל 2"
+   "text": "מסדרון: שקע – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-COR/כ",
    "ok": true,
-   "text": "מסדרון: כוח – אקסל 0, במודל 0"
+   "text": "מסדרון: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-COR/ת",
    "ok": true,
-   "text": "מסדרון: תלת פאזי – אקסל 0, במודל 0"
+   "text": "מסדרון: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-COR/ר",
    "ok": true,
-   "text": "מסדרון: תריס – אקסל 0, במודל 0"
+   "text": "מסדרון: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-COR/נ",
    "ok": true,
-   "text": "מסדרון: תקשורת – אקסל 0, במודל 0"
+   "text": "מסדרון: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-STAIR/מ",
    "ok": true,
-   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תאורה – אקסל 4, במודל 4"
+   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תאורה – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "G-STAIR/ש",
    "ok": true,
-   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: שקע – אקסל 1, במודל 1"
+   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-STAIR/כ",
    "ok": true,
-   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: כוח – אקסל 0, במודל 0"
+   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-STAIR/ת",
    "ok": true,
-   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-STAIR/ר",
    "ok": true,
-   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תריס – אקסל 0, במודל 0"
+   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-STAIR/נ",
    "ok": true,
-   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תקשורת – אקסל 0, במודל 0"
+   "text": "חדר מדרגות (פיר פתוח) – מרתף עד גג: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-WC/מ",
    "ok": true,
-   "text": "שירותי אורחים: תאורה – אקסל 2, במודל 2"
+   "text": "שירותי אורחים: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-WC/ש",
    "ok": true,
-   "text": "שירותי אורחים: שקע – אקסל 1, במודל 1"
+   "text": "שירותי אורחים: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-WC/כ",
    "ok": true,
-   "text": "שירותי אורחים: כוח – אקסל 0, במודל 0"
+   "text": "שירותי אורחים: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-WC/ת",
    "ok": true,
-   "text": "שירותי אורחים: תלת פאזי – אקסל 0, במודל 0"
+   "text": "שירותי אורחים: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-WC/ר",
    "ok": true,
-   "text": "שירותי אורחים: תריס – אקסל 0, במודל 0"
+   "text": "שירותי אורחים: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-WC/נ",
    "ok": true,
-   "text": "שירותי אורחים: תקשורת – אקסל 0, במודל 0"
+   "text": "שירותי אורחים: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-BED/מ",
    "ok": true,
-   "text": "חדר שינה: תאורה – אקסל 2, במודל 2"
+   "text": "חדר שינה: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-BED/ש",
    "ok": true,
-   "text": "חדר שינה: שקע – אקסל 5, במודל 5"
+   "text": "חדר שינה: שקע – אקסל 5, תוספת 0, במודל 5"
   },
   {
    "ref": "G-BED/כ",
    "ok": true,
-   "text": "חדר שינה: כוח – אקסל 1, במודל 1"
+   "text": "חדר שינה: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-BED/ת",
    "ok": true,
-   "text": "חדר שינה: תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר שינה: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-BED/ר",
    "ok": true,
-   "text": "חדר שינה: תריס – אקסל 1, במודל 1"
+   "text": "חדר שינה: תריס – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-BED/נ",
    "ok": true,
-   "text": "חדר שינה: תקשורת – אקסל 1, במודל 1"
+   "text": "חדר שינה: תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-MAMAD/מ",
    "ok": true,
-   "text": "ממ\"ד: תאורה – אקסל 1, במודל 1"
+   "text": "ממ\"ד: תאורה – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-MAMAD/ש",
    "ok": true,
-   "text": "ממ\"ד: שקע – אקסל 4, במודל 4"
+   "text": "ממ\"ד: שקע – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "G-MAMAD/כ",
    "ok": true,
-   "text": "ממ\"ד: כוח – אקסל 1, במודל 1"
+   "text": "ממ\"ד: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-MAMAD/ת",
    "ok": true,
-   "text": "ממ\"ד: תלת פאזי – אקסל 0, במודל 0"
+   "text": "ממ\"ד: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MAMAD/ר",
    "ok": true,
-   "text": "ממ\"ד: תריס – אקסל 0, במודל 0"
+   "text": "ממ\"ד: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MAMAD/נ",
    "ok": true,
-   "text": "ממ\"ד: תקשורת – אקסל 1, במודל 1"
+   "text": "ממ\"ד: תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-BATH/מ",
    "ok": true,
-   "text": "חדר רחצה: תאורה – אקסל 3, במודל 3"
+   "text": "חדר רחצה: תאורה – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "G-BATH/ש",
    "ok": true,
-   "text": "חדר רחצה: שקע – אקסל 1, במודל 1"
+   "text": "חדר רחצה: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-BATH/כ",
    "ok": true,
-   "text": "חדר רחצה: כוח – אקסל 1, במודל 1"
+   "text": "חדר רחצה: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-BATH/ת",
    "ok": true,
-   "text": "חדר רחצה: תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר רחצה: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-BATH/ר",
    "ok": true,
-   "text": "חדר רחצה: תריס – אקסל 0, במודל 0"
+   "text": "חדר רחצה: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-BATH/נ",
    "ok": true,
-   "text": "חדר רחצה: תקשורת – אקסל 0, במודל 0"
+   "text": "חדר רחצה: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-LAUN/מ",
    "ok": true,
-   "text": "חדר כביסה: תאורה – אקסל 1, במודל 1"
+   "text": "חדר כביסה: תאורה – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-LAUN/ש",
    "ok": true,
-   "text": "חדר כביסה: שקע – אקסל 2, במודל 2"
+   "text": "חדר כביסה: שקע – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-LAUN/כ",
    "ok": true,
-   "text": "חדר כביסה: כוח – אקסל 2, במודל 2"
+   "text": "חדר כביסה: כוח – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-LAUN/ת",
    "ok": true,
-   "text": "חדר כביסה: תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר כביסה: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-LAUN/ר",
    "ok": true,
-   "text": "חדר כביסה: תריס – אקסל 0, במודל 0"
+   "text": "חדר כביסה: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-LAUN/נ",
    "ok": true,
-   "text": "חדר כביסה: תקשורת – אקסל 0, במודל 0"
+   "text": "חדר כביסה: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MASTER/מ",
    "ok": true,
-   "text": "יחידת הורים: תאורה – אקסל 3, במודל 3"
+   "text": "יחידת הורים: תאורה – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "G-MASTER/ש",
    "ok": true,
-   "text": "יחידת הורים: שקע – אקסל 6, במודל 6"
+   "text": "יחידת הורים: שקע – אקסל 6, תוספת 0, במודל 6"
   },
   {
    "ref": "G-MASTER/כ",
    "ok": true,
-   "text": "יחידת הורים: כוח – אקסל 1, במודל 1"
+   "text": "יחידת הורים: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-MASTER/ת",
    "ok": true,
-   "text": "יחידת הורים: תלת פאזי – אקסל 0, במודל 0"
+   "text": "יחידת הורים: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MASTER/ר",
    "ok": true,
-   "text": "יחידת הורים: תריס – אקסל 2, במודל 2"
+   "text": "יחידת הורים: תריס – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-MASTER/נ",
    "ok": true,
-   "text": "יחידת הורים: תקשורת – אקסל 1, במודל 1"
+   "text": "יחידת הורים: תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-CLOSET/מ",
    "ok": true,
-   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תאורה – אקסל 2, במודל 2"
+   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-CLOSET/ש",
    "ok": true,
-   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): שקע – אקסל 1, במודל 1"
+   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-CLOSET/כ",
    "ok": true,
-   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): כוח – אקסל 0, במודל 0"
+   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-CLOSET/ת",
    "ok": true,
-   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-CLOSET/ר",
    "ok": true,
-   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תריס – אקסל 0, במודל 0"
+   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-CLOSET/נ",
    "ok": true,
-   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תקשורת – אקסל 0, במודל 0"
+   "text": "חדר ארונות (מעבר בכניסה ליחידת ההורים): תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MBATH/מ",
    "ok": true,
-   "text": "חדר רחצה הורים: תאורה – אקסל 3, במודל 3"
+   "text": "חדר רחצה הורים: תאורה – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "G-MBATH/ש",
    "ok": true,
-   "text": "חדר רחצה הורים: שקע – אקסל 2, במודל 2"
+   "text": "חדר רחצה הורים: שקע – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "G-MBATH/כ",
    "ok": true,
-   "text": "חדר רחצה הורים: כוח – אקסל 1, במודל 1"
+   "text": "חדר רחצה הורים: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "G-MBATH/ת",
    "ok": true,
-   "text": "חדר רחצה הורים: תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר רחצה הורים: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MBATH/ר",
    "ok": true,
-   "text": "חדר רחצה הורים: תריס – אקסל 0, במודל 0"
+   "text": "חדר רחצה הורים: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-MBATH/נ",
    "ok": true,
-   "text": "חדר רחצה הורים: תקשורת – אקסל 0, במודל 0"
+   "text": "חדר רחצה הורים: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-R1/מ",
    "ok": true,
-   "text": "חדר 1 (צפון): תאורה – אקסל 2, במודל 2"
+   "text": "חדר 1 (צפון): תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "F-R1/ש",
    "ok": true,
-   "text": "חדר 1 (צפון): שקע – אקסל 5, במודל 5"
+   "text": "חדר 1 (צפון): שקע – אקסל 5, תוספת 0, במודל 5"
   },
   {
    "ref": "F-R1/כ",
    "ok": true,
-   "text": "חדר 1 (צפון): כוח – אקסל 1, במודל 1"
+   "text": "חדר 1 (צפון): כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-R1/ת",
    "ok": true,
-   "text": "חדר 1 (צפון): תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר 1 (צפון): תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-R1/ר",
    "ok": true,
-   "text": "חדר 1 (צפון): תריס – אקסל 1, במודל 1"
+   "text": "חדר 1 (צפון): תריס – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-R1/נ",
    "ok": true,
-   "text": "חדר 1 (צפון): תקשורת – אקסל 1, במודל 1"
+   "text": "חדר 1 (צפון): תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-R2/מ",
    "ok": true,
-   "text": "חדר 2 (דרום): תאורה – אקסל 2, במודל 2"
+   "text": "חדר 2 (דרום): תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "F-R2/ש",
    "ok": true,
-   "text": "חדר 2 (דרום): שקע – אקסל 5, במודל 5"
+   "text": "חדר 2 (דרום): שקע – אקסל 5, תוספת 0, במודל 5"
   },
   {
    "ref": "F-R2/כ",
    "ok": true,
-   "text": "חדר 2 (דרום): כוח – אקסל 1, במודל 1"
+   "text": "חדר 2 (דרום): כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-R2/ת",
    "ok": true,
-   "text": "חדר 2 (דרום): תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר 2 (דרום): תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-R2/ר",
    "ok": true,
-   "text": "חדר 2 (דרום): תריס – אקסל 1, במודל 1"
+   "text": "חדר 2 (דרום): תריס – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-R2/נ",
    "ok": true,
-   "text": "חדר 2 (דרום): תקשורת – אקסל 1, במודל 1"
+   "text": "חדר 2 (דרום): תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-BATH1/מ",
    "ok": true,
-   "text": "חדר רחצה (חדר 1): תאורה – אקסל 3, במודל 3"
+   "text": "חדר רחצה (חדר 1): תאורה – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "F-BATH1/ש",
    "ok": true,
-   "text": "חדר רחצה (חדר 1): שקע – אקסל 1, במודל 1"
+   "text": "חדר רחצה (חדר 1): שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-BATH1/כ",
    "ok": true,
-   "text": "חדר רחצה (חדר 1): כוח – אקסל 1, במודל 1"
+   "text": "חדר רחצה (חדר 1): כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-BATH1/ת",
    "ok": true,
-   "text": "חדר רחצה (חדר 1): תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר רחצה (חדר 1): תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-BATH1/ר",
    "ok": true,
-   "text": "חדר רחצה (חדר 1): תריס – אקסל 0, במודל 0"
+   "text": "חדר רחצה (חדר 1): תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-BATH1/נ",
    "ok": true,
-   "text": "חדר רחצה (חדר 1): תקשורת – אקסל 0, במודל 0"
+   "text": "חדר רחצה (חדר 1): תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-BATH2/מ",
    "ok": true,
-   "text": "חדר רחצה (חדר 2): תאורה – אקסל 3, במודל 3"
+   "text": "חדר רחצה (חדר 2): תאורה – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "F-BATH2/ש",
    "ok": true,
-   "text": "חדר רחצה (חדר 2): שקע – אקסל 1, במודל 1"
+   "text": "חדר רחצה (חדר 2): שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-BATH2/כ",
    "ok": true,
-   "text": "חדר רחצה (חדר 2): כוח – אקסל 1, במודל 1"
+   "text": "חדר רחצה (חדר 2): כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-BATH2/ת",
    "ok": true,
-   "text": "חדר רחצה (חדר 2): תלת פאזי – אקסל 0, במודל 0"
+   "text": "חדר רחצה (חדר 2): תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-BATH2/ר",
    "ok": true,
-   "text": "חדר רחצה (חדר 2): תריס – אקסל 0, במודל 0"
+   "text": "חדר רחצה (חדר 2): תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-BATH2/נ",
    "ok": true,
-   "text": "חדר רחצה (חדר 2): תקשורת – אקסל 0, במודל 0"
+   "text": "חדר רחצה (חדר 2): תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-GAL/מ",
    "ok": true,
-   "text": "גלריה: תאורה – אקסל 3, במודל 3"
+   "text": "גלריה: תאורה – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "F-GAL/ש",
    "ok": true,
-   "text": "גלריה: שקע – אקסל 2, במודל 2"
+   "text": "גלריה: שקע – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "F-GAL/כ",
    "ok": true,
-   "text": "גלריה: כוח – אקסל 0, במודל 0"
+   "text": "גלריה: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-GAL/ת",
    "ok": true,
-   "text": "גלריה: תלת פאזי – אקסל 0, במודל 0"
+   "text": "גלריה: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-GAL/ר",
    "ok": true,
-   "text": "גלריה: תריס – אקסל 0, במודל 0"
+   "text": "גלריה: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-GAL/נ",
    "ok": true,
-   "text": "גלריה: תקשורת – אקסל 1, במודל 1"
+   "text": "גלריה: תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-TN/מ",
    "ok": true,
-   "text": "מרפסת צפונית: תאורה – אקסל 2, במודל 2"
+   "text": "מרפסת צפונית: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "F-TN/ש",
    "ok": true,
-   "text": "מרפסת צפונית: שקע – אקסל 1, במודל 1"
+   "text": "מרפסת צפונית: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-TN/כ",
    "ok": true,
-   "text": "מרפסת צפונית: כוח – אקסל 0, במודל 0"
+   "text": "מרפסת צפונית: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TN/ת",
    "ok": true,
-   "text": "מרפסת צפונית: תלת פאזי – אקסל 0, במודל 0"
+   "text": "מרפסת צפונית: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TN/ר",
    "ok": true,
-   "text": "מרפסת צפונית: תריס – אקסל 0, במודל 0"
+   "text": "מרפסת צפונית: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TN/נ",
    "ok": true,
-   "text": "מרפסת צפונית: תקשורת – אקסל 0, במודל 0"
+   "text": "מרפסת צפונית: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TS/מ",
    "ok": true,
-   "text": "מרפסת דרומית: תאורה – אקסל 2, במודל 2"
+   "text": "מרפסת דרומית: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "F-TS/ש",
    "ok": true,
-   "text": "מרפסת דרומית: שקע – אקסל 1, במודל 1"
+   "text": "מרפסת דרומית: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "F-TS/כ",
    "ok": true,
-   "text": "מרפסת דרומית: כוח – אקסל 0, במודל 0"
+   "text": "מרפסת דרומית: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TS/ת",
    "ok": true,
-   "text": "מרפסת דרומית: תלת פאזי – אקסל 0, במודל 0"
+   "text": "מרפסת דרומית: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TS/ר",
    "ok": true,
-   "text": "מרפסת דרומית: תריס – אקסל 0, במודל 0"
+   "text": "מרפסת דרומית: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "F-TS/נ",
    "ok": true,
-   "text": "מרפסת דרומית: תקשורת – אקסל 0, במודל 0"
+   "text": "מרפסת דרומית: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-N/מ",
    "ok": true,
-   "text": "יחידת דיור – חלל צפוני: תאורה – אקסל 2, במודל 2"
+   "text": "יחידת דיור – חלל צפוני: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "U-N/ש",
    "ok": true,
-   "text": "יחידת דיור – חלל צפוני: שקע – אקסל 5, במודל 5"
+   "text": "יחידת דיור – חלל צפוני: שקע – אקסל 5, תוספת 0, במודל 5"
   },
   {
    "ref": "U-N/כ",
    "ok": true,
-   "text": "יחידת דיור – חלל צפוני: כוח – אקסל 1, במודל 1"
+   "text": "יחידת דיור – חלל צפוני: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "U-N/ת",
    "ok": true,
-   "text": "יחידת דיור – חלל צפוני: תלת פאזי – אקסל 0, במודל 0"
+   "text": "יחידת דיור – חלל צפוני: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-N/ר",
    "ok": true,
-   "text": "יחידת דיור – חלל צפוני: תריס – אקסל 0, במודל 0"
+   "text": "יחידת דיור – חלל צפוני: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-N/נ",
    "ok": true,
-   "text": "יחידת דיור – חלל צפוני: תקשורת – אקסל 1, במודל 1"
+   "text": "יחידת דיור – חלל צפוני: תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "U-P/מ",
    "ok": true,
-   "text": "יחידת דיור – מעבר: תאורה – אקסל 2, במודל 2"
+   "text": "יחידת דיור – מעבר: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "U-P/ש",
    "ok": true,
-   "text": "יחידת דיור – מעבר: שקע – אקסל 2, במודל 2"
+   "text": "יחידת דיור – מעבר: שקע – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "U-P/כ",
    "ok": true,
-   "text": "יחידת דיור – מעבר: כוח – אקסל 1, במודל 1"
+   "text": "יחידת דיור – מעבר: כוח – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "U-P/ת",
    "ok": true,
-   "text": "יחידת דיור – מעבר: תלת פאזי – אקסל 0, במודל 0"
+   "text": "יחידת דיור – מעבר: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-P/ר",
    "ok": true,
-   "text": "יחידת דיור – מעבר: תריס – אקסל 0, במודל 0"
+   "text": "יחידת דיור – מעבר: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-P/נ",
    "ok": true,
-   "text": "יחידת דיור – מעבר: תקשורת – אקסל 0, במודל 0"
+   "text": "יחידת דיור – מעבר: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-S/מ",
    "ok": true,
-   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תאורה – אקסל 4, במודל 4"
+   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תאורה – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "U-S/ש",
    "ok": true,
-   "text": "יחידת דיור – חלל דרומי כולל מטבחון: שקע – אקסל 7, במודל 7"
+   "text": "יחידת דיור – חלל דרומי כולל מטבחון: שקע – אקסל 7, תוספת 0, במודל 7"
   },
   {
    "ref": "U-S/כ",
    "ok": true,
-   "text": "יחידת דיור – חלל דרומי כולל מטבחון: כוח – אקסל 4, במודל 4"
+   "text": "יחידת דיור – חלל דרומי כולל מטבחון: כוח – אקסל 4, תוספת 0, במודל 4"
   },
   {
    "ref": "U-S/ת",
    "ok": true,
-   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תלת פאזי – אקסל 0, במודל 0"
+   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-S/ר",
    "ok": true,
-   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תריס – אקסל 0, במודל 0"
+   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-S/נ",
    "ok": true,
-   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תקשורת – אקסל 1, במודל 1"
+   "text": "יחידת דיור – חלל דרומי כולל מטבחון: תקשורת – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "U-ST/מ",
    "ok": true,
-   "text": "מבואת מדרגות במרתף: תאורה – אקסל 2, במודל 2"
+   "text": "מבואת מדרגות במרתף: תאורה – אקסל 2, תוספת 0, במודל 2"
   },
   {
    "ref": "U-ST/ש",
    "ok": true,
-   "text": "מבואת מדרגות במרתף: שקע – אקסל 1, במודל 1"
+   "text": "מבואת מדרגות במרתף: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "U-ST/כ",
    "ok": true,
-   "text": "מבואת מדרגות במרתף: כוח – אקסל 0, במודל 0"
+   "text": "מבואת מדרגות במרתף: כוח – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-ST/ת",
    "ok": true,
-   "text": "מבואת מדרגות במרתף: תלת פאזי – אקסל 0, במודל 0"
+   "text": "מבואת מדרגות במרתף: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-ST/ר",
    "ok": true,
-   "text": "מבואת מדרגות במרתף: תריס – אקסל 0, במודל 0"
+   "text": "מבואת מדרגות במרתף: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "U-ST/נ",
    "ok": true,
-   "text": "מבואת מדרגות במרתף: תקשורת – אקסל 0, במודל 0"
+   "text": "מבואת מדרגות במרתף: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "R-ROOF/מ",
    "ok": true,
-   "text": "גג: תאורה – אקסל 1, במודל 1"
+   "text": "גג: תאורה – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "R-ROOF/ש",
    "ok": true,
-   "text": "גג: שקע – אקסל 1, במודל 1"
+   "text": "גג: שקע – אקסל 1, תוספת 0, במודל 1"
   },
   {
    "ref": "R-ROOF/כ",
    "ok": true,
-   "text": "גג: כוח – אקסל 3, במודל 3"
+   "text": "גג: כוח – אקסל 3, תוספת 0, במודל 3"
   },
   {
    "ref": "R-ROOF/ת",
    "ok": true,
-   "text": "גג: תלת פאזי – אקסל 0, במודל 0"
+   "text": "גג: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "R-ROOF/ר",
    "ok": true,
-   "text": "גג: תריס – אקסל 0, במודל 0"
+   "text": "גג: תריס – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "R-ROOF/נ",
    "ok": true,
-   "text": "גג: תקשורת – אקסל 0, במודל 0"
+   "text": "גג: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-FACE/מ",
+   "ok": true,
+   "text": "תאורת חזיתות: תאורה – אקסל 6, תוספת 1, במודל 7"
+  },
+  {
+   "ref": "X-FACE/ש",
+   "ok": true,
+   "text": "תאורת חזיתות: שקע – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-FACE/כ",
+   "ok": true,
+   "text": "תאורת חזיתות: כוח – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-FACE/ת",
+   "ok": true,
+   "text": "תאורת חזיתות: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-FACE/ר",
+   "ok": true,
+   "text": "תאורת חזיתות: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-FACE/נ",
+   "ok": true,
+   "text": "תאורת חזיתות: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-PARK/מ",
+   "ok": true,
+   "text": "חניה, שער וכניסה: תאורה – אקסל 6, תוספת 0, במודל 6"
+  },
+  {
+   "ref": "X-PARK/ש",
+   "ok": true,
+   "text": "חניה, שער וכניסה: שקע – אקסל 1, תוספת 0, במודל 1"
+  },
+  {
+   "ref": "X-PARK/כ",
+   "ok": true,
+   "text": "חניה, שער וכניסה: כוח – אקסל 1, תוספת 2, במודל 3"
+  },
+  {
+   "ref": "X-PARK/ת",
+   "ok": true,
+   "text": "חניה, שער וכניסה: תלת פאזי – אקסל 1, תוספת 0, במודל 1"
+  },
+  {
+   "ref": "X-PARK/ר",
+   "ok": true,
+   "text": "חניה, שער וכניסה: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-PARK/נ",
+   "ok": true,
+   "text": "חניה, שער וכניסה: תקשורת – אקסל 0, תוספת 3, במודל 3"
+  },
+  {
+   "ref": "X-PERG/מ",
+   "ok": true,
+   "text": "פרגולה ליד הבריכה: תאורה – אקסל 4, תוספת 0, במודל 4"
+  },
+  {
+   "ref": "X-PERG/ש",
+   "ok": true,
+   "text": "פרגולה ליד הבריכה: שקע – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-PERG/כ",
+   "ok": true,
+   "text": "פרגולה ליד הבריכה: כוח – אקסל 0, תוספת 2, במודל 2"
+  },
+  {
+   "ref": "X-PERG/ת",
+   "ok": true,
+   "text": "פרגולה ליד הבריכה: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-PERG/ר",
+   "ok": true,
+   "text": "פרגולה ליד הבריכה: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-PERG/נ",
+   "ok": true,
+   "text": "פרגולה ליד הבריכה: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-WALLS/מ",
+   "ok": true,
+   "text": "תאורה על החומות: תאורה – אקסל 6, תוספת 8, במודל 14"
+  },
+  {
+   "ref": "X-WALLS/ש",
+   "ok": true,
+   "text": "תאורה על החומות: שקע – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-WALLS/כ",
+   "ok": true,
+   "text": "תאורה על החומות: כוח – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-WALLS/ת",
+   "ok": true,
+   "text": "תאורה על החומות: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-WALLS/ר",
+   "ok": true,
+   "text": "תאורה על החומות: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-WALLS/נ",
+   "ok": true,
+   "text": "תאורה על החומות: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-YARD/מ",
+   "ok": true,
+   "text": "שקעים בחצר: תאורה – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-YARD/ש",
+   "ok": true,
+   "text": "שקעים בחצר: שקע – אקסל 3, תוספת 0, במודל 3"
+  },
+  {
+   "ref": "X-YARD/כ",
+   "ok": true,
+   "text": "שקעים בחצר: כוח – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-YARD/ת",
+   "ok": true,
+   "text": "שקעים בחצר: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-YARD/ר",
+   "ok": true,
+   "text": "שקעים בחצר: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-YARD/נ",
+   "ok": true,
+   "text": "שקעים בחצר: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-BAR/מ",
+   "ok": true,
+   "text": "בר ליד הבריכה: תאורה – אקסל 0, תוספת 1, במודל 1"
+  },
+  {
+   "ref": "X-BAR/ש",
+   "ok": true,
+   "text": "בר ליד הבריכה: שקע – אקסל 0, תוספת 2, במודל 2"
+  },
+  {
+   "ref": "X-BAR/כ",
+   "ok": true,
+   "text": "בר ליד הבריכה: כוח – אקסל 0, תוספת 2, במודל 2"
+  },
+  {
+   "ref": "X-BAR/ת",
+   "ok": true,
+   "text": "בר ליד הבריכה: תלת פאזי – אקסל 1, תוספת 0, במודל 1"
+  },
+  {
+   "ref": "X-BAR/ר",
+   "ok": true,
+   "text": "בר ליד הבריכה: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-BAR/נ",
+   "ok": true,
+   "text": "בר ליד הבריכה: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOL/מ",
+   "ok": true,
+   "text": "בריכה: תאורה בתוך המים, 12V: תאורה – אקסל 0, תוספת 3, במודל 3"
+  },
+  {
+   "ref": "X-POOL/ש",
+   "ok": true,
+   "text": "בריכה: תאורה בתוך המים, 12V: שקע – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOL/כ",
+   "ok": true,
+   "text": "בריכה: תאורה בתוך המים, 12V: כוח – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOL/ת",
+   "ok": true,
+   "text": "בריכה: תאורה בתוך המים, 12V: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOL/ר",
+   "ok": true,
+   "text": "בריכה: תאורה בתוך המים, 12V: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOL/נ",
+   "ok": true,
+   "text": "בריכה: תאורה בתוך המים, 12V: תקשורת – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOLW/מ",
+   "ok": true,
+   "text": "חומות ליד הבריכה, 12V: תאורה – אקסל 0, תוספת 6, במודל 6"
+  },
+  {
+   "ref": "X-POOLW/ש",
+   "ok": true,
+   "text": "חומות ליד הבריכה, 12V: שקע – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOLW/כ",
+   "ok": true,
+   "text": "חומות ליד הבריכה, 12V: כוח – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOLW/ת",
+   "ok": true,
+   "text": "חומות ליד הבריכה, 12V: תלת פאזי – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOLW/ר",
+   "ok": true,
+   "text": "חומות ליד הבריכה, 12V: תריס – אקסל 0, תוספת 0, במודל 0"
+  },
+  {
+   "ref": "X-POOLW/נ",
+   "ok": true,
+   "text": "חומות ליד הבריכה, 12V: תקשורת – אקסל 0, תוספת 0, במודל 0"
   },
   {
    "ref": "G-LIV-01/h",
@@ -11743,6 +14510,301 @@
    "text": "R-ROOF-06: גובה 1.1 לפי הטבלה (switch)"
   },
   {
+   "ref": "X-FACE-01/h",
+   "ok": true,
+   "text": "X-FACE-01: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-FACE-02/h",
+   "ok": true,
+   "text": "X-FACE-02: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-FACE-03/h",
+   "ok": true,
+   "text": "X-FACE-03: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-FACE-04/h",
+   "ok": true,
+   "text": "X-FACE-04: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-FACE-05/h",
+   "ok": true,
+   "text": "X-FACE-05: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-FACE-06/h",
+   "ok": true,
+   "text": "X-FACE-06: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-FACE-07/h",
+   "ok": true,
+   "text": "X-FACE-07: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-PARK-01/h",
+   "ok": true,
+   "text": "X-PARK-01: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-PARK-02/h",
+   "ok": true,
+   "text": "X-PARK-02: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-PARK-03/h",
+   "ok": true,
+   "text": "X-PARK-03: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-PARK-04/h",
+   "ok": true,
+   "text": "X-PARK-04: גובה 2.2 לפי הטבלה (wallLight)"
+  },
+  {
+   "ref": "X-PARK-05/h",
+   "ok": true,
+   "text": "X-PARK-05: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-PARK-06/h",
+   "ok": true,
+   "text": "X-PARK-06: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-PARK-07/h",
+   "ok": true,
+   "text": "X-PARK-07: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
+   "ref": "X-PARK-08/h",
+   "ok": true,
+   "text": "X-PARK-08: גובה 1.0 לפי הטבלה (gate)"
+  },
+  {
+   "ref": "X-PARK-09/h",
+   "ok": true,
+   "text": "X-PARK-09: גובה 1.2 לפי הטבלה (charger)"
+  },
+  {
+   "ref": "X-PARK-10/h",
+   "ok": true,
+   "text": "X-PARK-10: גובה 1.0 לפי הטבלה (lock)"
+  },
+  {
+   "ref": "X-PARK-11/h",
+   "ok": true,
+   "text": "X-PARK-11: גובה 1.0 לפי הטבלה (lock)"
+  },
+  {
+   "ref": "X-PARK-12/h",
+   "ok": true,
+   "text": "X-PARK-12: גובה 1.05 לפי הטבלה (intercomGate)"
+  },
+  {
+   "ref": "X-PARK-13/h",
+   "ok": true,
+   "text": "X-PARK-13: גובה 1.4 לפי הטבלה (intercom)"
+  },
+  {
+   "ref": "X-PARK-14/h",
+   "ok": true,
+   "text": "X-PARK-14: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-PARK-15/h",
+   "ok": true,
+   "text": "X-PARK-15: גובה 1.1 לפי הטבלה (switch)"
+  },
+  {
+   "ref": "X-PERG-01/h",
+   "ok": true,
+   "text": "X-PERG-01: גובה 3.6 לפי הטבלה (pergolaLight)"
+  },
+  {
+   "ref": "X-PERG-02/h",
+   "ok": true,
+   "text": "X-PERG-02: גובה 3.6 לפי הטבלה (pergolaLight)"
+  },
+  {
+   "ref": "X-PERG-03/h",
+   "ok": true,
+   "text": "X-PERG-03: גובה 3.6 לפי הטבלה (pergolaLight)"
+  },
+  {
+   "ref": "X-PERG-04/h",
+   "ok": true,
+   "text": "X-PERG-04: גובה 3.6 לפי הטבלה (pergolaLight)"
+  },
+  {
+   "ref": "X-PERG-07/h",
+   "ok": true,
+   "text": "X-PERG-07: גובה 1.1 לפי הטבלה (switch)"
+  },
+  {
+   "ref": "X-WALLS-01/h",
+   "ok": true,
+   "text": "X-WALLS-01: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-02/h",
+   "ok": true,
+   "text": "X-WALLS-02: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-03/h",
+   "ok": true,
+   "text": "X-WALLS-03: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-04/h",
+   "ok": true,
+   "text": "X-WALLS-04: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-05/h",
+   "ok": true,
+   "text": "X-WALLS-05: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-06/h",
+   "ok": true,
+   "text": "X-WALLS-06: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-07/h",
+   "ok": true,
+   "text": "X-WALLS-07: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-08/h",
+   "ok": true,
+   "text": "X-WALLS-08: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-09/h",
+   "ok": true,
+   "text": "X-WALLS-09: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-10/h",
+   "ok": true,
+   "text": "X-WALLS-10: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-11/h",
+   "ok": true,
+   "text": "X-WALLS-11: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-12/h",
+   "ok": true,
+   "text": "X-WALLS-12: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-13/h",
+   "ok": true,
+   "text": "X-WALLS-13: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-WALLS-14/h",
+   "ok": true,
+   "text": "X-WALLS-14: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-YARD-01/h",
+   "ok": true,
+   "text": "X-YARD-01: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
+   "ref": "X-YARD-02/h",
+   "ok": true,
+   "text": "X-YARD-02: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
+   "ref": "X-YARD-03/h",
+   "ok": true,
+   "text": "X-YARD-03: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
+   "ref": "X-BAR-01/h",
+   "ok": true,
+   "text": "X-BAR-01: גובה 1.2 לפי הטבלה (charger)"
+  },
+  {
+   "ref": "X-BAR-02/h",
+   "ok": true,
+   "text": "X-BAR-02: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
+   "ref": "X-BAR-03/h",
+   "ok": true,
+   "text": "X-BAR-03: גובה 1.1 לפי הטבלה (counterOut)"
+  },
+  {
+   "ref": "X-BAR-04/h",
+   "ok": true,
+   "text": "X-BAR-04: גובה 1.1 לפי הטבלה (counterOut)"
+  },
+  {
+   "ref": "X-BAR-05/h",
+   "ok": true,
+   "text": "X-BAR-05: גובה 1.1 לפי הטבלה (counterOut)"
+  },
+  {
+   "ref": "X-BAR-06/h",
+   "ok": true,
+   "text": "X-BAR-06: גובה 2.0 לפי הטבלה (barLight)"
+  },
+  {
+   "ref": "X-POOL-01/h",
+   "ok": true,
+   "text": "X-POOL-01: גובה -0.6 לפי הטבלה (poolLight)"
+  },
+  {
+   "ref": "X-POOL-02/h",
+   "ok": true,
+   "text": "X-POOL-02: גובה -0.6 לפי הטבלה (poolLight)"
+  },
+  {
+   "ref": "X-POOL-03/h",
+   "ok": true,
+   "text": "X-POOL-03: גובה -0.6 לפי הטבלה (poolLight)"
+  },
+  {
+   "ref": "X-POOLW-01/h",
+   "ok": true,
+   "text": "X-POOLW-01: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-POOLW-02/h",
+   "ok": true,
+   "text": "X-POOLW-02: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-POOLW-03/h",
+   "ok": true,
+   "text": "X-POOLW-03: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-POOLW-04/h",
+   "ok": true,
+   "text": "X-POOLW-04: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-POOLW-05/h",
+   "ok": true,
+   "text": "X-POOLW-05: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
+   "ref": "X-POOLW-06/h",
+   "ok": true,
+   "text": "X-POOLW-06: גובה 0.4 לפי הטבלה (stepLight)"
+  },
+  {
    "ref": "G-WC-01/shower",
    "ok": true,
    "text": "G-WC-01: 9.00 מ' ממרכז המקלחת (מינימום 0.6)"
@@ -11846,66 +14908,26 @@
  "warnings": [
   "G17: אין קיר פנוי ליד החלון למפסק התריס – הונח מול החלון"
  ],
- "notPlaced": [
-  {
-   "excel": 26,
-   "name": "חצר, דק בריכה ומרפסת מקורה",
-   "counts": {
-    "מ": 10,
-    "ש": 3,
-    "כ": 0,
-    "ת": 1,
-    "ר": 0,
-    "נ": 0
-   },
-   "why": "אין תוכנית תאורת פיתוח / גינה – ממתין (ח6)"
-  },
-  {
-   "excel": 27,
-   "name": "חניה מקורה, שער ושביל כניסה",
-   "counts": {
-    "מ": 6,
-    "ש": 1,
-    "כ": 1,
-    "ת": 1,
-    "ר": 0,
-    "נ": 0
-   },
-   "why": "מיקום עמדת הטעינה ומנוע השער – ממתין (ח6, E5)"
-  },
-  {
-   "excel": 28,
-   "name": "תאורת חזיתות",
-   "counts": {
-    "מ": 6,
-    "ש": 0,
-    "כ": 0,
-    "ת": 0,
-    "ר": 0,
-    "נ": 0
-   },
-   "why": "אין תוכנית חזיתות לתאורה – ממתין (ח6)"
-  }
- ],
+ "notPlaced": [],
  "summary": {
   "excel": {
-   "מ": 69,
-   "ש": 76,
-   "כ": 24,
-   "ת": 1,
+   "מ": 91,
+   "ש": 80,
+   "כ": 25,
+   "ת": 3,
    "ר": 8,
    "נ": 10
   },
   "placed": {
-   "מ": 69,
-   "ש": 76,
-   "כ": 24,
-   "ת": 1,
+   "מ": 110,
+   "ש": 82,
+   "כ": 31,
+   "ת": 3,
    "ר": 8,
-   "נ": 10
+   "נ": 13
   },
-  "points": 220,
-  "switchStations": 36,
+  "points": 281,
+  "switchStations": 38,
   "coves_m": 56.646,
   "checksFailed": 0
  },

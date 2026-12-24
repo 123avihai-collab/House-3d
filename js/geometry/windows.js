@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { curtain, buildMech } from './shutterMech.js';
+import { curtain, buildMech, ventShare } from './shutterMech.js';
+import { buildShutterLight } from './shutterLight.js';
 import { sectionCard } from '../ui/shutterCard.js';
 
 // Windows, stone sills (coping), door frames and roller shutters – data/architecture/windows.json (tools/derive_windows.py) and
@@ -40,7 +41,7 @@ export function buildWindows(ctx) {
   mats.view = Object.fromEntries(Object.entries(mats).map(([n, m]) => [n, Object.assign(m.clone(), { emissive: m.color.clone(), emissiveIntensity: /^motor/.test(n) ? D.view.partGlow : D.view.glow })]));
   const motors = (data.electricalShutters?.circuits || []).flatMap(c => c.motors.map(m => ({ ...m, circuit: c, junction: data.electricalShutters.junction.insetFromInnerFace_m })));
   const KIND = { window: 'חלון', sliding: 'חלון הזזה', vitrine: 'ויטרינה', door: 'דלת' };
-  const shutters = [], hooks = {};
+  const shutters = [], movers = [], hooks = {};
   const add = (g, it, layer, stage, id, meta) => {
     const r = registry.add(g, { floor: it.floor, system: 'finishes', stage, layer, step: 'blockWalls' }, { id: id + (it.variant?.show === 'changed' ? '~' + it.variant.change : ''), ...(it.variant ? { variant: it.variant } : {}), source: `${it.source} · ${C.permitSource}`, ...meta }); scene.add(g); return r;
   };
@@ -62,16 +63,34 @@ export function buildWindows(ctx) {
       add(g, it, 'windowCopings', 'walls', `CP-${it.id}`, { name: `אדן (קופינג) ${it.id}`, status: 'source', rows: [['עובי', cm(c.z[1] - c.z[0])], ['אורך בחוץ', cm(it.width_m + 2 * c.side_m)], ['עומק', cm(c.v[1] - c.v[0])], ['בליטה מפני הבלוק', cm(c.v[1] - c.faceV)], ['ראש האדן', abs(c.z[1])]], note: `${C.coping.source}. ${C.coping.openPoints} ${C.coping.material.source}.` });
     }
     const p = C.frame.profile_m, lp = C.frame.leafProfile_m, fv = it.frameV, gf = new THREE.Group();
-    ring(gf, f, [-h, h], z, fv, p, frameM);
+    const op = it.open, T = op?.track, Q = D.track;
+    ring(gf, f, [-h, h], z, fv, p, frameM, !!T);
     add(gf, it, 'windowFrames', 'walls', `WF-${it.id}`, { name: `מסגרת ${name}`, status: it.status, rows: [['פתח בבלוק / בבטון (רוחב)', cm(it.width_m)], ['מסגרת (רוחב × גובה)', `${cm(it.width_m)} × ${cm(z[1] - z[0])}`], ['אדן / משקוף עליון', `${abs(it.sillRel)} / ${abs(it.headRel)}`], ['בקיר', it.wall ?? '—'], ...(it.fixed ? [['סוג', 'חלון קבוע']] : [])], note: [C.frame.source + '.', it.blockedSill?.note].filter(Boolean).join(' ') });
     // leaves: side by side on their own tracks (sliding), one pane when fixed
-    const gl = new THREE.Group(), a = -h + p, w = 2 * h - 2 * p, n = it.fixed ? 1 : it.leaves, zi = [z[0] + p, z[1] - p], lw = (w + (n - 1) * lp) / n, band = (fv[1] - fv[0]) / n;
+    const all = new THREE.Group(), a = -h + p, w = 2 * h - 2 * p, n = it.fixed ? 1 : it.leaves, zi = [T ? z[0] - Q.sink_m : z[0] + p, z[1] - p], lw = (w + (n - 1) * lp) / n, band = (fv[1] - fv[0]) / n;
+    // the track of a vitrine, sunk in the floor build-up: its top is level with the tiles, one groove for every leaf, a bed down to the concrete
+    if (T) {
+      const g = new THREE.Group(), l = Q.lip_m; g.add(localBox(f, [-h, h], fv, [T.z[0], T.z[1] - Q.groove_m], frameM));
+      for (let i = 0; i <= n; i++) { const c = Math.min(fv[1] - l, Math.max(fv[0], fv[0] + i * band - l / 2)); g.add(localBox(f, [-h, h], [c, c + l], [T.z[1] - Q.groove_m, T.z[1]], frameM)); }
+      g.add(localBox(f, [-h, h], fv, T.bed, M('leanConcrete')));
+      add(g, it, 'windowTracks', 'walls', `WT-${it.id}`, { name: `מסילה שקועה ברצפה ${it.id}`, status: 'provisional', rows: [['ראש המסילה', `${abs(T.z[1])}, בגובה הריצוף בפנים`], ['עומק × רוחב', `${cm(T.z[1] - T.z[0])} × ${cm(fv[1] - fv[0])}`], ['מקום עד הבטון', cm(T.z[1] - T.bed[0])], ['מרווח לריצוף בחוץ', cm(T.tileGap_m)], ['מסילות', String(n)]],
+        note: `קודם המסילה, ואחריה הריצוף עד אליה משני הצדדים. האריחים לא עוברים מתחתיה. ${C.opening.slide.trackSource}. חסר: ניקוז מים מהמסילה החוצה.` });
+    }
+    const moving = [];
     for (let i = 0; i < n; i++) {
+      const gl = new THREE.Group(); all.add(gl); gl.userData.keep = true;
       const u0 = a + i * (lw - lp), d = Math.min(C.frame.leafDepth_m, band), vc = n > 1 ? fv[0] + (i + 0.5) * band : (fv[0] + fv[1]) / 2, k = it.fixed ? 0 : lp;
       if (!it.fixed) ring(gl, f, [u0, u0 + lw], zi, [vc - d / 2, vc + d / 2], lp, frameM);
-      const gm = localBox(f, [u0 + k, u0 + lw - k], [vc - C.frame.glass_m / 2, vc + C.frame.glass_m / 2], [zi[0] + k, zi[1] - k], glassM); gm.castShadow = false; gl.add(gm);
+      const gm = localBox(f, [u0 + k, u0 + lw - k], [vc - C.frame.glass_m / 2, vc + C.frame.glass_m / 2], [zi[0] + k, zi[1] - k], glassM); gm.castShadow = false; gl.add(gm); if (op) for (const m of gl.children) m.userData.keep = true;   // the leaf moves as one: not merged (js/core/compact.js)
+      if (op?.type === 'slide') { const s = (op.side > 0 ? n - 1 - i : -i) * (lw - lp); if (s) moving.push({ g: gl, shift: f.U.clone().multiplyScalar(s) }); }
+      if (op?.type === 'hinge') { const at = f.at(op.side * (h - p), fv[0], 0); for (const m of gl.children) m.position.sub(at); gl.position.copy(at); const d = f.U.clone().multiplyScalar(-op.side); moving.push({ g: gl, turn: Math.sign(d.cross(f.V.clone().negate()).y) * THREE.MathUtils.degToRad(op.deg) }); }
     }
-    add(gl, it, 'windowLeaves', 'finishes', `WL-${it.id}`, { name: it.fixed ? `זכוכית ${name} (קבוע)` : `כנפיים וזכוכית ${name}`, status: it.status, rows: [['כנפיים', it.fixed ? 'אין, חלון קבוע' : String(n)]], note: C.frame.source });
+    const leafItem = add(all, it, 'windowLeaves', 'finishes', `WL-${it.id}`, { name: it.fixed ? `זכוכית ${name} (קבוע)` : `כנפיים וזכוכית ${name}`, status: it.status, rows: [['כנפיים', it.fixed ? 'אין, חלון קבוע' : String(n)], ...(op ? [['פתיחה', op.type === 'slide' ? 'נגררת על מסילה' : 'על ציר, לצד, פנימה'], ...(op.clear_m ? [['מעבר פתוח', cm(op.clear_m)]] : []), ['צד הפתיחה', 'לא מופיע בתוכניות, הנחה']] : [])], note: `${op ? 'לחיצה פותחת וסוגרת. ' : ''}${C.frame.source}` });
+    if (moving.length) {
+      const m = { it, item: leafItem, f, t: 0, target: 0, parts: moving.map(q => ({ ...q, home: q.g.position.clone() })), draw() { const k = this.t * this.t * (3 - 2 * this.t); for (const q of this.parts) if (q.shift) q.g.position.copy(q.home).addScaledVector(q.shift, k); else q.g.rotation.y = q.turn * k; } };
+      m.toggle = () => { m.target = m.target ? 0 : 1; viewer.invalidate(); return m.target; }; m.set = (t) => { m.t = m.target = t; m.draw(); viewer.invalidate(); };
+      movers.push(m); Object.assign(leafItem.meta, { onClick: m.toggle, toggleState: () => m.target, toggleSettled: () => m.t === m.target });
+    }
     if (!it.shutter) continue;
 
     // ---------------- shutter ----------------
@@ -91,7 +110,9 @@ export function buildWindows(ctx) {
       setType(id) { this.k = it.shutter.types.find(x => x.slat === id) || it.shutter; this.time(); this.build(this.opt); viewer.invalidate(); },
       // one motor speed: seconds of a full run from the turns of the axle; the model runs speedUp times faster
       time() { this.real = Math.abs(curtain(it, C, 1, this.k).turns - curtain(it, C, 0, this.k).turns) / S.motorRpm * 60; this.seconds = Math.max(D.minSeconds, this.real / D.speedUp); } };
-    o.toggle = () => { o.target = o.target ? 0 : 1; viewer.invalidate(); return o.target; }; o.set = (t) => { o.t = o.target = t; o.draw(); viewer.invalidate(); };
+    // closed -> rays of light between the slats, a stop -> open -> closed
+    o.vent = () => ventShare(it, C, o.k); o.next = () => (o.target < 1e-6 ? o.vent() : o.target < 1 ? 1 : 0); o.at = (x) => (x <= 0 ? 0 : o.vent() + (1 - o.vent()) * x);
+    o.toggle = () => { o.target = o.next(); viewer.invalidate(); return o.target; }; o.set = (t) => { o.t = o.target = t; o.draw(); viewer.invalidate(); };
     o.time(); o.build(); shutters.push(o);
     const FIT = it.shutter, meta = { name: `תריס גלילה ${it.id}`, status: 'provisional',
       rows: [['שלב', sl.label], ['רוחב × גובה', `${cm(it.width_m)} × ${cm(z[1] - z[0])}`], ['קוטר הגליל כשהתריס פתוח', cm(FIT.roll_d_m)], ['ציר', `${cm(FIT.axle_m)}, מתומן`], ['משקל התריס', `${FIT.kg} ק"ג`], ['מנוע', `${FIT.motor_Nm} ניוטון-מטר`], ['ארגז (גובה × עומק)', `${cm(B.height_m)} × ${cm(B.depth_m)}`], ['מרווח מסביב לגליל', `${cm(FIT.clear_m)} – ${FIT.fits ? 'נכנס' : 'לא נכנס'}`], ['מרווח לפי סוג שלב', FIT.types.map(x => `${x.slat}: ${x.widthOk ? cm(x.clear_m) : 'רחב מדי לשלב'}`).join(' · ')]],
@@ -104,12 +125,14 @@ export function buildWindows(ctx) {
   for (const i of registry.items) if (i.tags.layer === 'shutterBoxes' && hooks[i.meta.id]) hookUp(i, hooks[i.meta.id]);
   viewer.updaters.push((dt) => {
     let active = false;
+    for (const m of movers) { if (m.t === m.target) continue; const d = dt / D.leafSeconds; m.t = m.target > m.t ? Math.min(m.target, m.t + d) : Math.max(m.target, m.t - d); m.draw(); active = true; }
     for (const s of shutters) {
       if (s.t === s.target) continue;
-      const d = dt / s.seconds; s.t = s.target > s.t ? Math.min(1, s.t + d) : Math.max(0, s.t - d); s.draw(); active = true;
+      const d = dt / s.seconds; s.t = s.target > s.t ? Math.min(s.target, s.t + d) : Math.max(s.target, s.t - d); s.draw(); active = true;
     }
     return active;
   });
-  const api = { shutters, view: null, setAll: (t) => { for (const s of shutters) s.target = t; viewer.invalidate(); } };
+  const api = { shutters, movers, view: null, setAll: (t) => { for (const s of shutters) s.target = t; viewer.invalidate(); } };
+  api.light = buildShutterLight(ctx, shutters);
   return api;
 }

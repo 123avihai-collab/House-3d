@@ -570,3 +570,4 @@ details.elmore { border-top: 1px solid var(--line, #d9d4ca); padding: 8px 0; } d
 body.ctl-lit .sh-pow { display: none !important; }
 /* מיזוג: comparison and units */
 .hvac .ctl-row { align-items: flex-start; } .hvac .hv-o { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; white-space: normal; } .hvac small { line-height: 1.45; }
+.ctl-more { display: grid; gap: 6px; padding: 0 4px 6px; } .ctl-stops { display: flex; gap: 5px; } .ctl-stops button { flex: 1; min-width: 0; min-height: 40px; padding: 4px 2px; font-size: 13px; } .ctl-win i.air { background: repeating-linear-gradient(#ffe9a0 0 2px, #6d7982 2px 6px); }

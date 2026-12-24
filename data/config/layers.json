@@ -36,7 +36,7 @@
     { "id": "windows", "label": "חלונות", "rows": [
       {"label": "אדנים (קופינג)", "layers": ["windowCopings"]},
       {"label": "מסגרות (משקופי חלונות)", "layers": ["windowFrames"]},
-      {"label": "כנפיים וזכוכית", "layers": ["windowLeaves"]},
+      {"label": "כנפיים, זכוכית ומסילות", "layers": ["windowLeaves", "windowTracks"]},
       {"label": "תריסים", "layers": ["shutters"]},
       {"label": "ארגזי תריס", "layers": ["shutterBoxes"]},
       {"label": "משקופי דלתות", "layers": ["doorFrames"]} ] },
@@ -553,6 +553,7 @@
    "layers": [
     { "id": "windowCopings", "label": "אדנים (קופינג)", "visible": true },
     { "id": "windowFrames", "label": "מסגרות חלונות", "visible": true },
+    { "id": "windowTracks", "label": "מסילות שקועות ברצפה", "visible": true },
     { "id": "windowLeaves", "label": "כנפיים וזכוכית", "visible": true },
     { "id": "shutters", "label": "תריסי גלילה ומסילות", "visible": true },
     { "id": "doorFrames", "label": "משקופי דלתות", "visible": true }

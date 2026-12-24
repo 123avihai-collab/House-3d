@@ -13,7 +13,9 @@ export class HouseControl {
       const ps = P.points.filter(p => p.zone === z.id), lamps = ps.filter(p => p.layer === 'lighting'), sw = ps.filter(p => p.type === 'ר').map(p => ({ id: p.id, line: lineOf[p.id], windows: this.windowsOf(p.id) }));
       this.rooms.push({ z, name: roomName(z), lamps, lines: [...new Set(lamps.map(p => lineOf[p.id]).filter(Boolean))], double: ps.some(p => p.gangs), switches: ps.filter(p => p.type === 'switch'), shutters: sw });
     }
-    this.hook();
+    this.hook(); this.windows = W; this.leaves = W.movers || [];
+    // seen from inside, a room is as dark as its shutters make it. The camera went away -> the house as it was
+    app.viewer.updaters.push(() => { const v = app.viewer, I = this.inside; if (I && v.camera.position.distanceTo(I.c) > this.K.leave_m && !v.flying) this.inside = null; const k = this.inside ? this.daylight(I.r) : 1; if (Math.abs(k - (v.envScale ?? 1)) < 1e-3) return false; v.envScale = k; v.scene.environmentIntensity = (app.sun.env ?? 1) * k; return true; });
     app.store.on(() => document.body.classList.toggle('ctl-lit', !!app.store.get().elLit));   // the rooms are lit: the notes of the motor feeds make way
     app.store.on(() => { for (const o of this.shutters) if (o.t !== o.target && !this.power(o.power?.circuit.id)) this.halt(o); });   // the breaker went down in the middle of a run
   }
@@ -33,9 +35,11 @@ export class HouseControl {
     O.forEach(o => { o.target = to; }); this.app.viewer.invalidate(); return true;
   }
   // the switch on the wall: moving -> stop, else the other way
-  press(sw) { const O = sw.windows.flatMap(w => w.drives), o = O[0]; return this.run(sw, !o ? 0 : o.t !== o.target ? null : o.t > 0.5 ? 0 : 1); }
+  // closed -> rays of light, a stop -> open -> closed. x: 0 closed, 'v' rays, up to 1 open
+  press(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return this.run(sw, !o ? 0 : o.t !== o.target ? null : o.next()); }
+  stop(sw, x) { const o = sw.windows.flatMap(w => w.drives)[0]; return this.run(sw, !o ? 0 : x === 'v' ? o.vent() : o.at(x)); }
   all(to) { const S = this.rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)), on = S.filter(s => this.power(s.line)); on.forEach(s => this.run(s, to)); if (on.length < S.length) this.app.ui.toast('חלק מהתריסים בלי חשמל: המאז שלהם מורד'); }
-  stateOf(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return !o ? null : { t: o.t, moving: o.t !== o.target }; }
+  stateOf(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return !o ? null : { t: o.t, moving: o.t !== o.target, lift: o.c.lift, air: o.c.air }; }
 
   // ---- lamps: every room has a weak light (w: the LED cove) and a full daylight one (d: the recessed lamps), one line split at a double switch (E33)
   lit() { const s = this.app.store.get(); return !s.elLive?.on ? {} : s.elLit || Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, 'wd'])); }
@@ -47,7 +51,7 @@ export class HouseControl {
   // the switch at the door goes round: weak, full, off. A single switch and the one beside the bed: the full light on / off
   pressLight(r, double) { return double ? this.set(r, { '': 'w', w: 'd' }[this.lit()[r.z.id] || ''] || '') : this.flip(r, 'd'); }
   lights(mode) { this.setLit(mode ? Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, mode])) : {}); }
-  done() { this.show(['unit', 'ground', 'first', 'roof'], null, { elLit: null, elLive: { ...this.live.state(), on: false } }); }
+  done() { this.inside = null; this.show(['unit', 'ground', 'first', 'roof'], null, { elLit: null, elLive: { ...this.live.state(), on: false } }); }
 
   // ---- where to look
   show(on, cut, more = {}) {
@@ -58,19 +62,45 @@ export class HouseControl {
   // the distance from which a size fills the free part of the screen
   far(size) { const f = this.app.ui.freeArea(); return size / 2 / Math.tan(this.app.viewer.camera.fov * Math.PI / 360) / Math.min(f.w, f.h) * f.H; }
   lookRoom(r) {
+    this.inside = null;
     const { app, K } = this, order = ['unit', 'ground', 'first', 'roof'], fl = r.z.floor, box = new THREE.Box3(), y = r.lamps[0]?.floorRel ?? 0; this.show(order.slice(0, order.indexOf(fl) + 1), fl, { stageIndex: app.registry.stepById('electricalRough') });   // before the gypsum: the lamps are seen from above
     for (const p of r.z.polyITM || r.lamps.map(q => q.ITM)) box.expandByPoint(app.coords.toLocal(p[0], p[1], 0).setY(y));
     const c = box.getCenter(new THREE.Vector3()), size = Math.max(box.getSize(new THREE.Vector3()).length(), K.roomMin_m); app.ui.flyCentred(c, new THREE.Vector3(...K.roomDir).normalize(), this.far(size * K.roomFit)); app.viewer.invalidate();
   }
   lookWindow(id) {
+    this.inside = null;
     const { app, K } = this, it = app.data.windows.items.find(i => i.id === id), f = this.shutters.find(o => o.it.id === id)?.f, z = (it.zRel[0] + it.zRel[1]) / 2; this.show(['unit', 'ground', 'first', 'roof'], null);
     const out = (it.box?.slotV ?? 0) >= (it.wallV[0] + it.wallV[1]) / 2 ? 1 : -1, V = f ? f.V.clone() : new THREE.Vector3(it.vITM[0], 0, -it.vITM[1]), c = app.coords.toLocal(it.originITM[0], it.originITM[1], 0).setY(z), dist = this.far(Math.max(K.windowMin_m, it.width_m * K.windowFit));
     // from the lowest place that sees the window: over the boundary wall when it stands in between
     const dir = K.windowUp.map(u => V.clone().multiplyScalar(out).setY(u).normalize()), solid = app.registry.items.filter(i => i.object.visible && ['walls', 'structure', 'site'].includes(i.tags.system)).map(i => i.object), ray = Object.assign(new THREE.Raycaster(), { camera: app.viewer.camera }), near = K.windowNear_m;
-    const free = (d) => { const from = c.clone().addScaledVector(d, near); ray.set(from, d); ray.far = dist - near; return !ray.intersectObjects(solid, true).length; };
-    const d = dir.find(free); if (d) app.ui.flyCentred(c, d, dist); else app.ui.flyCentred(c, V.clone().multiplyScalar(-out).setY(K.windowUp[0] / 2).normalize(), K.windowIn_m);   // nothing outside sees it: from inside the room
+    const free = (d, n) => { const from = c.clone().addScaledVector(d, near); ray.set(from, d); ray.far = n - near; return !ray.intersectObjects(solid, true).length; };
+    let d = null, n = dist; for (const k of K.windowTry) { n = dist * k; d = dir.find(q => free(q, n)); if (d) break; } if (d) app.ui.flyCentred(c, d, n); else app.ui.flyCentred(c, V.clone().multiplyScalar(-out).setY(K.windowUp[0] / 2).normalize(), K.windowIn_m);   // nothing outside sees it: from inside the room
     app.viewer.invalidate();
   }
+
+  // the share of the daylight that comes into a room now: open windows whole, a shutter by its height, its gaps a little
+  daylight(r) {
+    let a = 0, b = 0; for (const w of r.shutters.flatMap(s => s.windows)) { const it = this.app.data.windows.items.find(i => i.id === w.id), o = w.drives[0], W = it.width_m * (it.zRel[1] - it.zRel[0]); a += W; b += W * (!o ? 1 : o.c.lift + (1 - o.c.lift) * o.c.air * this.K.ventLight); }
+    return a ? this.K.dark + (1 - this.K.dark) * b / a : 1;
+  }
+  // from inside the room towards the window, as far back as the room lets
+  lookInside(id) {
+    const { app, K } = this, it = app.data.windows.items.find(i => i.id === id), r = this.rooms.find(q => q.shutters.some(s => s.windows.some(w => w.id === id))), v = app.viewer, L = this.windows.light;
+    this.show(['unit', 'ground', 'first', 'roof'], null); const c = app.coords.toLocal(it.originITM[0], it.originITM[1], 0).setY((it.zRel[0] + it.zRel[1]) / 2), V = new THREE.Vector3(it.vITM[0], 0, -it.vITM[1]), U = new THREE.Vector3(it.uITM[0], 0, -it.uITM[1]);
+    const ray = Object.assign(new THREE.Raycaster(), { camera: v.camera }), list = L.solids(), most = Math.max(K.inside_m, this.far(it.width_m * K.insideFit)), room = (d) => { ray.set(c.clone().addScaledVector(d, K.windowNear_m), d); ray.far = most; const q = ray.intersectObjects(list, true).find(h => h.object.isMesh); return (q ? q.distance - K.insideWall_m : most) + K.windowNear_m; };
+    const best = [1, -1, 0].map(s => { const d = V.clone().negate().addScaledVector(U, s * K.insideSide).setY(K.insideUp).normalize(); return { d, n: room(d) }; }).sort((a, b) => b.n - a.n)[0];
+    this.inside = { r, c }; app.ui.flyCentred(c, best.d, Math.max(0.8, best.n)); v.invalidate();
+  }
+  // when does the sun come in through this window: today, else the nearest of the four days of the year that has it
+  sunTime(id) {
+    const { app, K } = this, it = app.data.windows.items.find(i => i.id === id), S = app.store.get().sun, y = S.date.slice(0, 4), L = this.windows.light, list = L.solids(), o = this.shutters.find(q => q.it.id === id), V = new THREE.Vector3(it.vITM[0], 0, -it.vITM[1]), z = (it.zRel[0] + it.zRel[1]) / 2, p = (o?.f || null)?.at(0, it.wallV[1] + 0.05, z); if (!p) return null;
+    for (const date of [S.date, `${y}-03-21`, `${y}-06-21`, `${y}-09-21`, `${y}-12-21`]) {
+      const T = []; for (let m = 240; m <= 1200; m += K.sunStep) { const d = app.sun.dirAt(date, m), q = d.dot(V); if (q > K.sunFace && d.y > K.sunLow) T.push({ m, d, q }); }
+      for (const t of T.sort((a, b) => b.q - a.q)) if (L.free(p, t.d, list)) { app.store.set({ sun: { ...S, date, minutes: t.m } }, { label: 'sun' }); return { date, minutes: t.m, today: date === S.date }; }
+    }
+    return null;
+  }
+  openAll(to) { for (const m of this.leaves) m.target = to; this.app.viewer.invalidate(); }
 
   // ---- the switches in the model. A tap on a shutter or its box works like its switch, power included
   hook() {

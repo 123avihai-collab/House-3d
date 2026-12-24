@@ -4,23 +4,27 @@ import * as THREE from 'three';
 // the axle, crown, drive wheel, limit head), end brackets and the motor cable. Everything is placed on the path of curtain().
 // Sizes: data/config/windows.json (shutter) and the type of data/architecture/windows.json. Display constants: display.json windows.
 
-// the curtain at t (0 closed … 1 open) in the section plane: v outward, z up. k = the row of the chosen slat type (tools/derive_windows.py)
+// the share of the travel in which only the gaps between the slats open: the curtain hangs on its hooks and is longer by one gap for every slat,
+// so the bar leaves the sill only after that much curtain is on the roll
+export function ventShare(it, cfg, k = it.shutter) { const S = cfg.shutter, p = S.slats.find(x => x.id === k.slat).pitch_m, H = it.zRel[1] - it.zRel[0], e = (H - S.bottomBar_m) * S.vent.gap_m / (p + S.vent.gap_m); return e / (H + e); }
+
+// the curtain at t (0 closed, ventShare – down with open gaps, 1 open) in the section plane: v outward, z up. k = the row of the chosen slat type (tools/derive_windows.py)
 export function curtain(it, cfg, t, k = it.shutter) {
   const S = cfg.shutter, sl = S.slats.find(x => x.id === k.slat), B = it.box, th = sl.roll_m, r0 = k.axle_m / 2, T = k.length_m;
-  const H = it.zRel[1] - it.zRel[0], zb = it.zRel[0] + t * H, slot = [B.slotV, B.z[0]], ax = [(B.v[0] + B.v[1]) / 2, (B.z[0] + B.z[1]) / 2];
-  const dx = ax[0] - slot[0], dz = ax[1] - slot[1], D = Math.hypot(dx, dz), up = slot[1] - zb;
+  const sv = ventShare(it, cfg, k), air = Math.min(1, t / sv), q0 = air * S.vent.gap_m / sl.pitch_m, lift = Math.max(0, (t - sv) / (1 - sv)), H = it.zRel[1] - it.zRel[0], zb = it.zRel[0] + lift * H, slot = [B.slotV, B.z[0]], ax = [(B.v[0] + B.v[1]) / 2, (B.z[0] + B.z[1]) / 2];
+  const dx = ax[0] - slot[0], dz = ax[1] - slot[1], D = Math.hypot(dx, dz), up = slot[1] - zb, bar = S.bottomBar_m, lu = up > bar ? bar + (up - bar) / (1 + q0) : up;   // lu – the curtain below the slot
   let r = r0, line = 0;
-  for (let i = 0; i < 12; i++) { line = Math.sqrt(Math.max(0, D * D - r * r)); r = Math.sqrt(r0 * r0 + th * Math.max(0, T - up - line) / Math.PI); }
+  for (let i = 0; i < 12; i++) { line = Math.sqrt(Math.max(0, D * D - r * r)); r = Math.sqrt(r0 * r0 + th * Math.max(0, T - lu - line) / Math.PI); }
   // tangent point on the outer side of the roll, then over the top towards the inside
   const dir = Math.atan2(dz, dx) - Math.asin(Math.min(1, r / D)), dv = Math.cos(dir), dw = Math.sin(dir);
   const P = [slot[0] + dv * line, slot[1] + dw * line], a0 = Math.atan2(P[1] - ax[1], P[0] - ax[0]);
   const at = (l) => {     // l = length from the bottom edge -> [v, z, direction]
-    if (l <= up) return [slot[0], zb + l, Math.PI / 2];
-    if (l <= up + line) return [slot[0] + dv * (l - up), slot[1] + dw * (l - up), dir];
-    const q = Math.sqrt(Math.max(r0 * r0, r * r - th * (l - up - line) / Math.PI)), a = a0 + 2 * Math.PI / th * (r - q);
+    if (l <= lu) return [slot[0], zb + (l > bar ? bar + (l - bar) * (1 + q0) : l), Math.PI / 2];
+    if (l <= lu + line) return [slot[0] + dv * (l - lu), slot[1] + dw * (l - lu), dir];
+    const q = Math.sqrt(Math.max(r0 * r0, r * r - th * (l - lu - line) / Math.PI)), a = a0 + 2 * Math.PI / th * (r - q);
     return [ax[0] + Math.cos(a) * q, ax[1] + Math.sin(a) * q, a + Math.PI / 2];
   };
-  return { at, T, r, ax, r0, th, pitch: sl.pitch_m, bar: S.bottomBar_m, strap: S.strap_m, angle: a0 + 2 * Math.PI / th * (r - r0), up, turns: (r - r0) / th, env: r > r0 ? 2 * r + th / 2 : 2 * r0 };
+  return { at, T, r, ax, r0, th, pitch: sl.pitch_m, bar, air, lift, zb, gap: air * S.vent.gap_m, vent: sv, strap: S.strap_m, angle: a0 + 2 * Math.PI / th * (r - r0), up, turns: (r - r0) / th, env: r > r0 ? 2 * r + th / 2 : 2 * r0 };
 }
 
 // a unit-length slat: hollow-looking curved profile, extruded along x; y up the curtain, z to the street side

@@ -58,6 +58,11 @@ export class SunController {
     this.viewer = viewer; this.coords = coords; this.tz = tz; this.display = display;
     this.center = new THREE.Vector3();
   }
+  // the direction towards the sun in the scene, for any date and time
+  dirAt(dateStr, minutes) {
+    const [Y, Mo, D] = dateStr.split('-').map(Number), pos = solarPosition(zonedToUtc(Y, Mo, D, minutes, this.tz), this.coords.lat, this.coords.lon);
+    const az = (pos.azimuth + this.coords.trueNorthGridAz) * Math.PI / 180, el = pos.elevation * Math.PI / 180; return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+  }
   // date: 'YYYY-MM-DD', minutes since local midnight
   update(dateStr, minutes) {
     const [Y, Mo, D] = dateStr.split('-').map(Number);
@@ -73,7 +78,7 @@ export class SunController {
     const up = Math.max(0, Math.sin(el));
     sun.intensity = this.display.sun.intensity * Math.min(1, up * 3);
     sun.color.setHSL(0.1, 0.6 * (1 - Math.min(1, up * 2.2)), 0.5 + 0.5 * Math.min(1, up * 2.2));
-    this.viewer.scene.environmentIntensity = this.display.sun.ambientEnvIntensity * (0.25 + 0.75 * Math.min(1, up * 4));
+    this.env = this.display.sun.ambientEnvIntensity * (0.25 + 0.75 * Math.min(1, up * 4)); this.viewer.scene.environmentIntensity = this.env * (this.viewer.envScale ?? 1);   // envScale: a room whose shutters are down (js/tools/control.js)
     this.viewer.invalidate();
     this.last = { ...pos, utc };
     return this.last;

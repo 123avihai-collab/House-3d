@@ -37,6 +37,14 @@ OUTSIDE = lambda r: r.get('outdoor') or r['roomType'] == 'balcony'
 by_floor = {}
 for r in rooms: by_floor.setdefault(r['floor'], []).append(r)
 
+# a vitrine on a track sunk in the floor (data/architecture/windows.json open.track): the tiles stop at the track, with a small gap on its outer side
+TRACK = {}
+for w in json.load(open(os.path.join(ROOT, 'data/architecture/windows.json'), encoding='utf-8'))['items']:
+    t = (w.get('open') or {}).get('track')
+    if t:
+        o, u, v, h = w['originITM'], w['uITM'], w['vITM'], w['width_m'] / 2 + 0.5; a, b = w['frameV'][0] - 0.05, w['frameV'][1] + t['tileGap_m']
+        TRACK[w['id']] = Polygon([(o[0] + x * u[0] + y * v[0], o[1] + x * u[1] + y * v[1]) for x, y in ((-h, a), (h, a), (h, b), (-h, b))])
+
 out = []
 for rv in P['reveals']:
     if rv.get('openingKind') not in ('door', 'sliding', 'vitrine'): continue
@@ -58,6 +66,7 @@ for rv in P['reveals']:
     parts = [g for g in getattr(gap, 'geoms', [gap]) if g.area >= MIN_AREA and g.geom_type == 'Polygon']
     if not parts: continue
     strip = unary_union(parts)
+    if rv['opening'] in TRACK: strip = strip.difference(TRACK[rv['opening']])
     near = [r for r in rs if polys[r['room']].distance(strip) <= TOUCH]
     if not near: continue
     # owner: the corridor (a shared floor zone – tilingZones.names in data/finishes/config.json) if it touches the strip, else the largest

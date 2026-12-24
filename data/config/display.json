@@ -282,6 +282,8 @@
  },
  "windows": {
   "_doc": "js/geometry/windows.js: חלונות ותריסים – קבועי תצוגה בלבד. coverOpacity – הדופן הפנימית של ארגז התריס שקופה כדי לראות את המנגנון; slatFill – המרווח שרואים בין השלבים; speedUp – פי כמה מהר מהמנוע האמיתי; card – חתך הארגז בכרטיס המידע",
+  "leafSeconds": 1.4, "track": { "groove_m": 0.012, "lip_m": 0.004, "sink_m": 0.008 },
+  "light": { "_doc": "קרני אור בין השלבים (js/geometry/shutterLight.js): כיוון ומיקום לפי השמש, עוצמה ורוחב הפס להמחשה", "reach_m": 9, "row_m": 0.45, "col_m": 0.8, "shaft": 0.016, "patch": 1.1, "minStripe_m": 0.012, "lift_m": 0.006, "waitMs": 180 },
   "coverOpacity": 0.22, "slatPlay_m": 0.003, "slatFill": 0.94, "bracket_m": 0.006, "motorHead": 1.18, "pin": 0.35, "round": 24, "speedUp": 5, "minSeconds": 2, "axleOpacity": 0.3, "cableR_m": 0.004, "cableSlack_m": 0.03,
   "profile": { "_doc": "צורת השלב להמחשה, ביחס לפסיעה ולעובי: [מיקום לאורך הפסיעה, עובי יחסי]", "bow": 0.32, "body": 0.32, "stations": [[0.02, 0.55], [0.08, 1], [0.25, 1], [0.42, 1], [0.6, 1], [0.78, 1], [0.9, 1], [0.95, 0.35], [1.05, 0.35]] },
   "tips": { "slat": "שלב של התריס", "bar": "שלב תחתון", "strap": "רצועת פלדה: מחברת את התריס לציר", "axle": "ציר: צינור פלדה מתומן שהתריס מתגלגל עליו", "head": "ראש המנוע: קבוע לתושבת, כאן נכנס הכבל ומכוונים עצירות", "motor": "מנוע צינורי, יושב בתוך הציר", "crown": "טבעת: מודדת את הסיבובים ועוצרת בקצוות", "drive": "גלגל הנעה: מסובב את הציר", "pin": "פין בקצה השני של הציר", "bracket": "תושבת", "cable": "כבל המנוע" },
@@ -521,7 +523,7 @@
   "profileWidth_px": 2.4,
   "labelLift_m": 0.45
  },
- "control": { "_doc": "שליטה בבית (js/tools/control.js): מאיפה מסתכלים, תצוגה בלבד", "roomDir": [0.35, 1, 0.55], "roomFit": 1.25, "roomMin_m": 4, "windowUp": [0.35, 0.8, 1.4], "windowIn_m": 2.9, "windowNear_m": 0.6, "windowFit": 1.35, "windowMin_m": 4.5 },
+ "control": { "_doc": "שליטה בבית (js/tools/control.js): מאיפה מסתכלים, תצוגה בלבד", "roomDir": [0.35, 1, 0.55], "roomFit": 1.25, "roomMin_m": 4, "windowUp": [0.12, 0.35, 0.8, 1.4], "insideFit": 1.2, "windowIn_m": 2.9, "windowNear_m": 0.6, "windowTry": [1, 0.75, 0.55], "windowFit": 1.35, "windowMin_m": 4.5, "inside_m": 4.2, "insideWall_m": 0.45, "insideSide": 0.45, "insideUp": 0.12, "leave_m": 9, "dark": 0.12, "ventLight": 0.16, "sunStep": 10, "sunFace": 0.22, "sunLow": 0.1 },
   "hatches": {
   "steelColor": "#c9cdd1",
   "steelMetalness": 0.85,

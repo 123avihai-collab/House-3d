@@ -128,7 +128,7 @@ export class Viewer {
     this.gtao.normalMaterial.side = THREE.DoubleSide;
     // the section-fill stencil helpers draw nothing themselves: kept out of the AO normal / depth pass
     { const g = this.gtao, ov = g._overrideVisibility.bind(g);
-      g._overrideVisibility = () => { ov(); this.scene.traverse(o => { if (o.userData.sectionCap && o.visible) { o.visible = false; g._visibilityCache.push(o); } }); }; }
+      g._overrideVisibility = () => { ov(); this.scene.traverse(o => { if ((o.userData.sectionCap || o.userData.noAO) && o.visible) { o.visible = false; g._visibilityCache.push(o); } }); }; }
     this.gtao.enabled = ao.enabled && !mobile;
     this.composer.addPass(this.gtao);
     this.composer.addPass(new OutputPass());

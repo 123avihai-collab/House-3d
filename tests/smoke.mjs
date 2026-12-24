@@ -377,10 +377,26 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       return document.querySelector('#info .shcard canvas') ? 'ok' : 'no section card';
     });
     if (info.shutters === 'ok') {
-      await page.waitForFunction(() => { const s = window.__app.modules.windows.shutters.find(x => x.it.id === 'G16'); return s.target === 1 && s.t > 0.05; }, null, { timeout: 90000 }).catch(() => { info.shutters = 'the switch on the wall did not start it'; });   // moving is enough – the software renderer is slow, the end positions were checked above
+      await page.waitForFunction(() => { const s = window.__app.modules.windows.shutters.find(x => x.it.id === 'G16'); return s.target > 0 && s.t > 0.02; }, null, { timeout: 90000 }).catch(() => { info.shutters = 'the switch on the wall did not start it'; });   // moving is enough – the software renderer is slow, the end positions were checked above
       await page.evaluate(() => { window.__app.modules.windows.shutters.forEach(s => s.set(0)); document.getElementById('info').classList.add('hidden'); });
     }
     if (info.shutters !== 'ok') errors.push('roller shutters: ' + info.shutters);
+    // windows: every leaf that is not fixed moves as a whole and comes back, the sunk tracks are level with the floor and no tile runs over them;
+    // shutters: first only the gaps open while the bar stays on the sill, and the rays exist only while the gaps do
+    info.windows = await page.evaluate(() => {
+      const a = window.__app, W = a.modules.windows, items = a.data.windows.items, want = items.filter(i => i.kind !== 'door' && !i.fixed); if (W.movers.length !== want.length) return `${W.movers.length} / ${want.length}`;
+      for (const m of W.movers) {
+        const at = () => m.parts.map(p => { p.g.updateMatrixWorld(true); return p.g.children.map(c => c.getWorldPosition(p.home.clone())); }), was = at(); if (m.parts.some(p => p.g.children.length !== 5)) return `${m.it.id}: the frame and the glass are apart`;
+        m.set(1); const now = at(); if (now.some((g, i) => g.every((q, j) => q.distanceTo(was[i][j]) < 0.05))) return `${m.it.id}: does not open`; m.set(0); if (at().some((g, i) => g.some((q, j) => q.distanceTo(was[i][j]) > 1e-4))) return `${m.it.id}: does not close`;
+      }
+      const inside = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+      const T = items.filter(i => i.open?.track); if (T.length !== 4) return `tracks: ${T.length}`;
+      for (const i of T) { const v = (i.frameV[0] + i.frameV[1]) / 2, p = [0, 1].map(k => i.originITM[k] + v * i.vITM[k]); if (i.open.track.z[1] !== i.zRel[0] || i.open.track.bed[0] >= i.open.track.z[0]) return `${i.id}: track level`; if (a.data.tilingDoorStrips.strips.some(s => s.floor === i.floor && inside(p, s.ringITM))) return `${i.id}: tiles over the track`; }
+      for (const s of W.shutters) { s.set(s.vent()); if (Math.abs(s.c.zb - s.it.zRel[0]) > 1e-6 || s.c.gap <= 0) return `${s.it.id}: gaps`; s.set(0); if (s.c.gap !== 0) return `${s.it.id}: gaps in a closed shutter`; }
+      const o = W.shutters.find(s => s.it.id === 'F04'), C = a.tools.control, st = a.store.get(); if (!C.sunTime('F04')) return 'no sun at F04'; o.set(o.vent()); W.light.make(); const n = W.light.count; C.lookInside('F04'); const d = C.daylight(C.inside.r); o.set(1); const e = C.daylight(C.inside.r); W.light.make(); const n1 = W.light.count; o.set(0); C.done(); a.store.set(st, { record: false });
+      return !n ? 'no rays' : n1 ? 'rays with an open shutter' : !(d < e) ? `daylight ${d} ${e}` : 'ok';
+    });
+    if (info.windows !== 'ok') errors.push('windows: ' + info.windows);
     // control: a breaker that is down stops shutters and lamps, a switch lights only its room, weak / full, both sides of every bed, and back to the house as it was
     info.control = await page.evaluate(() => {
       const a = window.__app, C = a.tools.control, P = a.data.electricalPoints.points, keep = a.store.get(), of = (id) => C.rooms.find(r => r.z.id === id), item = (id) => a.registry.items.find(i => i.meta.kind === 'elPoint' && i.meta.id === id); if (!C?.rooms) return 'missing';
@@ -400,7 +416,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       if (I.length !== V.items.length) return `${I.length} of ${V.items.length} parts`;
       for (const u of V.units) for (const id of [u.id, 'H-' + u.id, 'G-' + u.id, 'C-' + u.id]) if (!I.some(i => i.meta.id === id)) return `no ${id}`;
       const p = a.ui.panel_hvac(); if (p.querySelectorAll('.lit').length !== 1) return 'no single recommendation';
-      return a.store.get().layers.droppedCeiling ? 'the gypsum hides the work' : 'ok';
+      return a.defaults.layers.droppedCeiling ? 'the gypsum hides the work' : 'ok';
     });
     if (info.hvac !== 'ok') errors.push('hvac: ' + info.hvac);
     // house map: a plan per floor, a click on the ground slab starts walk mode there; a click while walking opens the inspect card

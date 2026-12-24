@@ -35,7 +35,7 @@ for k, v in P['heights'].items():
 w('\n## 3. תקרה וצנרת\n')
 w(f"- הנמכת גבס בקומת הקרקע: ‎+{P['dropRel']:.2f} ({P['dropStatus']}) – נקודות התקרה וצנרת התקרה בתוך ההנמכה. בממ\"ד, בקומה א', ביחידת הדיור ומעל החלל הכפול – צנרת ביציקת התקרה.")
 w(f"- קרניז LED היקפי: {s['coves_m']:.1f} מ' – " + ', '.join(f"{z['name']} {z['cove']['length_m']:.1f} מ'" for z in P['zones'] if z['cove']))
-w('- צנרת (סכמטי, במקביל לצירי הבית): ' + ', '.join(f'{k} {v:.0f} מ\'' for k, v in s['conduit_m'].items()) + f" · סה\"כ {s['conduitTotal_m']:.0f} מ'")
+w('- צנרת, חציבות ומעגלים: docs/verification/electrical-circuits.md')
 ceil = Counter((p['floor'], p.get('ceiling', '').split(' ‎')[0]) for p in P['points'] if p['mount'] == 'ceiling')
 w('- נקודות תקרה לפי סוג תקרה: ' + ', '.join(f'{fl} – {c}: {n}' for (fl, c), n in sorted(ceil.items())))
 w('\n## 4. בדיקות\n')

@@ -22,6 +22,11 @@
    "id": "E21",
    "date": "2026-12-07",
    "text": "מיקום הנקודות: לפי ריהוט האדריכל (בלוקי I-FURN / Q-SPCQ / P-SANR-FIXT בקובץ האינסטלציה)"
+  },
+  {
+   "id": "E23",
+   "date": "2026-11-13",
+   "text": "אין לוח משנה בקומה א'. כל מעגל של קומה א' יוצא מהלוח הראשי בקו משלו (הוחזר 24.12.2026: תת-הלוח DB-1 מההצעה של 07.12.2026 ירד)"
   }
  ],
  "heights": {
@@ -57,15 +62,12 @@
   "showerClear_m": 0.6,
   "coveOffset_m": 0.1,
   "coveRecess_m": 0.1,
-  "lowRouteMax_m": 1.2,
-  "floorConduitBelowFinish_m": 0.06,
   "plenumConduitAboveDrop_m": 0.12,
   "slabConduitAboveSoffit_m": 0.06,
   "roofConduitBelowTop_m": 0.06,
   "conduitD_mm": 20,
-  "trunkD_mm": 25,
   "plateSize_m": 0.085,
-  "note": "צנרת: נקודות נמוכות (שקעים, תקשורת, מכשירים) – ירידה בקיר ומילוי הרצפה; נקודות גבוהות ותאורה – עלייה בקיר ותקרה (בתוך ההנמכה או ביציקה)"
+  "note": "הצנרת עצמה: tools/electrical/propose_circuits.py"
  },
  "frame": {
   "origin": [
@@ -84,34 +86,6 @@
  },
  "dropRel": 3.1,
  "dropStatus": "provisional",
- "panels": [
-  {
-   "id": "DB-1",
-   "name": "תת-לוח קומה א'",
-   "floor": "first",
-   "faceITM": [
-    179596.973,
-    576238.979
-   ],
-   "alongITM": [
-    0.374,
-    0.927
-   ],
-   "normalITM": [
-    0.927,
-    -0.374
-   ],
-   "width_m": 0.45,
-   "height_m": 0.6,
-   "depth_m": 0.12,
-   "bottomAbs": 285.65,
-   "topAbs": 286.25,
-   "modules": 36,
-   "status": "provisional",
-   "note": "מיקום זמני – קיר הגלריה (פני חדרי השינה), בין המדרגות לדלתות F07/F08. האקסל: תת-לוח לקומה א' (סעיף ג 2); אין החלטה על מיקום",
-   "source": "הנחת תכנון 07.12.2026"
-  }
- ],
  "zones": [
   {
    "id": "G-LIV",
@@ -406,7 +380,7 @@
    "cove": {
     "zone": "G-COR",
     "floor": "ground",
-    "length_m": 14.941,
+    "length_m": 14.741,
     "offset_m": 0.1,
     "recess_m": 0.1,
     "Hrel": 3.1,
@@ -514,18 +488,14 @@
        576240.478
       ],
       [
-       179595.549,
-       576240.365
-      ],
-      [
-       179595.561,
-       576240.36
+       179595.468,
+       576240.398
       ]
      ],
      [
       [
-       179595.188,
-       576239.435
+       179595.095,
+       576239.473
       ],
       [
        179594.945,
@@ -704,16 +674,12 @@
      576240.533
     ],
     [
-     179595.586,
-     576240.458
+     179595.506,
+     576240.49
     ],
     [
-     179595.599,
-     576240.453
-    ],
-    [
-     179595.15,
-     576239.342
+     179595.058,
+     576239.38
     ],
     [
      179595.045,
@@ -1834,7 +1800,7 @@
    "excelRow": 14,
    "name": "חדר 1 (צפון)",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 2,
     "ש": 5,
@@ -1950,7 +1916,7 @@
    "excelRow": 15,
    "name": "חדר 2 (דרום)",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 2,
     "ש": 5,
@@ -2066,7 +2032,7 @@
    "excelRow": 16,
    "name": "חדר רחצה (חדר 1)",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 3,
     "ש": 1,
@@ -2122,7 +2088,7 @@
    "excelRow": 17,
    "name": "חדר רחצה (חדר 2)",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 3,
     "ש": 1,
@@ -2198,7 +2164,7 @@
    "excelRow": 18,
    "name": "גלריה",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 3,
     "ש": 2,
@@ -2254,7 +2220,7 @@
    "excelRow": 19,
    "name": "מרפסת צפונית",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 2,
     "ש": 1,
@@ -2326,7 +2292,7 @@
    "excelRow": 20,
    "name": "מרפסת דרומית",
    "floor": "first",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 2,
     "ש": 1,
@@ -2878,7 +2844,7 @@
    "excelRow": 25,
    "name": "גג",
    "floor": "roof",
-   "panel": "DB-1",
+   "panel": "MDB",
    "counts": {
     "מ": 1,
     "ש": 1,
@@ -2933,8 +2899,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "tv",
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-02",
@@ -2967,8 +2932,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "tv",
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-03",
@@ -3001,8 +2965,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-04",
@@ -3035,8 +2998,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-05",
@@ -3063,8 +3025,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": null,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-06",
@@ -3094,8 +3055,7 @@
    "ceilingRel": 3.1,
    "inDrop": true,
    "plenum": "בין ההנמכה ‎+3.10 לתחתית התקרה ‎+3.45 – 35 ס\"מ",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-07",
@@ -3130,8 +3090,7 @@
    "heightKey": "shutterSwitch",
    "window": "G16",
    "windowHeadRel": 3.35,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-08",
@@ -3166,8 +3125,7 @@
    "heightKey": "shutterSwitch",
    "window": "G17",
    "windowHeadRel": 2.75,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-09",
@@ -3202,8 +3160,7 @@
    "heightKey": "shutterSwitch",
    "window": "G20",
    "windowHeadRel": 3.65,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-10",
@@ -3236,8 +3193,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-11",
@@ -3270,8 +3226,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-12",
@@ -3304,8 +3259,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-13",
@@ -3338,8 +3292,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-14",
@@ -3372,8 +3325,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-15",
@@ -3406,8 +3358,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-16",
@@ -3440,8 +3391,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-17",
@@ -3452,12 +3402,12 @@
    "role": "switch",
    "label": "מפסקי תאורה",
    "ITM": [
-    179598.595,
-    576237.591
+    179600.822,
+    576236.163
    ],
    "loc": [
-    7.0,
-    5.62
+    9.6,
+    5.13
    ],
    "mount": "wall",
    "normalITM": [
@@ -3474,8 +3424,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-18",
@@ -3506,8 +3455,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-19",
@@ -3538,8 +3486,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-20",
@@ -3570,8 +3517,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-21",
@@ -3602,8 +3548,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-22",
@@ -3634,8 +3579,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-23",
@@ -3666,8 +3610,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-24",
@@ -3698,8 +3641,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-25",
@@ -3730,8 +3672,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-26",
@@ -3762,8 +3703,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-LIV-27",
@@ -3794,8 +3734,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-01",
@@ -3828,8 +3767,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "fridge",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-02",
@@ -3862,8 +3800,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "oven",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-03",
@@ -3896,8 +3833,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "microwave",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-04",
@@ -3931,8 +3867,7 @@
    "status": "proposal",
    "heightKey": "dishwasher",
    "note": "בתוך האי – הזנה מהרצפה",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-05",
@@ -3965,8 +3900,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "counterSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-06",
@@ -3999,8 +3933,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "counterSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-07",
@@ -4033,8 +3966,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "counterSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-08",
@@ -4067,8 +3999,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "counterSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-09",
@@ -4102,8 +4033,7 @@
    "status": "proposal",
    "heightKey": "islandSocket",
    "note": "בתוך האי – הזנה מהרצפה",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-10",
@@ -4137,8 +4067,7 @@
    "status": "proposal",
    "heightKey": "islandSocket",
    "note": "בתוך האי – הזנה מהרצפה",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-11",
@@ -4171,8 +4100,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-12",
@@ -4205,8 +4133,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-13",
@@ -4239,8 +4166,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-14",
@@ -4271,8 +4197,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-15",
@@ -4303,8 +4228,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-16",
@@ -4335,8 +4259,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-17",
@@ -4367,8 +4290,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-ENT-01",
@@ -4401,8 +4323,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-ENT-02",
@@ -4436,8 +4357,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G01",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-ENT-03",
@@ -4468,8 +4388,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS2",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-ENT-04",
@@ -4500,8 +4419,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS2",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-COR-01",
@@ -4512,12 +4430,45 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179596.311,
-    576242.789
+    179593.417,
+    576241.333
    ],
    "loc": [
-    2.936,
-    9.585
+    0.798,
+    7.152
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.375,
+    -0.927
+   ],
+   "normalLoc": [
+    -0.00015957655792898427,
+    -0.999999987267661
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 0.3,
+   "H": 280.8,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "socket",
+   "panel": "MDB"
+  },
+  {
+   "id": "G-COR-02",
+   "zone": "G-COR",
+   "floor": "ground",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע",
+   "ITM": [
+    179595.702,
+    576241.278
+   ],
+   "loc": [
+    2.937,
+    7.956
    ],
    "mount": "wall",
    "normalITM": [
@@ -4534,42 +4485,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
-  },
-  {
-   "id": "G-COR-02",
-   "zone": "G-COR",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179596.947,
-    576243.83
-   ],
-   "loc": [
-    3.136,
-    10.788
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.927,
-    -0.374
-   ],
-   "normalLoc": [
-    0.9999999964400149,
-    -8.437991603340474e-05
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-COR-03",
@@ -4580,21 +4496,21 @@
    "role": "switch",
    "label": "מפסקי תאורה",
    "ITM": [
-    179595.167,
-    576239.384
+    179594.733,
+    576239.51
    ],
    "loc": [
-    3.15,
-    6.0
+    2.7,
+    5.954
    ],
    "mount": "wall",
    "normalITM": [
-    -0.927,
-    0.374
+    0.374,
+    0.927
    ],
    "normalLoc": [
-    -1,
-    0
+    -0.00014260889251770044,
+    0.9999999898313517
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 1.1,
@@ -4602,8 +4518,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-COR-04",
@@ -4614,12 +4529,12 @@
    "role": "coveFeed",
    "label": "ספק כוח לקרניז LED ההיקפי",
    "ITM": [
-    179595.188,
-    576239.435
+    179594.77,
+    576239.603
    ],
    "loc": [
-    3.15,
-    6.055
+    2.7,
+    6.054
    ],
    "mount": "ceiling",
    "normalITM": null,
@@ -4634,8 +4549,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-COR-05",
@@ -4666,8 +4580,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-COR-06",
@@ -4678,12 +4591,12 @@
    "role": "ceilingLight",
    "label": "נקודת תאורה בתקרה",
    "ITM": [
-    179594.734,
-    576240.745
+    179594.725,
+    576240.77
    ],
    "loc": [
-    2.239,
-    7.1
+    2.221,
+    7.119
    ],
    "mount": "ceiling",
    "normalITM": null,
@@ -4698,8 +4611,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-COR-07",
@@ -4730,8 +4642,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-01",
@@ -4764,8 +4675,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-02",
@@ -4798,8 +4708,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-03",
@@ -4832,8 +4741,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "MDB",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-04",
@@ -4866,8 +4774,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-05",
@@ -4900,8 +4807,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-06",
@@ -4934,8 +4840,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-07",
@@ -4946,21 +4851,21 @@
    "role": "switch",
    "label": "מחליף – קרקע",
    "ITM": [
-    179595.888,
-    576235.319
+    179597.085,
+    576238.287
    ],
    "loc": [
-    5.341,
-    2.5
+    5.339,
+    5.7
    ],
    "mount": "wall",
    "normalITM": [
     0.927,
-    -0.374
+    -0.375
    ],
    "normalLoc": [
-    0.9999999958843045,
-    -9.072701271939692e-05
+    0.9999994634490994,
+    -0.001035906131518588
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 1.1,
@@ -4968,8 +4873,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-STAIR-08",
@@ -5002,8 +4906,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "G-WC-01",
@@ -5036,8 +4939,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-WC-02",
@@ -5070,8 +4972,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "mirrorLight",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-WC-03",
@@ -5082,12 +4983,12 @@
    "role": "switch",
    "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
-    179596.826,
-    576237.911
+    179596.955,
+    576238.231
    ],
    "loc": [
     5.24,
-    5.255
+    5.6
    ],
    "mount": "wall",
    "normalITM": [
@@ -5104,9 +5005,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "door": "G07",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-01",
@@ -5141,8 +5040,7 @@
    "heightKey": "shutterSwitch",
    "window": "G14",
    "windowHeadRel": 3.25,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-02",
@@ -5175,8 +5073,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-03",
@@ -5209,8 +5106,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-04",
@@ -5243,8 +5139,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-05",
@@ -5277,8 +5172,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-06",
@@ -5312,8 +5206,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-07",
@@ -5346,8 +5239,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-08",
@@ -5380,8 +5272,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-09",
@@ -5415,8 +5306,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G04",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-10",
@@ -5447,8 +5337,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BED-11",
@@ -5479,8 +5368,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MAMAD-01",
@@ -5514,7 +5402,6 @@
    "status": "proposal",
    "heightKey": "bedSocket",
    "panel": "MDB",
-   "route": "floor",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5549,7 +5436,6 @@
    "status": "proposal",
    "heightKey": "bedSocket",
    "panel": "MDB",
-   "route": "floor",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5584,7 +5470,6 @@
    "status": "proposal",
    "heightKey": "comm",
    "panel": "MDB",
-   "route": "floor",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5619,7 +5504,6 @@
    "status": "proposal",
    "heightKey": "socket",
    "panel": "MDB",
-   "route": "floor",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5655,7 +5539,6 @@
    "heightKey": "ac",
    "exteriorWall": false,
    "panel": "MDB",
-   "route": "slab",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5690,7 +5573,6 @@
    "status": "proposal",
    "heightKey": "socket",
    "panel": "MDB",
-   "route": "floor",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5726,7 +5608,6 @@
    "heightKey": "switch",
    "door": "G21",
    "panel": "MDB",
-   "route": "slab",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5759,7 +5640,6 @@
    "slab": "FS1",
    "inDrop": false,
    "panel": "MDB",
-   "route": "slab",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
@@ -5793,8 +5673,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BATH-02",
@@ -5827,8 +5706,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "mirrorLight",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BATH-03",
@@ -5861,8 +5739,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "bathHeater",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BATH-04",
@@ -5896,8 +5773,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G06",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-BATH-05",
@@ -5928,8 +5804,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-01",
@@ -5962,8 +5837,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "washer",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-02",
@@ -5996,8 +5870,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "dryer",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-03",
@@ -6030,8 +5903,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-04",
@@ -6064,8 +5936,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-05",
@@ -6099,8 +5970,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G03",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-06",
@@ -6131,8 +6001,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-01",
@@ -6167,8 +6036,7 @@
    "heightKey": "shutterSwitch",
    "window": "G18",
    "windowHeadRel": 2.8,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-02",
@@ -6203,8 +6071,7 @@
    "heightKey": "shutterSwitch",
    "window": "G19",
    "windowHeadRel": 2.85,
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-03",
@@ -6237,8 +6104,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-04",
@@ -6271,8 +6137,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-05",
@@ -6305,8 +6170,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-06",
@@ -6339,8 +6203,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-07",
@@ -6374,8 +6237,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-08",
@@ -6408,8 +6270,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-09",
@@ -6442,8 +6303,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-10",
@@ -6476,8 +6336,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-11",
@@ -6488,21 +6347,21 @@
    "role": "switch",
    "label": "מפסקי תאורה",
    "ITM": [
-    179596.703,
-    576246.259
+    179594.659,
+    576247.516
    ],
    "loc": [
-    2.0,
-    12.95
+    -0.365,
+    13.35
    ],
    "mount": "wall",
    "normalITM": [
-    0.374,
-    0.927
+    0.927,
+    -0.375
    ],
    "normalLoc": [
-    0,
-    1
+    0.999999916999064,
+    -0.00040743326454967764
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 1.1,
@@ -6510,8 +6369,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-12",
@@ -6522,12 +6380,12 @@
    "role": "coveFeed",
    "label": "ספק כוח לקרניז LED ההיקפי",
    "ITM": [
-    179597.479,
-    576245.946
+    179594.752,
+    576247.478
    ],
    "loc": [
-    2.837,
-    12.95
+    -0.265,
+    13.35
    ],
    "mount": "ceiling",
    "normalITM": null,
@@ -6542,8 +6400,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-13",
@@ -6574,8 +6431,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MASTER-14",
@@ -6606,8 +6462,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-CLOSET-01",
@@ -6640,8 +6495,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "MDB",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "G-CLOSET-02",
@@ -6675,8 +6529,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G02",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-CLOSET-03",
@@ -6707,8 +6560,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-CLOSET-04",
@@ -6739,8 +6591,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-01",
@@ -6773,8 +6624,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-02",
@@ -6807,8 +6657,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "mirrorLight",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-03",
@@ -6841,8 +6690,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "bathHeater",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-04",
@@ -6875,8 +6723,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-05",
@@ -6910,8 +6757,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G05",
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-06",
@@ -6942,8 +6788,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
-   "panel": "MDB",
-   "route": "plenum"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-01",
@@ -6978,8 +6823,7 @@
    "heightKey": "shutterSwitch",
    "window": "F03",
    "windowHeadRel": 6.45,
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-02",
@@ -7012,8 +6856,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-03",
@@ -7046,8 +6889,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-04",
@@ -7080,8 +6922,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-05",
@@ -7114,8 +6955,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-06",
@@ -7149,8 +6989,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-07",
@@ -7183,8 +7022,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-08",
@@ -7217,8 +7055,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-09",
@@ -7229,21 +7066,21 @@
    "role": "switch",
    "label": "מפסקי תאורה",
    "ITM": [
-    179594.054,
-    576245.01
+    179598.453,
+    576242.911
    ],
    "loc": [
-    0.012,
-    10.8
+    4.877,
+    10.5
    ],
    "mount": "wall",
    "normalITM": [
-    0.374,
-    0.927
+    -0.927,
+    0.374
    ],
    "normalLoc": [
-    0.0001264375008169599,
-    0.9999999920067791
+    -0.9999999984448231,
+    5.5770546221368696e-05
    ],
    "floorRel": 3.85,
    "heightAboveFloor": 1.1,
@@ -7251,9 +7088,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "door": "F05",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-10",
@@ -7284,8 +7119,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R1-11",
@@ -7316,8 +7150,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-01",
@@ -7352,8 +7185,7 @@
    "heightKey": "shutterSwitch",
    "window": "F04",
    "windowHeadRel": 6.45,
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-02",
@@ -7386,8 +7218,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-03",
@@ -7420,8 +7251,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "bedSocket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-04",
@@ -7432,12 +7262,12 @@
    "role": "tv",
    "label": "תקשורת + טלוויזיה (מול המיטה)",
    "ITM": [
-    179597.081,
-    576242.096
+    179596.524,
+    576242.32
    ],
    "loc": [
-    3.909,
-    9.231
+    3.309,
+    9.23
    ],
    "mount": "wall",
    "normalITM": [
@@ -7454,8 +7284,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-05",
@@ -7466,11 +7295,11 @@
    "role": "socket",
    "label": "שקע לטלוויזיה",
    "ITM": [
-    179597.313,
-    576242.002
+    179596.756,
+    576242.227
    ],
    "loc": [
-    4.159,
+    3.559,
     9.231
    ],
    "mount": "wall",
@@ -7488,8 +7317,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-06",
@@ -7523,8 +7351,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-07",
@@ -7535,12 +7362,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179593.182,
-    576242.474
+    179593.218,
+    576242.565
    ],
    "loc": [
     0.152,
-    8.121
+    8.22
    ],
    "mount": "wall",
    "normalITM": [
@@ -7557,8 +7384,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-08",
@@ -7569,11 +7395,11 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179595.573,
-    576238.876
+    179595.665,
+    576238.839
    ],
    "loc": [
-    3.717,
+    3.815,
     5.681
    ],
    "mount": "wall",
@@ -7591,8 +7417,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-09",
@@ -7603,21 +7428,21 @@
    "role": "switch",
    "label": "מפסקי תאורה",
    "ITM": [
-    179592.5,
-    576241.001
+    179597.517,
+    576240.593
    ],
    "loc": [
-    0.072,
-    6.501
+    4.876,
+    8.0
    ],
    "mount": "wall",
    "normalITM": [
-    -0.374,
-    -0.927
+    -0.927,
+    0.374
    ],
    "normalLoc": [
-    0.0003109074376556401,
-    -0.9999999516682815
+    -0.9999999953209504,
+    9.673726804861506e-05
    ],
    "floorRel": 3.85,
    "heightAboveFloor": 1.1,
@@ -7625,9 +7450,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "door": "F06",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-10",
@@ -7658,8 +7481,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-R2-11",
@@ -7690,8 +7512,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH1-01",
@@ -7724,8 +7545,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH1-02",
@@ -7758,8 +7578,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "mirrorLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH1-03",
@@ -7792,8 +7611,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "bathHeater",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH1-04",
@@ -7804,11 +7622,11 @@
    "role": "switch",
    "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
-    179594.054,
-    576245.01
+    179592.931,
+    576245.464
    ],
    "loc": [
-    0.012,
+    -1.2,
     10.8
    ],
    "mount": "wall",
@@ -7826,9 +7644,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "door": "F05",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH1-05",
@@ -7859,8 +7675,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH2-01",
@@ -7893,8 +7708,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "wetSocket",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH2-02",
@@ -7927,8 +7741,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "mirrorLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH2-03",
@@ -7961,8 +7774,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "bathHeater",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH2-04",
@@ -7973,12 +7785,12 @@
    "role": "switch",
    "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
-    179592.5,
-    576241.001
+    179591.367,
+    576241.458
    ],
    "loc": [
-    0.072,
-    6.501
+    -1.15,
+    6.5
    ],
    "mount": "wall",
    "normalITM": [
@@ -7995,9 +7807,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "door": "F06",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-BATH2-05",
@@ -8028,8 +7838,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-01",
@@ -8062,8 +7871,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-02",
@@ -8096,8 +7904,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-03",
@@ -8130,8 +7937,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-04",
@@ -8164,8 +7970,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-05",
@@ -8196,8 +8001,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-06",
@@ -8228,8 +8032,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-07",
@@ -8260,8 +8063,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-TN-01",
@@ -8294,8 +8096,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "outdoorSocket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-TN-02",
@@ -8329,8 +8130,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "F03",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-TN-03",
@@ -8363,8 +8163,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-TN-04",
@@ -8397,8 +8196,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-TS-01",
@@ -8431,8 +8229,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "outdoorSocket",
-   "panel": "DB-1",
-   "route": "floor"
+   "panel": "MDB"
   },
   {
    "id": "F-TS-02",
@@ -8466,8 +8263,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "F04",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-TS-03",
@@ -8500,8 +8296,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "F-TS-04",
@@ -8534,8 +8329,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-1",
-   "route": "slab"
+   "panel": "MDB"
   },
   {
    "id": "U-N-01",
@@ -8569,8 +8363,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-02",
@@ -8603,8 +8396,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-03",
@@ -8637,8 +8429,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-04",
@@ -8671,8 +8462,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-05",
@@ -8705,8 +8495,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-06",
@@ -8739,8 +8528,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-07",
@@ -8773,8 +8561,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-08",
@@ -8807,8 +8594,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-09",
@@ -8839,8 +8625,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-10",
@@ -8871,8 +8656,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-01",
@@ -8906,8 +8690,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-02",
@@ -8940,8 +8723,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-03",
@@ -8974,8 +8756,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U2",
-   "route": "floor"
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-04",
@@ -9008,8 +8789,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-05",
@@ -9040,8 +8820,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-06",
@@ -9072,8 +8851,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U2",
-   "route": "slab"
+   "panel": "DB-U2"
   },
   {
    "id": "U-S-01",
@@ -9107,8 +8885,7 @@
    "status": "proposal",
    "heightKey": "ac",
    "exteriorWall": true,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-02",
@@ -9141,8 +8918,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "fridge",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-03",
@@ -9175,8 +8951,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-04",
@@ -9209,8 +8984,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-05",
@@ -9243,8 +9017,7 @@
    "layer": "comm",
    "status": "proposal",
    "heightKey": "comm",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-06",
@@ -9277,8 +9050,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-07",
@@ -9311,8 +9083,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-08",
@@ -9345,8 +9116,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-09",
@@ -9379,8 +9149,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-10",
@@ -9413,8 +9182,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-11",
@@ -9447,8 +9215,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-12",
@@ -9481,8 +9248,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-13",
@@ -9516,8 +9282,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "U06",
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-14",
@@ -9548,8 +9313,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-15",
@@ -9580,8 +9344,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-16",
@@ -9612,8 +9375,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-17",
@@ -9644,8 +9406,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-ST-01",
@@ -9678,8 +9439,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "socket",
-   "panel": "DB-U1",
-   "route": "floor"
+   "panel": "DB-U1"
   },
   {
    "id": "U-ST-02",
@@ -9710,8 +9470,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "U-ST-03",
@@ -9742,8 +9501,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
-   "panel": "DB-U1",
-   "route": "slab"
+   "panel": "DB-U1"
   },
   {
    "id": "R-ROOF-01",
@@ -9777,8 +9535,7 @@
    "status": "proposal",
    "heightKey": "boiler",
    "heater": "HTR@roof",
-   "panel": "DB-1",
-   "route": "roof"
+   "panel": "MDB"
   },
   {
    "id": "R-ROOF-02",
@@ -9812,8 +9569,7 @@
    "status": "proposal",
    "heightKey": "boiler",
    "heater": "HTR-UNIT2@roof",
-   "panel": "DB-1",
-   "route": "roof"
+   "panel": "MDB"
   },
   {
    "id": "R-ROOF-03",
@@ -9847,8 +9603,7 @@
    "status": "proposal",
    "heightKey": "boiler",
    "heater": "HTR-UNIT1@roof",
-   "panel": "DB-1",
-   "route": "roof"
+   "panel": "MDB"
   },
   {
    "id": "R-ROOF-04",
@@ -9881,8 +9636,7 @@
    "layer": "lighting",
    "status": "proposal",
    "heightKey": "wallLight",
-   "panel": "DB-1",
-   "route": "roof"
+   "panel": "MDB"
   },
   {
    "id": "R-ROOF-05",
@@ -9915,8 +9669,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "outdoorSocket",
-   "panel": "DB-1",
-   "route": "roof"
+   "panel": "MDB"
   },
   {
    "id": "R-ROOF-06",
@@ -9949,9461 +9702,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-1",
-   "route": "roof"
-  }
- ],
- "routes": [
-  {
-   "id": "G-LIV-R01",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 5.51,
-   "pts3d": [
-    [
-     179605.505,
-     576238.823,
-     281.7
-    ],
-    [
-     179605.505,
-     576238.823,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R02",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 5.51,
-   "pts3d": [
-    [
-     179605.693,
-     576239.287,
-     281.7
-    ],
-    [
-     179605.693,
-     576239.287,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R03",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 5.61,
-   "pts3d": [
-    [
-     179598.595,
-     576237.591,
-     281.6
-    ],
-    [
-     179598.595,
-     576237.591,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R04",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 6.26,
-   "pts3d": [
-    [
-     179601.488,
-     576237.825,
-     287.21
-    ],
-    [
-     179600.498,
-     576235.373,
-     287.21
-    ],
-    [
-     179600.615,
-     576235.326,
-     287.21
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R05",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.955,
-   "pts3d": [
-    [
-     179603.293,
-     576237.074,
-     287.21
-    ],
-    [
-     179601.488,
-     576237.825,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R06",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.235,
-   "pts3d": [
-    [
-     179599.565,
-     576238.31,
-     287.21
-    ],
-    [
-     179599.666,
-     576238.56,
-     287.21
-    ],
-    [
-     179601.488,
-     576237.825,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R07",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.66,
-   "pts3d": [
-    [
-     179598.595,
-     576237.591,
-     287.21
-    ],
-    [
-     179598.981,
-     576238.546,
-     287.21
-    ],
-    [
-     179599.565,
-     576238.31,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R08",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.844,
-   "pts3d": [
-    [
-     179600.306,
-     576239.9,
-     287.21
-    ],
-    [
-     179599.65,
-     576238.275,
-     287.21
-    ],
-    [
-     179599.565,
-     576238.31,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R09",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.709,
-   "pts3d": [
-    [
-     179600.955,
-     576241.481,
-     287.21
-    ],
-    [
-     179600.306,
-     576239.9,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R10",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.657,
-   "pts3d": [
-    [
-     179601.508,
-     576242.989,
-     287.21
-    ],
-    [
-     179600.907,
-     576241.5,
-     287.21
-    ],
-    [
-     179600.955,
-     576241.481,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R11",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.25,
-   "pts3d": [
-    [
-     179604.168,
-     576239.084,
-     287.21
-    ],
-    [
-     179603.348,
-     576237.052,
-     287.21
-    ],
-    [
-     179603.293,
-     576237.074,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R12",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.596,
-   "pts3d": [
-    [
-     179605.505,
-     576238.823,
-     287.21
-    ],
-    [
-     179605.408,
-     576238.583,
-     287.21
-    ],
-    [
-     179604.168,
-     576239.084,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R13",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.5,
-   "pts3d": [
-    [
-     179605.693,
-     576239.287,
-     287.21
-    ],
-    [
-     179605.505,
-     576238.823,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R14",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.967,
-   "pts3d": [
-    [
-     179602.456,
-     576239.868,
-     287.21
-    ],
-    [
-     179602.424,
-     576239.788,
-     287.21
-    ],
-    [
-     179604.168,
-     576239.084,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R15",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.263,
-   "pts3d": [
-    [
-     179603.254,
-     576241.945,
-     287.21
-    ],
-    [
-     179602.421,
-     576239.882,
-     287.21
-    ],
-    [
-     179602.456,
-     576239.868,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R16",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.962,
-   "pts3d": [
-    [
-     179605.006,
-     576241.182,
-     287.21
-    ],
-    [
-     179605.025,
-     576241.23,
-     287.21
-    ],
-    [
-     179603.254,
-     576241.945,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R17",
-   "zone": "G-LIV",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 7.264,
-   "pts3d": [
-    [
-     179597.167,
-     576240.464,
-     283.72
-    ],
-    [
-     179597.411,
-     576241.069,
-     283.72
-    ],
-    [
-     179600.306,
-     576239.9,
-     283.72
-    ],
-    [
-     179600.306,
-     576239.9,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R18",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R19",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179605.505,
-     576238.823,
-     280.8
-    ],
-    [
-     179605.505,
-     576238.823,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R20",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179604.737,
-     576236.922,
-     280.8
-    ],
-    [
-     179604.737,
-     576236.922,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R21",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.06,
-   "pts3d": [
-    [
-     179602.454,
-     576242.885,
-     280.5
-    ],
-    [
-     179602.454,
-     576242.885,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R22",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179606.718,
-     576241.825,
-     280.8
-    ],
-    [
-     179606.718,
-     576241.825,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R23",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179606.511,
-     576241.313,
-     280.8
-    ],
-    [
-     179606.511,
-     576241.313,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R24",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179606.304,
-     576240.801,
-     280.8
-    ],
-    [
-     179606.304,
-     576240.801,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R25",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179606.098,
-     576240.289,
-     280.8
-    ],
-    [
-     179606.098,
-     576240.289,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R26",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179605.891,
-     576239.778,
-     280.8
-    ],
-    [
-     179605.891,
-     576239.778,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R27",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179605.197,
-     576238.061,
-     280.8
-    ],
-    [
-     179605.197,
-     576238.061,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R28",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179604.991,
-     576237.549,
-     280.8
-    ],
-    [
-     179604.991,
-     576237.549,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R29",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 6.249,
-   "pts3d": [
-    [
-     179604.737,
-     576236.922,
-     280.44
-    ],
-    [
-     179603.605,
-     576234.119,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R30",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.676,
-   "pts3d": [
-    [
-     179604.991,
-     576237.549,
-     280.44
-    ],
-    [
-     179604.737,
-     576236.922,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R31",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.552,
-   "pts3d": [
-    [
-     179605.197,
-     576238.061,
-     280.44
-    ],
-    [
-     179604.991,
-     576237.549,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R32",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.822,
-   "pts3d": [
-    [
-     179605.505,
-     576238.823,
-     280.44
-    ],
-    [
-     179605.197,
-     576238.061,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R33",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.03,
-   "pts3d": [
-    [
-     179605.891,
-     576239.778,
-     280.44
-    ],
-    [
-     179605.505,
-     576238.823,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R34",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.551,
-   "pts3d": [
-    [
-     179606.098,
-     576240.289,
-     280.44
-    ],
-    [
-     179605.891,
-     576239.778,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R35",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.552,
-   "pts3d": [
-    [
-     179606.304,
-     576240.801,
-     280.44
-    ],
-    [
-     179606.098,
-     576240.289,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R36",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.552,
-   "pts3d": [
-    [
-     179606.511,
-     576241.313,
-     280.44
-    ],
-    [
-     179606.304,
-     576240.801,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R37",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.552,
-   "pts3d": [
-    [
-     179606.718,
-     576241.825,
-     280.44
-    ],
-    [
-     179606.511,
-     576241.313,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R38",
-   "zone": "G-LIV",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.412,
-   "pts3d": [
-    [
-     179602.454,
-     576242.885,
-     280.44
-    ],
-    [
-     179602.477,
-     576242.942,
-     280.44
-    ],
-    [
-     179606.511,
-     576241.313,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LIV-R39",
-   "zone": "G-LIV",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R01",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179596.828,
-     576243.535,
-     281.1
-    ],
-    [
-     179596.828,
-     576243.535,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R02",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.157,
-     576244.351,
-     280.8
-    ],
-    [
-     179597.157,
-     576244.351,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R03",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179598.684,
-     576241.559,
-     280.8
-    ],
-    [
-     179598.684,
-     576241.559,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R04",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179595.94,
-     576241.337,
-     281.6
-    ],
-    [
-     179595.94,
-     576241.337,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R05",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179596.24,
-     576242.079,
-     281.6
-    ],
-    [
-     179596.24,
-     576242.079,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R06",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179597.457,
-     576245.092,
-     281.6
-    ],
-    [
-     179597.457,
-     576245.092,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R07",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179597.719,
-     576245.741,
-     281.6
-    ],
-    [
-     179597.719,
-     576245.741,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R08",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179599.717,
-     576242.382,
-     281.4
-    ],
-    [
-     179599.717,
-     576242.382,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R09",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179599.931,
-     576242.828,
-     281.4
-    ],
-    [
-     179599.931,
-     576242.828,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R10",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179596.462,
-     576242.629,
-     280.8
-    ],
-    [
-     179596.462,
-     576242.629,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R11",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179598.15,
-     576245.59,
-     280.8
-    ],
-    [
-     179598.15,
-     576245.59,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R12",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 9.181,
-   "pts3d": [
-    [
-     179598.684,
-     576241.559,
-     280.44
-    ],
-    [
-     179596.791,
-     576236.87,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R13",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.8,
-   "pts3d": [
-    [
-     179599.717,
-     576242.382,
-     280.44
-    ],
-    [
-     179599.287,
-     576241.316,
-     280.44
-    ],
-    [
-     179598.684,
-     576241.559,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R14",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.525,
-   "pts3d": [
-    [
-     179599.931,
-     576242.828,
-     280.44
-    ],
-    [
-     179599.746,
-     576242.37,
-     280.44
-    ],
-    [
-     179599.717,
-     576242.382,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R15",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.621,
-   "pts3d": [
-    [
-     179596.462,
-     576242.629,
-     280.44
-    ],
-    [
-     179596.402,
-     576242.48,
-     280.44
-    ],
-    [
-     179598.684,
-     576241.559,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R16",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.593,
-   "pts3d": [
-    [
-     179596.24,
-     576242.079,
-     280.44
-    ],
-    [
-     179596.462,
-     576242.629,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R17",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.8,
-   "pts3d": [
-    [
-     179595.94,
-     576241.337,
-     280.44
-    ],
-    [
-     179596.24,
-     576242.079,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R18",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.978,
-   "pts3d": [
-    [
-     179596.828,
-     576243.535,
-     280.44
-    ],
-    [
-     179596.462,
-     576242.629,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R19",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.879,
-   "pts3d": [
-    [
-     179597.157,
-     576244.351,
-     280.44
-    ],
-    [
-     179596.828,
-     576243.535,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R20",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.8,
-   "pts3d": [
-    [
-     179597.457,
-     576245.092,
-     280.44
-    ],
-    [
-     179597.157,
-     576244.351,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R21",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.7,
-   "pts3d": [
-    [
-     179597.719,
-     576245.741,
-     280.44
-    ],
-    [
-     179597.457,
-     576245.092,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R22",
-   "zone": "G-KIT",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.478,
-   "pts3d": [
-    [
-     179598.15,
-     576245.59,
-     280.44
-    ],
-    [
-     179598.142,
-     576245.57,
-     280.44
-    ],
-    [
-     179597.719,
-     576245.741,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R23",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R24",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.72,
-   "pts3d": [
-    [
-     179597.157,
-     576244.351,
-     282.0
-    ],
-    [
-     179597.157,
-     576244.351,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R25",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179595.772,
-     576240.92,
-     281.6
-    ],
-    [
-     179595.772,
-     576240.92,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R26",
-   "zone": "G-KIT",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 9.195,
-   "pts3d": [
-    [
-     179597.522,
-     576241.076,
-     283.72
-    ],
-    [
-     179595.959,
-     576237.206,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R27",
-   "zone": "G-KIT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.65,
-   "pts3d": [
-    [
-     179598.139,
-     576242.606,
-     283.72
-    ],
-    [
-     179597.522,
-     576241.076,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R28",
-   "zone": "G-KIT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.65,
-   "pts3d": [
-    [
-     179598.757,
-     576244.136,
-     283.72
-    ],
-    [
-     179598.139,
-     576242.606,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R29",
-   "zone": "G-KIT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.964,
-   "pts3d": [
-    [
-     179597.157,
-     576244.351,
-     283.72
-    ],
-    [
-     179597.307,
-     576244.721,
-     283.72
-    ],
-    [
-     179598.757,
-     576244.136,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R30",
-   "zone": "G-KIT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.264,
-   "pts3d": [
-    [
-     179595.865,
-     576240.882,
-     283.72
-    ],
-    [
-     179596.164,
-     576241.624,
-     283.72
-    ],
-    [
-     179597.522,
-     576241.076,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R31",
-   "zone": "G-KIT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.1,
-   "pts3d": [
-    [
-     179595.772,
-     576240.92,
-     283.72
-    ],
-    [
-     179595.865,
-     576240.882,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-KIT-R32",
-   "zone": "G-KIT",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R01",
-   "zone": "G-ENT",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179600.709,
-     576235.558,
-     280.8
-    ],
-    [
-     179600.709,
-     576235.558,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R02",
-   "zone": "G-ENT",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 0.251,
-   "pts3d": [
-    [
-     179600.709,
-     576235.558,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R03",
-   "zone": "G-ENT",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R04",
-   "zone": "G-ENT",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179598.382,
-     576235.52,
-     281.6
-    ],
-    [
-     179598.382,
-     576235.52,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R05",
-   "zone": "G-ENT",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.057,
-   "pts3d": [
-    [
-     179599.861,
-     576235.818,
-     283.72
-    ],
-    [
-     179599.796,
-     576235.657,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R06",
-   "zone": "G-ENT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.94,
-   "pts3d": [
-    [
-     179599.1,
-     576236.217,
-     283.72
-    ],
-    [
-     179599.068,
-     576236.138,
-     283.72
-    ],
-    [
-     179599.861,
-     576235.818,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R07",
-   "zone": "G-ENT",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.32,
-   "pts3d": [
-    [
-     179598.382,
-     576235.52,
-     283.72
-    ],
-    [
-     179598.725,
-     576236.368,
-     283.72
-    ],
-    [
-     179599.1,
-     576236.217,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-ENT-R08",
-   "zone": "G-ENT",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R01",
-   "zone": "G-COR",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179596.311,
-     576242.789,
-     280.8
-    ],
-    [
-     179596.311,
-     576242.789,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R02",
-   "zone": "G-COR",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179596.947,
-     576243.829,
-     280.8
-    ],
-    [
-     179596.947,
-     576243.829,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R03",
-   "zone": "G-COR",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 12.094,
-   "pts3d": [
-    [
-     179596.311,
-     576242.789,
-     280.44
-    ],
-    [
-     179594.323,
-     576237.866,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R04",
-   "zone": "G-COR",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.403,
-   "pts3d": [
-    [
-     179596.947,
-     576243.829,
-     280.44
-    ],
-    [
-     179596.496,
-     576242.714,
-     280.44
-    ],
-    [
-     179596.311,
-     576242.789,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R05",
-   "zone": "G-COR",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R06",
-   "zone": "G-COR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179595.167,
-     576239.384,
-     281.6
-    ],
-    [
-     179595.167,
-     576239.384,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R07",
-   "zone": "G-COR",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 8.295,
-   "pts3d": [
-    [
-     179595.167,
-     576239.384,
-     283.72
-    ],
-    [
-     179594.522,
-     576237.786,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R08",
-   "zone": "G-COR",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.055,
-   "pts3d": [
-    [
-     179595.188,
-     576239.435,
-     283.72
-    ],
-    [
-     179595.167,
-     576239.384,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R09",
-   "zone": "G-COR",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.956,
-   "pts3d": [
-    [
-     179594.734,
-     576240.745,
-     283.72
-    ],
-    [
-     179594.343,
-     576239.776,
-     283.72
-    ],
-    [
-     179595.188,
-     576239.435,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R10",
-   "zone": "G-COR",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.175,
-   "pts3d": [
-    [
-     179593.019,
-     576240.849,
-     283.72
-    ],
-    [
-     179593.224,
-     576241.355,
-     283.72
-    ],
-    [
-     179594.734,
-     576240.745,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R11",
-   "zone": "G-COR",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.378,
-   "pts3d": [
-    [
-     179595.668,
-     576242.849,
-     283.72
-    ],
-    [
-     179594.807,
-     576240.716,
-     283.72
-    ],
-    [
-     179594.734,
-     576240.745,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-COR-R12",
-   "zone": "G-COR",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R01",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 7.11,
-   "pts3d": [
-    [
-     179598.173,
-     576236.014,
-     280.1
-    ],
-    [
-     179598.173,
-     576236.014,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R02",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179596.708,
-     576238.527,
-     279.0
-    ],
-    [
-     179596.708,
-     576238.527,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R03",
-   "zone": "G-STAIR",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 9.389,
-   "pts3d": [
-    [
-     179596.708,
-     576238.527,
-     280.16
-    ],
-    [
-     179597.221,
-     576239.798,
-     280.16
-    ],
-    [
-     179589.786,
-     576242.8,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R04",
-   "zone": "G-STAIR",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 11.131,
-   "pts3d": [
-    [
-     179598.173,
-     576236.014,
-     287.21
-    ],
-    [
-     179598.84,
-     576237.666,
-     287.21
-    ],
-    [
-     179596.708,
-     576238.527,
-     287.21
-    ],
-    [
-     179596.708,
-     576238.527,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R05",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179589.786,
-     576242.8,
-     280.16
-    ],
-    [
-     179589.786,
-     576242.8,
-     279.7
-    ]
-   ],
-   "note": "אל DB-U1",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R06",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.02,
-   "pts3d": [
-    [
-     179596.151,
-     576235.968,
-     282.7
-    ],
-    [
-     179596.151,
-     576235.968,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R07",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.61,
-   "pts3d": [
-    [
-     179596.899,
-     576237.822,
-     284.6
-    ],
-    [
-     179596.899,
-     576237.822,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R08",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179595.889,
-     576235.319,
-     281.6
-    ],
-    [
-     179595.889,
-     576235.319,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R09",
-   "zone": "G-STAIR",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 8.794,
-   "pts3d": [
-    [
-     179596.899,
-     576237.822,
-     287.21
-    ],
-    [
-     179596.554,
-     576236.966,
-     287.21
-    ],
-    [
-     179600.615,
-     576235.326,
-     287.21
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R10",
-   "zone": "G-STAIR",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 5.49,
-   "pts3d": [
-    [
-     179596.151,
-     576235.968,
-     283.72
-    ],
-    [
-     179596.899,
-     576237.822,
-     283.72
-    ],
-    [
-     179596.899,
-     576237.822,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R11",
-   "zone": "G-STAIR",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.7,
-   "pts3d": [
-    [
-     179595.889,
-     576235.319,
-     283.72
-    ],
-    [
-     179596.151,
-     576235.968,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R12",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R13",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179596.151,
-     576235.968,
-     286.55
-    ],
-    [
-     179596.151,
-     576235.968,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R14",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179597.03,
-     576238.147,
-     285.45
-    ],
-    [
-     179597.03,
-     576238.147,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R15",
-   "zone": "G-STAIR",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.114,
-   "pts3d": [
-    [
-     179597.03,
-     576238.147,
-     287.21
-    ],
-    [
-     179597.311,
-     576238.842,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R16",
-   "zone": "G-STAIR",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.35,
-   "pts3d": [
-    [
-     179596.151,
-     576235.968,
-     287.21
-    ],
-    [
-     179597.03,
-     576238.147,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R17",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R18",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.085,
-     576238.287,
-     280.8
-    ],
-    [
-     179597.085,
-     576238.287,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R19",
-   "zone": "G-STAIR",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 5.806,
-   "pts3d": [
-    [
-     179597.085,
-     576238.287,
-     280.44
-    ],
-    [
-     179596.552,
-     576236.967,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-STAIR-R20",
-   "zone": "G-STAIR",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R01",
-   "zone": "G-WC",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179596.095,
-     576236.363,
-     281.7
-    ],
-    [
-     179596.095,
-     576236.363,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R02",
-   "zone": "G-WC",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.22,
-   "pts3d": [
-    [
-     179596.263,
-     576236.781,
-     282.5
-    ],
-    [
-     179596.263,
-     576236.781,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R03",
-   "zone": "G-WC",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179596.826,
-     576237.911,
-     281.6
-    ],
-    [
-     179596.826,
-     576237.911,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R04",
-   "zone": "G-WC",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 4.86,
-   "pts3d": [
-    [
-     179596.263,
-     576236.781,
-     283.72
-    ],
-    [
-     179596.368,
-     576237.041,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R05",
-   "zone": "G-WC",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.45,
-   "pts3d": [
-    [
-     179596.095,
-     576236.363,
-     283.72
-    ],
-    [
-     179596.263,
-     576236.781,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R06",
-   "zone": "G-WC",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.358,
-   "pts3d": [
-    [
-     179596.826,
-     576237.911,
-     283.72
-    ],
-    [
-     179596.355,
-     576236.744,
-     283.72
-    ],
-    [
-     179596.263,
-     576236.781,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-WC-R07",
-   "zone": "G-WC",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R01",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179594.689,
-     576235.503,
-     281.05
-    ],
-    [
-     179594.689,
-     576235.503,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R02",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179595.273,
-     576236.952,
-     281.05
-    ],
-    [
-     179595.273,
-     576236.952,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R03",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179591.648,
-     576237.44,
-     280.8
-    ],
-    [
-     179591.648,
-     576237.44,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R04",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179591.742,
-     576237.672,
-     280.8
-    ],
-    [
-     179591.742,
-     576237.672,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R05",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179592.425,
-     576239.363,
-     280.8
-    ],
-    [
-     179592.425,
-     576239.363,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R06",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179595.614,
-     576237.796,
-     280.8
-    ],
-    [
-     179595.614,
-     576237.796,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R07",
-   "zone": "G-BED",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 5.98,
-   "pts3d": [
-    [
-     179595.614,
-     576237.796,
-     280.44
-    ],
-    [
-     179595.458,
-     576237.408,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R08",
-   "zone": "G-BED",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.91,
-   "pts3d": [
-    [
-     179595.273,
-     576236.952,
-     280.44
-    ],
-    [
-     179595.614,
-     576237.796,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R09",
-   "zone": "G-BED",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.562,
-   "pts3d": [
-    [
-     179594.689,
-     576235.503,
-     280.44
-    ],
-    [
-     179595.273,
-     576236.952,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R10",
-   "zone": "G-BED",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.803,
-   "pts3d": [
-    [
-     179592.425,
-     576239.363,
-     280.44
-    ],
-    [
-     179592.328,
-     576239.122,
-     280.44
-    ],
-    [
-     179595.614,
-     576237.796,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R11",
-   "zone": "G-BED",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.823,
-   "pts3d": [
-    [
-     179591.742,
-     576237.672,
-     280.44
-    ],
-    [
-     179592.425,
-     576239.363,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R12",
-   "zone": "G-BED",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179591.648,
-     576237.44,
-     280.44
-    ],
-    [
-     179591.742,
-     576237.672,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R13",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R14",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.02,
-   "pts3d": [
-    [
-     179594.251,
-     576235.68,
-     282.7
-    ],
-    [
-     179594.251,
-     576235.68,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R15",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179593.894,
-     576239.741,
-     281.6
-    ],
-    [
-     179593.894,
-     576239.741,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R16",
-   "zone": "G-BED",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 7.62,
-   "pts3d": [
-    [
-     179593.692,
-     576237.841,
-     283.72
-    ],
-    [
-     179593.789,
-     576238.082,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R17",
-   "zone": "G-BED",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.261,
-   "pts3d": [
-    [
-     179593.857,
-     576239.648,
-     283.72
-    ],
-    [
-     179593.206,
-     576238.038,
-     283.72
-    ],
-    [
-     179593.692,
-     576237.841,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R18",
-   "zone": "G-BED",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.1,
-   "pts3d": [
-    [
-     179593.894,
-     576239.741,
-     283.72
-    ],
-    [
-     179593.857,
-     576239.648,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R19",
-   "zone": "G-BED",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.122,
-   "pts3d": [
-    [
-     179594.251,
-     576235.68,
-     283.72
-    ],
-    [
-     179594.923,
-     576237.345,
-     283.72
-    ],
-    [
-     179593.692,
-     576237.841,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BED-R20",
-   "zone": "G-BED",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R01",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179591.049,
-     576242.58,
-     281.05
-    ],
-    [
-     179591.049,
-     576242.58,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R02",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179591.59,
-     576244.033,
-     281.05
-    ],
-    [
-     179591.59,
-     576244.033,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R03",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179594.359,
-     576241.941,
-     280.8
-    ],
-    [
-     179594.359,
-     576241.941,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R04",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179594.453,
-     576242.172,
-     280.8
-    ],
-    [
-     179594.453,
-     576242.172,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R05",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179594.268,
-     576244.873,
-     280.8
-    ],
-    [
-     179594.268,
-     576244.873,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R06",
-   "zone": "G-MAMAD",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 12.069,
-   "pts3d": [
-    [
-     179594.359,
-     576241.941,
-     280.44
-    ],
-    [
-     179592.94,
-     576238.425,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R07",
-   "zone": "G-MAMAD",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179594.453,
-     576242.172,
-     280.44
-    ],
-    [
-     179594.359,
-     576241.941,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R08",
-   "zone": "G-MAMAD",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.618,
-   "pts3d": [
-    [
-     179594.268,
-     576244.873,
-     280.44
-    ],
-    [
-     179593.356,
-     576242.615,
-     280.44
-    ],
-    [
-     179594.453,
-     576242.172,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R09",
-   "zone": "G-MAMAD",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.95,
-   "pts3d": [
-    [
-     179591.59,
-     576244.033,
-     280.44
-    ],
-    [
-     179592.257,
-     576245.685,
-     280.44
-    ],
-    [
-     179594.268,
-     576244.873,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R10",
-   "zone": "G-MAMAD",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.591,
-   "pts3d": [
-    [
-     179591.049,
-     576242.58,
-     280.44
-    ],
-    [
-     179591.629,
-     576244.017,
-     280.44
-    ],
-    [
-     179591.59,
-     576244.033,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R11",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R12",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.31,
-   "pts3d": [
-    [
-     179592.633,
-     576241.919,
-     282.7
-    ],
-    [
-     179592.633,
-     576241.919,
-     284.01
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R13",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.41,
-   "pts3d": [
-    [
-     179595.211,
-     576244.05,
-     281.6
-    ],
-    [
-     179595.211,
-     576244.05,
-     284.01
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R14",
-   "zone": "G-MAMAD",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 13.286,
-   "pts3d": [
-    [
-     179592.633,
-     576241.919,
-     284.01
-    ],
-    [
-     179591.463,
-     576239.021,
-     284.01
-    ],
-    [
-     179600.615,
-     576235.326,
-     284.01
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R15",
-   "zone": "G-MAMAD",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.759,
-   "pts3d": [
-    [
-     179593.215,
-     576243.518,
-     284.01
-    ],
-    [
-     179592.578,
-     576241.942,
-     284.01
-    ],
-    [
-     179592.633,
-     576241.919,
-     284.01
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R16",
-   "zone": "G-MAMAD",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.893,
-   "pts3d": [
-    [
-     179595.211,
-     576244.05,
-     284.01
-    ],
-    [
-     179594.747,
-     576242.899,
-     284.01
-    ],
-    [
-     179593.215,
-     576243.518,
-     284.01
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MAMAD-R17",
-   "zone": "G-MAMAD",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R01",
-   "zone": "G-BATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179589.831,
-     576237.466,
-     281.7
-    ],
-    [
-     179589.831,
-     576237.466,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R02",
-   "zone": "G-BATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.22,
-   "pts3d": [
-    [
-     179590.248,
-     576237.297,
-     282.5
-    ],
-    [
-     179590.248,
-     576237.297,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R03",
-   "zone": "G-BATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.22,
-   "pts3d": [
-    [
-     179590.849,
-     576237.055,
-     282.5
-    ],
-    [
-     179590.849,
-     576237.055,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R04",
-   "zone": "G-BATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179591.239,
-     576239.357,
-     281.6
-    ],
-    [
-     179591.239,
-     576239.357,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R05",
-   "zone": "G-BATH",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 10.431,
-   "pts3d": [
-    [
-     179591.239,
-     576239.357,
-     283.72
-    ],
-    [
-     179591.154,
-     576239.146,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R06",
-   "zone": "G-BATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.77,
-   "pts3d": [
-    [
-     179590.251,
-     576238.482,
-     283.72
-    ],
-    [
-     179590.693,
-     576239.577,
-     283.72
-    ],
-    [
-     179591.239,
-     576239.357,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R07",
-   "zone": "G-BATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.1,
-   "pts3d": [
-    [
-     179589.831,
-     576237.466,
-     283.72
-    ],
-    [
-     179590.251,
-     576238.482,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R08",
-   "zone": "G-BATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.45,
-   "pts3d": [
-    [
-     179590.248,
-     576237.297,
-     283.72
-    ],
-    [
-     179589.831,
-     576237.466,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R09",
-   "zone": "G-BATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.648,
-   "pts3d": [
-    [
-     179590.849,
-     576237.055,
-     283.72
-    ],
-    [
-     179590.248,
-     576237.297,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-BATH-R10",
-   "zone": "G-BATH",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R01",
-   "zone": "G-LAUN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179589.374,
-     576240.452,
-     281.7
-    ],
-    [
-     179589.374,
-     576240.452,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R02",
-   "zone": "G-LAUN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.42,
-   "pts3d": [
-    [
-     179590.117,
-     576239.81,
-     282.3
-    ],
-    [
-     179590.117,
-     576239.81,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R03",
-   "zone": "G-LAUN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179591.958,
-     576241.408,
-     281.7
-    ],
-    [
-     179591.958,
-     576241.408,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R04",
-   "zone": "G-LAUN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179590.563,
-     576239.63,
-     281.7
-    ],
-    [
-     179590.563,
-     576239.63,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R05",
-   "zone": "G-LAUN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179591.418,
-     576240.066,
-     281.6
-    ],
-    [
-     179591.418,
-     576240.066,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R06",
-   "zone": "G-LAUN",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 11.16,
-   "pts3d": [
-    [
-     179590.563,
-     576239.63,
-     283.72
-    ],
-    [
-     179590.478,
-     576239.419,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R07",
-   "zone": "G-LAUN",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.481,
-   "pts3d": [
-    [
-     179590.117,
-     576239.81,
-     283.72
-    ],
-    [
-     179590.563,
-     576239.63,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R08",
-   "zone": "G-LAUN",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.247,
-   "pts3d": [
-    [
-     179589.374,
-     576240.452,
-     283.72
-    ],
-    [
-     179589.255,
-     576240.158,
-     283.72
-    ],
-    [
-     179590.117,
-     576239.81,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R09",
-   "zone": "G-LAUN",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.353,
-   "pts3d": [
-    [
-     179591.418,
-     576240.066,
-     283.72
-    ],
-    [
-     179591.147,
-     576239.394,
-     283.72
-    ],
-    [
-     179590.563,
-     576239.63,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R10",
-   "zone": "G-LAUN",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.37,
-   "pts3d": [
-    [
-     179590.669,
-     576240.989,
-     283.72
-    ],
-    [
-     179590.182,
-     576239.784,
-     283.72
-    ],
-    [
-     179590.117,
-     576239.81,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R11",
-   "zone": "G-LAUN",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.447,
-   "pts3d": [
-    [
-     179591.958,
-     576241.408,
-     283.72
-    ],
-    [
-     179591.418,
-     576240.066,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-LAUN-R12",
-   "zone": "G-LAUN",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R01",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179594.065,
-     576246.042,
-     281.05
-    ],
-    [
-     179594.065,
-     576246.042,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R02",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179595.219,
-     576248.9,
-     281.05
-    ],
-    [
-     179595.219,
-     576248.9,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R03",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.733,
-     576246.337,
-     280.8
-    ],
-    [
-     179597.733,
-     576246.337,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R04",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.826,
-     576246.569,
-     280.8
-    ],
-    [
-     179597.826,
-     576246.569,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R05",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179593.171,
-     576250.379,
-     280.8
-    ],
-    [
-     179593.171,
-     576250.379,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R06",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179598.022,
-     576247.053,
-     280.8
-    ],
-    [
-     179598.022,
-     576247.053,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R07",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179594.705,
-     576247.894,
-     280.8
-    ],
-    [
-     179594.705,
-     576247.894,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R08",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 15.927,
-   "pts3d": [
-    [
-     179597.733,
-     576246.337,
-     280.44
-    ],
-    [
-     179594.314,
-     576237.87,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R09",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179597.826,
-     576246.569,
-     280.44
-    ],
-    [
-     179597.733,
-     576246.337,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R10",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.522,
-   "pts3d": [
-    [
-     179598.022,
-     576247.053,
-     280.44
-    ],
-    [
-     179597.826,
-     576246.569,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R11",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.451,
-   "pts3d": [
-    [
-     179594.705,
-     576247.894,
-     280.44
-    ],
-    [
-     179594.682,
-     576247.839,
-     280.44
-    ],
-    [
-     179597.826,
-     576246.569,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R12",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.226,
-   "pts3d": [
-    [
-     179595.219,
-     576248.9,
-     280.44
-    ],
-    [
-     179594.798,
-     576247.857,
-     280.44
-    ],
-    [
-     179594.705,
-     576247.894,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R13",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.057,
-   "pts3d": [
-    [
-     179594.065,
-     576246.042,
-     280.44
-    ],
-    [
-     179594.797,
-     576247.857,
-     280.44
-    ],
-    [
-     179594.705,
-     576247.894,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R14",
-   "zone": "G-MASTER",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.058,
-   "pts3d": [
-    [
-     179593.171,
-     576250.379,
-     280.44
-    ],
-    [
-     179592.945,
-     576249.818,
-     280.44
-    ],
-    [
-     179595.219,
-     576248.9,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R15",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R16",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.02,
-   "pts3d": [
-    [
-     179594.661,
-     576250.579,
-     282.7
-    ],
-    [
-     179594.661,
-     576250.579,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R17",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179596.703,
-     576246.259,
-     281.6
-    ],
-    [
-     179596.703,
-     576246.259,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R18",
-   "zone": "G-MASTER",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 15.558,
-   "pts3d": [
-    [
-     179597.479,
-     576245.946,
-     283.72
-    ],
-    [
-     179594.232,
-     576237.903,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R19",
-   "zone": "G-MASTER",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.837,
-   "pts3d": [
-    [
-     179596.703,
-     576246.259,
-     283.72
-    ],
-    [
-     179597.479,
-     576245.946,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R20",
-   "zone": "G-MASTER",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.357,
-   "pts3d": [
-    [
-     179596.619,
-     576248.035,
-     283.72
-    ],
-    [
-     179596.015,
-     576246.537,
-     283.72
-    ],
-    [
-     179596.703,
-     576246.259,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R21",
-   "zone": "G-MASTER",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.933,
-   "pts3d": [
-    [
-     179593.991,
-     576249.172,
-     283.72
-    ],
-    [
-     179593.965,
-     576249.107,
-     283.72
-    ],
-    [
-     179596.619,
-     576248.035,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R22",
-   "zone": "G-MASTER",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.651,
-   "pts3d": [
-    [
-     179594.661,
-     576250.579,
-     283.72
-    ],
-    [
-     179594.079,
-     576249.136,
-     283.72
-    ],
-    [
-     179593.991,
-     576249.172,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MASTER-R23",
-   "zone": "G-MASTER",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R01",
-   "zone": "G-CLOSET",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179594.424,
-     576245.027,
-     280.8
-    ],
-    [
-     179594.424,
-     576245.027,
-     280.44
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R02",
-   "zone": "G-CLOSET",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 16.051,
-   "pts3d": [
-    [
-     179594.424,
-     576245.027,
-     280.44
-    ],
-    [
-     179591.924,
-     576238.835,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R03",
-   "zone": "G-CLOSET",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     280.44
-    ],
-    [
-     179600.615,
-     576235.326,
-     281.4
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R04",
-   "zone": "G-CLOSET",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179596.803,
-     576244.066,
-     281.6
-    ],
-    [
-     179596.803,
-     576244.066,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R05",
-   "zone": "G-CLOSET",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 13.484,
-   "pts3d": [
-    [
-     179596.803,
-     576244.066,
-     283.72
-    ],
-    [
-     179594.303,
-     576237.874,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R06",
-   "zone": "G-CLOSET",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.978,
-   "pts3d": [
-    [
-     179596.27,
-     576245.359,
-     283.72
-    ],
-    [
-     179595.896,
-     576244.432,
-     283.72
-    ],
-    [
-     179596.803,
-     576244.066,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R07",
-   "zone": "G-CLOSET",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.3,
-   "pts3d": [
-    [
-     179595.065,
-     576245.846,
-     283.72
-    ],
-    [
-     179596.27,
-     576245.359,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-CLOSET-R08",
-   "zone": "G-CLOSET",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R01",
-   "zone": "G-MBATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179591.817,
-     576246.079,
-     281.7
-    ],
-    [
-     179591.817,
-     576246.079,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R02",
-   "zone": "G-MBATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.22,
-   "pts3d": [
-    [
-     179592.234,
-     576245.91,
-     282.5
-    ],
-    [
-     179592.234,
-     576245.91,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R03",
-   "zone": "G-MBATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.22,
-   "pts3d": [
-    [
-     179591.759,
-     576246.867,
-     282.5
-    ],
-    [
-     179591.759,
-     576246.867,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R04",
-   "zone": "G-MBATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.02,
-   "pts3d": [
-    [
-     179593.422,
-     576245.431,
-     281.7
-    ],
-    [
-     179593.422,
-     576245.431,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R05",
-   "zone": "G-MBATH",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.12,
-   "pts3d": [
-    [
-     179592.694,
-     576247.985,
-     281.6
-    ],
-    [
-     179592.694,
-     576247.985,
-     283.72
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R06",
-   "zone": "G-MBATH",
-   "plane": "plenum",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 17.131,
-   "pts3d": [
-    [
-     179593.422,
-     576245.431,
-     283.72
-    ],
-    [
-     179590.922,
-     576239.239,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R07",
-   "zone": "G-MBATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.281,
-   "pts3d": [
-    [
-     179592.234,
-     576245.91,
-     283.72
-    ],
-    [
-     179593.422,
-     576245.431,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R08",
-   "zone": "G-MBATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.45,
-   "pts3d": [
-    [
-     179591.817,
-     576246.079,
-     283.72
-    ],
-    [
-     179592.234,
-     576245.91,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R09",
-   "zone": "G-MBATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.058,
-   "pts3d": [
-    [
-     179591.759,
-     576246.867,
-     283.72
-    ],
-    [
-     179591.493,
-     576246.209,
-     283.72
-    ],
-    [
-     179591.817,
-     576246.079,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R10",
-   "zone": "G-MBATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.351,
-   "pts3d": [
-    [
-     179592.934,
-     576246.706,
-     283.72
-    ],
-    [
-     179592.559,
-     576245.779,
-     283.72
-    ],
-    [
-     179592.234,
-     576245.91,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R11",
-   "zone": "G-MBATH",
-   "plane": "plenum",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.797,
-   "pts3d": [
-    [
-     179592.694,
-     576247.985,
-     283.72
-    ],
-    [
-     179592.284,
-     576246.968,
-     283.72
-    ],
-    [
-     179592.934,
-     576246.706,
-     283.72
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "G-MBATH-R12",
-   "zone": "G-MBATH",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.12,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ]
-   ],
-   "note": "אל MDB",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R01",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179597.294,
-     576245.936,
-     284.9
-    ],
-    [
-     179597.294,
-     576245.936,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R02",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179599.341,
-     576245.11,
-     284.9
-    ],
-    [
-     179599.341,
-     576245.11,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R03",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.118,
-     576242.189,
-     284.65
-    ],
-    [
-     179597.118,
-     576242.189,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R04",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.35,
-     576242.095,
-     284.65
-    ],
-    [
-     179597.35,
-     576242.095,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R05",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179594.611,
-     576246.281,
-     284.65
-    ],
-    [
-     179594.611,
-     576246.281,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R06",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179595.202,
-     576242.962,
-     284.65
-    ],
-    [
-     179595.202,
-     576242.962,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R07",
-   "zone": "F-R1",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 3.849,
-   "pts3d": [
-    [
-     179597.35,
-     576242.095,
-     284.29
-    ],
-    [
-     179596.215,
-     576239.285,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R08",
-   "zone": "F-R1",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179597.118,
-     576242.189,
-     284.29
-    ],
-    [
-     179597.35,
-     576242.095,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R09",
-   "zone": "F-R1",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.066,
-   "pts3d": [
-    [
-     179595.202,
-     576242.962,
-     284.29
-    ],
-    [
-     179597.118,
-     576242.189,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R10",
-   "zone": "F-R1",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.259,
-   "pts3d": [
-    [
-     179599.341,
-     576245.11,
-     284.29
-    ],
-    [
-     179598.016,
-     576241.827,
-     284.29
-    ],
-    [
-     179597.35,
-     576242.095,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R11",
-   "zone": "F-R1",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.208,
-   "pts3d": [
-    [
-     179597.294,
-     576245.936,
-     284.29
-    ],
-    [
-     179599.341,
-     576245.11,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R12",
-   "zone": "F-R1",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.301,
-   "pts3d": [
-    [
-     179594.611,
-     576246.281,
-     284.29
-    ],
-    [
-     179594.867,
-     576246.916,
-     284.29
-    ],
-    [
-     179597.294,
-     576245.936,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R13",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.36,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R14",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179592.674,
-     576246.829,
-     286.55
-    ],
-    [
-     179592.674,
-     576246.829,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R15",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179594.054,
-     576245.01,
-     285.45
-    ],
-    [
-     179594.054,
-     576245.01,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R16",
-   "zone": "F-R1",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 6.589,
-   "pts3d": [
-    [
-     179597.052,
-     576244.074,
-     287.21
-    ],
-    [
-     179595.272,
-     576239.666,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R17",
-   "zone": "F-R1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.979,
-   "pts3d": [
-    [
-     179594.681,
-     576245.356,
-     287.21
-    ],
-    [
-     179594.569,
-     576245.076,
-     287.21
-    ],
-    [
-     179597.052,
-     576244.074,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R18",
-   "zone": "F-R1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.007,
-   "pts3d": [
-    [
-     179594.054,
-     576245.01,
-     287.21
-    ],
-    [
-     179594.262,
-     576245.525,
-     287.21
-    ],
-    [
-     179594.681,
-     576245.356,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R19",
-   "zone": "F-R1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.028,
-   "pts3d": [
-    [
-     179592.674,
-     576246.829,
-     287.21
-    ],
-    [
-     179592.444,
-     576246.259,
-     287.21
-    ],
-    [
-     179594.681,
-     576245.356,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R1-R20",
-   "zone": "F-R1",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R01",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179594.602,
-     576239.269,
-     284.9
-    ],
-    [
-     179594.602,
-     576239.269,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R02",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.61,
-   "pts3d": [
-    [
-     179596.649,
-     576238.444,
-     284.9
-    ],
-    [
-     179596.649,
-     576238.444,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R03",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.081,
-     576242.096,
-     284.65
-    ],
-    [
-     179597.081,
-     576242.096,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R04",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.312,
-     576242.003,
-     284.65
-    ],
-    [
-     179597.312,
-     576242.003,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R05",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179593.181,
-     576242.474,
-     284.65
-    ],
-    [
-     179593.181,
-     576242.474,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R06",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179595.574,
-     576238.876,
-     284.65
-    ],
-    [
-     179595.574,
-     576238.876,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R07",
-   "zone": "F-R2",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 0.718,
-   "pts3d": [
-    [
-     179596.649,
-     576238.444,
-     284.29
-    ],
-    [
-     179596.88,
-     576239.016,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R08",
-   "zone": "F-R2",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.159,
-   "pts3d": [
-    [
-     179595.574,
-     576238.876,
-     284.29
-    ],
-    [
-     179596.649,
-     576238.444,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R09",
-   "zone": "F-R2",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.048,
-   "pts3d": [
-    [
-     179594.602,
-     576239.269,
-     284.29
-    ],
-    [
-     179595.574,
-     576238.876,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R10",
-   "zone": "F-R2",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.742,
-   "pts3d": [
-    [
-     179597.081,
-     576242.096,
-     284.29
-    ],
-    [
-     179595.752,
-     576238.804,
-     284.29
-    ],
-    [
-     179595.574,
-     576238.876,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R11",
-   "zone": "F-R2",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179597.312,
-     576242.003,
-     284.29
-    ],
-    [
-     179597.081,
-     576242.096,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R12",
-   "zone": "F-R2",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.867,
-   "pts3d": [
-    [
-     179593.181,
-     576242.474,
-     284.29
-    ],
-    [
-     179593.597,
-     576243.503,
-     284.29
-    ],
-    [
-     179597.081,
-     576242.096,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R13",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.36,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R14",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179590.225,
-     576240.761,
-     286.55
-    ],
-    [
-     179590.225,
-     576240.761,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R15",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179592.501,
-     576241.001,
-     285.45
-    ],
-    [
-     179592.501,
-     576241.001,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R16",
-   "zone": "F-R2",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 3.55,
-   "pts3d": [
-    [
-     179595.283,
-     576240.988,
-     287.21
-    ],
-    [
-     179594.822,
-     576239.847,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R17",
-   "zone": "F-R2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.614,
-   "pts3d": [
-    [
-     179592.501,
-     576241.001,
-     287.21
-    ],
-    [
-     179592.886,
-     576241.955,
-     287.21
-    ],
-    [
-     179595.283,
-     576240.988,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R18",
-   "zone": "F-R2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.012,
-   "pts3d": [
-    [
-     179591.923,
-     576240.53,
-     287.21
-    ],
-    [
-     179592.168,
-     576241.136,
-     287.21
-    ],
-    [
-     179592.501,
-     576241.001,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R19",
-   "zone": "F-R2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.083,
-   "pts3d": [
-    [
-     179590.225,
-     576240.761,
-     287.21
-    ],
-    [
-     179590.383,
-     576241.152,
-     287.21
-    ],
-    [
-     179591.923,
-     576240.53,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-R2-R20",
-   "zone": "F-R2",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R01",
-   "zone": "F-BATH1",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.66,
-   "pts3d": [
-    [
-     179593.279,
-     576242.983,
-     285.55
-    ],
-    [
-     179593.279,
-     576242.983,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R02",
-   "zone": "F-BATH1",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179593.311,
-     576243.062,
-     286.35
-    ],
-    [
-     179593.311,
-     576243.062,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R03",
-   "zone": "F-BATH1",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179593.682,
-     576243.982,
-     286.35
-    ],
-    [
-     179593.682,
-     576243.982,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R04",
-   "zone": "F-BATH1",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179594.054,
-     576245.01,
-     285.45
-    ],
-    [
-     179594.054,
-     576245.01,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R05",
-   "zone": "F-BATH1",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 7.255,
-   "pts3d": [
-    [
-     179593.279,
-     576242.983,
-     287.21
-    ],
-    [
-     179592.407,
-     576240.822,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R06",
-   "zone": "F-BATH1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.085,
-   "pts3d": [
-    [
-     179593.311,
-     576243.062,
-     287.21
-    ],
-    [
-     179593.279,
-     576242.983,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R07",
-   "zone": "F-BATH1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.992,
-   "pts3d": [
-    [
-     179593.682,
-     576243.982,
-     287.21
-    ],
-    [
-     179593.311,
-     576243.062,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R08",
-   "zone": "F-BATH1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.057,
-   "pts3d": [
-    [
-     179592.734,
-     576244.303,
-     287.21
-    ],
-    [
-     179592.755,
-     576244.356,
-     287.21
-    ],
-    [
-     179593.682,
-     576243.982,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R09",
-   "zone": "F-BATH1",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.133,
-   "pts3d": [
-    [
-     179594.054,
-     576245.01,
-     287.21
-    ],
-    [
-     179593.645,
-     576243.997,
-     287.21
-    ],
-    [
-     179593.682,
-     576243.982,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH1-R10",
-   "zone": "F-BATH1",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R01",
-   "zone": "F-BATH2",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.66,
-   "pts3d": [
-    [
-     179593.093,
-     576242.523,
-     285.55
-    ],
-    [
-     179593.093,
-     576242.523,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R02",
-   "zone": "F-BATH2",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179593.262,
-     576242.94,
-     286.35
-    ],
-    [
-     179593.262,
-     576242.94,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R03",
-   "zone": "F-BATH2",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179592.806,
-     576241.812,
-     286.35
-    ],
-    [
-     179592.806,
-     576241.812,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R04",
-   "zone": "F-BATH2",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179592.501,
-     576241.001,
-     285.45
-    ],
-    [
-     179592.501,
-     576241.001,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R05",
-   "zone": "F-BATH2",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 5.106,
-   "pts3d": [
-    [
-     179592.501,
-     576241.001,
-     287.21
-    ],
-    [
-     179592.425,
-     576240.815,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R06",
-   "zone": "F-BATH2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.866,
-   "pts3d": [
-    [
-     179592.806,
-     576241.812,
-     287.21
-    ],
-    [
-     179592.501,
-     576241.001,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R07",
-   "zone": "F-BATH2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.767,
-   "pts3d": [
-    [
-     179593.093,
-     576242.523,
-     287.21
-    ],
-    [
-     179592.806,
-     576241.812,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R08",
-   "zone": "F-BATH2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.45,
-   "pts3d": [
-    [
-     179593.262,
-     576242.94,
-     287.21
-    ],
-    [
-     179593.093,
-     576242.523,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R09",
-   "zone": "F-BATH2",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.233,
-   "pts3d": [
-    [
-     179591.966,
-     576242.402,
-     287.21
-    ],
-    [
-     179591.879,
-     576242.186,
-     287.21
-    ],
-    [
-     179592.806,
-     576241.812,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-BATH2-R10",
-   "zone": "F-BATH2",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R01",
-   "zone": "F-GAL",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179598.944,
-     576243.862,
-     284.65
-    ],
-    [
-     179598.944,
-     576243.862,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R02",
-   "zone": "F-GAL",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179599.038,
-     576244.094,
-     284.65
-    ],
-    [
-     179599.038,
-     576244.094,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R03",
-   "zone": "F-GAL",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.576,
-     576240.473,
-     284.65
-    ],
-    [
-     179597.576,
-     576240.473,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R04",
-   "zone": "F-GAL",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.611,
-   "pts3d": [
-    [
-     179597.576,
-     576240.473,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R05",
-   "zone": "F-GAL",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.655,
-   "pts3d": [
-    [
-     179598.944,
-     576243.862,
-     284.29
-    ],
-    [
-     179597.576,
-     576240.473,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R06",
-   "zone": "F-GAL",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179599.038,
-     576244.094,
-     284.29
-    ],
-    [
-     179598.944,
-     576243.862,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R07",
-   "zone": "F-GAL",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.36,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R08",
-   "zone": "F-GAL",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179597.236,
-     576239.628,
-     285.45
-    ],
-    [
-     179597.236,
-     576239.628,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R09",
-   "zone": "F-GAL",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 0.7,
-   "pts3d": [
-    [
-     179597.236,
-     576239.628,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R10",
-   "zone": "F-GAL",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.729,
-   "pts3d": [
-    [
-     179597.824,
-     576239.318,
-     287.21
-    ],
-    [
-     179597.85,
-     576239.38,
-     287.21
-    ],
-    [
-     179597.236,
-     576239.628,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R11",
-   "zone": "F-GAL",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.248,
-   "pts3d": [
-    [
-     179598.654,
-     576241.407,
-     287.21
-    ],
-    [
-     179597.824,
-     576239.318,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R12",
-   "zone": "F-GAL",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.25,
-   "pts3d": [
-    [
-     179599.496,
-     576243.493,
-     287.21
-    ],
-    [
-     179598.654,
-     576241.407,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-GAL-R13",
-   "zone": "F-GAL",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R01",
-   "zone": "F-TN",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179595.037,
-     576247.17,
-     284.75
-    ],
-    [
-     179595.037,
-     576247.17,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R02",
-   "zone": "F-TN",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 11.734,
-   "pts3d": [
-    [
-     179595.037,
-     576247.17,
-     284.29
-    ],
-    [
-     179592.464,
-     576240.799,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R03",
-   "zone": "F-TN",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.36,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R04",
-   "zone": "F-TN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179597.002,
-     576246.377,
-     285.45
-    ],
-    [
-     179597.002,
-     576246.377,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R05",
-   "zone": "F-TN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179598.859,
-     576245.626,
-     286.55
-    ],
-    [
-     179598.859,
-     576245.626,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R06",
-   "zone": "F-TN",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179593.162,
-     576247.927,
-     286.55
-    ],
-    [
-     179593.162,
-     576247.927,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R07",
-   "zone": "F-TN",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 7.611,
-   "pts3d": [
-    [
-     179598.859,
-     576245.626,
-     287.21
-    ],
-    [
-     179596.287,
-     576239.256,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R08",
-   "zone": "F-TN",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.002,
-   "pts3d": [
-    [
-     179597.002,
-     576246.377,
-     287.21
-    ],
-    [
-     179598.859,
-     576245.626,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R09",
-   "zone": "F-TN",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.142,
-   "pts3d": [
-    [
-     179593.162,
-     576247.927,
-     287.21
-    ],
-    [
-     179597.002,
-     576246.377,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TN-R10",
-   "zone": "F-TN",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R01",
-   "zone": "F-TS",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179596.091,
-     576238.346,
-     284.75
-    ],
-    [
-     179596.091,
-     576238.346,
-     284.29
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R02",
-   "zone": "F-TS",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.499,
-   "pts3d": [
-    [
-     179596.091,
-     576238.346,
-     284.29
-    ],
-    [
-     179596.434,
-     576239.196,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R03",
-   "zone": "F-TS",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.36,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R04",
-   "zone": "F-TS",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.76,
-   "pts3d": [
-    [
-     179594.094,
-     576239.151,
-     285.45
-    ],
-    [
-     179594.094,
-     576239.151,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R05",
-   "zone": "F-TS",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179591.947,
-     576239.095,
-     286.55
-    ],
-    [
-     179591.947,
-     576239.095,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R06",
-   "zone": "F-TS",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179590.411,
-     576241.808,
-     286.55
-    ],
-    [
-     179590.411,
-     576241.808,
-     287.21
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R07",
-   "zone": "F-TS",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 3.653,
-   "pts3d": [
-    [
-     179594.094,
-     576239.151,
-     287.21
-    ],
-    [
-     179594.438,
-     576240.002,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R08",
-   "zone": "F-TS",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.826,
-   "pts3d": [
-    [
-     179591.947,
-     576239.095,
-     287.21
-    ],
-    [
-     179592.267,
-     576239.889,
-     287.21
-    ],
-    [
-     179594.094,
-     576239.151,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R09",
-   "zone": "F-TS",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.381,
-   "pts3d": [
-    [
-     179590.411,
-     576241.808,
-     287.21
-    ],
-    [
-     179589.684,
-     576240.009,
-     287.21
-    ],
-    [
-     179591.947,
-     576239.095,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "F-TS-R10",
-   "zone": "F-TS",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R01",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.06,
-   "pts3d": [
-    [
-     179597.521,
-     576245.519,
-     280.1
-    ],
-    [
-     179597.521,
-     576245.519,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R02",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179593.637,
-     576245.345,
-     279.0
-    ],
-    [
-     179593.637,
-     576245.345,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R03",
-   "zone": "U-N",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 4.272,
-   "pts3d": [
-    [
-     179593.637,
-     576245.345,
-     280.16
-    ],
-    [
-     179592.549,
-     576242.65,
-     280.16
-    ],
-    [
-     179591.283,
-     576243.161,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R04",
-   "zone": "U-N",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.007,
-   "pts3d": [
-    [
-     179593.961,
-     576247.792,
-     280.16
-    ],
-    [
-     179593.066,
-     576245.575,
-     280.16
-    ],
-    [
-     179593.637,
-     576245.345,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R05",
-   "zone": "U-N",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.92,
-   "pts3d": [
-    [
-     179596.343,
-     576246.561,
-     280.16
-    ],
-    [
-     179596.437,
-     576246.793,
-     280.16
-    ],
-    [
-     179593.961,
-     576247.792,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R06",
-   "zone": "U-N",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.007,
-   "pts3d": [
-    [
-     179597.521,
-     576245.519,
-     280.16
-    ],
-    [
-     179597.718,
-     576246.006,
-     280.16
-    ],
-    [
-     179596.343,
-     576246.561,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R07",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179591.283,
-     576243.161,
-     280.16
-    ],
-    [
-     179591.283,
-     576243.161,
-     279.7
-    ]
-   ],
-   "note": "אל DB-U2",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R08",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179595.186,
-     576249.689,
-     278.2
-    ],
-    [
-     179595.186,
-     576249.689,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R09",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179595.418,
-     576249.595,
-     278.2
-    ],
-    [
-     179595.418,
-     576249.595,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R10",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179593.647,
-     576245.125,
-     278.2
-    ],
-    [
-     179593.647,
-     576245.125,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R11",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179592.785,
-     576249.411,
-     278.2
-    ],
-    [
-     179592.785,
-     576249.411,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R12",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.528,
-     576248.743,
-     278.2
-    ],
-    [
-     179597.528,
-     576248.743,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R13",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.198,
-     576244.718,
-     278.2
-    ],
-    [
-     179597.198,
-     576244.718,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R14",
-   "zone": "U-N",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 4.163,
-   "pts3d": [
-    [
-     179593.647,
-     576245.125,
-     277.84
-    ],
-    [
-     179592.634,
-     576242.616,
-     277.84
-    ],
-    [
-     179591.283,
-     576243.161,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R15",
-   "zone": "U-N",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.397,
-   "pts3d": [
-    [
-     179597.198,
-     576244.718,
-     277.84
-    ],
-    [
-     179596.841,
-     576243.835,
-     277.84
-    ],
-    [
-     179593.647,
-     576245.125,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R16",
-   "zone": "U-N",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 4.839,
-   "pts3d": [
-    [
-     179595.418,
-     576249.595,
-     277.84
-    ],
-    [
-     179593.618,
-     576245.137,
-     277.84
-    ],
-    [
-     179593.647,
-     576245.125,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R17",
-   "zone": "U-N",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179595.186,
-     576249.689,
-     277.84
-    ],
-    [
-     179595.418,
-     576249.595,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R18",
-   "zone": "U-N",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.275,
-   "pts3d": [
-    [
-     179597.528,
-     576248.743,
-     277.84
-    ],
-    [
-     179595.418,
-     576249.595,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R19",
-   "zone": "U-N",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 3.28,
-   "pts3d": [
-    [
-     179592.785,
-     576249.411,
-     277.84
-    ],
-    [
-     179593.218,
-     576250.483,
-     277.84
-    ],
-    [
-     179595.186,
-     576249.689,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-N-R20",
-   "zone": "U-N",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.26,
-   "pts3d": [
-    [
-     179591.283,
-     576243.161,
-     277.84
-    ],
-    [
-     179591.283,
-     576243.161,
-     279.1
-    ]
-   ],
-   "note": "אל DB-U2",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R01",
-   "zone": "U-P",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.06,
-   "pts3d": [
-    [
-     179595.893,
-     576241.486,
-     280.1
-    ],
-    [
-     179595.893,
-     576241.486,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R02",
-   "zone": "U-P",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179591.584,
-     576242.395,
-     279.0
-    ],
-    [
-     179591.584,
-     576242.395,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R03",
-   "zone": "U-P",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.163,
-   "pts3d": [
-    [
-     179591.584,
-     576242.395,
-     280.16
-    ],
-    [
-     179591.807,
-     576242.949,
-     280.16
-    ],
-    [
-     179591.283,
-     576243.161,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R04",
-   "zone": "U-P",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 4.401,
-   "pts3d": [
-    [
-     179595.307,
-     576241.646,
-     280.16
-    ],
-    [
-     179595.269,
-     576241.552,
-     280.16
-    ],
-    [
-     179591.283,
-     576243.161,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R05",
-   "zone": "U-P",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.673,
-   "pts3d": [
-    [
-     179595.893,
-     576241.486,
-     280.16
-    ],
-    [
-     179595.866,
-     576241.421,
-     280.16
-    ],
-    [
-     179595.307,
-     576241.646,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R06",
-   "zone": "U-P",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.7,
-   "pts3d": [
-    [
-     179595.569,
-     576242.296,
-     280.16
-    ],
-    [
-     179595.307,
-     576241.646,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R07",
-   "zone": "U-P",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179591.283,
-     576243.161,
-     280.16
-    ],
-    [
-     179591.283,
-     576243.161,
-     279.7
-    ]
-   ],
-   "note": "אל DB-U2",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R08",
-   "zone": "U-P",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179591.228,
-     576243.025,
-     278.2
-    ],
-    [
-     179591.228,
-     576243.025,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R09",
-   "zone": "U-P",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179596.073,
-     576241.932,
-     278.2
-    ],
-    [
-     179596.073,
-     576241.932,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R10",
-   "zone": "U-P",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 0.147,
-   "pts3d": [
-    [
-     179591.228,
-     576243.025,
-     277.84
-    ],
-    [
-     179591.283,
-     576243.161,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R11",
-   "zone": "U-P",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 5.555,
-   "pts3d": [
-    [
-     179596.073,
-     576241.932,
-     277.84
-    ],
-    [
-     179595.828,
-     576241.326,
-     277.84
-    ],
-    [
-     179591.283,
-     576243.161,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-P-R12",
-   "zone": "U-P",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.26,
-   "pts3d": [
-    [
-     179591.283,
-     576243.161,
-     277.84
-    ],
-    [
-     179591.283,
-     576243.161,
-     279.1
-    ]
-   ],
-   "note": "אל DB-U2",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R01",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 0.06,
-   "pts3d": [
-    [
-     179591.038,
-     576236.958,
-     280.1
-    ],
-    [
-     179591.038,
-     576236.958,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R02",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179589.798,
-     576241.501,
-     279.0
-    ],
-    [
-     179589.798,
-     576241.501,
-     280.16
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R03",
-   "zone": "U-S",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.697,
-   "pts3d": [
-    [
-     179589.798,
-     576241.501,
-     280.16
-    ],
-    [
-     179590.247,
-     576242.614,
-     280.16
-    ],
-    [
-     179589.786,
-     576242.8,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R04",
-   "zone": "U-S",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.897,
-   "pts3d": [
-    [
-     179591.233,
-     576240.653,
-     280.16
-    ],
-    [
-     179591.326,
-     576240.884,
-     280.16
-    ],
-    [
-     179589.798,
-     576241.501,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R05",
-   "zone": "U-S",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.15,
-   "pts3d": [
-    [
-     179590.493,
-     576238.687,
-     280.16
-    ],
-    [
-     179591.28,
-     576240.635,
-     280.16
-    ],
-    [
-     179591.233,
-     576240.653,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R06",
-   "zone": "U-S",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.553,
-   "pts3d": [
-    [
-     179591.038,
-     576236.958,
-     280.16
-    ],
-    [
-     179591.563,
-     576238.256,
-     280.16
-    ],
-    [
-     179590.493,
-     576238.687,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R07",
-   "zone": "U-S",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.674,
-   "pts3d": [
-    [
-     179593.681,
-     576239.727,
-     280.16
-    ],
-    [
-     179593.66,
-     576239.674,
-     280.16
-    ],
-    [
-     179591.233,
-     576240.653,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R08",
-   "zone": "U-S",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 2.255,
-   "pts3d": [
-    [
-     179593.048,
-     576237.725,
-     280.16
-    ],
-    [
-     179593.831,
-     576239.666,
-     280.16
-    ],
-    [
-     179593.681,
-     576239.727,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R09",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179589.786,
-     576242.8,
-     280.16
-    ],
-    [
-     179589.786,
-     576242.8,
-     279.7
-    ]
-   ],
-   "note": "אל DB-U1",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R10",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.66,
-   "pts3d": [
-    [
-     179593.597,
-     576241.531,
-     278.5
-    ],
-    [
-     179593.597,
-     576241.531,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R11",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179593.04,
-     576241.756,
-     278.2
-    ],
-    [
-     179593.04,
-     576241.756,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R12",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179592.484,
-     576241.981,
-     278.2
-    ],
-    [
-     179592.484,
-     576241.981,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R13",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179592.429,
-     576236.396,
-     278.2
-    ],
-    [
-     179592.429,
-     576236.396,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R14",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179592.197,
-     576236.49,
-     278.2
-    ],
-    [
-     179592.197,
-     576236.49,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R15",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179591.765,
-     576242.001,
-     278.2
-    ],
-    [
-     179591.765,
-     576242.001,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R16",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179591.279,
-     576242.467,
-     278.2
-    ],
-    [
-     179591.279,
-     576242.467,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R17",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179593.431,
-     576235.992,
-     278.2
-    ],
-    [
-     179593.431,
-     576235.992,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R18",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179590.544,
-     576237.157,
-     278.2
-    ],
-    [
-     179590.544,
-     576237.157,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R19",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179589.374,
-     576237.63,
-     278.2
-    ],
-    [
-     179589.374,
-     576237.63,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R20",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179588.659,
-     576238.681,
-     278.2
-    ],
-    [
-     179588.659,
-     576238.681,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R21",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 1.759,
-   "pts3d": [
-    [
-     179591.279,
-     576242.467,
-     277.84
-    ],
-    [
-     179591.185,
-     576242.235,
-     277.84
-    ],
-    [
-     179589.786,
-     576242.8,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R22",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.876,
-   "pts3d": [
-    [
-     179591.765,
-     576242.001,
-     277.84
-    ],
-    [
-     179591.859,
-     576242.233,
-     277.84
-    ],
-    [
-     179591.279,
-     576242.467,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R23",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.924,
-   "pts3d": [
-    [
-     179592.484,
-     576241.981,
-     277.84
-    ],
-    [
-     179592.39,
-     576241.749,
-     277.84
-    ],
-    [
-     179591.765,
-     576242.001,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R24",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.6,
-   "pts3d": [
-    [
-     179593.04,
-     576241.756,
-     277.84
-    ],
-    [
-     179592.484,
-     576241.981,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R25",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.6,
-   "pts3d": [
-    [
-     179593.597,
-     576241.531,
-     277.84
-    ],
-    [
-     179593.04,
-     576241.756,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R26",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 4.739,
-   "pts3d": [
-    [
-     179588.659,
-     576238.681,
-     277.84
-    ],
-    [
-     179590.247,
-     576242.614,
-     277.84
-    ],
-    [
-     179589.786,
-     576242.8,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R27",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.763,
-   "pts3d": [
-    [
-     179589.374,
-     576237.63,
-     277.84
-    ],
-    [
-     179589.639,
-     576238.285,
-     277.84
-    ],
-    [
-     179588.659,
-     576238.681,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R28",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.262,
-   "pts3d": [
-    [
-     179590.544,
-     576237.157,
-     277.84
-    ],
-    [
-     179589.374,
-     576237.63,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R29",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.783,
-   "pts3d": [
-    [
-     179592.197,
-     576236.49,
-     277.84
-    ],
-    [
-     179590.544,
-     576237.157,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R30",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.25,
-   "pts3d": [
-    [
-     179592.429,
-     576236.396,
-     277.84
-    ],
-    [
-     179592.197,
-     576236.49,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R31",
-   "zone": "U-S",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.08,
-   "pts3d": [
-    [
-     179593.431,
-     576235.992,
-     277.84
-    ],
-    [
-     179592.429,
-     576236.396,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-S-R32",
-   "zone": "U-S",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.26,
-   "pts3d": [
-    [
-     179589.786,
-     576242.8,
-     277.84
-    ],
-    [
-     179589.786,
-     576242.8,
-     279.1
-    ]
-   ],
-   "note": "אל DB-U1",
-   "status": "proposal"
-  },
-  {
-   "id": "U-ST-R01",
-   "zone": "U-ST",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.36,
-   "pts3d": [
-    [
-     179597.737,
-     576234.934,
-     278.2
-    ],
-    [
-     179597.737,
-     576234.934,
-     277.84
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "U-ST-R02",
-   "zone": "U-ST",
-   "plane": "floor",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 14.635,
-   "pts3d": [
-    [
-     179597.737,
-     576234.934,
-     277.84
-    ],
-    [
-     179599.353,
-     576238.937,
-     277.84
-    ],
-    [
-     179589.786,
-     576242.8,
-     277.84
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-ST-R03",
-   "zone": "U-ST",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.26,
-   "pts3d": [
-    [
-     179589.786,
-     576242.8,
-     277.84
-    ],
-    [
-     179589.786,
-     576242.8,
-     279.1
-    ]
-   ],
-   "note": "אל DB-U1",
-   "status": "proposal"
-  },
-  {
-   "id": "U-ST-R04",
-   "zone": "U-ST",
-   "plane": "slab",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 10.275,
-   "pts3d": [
-    [
-     179595.749,
-     576237.439,
-     280.16
-    ],
-    [
-     179596.775,
-     576239.978,
-     280.16
-    ],
-    [
-     179589.786,
-     576242.8,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-ST-R05",
-   "zone": "U-ST",
-   "plane": "slab",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 9.256,
-   "pts3d": [
-    [
-     179597.3,
-     576236.403,
-     287.21
-    ],
-    [
-     179597.442,
-     576236.755,
-     287.21
-    ],
-    [
-     179595.749,
-     576237.439,
-     287.21
-    ],
-    [
-     179595.749,
-     576237.439,
-     280.16
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "U-ST-R06",
-   "zone": "U-ST",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179589.786,
-     576242.8,
-     280.16
-    ],
-    [
-     179589.786,
-     576242.8,
-     279.7
-    ]
-   ],
-   "note": "אל DB-U1",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R01",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179599.704,
-     576240.6,
-     288.2
-    ],
-    [
-     179599.704,
-     576240.6,
-     287.34
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R02",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179598.035,
-     576241.274,
-     288.2
-    ],
-    [
-     179598.035,
-     576241.274,
-     287.34
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R03",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.86,
-   "pts3d": [
-    [
-     179597.2,
-     576241.611,
-     288.2
-    ],
-    [
-     179597.2,
-     576241.611,
-     287.34
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R04",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "drop",
-   "D_mm": 20,
-   "length_m": 0.46,
-   "pts3d": [
-    [
-     179593.584,
-     576238.245,
-     287.8
-    ],
-    [
-     179593.584,
-     576238.245,
-     287.34
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R05",
-   "zone": "R-ROOF",
-   "plane": "riser",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 5.701,
-   "pts3d": [
-    [
-     179598.035,
-     576241.274,
-     287.34
-    ],
-    [
-     179597.09,
-     576238.932,
-     287.34
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.34
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R06",
-   "zone": "R-ROOF",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.901,
-   "pts3d": [
-    [
-     179597.2,
-     576241.611,
-     287.34
-    ],
-    [
-     179598.035,
-     576241.274,
-     287.34
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R07",
-   "zone": "R-ROOF",
-   "plane": "floor",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 1.8,
-   "pts3d": [
-    [
-     179599.704,
-     576240.6,
-     287.34
-    ],
-    [
-     179598.035,
-     576241.274,
-     287.34
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R08",
-   "zone": "R-ROOF",
-   "plane": "riser",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 7.868,
-   "pts3d": [
-    [
-     179593.584,
-     576238.245,
-     287.34
-    ],
-    [
-     179594.313,
-     576240.053,
-     287.34
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.34
-    ],
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R09",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 1.36,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     284.29
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R10",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 2.26,
-   "pts3d": [
-    [
-     179594.14,
-     576238.021,
-     289.6
-    ],
-    [
-     179594.14,
-     576238.021,
-     287.34
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R11",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "riser",
-   "D_mm": 20,
-   "length_m": 1.16,
-   "pts3d": [
-    [
-     179594.604,
-     576237.834,
-     288.5
-    ],
-    [
-     179594.604,
-     576237.834,
-     287.34
-    ]
-   ],
-   "note": "בקיר",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R12",
-   "zone": "R-ROOF",
-   "plane": "riser",
-   "kind": "homerun",
-   "D_mm": 25,
-   "length_m": 3.848,
-   "pts3d": [
-    [
-     179594.604,
-     576237.834,
-     287.34
-    ],
-    [
-     179595.333,
-     576239.641,
-     287.34
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.34
-    ],
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R13",
-   "zone": "R-ROOF",
-   "plane": "roof",
-   "kind": "branch",
-   "D_mm": 20,
-   "length_m": 0.5,
-   "pts3d": [
-    [
-     179594.14,
-     576238.021,
-     287.34
-    ],
-    [
-     179594.604,
-     576237.834,
-     287.34
-    ]
-   ],
-   "note": "",
-   "status": "proposal"
-  },
-  {
-   "id": "R-ROOF-R14",
-   "zone": "R-ROOF",
-   "plane": "wall",
-   "kind": "panelDrop",
-   "D_mm": 25,
-   "length_m": 0.96,
-   "pts3d": [
-    [
-     179596.973,
-     576238.979,
-     287.21
-    ],
-    [
-     179596.973,
-     576238.979,
-     286.25
-    ]
-   ],
-   "note": "אל DB-1",
-   "status": "proposal"
-  },
-  {
-   "id": "FEED-R01",
-   "zone": "FEED",
-   "plane": "feeder",
-   "kind": "feeder",
-   "D_mm": 32,
-   "length_m": 9.818,
-   "pts3d": [
-    [
-     179600.615,
-     576235.326,
-     282.6
-    ],
-    [
-     179600.615,
-     576235.326,
-     283.72
-    ],
-    [
-     179601.373,
-     576237.203,
-     283.72
-    ],
-    [
-     179596.973,
-     576238.979,
-     283.72
-    ],
-    [
-     179596.973,
-     576238.979,
-     285.65
-    ]
-   ],
-   "note": "הזנה לתת-לוח קומה א' – בהנמכה ואז בקיר הגלריה",
-   "status": "proposal"
+   "panel": "MDB"
   }
  ],
  "checks": [
@@ -21101,17 +11400,7 @@
   },
   "points": 209,
   "switchStations": 26,
-  "coves_m": 56.846,
-  "conduit_m": {
-   "wall": 200.47,
-   "slab": 202.292,
-   "floor": 237.549,
-   "plenum": 164.377,
-   "riser": 17.417,
-   "roof": 0.5,
-   "feeder": 9.818
-  },
-  "conduitTotal_m": 832.423,
+  "coves_m": 56.646,
   "checksFailed": 0
  },
  "steps": [

@@ -55,6 +55,10 @@ export function buildBlocks(ctx) {
   // "as drawn" variant – shown with a red outline while the change is off, gone with it on
   const removedBy = {};
   for (const [id, g] of Object.entries(data.ownerChangesGeometry?.changes || {})) for (const wid of g.blocks?.removeWalls || []) if (typeof wid === 'string') removedBy[wid] = id;
+  // the chases and boxes of the electrical proposal (data/electrical/circuits.json) are really cut out of the blocks – from the step of the
+  // electrical preparation on; before it the wall is whole. Two sets of blocks per wall, one shown at a time
+  const EC = data.electricalCircuits, carve = {}, sets = [];
+  for (const c of [...(EC?.chases || []), ...(EC?.boxes || []).filter(b => b.host === 'block')]) (carve[c.wall] ||= []).push([...c.s, ...c.z, ...(c.side > 0 ? [c.thickness_m / 2 - c.depth_m, c.thickness_m / 2 + 0.01] : [-c.thickness_m / 2 - 0.01, -c.thickness_m / 2 + c.depth_m])]);
   for (const w0 of B.walls) {
     const rb = w0.removedBy || removedBy[w0.id];   // blocks.json removedBy (resolved by a point in tools/extract_blocks.py) or an id in the change
     const w = rb && !w0.variant ? { ...w0, ownerChange: rb, variant: { change: rb, show: 'original' } } : w0;
@@ -96,9 +100,9 @@ export function buildBlocks(ctx) {
     }
     // blocks beside concrete stop at its face (joints): the part inside is left out, the rest of the thickness stays. Counts unchanged
     const fits = fitOf(data, 'blocks', w.id) || [];
-    const fit = (list) => {
+    const cuts = carve[String(w.id).split('~')[0]], fit = (list, more = []) => {
       let out = list;
-      for (const [s0, s1, z0, z1, t0, t1] of fits) out = out.flatMap((r) => {
+      for (const [s0, s1, z0, z1, t0, t1] of [...fits, ...more]) out = out.flatMap((r) => {
         const [xa, xb, zz, h, ta = -t / 2, tb = t / 2] = r, a = Math.max(xa, s0), b = Math.min(xb, s1), c = Math.max(zz, z0), d = Math.min(zz + h, z1);
         if (b <= a || d <= c || t1 <= ta || t0 >= tb) return [r];
         return [[xa, a, zz, h, ta, tb], [b, xb, zz, h, ta, tb], [a, b, zz, c - zz, ta, tb], [a, b, d, zz + h - d, ta, tb], [a, b, c, d - c, ta, t0], [a, b, c, d - c, t1, tb]].filter(p => p[1] - p[0] > 0.005 && p[3] > 0.005 && p[5] - p[4] > 0.005);
@@ -108,22 +112,23 @@ export function buildBlocks(ctx) {
     const side = new THREE.Vector3(dir.z, 0, -dir.x);   // across the wall, same sense as the data (left of the axis)
     const mid = ([xa, xb, zz, h, ta = 0, tb = 0]) => { const c = p0.clone().addScaledVector(dir, (xa + xb) / 2).addScaledVector(side, (ta + tb) / 2); c.y = zz + h / 2; return c; };
     const g = new THREE.Group();
-    for (const [list0, mat] of [[full, fullM], [cut, cutM]]) {
-      const list = fit(list0);
+    for (const rough of cuts ? [0, 1] : [0]) for (const [list0, mat] of [[full, fullM], [cut, cutM]]) {
+      const J = DB.joint_m / 2, ends = (r, p) => { const [xa, xb, z0, hh, ta = -t / 2, tb = t / 2] = p, a = xa + (xa === r[0] ? J : 0), c = z0 + (z0 === r[2] ? J : 0); return [a, xb - (xb === r[1] ? J : 0), c, z0 + hh - (z0 + hh > r[2] + r[3] - 1e-6 ? J : 0) - c, ta, tb]; };
+      const list = rough ? list0.flatMap(r => fit([r], cuts).map(p => ends(r, p))) : fit(list0);   // a cut block stays one block: joints only round it, not round its pieces
       if (!list.length) continue;
-      const im = new THREE.InstancedMesh(unit, mat, list.length), M = new THREE.Matrix4(), S = new THREE.Vector3();
+      const im = new THREE.InstancedMesh(unit, mat, list.length), M = new THREE.Matrix4(), S = new THREE.Vector3(), jt = rough ? 0 : DB.joint_m;
       list.forEach((r, i) => {
         const [xa, xb, , h, ta = -t / 2, tb = t / 2] = r;
-        S.set((xb - xa) - DB.joint_m, h - DB.joint_m, tb - ta); M.compose(mid(r), q, S); im.setMatrixAt(i, M);
+        S.set((xb - xa) - jt, h - jt, tb - ta); M.compose(mid(r), q, S); im.setMatrixAt(i, M);
       });
-      im.castShadow = im.receiveShadow = true; g.add(im);
+      im.castShadow = im.receiveShadow = true; g.add(im); if (cuts) { sets.push([im, rough]); im.visible = !rough; }
     }
-    if (BD) for (const [list0, mat, tk, jt] of [[glue, mortM, t * DB.mortarInset, 0], [bed, bedM, t + DB.bedProud_m, 0]]) {
-      const list = fit(list0);
+    if (BD) for (const rough of cuts ? [0, 1] : [0]) for (const [list0, mat, tk, jt] of [[glue, mortM, t * DB.mortarInset, 0], [bed, bedM, t + DB.bedProud_m, 0]]) {
+      const list = fit(list0, rough ? cuts : []);
       if (!list.length) continue;
       const im = new THREE.InstancedMesh(unit, mat, list.length), M = new THREE.Matrix4(), S = new THREE.Vector3();
       list.forEach((r, i) => { const [xa, xb, , h, ta = -t / 2, tb = t / 2] = r; S.set(xb - xa - jt, h, tk - t + tb - ta); M.compose(mid(r), q, S); im.setMatrixAt(i, M); });
-      im.receiveShadow = true; im.userData.noSnap = true; g.add(im);
+      im.receiveShadow = true; im.userData.noSnap = true; g.add(im); if (cuts) { sets.push([im, rough]); im.visible = !rough; }
     }
     // with the change: the new / changed opening is filled red, half transparent (as the removed beam of OC-2) – Avihai 09.11
     if (w.ownerChange && w.variant?.show === 'changed') for (const o of w.openings) {
@@ -167,6 +172,7 @@ export function buildBlocks(ctx) {
       scene.add(lg); if (asDrawn && !lt.closure) { stats.lintels = (stats.lintels || 0) + 1; stats.lintel_m = (stats.lintel_m || 0) + lt.length_m; }
     }
   }
+  if (sets.length) { const from = registry.stepById('electricalRough'); registry.onChange((s) => { const on = s.stageIndex >= from ? 1 : 0; for (const [m, r] of sets) m.visible = r === on; }); }
   // roller-shutter boxes: inside the top of the opening; depth = the host wall (blocks.json depth_m – built-in box, Avihai 08.11)
   const covers = new Map(), coverOf = (mat) => covers.get(mat) || covers.set(mat, Object.assign(mat.clone(), { transparent: true, opacity: display.windows.coverOpacity, depthWrite: false })).get(mat);
   for (const b of B.shutterBoxes) {

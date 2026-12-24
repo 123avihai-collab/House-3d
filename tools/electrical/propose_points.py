@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""ח4 – electrical points per room (lighting, sockets, power, 3-phase, shutters, comm) + conduit routes + LED cove.
+"""ח4 – electrical points per room (lighting, sockets, power, 3-phase, shutters, comm) + LED cove.
 
 Counts per zone: tools/electrical/points-inputs.json (from Avihai's Excel, draft). Positions: planning rules + the
 architect's furniture blocks (sources/plumbing/אינסטלציה חתכים הכל.dxf, I-FURN / Q-SPCQ / P-SANR-FIXT, the same placement
 chain as the plumbing layer). Everything written is a design proposal (status "proposal" / "provisional").
 
-Routing (schematic, orthogonal in the house axes):
-  * low wall points (sockets, comm, appliances)  -> down in the wall -> floor fill under the tiles -> panel
-  * high wall points (switches, shutters, AC, heaters, wall lights) and ceiling lights -> up in the wall -> ceiling:
-      in the gypsum drop (ground floor, +3.10) or cast in the ceiling slab elsewhere -> panel
+The conduits, the circuits and the panel: tools/electrical/propose_circuits.py (run it after this one).
 Output: data/electrical/points.json.  Run: python3 tools/electrical/propose_points.py
 """
 import json, math, os, re, sys
@@ -216,7 +213,7 @@ def kmeans_points(poly, n):
 # ---------------------------------------------------------------- zones
 TYPE_INFO = {'מ': 'תאורה', 'ש': 'שקע', 'כ': 'כוח', 'ת': 'תלת פאזי', 'ר': 'תריס', 'נ': 'תקשורת', 'switch': 'מפסק'}
 LAYER = {'מ': 'lighting', 'ש': 'sockets', 'כ': 'elPower', 'ת': 'elPower', 'ר': 'switches', 'נ': 'comm', 'switch': 'switches'}
-points, routes, zones_out, checks, warnings = [], [], [], [], []
+points, zones_out, checks, warnings = [], [], [], []
 pid = defaultdict(int)
 
 
@@ -351,6 +348,7 @@ def run_zone(z):
         opp = (-n[0], -n[1])
         far = (hv + n[0] * 6, hu + n[1] * 6)
         s = snap_to_wall(edges, far[0], far[1], opp)
+        if s and z.get('tvShift_m'): s = (s[0], (s[1][0] + along[0] * z['tvShift_m'], s[1][1] + along[1] * z['tvShift_m']), s[2])   # not back to back with the box of the next room
         if s and cnt.get('נ', 0) - placed['נ'] > 0:
             wall_pt('נ', 'tv', 'תקשורת + טלוויזיה (מול המיטה)', s[1][0], s[1][1], s[2], 'comm')
             if cnt.get('ש', 0) - placed['ש'] > 0:
@@ -438,7 +436,14 @@ def run_zone(z):
     sw = None
     if not z.get('noSwitch'):
         sa = z.get('switchAt') or {}
-        if sa.get('at'):
+        if sa.get('at') and z.get('switchOutside'):   # a given place on the wall of the neighbouring space
+            best = None
+            for r in rooms.values():
+                if r['floor'] != z['floor'] or r['key'] == z.get('room'): continue
+                q = lpoly(r['ringITM']); s = snap_to_wall(wall_edges(q, q), *sa['at'], NORM.get(sa.get('normal')))
+                if s and (best is None or s[0] < best[0]): best = s
+            sw = add_point(z, 'switch', 'switch', 'מפסקי תאורה (מחוץ לחדר הרטוב)', best[1][0], best[1][1], 'switch', 'wall', best[2]); taken.append(best[1])
+        elif sa.get('at'):
             sw = wall_pt('switch', 'switch', 'מפסקי תאורה', sa['at'][0], sa['at'][1], NORM.get(sa.get('normal')), 'switch')
         else:
             doors = [OPN[sa['door']]] if sa.get('door') else [o for o in openings if o['floor'] == z['floor'] and o['kind'] in ('door', 'vitrine', 'sliding') and zp.buffer(0.45).contains(Point(to_loc(*o['centerITM'])))]
@@ -534,164 +539,18 @@ def roof_zone(z):
 
 for z in INP['zones']: run_zone(z)
 
-# ---------------------------------------------------------------- panels
-PANELS = {}
-mp = supply['mainPanel']
-PANELS['MDB'] = {'id': 'MDB', 'floor': 'ground', 'face': to_loc(*mp['faceITM']), 'normal': None, 'bottom': H0 + mp['bottomRel'], 'top': H0 + mp['topRel'], 'name': mp['name']}
-for u in units['units']:
-    p = u['panel']; PANELS[p['id']] = {'id': p['id'], 'floor': 'unit', 'face': to_loc(*p['faceITM']), 'bottom': p['bottomAbs'], 'top': p['topAbs'], 'name': p['name']}
-db1 = next(p for p in INP['panels'] if p['id'] == 'DB-1')
-rpg = next(t for t in tiling if t.get('roomName') == 'חלל עולה / מדרגות קלות / פ תקן מדרגות' and t['floor'] == 'first')
-gal = lpoly(rpg['ringITM']); s = snap_to_wall(wall_edges(gal, gal), *db1['at'], NORM[db1['normal']])
-fb = H0 + FLOOR_REL['first'] + db1['bottomAboveFloor_m']
-PANELS['DB-1'] = {'id': 'DB-1', 'floor': 'first', 'face': s[1], 'bottom': fb, 'top': fb + db1['height_m'], 'name': db1['name']}
-panels_out = [{'id': 'DB-1', 'name': db1['name'], 'floor': 'first', 'faceITM': [r3(c) for c in to_itm(*s[1])], 'alongITM': [r3(-s[2][1] * VV[0] + s[2][0] * UU[0]), r3(-s[2][1] * VV[1] + s[2][0] * UU[1])],
-               'normalITM': [r3(s[2][0] * VV[0] + s[2][1] * UU[0]), r3(s[2][0] * VV[1] + s[2][1] * UU[1])], 'width_m': db1['width_m'], 'height_m': db1['height_m'], 'depth_m': db1['depth_m'],
-               'bottomAbs': r3(fb), 'topAbs': r3(fb + db1['height_m']), 'modules': db1['modules'], 'status': db1['status'], 'note': db1['note'], 'source': db1['source']}]
-
-
-# ---------------------------------------------------------------- routing
-def route_level(p, plane):
-    """absolute z of the conduit plane above / below a point"""
-    fl = p['floor']; frel = p['floorRel']
-    if plane == 'floor':
-        if fl == 'roof': return H0 + ROOF_TOP_REL - RU['roofConduitBelowTop_m']
-        return H0 + frel - RU['floorConduitBelowFinish_m']
-    if fl == 'roof': return H0 + ROOF_TOP_REL - RU['roofConduitBelowTop_m']
-    c = ceiling_at(fl if fl in ceil_polys else 'first', *p['loc'])
-    if c is None: return H0 + frel + 2.6
-    zrel, slab, isdrop = c
-    if p['floor'] != fl: pass
-    return H0 + (DROP_REL + RU['plenumConduitAboveDrop_m'] if isdrop else zrel + RU['slabConduitAboveSoffit_m'])
-
-
-def plane_kind(p, plane):
-    if plane == 'floor': return 'roof' if p['floor'] == 'roof' else 'floor'
-    if p['floor'] == 'roof': return 'roof'
-    c = ceiling_at(p['floor'], *p['loc'])
-    return 'plenum' if c and c[2] else 'slab'
-
-
-def orth(a, b):
-    """L-path in plan between two local points (u first, then v)"""
-    if abs(a[0] - b[0]) < 0.02 or abs(a[1] - b[1]) < 0.02: return [a, b]
-    return [a, (a[0], b[1]), b]
-
-
-def mst(nodes, root):
-    """Prim over Manhattan distance; returns edges (i, j) with node 0 = root"""
-    allp = [root] + nodes; inT = {0}; E = []
-    while len(inT) < len(allp):
-        best = None
-        for i in inT:
-            for j in range(len(allp)):
-                if j in inT: continue
-                d = abs(allp[i][0] - allp[j][0]) + abs(allp[i][1] - allp[j][1])
-                if best is None or d < best[0]: best = (d, i, j)
-        inT.add(best[2]); E.append((best[1], best[2]))
-    return allp, E
-
-
-rid = defaultdict(int)
-
-
-def add_route(zone, plane, pts, kind, D, note=''):
-    rid[zone] += 1
-    clean = [pts[0]]
-    for q in pts[1:]:
-        if math.dist(q, clean[-1]) > 1e-3: clean.append(q)
-    if len(clean) < 2: return
-    L = sum(math.dist(clean[i], clean[i + 1]) for i in range(len(clean) - 1))
-    routes.append({'id': f'{zone}-R{rid[zone]:02d}', 'zone': zone, 'plane': plane, 'kind': kind, 'D_mm': D, 'length_m': r3(L),
-                   'pts3d': [[r3(c) for c in to_itm(q[0], q[1])] + [r3(q[2])] for q in clean], 'note': note, 'status': 'proposal'})
-
-
-def pkey(p):
-    return 'floor' if (p['mount'] in ('wall', 'island', 'floorBox', 'post') and (p.get('heightAboveFloor') or 0) < RU['lowRouteMax_m'] and p['type'] not in ('switch', 'ר')) or p['mount'] == 'floorBox' else 'ceiling'
-
-
-groups = defaultdict(list)
+# ---------------------------------------------------------------- the panel of every point
 zmap = {z['id']: z for z in INP['zones']}
-for p in points:
-    panel = zmap[p['zone']]['panel']
-    if p['floor'] == 'roof': panel = 'DB-1'
-    if p['floor'] == 'unit' and p['zone'] == 'G-STAIR': panel = 'DB-U1'
-    if p['floor'] == 'first' and p['zone'] == 'G-STAIR': panel = 'DB-1'
-    p['panel'] = panel
-    if p['type'] == 'ר': continue   # shutters: circuits of their own, below
-    groups[(p['zone'], p['floor'], pkey(p), panel)].append(p)
-
-PLANE_STEP = {'floor': 'electricalRough', 'plenum': 'electricalRough', 'slab': None, 'roof': 'electricalRough', 'wall': 'electricalRough'}
-for (zone, fl, side, panel), ps in groups.items():
-    P = PANELS[panel]
-    stubs = []
-    for p in ps:
-        v, u = p['loc']; z0 = p['H'] if p['H'] is not None else H0 + p['floorRel']
-        if p['mount'] == 'ceiling':
-            zl = route_level(p, 'ceiling'); stubs.append((v, u, zl)); p['route'] = plane_kind(p, 'ceiling'); continue
-        if p['mount'] == 'plenum':
-            zl = route_level(p, 'ceiling'); stubs.append((v, u, zl)); p['route'] = 'plenum'; continue
-        zl = route_level(p, 'floor' if side == 'floor' else 'ceiling')
-        add_route(zone, 'wall', [(v, u, z0), (v, u, zl)], 'drop' if side == 'floor' else 'riser', RU['conduitD_mm'], 'בקיר')
-        stubs.append((v, u, zl)); p['route'] = plane_kind(p, 'floor' if side == 'floor' else 'ceiling')
-    # trunk end at the panel
-    pv, pu = P['face']
-    if side == 'floor':
-        ref = ps[0]; zl = route_level(dict(ref, loc=[pv, pu], floor=P['floor'], floorRel=FLOOR_REL[P['floor']]), 'floor'); root = (pv, pu, zl); pz = P['bottom']
-    else:
-        ref = ps[0]; zl = route_level(dict(ref, loc=[pv, pu], floor=P['floor'], floorRel=FLOOR_REL[P['floor']]), 'ceiling'); root = (pv, pu, zl); pz = P['top']
-    allp, E = mst([(s[0], s[1]) for s in stubs], (pv, pu))
-    lev = [root[2]] + [s[2] for s in stubs]
-    plane = (side if side == 'floor' else plane_kind(ps[0], 'ceiling'))
-    for i, j in E:
-        a, b = allp[i], allp[j]
-        path = orth(b, a)          # from the point towards the tree
-        zz = lev[j]
-        pts3 = [(q[0], q[1], zz) for q in path]
-        if abs(lev[i] - zz) > 1e-3: pts3.append((a[0], a[1], lev[i]))
-        add_route(zone, plane if not (i == 0 and fl != P['floor']) else 'riser', pts3, 'branch' if i else 'homerun', RU['trunkD_mm'] if i == 0 else RU['conduitD_mm'])
-    # the home run: from the tree root to the panel box (in the panel wall / riser)
-    add_route(zone, 'wall', [(pv, pu, root[2]), (pv, pu, pz)], 'panelDrop', RU['trunkD_mm'], f'אל {panel}')
-
-# feeder MDB -> DB-1 (in the ground ceiling, then up in the gallery wall)
-M = PANELS['MDB']; D1 = PANELS['DB-1']
-zc = H0 + DROP_REL + RU['plenumConduitAboveDrop_m']
-add_route('FEED', 'feeder', [(M['face'][0], M['face'][1], M['top']), (M['face'][0], M['face'][1], zc)] + [(q[0], q[1], zc) for q in orth(M['face'], D1['face'])[1:]] + [(D1['face'][0], D1['face'][1], D1['bottom'])],
-          'feeder', 32, "הזנה לתת-לוח קומה א' – בהנמכה ואז בקיר הגלריה")
+for p in points: p['panel'] = 'MDB' if p['floor'] == 'roof' or p['zone'] == 'G-STAIR' else zmap[p['zone']]['panel']
 
 # ---------------------------------------------------------------- shutter circuits: panel -> switch -> switch, and switch -> motor
 SC = INP['shutterCircuits']; WIN = J('data/architecture/windows.json')['items']; shc = []
 at3 = lambda q: [r3(c) for c in to_itm(q[0], q[1])] + [r3(q[2])]
 plen = lambda q: r3(sum(math.dist(q[i], q[i + 1]) for i in range(len(q) - 1)))
-def inside_path(a, b, area):
-    """the axis-parallel way from a to b that stays in the house (one or two bends); cost = length, heavily more outside"""
-    ways = [[a, (a[0], b[1]), b], [a, (b[0], a[1]), b]]
-    for t in (0.2, 0.35, 0.5, 0.65, 0.8):
-        m = a[0] + (b[0] - a[0]) * t; ways.append([a, (m, a[1]), (m, b[1]), b]); m = a[1] + (b[1] - a[1]) * t; ways.append([a, (a[0], m), (b[0], m), b])
-    def cost(w):
-        l = LineString(w); return l.length + 100 * l.difference(area).length + 0.2 * len(w)
-    w = min(ways, key=cost); out = [w[0]]
-    for q in w[1:]:
-        if math.dist(q, out[-1]) > 0.02: out.append(q)
-    return cost(w), out, LineString(w).difference(area).length
-
 
 for C in SC['circuits']:
-    P = PANELS[C['panel']]; pv, pu = P['face']; sw = [p for p in points if p['type'] == 'ר' and p['floor'] == C['floor']]
-    runs, motors = [], []
-    # in the floor fill: one level all the way, short rises to the switches, and no crossing of the double-height rooms (stairs, living)
-    side = {p['id']: 'floor' for p in sw}
-    for s, ps in (('floor', sw),):
-        lv = [route_level(p, s) for p in ps]; zl = route_level(dict(ps[0], loc=[pv, pu], floor=P['floor'], floorRel=FLOOR_REL[P['floor']]), s)
-        runs.append([(pv, pu, P['top'] if s == 'ceiling' else P['bottom']), (pv, pu, zl)])
-        area = unary_union([p for p, zr, slab, rt in ceil_polys[C['floor']] if rt not in ('mamad', 'wet')]).buffer(SC['wallReach_m'], join_style=2); allp = [(pv, pu)] + [tuple(p['loc']) for p in ps]; lev = [zl] + lv; inT = {0}
-        while len(inT) < len(allp):
-            (_, way, out), i, j = min(((inside_path(allp[i], allp[j], area), i, j) for i in inT for j in range(len(allp)) if j not in inT), key=lambda x: x[0][0]); inT.add(j)
-            if out > 0.01: warnings.append(f"{C['id']}: {out:.2f} מ' מהקו מחוץ לבית")
-            q = [(a[0], a[1], lev[i]) for a in way]
-            if abs(lev[i] - lev[j]) > 1e-3: q.append((*allp[j], lev[j]))
-            runs.append(q)
-        for p, z in zip(ps, lv): runs.append([(*p['loc'], z), (*p['loc'], p['H'])]); p['route'] = plane_kind(p, s)
+    sw = [p for p in points if p['type'] == 'ר' and p['floor'] == C['floor']]
+    motors = []
     for p in sw:
         for w in [w for w in WIN if w['id'] == p['window'] and w.get('shutter')]:
             B, h = w['box'], w['width_m'] / 2; o = to_loc(*w['originITM']); f = lambda a: (a[0] * VV[0] + a[1] * VV[1], a[0] * UU[0] + a[1] * UU[1])
@@ -703,11 +562,11 @@ for C in SC['circuits']:
             if w.get('variant'): m['variant'] = w['variant']
             motors.append(m)
     live = [m for m in motors if (m.get('variant') or {}).get('show') != 'changed']
-    shc.append({**C, 'breaker': SC['breaker'], 'rcd_mA': SC['rcd_mA'], 'supplyCable': SC['supplyCable'], 'motorCable': SC['motorCable'], 'amps': round(sum(m['amps'] for m in live), 2), 'lineLength_m': r3(sum(plen(q) for q in runs)),
-                'motorLength_m': r3(sum(m['length_m'] for m in live)), 'runs3d': [[at3(q) for q in r] for r in runs], 'sides': side, 'motors': motors})
+    shc.append({**C, 'breaker': SC['breaker'], 'rcd_mA': SC['rcd_mA'], 'supplyCable': SC['supplyCable'], 'motorCable': SC['motorCable'], 'amps': round(sum(m['amps'] for m in live), 2),
+                'motorLength_m': r3(sum(m['length_m'] for m in live)), 'motors': motors})
 json.dump({'_doc': 'מעגלי התריסים: קו מהלוח למפסקים, ומכל מפסק למנוע בקצה ארגז התריס. נוצר ע"י tools/electrical/propose_points.py – לא לערוך ידנית.', 'status': SC['status'], 'source': SC['source'], 'conduitD_mm': SC['conduitD_mm'], 'junction': SC['junction'], 'circuits': shc},
           open(os.path.join(ROOT, 'data/electrical/shutters.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-for c in shc: print(c['id'], c['panel'], c['amps'], 'A, line', c['lineLength_m'], 'm, motors', c['motorLength_m'], 'm', c['sides'], [(m['window'], m['side'], m['length_m']) for m in c['motors']])
+for c in shc: print(c['id'], c['panel'], c['amps'], 'A, motors', c['motorLength_m'], 'm', [(m['window'], m['side'], m['length_m']) for m in c['motors']])
 
 
 # ---------------------------------------------------------------- checks
@@ -742,20 +601,17 @@ for p in points:
 # ---------------------------------------------------------------- summary
 tot = {k: sum(z['counts'][k] for z in zones_out) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}
 pl = {k: sum(z['placed'][k] for z in zones_out) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}
-rl = defaultdict(float)
-for r in routes: rl[r['plane']] += r['length_m']
 doc = {
     '_doc': 'ח4 – נקודות חשמל לכל חדר / אזור, צנרת (רצפה / קיר / הנמכה / יציקה) וקרניז LED היקפי. נוצר ע"י tools/electrical/propose_points.py – לא לערוך ידנית. הצעת תכנון (proposal).',
     'status': 'proposal',
     'source': INP['source'] + ' · מיקום: ' + G.DXF + ' (I-FURN / Q-SPCQ / P-SANR-FIXT), data/architecture/rooms.json, openings.json, data/finishes/plaster/surfaces.json (תקרות), data/finishes/dropped-ceiling.json',
     'decisions': INP['decisions'], 'heights': HT, 'rules': RU,
     'frame': FR, 'dropRel': DROP_REL, 'dropStatus': drop['status'],
-    'panels': panels_out,
-    'zones': zones_out, 'points': points, 'routes': routes, 'checks': checks, 'warnings': warnings,
+    'zones': zones_out, 'points': points, 'checks': checks, 'warnings': warnings,
     'notPlaced': INP['notPlaced'],
     'summary': {'excel': tot, 'placed': pl, 'points': len(points), 'switchStations': sum(1 for p in points if p['type'] == 'switch'),
-                'coves_m': r3(sum((z['cove'] or {}).get('length_m', 0) for z in zones_out)), 'conduit_m': {k: r3(v) for k, v in rl.items()},
-                'conduitTotal_m': r3(sum(rl.values())), 'checksFailed': sum(1 for c in checks if not c['ok'])},
+                'coves_m': r3(sum((z['cove'] or {}).get('length_m', 0) for z in zones_out)),
+                'checksFailed': sum(1 for c in checks if not c['ok'])},
     'steps': [
         {'step': 'groundSlab', 'n': 1, 'title': 'צנרת ביציקת רצפת הקרקע (= תקרת המרתף) – נקודות תקרה ביחידת הדיור'},
         {'step': 'groundCeiling', 'n': 2, 'title': 'צנרת ביציקת תקרת הקרקע (ממ"ד, אזורים בלי הנמכה)'},
@@ -765,7 +621,7 @@ doc = {
 }
 out = os.path.join(ROOT, 'data', 'electrical', 'points.json')
 json.dump(doc, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('wrote', os.path.relpath(out, ROOT), f"{len(points)} points, {len(routes)} routes, cove {doc['summary']['coves_m']} m, conduit {doc['summary']['conduitTotal_m']} m")
+print('wrote', os.path.relpath(out, ROOT), f"{len(points)} points, cove {doc['summary']['coves_m']} m")
 print('excel ', tot); print('placed', pl)
 print('failed checks:', [c['ref'] + ' ' + c['text'] for c in checks if not c['ok']])
 print('warnings:', warnings)

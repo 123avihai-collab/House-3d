@@ -21,6 +21,11 @@
    "id": "E21",
    "date": "2026-12-07",
    "text": "מיקום הנקודות: לפי ריהוט האדריכל (בלוקי I-FURN / Q-SPCQ / P-SANR-FIXT בקובץ האינסטלציה)"
+  },
+  {
+   "id": "E23",
+   "date": "2026-11-13",
+   "text": "אין לוח משנה בקומה א'. כל מעגל של קומה א' יוצא מהלוח הראשי בקו משלו (הוחזר 24.12.2026: תת-הלוח DB-1 מההצעה של 07.12.2026 ירד)"
   }
  ],
  "frame": {
@@ -71,22 +76,47 @@
   "showerClear_m": 0.6,
   "coveOffset_m": 0.1,
   "coveRecess_m": 0.1,
-  "lowRouteMax_m": 1.2,
-  "floorConduitBelowFinish_m": 0.06,
   "plenumConduitAboveDrop_m": 0.12,
   "slabConduitAboveSoffit_m": 0.06,
   "roofConduitBelowTop_m": 0.06,
   "conduitD_mm": 20,
-  "trunkD_mm": 25,
   "plateSize_m": 0.085,
-  "note": "צנרת: נקודות נמוכות (שקעים, תקשורת, מכשירים) – ירידה בקיר ומילוי הרצפה; נקודות גבוהות ותאורה – עלייה בקיר ותקרה (בתוך ההנמכה או ביציקה)"
+  "note": "הצנרת עצמה: tools/electrical/propose_circuits.py"
  },
  "shutterCircuits": {
   "_doc": "מעגלי התריסים (הצעה 24.12.2026): קו נפרד מהלוח לכל קומה, ממפסק למפסק, ומכל מפסק עולה צינור לראש המנוע בקצה הארגז",
-  "breaker": "10A C", "rcd_mA": 30, "supplyCable": "3×1.5 ממ\"ר", "motorCable": "4×1.5 ממ\"ר (עלייה, ירידה, אפס, הארקה)", "conduitD_mm": 20,
-  "junction": {"size_m": [0.085, 0.085, 0.05], "belowBoxTop_m": 0.1, "insetFromInnerFace_m": 0.03}, "typicalAmps_strong": 1.6, "wallReach_m": 0.2,
-  "circuits": [{"id": "SH-G", "panel": "MDB", "floor": "ground", "name": "תריסים, קומת קרקע"}, {"id": "SH-F", "panel": "DB-1", "floor": "first", "name": "תריסים, קומה א'"}],
-  "status": "proposal", "source": "הצעת תכנון 24.12.2026. זרם מנוע חזק: הנחה. לאישור חשמלאי מוסמך"
+  "breaker": "10A C",
+  "rcd_mA": 30,
+  "supplyCable": "3×1.5 ממ\"ר",
+  "motorCable": "4×1.5 ממ\"ר (עלייה, ירידה, אפס, הארקה)",
+  "conduitD_mm": 20,
+  "junction": {
+   "size_m": [
+    0.085,
+    0.085,
+    0.05
+   ],
+   "belowBoxTop_m": 0.1,
+   "insetFromInnerFace_m": 0.03
+  },
+  "typicalAmps_strong": 1.6,
+  "wallReach_m": 0.2,
+  "circuits": [
+   {
+    "id": "SH-G",
+    "panel": "MDB",
+    "floor": "ground",
+    "name": "תריסים, קומת קרקע"
+   },
+   {
+    "id": "SH-F",
+    "panel": "MDB",
+    "floor": "first",
+    "name": "תריסים, קומה א'"
+   }
+  ],
+  "status": "proposal",
+  "source": "הצעת תכנון 24.12.2026. זרם מנוע חזק: הנחה. לאישור חשמלאי מוסמך"
  },
  "panels": [
   {
@@ -103,24 +133,6 @@
    "id": "DB-U2",
    "ref": "data/electrical/units.json",
    "floor": "unit"
-  },
-  {
-   "id": "DB-1",
-   "floor": "first",
-   "name": "תת-לוח קומה א'",
-   "at": [
-    4.98,
-    6.3
-   ],
-   "normal": "+v",
-   "width_m": 0.45,
-   "height_m": 0.6,
-   "depth_m": 0.12,
-   "bottomAboveFloor_m": 1.3,
-   "modules": 36,
-   "status": "provisional",
-   "note": "מיקום זמני – קיר הגלריה (פני חדרי השינה), בין המדרגות לדלתות F07/F08. האקסל: תת-לוח לקומה א' (סעיף ג 2); אין החלטה על מיקום",
-   "source": "הנחת תכנון 07.12.2026"
   }
  ],
  "zones": [
@@ -152,8 +164,8 @@
    ],
    "switchAt": {
     "at": [
-     7.0,
-     5.62
+     9.6,
+     5.13
     ],
     "normal": "+u"
    },
@@ -394,13 +406,13 @@
    "clipAny": [
     [
      -0.6,
-     3.15,
+     3.05,
      5.8,
      7.3
     ],
     [
      1.3,
-     3.15,
+     3.05,
      7.3,
      12.95
     ]
@@ -417,10 +429,10 @@
    "cove": true,
    "switchAt": {
     "at": [
-     3.15,
-     6.0
+     2.7,
+     5.95
     ],
-    "normal": "-v"
+    "normal": "+u"
    }
   },
   {
@@ -525,8 +537,8 @@
      "role": "switch",
      "label": "מחליף – קרקע",
      "at": [
-      5.3,
-      2.5
+      5.34,
+      5.7
      ],
      "normal": "+v",
      "h": "switch"
@@ -563,7 +575,14 @@
    },
    "panel": "MDB",
    "wet": true,
-   "switchOutside": true
+   "switchOutside": true,
+   "switchAt": {
+    "at": [
+     5.24,
+     5.6
+    ],
+    "normal": "-v"
+   }
   },
   {
    "id": "G-BED",
@@ -686,10 +705,10 @@
    "ac": "מזגן עילי",
    "switchAt": {
     "at": [
-     2.0,
-     12.95
+     -0.37,
+     13.35
     ],
-    "normal": "+u"
+    "normal": "+v"
    }
   },
   {
@@ -751,11 +770,18 @@
     "ר": 1,
     "נ": 1
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "shutters": [
     "F03"
    ],
-   "ac": "מזגן עילי"
+   "ac": "מזגן עילי",
+   "switchAt": {
+    "at": [
+     4.88,
+     10.5
+    ],
+    "normal": "-v"
+   }
   },
   {
    "id": "F-R2",
@@ -771,11 +797,19 @@
     "ר": 1,
     "נ": 1
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "shutters": [
     "F04"
    ],
-   "ac": "מזגן עילי"
+   "ac": "מזגן עילי",
+   "switchAt": {
+    "at": [
+     4.88,
+     8.0
+    ],
+    "normal": "-v"
+   },
+   "tvShift_m": -0.6
   },
   {
    "id": "F-BATH1",
@@ -797,11 +831,18 @@
     "ר": 0,
     "נ": 0
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "wet": true,
    "switchOutside": true,
    "heater": true,
-   "note": "במודל חדר רחצה אחד עם שתי מערכות כלים – חולק לשניים בקו האמצע (אין מחיצה בתוכנית השלד)"
+   "note": "במודל חדר רחצה אחד עם שתי מערכות כלים – חולק לשניים בקו האמצע (אין מחיצה בתוכנית השלד)",
+   "switchAt": {
+    "at": [
+     -1.2,
+     10.8
+    ],
+    "normal": "+u"
+   }
   },
   {
    "id": "F-BATH2",
@@ -823,10 +864,17 @@
     "ר": 0,
     "נ": 0
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "wet": true,
    "switchOutside": true,
-   "heater": true
+   "heater": true,
+   "switchAt": {
+    "at": [
+     -1.15,
+     6.5
+    ],
+    "normal": "-u"
+   }
   },
   {
    "id": "F-GAL",
@@ -843,7 +891,7 @@
     "ר": 0,
     "נ": 1
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "switchAt": {
     "at": [
      4.98,
@@ -868,7 +916,7 @@
     "ר": 0,
     "נ": 0
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "switchAt": {
     "door": "F03"
    }
@@ -889,7 +937,7 @@
     "ר": 0,
     "נ": 0
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "switchAt": {
     "door": "F04"
    }
@@ -1019,7 +1067,7 @@
     "ר": 0,
     "נ": 0
    },
-   "panel": "DB-1",
+   "panel": "MDB",
    "outdoor": true,
    "roofAnchors": true,
    "note": "גיבוי חשמלי ל-3 דודים (data/plumbing/proposal.json: HTR@roof, HTR-UNIT1, HTR-UNIT2); מאור ושקע ליד היציאה לגג"

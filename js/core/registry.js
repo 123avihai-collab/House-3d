@@ -98,7 +98,7 @@ export class Registry {
       if (visible) { const lo = !!state.labelsOff?.[t.layer]; it.object.traverse(o => { if (o.userData.annotation && !o.isCSS2DObject) o.visible = !lo; }); }
       if (visible) this.applyOpacity(it, floor.opacity * (state.partOpacity?.[this.partOf[t.layer]] ?? 1));
     }
-    this.listeners.forEach(f => f());
+    this.listeners.forEach(f => f(state));
   }
   applyOpacity(it, opacity) {
     // materials are shared between components of all floors (one concrete for every wall/slab): a floor's transparency

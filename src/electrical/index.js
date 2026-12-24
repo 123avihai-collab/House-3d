@@ -3,6 +3,7 @@ import { buildShutterCircuits } from './shutters.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { cylBetween, collar, sphere } from '../plumbing/geom.js';
 import { buildElectricalPoints } from './points.js';
+import { buildCircuits } from './circuits.js';
 
 // Electrical layer (separate module). Stage ח1: main supply – meter cabinet (pillar) -> pull pit -> feeder conduits -> main panel.
 // Data: data/electrical/supply.json (tools/electrical/propose_supply.py), display constants: data/electrical/display.json.
@@ -127,19 +128,18 @@ export function buildElectrical(ctx) {
 
   // ---- step 6: main panel (surface mounted in the niche) + the cable pulled through the main conduit
   {
-    const g = new THREE.Group();
-    const box = new THREE.Mesh(new THREE.BoxGeometry(P.width_m, P.height_m, P.depth_m), tint(std(D.panelColor, 0.45, 0.3))); box.castShadow = true;
-    box.position.copy(L([P.faceITM[0] + P.normalITM[0] * P.depth_m / 2, P.faceITM[1] + P.normalITM[1] * P.depth_m / 2, H0 + P.bottomRel + P.height_m / 2]));
+    const g = new THREE.Group(), inset = data.electricalCircuits ? D.circuits.device.recess_m : 0;   // the devices stand in front of the back box, behind a see-through door
+    const box = new THREE.Mesh(new THREE.BoxGeometry(P.width_m, P.height_m, P.depth_m - inset), tint(std(D.panelColor, 0.45, 0.3))); box.castShadow = true;
+    box.position.copy(L([P.faceITM[0] + P.normalITM[0] * (P.depth_m - inset) / 2, P.faceITM[1] + P.normalITM[1] * (P.depth_m - inset) / 2, H0 + P.bottomRel + P.height_m / 2]));
     const nx = new THREE.Vector3(P.normalITM[0], 0, -P.normalITM[1]).normalize();
     box.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nx); g.add(box);
-    const door = new THREE.Mesh(new THREE.BoxGeometry(P.width_m * 0.9, P.height_m * 0.92, 0.012), std(D.panelDoorColor, 0.35, 0.2));
-    door.position.copy(box.position).addScaledVector(nx, P.depth_m / 2 + 0.006); door.quaternion.copy(box.quaternion); g.add(door);
+    const door = new THREE.Mesh(new THREE.BoxGeometry(P.width_m * 0.9, P.height_m * 0.92, 0.012), std(D.panelDoorColor, 0.35, 0.2, inset ? { transparent: true, opacity: D.circuits.device.doorOpacity, depthWrite: false } : {}));
+    door.position.copy(box.position).addScaledVector(nx, (P.depth_m + inset) / 2 + 0.006); door.quaternion.copy(box.quaternion); g.add(door);
     label(g, box.position.clone().add(new THREE.Vector3(0, P.height_m / 2 + D.labelOffset_m, 0)), `לוח ראשי (${st(P.status)})`);
-    add(g, { floor: 'ground', system: 'electrical', stage: 'finishes', layer: 'elSupply', step: 'finishes' }, {
+    add(g, { floor: 'ground', system: 'electrical', stage: 'finishes', layer: 'elSupply', step: 'electricalRough' }, {
       name: P.name, kind: 'elPanel', id: P.id,
       rows: [['מעמד', st(P.status)], ['החלטה', P.decision], ['קיר', `${P.hostWall} · בלוקים ${Math.round(P.wallThickness_m * 100)} ס"מ · אורך ${P.wallClearLength_m.toFixed(2)} מ'`],
         ['מידות (ר×ג×ע)', `${P.width_m} × ${P.height_m} × ${P.depth_m} מ'`], ['מפלס תחתית / ראש', `${fmtH(H0 + P.bottomRel)} / ${fmtH(H0 + P.topRel)}`], ['הערה', P.note],
-        ...(data.electricalShutters?.circuits || []).filter(c => c.panel === P.id).map(c => [`מעגל ${c.id}`, `${c.name} · ${c.breaker} · הצעה`]),
         ...(data.electricalUnits ? [['מוני משנה', data.electricalUnits.units.map(u => `${u.meter.id} (${u.name}) – ${u.feeder.protection}`).join(' · ') + ` · ${data.electricalUnits.subMeter.type}`]] : [])],
       source: P.source, note: 'הצעה בלבד – ממתין לאישור' });
     const gk = new THREE.Group(), km = std(D.cableColor, 0.5), q = lanes[0];
@@ -169,7 +169,7 @@ export function buildElectrical(ctx) {
         ['מיקום', `${p.fromDoor_m.toFixed(2)} מ' ממרכז הפתח, על פני קיר המרתף`], ['מידות', `${p.width_m}×${p.height_m}×${p.depth_m} מ' · ${p.modules} מודולים`], ['תחתית / ראש', `${fmtH(p.bottomAbs)} / ${fmtH(p.topAbs)}`],
         ['הזנה', `${f.protection} · ${f.cable} · ${f.conduit}`], ['מונה משנה', `${u.meter.id} – ${u.meter.type}, ${u.meter.where}`], ['הערה', p.note]];
       if (u.warning) rows.push(['⚠ לבדיקה', u.warning]);
-      addU(g, { floor: 'unit', system: 'electrical', stage: 'finishes', layer: 'elSupply', step: 'finishes' }, { name: p.name, kind: 'elUnitPanel', id: p.id, rows, source: p.source, note: 'הצעה בלבד – ממתין לאישור' });
+      addU(g, { floor: 'unit', system: 'electrical', stage: 'finishes', layer: 'elSupply', step: 'electricalRough' }, { name: p.name, kind: 'elUnitPanel', id: p.id, rows, source: p.source, note: 'הצעה בלבד – ממתין לאישור' });
       // feeder: the part cast in the slab (and the riser in the niche wall) vs the surface part in the unit
       const pts = f.pts3d.map(L), cast = new THREE.Group(), surf = new THREE.Group();
       const zs = UN.levels.slabSoffitAbs;
@@ -192,5 +192,6 @@ export function buildElectrical(ctx) {
   const addP = (grp, tags, meta, stepLabel) => { scene.add(grp); const it = registry.add(grp, tags, { ...meta, rows: [...(meta.rows || []), ['שלב ביצוע', stepLabel || tags.step]] }); it.meta.electrical = true; items.push(it); return it; };
   buildElectricalPoints(ctx, addP);
   buildShutterCircuits(ctx, addP);
-  return { items, supply: S, units: UN, points: data.electricalPoints };
+  const circuits = buildCircuits(ctx, addP);
+  return { items, supply: S, units: UN, points: data.electricalPoints, circuits };
 }

@@ -61,7 +61,7 @@
       {"label": "מפסקים", "layers": ["switches"]},
       {"label": "תקשורת", "layers": ["comm"]},
       {"label": "חשמל לתריסים", "layers": ["elShutters"]},
-      {"label": "צנרת חשמל", "layers": ["elConduits"]} ] },
+      {"label": "צנרת חשמל", "layers": ["elLines"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
       {"label": "תקרות מונמכות", "layers": ["droppedCeiling"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
@@ -812,9 +812,9 @@
      "visible": true
     },
     {
-     "id": "elConduits",
-     "label": "צנרת חשמל – רצפה / קיר / הנמכה / יציקה (ח4)",
-     "visible": false
+     "id": "elLines",
+     "label": "צנרת, חציבות והעלייה לקומה א' (הצעה)",
+     "visible": true
     }
    ]
   },

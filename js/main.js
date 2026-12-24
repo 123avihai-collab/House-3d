@@ -104,6 +104,7 @@ async function main() {
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: true, proposalShow: {},
+    elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
     quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },
   };
   const store = new StateStore(defaults);

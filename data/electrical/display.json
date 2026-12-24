@@ -1,5 +1,10 @@
 {
- "shutters": { "lineColor": "#d61f1f", "motorColor": "#f08a00", "glow": 0.35, "segments": 10, "entryR_m": 0.03 },
+ "shutters": {
+  "motorColor": "#f08a00",
+  "glow": 0.35,
+  "segments": 10,
+  "entryR_m": 0.03
+ },
  "_doc": "קבועי תצוגה לשכבת החשמל (לא מידות של הבית).",
  "source": "קבועי תצוגה – לא מידות",
  "radialSegments": 16,
@@ -65,15 +70,44 @@
   "coveGlow": 1.2,
   "coveW_m": 0.03,
   "coveH_m": 0.02,
-  "panelColor": "#e3e5e8",
-  "conduitColors": {
-   "floor": "#ff9800",
-   "wall": "#5d4037",
-   "plenum": "#7e57c2",
-   "slab": "#c62828",
-   "roof": "#78909c",
-   "riser": "#5d4037",
-   "feeder": "#d50000"
+  "boxWall_m": 0.004,
+  "boxInside": "#2b3036",
+  "boxProud_m": 0.003
+ },
+ "circuits": {
+  "_doc": "ח7 – קבועי תצוגה לצנרת, לחציבות ולתוך הלוח (לא מידות של הבית)",
+  "statusLabel": "הצעה לאישור חשמלאי (ח7)",
+  "segments": 8,
+  "ringPitch_m": 0.011,
+  "ringDark": 0.62,
+  "glow": 0.22,
+  "viewFit": 0.95,
+  "focusR_m": 0.03,
+  "focusDot_m": 0.07,
+  "focusOpacity": 0.92,
+  "markWidth_m": 0.022,
+  "markDepth_m": 0.004,
+  "dash_m": 0.07,
+  "gap_m": 0.05,
+  "riserColor": "#cfd8dc",
+  "riserOpacity": 0.22,
+  "riserEdge": "#37474f",
+  "sleeveColor": "#6d4c41",
+  "sleeveExtra_m": 0.006,
+  "cabinetColor": "#dfe3e6",
+  "device": {
+   "height_m": 0.085,
+   "depth_m": 0.03,
+   "gap_m": 0.0015,
+   "body": "#f7f7f5",
+   "rcd": "#dfe8f3",
+   "head": "#3c4248",
+   "lever": "#1d2329",
+   "leverH_m": 0.018,
+   "stripeH_m": 0.012,
+   "doorOpacity": 0.22,
+   "recess_m": 0.05,
+   "back": "#c9ced3"
   }
  }
 }

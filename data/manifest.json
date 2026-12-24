@@ -67,6 +67,7 @@
   "tilingExterior": "data/finishes/tiling/exterior.json",
   "hatches": "data/finishes/exterior/hatches.json",
   "electricalUnits": "data/electrical/units.json",
+  "electricalCircuits": "data/electrical/circuits.json",
   "electricalPoints": "data/electrical/points.json",
   "electricalShutters": "data/electrical/shutters.json",
   "cladding": "data/finishes/cladding/surfaces.json",

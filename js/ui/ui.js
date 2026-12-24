@@ -6,6 +6,7 @@ import { idOf } from '../core/names.js';
 import { saveFile } from '../core/save.js';
 import { ic } from './icons.js';
 import { tidy } from './tidy.js';
+import { electricBoard } from './electricBoard.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -390,6 +391,7 @@ export class UI {
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
+    if (s.elCircuit) R.push({ k: 'elLine', t: `חשמל: מוצג רק קו ${s.elCircuit}`, b: 'כל הקווים', p: { elCircuit: null } });
     const pipes = app.data.layers.subjects.filter(x => x.seeThrough).flatMap(x => x.rows.flatMap(r => r.layers));   // see-through concrete goes with the pipes switch: not a "hidden" line
     if ((s.showHidden || s.plumbing?.xray) && !pipes.some(id => s.layers[id] !== false)) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
     return R;
@@ -939,11 +941,9 @@ export class UI {
         const it = E?.items.find(i => i.meta.id === u.panel.id); if (it) app.tools.search.show(it); } }, `הצג את ${u.panel.id}`)))) : null;
     // the shutter circuits (data/electrical/shutters.json, src/electrical/shutters.js)
     const SH = app.data.electricalShutters, openSh = (m) => { const o = app.modules.windows?.shutters.find(s => s.it.id === m.window && s.item.object.visible) || app.modules.windows?.shutters.find(s => s.it.id === m.window); if (o) { app.tools.search.show(o.item); app.tools.shutter.open(o, 'motor'); } };
-    const showLine = (c) => { const cur = app.store.get(); app.store.set({ stageIndex: app.registry.steps.length - 1, layers: { ...cur.layers, elShutters: true, elSupply: true, shutters: true, shutterBoxes: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elShutters' });
-      const it = E?.items.find(i => i.meta.id === 'SC-' + c.id); if (it) app.tools.search.show(it); };
     const shutters = SH ? h('div', {}, h('h4', {}, 'חשמל לתריסים (הצעה)'),
-      ...SH.circuits.map(c => h('div', {}, h('table', { class: 'kv' }, tr(`${c.id} · ${c.name}`, `מלוח ${c.panel} · ${c.breaker} · פחת ${c.rcd_mA} מ"א`), tr('קו ראשי', `${c.supplyCable} · ${c.lineLength_m.toFixed(1)} מ' במילוי הרצפה`), tr('מפסק ← מנוע', `${c.motorCable} · ${c.motorLength_m.toFixed(1)} מ' בקירות`)),
-        h('div', { class: 'btns' }, h('button', { class: 'small', onclick: () => showLine(c) }, 'הצגת הקו'), ...[...new Map(c.motors.map(m => [m.window, m])).values()].map(m => h('button', { class: 'small', title: 'המנוע בתוך הארגז', onclick: () => openSh(m) }, m.window)))))) : null;
+      ...SH.circuits.map(c => h('div', {}, h('table', { class: 'kv' }, tr(`${c.id} · ${c.name}`, `מלוח ${c.panel} · ${c.breaker} · פחת ${c.rcd_mA} מ"א`), tr('מפסק ← מנוע', `${c.motorCable} · ${c.motorLength_m.toFixed(1)} מ' בקירות`)),
+        h('div', { class: 'btns' }, ...[...new Map(c.motors.map(m => [m.window, m])).values()].map(m => h('button', { class: 'small', title: 'המנוע בתוך הארגז', onclick: () => openSh(m) }, m.window)))))) : null;
     // ח4 – points per room (data/electrical/points.json, src/electrical/points.js)
     const PT = app.data.electricalPoints;
     const T = ['מ', 'ש', 'כ', 'ת', 'ר', 'נ'], TN = { 'מ': 'מאור', 'ש': 'שקע', 'כ': 'כוח', 'ת': 'תלת', 'ר': 'תריס', 'נ': 'תקשורת' };
@@ -960,13 +960,13 @@ export class UI {
         ...PT.zones.map(z => h('tr', { class: 'click', onclick: () => showZone(z), title: z.note || '' }, h('td', {}, z.name), ...T.map(t => h('td', { class: z.placed[t] !== z.counts[t] ? 'warn' : '' }, String(z.placed[t] || ''))))),
         h('tr', {}, h('td', {}, h('b', {}, 'סה"כ')), ...T.map(t => h('td', {}, h('b', {}, String(PT.summary.placed[t])))))),
       h('table', { class: 'kv' }, tr('קרניז LED היקפי', `${PT.summary.coves_m.toFixed(1)} מ'`), tr('עמדות מפסקים', String(PT.summary.switchStations)),
-        tr('צנרת (משוער)', Object.entries(PT.summary.conduit_m).map(([k, v]) => `${k}: ${v.toFixed(0)}`).join(' · ') + ` · סה"כ ${PT.summary.conduitTotal_m.toFixed(0)} מ'`),
         tr('בדיקות', `${PT.checks.length} · נכשלו ${PT.summary.checksFailed}`),
         ...PT.notPlaced.map(n => tr(`לא הוצב: ${n.name}`, n.why))),
       h('div', { class: 'btns' },
 
         h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
-    return h('div', {}, supply, units, shutters, points);
+    const more = (t, x) => x && h('details', { class: 'elmore' }, h('summary', {}, t), x);
+    return h('div', {}, electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
   panel_settings() {

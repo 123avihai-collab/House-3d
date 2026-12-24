@@ -24,6 +24,7 @@ export function places(t, V) {
 export function parse(t, V) {
   t = norm(t); const where = places(t, V), s = where.rest, W = { ids: where.ids, floors: where.floors, here: where.here }, some = W.ids.length || W.floors.length || W.here, kind = KINDS.find(([, w]) => has(s, w))?.[0];
   if (has(s, 'תעצור|עצור|סטופ|תפסיק')) return { do: 'stop' };
+  if (has(s, 'תוכנית|תכנית') && has(s, 'חשמל|תאורה|מפסקים')) return { do: 'plan', ...W };
   if (has(s, 'שקיפות|שקוף')) return { do: 'see', on: has(s, `${ON}|${SHOW}|שים|תשים|תעשה`) };
   if (has(s, 'תצוגה שלי|שלי')) return { do: 'mine' };
   if (has(s, 'בטל|תבטל|תחזיר|אחורה') && !kind) return { do: 'undo' };
@@ -42,7 +43,7 @@ export function parse(t, V) {
   }
   if (has(s, 'דלת|חלון|חלונות|ויטרינה|ויטרינות') && (open || shut)) return { do: has(s, 'דלת') ? 'door' : 'windows', to: open ? 1 : 0, ...W };
   if ((on || off) && kind && kind !== 'light') return { do: 'cannot', kind };
-  if (off || on) return kind || some || has(s, ALL) ? { do: 'lights', mode: off ? '' : has(s, 'חלש|חלשה|עמום|עמומה|עדין') ? 'w' : 'd', ...W } : null;
+  if (off || on) return kind || some || has(s, ALL) ? { do: 'lights', mode: off ? '' : 'on', ...W } : null;
   if (shut && kind === 'light') return { do: 'lights', mode: '', ...W };
   if ((shut || open) && has(s, ALL)) return { do: 'shutters', to: open ? 1 : 0, ...W };
   if (show && kind) return { do: 'kind', kind, ...W };

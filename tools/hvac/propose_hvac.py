@@ -13,6 +13,7 @@ def itm(v, u): return [r3(F['origin'][k] + v * F['v'][k] + u * F['u'][k]) for k 
 out3 = lambda q: [*itm(q[0], q[1]), r3(H0 + q[2])]
 ZP = {z['id']: Polygon([loc(p) for p in z['polyITM']]).buffer(0) for z in PT['zones'] if z.get('polyITM')}
 checks = []; chk = lambda ref, ok, text: checks.append(dict(ref=ref, ok=bool(ok), text=text))
+DR = J('data/finishes/dropped-ceiling.json')['floors']['ground']['height_rel']   # the gypsum of the ground floor
 U = {u['id']: u for u in I['units']}; EQ = I['equipment']
 
 # ---------------- loads
@@ -89,12 +90,12 @@ for i, d in enumerate(I['ducts']):
     z = d['z']; P = [(*p, z) for p in d['path']]; o = d['d'] + 2 * ins; sf = I['levels']['ground']['soffit']; sh = [Tb(P, o, 'flex')]; ln = LineString(d['path']); ductLines.append((d['name'], ln, o)); e = P[-1]; LL = ln.length
     for k in range(max(1, int(LL / hg['ductEvery_m']))): p = ln.interpolate((k + .5) * LL / max(1, int(LL / hg['ductEvery_m']))); sh.append(Tb([(p.x, p.y, z + o / 2), (p.x, p.y, sf)], .008, 'steel'))
     item(f'D-{i + 1}', d['name'], 'hvacDucts', 'ground', sh, [['קוטר פנימי', f"{d['d'] * 100:g} ס\"מ, בידוד {ins * 100:g} ס\"מ"], ['אורך', f'{LL:.1f} מ\'']], 'AC-1')
-    chk('duct/' + d['name'], z + o / 2 <= sf and z - o / 2 >= 3.10 - .001, f"{d['name']}: {o * 100:g} ס\"מ בתוך הנמכה של 35")
+    chk('duct/' + d['name'], z + o / 2 <= sf and z - o / 2 >= DR - .001, f"{d['name']}: {o * 100:g} ס\"מ בתוך הנמכה של {(sf - DR) * 100:.0f}")
     if d['end'] == 'jet':
         nj += 1; N = I['jet']; q1 = (EQ['big']['flow_m3h'] - 2 * I['kitchenDiffuser']['flow_m3h']) / N['count']
         item(f'J-{nj}', f"ג'ט {nj}", 'hvacGrilles', 'ground', [dict(t='nozzle', c=out3((6.27, e[1], z)), dir=[r3(x) for x in F['v']], d=N['nozzle_m'], D=d['d'] + .04, m='jet')], [['קוטר פתח', f"{N['nozzle_m'] * 100:g} ס\"מ"], ['ספיקה', f'{q1:.0f} מ"ק לשעה'], ['מהירות ביציאה', f'{v0:.1f} מ\' לשנייה'], ['כיוון', f"בקירור אופקי, בחימום {N['tiltHeat_deg']}° כלפי מטה. עדיף ג'ט עם מנוע הטיה"]], 'AC-1')
     else:
-        K = I['kitchenDiffuser']; a = K['size_m'] / 2; item(f'KD-{i + 1}', 'מפזר תקרתי במטבח', 'hvacGrilles', 'ground', [B([e[0] - a, e[0] + a], [e[1] - a, e[1] + a], [3.10, 3.115], 'grille'), B([e[0] - a * .75, e[0] + a * .75], [e[1] - a * .75, e[1] + a * .75], [3.115, 3.115 + K['box_m'] + .13], 'duct')], [['מידה', f"{K['size_m'] * 100:g} × {K['size_m'] * 100:g} ס\"מ"], ['ספיקה', f"{K['flow_m3h']} מ\"ק לשעה"]], 'AC-1')
+        K = I['kitchenDiffuser']; a = K['size_m'] / 2; item(f'KD-{i + 1}', 'מפזר תקרתי במטבח', 'hvacGrilles', 'ground', [B([e[0] - a, e[0] + a], [e[1] - a, e[1] + a], [DR, DR + .015], 'grille'), B([e[0] - a * .75, e[0] + a * .75], [e[1] - a * .75, e[1] + a * .75], [DR + .015, z], 'duct')], [['מידה', f"{K['size_m'] * 100:g} × {K['size_m'] * 100:g} ס\"מ"], ['ספיקה', f"{K['flow_m3h']} מ\"ק לשעה"]], 'AC-1')
 for i, (n, a, w) in enumerate(ductLines):
     for m, b2, w2 in ductLines[i + 1:]: chk(f'ducts/{n}/{m}', a.distance(b2) >= (w + w2) / 2 - .001, f'{n} מול {m}: מרווח {(a.distance(b2) - (w + w2) / 2) * 100:.0f} ס"מ')
 for s in I['slots']:
@@ -106,7 +107,7 @@ for s in I['slots']:
 
 # ---------------- shaft, refrigerant pipes, condensers
 S = I['shaft']; t = S['wall_m']; v, u, z = S['v'], S['u'], [S['from'], S['to']]
-item('SH-AC', S['name'], 'hvacPipes', 'first', [B([v[0], v[0] + t], u, z, 'shaft'), B([v[0] + t, v[1]], [u[1] - t, u[1]], z, 'shaft')], [['איפה', S['where']], ['פירוט', S['note']]], None, warn='לאישור האדריכל והקונסטרוקטור')
+item('SH-AC', S['name'], 'hvacPipes', 'first', [B([v[0], v[0] + t], u, z, 'shaft'), B([v[0] + t, v[1]], [u[0], u[0] + t] if S.get('faces') == 'v0u0' else [u[1] - t, u[1]], z, 'shaft')], [['איפה', S['where']], ['פירוט', S['note']]], None, warn='לאישור האדריכל והקונסטרוקטור')
 op = S['opening']; hole = box(op['v'][0], op['u'][0], op['v'][1], op['u'][1])
 chk('shaft/slab', low.contains(hole), 'הפתח בתוך תקרת הקרקע FS1')
 for b_ in J('data/structure/floor-ground.json')['ceiling']['beams'] + J('data/structure/floor-roof.json')['ceiling']['beams']:
@@ -119,7 +120,7 @@ for p in I['pipes']:
     un = U[p['unit']]; e = EQ[un['eq']]; dl, dg = e['liquid_mm'] / 1000 + 2 * di, e['gas_mm'] / 1000 + 2 * di; k = p['k']; leg = p['legs'][0]; c = cond[p['unit']]; ex = 'up' not in p
     ga = (S['opening']['v'][0] + .04 + k * .07) if ex else p['up'][0]; top = (ga, S['at'][1] if ex else p['up'][1])
     path = [tuple(x) for x in leg['path'] if x != 'shaft']
-    if ex: path[-1] = (ga, path[-1][1]); path.append(top)
+    if ex: path[-1] = (ga, path[-1][1]); path.append(top); chk('shaft/' + p['unit'], hole.contains(Point(top)), f"{p['unit']}: עולה דרך הפתח של הפיר")
     o = e['out']; cv = c['at'][0]; cu = c['at'][1]; sd = 1 if c['face'] == '+v' else -1; ce = (cv - sd * o['d'] / 2, cu - o['w'] / 2 + .12); tv = (R['trunk_v'] + .5 - R['condensers'].index(c) * .11) if sd > 0 else (R['trunk_v'] - .28 + (R['condensers'].index(c) - 3) * .11)
     rows = [['קוטר נוזל / גז', f"{e['liquid_mm']:g} / {e['gas_mm']:g} מ\"מ, בידוד {di * 1000:g} מ\"מ"]]
     def line(off, d, mk, w):
@@ -159,7 +160,7 @@ for d in I['drains']:
     dn = tuple(d['down']); f = [(*dn, fl), (dn[0], end[1], fl), (*end, fl)]; tot = main + f; sh.append(Tb(tot, d['d'], 'drain')); names = ', '.join(d['units'])
     LL = sum(math.dist(a, b2) for a, b2 in zip(tot, tot[1:]))
     item(d['id'], f'ניקוז מזגנים {names}', 'hvacDrains', d['floor'], sh, [['לאן', d['to']], ['צינור', f"{d['d'] * 1000:g} מ\"מ, שיפוע {sl * 100:g}%"], ['ירידה', f"בחציבה ליד קיר {d['chase']}, ואז במילוי הרצפה"], ['אורך', f'{LL:.1f} מ\''], ['איך', d['note']], ['כלל', I['drainRules']['note']]])
-    chk('drain/' + d['id'], main[-1][2] - d['d'] / 2 > (3.10 if d['floor'] == 'ground' else 6.31), f"{d['id']}: נגמר בגובה {main[-1][2]:.2f}, מעל ההנמכה")
+    chk('drain/' + d['id'], main[-1][2] - d['d'] / 2 > (DR if d['floor'] == 'ground' else 6.31), f"{d['id']}: נגמר בגובה {main[-1][2]:.2f}, מעל ההנמכה")
 # lamps inside a unit
 for p in PT['points']:
     if p['mount'] == 'ceiling':

@@ -42,7 +42,7 @@ export function buildCircuits(ctx, add) {
   const PN = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p.normalITM])), castM = new THREE.MeshStandardMaterial({ color: D.castColor, roughness: 0.95 });
   const marksOf = {}; for (const m of C.marks) (marksOf[`${m.circuit}|${m.floor}`] ||= []).push(m);
   const dev = Object.fromEntries(C.boards.flatMap(b => [...(b.groups || []).flatMap(g => g.circuits), ...(b.circuits || [])]).map(d => [d.id, d]));
-  const leads = []; registry.onChange((s) => { for (const m of leads) m.visible = !!s.layers.droppedCeiling; });   // from the concrete down to the lamp: only when the gypsum it hangs in is there
+  const leads = []; registry.onChange((s) => { for (const m of leads) m.visible = !!(s.layers.droppedCeiling || s.layers.droppedFrame); });   // from the concrete down to the lamp: only when the gypsum it hangs in is there
   for (const l of C.lines) {
     const parts = new Map(); for (const s of l.segs) { const st = stepOf(s), key = `${s.floor}|${st}`; if (!parts.has(key)) parts.set(key, { floor: s.floor, step: st, segs: [] }); parts.get(key).segs.push(s); }
     const d = dev[l.id], kinds = [...new Set(l.segs.map(s => s.kind))], types = [...new Set(l.segs.map(s => s.type))];

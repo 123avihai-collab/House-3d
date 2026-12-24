@@ -48,6 +48,12 @@ OPN = {o['id']: o for o in openings}
 ceilings = J('data/finishes/plaster/surfaces.json')['ceilings']
 drop = J('data/finishes/dropped-ceiling.json')
 DROP_REL = drop['floors']['ground']['height_rel']
+def drop_at(floor, zrel, rt, v, u):
+    """the level of the gypsum at a place under a ceiling at zrel, or None where there is none"""
+    for A in drop['floors'].values():
+        if A['floor'] != floor or A.get('outdoor') or A.get('only') or rt in A.get('excludeRoomTypes', []) or not (A.get('aboveRel', -9) < zrel < A.get('belowRel', 99)): continue
+        return next((r['height_rel'] for r in A.get('regions', []) if r['rect'][0] <= v <= r['rect'][1] and r['rect'][2] <= u <= r['rect'][3]), A['height_rel'])
+    return None
 supply = J('data/electrical/supply.json'); units = J('data/electrical/units.json')
 proposal = J('data/plumbing/proposal.json')
 
@@ -59,15 +65,15 @@ for c in ceilings:
 
 
 def ceiling_at(floor, v, u):
-    """(soffitRel, slab, isDrop) of the ceiling above (v,u); the drop applies on the ground floor under FS slabs (not mamad)."""
+    """(soffitRel, slab, isDrop, level of the gypsum) of the ceiling above (v,u)"""
     pt = Point(v, u); best = None
     for p, z, slab, rt in ceil_polys.get(floor, []):
         d = p.distance(pt)
         if best is None or d < best[0]: best = (d, z, slab, rt)
     if best is None: return None
     _, z, slab, rt = best
-    isdrop = floor == 'ground' and slab.startswith('FS') and rt != 'mamad'
-    return z, slab, isdrop
+    g = drop_at(floor, z, rt, v, u)
+    return z, slab, g is not None, g
 
 
 # furniture from the architect blocks (same chain as plan-background)
@@ -263,8 +269,8 @@ def place_ceiling(z, pts_vu, label, role='ceilingLight', typ='מ'):
             if not alt: continue
             _, v, u, c = min(alt, key=lambda x: x[0]); v, u = float(v), float(u)
         if c is None: continue
-        zrel, slab, isdrop = c
-        crel = DROP_REL if isdrop else zrel
+        zrel, slab, isdrop, g = c
+        crel = g if isdrop else zrel
         p = add_point(z, typ, role, label, v, u, 0, 'ceiling')
         p['H'] = r3(H0 + crel); p['ceilingRel'] = r3(crel); p['ceiling'] = ('הנמכת גבס ‎+%.2f' % crel) if isdrop else f'תקרת בטון {slab} ‎{zrel:+.2f}'
         p['slab'] = slab; p['inDrop'] = isdrop; p['soffitRel'] = r3(zrel); out.append(p)
@@ -288,7 +294,7 @@ def run_zone(z):
     if z['id'] == 'R-ROOF': return roof_zone(z)
     if z.get('pts'): return outdoor_zone(z)
     edges = real_walls(wall_edges(rp, zp), z['floor'], z.get('outdoor'))
-    cnt = dict(z['counts']); placed = defaultdict(int)
+    cnt = {k: n + z.get('extra', {}).get(k, 0) for k, n in z['counts'].items()}; placed = defaultdict(int)
     taken = []
 
     def wall_pt(typ, role, label, v, u, normal, h, floor=None, floor_rel=None, extra=None):
@@ -308,7 +314,7 @@ def run_zone(z):
         if a.get('mount') == 'plenum':
             zz = dict(z, id=z['id'])
             v, u = a['at']; p = add_point(z, typ, a['role'], a['label'], v, u, 0, 'plenum')
-            c = ceiling_at(z['floor'], v, u); p['H'] = r3(H0 + (DROP_REL + c[0]) / 2); p['ceilingRel'] = r3(DROP_REL); p['inDrop'] = True; p['dropAt'] = r3(DROP_REL)
+            c = ceiling_at(z['floor'], v, u); p['H'] = r3(H0 + (DROP_REL + c[0]) / 2); p['ceilingRel'] = r3(DROP_REL); p['inDrop'] = True; p['dropAt'] = r3(DROP_REL); p['soffitRel'] = r3(c[0])
             p['plenum'] = f'בין ההנמכה ‎+{DROP_REL:.2f} לתחתית התקרה ‎+{c[0]:.2f} – {round((c[0] - DROP_REL) * 100)} ס"מ'
             placed[typ] += 1; continue
         if a.get('atFurniture'):
@@ -328,7 +334,7 @@ def run_zone(z):
             wall_pt(typ, a['role'], a['label'], s[1][0], s[1][1], s[2], h); continue
         n = NORM.get(a.get('normal')) if a.get('normal') else None
         frel = a.get('floorRel')
-        wall_pt(typ if typ != 'switch' else 'switch', a['role'], a['label'], a['at'][0], a['at'][1], n, h, a.get('floor'), frel)
+        wall_pt(typ if typ != 'switch' else 'switch', a['role'], a['label'], a['at'][0], a['at'][1], n, h, a.get('floor'), frel, {'outlets': a['outlets']} if a.get('outlets') else None)
 
     # shutters: switch beside the window jamb, inside
     for oid in z.get('shutters', []):
@@ -399,7 +405,7 @@ def run_zone(z):
     # AC: longest free segment, exterior wall preferred, not the bed-head wall
     if z.get('acAt') and cnt.get('כ', 0) - placed['כ'] > 0:   # a concealed unit in the ceiling (tools/hvac): fed from above, beside the unit
         A = z['acAt']; v, u = A['at']; p = add_point(z, 'כ', 'ac', z['ac'] + ' (הזנה, צנרת וניקוז: שכבת מיזוג)', v, u, 0, 'plenum'); c = ceiling_at(z['floor'], v, u)
-        p['H'] = r3(H0 + A['hRel']); p['inDrop'] = z['floor'] == 'ground' and not z.get('mamad'); p['ceilingRel'] = r3(DROP_REL if p['inDrop'] else c[0]); p['dropAt'] = A['drop']
+        p['H'] = r3(H0 + A['hRel']); p['inDrop'] = c[2]; p['ceilingRel'] = r3(c[3] if p['inDrop'] else c[0]); p['dropAt'] = A['drop'] = A['drop'] if not c[2] else c[3]; p['soffitRel'] = r3(c[0])
         p['plenum'] = f'בין ההנמכה ‎+{A["drop"]:.2f} לתחתית התקרה ‎+{c[0]:.2f} – {round((c[0] - A["drop"]) * 100)} ס"מ'; placed['כ'] += 1
     if z.get('ac') and cnt.get('כ', 0) - placed['כ'] > 0:
         fs = free_segments(edges, z['floor'], taken)
@@ -502,16 +508,17 @@ def run_zone(z):
         inset = rp.buffer(-RU['coveOffset_m'], join_style=2)
         lines = []
         for ring in ([inset.exterior] if inset.geom_type == 'Polygon' else [g.exterior for g in inset.geoms]):
-            seg = ring.intersection(zp).intersection(drop_area.buffer(0.01))
+            seg = ring.intersection(zp).intersection(drop_area.buffer(0.01)).difference(unary_union([box(r['rect'][0], r['rect'][2], r['rect'][1], r['rect'][3]) for r in drop['floors']['ground'].get('regions', [])]))
             for g in ([seg] if seg.geom_type == 'LineString' else getattr(seg, 'geoms', [])):
                 if g.geom_type == 'LineString' and g.length > 0.3: lines.append(g)
         if lines:
             L = sum(g.length for g in lines)
             sp = nearest_points(MultiLineString(lines), Point(sw['loc']) if sw else zp.centroid)[0]
+            if z.get('feedAt'): sp = Point(z['feedAt'])   # beside the return grille, not over it
             feed = place_ceiling(z, [(sp.x, sp.y)], 'ספק כוח לקרניז LED ההיקפי', 'coveFeed'); placed['מ'] += 1; nl -= 1
             cove = {'zone': z['id'], 'floor': z['floor'], 'length_m': r3(L), 'offset_m': RU['coveOffset_m'], 'recess_m': RU['coveRecess_m'], 'Hrel': r3(DROP_REL),
                     'H': r3(H0 + DROP_REL), 'lines': [[[r3(c) for c in to_itm(*q)] for q in g.coords] for g in lines], 'feed': feed[0]['id'] if feed else None,
-                    'status': 'proposal', 'source': 'החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה; ההנמכה ‎+3.10 – data/finishes/dropped-ceiling.json (זמני)'}
+                    'status': 'proposal', 'source': 'החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה. גובה ההנמכה: data/finishes/dropped-ceiling.json (זמני)'}
     if nl > 0 and z.get('outdoor'):
         fs = free_segments(edges, z['floor'], taken); tot = sum(s[3] for s in fs)
         for k in range(nl):
@@ -529,10 +536,10 @@ def run_zone(z):
             if area.is_empty or area.area < 0.5: area = zp
         lp = kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
         for p in place_ceiling(z, lp, 'גוף תאורה שקוע בגבס'):
-            if not p['inDrop']: p['label'] = 'גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)'
+            if not p['inDrop']: p['label'] = 'גוף תאורה בתקרת הבטון (אין כאן הנמכה)'
         placed['מ'] += len(lp)
     # beside every bed, on both sides: a light switch next to the socket, two-way with the one at the entrance (last, so the other ids stay)
-    for v, u, n in bedSw: add_point(z, 'switch', 'bedSwitch', 'מפסק תאורה ליד המיטה (מחליף)', v, u, 'bedSocket', 'wall', n)
+    for v, u, n in bedSw if z.get('bedSwitch') else []: add_point(z, 'switch', 'bedSwitch', 'מפסק תאורה ליד המיטה (מחליף)', v, u, 'bedSocket', 'wall', n)
     # boxes with no motor in the plans (Avihai 24.12.2026: "every shutter box must get power"): a prepared switch, not counted against the Excel
     for oid in z.get('preparedShutters', []) + z.get('ownShutters', []):
         o = OPN[oid]; c = to_loc(*o['centerITM']); ax = o['axisITM']; a = (ax[0] * VV[0] + ax[1] * VV[1], ax[0] * UU[0] + ax[1] * UU[1]); keep = placed['ר']
@@ -542,11 +549,12 @@ def run_zone(z):
             t = (-n[1], n[0]); sg = 1 if (q[0] - c[0]) * t[0] + (q[1] - c[1]) * t[1] >= 0 else -1; q = (near['loc'][0] + sg * t[0] * RU['switchPitch_m'], near['loc'][1] + sg * t[1] * RU['switchPitch_m'])
         p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid}' + (' (חלון עליון)' if z['floor'] != o['floor'] else ''), q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
         if oid in z.get('preparedShutters', []): p['prepared'] = True
+    for a in z.get('late', []): add_point(z, a['t'], a['role'], a['label'], *a['at'], a['h'], 'wall', tuple(a['n']))
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)
     zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': z['floor'], 'panel': z['panel'], 'counts': z['counts'],
-                      'placed': {k: placed.get(k, 0) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}, 'switches': sum(1 for p in points if p['zone'] == z['id'] and p['type'] == 'switch'),
-                      'cove': cove, 'note': z.get('note', ''), 'polyITM': [[r3(c) for c in to_itm(*q)] for q in (zp.exterior.coords if zp.geom_type == 'Polygon' else max(zp.geoms, key=lambda g: g.area).exterior.coords)]})
+                      'extra': {k: z.get('extra', {}).get(k, 0) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}, 'placed': {k: placed.get(k, 0) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}, 'switches': sum(1 for p in points if p['zone'] == z['id'] and p['type'] == 'switch'),
+                      'cove': cove, 'note': ' · '.join(x for x in (z.get('note'), z.get('why')) if x), 'polyITM': [[r3(c) for c in to_itm(*q)] for q in (zp.exterior.coords if zp.geom_type == 'Polygon' else max(zp.geoms, key=lambda g: g.area).exterior.coords)]})
 
 
 PERIM = {w['id']: lpoly(w['ringITM']) for w in J('data/structure/perimeter.json')['walls']}
@@ -564,9 +572,10 @@ def outdoor_zone(z):
     placed = defaultdict(int)
     for a in z['pts']:
         at = a.get('at') or wall_face(a['wall'], a['n'], a.get('v'), a.get('u')); fan = a.get('mount') == 'fan'
-        p = add_point(z, a['t'], a['role'], a['label'], *at, 0 if fan else a['h'], a.get('mount', 'wall'), tuple(a['n']) if a.get('n') else None, a.get('floor', 'site'), a.get('base', 0.0))
+        p = add_point(z, a['t'], a['role'], a['label'], *at, 0 if fan else a.get('h', 0), a.get('mount', 'wall'), tuple(a['n']) if a.get('n') else None, a.get('floor', 'site'), a.get('base', 0.0))
         if fan: p['H'] = r3(H0 + a['hang']); p['hangH'] = r3(H0 + HT['pergolaLight']); p['hangFrom'] = [[r3(x) for x in to_itm(at[0], w)] for w in (13.17, 16.275)]
-        for k in ('ask', 'wall', 'beam', 'pool'):
+        if a.get('mount') == 'ceiling': p.update(H=r3(H0 + a['rel']), ceilingRel=a['rel'], ceiling=a['what'], slab='', inDrop=bool(a.get('inDrop')), soffitRel=a.get('soffit', a['rel']))
+        for k in ('ask', 'wall', 'beam', 'pool', 'outlets', 'rcdNearWater'):
             if a.get(k): p[k] = a[k]
         if a['t'] != 'switch': placed[a['t']] += 1
     T = ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')
@@ -585,7 +594,7 @@ def roof_zone(z):
         heaters.insert(0, (m.group(1), float(m.group(2)), float(m.group(3)), 'דוד שמש הבית – גיבוי חשמלי'))
     for hid, E, N, title in heaters[:3]:
         v, u = to_loc(E, N)
-        p = add_point(z, 'כ', 'boiler', f'{title} – גוף חימום (דרך שעון שבת / טיימר)', v, u - 0.55, 'boilerBox', 'post', (0, 1), 'roof', ROOF_TOP_REL)
+        p = add_point(z, 'כ', 'boiler', f'{title} – גוף חימום (המתג בבית, ליד המטבח)' if hid == 'HTR@roof' else f'{title} – גוף חימום (המתג בלוח של היחידה)', v, u - 0.55, 'boilerBox', 'post', (0, 1), 'roof', ROOF_TOP_REL)
         p['heater'] = hid; placed['כ'] += 1
     # light + socket by the roof exit (roof room = stair exit)
     rr = next((r for r in rooms.values() if r['floor'] == 'roof'), None)
@@ -668,11 +677,6 @@ for p in points:
     if p['mount'] == 'plenum':
         c = ceiling_at(p['floor'], *p['loc'])
         chk(p['id'] + '/plenum', (c[0] - p['dropAt']) >= 0.30, f"{p['id']}: חלל ההנמכה {round((c[0] - p['dropAt']) * 100)} ס\"מ (מיני מרכזי דורש כ-30)")
-
-# one line to the room, split at a double switch into two circuits of the ceiling: weak / full (E33). Not outdoors, on the stairs or on the roof
-_double = {z['id'] for z in INP['zones'] if not z.get('outdoor') and z['id'] not in ('G-STAIR', 'R-ROOF')}
-for p in points:
-    if p['role'] == 'switch' and p['zone'] in _double: p['gangs'] = ['weak', 'full']; p['label'] = p['label'].replace('מפסקי תאורה', 'מפסק תאורה כפול: חלשה / מלאה')
 
 # ---------------------------------------------------------------- summary
 tot = {k: sum(z['counts'][k] for z in zones_out) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}

@@ -119,7 +119,8 @@ data/
   electrical/shutters.json   חשמל לתריסים: מהמפסק עד המנוע (tools/electrical/propose_points.py; src/electrical/shutters.js; docs/electrical/05-shutters.md)
   hvac/hvac.json             מיזוג: יחידות, תעלות, צנרת, ניקוזים, מדחסים וחישוב (tools/hvac/propose_hvac.py; src/hvac; docs/hvac/01-proposal.md)
   electrical/circuits.json   קווי החשמל: צנרת, חציבות, העלייה לקומה א', כל הלוחות (tools/electrical/propose_circuits.py אחרי propose_units.py ו-propose_points.py; src/electrical/circuits.js, הלוח החי: live.js, boards.js, js/ui/panelView.js, הארון בלשונית תצוגה: js/ui/cabinet.js; docs/electrical/06-circuits-and-panel.md)
-  (שליטה: js/tools/control.js, js/ui/controlPanel.js – תריסים מהמתג, תאורה חלשה / אור יום לכל חדר, דלתות, מאזים)
+  (שליטה: js/tools/control.js, js/ui/controlPanel.js – תריסים מהמתג, תאורה לכל חדר, דלתות, מאזים)
+  (תוכנית חשמל במבט על: js/ui/electricPlan.js · הנמכות תקרה: tools/finishes/build_dropped_ceiling.py, src/finishes/dropped.js)
   structure/               כלונסאות, קו מרתף, חפירה (tools/extract_structure.py); קורות/רצפות/קירות (tools/extract_framing.py); בריכה (tools/extract_pool.py); שלד הקומות (tools/extract_floor.py → floor-ground.json, floor-first.json, floor-roof.json); מדרגות ופילר (tools/extract_stairs.py → stairs.json); חומות היקפיות (tools/extract_perimeter.py → perimeter.json); פתחים (tools/extract_openings.py → ../architecture/openings.json + חיתוך קירות הבטון – להריץ אחרי extract_floor.py ו-extract_framing.py); בדיקה עצמית tools/overlay_check.py; בדיקת תקרות ומעקות מול התוכניות tools/plan_check.py → docs/verification/plan-check.json
   config/                  תגיות, שכבות, כלים, קבועי תצוגה, חוקי מעטפת שכנים
   environment/             lots.json, streets.json (נוצרים ע"י tools/environment/), config, קריאות ידניות, תצוגה, חומרים

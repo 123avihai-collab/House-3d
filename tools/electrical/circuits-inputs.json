@@ -1,4 +1,5 @@
 {
+ "maxCrossings": {"floor ground": 205, "ceiling ground": 18, "floor first": 47, "ceiling first": 5, "ceiling roof": 0, "floor unit": 18, "ceiling unit": 0},
  "_doc": "ח7 – קלט למעגלים, לצנרת וללוח (tools/electrical/propose_circuits.py). הצעת תכנון: כל ערך כאן הוא הנחה מקובלת ולא מתוכנית של מהנדס חשמל. לאישור חשמלאי מוסמך.",
  "status": "proposal",
  "source": "הצעת תכנון 24.12.2026. עומסים: docs/electrical/01-program.md. נקודות: data/electrical/points.json. החלטות אביחי 13.11.2026 (E19, E23: הכול מהלוח הראשי, קו נפרד לכל מעגל) ו-24.12.2026 (החשמל מגיע מהרצפה ועולה בחציבה לגובה הנקודה)",
@@ -39,23 +40,23 @@
   { "id": "H1", "name": "נורות סימון 3 פאזות", "text": "L1 L2 L3", "modules": 3, "note": "מראות אם חסרה פאזה" }
  ],
  "classes": {
-  "light": { "amps": 10, "curve": "C", "poles": 1, "cable": "3×1.5 ממ\"ר", "mm2": 1.5, "conduit_mm": 20, "color": "#ffb300", "label": "תאורה" },
+  "light": { "amps": 10, "curve": "C", "poles": 1, "cable": "3×1.5 ממ\"ר", "mm2": 1.5, "conduit_mm": 20, "color": "#ffc400", "label": "תאורה" },
   "socket": { "amps": 16, "curve": "C", "poles": 1, "cable": "3×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 20, "color": "#1e88e5", "label": "שקעים" },
   "power": { "amps": 16, "curve": "C", "poles": 1, "cable": "3×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 20, "color": "#e53935", "label": "כוח, מכשיר על קו משלו" },
-  "power3": { "amps": 16, "curve": "C", "poles": 3, "cable": "5×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 25, "color": "#8e24aa", "label": "תלת פאזי" },
+  "power3": { "amps": 16, "curve": "C", "poles": 3, "cable": "5×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 25, "color": "#c62828", "label": "תלת פאזי" },
   "shutter": { "amps": 10, "curve": "C", "poles": 1, "cable": "3×1.5 ממ\"ר", "mm2": 1.5, "conduit_mm": 20, "color": "#00acc1", "label": "תריסים" },
   "lv": {"amps": 10, "curve": "C", "poles": 1, "cable": "2×6 ממ\"ר", "mm2": 6, "conduit_mm": 25, "color": "#00bfa5", "label": "מתח נמוך 12V", "volts": 12, "maxDrop_pct": 6}, "comm": { "amps": 0, "curve": "", "poles": 0, "cable": "CAT6 + קואקס", "mm2": 0, "conduit_mm": 25, "color": "#43a047", "label": "תקשורת, בצינור נפרד" }
  },
  "circuits": [
-  { "id": "L1", "n": 1, "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.4, "name": "תאורה: סלון וכניסה", "take": [["G-LIV", "מ"], ["G-LIV", "switch"], ["G-ENT", "מ"], ["G-ENT", "switch"]] },
-  { "id": "L2", "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.4, "name": "תאורה: מטבח, מסדרון, שירותים וכביסה", "take": [["G-KIT", "מ"], ["G-KIT", "switch"], ["G-COR", "מ"], ["G-COR", "switch"], ["G-WC", "מ"], ["G-WC", "switch"], ["G-LAUN", "מ"], ["G-LAUN", "switch"]] },
+  { "id": "L1", "second": [["G-LIV"]], "n": 1, "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.4, "name": "תאורה: סלון וכניסה", "take": [["G-LIV", "מ"], ["G-LIV", "switch"], ["G-ENT", "מ"], ["G-ENT", "switch"]] },
+  { "id": "L2", "second": [["G-KIT"]], "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.4, "name": "תאורה: מטבח, מסדרון, שירותים וכביסה", "take": [["G-KIT", "מ"], ["G-KIT", "switch"], ["G-COR", "מ"], ["G-COR", "switch"], ["G-WC", "מ"], ["G-WC", "switch"], ["G-LAUN", "מ"], ["G-LAUN", "switch"]] },
   { "id": "L3", "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.3, "name": "תאורה: חדר שינה, ממ\"ד ורחצה", "take": [["G-BED", "מ"], ["G-BED", "switch"], ["G-MAMAD", "מ"], ["G-MAMAD", "switch"], ["G-BATH", "מ"], ["G-BATH", "switch"]] },
   { "id": "L4", "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.3, "name": "תאורה: יחידת הורים", "take": [["G-MASTER", "מ"], ["G-MASTER", "switch"], ["G-CLOSET", "מ"], ["G-CLOSET", "switch"], ["G-MBATH", "מ"], ["G-MBATH", "switch"]] },
   { "id": "L5", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.1, "name": "תאורה: מדרגות, מהמרתף עד קומה א'", "stairs": true, "take": [["G-STAIR", "מ"], ["G-STAIR", "switch"]] },
   { "id": "L6", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.3, "name": "תאורה קומה א': חדר 1, רחצה 1, מרפסת צפונית", "take": [["F-R1", "מ"], ["F-R1", "switch"], ["F-BATH1", "מ"], ["F-BATH1", "switch"], ["F-TN", "מ"], ["F-TN", "switch"]] },
   { "id": "L7", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.3, "name": "תאורה קומה א': חדר 2, רחצה 2, גלריה, מרפסת דרומית", "take": [["F-R2", "מ"], ["F-R2", "switch"], ["F-BATH2", "מ"], ["F-BATH2", "switch"], ["F-GAL", "מ"], ["F-GAL", "switch"], ["F-TS", "מ"], ["F-TS", "switch"]] },
   { "id": "S1", "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: סלון", "take": [["G-LIV", "ש"]] },
-  { "id": "S2", "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: כניסה, מסדרון, מדרגות, חדר שינה", "take": [["G-ENT", "ש"], ["G-COR", "ש"], ["G-STAIR", "ש"], ["G-BED", "ש"]] },
+  { "id": "S2", "second": [["G-ENT-01"]], "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: כניסה, מסדרון, מדרגות, חדר שינה", "take": [["G-ENT", "ש"], ["G-COR", "ש"], ["G-STAIR", "ש"], ["G-BED", "ש"]] },
   { "id": "S3", "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: הורים, ארונות, ממ\"ד", "take": [["G-MASTER", "ש"], ["G-CLOSET", "ש"], ["G-MAMAD", "ש"]] },
   { "id": "S4", "panel": "MDB", "cls": "socket", "group": "RCD-1", "kW": 0.8, "name": "שקעים קומה א': חדר 1", "take": [["F-R1", "ש"]] },
   { "id": "S5", "panel": "MDB", "cls": "socket", "group": "RCD-1", "kW": 0.8, "name": "שקעים קומה א': חדר 2", "take": [["F-R2", "ש"]] },
@@ -82,9 +83,9 @@
   { "id": "A4", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: הורים", "take": [["G-MASTER", "כ"]] },
   { "id": "A5", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: חדר 1, קומה א'", "take": [["F-R1", "כ"]] },
   { "id": "A6", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: חדר 2, קומה א'", "take": [["F-R2", "כ"]] },
-  { "id": "R1", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 2.5, "name": "דוד הבית, גג", "take": [["R-ROOF-01"]] },
+  { "id": "R1", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 2.5, "name": "דוד הבית, גג", "take": [["R-ROOF-01"], ["G-KIT-18"]] },
   { "id": "R4", "panel": "MDB", "cls": "socket", "group": "RCD-6", "kW": 0.3, "name": "גג: מאור ושקע שירות", "take": [["R-ROOF", "מ"], ["R-ROOF", "ש"], ["R-ROOF", "switch"]] },
-  { "id": "SH-G", "panel": "MDB", "cls": "shutter", "group": "RCD-1", "kW": 0.9, "name": "תריסים, קומת קרקע", "take": [["G-LIV", "ר"], ["G-BED", "ר"], ["G-MASTER", "ר"], ["G-ENT", "ר"]] },
+  { "id": "SH-G", "second": [["G-LIV"], ["G-ENT"]], "panel": "MDB", "cls": "shutter", "group": "RCD-1", "kW": 0.9, "name": "תריסים, קומת קרקע", "take": [["G-LIV", "ר"], ["G-BED", "ר"], ["G-MASTER", "ר"], ["G-ENT", "ר"]] },
   { "id": "SH-F", "panel": "MDB", "cls": "shutter", "group": "RCD-2", "kW": 0.3, "name": "תריסים, קומה א'", "take": [["F-R1", "ר"], ["F-R2", "ר"]] },
   {"id": "X1", "panel": "MDB", "cls": "light", "group": "RCD-6", "kW": 0.2, "name": "תאורת חוץ: חזיתות, כניסה וחניה", "take": [["X-FACE", "מ"], ["X-PARK", "מ"]], "exit": "S", "extra": {"name": "שעון ועין אור", "modules": 2}},
   {"id": "X6", "panel": "MDB", "cls": "light", "group": "RCD-6", "kW": 0.1, "name": "תאורה על החומות", "take": [["X-WALLS", "מ"]], "exit": "S", "extra": {"name": "שעון ועין אור", "modules": 2}},
@@ -128,7 +129,7 @@
   {"id": "B-5", "panel": "DB-B", "cls": "power", "kW": 2.0, "name": "שמור: עוד מכשיר", "take": [], "reserve": "טוסטר, מכונת קרח או כל מכשיר אחר"}
  ],
  "spareConduits": [ { "id": "Y5-PV", "to": "roof", "conduit_mm": 32, "name": "הכנה לסולארי, עד הגג" }, { "id": "SP-1", "to": "first", "conduit_mm": 25, "name": "צינור שמור לקומה א'" }, { "id": "SP-2", "to": "first", "conduit_mm": 25, "name": "צינור שמור לקומה א'" } ],
- "outdoor": {"_doc": "קווי החוץ: איפה יוצאים מהבית, ומה הגובה לפי הרצפה שמעליהם. הנחות תכנון", "exits": {"N": {"at": [9.64, 12.72], "out": [9.64, 13.3]}, "S": {"at": [8.33, 3.8], "out": [8.33, 3.2]}}, "garden_z": -0.6, "parkingInSlab_m": 0.1, "beamZ": 3.6, "note": "בחניה הקווים בתוך יציקת הרצפה, כי הריצוף שם נמוך מהבטון (#201)"},
+ "outdoor": {"_doc": "קווי החוץ: איפה יוצאים מהבית, ומה הגובה לפי הרצפה שמעליהם. הנחות תכנון", "exits": {"N": {"at": [9.64, 12.72], "out": [9.64, 13.3]}, "S": {"at": [8.33, 3.8], "out": [8.33, 3.2]}}, "garden_z": -0.6, "parkingInSlab_m": 0.1, "beamZ": 3.6, "ceilingEntry_v": 5.9, "note": "בחניה הקווים בתוך יציקת הרצפה, כי הריצוף שם נמוך מהבטון (#201)"},
  "boards": {
   "_doc": "כל הלוחות. rows / rowModules: סידור הפסים. head: מה שלפני המאזים. מידות וציוד: הנחות תכנון, לאישור חשמלאי",
   "PIL": { "name": "ארון החשמל ברחוב (פילר): מונים וקווים לבית", "short": "ארון ברחוב", "fedBy": null, "rowModules": 24, "rows": 3, "size": [0.6, 0.75, 0.2], "note": "חלוקה ראשונה כבר ברחוב: קו לבית וקו לכל יחידה, כל אחד עם מאז ומונה משלו",

@@ -30,8 +30,9 @@ def run():
     out = ['# הנמכת תקרה מול הצנרת (זמני)', '',
            'נוצר ע"י `tools/finishes/check_dropped_ceiling.py`. צנרת: הצעת האינסטלציה (`data/plumbing/routes.json`, מקור האמת של העורך). הנמכה: `data/finishes/dropped-ceiling.json` (**זמני**).',
            'סגמנט נספר כשהוא אופקי ומרכזו בין 2.00 מ\' מעל הריצוף לתחתית התקרה; תחתית הצינור = מרכז − קוטר/2.', '']
-    for fl, cfg in DC['floors'].items():
-        drop = cfg['height_rel']; lv = levels[fl]
+    for key, cfg in DC['floors'].items():
+        if key not in ('ground', 'first'): continue   # the void, the box in the mamad and the ceiling outside have no pipes
+        fl = cfg['floor']; drop = cfg['height_rel']; lv = levels[fl]
         above = min([v for v in levels.values() if v > lv], default=math.inf)
         ceil = min(c['z'] for c in P['ceilings'] if c['floor'] == fl and c['z'] < above)
         out += [f'## {fl}: הנמכה ‎+{drop:.2f}, תחתית תקרה ‎+{ceil:.2f} – מקום {round((ceil - drop) * 100)} ס"מ', '',

@@ -27,7 +27,7 @@
    "motors": [
     {
      "window": "G16",
-     "switch": "G-LIV-07",
+     "switch": "G-LIV-09",
      "side": -1,
      "boxITM": [
       179601.447,
@@ -63,7 +63,7 @@
     },
     {
      "window": "G17",
-     "switch": "G-LIV-08",
+     "switch": "G-LIV-10",
      "side": 1,
      "boxITM": [
       179600.019,
@@ -99,7 +99,7 @@
     },
     {
      "window": "G20",
-     "switch": "G-LIV-09",
+     "switch": "G-LIV-11",
      "side": -1,
      "boxITM": [
       179604.571,
@@ -139,7 +139,7 @@
     },
     {
      "window": "G20",
-     "switch": "G-LIV-09",
+     "switch": "G-LIV-11",
      "side": -1,
      "boxITM": [
       179604.571,
@@ -179,7 +179,7 @@
     },
     {
      "window": "F09",
-     "switch": "G-LIV-09",
+     "switch": "G-LIV-11",
      "side": 1,
      "boxITM": [
       179604.569,
@@ -215,7 +215,7 @@
     },
     {
      "window": "F10",
-     "switch": "G-LIV-28",
+     "switch": "G-LIV-23",
      "side": -1,
      "boxITM": [
       179601.446,

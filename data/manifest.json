@@ -80,6 +80,7 @@
   "poolCatalog": "data/finishes/pool/catalog.json",
   "poolLayout": "data/finishes/pool/layout.json",
   "droppedCeiling": "data/finishes/dropped-ceiling.json",
+  "droppedBuild": "data/finishes/dropped-ceiling-build.json",
   "tilingDoorStrips": "data/finishes/tiling/door-strips.json",
   "frontStreet": "data/site/front-street.json",
   "pileBearing": "data/structure/pile-bearing.json",

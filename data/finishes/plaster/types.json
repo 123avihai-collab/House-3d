@@ -87,8 +87,8 @@
  "waterproofing": {
   "id": "wetProofing",
   "label": "איטום חדרים רטובים – צמנטי גמיש 2–3 מ\"מ",
-  "colorFloor": "#d500f9",
-  "colorWall": "#e040fb",
+  "colorFloor": "#17181a",
+  "colorWall": "#1f2123",
   "showerHeight_m": 1.5,
   "wetRoomHeight_m": 0.2,
   "showerZoneHalf_m": 0.9,

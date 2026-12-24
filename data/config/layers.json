@@ -69,7 +69,7 @@
       {"label": "ניקוזים", "layers": ["hvacDrains"]},
       {"label": "מדחסים על הגג", "layers": ["hvacRoof"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
-      {"label": "תקרות מונמכות", "layers": ["droppedCeiling"]},
+      {"label": "הנמכות תקרה", "layers": ["droppedCeiling", "droppedFrame"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
       {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
       {"label": "ריצוף פנים", "layers": ["floorFill", "floorScreed", "floorAdhesive", "floorTile"]},
@@ -605,7 +605,7 @@
    "layers": [
     {
      "id": "wetProofing",
-     "label": "איטום חדרים רטובים – צמנטי גמיש (מגנטה; רצפה + הגבהה, קירות המקלחת)",
+     "label": "איטום חדרים רטובים – צמנטי גמיש, שחור (רצפה + הגבהה, קירות המקלחת)",
      "visible": true,
      "buildStep": "wetProofing"
     },
@@ -833,8 +833,14 @@
    "layers": [
     {
      "id": "droppedCeiling",
-     "label": "הנמכת תקרה – גבס (זמני, ‎+3.10 בקרקע)",
-     "visible": false,
+     "label": "הנמכות תקרה: לוחות גבס (זמני)",
+     "visible": true,
+     "buildStep": "finishes"
+    },
+    {
+     "id": "droppedFrame",
+     "label": "הנמכות תקרה: ניצבים ומתלים (זמני)",
+     "visible": true,
      "buildStep": "finishes"
     }
    ]

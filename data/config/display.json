@@ -1,4 +1,5 @@
 {
+ "electricPlan": {"_doc": "תוכנית החשמל במבט על (js/ui/electricPlan.js): גדלי סימנים ומרחקים להצגה, לא מידות של הבית", "r_m": 0.13, "siteScale": 1.7, "off_m": 0.17, "gap_m": 0.34, "wire_m": 0.035, "cove_m": 0.045, "bend": 0.12, "name_m": 0.3, "margin_m": 0.5},
  "seeThrough": { "opacity": 0.35, "source": "תצוגה בלבד" },
  "_doc": "Display-only constants (not model dimensions). Changing these never changes geometry positions.",
  "terrain": {
@@ -347,7 +348,7 @@
   "roomLabelHeight_m": 1.4,
   "interiorCutAbove_m": 1.3,
   "provisionalHatch": "#e53935",
-  "droppedCeilingColor": "#f3f1ec",
+  "gypsum": {"_doc": "הנמכת תקרה כמו שבונים: צבעי לוח גבס גולמי, ירוק בחדר רטוב, פח מגולוון (תצוגה)", "board": "#cfcbc1", "boardWet": "#a9bfa3", "glow": 0.42, "joint": "#efece4", "joint_m": 0.05, "steel": "#c9ced3", "trackDraw_m": 0.03, "hanger_m": 0.006},
   "droppedCeilingEdge": "#ff9800",
   "tilePlaceholderColor": "#ece6da",
   "tilePlaceholderOpacity": 0.55,

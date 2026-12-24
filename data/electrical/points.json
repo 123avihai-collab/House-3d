@@ -11,7 +11,7 @@
   {
    "id": "E19",
    "date": "2026-12-07",
-   "text": "הנמכות גבס: רק קומת הקרקע (‎+3.10, data/finishes/dropped-ceiling.json, בלי ממ\"ד); בשאר – צנרת התקרה מונחת ביציקת התקרה"
+   "text": "הנמכות גבס: data/finishes/dropped-ceiling.json (קרקע 60 ס\"מ מתחת לבטון, קומה א' והחלל הכפול הנמכה בסיסית. אביחי 24.12.2026). בממ\"ד וביחידת הדיור בלי הנמכה: שם הצנרת ביציקת התקרה"
   },
   {
    "id": "E20",
@@ -31,17 +31,37 @@
   {
    "id": "E31",
    "date": "2026-12-24",
-   "text": "ליד כל מיטה: 2 שקעים ומפסק תאורה, משני הצדדים, בגובה השידה (אביחי). ביצוע: שקע ומפסק בכל צד, המפסק מחליף עם זה שבכניסה לחדר. מיטה שצמודה לקיר: הצד הזה על הקיר שלצד המיטה"
+   "text": "ליד כל מיטה: שקע אחד בכל צד, בגובה השידה. בחדרים רגילים בלי מפסק ליד המיטה, ביחידת ההורים גם מפסק מחליף בכל צד (אביחי 24.12.2026: \"אני צריך רק אחד. בחדרים רגילים רק אחד\")"
   },
   {
    "id": "E32",
    "date": "2026-12-24",
-   "text": "לכל חדר תאורה ראשית שקועה בגבס, בהנמכת תקרה (אביחי). הנמכה קיימת במודל רק בקומת הקרקע, בלי ממ\"ד. גובה ההנמכה בשאר החדרים חסר"
+   "text": "לכל חדר תאורה ראשית שקועה בגבס, בהנמכת תקרה (אביחי). הגבהים ב-data/finishes/dropped-ceiling.json"
   },
   {
    "id": "E33",
    "date": "2026-12-24",
-   "text": "שתי תאורות לכל חדר: חלשה ואור יום מלא (אביחי). קו אחד מהמאז עד מפסק כפול בכניסה לחדר, ושם פיצול לשני מעגלים בתקרה. חלשה = קרניז LED, מלאה = הגופים השקועים"
+   "text": "התאורה החלשה בוטלה (אביחי 24.12.2026: \"עזוב את האור המעומם הזה. תבטל אותו\"). מפסק אחד לחדר, קרניז ה-LED נדלק יחד עם הגופים"
+  },
+  {
+   "id": "E34",
+   "date": "2026-12-24",
+   "text": "קיר הטלוויזיה בסלון: נקודה אחת נמוכה במרכז עם 3 שקעים ותקשורת, ועוד שקע אחד בכל צד (אביחי)"
+  },
+  {
+   "id": "E35",
+   "date": "2026-12-24",
+   "text": "מתג דוד עם Wi-Fi (אביחי). המקום ליד מפסק המטבח, איפה שהקו לגג עובר ממילא: הנחה"
+  },
+  {
+   "id": "E36",
+   "date": "2026-12-24",
+   "text": "קיר BK-G32 מצד הגינה: 3 שקעים יחד ונקודת טלוויזיה (אביחי). בצד של חדר ההורים כבר יש טלוויזיה"
+  },
+  {
+   "id": "E37",
+   "date": "2026-12-24",
+   "text": "תאורת חוץ: תקרת גבס לחוץ מעל האזור של G17 עם גופים שקועים, תאורה בצלעות הפרגולה, ומאווררים עם תאורה (אביחי). הצלעות לא מופיעות בתוכנית הקונסטרוקטור: הנחה"
   }
  ],
  "heights": {
@@ -100,8 +120,8 @@
   "conduitD_mm": 20,
   "plateSize_m": 0.085,
   "note": "הצנרת עצמה: tools/electrical/propose_circuits.py",
-  "bedSwitchFromSocket_m": 0.1,
-  "nightstandMid_m": 0.2
+  "nightstandMid_m": 0.2,
+  "bedSwitchFromSocket_m": 0.1
  },
  "frame": {
   "origin": [
@@ -118,7 +138,7 @@
   ],
   "note": "u = כיוון הקירות הארוכים (ציר הפתחים axisITM), v = ניצב אליו"
  },
- "dropRel": 3.1,
+ "dropRel": 2.85,
  "dropStatus": "provisional",
  "zones": [
   {
@@ -135,9 +155,17 @@
     "ר": 3,
     "נ": 2
    },
+   "extra": {
+    "מ": 0,
+    "ש": -5,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 10,
-    "ש": 10,
+    "ש": 5,
     "כ": 0,
     "ת": 1,
     "ר": 3,
@@ -145,7 +173,7 @@
    },
    "switches": 1,
    "cove": null,
-   "note": "רוב האזור מתחת לחלל הכפול (תקרת הגג RS1, ‎+6.65): נקודות התאורה ביציקת תקרת הגג – לגופים תלויים / מסילה. אין הנמכה ואין קרניז מעל החלל הכפול",
+   "note": "רוב האזור מתחת לחלל הכפול (תקרת הגג RS1, ‎+6.65): נקודות התאורה ביציקת תקרת הגג – לגופים תלויים / מסילה. אין הנמכה ואין קרניז מעל החלל הכפול · אקסל: 10 שקעים. אביחי 24.12.2026: בקיר הטלוויזיה נקודה אחת עם 3 ועוד אחד בכל צד, בלי שקעים מפוזרים",
    "polyITM": [
     [
      179601.372,
@@ -215,6 +243,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 4,
     "ש": 8,
@@ -223,15 +259,15 @@
     "ר": 0,
     "נ": 0
    },
-   "switches": 1,
+   "switches": 2,
    "cove": {
     "zone": "G-KIT",
     "floor": "ground",
     "length_m": 9.26,
     "offset_m": 0.1,
     "recess_m": 0.1,
-    "Hrel": 3.1,
-    "H": 283.6,
+    "Hrel": 2.85,
+    "H": 283.35,
     "lines": [
      [
       [
@@ -266,7 +302,7 @@
     ],
     "feed": "G-KIT-14",
     "status": "proposal",
-    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה; ההנמכה ‎+3.10 – data/finishes/dropped-ceiling.json (זמני)"
+    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה. גובה ההנמכה: data/finishes/dropped-ceiling.json (זמני)"
    },
    "note": "אקסל: בישול בגז – לא תואם להחלטה 10.11 (כיריים אינדוקציה) – ראו open-issues",
    "polyITM": [
@@ -309,6 +345,14 @@
    "counts": {
     "מ": 2,
     "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
     "כ": 0,
     "ת": 0,
     "ר": 0,
@@ -402,9 +446,17 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": -1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 4,
-    "ש": 2,
+    "ש": 1,
     "כ": 0,
     "ת": 0,
     "ר": 0,
@@ -417,8 +469,8 @@
     "length_m": 14.741,
     "offset_m": 0.1,
     "recess_m": 0.1,
-    "Hrel": 3.1,
-    "H": 283.6,
+    "Hrel": 2.85,
+    "H": 283.35,
     "lines": [
      [
       [
@@ -549,11 +601,11 @@
       ]
      ]
     ],
-    "feed": "G-COR-04",
+    "feed": "G-COR-03",
     "status": "proposal",
-    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה; ההנמכה ‎+3.10 – data/finishes/dropped-ceiling.json (זמני)"
+    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה. גובה ההנמכה: data/finishes/dropped-ceiling.json (זמני)"
    },
-   "note": "",
+   "note": "פחות שקעים מפוזרים (אביחי 24.12.2026)",
    "polyITM": [
     [
      179592.67,
@@ -751,6 +803,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 4,
     "ש": 1,
@@ -835,6 +895,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
     "ש": 1,
@@ -903,28 +971,36 @@
     "ר": 1,
     "נ": 1
    },
+   "extra": {
+    "מ": 0,
+    "ש": -1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
-    "ש": 5,
+    "ש": 4,
     "כ": 1,
     "ת": 0,
     "ר": 1,
     "נ": 1
    },
-   "switches": 3,
+   "switches": 1,
    "cove": {
     "zone": "G-BED",
     "floor": "ground",
-    "length_m": 13.552,
+    "length_m": 11.5,
     "offset_m": 0.1,
     "recess_m": 0.1,
-    "Hrel": 3.1,
-    "H": 283.6,
+    "Hrel": 2.85,
+    "H": 283.35,
     "lines": [
      [
       [
-       179591.533,
-       576236.886
+       179591.682,
+       576237.254
       ],
       [
        179592.312,
@@ -999,16 +1075,16 @@
        576236.119
       ],
       [
-       179591.533,
-       576236.886
+       179593.067,
+       576236.267
       ]
      ]
     ],
-    "feed": "G-BED-10",
+    "feed": "G-BED-09",
     "status": "proposal",
-    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה; ההנמכה ‎+3.10 – data/finishes/dropped-ceiling.json (זמני)"
+    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה. גובה ההנמכה: data/finishes/dropped-ceiling.json (זמני)"
    },
-   "note": "",
+   "note": "פחות שקעים מפוזרים (אביחי 24.12.2026)",
    "polyITM": [
     [
      179591.403,
@@ -1118,6 +1194,14 @@
     "ר": 0,
     "נ": 1
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 1,
     "ש": 4,
@@ -1126,7 +1210,7 @@
     "ר": 0,
     "נ": 1
    },
-   "switches": 3,
+   "switches": 1,
    "cove": null,
    "note": "ממ\"ד: אין הנמכה; צנרת רק ביציקת הקירות / התקרה ובשרוולים (docs/verification/mamad.md) – לתאם עם פיקוד העורף",
    "polyITM": [
@@ -1290,6 +1374,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 3,
     "ש": 1,
@@ -1358,6 +1450,14 @@
     "מ": 1,
     "ש": 2,
     "כ": 2,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
     "ת": 0,
     "ר": 0,
     "נ": 0
@@ -1442,9 +1542,17 @@
     "ר": 2,
     "נ": 1
    },
+   "extra": {
+    "מ": 0,
+    "ש": -2,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 3,
-    "ש": 6,
+    "ש": 4,
     "כ": 1,
     "ת": 0,
     "ר": 2,
@@ -1457,8 +1565,8 @@
     "length_m": 19.093,
     "offset_m": 0.1,
     "recess_m": 0.1,
-    "Hrel": 3.1,
-    "H": 283.6,
+    "Hrel": 2.85,
+    "H": 283.35,
     "lines": [
      [
       [
@@ -1577,11 +1685,11 @@
       ]
      ]
     ],
-    "feed": "G-MASTER-12",
+    "feed": "G-MASTER-10",
     "status": "proposal",
-    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה; ההנמכה ‎+3.10 – data/finishes/dropped-ceiling.json (זמני)"
+    "source": "החלטת אביחי 07.12.2026 (E20): קרניז LED היקפי בהנמכה. גובה ההנמכה: data/finishes/dropped-ceiling.json (זמני)"
    },
-   "note": "",
+   "note": "פחות שקעים מפוזרים (אביחי 24.12.2026)",
    "polyITM": [
     [
      179592.517,
@@ -1723,6 +1831,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
     "ש": 1,
@@ -1775,6 +1891,14 @@
     "מ": 3,
     "ש": 2,
     "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
     "ת": 0,
     "ר": 0,
     "נ": 0
@@ -1843,17 +1967,25 @@
     "ר": 1,
     "נ": 1
    },
+   "extra": {
+    "מ": 0,
+    "ש": -2,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
-    "ש": 5,
+    "ש": 3,
     "כ": 1,
     "ת": 0,
     "ר": 1,
     "נ": 1
    },
-   "switches": 3,
+   "switches": 1,
    "cove": null,
-   "note": "",
+   "note": "פחות שקעים מפוזרים (אביחי 24.12.2026)",
    "polyITM": [
     [
      179594.091,
@@ -1959,17 +2091,25 @@
     "ר": 1,
     "נ": 1
    },
+   "extra": {
+    "מ": 0,
+    "ש": -1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
-    "ש": 5,
+    "ש": 4,
     "כ": 1,
     "ת": 0,
     "ר": 1,
     "נ": 1
    },
-   "switches": 3,
+   "switches": 1,
    "cove": null,
-   "note": "",
+   "note": "פחות שקעים מפוזרים (אביחי 24.12.2026)",
    "polyITM": [
     [
      179589.823,
@@ -2075,6 +2215,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 3,
     "ש": 1,
@@ -2127,6 +2275,14 @@
     "מ": 3,
     "ש": 1,
     "כ": 1,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
     "ת": 0,
     "ר": 0,
     "נ": 0
@@ -2207,6 +2363,14 @@
     "ר": 0,
     "נ": 1
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 3,
     "ש": 2,
@@ -2258,6 +2422,14 @@
    "counts": {
     "מ": 2,
     "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
     "כ": 0,
     "ת": 0,
     "ר": 0,
@@ -2335,6 +2507,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
     "ש": 1,
@@ -2406,6 +2586,14 @@
     "ת": 0,
     "ר": 0,
     "נ": 1
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
    },
    "placed": {
     "מ": 2,
@@ -2563,6 +2751,14 @@
     "ר": 0,
     "נ": 0
    },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
    "placed": {
     "מ": 2,
     "ש": 2,
@@ -2646,6 +2842,14 @@
     "ת": 0,
     "ר": 0,
     "נ": 1
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
    },
    "placed": {
     "מ": 4,
@@ -2770,6 +2974,14 @@
    "counts": {
     "מ": 2,
     "ש": 1,
+    "כ": 0,
+    "ת": 0,
+    "ר": 0,
+    "נ": 0
+   },
+   "extra": {
+    "מ": 0,
+    "ש": 0,
     "כ": 0,
     "ת": 0,
     "ר": 0,
@@ -3034,7 +3246,7 @@
     "נ": 0
    },
    "extra": {
-    "מ": 0,
+    "מ": 7,
     "ש": 0,
     "כ": 2,
     "ת": 0,
@@ -3042,7 +3254,7 @@
     "נ": 0
    },
    "placed": {
-    "מ": 4,
+    "מ": 11,
     "ש": 0,
     "כ": 2,
     "ת": 0,
@@ -3051,7 +3263,7 @@
    },
    "switches": 1,
    "cove": null,
-   "note": "נוספו 2 מאווררים (אביחי 24.12.2026)",
+   "note": "נוספו 2 מאווררים עם תאורה, 4 גופים בצלעות ו-3 בתקרה שמעל חלון G17 (אביחי 24.12.2026)",
    "look": [
     [
      179610.355,
@@ -3146,23 +3358,23 @@
    },
    "extra": {
     "מ": 0,
-    "ש": 0,
+    "ש": 1,
     "כ": 0,
     "ת": 0,
     "ר": 0,
-    "נ": 0
+    "נ": 1
    },
    "placed": {
     "מ": 0,
-    "ש": 3,
+    "ש": 4,
     "כ": 0,
     "ת": 0,
     "ר": 0,
-    "נ": 0
+    "נ": 1
    },
    "switches": 0,
    "cove": null,
-   "note": "",
+   "note": "נוספו שקעים וטלוויזיה על קיר BK-G32 מצד הגינה (אביחי 24.12.2026)",
    "look": [
     [
      179606.525,
@@ -3361,47 +3573,14 @@
    "type": "נ",
    "typeName": "תקשורת",
    "role": "tv",
-   "label": "תקשורת + טלוויזיה (קיר הטלוויזיה מול הספה)",
+   "label": "תקשורת וטלוויזיה, במרכז קיר הטלוויזיה",
    "ITM": [
-    179605.505,
-    576238.823
-   ],
-   "loc": [
-    12.946,
-    9.35
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999972403973,
-    7.429135380627903e-05
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 1.2,
-   "H": 281.7,
-   "layer": "comm",
-   "status": "proposal",
-   "heightKey": "tv",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-02",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע כפול לטלוויזיה",
-   "ITM": [
-    179605.693,
-    576239.287
+    179605.88,
+    576239.75
    ],
    "loc": [
     12.947,
-    9.85
+    10.35
    ],
    "mount": "wall",
    "normalITM": [
@@ -3413,11 +3592,45 @@
     -0.00013578932643578838
    ],
    "floorRel": 0.0,
-   "heightAboveFloor": 1.2,
-   "H": 281.7,
+   "heightAboveFloor": 0.3,
+   "H": 280.8,
+   "layer": "comm",
+   "status": "proposal",
+   "heightKey": "socket",
+   "panel": "MDB"
+  },
+  {
+   "id": "G-LIV-02",
+   "zone": "G-LIV",
+   "floor": "ground",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "3 שקעים לטלוויזיה, במרכז קיר הטלוויזיה",
+   "ITM": [
+    179605.824,
+    576239.611
+   ],
+   "loc": [
+    12.947,
+    10.2
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -0.9999999907806294,
+    -0.00013578932643578838
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 0.3,
+   "H": 280.8,
    "layer": "sockets",
    "status": "proposal",
-   "heightKey": "tv",
+   "heightKey": "socket",
+   "outlets": 3,
    "panel": "MDB"
   },
   {
@@ -3427,14 +3640,14 @@
    "type": "ש",
    "typeName": "שקע",
    "role": "socket",
-   "label": "שקע לנגן / ממיר",
+   "label": "שקע בצד הטלוויזיה (למנורה)",
    "ITM": [
-    179605.505,
-    576238.823
+    179605.224,
+    576238.128
    ],
    "loc": [
     12.946,
-    9.35
+    8.6
    ],
    "mount": "wall",
    "normalITM": [
@@ -3535,18 +3748,85 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.775,
+   "H": 283.65,
    "layer": "elPower",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
+   "ceilingRel": 2.85,
    "inDrop": true,
-   "dropAt": 3.1,
-   "plenum": "בין ההנמכה ‎+3.10 לתחתית התקרה ‎+3.45 – 35 ס\"מ",
+   "dropAt": 2.85,
+   "soffitRel": 3.45,
+   "plenum": "בין ההנמכה ‎+2.85 לתחתית התקרה ‎+3.45 – 60 ס\"מ",
    "panel": "MDB"
   },
   {
    "id": "G-LIV-07",
+   "zone": "G-LIV",
+   "floor": "ground",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע בצד הטלוויזיה (למנורה)",
+   "ITM": [
+    179606.423,
+    576241.095
+   ],
+   "loc": [
+    12.947,
+    11.8
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -0.9999999907806294,
+    -0.00013578932643578838
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 0.3,
+   "H": 280.8,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "socket",
+   "panel": "MDB"
+  },
+  {
+   "id": "G-LIV-08",
+   "zone": "G-LIV",
+   "floor": "ground",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "שקע ליד נקודת התקשורת",
+   "ITM": [
+    179604.831,
+    576237.154
+   ],
+   "loc": [
+    12.946,
+    7.55
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.927,
+    0.374
+   ],
+   "normalLoc": [
+    -0.9999999972403973,
+    7.429135380627903e-05
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 0.3,
+   "H": 280.8,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "socket",
+   "panel": "MDB"
+  },
+  {
+   "id": "G-LIV-09",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "ר",
@@ -3581,7 +3861,7 @@
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-08",
+   "id": "G-LIV-10",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "ר",
@@ -3616,7 +3896,7 @@
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-09",
+   "id": "G-LIV-11",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "ר",
@@ -3651,244 +3931,13 @@
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-10",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179606.656,
-    576241.672
-   ],
-   "loc": [
-    12.947,
-    12.422
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999907806294,
-    -0.00013578932643578838
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-11",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179606.624,
-    576241.593
-   ],
-   "loc": [
-    12.947,
-    12.337
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999907806294,
-    -0.00013578932643578838
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
    "id": "G-LIV-12",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179606.294,
-    576240.777
-   ],
-   "loc": [
-    12.947,
-    11.457
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999907806294,
-    -0.00013578932643578838
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-13",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179606.263,
-    576240.698
-   ],
-   "loc": [
-    12.947,
-    11.372
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999907806294,
-    -0.00013578932643578838
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-14",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179605.933,
-    576239.881
-   ],
-   "loc": [
-    12.947,
-    10.491
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999907806294,
-    -0.00013578932643578838
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-15",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179605.901,
-    576239.802
-   ],
-   "loc": [
-    12.947,
-    10.406
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999907806294,
-    -0.00013578932643578838
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-16",
-   "zone": "G-LIV",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179605.084,
-    576237.78
-   ],
-   "loc": [
-    12.946,
-    8.225
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999972403973,
-    7.429135380627903e-05
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-LIV-17",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179600.822,
     576236.163
@@ -3912,20 +3961,16 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
-   "id": "G-LIV-18",
+   "id": "G-LIV-13",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179599.565,
     576238.31
@@ -3939,25 +3984,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-19",
+   "id": "G-LIV-14",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179601.488,
     576237.825
@@ -3971,25 +4016,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-20",
+   "id": "G-LIV-15",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179603.293,
     576237.074
@@ -4003,25 +4048,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-21",
+   "id": "G-LIV-16",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179600.306,
     576239.9
@@ -4035,25 +4080,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-22",
+   "id": "G-LIV-17",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179604.168,
     576239.084
@@ -4067,25 +4112,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-23",
+   "id": "G-LIV-18",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179602.456,
     576239.868
@@ -4099,25 +4144,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-24",
+   "id": "G-LIV-19",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179600.955,
     576241.48
@@ -4131,25 +4176,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-25",
+   "id": "G-LIV-20",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179605.006,
     576241.182
@@ -4163,25 +4208,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-26",
+   "id": "G-LIV-21",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179603.255,
     576241.945
@@ -4195,25 +4240,25 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-27",
+   "id": "G-LIV-22",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179601.507,
     576242.989
@@ -4227,19 +4272,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "G-LIV-28",
+   "id": "G-LIV-23",
    "zone": "G-LIV",
    "floor": "ground",
    "type": "ר",
@@ -4682,7 +4727,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179596.016,
     576240.284
@@ -4706,11 +4751,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-KIT-14",
@@ -4733,12 +4774,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -4765,12 +4806,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -4797,12 +4838,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -4829,15 +4870,48 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
+   "panel": "MDB"
+  },
+  {
+   "id": "G-KIT-18",
+   "zone": "G-KIT",
+   "floor": "ground",
+   "type": "switch",
+   "typeName": "מפסק",
+   "role": "boilerSwitch",
+   "label": "מתג דוד עם Wi-Fi",
+   "ITM": [
+    179595.849,
+    576240.352
+   ],
+   "loc": [
+    3.42,
+    7.152
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0,
+    -1
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.1,
+   "H": 281.6,
+   "layer": "switches",
+   "status": "proposal",
+   "heightKey": "switch",
    "panel": "MDB"
   },
   {
@@ -4880,7 +4954,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179598.382,
     576235.52
@@ -4905,11 +4979,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G01",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-ENT-03",
@@ -4932,12 +5002,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS2",
    "inDrop": true,
    "soffitRel": 3.5,
@@ -4964,12 +5034,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS2",
    "inDrop": true,
    "soffitRel": 3.5,
@@ -5019,45 +5089,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179593.417,
-    576241.333
+    179596.246,
+    576242.627
    ],
    "loc": [
-    0.798,
-    7.152
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.375,
-    -0.927
-   ],
-   "normalLoc": [
-    -0.00015957655792898427,
-    -0.999999987267661
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-COR-02",
-   "zone": "G-COR",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179595.702,
-    576241.278
-   ],
-   "loc": [
-    2.937,
-    7.956
+    2.936,
+    9.41
    ],
    "mount": "wall",
    "normalITM": [
@@ -5077,13 +5114,13 @@
    "panel": "MDB"
   },
   {
-   "id": "G-COR-03",
+   "id": "G-COR-02",
    "zone": "G-COR",
    "floor": "ground",
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179594.733,
     576239.51
@@ -5107,14 +5144,10 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
-   "id": "G-COR-04",
+   "id": "G-COR-03",
    "zone": "G-COR",
    "floor": "ground",
    "type": "מ",
@@ -5134,19 +5167,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-COR-05",
+   "id": "G-COR-04",
    "zone": "G-COR",
    "floor": "ground",
    "type": "מ",
@@ -5166,19 +5199,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-COR-06",
+   "id": "G-COR-05",
    "zone": "G-COR",
    "floor": "ground",
    "type": "מ",
@@ -5198,19 +5231,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-COR-07",
+   "id": "G-COR-06",
    "zone": "G-COR",
    "floor": "ground",
    "type": "מ",
@@ -5230,12 +5263,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -5578,7 +5611,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה (מחוץ לחדר הרטוב)",
+   "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
     179596.955,
     576238.231
@@ -5602,11 +5635,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-BED-01",
@@ -5801,9 +5830,10 @@
    "status": "proposal",
    "heightKey": null,
    "inDrop": true,
-   "ceilingRel": 3.1,
-   "dropAt": 3.1,
-   "plenum": "בין ההנמכה ‎+3.10 לתחתית התקרה ‎+3.45 – 35 ס\"מ",
+   "ceilingRel": 2.85,
+   "dropAt": 2.85,
+   "soffitRel": 3.45,
+   "plenum": "בין ההנמכה ‎+2.85 לתחתית התקרה ‎+3.45 – 60 ס\"מ",
    "panel": "MDB"
   },
   {
@@ -5815,21 +5845,21 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179592.425,
-    576239.363
+    179594.556,
+    576239.473
    ],
    "loc": [
-    0.616,
-    4.953
+    2.55,
+    5.854
    ],
    "mount": "wall",
    "normalITM": [
-    0.927,
-    -0.375
+    -0.375,
+    -0.927
    ],
    "normalLoc": [
-    0.9999997572612144,
-    -0.0006967621634550105
+    -0.0005114122336485947,
+    -0.9999998692287551
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 0.3,
@@ -5843,43 +5873,10 @@
    "id": "G-BED-08",
    "zone": "G-BED",
    "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179595.614,
-    576237.796
-   ],
-   "loc": [
-    4.159,
-    4.694
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999814913771,
-    -0.0001923986633172305
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-BED-09",
-   "zone": "G-BED",
-   "floor": "ground",
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179593.894,
     576239.741
@@ -5904,14 +5901,10 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G04",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
-   "id": "G-BED-10",
+   "id": "G-BED-09",
    "zone": "G-BED",
    "floor": "ground",
    "type": "מ",
@@ -5919,11 +5912,11 @@
    "role": "coveFeed",
    "label": "ספק כוח לקרניז LED ההיקפי",
    "ITM": [
-    179593.857,
-    576239.648
+    179593.452,
+    576239.811
    ],
    "loc": [
-    1.836,
+    1.4,
     5.754
    ],
    "mount": "ceiling",
@@ -5931,19 +5924,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-BED-11",
+   "id": "G-BED-10",
    "zone": "G-BED",
    "floor": "ground",
    "type": "מ",
@@ -5963,81 +5956,15 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
-   "panel": "MDB"
-  },
-  {
-   "id": "G-BED-12",
-   "zone": "G-BED",
-   "floor": "ground",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179594.41,
-    576235.616
-   ],
-   "loc": [
-    3.859,
-    2.222
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.375,
-    0.927
-   ],
-   "normalLoc": [
-    0.0005169078825481794,
-    0.9999998664031116
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.55,
-   "H": 281.05,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-BED-13",
-   "zone": "G-BED",
-   "floor": "ground",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179595.217,
-    576236.813
-   ],
-   "loc": [
-    4.159,
-    3.634
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999814913771,
-    -0.0001923986633172305
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.55,
-   "H": 281.05,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
    "panel": "MDB"
   },
   {
@@ -6204,6 +6131,7 @@
    "inDrop": false,
    "ceilingRel": 3.45,
    "dropAt": 3.1,
+   "soffitRel": 3.45,
    "plenum": "בין ההנמכה ‎+3.10 לתחתית התקרה ‎+3.45 – 35 ס\"מ",
    "panel": "MDB",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
@@ -6249,7 +6177,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179595.211,
     576244.05
@@ -6275,11 +6203,7 @@
    "heightKey": "switch",
    "door": "G21",
    "panel": "MDB",
-   "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
   {
    "id": "G-MAMAD-08",
@@ -6288,7 +6212,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179593.215,
     576243.518
@@ -6311,74 +6235,6 @@
    "slab": "FS1",
    "inDrop": false,
    "soffitRel": 3.45,
-   "panel": "MDB",
-   "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
-  },
-  {
-   "id": "G-MAMAD-09",
-   "zone": "G-MAMAD",
-   "floor": "ground",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179591.319,
-    576242.45
-   ],
-   "loc": [
-    -1.566,
-    7.402
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.374,
-    0.927
-   ],
-   "normalLoc": [
-    -0.00014448214491313472,
-    0.9999999895624548
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.55,
-   "H": 281.05,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
-   "panel": "MDB",
-   "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
-  },
-  {
-   "id": "G-MAMAD-10",
-   "zone": "G-MAMAD",
-   "floor": "ground",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179591.534,
-    576243.893
-   ],
-   "loc": [
-    -1.907,
-    8.821
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.927,
-    -0.374
-   ],
-   "normalLoc": [
-    0.9999999980735754,
-    -6.207132231268255e-05
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.55,
-   "H": 281.05,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
    "panel": "MDB",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
@@ -6488,7 +6344,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה (מחוץ לחדר הרטוב)",
+   "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
     179591.239,
     576239.357
@@ -6513,11 +6369,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G06",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-BATH-05",
@@ -6540,12 +6392,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -6690,7 +6542,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179591.418,
     576240.066
@@ -6715,11 +6567,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G03",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-LAUN-06",
@@ -6742,12 +6590,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -6981,46 +6829,14 @@
    "status": "proposal",
    "heightKey": null,
    "inDrop": true,
-   "ceilingRel": 3.1,
-   "dropAt": 3.1,
-   "plenum": "בין ההנמכה ‎+3.10 לתחתית התקרה ‎+3.45 – 35 ס\"מ",
+   "ceilingRel": 2.85,
+   "dropAt": 2.85,
+   "soffitRel": 3.45,
+   "plenum": "בין ההנמכה ‎+2.85 לתחתית התקרה ‎+3.45 – 60 ס\"מ",
    "panel": "MDB"
   },
   {
    "id": "G-MASTER-08",
-   "zone": "G-MASTER",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179593.182,
-    576250.404
-   ],
-   "loc": [
-    -2.817,
-    15.475
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.927,
-    -0.374
-   ],
-   "normalLoc": [
-    0.9999999917358927,
-    -0.00012856210372861826
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-MASTER-09",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "ש",
@@ -7053,46 +6869,13 @@
    "panel": "MDB"
   },
   {
-   "id": "G-MASTER-10",
-   "zone": "G-MASTER",
-   "floor": "ground",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179594.715,
-    576247.919
-   ],
-   "loc": [
-    -0.465,
-    13.744
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.375
-   ],
-   "normalLoc": [
-    -0.9999997304748551,
-    0.0007342003930683455
-   ],
-   "floorRel": 0.0,
-   "heightAboveFloor": 0.3,
-   "H": 280.8,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "G-MASTER-11",
+   "id": "G-MASTER-09",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179597.705,
     576246.268
@@ -7116,14 +6899,10 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
-   "id": "G-MASTER-12",
+   "id": "G-MASTER-10",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "מ",
@@ -7143,19 +6922,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-MASTER-13",
+   "id": "G-MASTER-11",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "מ",
@@ -7175,19 +6954,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-MASTER-14",
+   "id": "G-MASTER-12",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "מ",
@@ -7207,19 +6986,19 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
-   "id": "G-MASTER-15",
+   "id": "G-MASTER-13",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "switch",
@@ -7252,7 +7031,7 @@
    "panel": "MDB"
   },
   {
-   "id": "G-MASTER-16",
+   "id": "G-MASTER-14",
    "zone": "G-MASTER",
    "floor": "ground",
    "type": "switch",
@@ -7324,7 +7103,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179596.803,
     576244.065
@@ -7349,11 +7128,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G02",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-CLOSET-03",
@@ -7376,12 +7151,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -7408,12 +7183,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -7558,7 +7333,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה (מחוץ לחדר הרטוב)",
+   "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
     179592.694,
     576247.985
@@ -7583,11 +7358,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "G05",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "G-MBATH-06",
@@ -7610,12 +7381,12 @@
    "normalLoc": null,
    "floorRel": 0.0,
    "heightAboveFloor": null,
-   "H": 283.6,
+   "H": 283.35,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 3.1,
-   "ceiling": "הנמכת גבס ‎+3.10",
+   "ceilingRel": 2.85,
+   "ceiling": "הנמכת גבס ‎+2.85",
    "slab": "FS1",
    "inDrop": true,
    "soffitRel": 3.45,
@@ -7813,9 +7584,10 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": null,
-   "inDrop": false,
-   "ceilingRel": 6.65,
+   "inDrop": true,
+   "ceilingRel": 6.31,
    "dropAt": 6.31,
+   "soffitRel": 6.65,
    "plenum": "בין ההנמכה ‎+6.31 לתחתית התקרה ‎+6.65 – 34 ס\"מ",
    "panel": "MDB"
   },
@@ -7823,76 +7595,10 @@
    "id": "F-R1-07",
    "zone": "F-R1",
    "floor": "first",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179593.914,
-    576247.301
-   ],
-   "loc": [
-    -0.976,
-    12.871
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.375,
-    -0.927
-   ],
-   "normalLoc": [
-    -0.00025772774267958154,
-    -0.9999999667882048
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.3,
-   "H": 284.65,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R1-08",
-   "zone": "F-R1",
-   "floor": "first",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179595.308,
-    576242.92
-   ],
-   "loc": [
-    1.957,
-    9.331
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.374,
-    0.927
-   ],
-   "normalLoc": [
-    -0.00013703745351442112,
-    0.9999999906103682
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.3,
-   "H": 284.65,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R1-09",
-   "zone": "F-R1",
-   "floor": "first",
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179598.453,
     576242.911
@@ -7916,20 +7622,16 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
-   "id": "F-R1-10",
+   "id": "F-R1-08",
    "zone": "F-R1",
    "floor": "first",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179597.052,
     576244.074
@@ -7943,25 +7645,25 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "F-R1-11",
+   "id": "F-R1-09",
    "zone": "F-R1",
    "floor": "first",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179594.681,
     576245.355
@@ -7975,81 +7677,15 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R1-12",
-   "zone": "F-R1",
-   "floor": "first",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179598.704,
-    576243.532
-   ],
-   "loc": [
-    4.877,
-    11.17
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999984448231,
-    5.5770546221368696e-05
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.55,
-   "H": 284.9,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R1-13",
-   "zone": "F-R1",
-   "floor": "first",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179599.063,
-    576245.222
-   ],
-   "loc": [
-    4.577,
-    12.872
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.374,
-    -0.927
-   ],
-   "normalLoc": [
-    0.000350262968825042,
-    -0.9999999386579244
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.55,
-   "H": 284.9,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
    "panel": "MDB"
   },
   {
@@ -8244,9 +7880,10 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": null,
-   "inDrop": false,
-   "ceilingRel": 6.65,
+   "inDrop": true,
+   "ceilingRel": 6.31,
    "dropAt": 6.31,
+   "soffitRel": 6.65,
    "plenum": "בין ההנמכה ‎+6.31 לתחתית התקרה ‎+6.65 – 34 ס\"מ",
    "panel": "MDB"
   },
@@ -8259,21 +7896,21 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179593.184,
-    576242.479
+    179596.076,
+    576242.501
    ],
    "loc": [
-    0.152,
-    8.127
+    2.826,
+    9.23
    ],
    "mount": "wall",
    "normalITM": [
-    0.927,
-    -0.375
+    -0.374,
+    -0.927
    ],
    "normalLoc": [
-    0.9999999643594831,
-    -0.0002669850789910295
+    1.749314053915106e-05,
+    -0.9999999998469951
    ],
    "floorRel": 3.85,
    "heightAboveFloor": 0.3,
@@ -8287,43 +7924,10 @@
    "id": "F-R2-08",
    "zone": "F-R2",
    "floor": "first",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע",
-   "ITM": [
-    179595.462,
-    576238.921
-   ],
-   "loc": [
-    3.596,
-    5.681
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.375,
-    0.927
-   ],
-   "normalLoc": [
-    0.0003328817966328926,
-    0.9999999445948532
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.3,
-   "H": 284.65,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "socket",
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R2-09",
-   "zone": "F-R2",
-   "floor": "first",
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179597.517,
     576240.593
@@ -8347,20 +7951,16 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
-   "id": "F-R2-10",
+   "id": "F-R2-09",
    "zone": "F-R2",
    "floor": "first",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179591.923,
     576240.53
@@ -8374,25 +7974,25 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 286.81,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.31,
+   "ceiling": "הנמכת גבס ‎+6.31",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
-   "id": "F-R2-11",
+   "id": "F-R2-10",
    "zone": "F-R2",
    "floor": "first",
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179595.283,
     576240.987
@@ -8406,81 +8006,15 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R2-12",
-   "zone": "F-R2",
-   "floor": "first",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179596.371,
-    576238.557
-   ],
-   "loc": [
-    4.576,
-    5.683
-   ],
-   "mount": "wall",
-   "normalITM": [
-    0.374,
-    0.927
-   ],
-   "normalLoc": [
-    9.072706307527004e-05,
-    0.9999999958843
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.55,
-   "H": 284.9,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
-   "panel": "MDB"
-  },
-  {
-   "id": "F-R2-13",
-   "zone": "F-R2",
-   "floor": "first",
-   "type": "switch",
-   "typeName": "מפסק",
-   "role": "bedSwitch",
-   "label": "מפסק תאורה ליד המיטה (מחליף)",
-   "ITM": [
-    179597.247,
-    576239.925
-   ],
-   "loc": [
-    4.876,
-    7.28
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -0.9999999953209504,
-    9.673726804861506e-05
-   ],
-   "floorRel": 3.85,
-   "heightAboveFloor": 0.55,
-   "H": 284.9,
-   "layer": "switches",
-   "status": "proposal",
-   "heightKey": "bedSocket",
    "panel": "MDB"
   },
   {
@@ -8589,7 +8123,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה (מחוץ לחדר הרטוב)",
+   "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
     179592.931,
     576245.464
@@ -8613,11 +8147,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "F-BATH1-05",
@@ -8626,7 +8156,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179592.734,
     576244.303
@@ -8640,14 +8170,14 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
@@ -8757,7 +8287,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה (מחוץ לחדר הרטוב)",
+   "label": "מפסקי תאורה (מחוץ לחדר הרטוב)",
    "ITM": [
     179591.367,
     576241.458
@@ -8781,11 +8311,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "F-BATH2-05",
@@ -8794,7 +8320,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179591.966,
     576242.403
@@ -8808,14 +8334,14 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
@@ -8925,7 +8451,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179597.235,
     576239.628
@@ -8949,11 +8475,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "MDB",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "MDB"
   },
   {
    "id": "F-GAL-05",
@@ -8962,7 +8484,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179597.824,
     576239.318
@@ -8976,14 +8498,14 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
@@ -8994,7 +8516,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179598.654,
     576241.407
@@ -9008,14 +8530,14 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
@@ -9026,7 +8548,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה שקוע בגבס",
    "ITM": [
     179599.497,
     576243.494
@@ -9040,14 +8562,14 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
-   "inDrop": false,
+   "inDrop": true,
    "soffitRel": 6.65,
    "panel": "MDB"
   },
@@ -9556,7 +9078,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179593.637,
     576245.345
@@ -9580,11 +9102,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-U2",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "DB-U2"
   },
   {
    "id": "U-N-09",
@@ -9593,7 +9111,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179596.343,
     576246.561
@@ -9625,7 +9143,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179593.961,
     576247.792
@@ -9757,7 +9275,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179591.584,
     576242.395
@@ -9781,11 +9299,7 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
-   "panel": "DB-U2",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "DB-U2"
   },
   {
    "id": "U-P-05",
@@ -9794,7 +9308,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179595.307,
     576241.646
@@ -9826,7 +9340,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179595.569,
     576242.296
@@ -10255,7 +9769,7 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורה כפול: חלשה / מלאה",
+   "label": "מפסקי תאורה",
    "ITM": [
     179589.798,
     576241.502
@@ -10280,11 +9794,7 @@
    "status": "proposal",
    "heightKey": "switch",
    "door": "U06",
-   "panel": "DB-U1",
-   "gangs": [
-    "weak",
-    "full"
-   ]
+   "panel": "DB-U1"
   },
   {
    "id": "U-S-14",
@@ -10293,7 +9803,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179590.493,
     576238.688
@@ -10325,7 +9835,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179593.048,
     576237.726
@@ -10357,7 +9867,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179591.233,
     576240.654
@@ -10389,7 +9899,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179593.681,
     576239.727
@@ -10454,7 +9964,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179595.592,
     576236.445
@@ -10486,7 +9996,7 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "ceilingLight",
-   "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
+   "label": "גוף תאורה בתקרת הבטון (אין כאן הנמכה)",
    "ITM": [
     179595.749,
     576237.439
@@ -10518,7 +10028,7 @@
    "type": "כ",
    "typeName": "כוח",
    "role": "boiler",
-   "label": "דוד שמש הבית – גיבוי חשמלי – גוף חימום (דרך שעון שבת / טיימר)",
+   "label": "דוד שמש הבית – גיבוי חשמלי – גוף חימום (המתג בבית, ליד המטבח)",
    "ITM": [
     179599.704,
     576240.6
@@ -10552,7 +10062,7 @@
    "type": "כ",
    "typeName": "כוח",
    "role": "boiler",
-   "label": "דוד חשמלי 120 ל' – יחידה 2 (מרתף) – גוף חימום (דרך שעון שבת / טיימר)",
+   "label": "דוד חשמלי 120 ל' – יחידה 2 (מרתף) – גוף חימום (המתג בלוח של היחידה)",
    "ITM": [
     179598.035,
     576241.274
@@ -10586,7 +10096,7 @@
    "type": "כ",
    "typeName": "כוח",
    "role": "boiler",
-   "label": "דוד חשמלי 120 ל' – יחידה 1 (מרתף) – גוף חימום (דרך שעון שבת / טיימר)",
+   "label": "דוד חשמלי 120 ל' – יחידה 1 (מרתף) – גוף חימום (המתג בלוח של היחידה)",
    "ITM": [
     179597.2,
     576241.611
@@ -11589,7 +11099,7 @@
    "type": "כ",
    "typeName": "כוח",
    "role": "fan",
-   "label": "מאוורר תקרה לחוץ (IP44 לפחות)",
+   "label": "מאוורר תקרה עם תאורה",
    "ITM": [
     179603.207,
     576245.542
@@ -11628,7 +11138,7 @@
    "type": "כ",
    "typeName": "כוח",
    "role": "fan",
-   "label": "מאוורר תקרה לחוץ (IP44 לפחות)",
+   "label": "מאוורר תקרה עם תאורה",
    "ITM": [
     179606.175,
     576244.344
@@ -11691,6 +11201,234 @@
    "layer": "switches",
    "status": "proposal",
    "heightKey": "switch",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-08",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ribLight",
+   "label": "גוף תאורה בתוך צלע הפרגולה (IP65)",
+   "ITM": [
+    179602.919,
+    576244.828
+   ],
+   "loc": [
+    8.3,
+    13.95
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 284.065,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.565,
+   "ceiling": "צלע הפרגולה (לא בתוכניות)",
+   "slab": "",
+   "inDrop": false,
+   "soffitRel": 3.565,
+   "ask": "הצלעות לא מופיעות בתוכנית הקונסטרוקטור",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-09",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ribLight",
+   "label": "גוף תאורה בתוך צלע הפרגולה (IP65)",
+   "ITM": [
+    179603.499,
+    576246.265
+   ],
+   "loc": [
+    8.3,
+    15.5
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 284.065,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.565,
+   "ceiling": "צלע הפרגולה (לא בתוכניות)",
+   "slab": "",
+   "inDrop": false,
+   "soffitRel": 3.565,
+   "ask": "הצלעות לא מופיעות בתוכנית הקונסטרוקטור",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-10",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ribLight",
+   "label": "גוף תאורה בתוך צלע הפרגולה (IP65)",
+   "ITM": [
+    179605.886,
+    576243.63
+   ],
+   "loc": [
+    11.5,
+    13.95
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 284.065,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.565,
+   "ceiling": "צלע הפרגולה (לא בתוכניות)",
+   "slab": "",
+   "inDrop": false,
+   "soffitRel": 3.565,
+   "ask": "הצלעות לא מופיעות בתוכנית הקונסטרוקטור",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-11",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ribLight",
+   "label": "גוף תאורה בתוך צלע הפרגולה (IP65)",
+   "ITM": [
+    179606.467,
+    576245.067
+   ],
+   "loc": [
+    11.5,
+    15.5
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 284.065,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.565,
+   "ceiling": "צלע הפרגולה (לא בתוכניות)",
+   "slab": "",
+   "inDrop": false,
+   "soffitRel": 3.565,
+   "ask": "הצלעות לא מופיעות בתוכנית הקונסטרוקטור",
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-12",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ceilingLight",
+   "label": "גוף תאורה שקוע בתקרה שבחוץ (IP65)",
+   "ITM": [
+    179598.981,
+    576247.227
+   ],
+   "loc": [
+    3.75,
+    14.7
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 283.8,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.3,
+   "ceiling": "תקרת גבס לחוץ +3.30",
+   "slab": "",
+   "inDrop": true,
+   "soffitRel": 3.45,
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-13",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ceilingLight",
+   "label": "גוף תאורה שקוע בתקרה שבחוץ (IP65)",
+   "ITM": [
+    179599.862,
+    576246.871
+   ],
+   "loc": [
+    4.7,
+    14.7
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 283.8,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.3,
+   "ceiling": "תקרת גבס לחוץ +3.30",
+   "slab": "",
+   "inDrop": true,
+   "soffitRel": 3.45,
+   "panel": "MDB"
+  },
+  {
+   "id": "X-PERG-14",
+   "zone": "X-PERG",
+   "floor": "site",
+   "type": "מ",
+   "typeName": "תאורה",
+   "role": "ceilingLight",
+   "label": "גוף תאורה שקוע בתקרה שבחוץ (IP65)",
+   "ITM": [
+    179600.742,
+    576246.516
+   ],
+   "loc": [
+    5.65,
+    14.7
+   ],
+   "mount": "ceiling",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 0.0,
+   "heightAboveFloor": null,
+   "H": 283.8,
+   "layer": "lighting",
+   "status": "proposal",
+   "heightKey": null,
+   "ceilingRel": 3.3,
+   "ceiling": "תקרת גבס לחוץ +3.30",
+   "slab": "",
+   "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -12269,6 +12007,77 @@
    "panel": "MDB"
   },
   {
+   "id": "X-YARD-04",
+   "zone": "X-YARD",
+   "floor": "site",
+   "type": "ש",
+   "typeName": "שקע",
+   "role": "socket",
+   "label": "3 שקעים מוגנים מים לגינה (IP65)",
+   "ITM": [
+    179597.96,
+    576246.302
+   ],
+   "loc": [
+    3.15,
+    13.46
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "sockets",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "ask": "כ-3 מטר מהבריכה: על פחת 30mA, לאישור חשמלאי",
+   "outlets": 3,
+   "rcdNearWater": true,
+   "panel": "MDB"
+  },
+  {
+   "id": "X-YARD-05",
+   "zone": "X-YARD",
+   "floor": "site",
+   "type": "נ",
+   "typeName": "תקשורת",
+   "role": "tv",
+   "label": "נקודת טלוויזיה בחוץ, מוגנת מים (IP65)",
+   "ITM": [
+    179598.054,
+    576246.534
+   ],
+   "loc": [
+    3.15,
+    13.71
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.927,
+    -0.374
+   ],
+   "normalLoc": [
+    1,
+    0
+   ],
+   "floorRel": -0.02,
+   "heightAboveFloor": 0.4,
+   "H": 280.88,
+   "layer": "comm",
+   "status": "proposal",
+   "heightKey": "outdoorSocket",
+   "ask": "כ-3 מטר מהבריכה: על פחת 30mA, לאישור חשמלאי",
+   "rcdNearWater": true,
+   "panel": "MDB"
+  },
+  {
    "id": "X-BAR-01",
    "zone": "X-BAR",
    "floor": "site",
@@ -12788,7 +12597,7 @@
   {
    "ref": "G-LIV/ש",
    "ok": true,
-   "text": "חלל מרכזי – סלון ופינת אוכל: שקע – אקסל 10, תוספת 0, במודל 10"
+   "text": "חלל מרכזי – סלון ופינת אוכל: שקע – אקסל 10, תוספת -5, במודל 5"
   },
   {
    "ref": "G-LIV/כ",
@@ -12878,7 +12687,7 @@
   {
    "ref": "G-COR/ש",
    "ok": true,
-   "text": "מסדרון: שקע – אקסל 2, תוספת 0, במודל 2"
+   "text": "מסדרון: שקע – אקסל 2, תוספת -1, במודל 1"
   },
   {
    "ref": "G-COR/כ",
@@ -12968,7 +12777,7 @@
   {
    "ref": "G-BED/ש",
    "ok": true,
-   "text": "חדר שינה: שקע – אקסל 5, תוספת 0, במודל 5"
+   "text": "חדר שינה: שקע – אקסל 5, תוספת -1, במודל 4"
   },
   {
    "ref": "G-BED/כ",
@@ -13088,7 +12897,7 @@
   {
    "ref": "G-MASTER/ש",
    "ok": true,
-   "text": "יחידת הורים: שקע – אקסל 6, תוספת 0, במודל 6"
+   "text": "יחידת הורים: שקע – אקסל 6, תוספת -2, במודל 4"
   },
   {
    "ref": "G-MASTER/כ",
@@ -13178,7 +12987,7 @@
   {
    "ref": "F-R1/ש",
    "ok": true,
-   "text": "חדר 1 (צפון): שקע – אקסל 5, תוספת 0, במודל 5"
+   "text": "חדר 1 (צפון): שקע – אקסל 5, תוספת -2, במודל 3"
   },
   {
    "ref": "F-R1/כ",
@@ -13208,7 +13017,7 @@
   {
    "ref": "F-R2/ש",
    "ok": true,
-   "text": "חדר 2 (דרום): שקע – אקסל 5, תוספת 0, במודל 5"
+   "text": "חדר 2 (דרום): שקע – אקסל 5, תוספת -1, במודל 4"
   },
   {
    "ref": "F-R2/כ",
@@ -13593,7 +13402,7 @@
   {
    "ref": "X-PERG/מ",
    "ok": true,
-   "text": "פרגולה ליד הבריכה: תאורה – אקסל 4, תוספת 0, במודל 4"
+   "text": "פרגולה ליד הבריכה: תאורה – אקסל 4, תוספת 7, במודל 11"
   },
   {
    "ref": "X-PERG/ש",
@@ -13658,7 +13467,7 @@
   {
    "ref": "X-YARD/ש",
    "ok": true,
-   "text": "שקעים בחצר: שקע – אקסל 3, תוספת 0, במודל 3"
+   "text": "שקעים בחצר: שקע – אקסל 3, תוספת 1, במודל 4"
   },
   {
    "ref": "X-YARD/כ",
@@ -13678,7 +13487,7 @@
   {
    "ref": "X-YARD/נ",
    "ok": true,
-   "text": "שקעים בחצר: תקשורת – אקסל 0, תוספת 0, במודל 0"
+   "text": "שקעים בחצר: תקשורת – אקסל 0, תוספת 1, במודל 1"
   },
   {
    "ref": "X-BAR/מ",
@@ -13773,12 +13582,12 @@
   {
    "ref": "G-LIV-01/h",
    "ok": true,
-   "text": "G-LIV-01: גובה 1.2 לפי הטבלה (tv)"
+   "text": "G-LIV-01: גובה 0.3 לפי הטבלה (socket)"
   },
   {
    "ref": "G-LIV-02/h",
    "ok": true,
-   "text": "G-LIV-02: גובה 1.2 לפי הטבלה (tv)"
+   "text": "G-LIV-02: גובה 0.3 לפי הטבלה (socket)"
   },
   {
    "ref": "G-LIV-03/h",
@@ -13793,12 +13602,12 @@
   {
    "ref": "G-LIV-07/h",
    "ok": true,
-   "text": "G-LIV-07: גובה 1.1 לפי הטבלה (shutterSwitch)"
+   "text": "G-LIV-07: גובה 0.3 לפי הטבלה (socket)"
   },
   {
    "ref": "G-LIV-08/h",
    "ok": true,
-   "text": "G-LIV-08: גובה 1.1 לפי הטבלה (shutterSwitch)"
+   "text": "G-LIV-08: גובה 0.3 לפי הטבלה (socket)"
   },
   {
    "ref": "G-LIV-09/h",
@@ -13808,47 +13617,22 @@
   {
    "ref": "G-LIV-10/h",
    "ok": true,
-   "text": "G-LIV-10: גובה 0.3 לפי הטבלה (socket)"
+   "text": "G-LIV-10: גובה 1.1 לפי הטבלה (shutterSwitch)"
   },
   {
    "ref": "G-LIV-11/h",
    "ok": true,
-   "text": "G-LIV-11: גובה 0.3 לפי הטבלה (socket)"
+   "text": "G-LIV-11: גובה 1.1 לפי הטבלה (shutterSwitch)"
   },
   {
    "ref": "G-LIV-12/h",
    "ok": true,
-   "text": "G-LIV-12: גובה 0.3 לפי הטבלה (socket)"
+   "text": "G-LIV-12: גובה 1.1 לפי הטבלה (switch)"
   },
   {
-   "ref": "G-LIV-13/h",
+   "ref": "G-LIV-23/h",
    "ok": true,
-   "text": "G-LIV-13: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "G-LIV-14/h",
-   "ok": true,
-   "text": "G-LIV-14: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "G-LIV-15/h",
-   "ok": true,
-   "text": "G-LIV-15: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "G-LIV-16/h",
-   "ok": true,
-   "text": "G-LIV-16: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "G-LIV-17/h",
-   "ok": true,
-   "text": "G-LIV-17: גובה 1.1 לפי הטבלה (switch)"
-  },
-  {
-   "ref": "G-LIV-28/h",
-   "ok": true,
-   "text": "G-LIV-28: גובה 1.1 לפי הטבלה (shutterSwitch)"
+   "text": "G-LIV-23: גובה 1.1 לפי הטבלה (shutterSwitch)"
   },
   {
    "ref": "G-KIT-01/h",
@@ -13901,6 +13685,11 @@
    "text": "G-KIT-13: גובה 1.1 לפי הטבלה (switch)"
   },
   {
+   "ref": "G-KIT-18/h",
+   "ok": true,
+   "text": "G-KIT-18: גובה 1.1 לפי הטבלה (switch)"
+  },
+  {
    "ref": "G-ENT-01/h",
    "ok": true,
    "text": "G-ENT-01: גובה 0.3 לפי הטבלה (socket)"
@@ -13923,12 +13712,7 @@
   {
    "ref": "G-COR-02/h",
    "ok": true,
-   "text": "G-COR-02: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "G-COR-03/h",
-   "ok": true,
-   "text": "G-COR-03: גובה 1.1 לפי הטבלה (switch)"
+   "text": "G-COR-02: גובה 1.1 לפי הטבלה (switch)"
   },
   {
    "ref": "G-STAIR-01/h",
@@ -14018,22 +13802,7 @@
   {
    "ref": "G-BED-08/h",
    "ok": true,
-   "text": "G-BED-08: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "G-BED-09/h",
-   "ok": true,
-   "text": "G-BED-09: גובה 1.1 לפי הטבלה (switch)"
-  },
-  {
-   "ref": "G-BED-12/h",
-   "ok": true,
-   "text": "G-BED-12: גובה 0.55 לפי הטבלה (bedSocket)"
-  },
-  {
-   "ref": "G-BED-13/h",
-   "ok": true,
-   "text": "G-BED-13: גובה 0.55 לפי הטבלה (bedSocket)"
+   "text": "G-BED-08: גובה 1.1 לפי הטבלה (switch)"
   },
   {
    "ref": "G-MAMAD-01/h",
@@ -14064,16 +13833,6 @@
    "ref": "G-MAMAD-07/h",
    "ok": true,
    "text": "G-MAMAD-07: גובה 1.1 לפי הטבלה (switch)"
-  },
-  {
-   "ref": "G-MAMAD-09/h",
-   "ok": true,
-   "text": "G-MAMAD-09: גובה 0.55 לפי הטבלה (bedSocket)"
-  },
-  {
-   "ref": "G-MAMAD-10/h",
-   "ok": true,
-   "text": "G-MAMAD-10: גובה 0.55 לפי הטבלה (bedSocket)"
   },
   {
    "ref": "G-BATH-01/h",
@@ -14158,27 +13917,17 @@
   {
    "ref": "G-MASTER-09/h",
    "ok": true,
-   "text": "G-MASTER-09: גובה 0.3 לפי הטבלה (socket)"
+   "text": "G-MASTER-09: גובה 1.1 לפי הטבלה (switch)"
   },
   {
-   "ref": "G-MASTER-10/h",
+   "ref": "G-MASTER-13/h",
    "ok": true,
-   "text": "G-MASTER-10: גובה 0.3 לפי הטבלה (socket)"
+   "text": "G-MASTER-13: גובה 0.55 לפי הטבלה (bedSocket)"
   },
   {
-   "ref": "G-MASTER-11/h",
+   "ref": "G-MASTER-14/h",
    "ok": true,
-   "text": "G-MASTER-11: גובה 1.1 לפי הטבלה (switch)"
-  },
-  {
-   "ref": "G-MASTER-15/h",
-   "ok": true,
-   "text": "G-MASTER-15: גובה 0.55 לפי הטבלה (bedSocket)"
-  },
-  {
-   "ref": "G-MASTER-16/h",
-   "ok": true,
-   "text": "G-MASTER-16: גובה 0.55 לפי הטבלה (bedSocket)"
+   "text": "G-MASTER-14: גובה 0.55 לפי הטבלה (bedSocket)"
   },
   {
    "ref": "G-CLOSET-01/h",
@@ -14243,27 +13992,7 @@
   {
    "ref": "F-R1-07/h",
    "ok": true,
-   "text": "F-R1-07: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "F-R1-08/h",
-   "ok": true,
-   "text": "F-R1-08: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "F-R1-09/h",
-   "ok": true,
-   "text": "F-R1-09: גובה 1.1 לפי הטבלה (switch)"
-  },
-  {
-   "ref": "F-R1-12/h",
-   "ok": true,
-   "text": "F-R1-12: גובה 0.55 לפי הטבלה (bedSocket)"
-  },
-  {
-   "ref": "F-R1-13/h",
-   "ok": true,
-   "text": "F-R1-13: גובה 0.55 לפי הטבלה (bedSocket)"
+   "text": "F-R1-07: גובה 1.1 לפי הטבלה (switch)"
   },
   {
    "ref": "F-R2-01/h",
@@ -14298,22 +14027,7 @@
   {
    "ref": "F-R2-08/h",
    "ok": true,
-   "text": "F-R2-08: גובה 0.3 לפי הטבלה (socket)"
-  },
-  {
-   "ref": "F-R2-09/h",
-   "ok": true,
-   "text": "F-R2-09: גובה 1.1 לפי הטבלה (switch)"
-  },
-  {
-   "ref": "F-R2-12/h",
-   "ok": true,
-   "text": "F-R2-12: גובה 0.55 לפי הטבלה (bedSocket)"
-  },
-  {
-   "ref": "F-R2-13/h",
-   "ok": true,
-   "text": "F-R2-13: גובה 0.55 לפי הטבלה (bedSocket)"
+   "text": "F-R2-08: גובה 1.1 לפי הטבלה (switch)"
   },
   {
    "ref": "F-BATH1-01/h",
@@ -14831,6 +14545,16 @@
    "text": "X-YARD-03: גובה 0.4 לפי הטבלה (outdoorSocket)"
   },
   {
+   "ref": "X-YARD-04/h",
+   "ok": true,
+   "text": "X-YARD-04: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
+   "ref": "X-YARD-05/h",
+   "ok": true,
+   "text": "X-YARD-05: גובה 0.4 לפי הטבלה (outdoorSocket)"
+  },
+  {
    "ref": "X-BAR-01/h",
    "ok": true,
    "text": "X-BAR-01: גובה 1.2 לפי הטבלה (charger)"
@@ -14978,12 +14702,12 @@
   {
    "ref": "G-LIV-06/plenum",
    "ok": true,
-   "text": "G-LIV-06: חלל ההנמכה 35 ס\"מ (מיני מרכזי דורש כ-30)"
+   "text": "G-LIV-06: חלל ההנמכה 60 ס\"מ (מיני מרכזי דורש כ-30)"
   },
   {
    "ref": "G-BED-06/plenum",
    "ok": true,
-   "text": "G-BED-06: חלל ההנמכה 35 ס\"מ (מיני מרכזי דורש כ-30)"
+   "text": "G-BED-06: חלל ההנמכה 60 ס\"מ (מיני מרכזי דורש כ-30)"
   },
   {
    "ref": "G-MAMAD-05/plenum",
@@ -14993,7 +14717,7 @@
   {
    "ref": "G-MASTER-07/plenum",
    "ok": true,
-   "text": "G-MASTER-07: חלל ההנמכה 35 ס\"מ (מיני מרכזי דורש כ-30)"
+   "text": "G-MASTER-07: חלל ההנמכה 60 ס\"מ (מיני מרכזי דורש כ-30)"
   },
   {
    "ref": "F-R1-06/plenum",
@@ -15020,16 +14744,16 @@
    "נ": 10
   },
   "placed": {
-   "מ": 110,
-   "ש": 82,
+   "מ": 117,
+   "ש": 71,
    "כ": 31,
    "ת": 3,
    "ר": 8,
-   "נ": 13
+   "נ": 14
   },
-  "points": 282,
-  "switchStations": 38,
-  "coves_m": 56.646,
+  "points": 272,
+  "switchStations": 31,
+  "coves_m": 54.594,
   "checksFailed": 0
  },
  "steps": [

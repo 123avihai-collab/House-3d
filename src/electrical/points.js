@@ -33,7 +33,11 @@ export function buildElectricalPoints(ctx, add) {
     if (p.mount === 'ceiling') {
       pos = L([p.ITM[0], p.ITM[1], p.H - D.ceilingH_m / 2]);
       const m = new THREE.Mesh(disc, mat('c' + p.type, color, D.lightGlow)); m.position.copy(pos); g.add(m);
-      if (p.inDrop && p.soffitRel != null) { g.userData.up = H0 + p.soffitRel - p.H; inGypsum.push(g); }   // no gypsum on the screen: the lamp sits on the concrete ceiling, not in the air
+      if (p.role === 'coveFeed') m.position.y += D.ceilingH_m + D.downlight.body_m / 2;   // the power supply of the LED lies above the board, reached through the opening of the strip
+      else if (p.inDrop && p.soffitRel != null) {   // set into the board: a rim on the gypsum, the lens inside it, the body above. No gypsum on the screen: the same lamp on the concrete, not in the air
+        const rec = new THREE.Group(), q = L([p.ITM[0], p.ITM[1], p.H]), R = D.ceilingR_m, W = D.downlight, rim = new THREE.Mesh(new THREE.RingGeometry(R - W.rim_m / 2, R + W.rim_m, 28).rotateX(Math.PI / 2).translate(0, -W.proud_m, 0), mat('rim', W.rimColor)), lens = new THREE.Mesh(new THREE.CircleGeometry(R - W.rim_m / 2, 28).rotateX(Math.PI / 2).translate(0, W.deep_m, 0), m.material), can = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.002, R - 0.002, W.body_m, 24, 1, true).translate(0, W.body_m / 2, 0), mat('can', W.bodyColor)), cap = new THREE.Mesh(new THREE.CircleGeometry(R - 0.002, 24).rotateX(-Math.PI / 2).translate(0, W.body_m, 0), can.material);
+        rim.material.side = can.material.side = THREE.DoubleSide; for (const x of [rim, can, cap]) x.userData.elBox = true; rec.add(rim, lens, can, cap); rec.position.copy(q); g.add(rec); m.position.y += H0 + p.soffitRel - p.H; inGypsum.push({ rec, m });
+      }
     } else if (p.mount === 'plenum') {
       pos = L([p.ITM[0], p.ITM[1], p.H]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(...(data.hvac?.units.some(u => u.point === p.id) ? D.acBox_m : D.plenumBox_m)), mat('pl', color)); m.position.copy(pos);
@@ -44,7 +48,8 @@ export function buildElectricalPoints(ctx, add) {
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(F.rod_m, F.rod_m, top.y - pos.y, 10), mat('fanRod', F.color)); rod.position.copy(pos).setY((top.y + pos.y) / 2); g.add(rod);
       const rot = new THREE.Group(); rot.position.copy(pos); const parts = [new THREE.CylinderGeometry(F.hubR_m, F.hubR_m, F.hubH_m, 20).toNonIndexed()];
       for (let i = 0; i < F.blades; i++) parts.push(new THREE.BoxGeometry(F.blade_m, F.bladeT_m, F.bladeW_m).rotateX(F.pitch).translate(F.hubR_m + F.blade_m / 2, 0, 0).rotateY(i * 2 * Math.PI / F.blades).toNonIndexed());
-      const m = new THREE.Mesh(mergeGeometries(parts), mat('fan', F.color)); m.userData.keep = true; rot.add(m); rot.userData.keep = true; g.add(rot); fans.push({ rot, p });
+      const m = new THREE.Mesh(mergeGeometries(parts), mat('fan', F.color)); m.userData.keep = true; rot.add(m); rot.userData.keep = true; g.add(rot); const lamp = new THREE.Mesh(new THREE.SphereGeometry(F.lampR_m, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat('cמ', D.colors['מ'], D.lightGlow)); lamp.position.copy(pos).y -= F.hubH_m / 2; g.add(lamp);   // the light is part of the fan
+      fans.push({ rot, p });
     } else if (p.mount === 'floorBox') {
       pos = L([p.ITM[0], p.ITM[1], p.H + 0.005]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(D.floorBox_m, p.H + 0.01 - (H0 + p.slabRel), D.floorBox_m), mat('fb' + p.type, color)); m.position.copy(L([p.ITM[0], p.ITM[1], (p.H + 0.01 + H0 + p.slabRel) / 2])); g.add(m);   // from the concrete up to the finished floor
@@ -60,15 +65,17 @@ export function buildElectricalPoints(ctx, add) {
         b.position.copy(L([p.ITM[0], p.ITM[1], p.H])).addScaledVector(nv, D.wallGap_m + D.boxProud_m); b.quaternion.setFromUnitVectors(Z, nv); b.traverse(o => { if (o.isMesh) { o.userData.keep = true; o.userData.elBox = true; } }); g.add(b); two.push(g);
       }
       const m = new THREE.Mesh(plate, mat('w' + p.type, color, p.type === 'מ' ? D.lightGlow : 0)); m.position.copy(pos); m.quaternion.setFromUnitVectors(Z, nv); g.add(m);
-      if (p.type === 'switch' || p.type === 'ר') for (const side of p.gangs ? [-1, 1] : [0]) { const k = new THREE.Mesh(new THREE.BoxGeometry(D.plate_m * 0.35, D.plate_m * 0.55, 0.008), mat('rk', D.rockerColor)); k.quaternion.copy(m.quaternion); k.position.copy(pos).addScaledVector(nv, D.plateDepth_m / 2 + 0.003).add(new THREE.Vector3(side * D.plate_m * 0.2, 0, 0).applyQuaternion(m.quaternion)); g.add(k); }
+      if (p.outlets) { m.scale.x = p.outlets; for (let i = 0; i < p.outlets; i++) { const k = new THREE.Mesh(new THREE.CylinderGeometry(D.outletR_m, D.outletR_m, 0.004, 20).rotateX(Math.PI / 2), mat('ol', D.outletColor)); k.quaternion.copy(m.quaternion); k.position.copy(pos).addScaledVector(nv, D.plateDepth_m / 2 + 0.002).add(new THREE.Vector3((i - (p.outlets - 1) / 2) * D.plate_m, 0, 0).applyQuaternion(m.quaternion)); g.add(k); } }   // several sockets in one place
+      if (p.type === 'switch' || p.type === 'ר') { const k = new THREE.Mesh(new THREE.BoxGeometry(D.plate_m * 0.35, D.plate_m * 0.55, 0.008), mat('rk', D.rockerColor)); k.quaternion.copy(m.quaternion); k.position.copy(pos).addScaledVector(nv, D.plateDepth_m / 2 + 0.003); g.add(k); }
     }
     g.traverse(o => { o.castShadow = false; });
     const rows = [['מעמד', D.statusLabel], ['סוג', `${p.typeName}${p.type !== 'switch' ? ` (${p.type})` : ''} – ${p.label}`], ['אזור', `${z ? z.name : p.zone} · שורה ${z ? z.excelRow : '—'} באקסל`],
       ['התקנה', p.mount === 'ceiling' ? `בתקרה – ${p.ceiling}` : p.mount === 'plenum' ? `בהנמכה – ${p.plenum}` : p.mount === 'island' ? `באי המטבח, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף כשהמטבח ייבנה. בינתיים יציאה סגורה ברצפה. ${p.note}` : p.mount === 'post' ? 'יציאה סגורה על הגג ליד מקום הדוד' : p.mount === 'floorBox' ? 'קופסת רצפה' : `בקיר, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף (${heightNote})`],
       ['רום', fmtH(p.H)], ['קו', lineOf[p.id] ? `${lineOf[p.id].id} (${lineOf[p.id].name}) מלוח ${p.panel}` : `—`], ...(boxOf[p.id] ? [['איך מגיע', HOW[boxOf[p.id].host]]] : [])];
     if (p.ask) rows.push(['לבירור', p.ask]);
-    if (p.gangs) rows.push(['פיצול', 'קו אחד מהמאז נכנס לכאן, ומכאן עולים שני מעגלים לתקרה: תאורה חלשה ותאורה מלאה']);
-    if (p.role === 'bedSwitch') rows.push(['מחליף', 'מדליק ומכבה את התאורה המלאה, יחד עם המפסק שבכניסה לחדר']);
+    if (p.role === 'boilerSwitch') rows.push(['Wi-Fi', 'מתג דוד חכם: מדליקים מהטלפון, עם טיימר. צריך אפס בקופסה']);
+    if (p.outlets) rows.push(['שקעים', `${p.outlets} שקעים במקום אחד`]);
+    if (p.role === 'bedSwitch') rows.push(['מחליף', 'מדליק ומכבה את אור החדר, יחד עם המפסק שבכניסה']);
     if (p.window) rows.push(['חלון', `${p.window} – מנוע התריס בראש החלון`]);
     if (p.mamad) rows.push(['⚠ ממ"ד', p.mamad]);
     if (p.exteriorWall === false) rows.push(['הערה', 'קיר פנימי – צנרת גז / ניקוז ארוכה יותר למעבה']);
@@ -76,7 +83,7 @@ export function buildElectricalPoints(ctx, add) {
       { name: `${p.id} · ${p.label}`, kind: 'elPoint', id: p.id, rows, source: P.source, note: 'הצעה בלבד – ממתין לאישור' }, `${p.typeName}: ${stepRows.electricalRough}`));
   }
 
-  if (inGypsum.length) registry.onChange((s) => { for (const g of inGypsum) g.position.y = s.layers.droppedCeiling ? 0 : g.userData.up; });
+  if (inGypsum.length) registry.onChange((s) => { const on = !!(s.layers.droppedCeiling || s.layers.droppedFrame) && s.stageIndex >= registry.stepById('finishes'); for (const x of inGypsum) { x.rec.visible = on; x.m.visible = !on; } });
 
   if (fans.length) {   // they turn while the light of their place is on ("שליטה")
     let on = false, t0 = 0; registry.onChange((s) => { on = !!(s.elLive?.on && s.elLit?.[fans[0].p.zone] && ctx.elNow?.().live.has(lineOf[fans[0].p.id]?.id)); if (on) ctx.viewer.invalidate(); });
@@ -101,7 +108,7 @@ export function buildElectricalPoints(ctx, add) {
       geo.translate(...a.clone().addScaledVector(d, len / 2).toArray()); geos.push(geo);
     }
     if (!geos.length) continue;
-    const grp = new THREE.Group(), led = new THREE.Mesh(mergeGeometries(geos), coveM); led.userData.keep = true; grp.add(led); registry.onChange((s) => { led.visible = !!s.layers.droppedCeiling; });   // the strip is part of the gypsum
+    const grp = new THREE.Group(), led = new THREE.Mesh(mergeGeometries(geos), coveM); led.userData.keep = true; grp.add(led); registry.onChange((s) => { led.visible = !!(s.layers.droppedCeiling || s.layers.droppedFrame); });   // the strip is part of the gypsum
     items.push(add(grp, { floor: z.floor, system: 'electrical', stage: 'finishes', layer: 'elCove', step: 'finishes' },
       { name: `קרניז LED היקפי – ${z.name}`, kind: 'elCove', id: `${z.id}-COVE`,
         rows: [['מעמד', D.statusLabel], ['אורך', `${c.length_m.toFixed(1)} מ'`], ['מיקום', `${Math.round(c.offset_m * 100)} ס"מ מהקיר, בשקע ${Math.round(c.recess_m * 100)} ס"מ בהנמכה ${fmtH(c.H)} (‎+${c.Hrel.toFixed(2)})`],

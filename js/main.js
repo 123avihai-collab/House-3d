@@ -105,12 +105,11 @@ async function main() {
     stageIndex: data.tags.sequence.length - 1, systemFilter: null,
     sun: { date: today, minutes: 600 },
     section: { hOn: false, hLevel: 3, vOn: false, vAxis: 'E', vPos: 0, vFlip: false },
-    dropCeiling: {},   // dropped-ceiling heights changed in the model: { floor: rel. level } over data/finishes/dropped-ceiling.json
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: true, proposalShow: {},
     elKeep: null, // the chosen line is drawn over the house, nothing is hidden (js/ui/panelView.js)
-    elLit: null,   // the light of every room: {zone: 'w' weak | 'd' full | 'wd'}; null = all (js/tools/control.js)
+    elLit: null,   // the light of every room: {zone: 'on'}; null = all (js/tools/control.js)
     elPass: false,   // in a room: also the lines that only pass under its floor
     elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)

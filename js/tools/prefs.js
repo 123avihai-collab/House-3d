@@ -119,8 +119,12 @@ export class Prefs {
     for (const id of this.app.data.layers.subjects.find(x => x.id === 'hvac').rows.flatMap(r => r.layers)) if (p.last?.layers) p.last.layers[id] = true;   // the air conditioning was off with nothing in the list to turn it on ("אין מיזוג, אין מכשירים")
     if (!p.presets.length && p.last) p.presets.push({ id: 'v' + Date.now().toString(36), name: 'התצוגה שלי', view: structuredClone(p.last), withStage: true, savedAt: Date.now() });
   }
+  // one-time (Avihai 24.12.2026: "אני רוצה לראות איך זה נראה"): the dropped ceilings were off in the last view. After it the switch in "הגדרות" decides
+  heal6(p) {
+    if (p.healed6) return; p.healed6 = true; if (p.last?.layers) p.last.layers.droppedCeiling = p.last.layers.droppedFrame = true;
+  }
   restore(p) {
-    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p);
+    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);
@@ -141,7 +145,7 @@ export class Prefs {
       if (snap.exists) {
         const d = snap.data();
         // groups opened / closed before the account answered keep this session's state
-        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2, healed3: d.healed3, healed4: d.healed4, healed5: d.healed5,
+        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2, healed3: d.healed3, healed4: d.healed4, healed5: d.healed5, healed6: d.healed6,
           seen: d.seen || this.p.seen, binned: d.binned || this.p.binned || [], dropped: d.dropped || this.p.dropped || [] };
         this.initLists(this.p);
         this.restore(this.p); this.writeLocal(); this.persist();

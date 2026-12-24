@@ -42,6 +42,7 @@ export class Voice {
   do_home() { this.C.done(); return 'כל הבית'; }
   do_grid(c) { const v = this.app.modules.electrical.boards.live; if (c.on) v.act({ conn: true }); else v.act({ conn: false }); return c.on ? 'הבית מחובר לרשת' : 'הבית מנותק מהרשת, אין חשמל'; }
   do_raise(c) { const v = this.app.modules.electrical.boards.live; if (c.on) raiseAll(v); else v.act({ off: ['Q0'] }); return c.on ? 'כל המאזים למעלה' : 'המפסק הראשי הורד, אין חשמל בבית'; }
+  do_plan(c) { this.app.ui.openPlan(c.floors[0] || this.app.data.electricalPoints.zones.find(z => z.id === c.ids[0])?.floor); return 'תוכנית חשמל, מבט על'; }
   do_board() { const p = this.app.ui.panelView; if (p.remote) p.link.go('board'); else p.open('MDB'); return 'לוח החשמל'; }
   do_shutters(c, { rooms, names }) {
     const S = rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)); if (!S.length) return `אין תריס: ${names}`;
@@ -51,7 +52,7 @@ export class Voice {
   do_lights(c, { all, rooms, names }) {
     const { C } = this, R = rooms.filter(r => r.lamps.length); if (!R.length) return `אין תאורה: ${names}`; if (all) { C.lights(c.mode); return c.mode ? 'כל האורות דלוקים' : 'כל האורות כבויים'; }
     const ok = c.mode ? R.filter(r => C.hasPower(r)) : R; if (!ok.length) return C.dead(R[0].lines);
-    const L = { ...C.lit() }; for (const r of ok) if (c.mode) L[r.z.id] = r.double ? c.mode : 'd'; else delete L[r.z.id]; C.setLit(L); return `אור ${c.mode ? 'דלוק' : 'כבוי'}: ${names}`;
+    const L = { ...C.lit() }; for (const r of ok) if (c.mode) L[r.z.id] = 'on'; else delete L[r.z.id]; C.setLit(L); return `אור ${c.mode ? 'דלוק' : 'כבוי'}: ${names}`;
   }
   do_windows(c, { all, rooms, has, z, names }) {
     const W = new Set(rooms.flatMap(r => r.shutters.flatMap(s => s.windows.map(w => w.id)))), M = this.C.leaves.filter(m => all || W.has(m.it.id) || (c.floors.length && c.floors.includes(m.item.tags.floor)));

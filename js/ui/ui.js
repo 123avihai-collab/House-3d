@@ -7,6 +7,7 @@ import { saveFile } from '../core/save.js';
 import { ic } from './icons.js';
 import { tidy } from './tidy.js';
 import { electricBoard } from './electricBoard.js';
+import { ElectricPlan } from './electricPlan.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
 import { hvacPanel } from '../../src/hvac/index.js';
@@ -997,14 +998,20 @@ export class UI {
 
         h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
     const more = (t, x) => x && h('details', { class: 'elmore' }, h('summary', {}, t), x);
-    return h('div', {}, electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
+    return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית חשמל, מבט על'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
+
+  openPlan(floor) { (this.ePlan ||= new ElectricPlan(this.app, h)).open(floor); }
 
   panel_settings() {
     const { app } = this; const s = app.store.get();
     const q = s.quality; const P = app.prefs;
     const dropped = P ? app.data.layers.groups.flatMap(g => g.layers.filter(l => P.isDropped(l.id))) : [];
+    const L = s.layers, gyp = ['droppedCeiling', 'droppedFrame'], sw = (label, ids, note) => h('label', { class: 'row' }, h('input', { type: 'checkbox', 'data-drop': ids.join(), checked: ids.some(i => L[i] !== false), onchange: (e) => { app.store.set({ layers: { ...app.store.get().layers, ...Object.fromEntries(ids.map(i => [i, e.target.checked])) } }, { label: 'drop' }); this.refreshPanel('settings'); } }), h('span', {}, label), note ? h('small', { class: 'muted' }, note) : '');
     return h('div', {},
+      h('div', { class: 'views' }, h('h4', {}, 'הנמכות תקרה'), sw('להציג הנמכות תקרה', gyp),
+        gyp.some(i => L[i] !== false) ? [sw('לוחות גבס', ['droppedCeiling'], 'בלי הלוחות רואים את הניצבים'), sw('ניצבים ומתלים', ['droppedFrame'])] : '',
+        h('p', { class: 'muted' }, 'קומת קרקע 60 ס"מ מתחת לבטון. קומה א\' והחלל הגבוה 15 ס"מ, זמני. לוח גבס גולמי, הצבע אחר כך.')),
       dropped.length ? h('div', { class: 'views' }, h('h4', {}, 'שכבות שהוסרו מהמודל שלך'),
         ...dropped.map(l => h('div', { class: 'row lrow' }, h('span', {}, l.label), h('button', { class: 'small', onclick: () => { P.undrop(l.id); this.refreshPanel('settings'); } }, 'החזר למודל')))) : '',
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: q.ao, onchange: (e) => app.store.set({ quality: { ...q, ao: e.target.checked } }, { label: 'q' }) }), 'Ambient Occlusion'),
@@ -1069,13 +1076,10 @@ export class UI {
       app.store.set({ section: { ...app.store.get().section, hOn: true, hideBeams: false, wFloor: f, hLevel: +lvl.toFixed(3) } }, { label: 'wallCut' });
     };
     this.cutPresets = (W.presets || []).map(p => { const b = h('button', { class: 'small cut-pre', onclick: () => goPreset(p) }, p.label); b._p = p; return b; });
-    // the dropped-ceiling height of the cut floor – provisional, changed here (finishes module, state.dropCeiling)
-    this.dropInp = h('input', { type: 'number', step: 0.01, class: 'cut-drop', title: 'גובה הנמכת התקרה (זמני) – יחסית ל-±0.00', onchange: (e) => app.modules.finishes?.setDrop(this.cutFloorSel.value, +e.target.value) });
-    this.dropBox = h('label', { class: 'cut-dropbox', title: 'הנמכת תקרה – זמני, אין גובה בתוכניות' }, '⚠ הנמכה', this.dropInp);
     // black plan (Avihai 13.11.2026): every fill black – an architect's plan, pleasant from above for furniture planning
     this.monoBtn = h('button', { class: 'small cut-mono', title: 'תוכנית בשחור: כל המילויים בשחור (לתכנון ריהוט) – לחיצה נוספת: צבעים לפי סוג', onclick: () => {
       const sec = app.store.get().section; app.store.set({ section: { ...sec, mono: !sec.mono } }, { label: 'mono' }); } }, ST.C.mono?.label || '◼');
-    this.cutRow = h('div', { class: 'stg-cut' }, this.cutFloorSel, h('span', { class: 'cut-pres' }, this.cutPresets), this.cutRange, this.cutVal, this.dropBox, this.monoBtn, legend);
+    this.cutRow = h('div', { class: 'stg-cut' }, this.cutFloorSel, h('span', { class: 'cut-pres' }, this.cutPresets), this.cutRange, this.cutVal, this.monoBtn, legend);
     return this.cutRow;
   }
   syncCutRow() {
@@ -1097,9 +1101,6 @@ export class UI {
     const full = hRel >= top - 0.002;
     for (const b of this.cutPresets) { const l = ST.presetLevel(fl.id, b._p); b.disabled = l == null; b.classList.toggle('on', l != null && Math.abs(l - sec.hLevel) < 0.002);
       if (l != null) b.title = `${b._p.id === 'drop' ? 'הנמכת תקרה (זמני)' : b._p.id === 'lintel' ? 'אמצע רצועת המשקופים' : b._p.id === 'full' ? 'גובה מלא – תחתית התקרה' : b._p.label + ' ס"מ מעל הריצוף'} · ${Math.round((l - fl.level) * 100)} ס"מ מעל הריצוף (${app.coords.fmtRel(l)})`; }
-    const dh = app.modules.finishes?.dropHeight?.(fl.id);
-    this.dropBox.classList.toggle('hidden', dh == null);
-    if (dh != null && document.activeElement !== this.dropInp) this.dropInp.value = dh.toFixed(2);
     this.cutVal.textContent = full ? `מלא · ${top.toFixed(2)} מ'` : hRel < 0 || hRel > top ? app.coords.fmtRel(sec.hLevel) : `${Math.round(hRel * 100)} ס"מ מעל הריצוף`;
   }
   syncStageBar() {

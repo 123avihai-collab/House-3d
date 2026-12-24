@@ -147,19 +147,21 @@ def area_net(rs, z, minus=()):
     ws = blkAt(z); return Net(a, ws, unary_union([concAt(z), *ws]).buffer(RT['wallNear_m']))
 
 
-SOFFIT = min(p['soffitRel'] for p in PT['points'] if p.get('inDrop') and p.get('soffitRel') is not None)   # the conduits above the gypsum are clipped to the concrete, not hung in the air
+SOFFIT = min(p['soffitRel'] for p in PT['points'] if p.get('inDrop') and p.get('soffitRel') is not None and p['floor'] == 'ground')   # the conduits above the gypsum are clipped to the concrete, not hung in the air
+HIGH = [Polygon([loc(q) for q in c_['ringITM']]).buffer(0) for c_ in J('data/finishes/plaster/surfaces.json')['ceilings'] if c_['z'] > 6 and c_['floor'] in ('ground', 'first')]
 NETS = {}; BUN = defaultdict(dict); USED = defaultdict(dict)   # what is already laid in every lane: the next line moves aside
 def floor_net(fl, mamad):
     k = (fl, mamad)
     if k not in NETS:
         wet = [w.buffer(-RT['reach_m'], join_style=2) for w in ofType(fl, 'wet')]
-        NETS[k] = area_net(dry(fl) + (ofType(fl, 'mamad') if mamad else []), slabTop[fl] + 0.05, wet + ([void] if fl == 'ground' else []))
+        NETS[k] = area_net(dry(fl) + (ofType(fl, 'mamad') if mamad else []), slabTop[fl] + 0.05, wet + ([void, box(RS['v'][0] - 0.1, RS['face_u'] - 0.12, RS['v'][1] + 0.1, RS['face_u'] + RS['boxDepth_m'] + 0.04)] if fl == 'ground' else []))
     return NETS[k]
 def ceil_net(kind, fl, zone):
-    k = (kind, fl, zone if kind == 'slab' and fl == 'ground' else None)
+    high = kind == 'plenum' and (fl == 'first' or zone == 'G-LIV'); k = (kind, fl, zone if kind == 'slab' and fl == 'ground' else 'high' if high else None)
     if k not in NETS:
         rs = [r[2] for r in rooms if r[0] == fl and r[1] != 'court']
-        if kind == 'plenum': NETS[k] = area_net([r[2] for r in rooms if r[0] == fl and r[1] != 'mamad'], SOFFIT - RT['clip_m'], [void])
+        if high: NETS[k] = area_net([lp_ for lp_ in HIGH], 6.60)   # under the roof slab: the first floor and the double height are one ceiling
+        elif kind == 'plenum': NETS[k] = area_net([r[2] for r in rooms if r[0] == fl and r[1] != 'mamad'], SOFFIT - RT['clip_m'], [void])
         elif kind == 'roof': NETS[k] = Net(unary_union([holed(x) for x in FI['ceiling']['slab']]))
         else: NETS[k] = Net(unary_union([r.buffer(0.6, join_style=2) for r in rs]))
     return NETS[k]
@@ -236,7 +238,7 @@ def climb(cid, p, v, u, n, z0, z1, D, keep=True, target=None):
 circuits = []; order = [c for c in INP['circuits'] if c['take'] or c.get('toBoard')]; laneOf = {}; lines_comm = []
 for i, p in enumerate(p for p in PT['points'] if p['type'] == 'נ'):
     pn = p['panel'] if p['panel'] != 'MDB' else 'MDB'
-    lines_comm.append(dict(id=f'C{i + 1}', panel=pn, cls='comm', group=None, kW=0, name=f"תקשורת: {next(z['name'] for z in PT['zones'] if z['id'] == p['zone'])}", take=[[p['id']]]))
+    lines_comm.append(dict(id=f'C{i + 1}', panel=pn, cls='comm', group=None, kW=0, name=f"תקשורת: {next(z['name'] for z in PT['zones'] if z['id'] == p['zone'])}", take=[[p['id']]], **({'exit': 'N'} if p['zone'] == 'X-YARD' else {})))
 for pn in PANEL:
     q = [c for c in order + lines_comm if c['panel'] == pn]
     if pn == 'MDB': q += [dict(id=s['id'], cls='comm', panel='MDB', take=[], spare=s, name=s['name'], kW=0) for s in INP['spareConduits']]
@@ -249,7 +251,7 @@ order += lines_comm; taken = {}; upK = [0]; roofK = [0]; sleeves = defaultdict(l
 def select(c):
     o = []
     for t in c['take']:
-        o += [pts[t[0]]] if len(t) == 1 else [p for p in PT['points'] if p['zone'] == t[0] and p['type'] == t[1]]
+        o += [pts[t[0]]] if len(t) == 1 else [p for p in PT['points'] if p['zone'] == t[0] and p['type'] == t[1] and p['role'] != 'boilerSwitch']
     return o
 
 
@@ -273,6 +275,32 @@ def finish():
 
 
 # ---------------------------------------------------------------- the floor: one ordered tree of conduits, side by side (Avihai 24.12.2026: "תפרוס אותם יפה על הרצפה ... אחד אחרי השני, לא אחד על השני")
+def leastCross(order_, dep, kids):
+    """the order of lines side by side, from the left. A line that turns off crosses every line beyond it that goes on"""
+    far_ = {c: max(d[0] for d in dep[c]) for c in order_}
+    def cost(a, b):   # a is left of b
+        x = 0
+        for s, sd, k in dep[a]:
+            if sd < 0 and far_[b] >= s - 1e-6:
+                if k is not None and (s, sd, k) in dep[b]: x += kids[k][a] > kids[k][b]
+                elif far_[b] > s + 1e-6 or any(d[1] > 0 for d in dep[b] if abs(d[0] - s) < 1e-6): x += 1
+        for s, sd, k in dep[b]:
+            if sd > 0 and far_[a] >= s - 1e-6:
+                if k is not None and (s, sd, k) in dep[a]: x += kids[k][a] > kids[k][b]
+                elif far_[a] > s + 1e-6: x += 1
+        return x
+    C_ = {(a, b): cost(a, b) for a in order_ for b in order_ if a != b}; o = list(order_)
+    for _ in range(30):
+        moved = False
+        for c in list(o):
+            i = o.index(c); rest = o[:i] + o[i + 1:]; x = sum(C_[(c, b)] for b in rest); best = (x, abs(0 - i), 0); vals = [x]
+            for b in rest: x += C_[(b, c)] - C_[(c, b)]; vals.append(x)
+            j = min(range(len(vals)), key=lambda j: (vals[j], abs(j - i)))
+            if vals[j] < vals[i]: rest.insert(j, c); o = rest; moved = True
+        if not moved: break
+    return o
+
+
 class Tree:
     """all the lines that leave one place on one floor. Every new end joins the tree at its nearest place, so the lines run together and part at the rooms.
     A run = a straight piece of the tree. In a run every line has one lane from its start to its end; the lanes keep the order of the ends from left to right, so lines do not cross
@@ -281,8 +309,10 @@ class Tree:
     def add(self, net, cid, i, t):
         if self.rc is None: self.rc = net.cell(*self.root); self.dist[self.rc] = 0; self.par[self.rc] = None
         self.net = net if self.net is None or net.area.area > self.net.area.area else self.net
+        if t[2] is None and len(t) > 4: t = (*t[4], None, t[3])   # every line to the riser ends at one place of the tree: the order in it comes from the slots
         k = net.cell(t[0], t[1])
         if k is None: warnings.append(f"{cid}: אין מקום לצנרת ליד {t[2]['id'] if t[2] else 'העלייה'} ({t[0]:.2f}, {t[1]:.2f})"); return
+        if '+' in cid and t[2] and math.dist(self.root, t[:2]) < 0.5: self.ends[(cid, i)] = (self.rc, t[0], t[1]); return   # right under the board
         if k not in self.par:
             path = net.way(list(self.dist), {k}, {}, None, {a: d * RT['treeFactor'] for a, d in self.dist.items()})
             if not path: warnings.append(f'{cid}: אין דרך ברצפה'); return
@@ -344,10 +374,16 @@ class Tree:
             while i is not None: ch.append(i); i = self.runs[i]['up']
             self.chain[e] = ch[::-1]
             for i in ch: self.runs[i]['ends'].append(e)
-        for r in self.runs:
-            ids = defaultdict(list)
-            for e in r['ends']: ids[e[0]].append(rank[e])
-            r['lines'] = sorted(ids, key=lambda c: (sum(ids[c]) / len(ids[c]), c)); w = [DIA[c] + RT['laneGap_m'] for c in r['lines']]; tot = sum(w); x = -tot / 2; r['off'] = {}
+        ids_ = {r['i']: {e[0] for e in r['ends']} for r in self.runs}
+        for r in reversed(self.runs):   # from the rooms back to the board: the order in which the lines cross each other the least
+            ids = defaultdict(list); dep = defaultdict(set); s0 = r['cells'][0][r['ax']] * G; sg = r['d'][r['ax']]
+            for e in r['ends']:
+                ids[e[0]].append(rank[e]); ch = self.chain[e]; j = ch.index(r['i'])
+                if j + 1 < len(ch):
+                    q = self.runs[ch[j + 1]]; dep[e[0]].add((round((q['cells'][0][r['ax']] * G - s0) * sg, 3), 1 if side(r['d'], q['d']) > 0 else -1, q['i'])); continue
+                at_ = slotAt(e[0]) if e in self.up and self.fl == 'ground' and math.dist(self.ends[e][1:], RC) < 0.4 else self.ends[e][1:]
+                x = side(r['d'], (at_[0] - r['cells'][0][0] * G, at_[1] - r['cells'][0][1] * G)); dep[e[0]].add((round((at_[r['ax']] - s0) * sg, 3), 0 if abs(x) < 0.03 + len(ids_[r['i']]) * 0.008 else 1 if x > 0 else -1, None))
+            r['lines'] = leastCross(sorted(ids, key=lambda c: (sum(ids[c]) / len(ids[c]), c)), dep, {q['i']: {c: i for i, c in enumerate(q['lines'])} for q in self.runs if q['up'] == r['i'] and 'lines' in q or q['i'] > r['i']}); w = [DIA[c] + RT['laneGap_m'] for c in r['lines']]; tot = sum(w); x = -tot / 2; r['off'] = {}
             left = -1 if (r['d'][0] == -1 or r['d'][1] == 1) else 1   # the left hand of the run, as a sign on its cross axis
             for c, wi in zip(r['lines'], w): r['off'][c] = -left * (x + wi / 2) * 1.0; x += wi
             r['w'] = tot; r['c'] = r['cells'][0][1 - r['ax']] * G
@@ -356,7 +392,7 @@ class Tree:
         def ext(r):
             a = [c[r['ax']] * G for c in (r['cells'][0], r['cells'][-1])]; return min(a), max(a)
         for r in sorted((r for r in self.runs if r['ends']), key=lambda r: (-r['w'], -len(r['cells']))):
-            row = [self.ends[e][2 - r['ax']] for e in r['ends'] if e in self.up and self.chain[e][-1] == r['i']]; lo, hi = ext(r); last = r['cells'][-1]; goal = {round(self.ends[e][2 - r['ax']], 3) for e in r['ends'] if self.ends[e][0] == last and len(r['ends']) == 1}; c0 = r['c']; best = None
+            row = [x for e in r['ends'] if e in self.up and self.chain[e][-1] == r['i'] for x in ((RS['v'] if r['ax'] else (RS['face_u'], RS['face_u'] + RS['boxDepth_m'])) if self.fl == 'ground' and math.dist(self.ends[e][1:], RC) < 0.4 else (self.ends[e][2 - r['ax']],))]; lo, hi = ext(r); last = r['cells'][-1]; goal = {round(self.ends[e][2 - r['ax']], 3) for e in r['ends'] if self.ends[e][0] == last and len(r['ends']) == 1}; c0 = r['c']; best = None
             cand = [c0 + s * RT['laneTry_m'] * i for i in range(0, int(RT['laneShift_m'] / RT['laneTry_m']) + 1) for s in ((1, -1) if i else (1,))] + [g for g in goal if abs(g - c0) < 0.2]
             for c in cand:
                 bad = 0
@@ -366,7 +402,7 @@ class Tree:
                 for e in r['ends']:   # and the last step from the lane to the point
                     if self.chain[e][-1] != r['i'] or e in self.up: continue
                     a, b = self.ends[e][1 + r['ax']], self.ends[e][2 - r['ax']]; q = [(c, a), (b, a)] if r['ax'] else [(a, c), (a, b)]; h = LineString(q)
-                    if h.length > 0.05: bad += 10 * h.intersection(CONC2[self.fl]).length
+                    if h.length > 0.05: bad += 10 * h.intersection(CONC2.get(self.fl, Polygon())).length
                 if len(row) > 5: bad += 40 * max(0, min(c + r['w'] / 2, max(row) + 0.06) - max(c - r['w'] / 2, min(row) - 0.06))   # the lines to the riser pass in front of it, each one turns to its own place
                 for q in done:
                     if q['ax'] != r['ax'] or (q['i'] is not None and q['i'] == r['up']): continue
@@ -377,9 +413,9 @@ class Tree:
             r['c'] = best[1]; done.append(r)
         self.laid = [r for r in self.runs if r['ends']]
     def lane(self, i, c): r = self.runs[i]; return r['c'] + r['off'][c]
-    def lay(self, cid, root, targets, z, D, step):
+    def lay(self, cid, root, targets, z, D, step, only=None):
         """the pieces of one line: [(target, length to it, [polyline])]"""
-        zz = lambda ax: z + (step if ax else 0); E = [(i, t, self.chain.get((cid, i))) for i, t in enumerate(targets)]; E = [x for x in E if x[2] is not None]; reach = {}; start = {}; base = {}
+        zz = lambda ax: z + (step if ax else 0); E = [(i, t, self.chain.get((cid, i))) for i, t in enumerate(targets) if only is None or i in only]; E = [x for x in E if x[2] is not None]; reach = {}; start = {}; base = {}
         used = {i for _, _, ch in E for i in ch}; out = []; first = {}
         def pt(ax, along, across, zv): return (along, across, zv) if ax == 0 else (across, along, zv)
         for i in used:
@@ -400,7 +436,7 @@ class Tree:
             if r['up'] is None:
                 v = r['d'][ax]
                 if ax == self.normAx:   # straight out of the wall: the lines open like a fan to their lanes
-                    f = start[i] + v * RT['fan_m']; fan = [(*root, z), pt(ax, f, x, zs)]; start_ = f
+                    f = self.root[ax] + v * RT['fan_m']; fan = [(*root, z), pt(ax, f, x, zs)]; start_ = f
                 else: fan = [(*root, z), pt(ax, start[i], x, z), pt(ax, start[i], x, zs)]; start_ = start[i]
                 pieces.append(fan)
             else: start_ = start[i]; pieces.append([pt(ax, start_, x, zz(1 - ax)), pt(ax, start_, x, zs)])
@@ -422,7 +458,12 @@ class Tree:
 
 
 CONC2 = {fl: concAt(slabTop[fl] + 0.05).buffer(-0.03).union(void if fl == 'ground' else Polygon()) for fl in slabTop}
-TREES = {}; DIA = {}; slotOf = {}; riserOf = {}; PASS = 0
+TREES = {}; DIA = {}; slotOf = {}; riserOf = {}; fanTo = {}; exitsOf = {}; PASS = 0; RC = (sum(RS['v']) / 2, RS['face_u'] - 0.25)   # in front of the riser
+def slotAt(cid):
+    """the place of a line in the riser"""
+    i = riserOf.get(cid)
+    if i is None: return RC
+    per = int((RS['v'][1] - RS['v'][0]) / CH['pitch_m']) + 1; col, row = i if isinstance(i, tuple) else (i % per, i // per); return (RS['v'][0] + (col + row * 0.5) * CH['pitch_m'], RS['face_u'] + 0.025 + row * RS['rowStep_m'])
 def tree(fl, root):
     """the tree of a floor by where it starts: a board, the riser, the hole of the boilers"""
     for (f, k), T in TREES.items():
@@ -431,16 +472,20 @@ def tree(fl, root):
 def panelSlot(pn, cid, P, al):
     """where a conduit leaves the foot of a board: in rows, in the order of the lanes"""
     i, n = slotOf.get((pn, cid), (0, 1)); rows = max(1, math.ceil(n * (DIA_MAX + 0.004) / (P['width'] - 0.1))); per = math.ceil(n / rows); wd = min(P['width'] - 0.1, (n - 1) * 0.033) if n > 1 else 0
-    a = (i / (n - 1) - 0.5) * wd if n > 1 else 0; b = 0.03 + (i % rows) * 0.032
+    a = (i / (n - 1) - 0.5) * wd if n > 1 else 0; b = 0.03 + (i % rows) * 0.032; x = fanTo.get((pn, cid))
+    if x is not None: a += (x - a) * (b - 0.03) / (RT['fan_m'] - 0.03)   # every row stands on the ray of its line, so the fan does not cross
     return (P['at'][0] + al[0] * a + P['n'][0] * b, P['at'][1] + al[1] * a + P['n'][1] * b)
 for c in order: DIA[c['id']] = (c['spare']['conduit_mm'] if c.get('spare') else INP['classes'][c['cls']]['conduit_mm']) / 1000
+for c in order: DIA.update({c['id'] + '+' * k: DIA[c['id']] for k in range(1, len(c.get('second', [])) + 1)})
 DIA_MAX = 0.02; RISER_SIGN = 1
 for PASS in (0, 1):
     taken = {}; upK = [0]; roofK = [0]; sleeves = defaultdict(list); chases.clear(); marks.clear(); walls_used.clear(); BUN.clear(); USED.clear(); checks[:] = checks0[:] if PASS else checks; warnings.clear()
     if PASS == 0: checks0 = checks[:]
     else:
         for T in TREES.values():
-            q = next((P for P in PANEL.values() if P.get('n') and math.dist(P['at'], T.root) < 0.3), None); n_ = q['n'] if q else RS['normal']; T.face = (round(n_[0]), round(n_[1])); T.normAx = 0 if T.face[0] else 1
+            q = next((P for P in PANEL.values() if P.get('n') and math.dist(P['at'], T.root) < 0.3), None); n_ = q['n'] if q else RS['normal']
+            if isinstance(T.fl, tuple): n_ = min((p for p in PT['points'] if p.get('normalLoc') and p['type'] == 'switch'), key=lambda p: math.dist(p['loc'], T.root))['normalLoc']
+            T.face = (round(n_[0]), round(n_[1])); T.normAx = 0 if T.face[0] else 1
         up_ = [T for (f, _), T in TREES.items() if f == 'first']; pref = {}
         for T in up_:
             T.plan()
@@ -451,6 +496,7 @@ for PASS in (0, 1):
             q = defaultdict(int)
             for e, ch in T.chain.items():
                 if e[0] == cid_ and ch: q[ch[0]] += 1
+            if PANEL[next(c['panel'] for c in order if c['id'] == cid_)]['fl'] == 'unit': grp[1].append((-9, cid_)); continue   # comes from the west: the first place
             if not q: grp[1].append((9, cid_)); continue
             R_ = T.runs[max(q, key=lambda i: q[i])]; x = T.lane(R_['i'], cid_) if R_['ax'] else 99 * R_['d'][0]; grp[0 if R_['d'] == (0, -1) else 1].append((x, cid_))
         pref = {}
@@ -462,10 +508,14 @@ for PASS in (0, 1):
             if f != 'first': T.plan(pref)
         for pn, P in PANEL.items():
             if 'at' not in P: continue
-            T = next((T for (f, _), T in TREES.items() if f == P['fl'] and math.dist(T.root, P['at']) < 0.3), None); ids = [c['id'] for c in order if c['panel'] == pn]; al = (-P['n'][1], P['n'][0])
+            T = next((T for (f, _), T in TREES.items() if f == P['fl'] and math.dist(T.root, P['at']) < 0.3), None); ids = [k_ for c in order if c['panel'] == pn for k_ in [c['id'] + '+' * k for k in range(len(c.get('second', [])) + 1)]]; al = (-P['n'][1], P['n'][0])
             rk = defaultdict(list)
             for e, r_ in (T.rank if T else {}).items(): rk[e[0]].append(r_)
             ids.sort(key=lambda c: (sum(rk[c]) / len(rk[c]) if rk.get(c) else 1e9, c)); sg = 1 if P['n'][0] * al[1] - P['n'][1] * al[0] < 0 else -1   # al to the right of the normal: rank grows with it
+            at_ = {}   # where the lane of every line begins, along the face of the board
+            for e, ch in (T.chain if T else {}).items():
+                if ch and T.runs[ch[0]]['ax'] == T.normAx: at_[e[0]] = (T.lane(ch[0], e[0]) - P['at'][1 - T.normAx]) * al[1 - T.normAx]
+            if at_: ids.sort(key=lambda c: (at_.get(c, 1e9), c)); sg = 1; fanTo.update({(pn, c): x for c, x in at_.items()})
             for i, c in enumerate(ids): slotOf[(pn, c)] = (i if sg > 0 else len(ids) - 1 - i, len(ids))
     for c in order:
         K = INP['classes'][c['cls']]; sp = c.get('spare'); Dmm = sp['conduit_mm'] if sp else K['conduit_mm']; D = Dmm / 1000; cid = c['id']; off, layer, idx, cnt = laneOf[cid]
@@ -486,6 +536,7 @@ for PASS in (0, 1):
         def grow(net, root, z, base, targets, kind, floor, o):
             """one tree from the root to all targets [(v, u, tag, after)]; every branch leaves the nearest place of the tree. o = lane offset"""
             if kind == 'floor': return grow_floor(net, root, z, base, targets, floor)
+            if kind in ('plenum', 'slab', 'roof'): return grow_floor(net, root, z, base, targets, floor, kind)   # the ceilings lie in the same order, side by side
             net = net.lane(round(o, 3)); rc = net.cell(*root); dist = {rc: base}; left = {}
             for t in targets:
                 k = net.cell(t[0], t[1])
@@ -505,16 +556,22 @@ for PASS in (0, 1):
                 for i, t in enumerate(goal):
                     a = q if i == 0 else q[-1:]; e = (t[0], a[-1][1]) if horiz else (a[-1][0], t[1])
                     w = [(*x, z) for x in a + [e, (t[0], t[1])]]; seg(kind, w, floor); t[3](dist[path[-1]] + math.dist(q[-1], (t[0], t[1])))
-        def grow_floor(net, root, z, base, targets, fl):
+        def own2(t):
+            if t[2] and t[2]['mount'] in ('ceiling', 'plenum'): return cid
+            i = t[2]['id'] if t[2] else ''; return cid + '+' * next((k + 1 for k, g in enumerate(c.get('second', [])) if any(i.startswith(x) for x in g)), 0)
+        def grow_floor(net, root, z, base, targets, fl, kind='floor'):
             """in the floor all the lines lie side by side, in one ordered tree (see Tree)"""
-            T = tree(fl, root)
+            T = tree(fl if kind == 'floor' else (fl, kind if kind == 'roof' else 'high' if z > 5 else kind), root)
             if PASS == 0:
-                for i, t in enumerate(targets): T.add(net, cid, i, t)
+                for i, t in enumerate(targets): T.add(net, own2(t), i, t)
                 for t in targets: t[3](base)
                 return
-            for t, dst, pieces in T.lay(cid, root, targets, z, D, RT['layerStep_m']):
-                for q in pieces: seg('floor', q, fl)
-                t[3](base + dst)
+            for k_ in dict.fromkeys(own2(t) for t in targets):   # what lies on the other side of the board leaves the same breaker in a conduit of its own, so it does not cross the rest
+                mine = [t for t in targets if own2(t) == k_]; near = k_ != cid and len(mine) == 1 and math.dist(mine[0][:2], P['at']) < 0.5; rt = mine[0][:2] if near else panelSlot(c['panel'], k_, P, al) if k_ != cid else root   # right under the board: straight down
+                if k_ != cid: seg('panel', [(*rt, P['bottom']), (*rt, z)], fl)
+                for t, dst, pieces in T.lay(k_, rt, targets, z, D, RT['layerStep_m'] * (-1 if kind in ('plenum', 'slab') else 1), {i for i, t in enumerate(targets) if own2(t) == k_}):
+                    for q in pieces: seg(kind, q, fl)
+                    t[3](base + dst)
         def outside(root, base, targets, o):
             """a tree outside; every straight piece takes the level of what is above it"""
             def lay(kind, w, floor):
@@ -538,13 +595,20 @@ for PASS in (0, 1):
             """the pergola: from the switch inside up to the beam, along inside its pour, and over on the light cross beams"""
             v, u = sw['loc']; hs = sw['H'] - H0; zb = OD['beamZ']; ub = 13.02
             def st(L):
-                face, q, kd = climb(cid, sw, v, u, sw['normalLoc'], hs, zb, D); L += seg(kd, [(*q, hs + CH['box_m'] / 2), (*q, zb), (q[0], ub, zb)], 'ground')
+                def roofOut(L, q):   # the gypsum ceiling outside, over G17
+                    o_ = [p for p in ps if p['role'] == 'ceilingLight']
+                    if not o_: return
+                    z_ = o_[0]['soffitRel'] - RT['clip_m']; v0 = OD['ceilingEntry_v']; u_ = o_[0]['loc'][1]
+                    L += seg('beam', [(q[0], ub, zb), (v0, ub, zb), (v0, ub, z_), (v0, 13.2, z_)], 'ground') + seg('plenum', [(v0, 13.2, z_), (v0, u_, z_)], 'site')
+                    for p in sorted(o_, key=lambda p: -p['loc'][0]): L += seg('plenum', [(v0, u_, z_), (p['loc'][0], u_, z_)], 'site'); v0 = p['loc'][0]; reach(L + seg('plenum', [(v0, u_, z_), (v0, u_, p['H'] - H0)], 'site', lead=True), p)
+                face, q, kd = climb(cid, sw, v, u, sw['normalLoc'], hs, zb, D); L += seg(kd, [(*q, hs + CH['box_m'] / 2), (*q, zb), (q[0], ub, zb)], 'ground'); roofOut(L, q)
                 for i, vf in enumerate(sorted({p['loc'][0] for p in ps if p['role'] == 'fan'})):
                     A = L + seg('beam', [(q[0] if i == 0 else vPrev, ub, zb), (vf, ub, zb)], 'ground'); vPrev = vf; L = A
                     for p in ps:
                         if p['loc'][0] != vf or p is sw: continue
                         pv, pu = p['loc']; h = p['H'] - H0
-                        if p['role'] == 'fan': reach(A + seg('crossBeam', [(vf, 13.17, zb), (vf, 16.275, zb)], 'site') * 0.5 + seg('crossBeam', [(pv, pu, zb), (pv, pu, h)], 'site'), p)
+                        if p['role'] == 'ribLight': reach(A + abs(pu - 13.17), p)
+                        elif p['role'] == 'fan': reach(A + seg('crossBeam', [(vf, 13.17, zb), (vf, 16.275, zb)], 'site') * 0.5 + seg('crossBeam', [(pv, pu, zb), (pv, pu, h)], 'site'), p)
                         elif pu < 14: reach(A + seg('beam', [(vf, ub, zb), (pv, pu, h)], 'ground'), p)
                         else: reach(A + abs(pu - 13.17), p)
             return st
@@ -601,9 +665,9 @@ for PASS in (0, 1):
                 T.append((tv, tu, p, up_))
             climbs = []
             for zid, us in up.items():   # from below to the ceiling of the zone: at its switch, or in the riser
-                lamp = next((p for p in us if p['mount'] in ('ceiling', 'plenum')), None); drop = fl == 'ground' and zid != 'G-MAMAD' and not (zid == 'G-LIV' and c['cls'] == 'light')
-                zc = (SOFFIT - RT['clip_m']) if drop else (lamp['ceilingRel'] if lamp else next(p['ceilingRel'] for p in PT['points'] if p['floor'] == fl and p.get('ceilingRel') is not None and p['mount'] == 'ceiling')) + RT['slabAboveSoffit_m']
-                kindC = 'plenum' if drop else 'slab'; zc -= (layer * RT['layerStep_m'] if drop else 0); sw = zoneSwitch.get(zid) or next(zoneSwitch[p['zone']] for p in ps if p['zone'] in zoneSwitch)
+                lamp = next((p for p in us if p['mount'] in ('ceiling', 'plenum')), None); drop = bool((lamp or next((p for p in PT['points'] if p['zone'] == zid and p['mount'] in ('ceiling', 'plenum')), {})).get('inDrop')); soff = (lamp or next(p for p in PT['points'] if p['zone'] == zid and p.get('soffitRel') is not None))['soffitRel'] if drop else None
+                zc = ((SOFFIT if soff < 4 else soff) - RT['clip_m']) if drop else (lamp['ceilingRel'] if lamp else next(p['ceilingRel'] for p in PT['points'] if p['floor'] == fl and p.get('ceilingRel') is not None and p['mount'] == 'ceiling')) + RT['slabAboveSoffit_m']
+                kindC = 'plenum' if drop else 'slab'; sw = zoneSwitch.get(zid) or next(zoneSwitch[p['zone']] for p in ps if p['zone'] in zoneSwitch)
                 own = sw in ps; cn = ceil_net(kindC, fl, zid)
                 def over(L, at, us=us, zc=zc, kindC=kindC, cn=cn):
                     R = []
@@ -634,12 +698,12 @@ for PASS in (0, 1):
                 for i in ('01', '06'):   # down to the basement, in the wall / through the slab
                     p = S[i]; n = p['normalLoc']; a = (p['loc'][0] - n[0] * 0.05, p['loc'][1] - n[1] * 0.05); T.append((*a, p, lambda L, p=p, a=a: reach(L + seg('cast', [(*a, z), (*a, p['H'] - H0)], 'unit'), p)))
             if any(x[0] == 'riser' for x in climbs):
-                s = slot(); T.append((*s, None, lambda L: climbs[0][1](L + seg('riser', [(*s, z), (*s, climbs[0][2])], fl), s)))
+                s = slot(); T.append((*s, None, lambda L: climbs[0][1](L + seg('riser', [(*s, z), (*s, climbs[0][2])], fl), s), RC))
             grow(net, root, z, base, T, 'floor', fl, o)
 
         n_ = lambda p: p['normalLoc']
         def slot():
-            i = riserOf.get(cid, upK[0]); upK[0] += 1; per = int((RS['v'][1] - RS['v'][0]) / CH['pitch_m']) + 1; col, row = i if isinstance(i, tuple) else (i % per, i // per); return (RS['v'][0] + col * CH['pitch_m'], RS['face_u'] + 0.025 + row * RS['rowStep_m'])
+            i = riserOf.get(cid, upK[0]); upK[0] += 1; per = int((RS['v'][1] - RS['v'][0]) / CH['pitch_m']) + 1; col, row = i if isinstance(i, tuple) else (i % per, i // per); return (RS['v'][0] + (col + row * 0.5) * CH['pitch_m'], RS['face_u'] + 0.025 + row * RS['rowStep_m'])
         def into(p, q, h, z0):
             """the end of a vertical run at the edge of the box; if the run had to stand beside the point, a short groove to the side of the box"""
             n = p['normalLoc']; b = (p['loc'][0] - n[0] * (D / 2 + CH['cover_m']), p['loc'][1] - n[1] * (D / 2 + CH['cover_m'])); hb = CH['box_m'] / 2; off = math.dist(q, b)
@@ -654,7 +718,7 @@ for PASS in (0, 1):
         if here: serve(P['fl'], here, r0, base, off, z)
         if perg: sw = next(p for p in perg if p['type'] == 'switch'); alongBeam(sw)(sw['_L'])
         elif away:
-            X = OD['exits'][c.get('exit', 'S')]; got = {}; w_ = (X['out'][0] + off, X['out'][1])
+            ex_ = c.get('exit', 'S'); X = dict(OD['exits'][ex_]); xs = exitsOf.setdefault(ex_, []); xs.append(cid) if cid not in xs else None; dv = (xs.index(cid) - (len(xs) - 1) / 2) * (DIA_MAX + 0.013); X['at'] = [X['at'][0] + dv, X['at'][1]]; got = {}; w_ = (X['out'][0] + dv, X['out'][1])
             grow(floor_net('ground', False), r0, z, base, [(*X['at'], None, lambda L: got.update(L=L))], 'floor', 'ground', off)
             outside(w_, got['L'] + seg('wallPass', [(*X['at'], z), (w_[0], X['at'][1], z), (*w_, z), (*w_, under(*w_, D, layer)[1])], 'ground'), [outPoint(p) for p in away], off)
         if P['fl'] == 'unit' and byFloor:   # the boiler of a unit: along the ceiling of the unit, up through the ground slab, then as every line to the roof
@@ -670,7 +734,7 @@ for PASS in (0, 1):
             far = [L, c['toBoard']]; sleeves['POOL'].append(dict(circuit=cid, D_mm=Dmm, ITM=[r3(x) for x in itm(*down)], bottom=r3(H0 + Y['roofBottom']), top=r3(H0 + Y['roofTop'])))
         for tf, tp in byFloor.items():   # first floor / roof: through the riser
             s = slot(); got = {}
-            grow(floor_net('ground', False), r0, z, base, [(*s, None, lambda L: got.update(L=L))], 'floor', 'ground', off)
+            grow(floor_net('ground', False), r0, z, base, [(*s, None, lambda L: got.update(L=L), RC)], 'floor', 'ground', off)
             z1 = slabTop['first'] + RT['conduitAboveSlab_m'] + D / 2; und = FS1['topRel'] - FS1['thickness_m']
             L = got.get('L', 0) + seg('riser', [(*s, z), (*s, und)], 'ground') + seg('sleeve', [(*s, und), (*s, z1)], 'first'); sleeves['FS1'].append(dict(circuit=cid, D_mm=Dmm, ITM=[r3(x) for x in itm(*s)], bottom=r3(H0 + und), top=r3(H0 + FS1['topRel'])))
             if tf == 'first':
@@ -782,10 +846,20 @@ for k_ in ('DB-PL', 'DB-B'):
     A_ = INP['boards'][k_]['at']; q_ = pts[A_['point']] if A_.get('point') else None; n_ = A_['n']
     PLACE[k_] = dict(faceITM=q_['ITM'] if q_ else [r3(x) for x in itm(A_['v'], A_['u'])], normalITM=[r3(n_[0] * V[0]), r3(n_[0] * V[1])], bottomAbs=r3(q_['H'] - INP['boards'][k_]['size'][1] / 2 if q_ else H0 + A_['bottomRel']))
 boards = [board(p) for p in ('PIL', 'MDB', 'DB-U1', 'DB-U2', 'DB-P', 'DB-PL', 'DB-B')]
+# order: how many times two lines cross in plan, by floor. More than the limit = the order of the lanes was broken (Avihai 24.12.2026: "כבלים ברצפות נחתכים, ולא הולכים לפי הסדר")
+_X = {}
+for l_ in [c['_out'] for c in order]:
+    for s_ in l_['segs']:
+        if s_['kind'] in ('floor', 'plenum', 'slab', 'roof'):
+            for a_, b_ in zip(s_['pts'], s_['pts'][1:]):
+                if abs(a_[2] - b_[2]) < 1e-3 and abs(a_[0] - b_[0]) + abs(a_[1] - b_[1]) > 0.02: _X.setdefault(('floor' if s_['kind'] == 'floor' else 'ceiling') + ' ' + s_['floor'], []).append((l_['id'], LineString([a_[:2], b_[:2]])))
+for k_, lim_ in INP['maxCrossings'].items():
+    q_ = _X.get(k_, []); n_ = sum(1 for i_ in range(len(q_)) for j_ in range(i_ + 1, len(q_)) if q_[i_][0] != q_[j_][0] and q_[i_][1].distance(q_[j_][1]) < 1e-6)
+    chk('order/' + k_, n_ <= lim_, f'סדר הקווים, {k_}: {n_} הצטלבויות (עד {lim_})')
 # water: what is not 12V stays 3.5 m from the edge of the water, or higher than 2.5 m above the deck (IEC 60364-7-702, zones 1 and 2; for the electrician)
 for p in PT['points']:
     if p['zone'][:2] != 'X-' or p['panel'] == 'DB-PL': continue
-    d_ = gutter.distance(Point(p['loc'])); chk(p['id'] + '/water', d_ >= 3.5 or p['H'] - H0 >= 2.5 or p['floor'] == 'ground', f"{p['id']}: {d_:.1f} מ' מהמים, גובה {p['H'] - H0:.1f}")
+    d_ = gutter.distance(Point(p['loc'])); chk(p['id'] + '/water', d_ >= 3.5 or p['H'] - H0 >= 2.5 or p['floor'] == 'ground' or (bool(p.get('rcdNearWater')) and d_ > 2.0), f"{p['id']}: {d_:.1f} מ' מהמים, גובה {p['H'] - H0:.1f}" + (', על פחת 30mA. לאישור חשמלאי' if p.get('rcdNearWater') and d_ < 3.5 else ''))
 for b_ in boards: b_['order'] = [x['id'] for x in b_['layout']]; del b_['order']
 nx = boards[0]['phases_kW'].values(); chk('site/balance', max(nx) - min(nx) <= 0.1 * max(nx), f"איזון פאזות בחיבור: {boards[0]['phases_kW']} קילוואט")
 

@@ -71,7 +71,7 @@ export function buildBoards(ctx, add) {
   // ---- the live state in the model
   const zoneLine = {}, PT = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p])), lineOf = {};
   for (const l of C.lines) for (const id of l.points) { lineOf[id] = l.id; const p = PT[id]; if (p?.type === 'מ') zoneLine[p.zone] ||= l.id; }
-  const dead = std(W.dead, { roughness: 0.8 }), lampOff = std(W.lampOff), lampOn = new THREE.MeshBasicMaterial({ color: W.lampOn }), lampWeak = new THREE.MeshBasicMaterial({ color: W.lampWeak }), lampDay = new THREE.MeshBasicMaterial({ color: W.lampDay }), haloC = Object.fromEntries(['halo', 'haloWeak', 'haloDay'].map(k => [k, new THREE.Color(W[k])])), coves = new Set((data.electricalPoints?.zones || []).filter(z => z.cove).map(z => z.id));
+  const dead = std(W.dead, { roughness: 0.8 }), lampOff = std(W.lampOff), lampOn = new THREE.MeshBasicMaterial({ color: W.lampOn }), lampDay = new THREE.MeshBasicMaterial({ color: W.lampDay }), haloC = Object.fromEntries(['halo', 'haloDay'].map(k => [k, new THREE.Color(W[k])]));
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
   const halo = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: new THREE.CanvasTexture(cv), vertexColors: true, size: W.halo_m, transparent: true, opacity: W.haloOpacity, depthWrite: false, blending: THREE.NormalBlending })); halo.name = 'elHalo'; halo.raycast = () => {}; halo.frustumCulled = false; scene.add(halo);
   // the light of a lit room lies on its floor (only in "שליטה")
@@ -90,15 +90,14 @@ export function buildBoards(ctx, add) {
         lever.instanceMatrix.needsUpdate = led.instanceMatrix.needsUpdate = true; if (led.instanceColor) led.instanceColor.needsUpdate = true;
       }
     }
-    for (const { z, m } of pools) { const k = W.glow && on && s.elLit?.[z.id]; m.visible = !!k && !!s.floors?.[z.floor]?.visible && data.electricalPoints.points.some(p => p.zone === z.id && p.layer === 'lighting' && live.has(lineOf[p.id])); if (m.visible) { const day = k.includes('d'); m.material.color.set(day ? W.poolDay : W.poolWeak); m.material.opacity = day ? W.poolDayOpacity : W.poolWeakOpacity; } }
+    for (const { z, m } of pools) { const k = W.glow && on && s.elLit?.[z.id]; m.visible = !!k && !!s.floors?.[z.floor]?.visible && data.electricalPoints.points.some(p => p.zone === z.id && p.layer === 'lighting' && live.has(lineOf[p.id])); if (m.visible) { m.material.color.set(W.poolDay); m.material.opacity = W.poolDayOpacity; } }
     if (!on && !was) { halo.visible = false; return; } was = on; const glow = [], tint = [];
     for (const it of registry.items) {
       const m = it.meta, id = m.kind === 'elLine' ? m.line : m.kind === 'elPoint' ? lineOf[m.id] : m.kind === 'elShutterMotor' ? lineOf[m.switch] : m.kind === 'elCove' ? zoneLine[m.id.replace(/-COVE$/, '')] : null;
       if (!id || !A.N.has(id)) continue; const has = live.has(id), lamp = m.kind === 'elCove' || (m.kind === 'elPoint' && PT[m.id].type === 'מ');
-      const z = m.kind === 'elCove' ? m.id.replace(/-COVE$/, '') : PT[m.id]?.zone, mode = !lamp || !has ? '' : lit ? lit[z] || '' : 'wd', cove = m.kind === 'elCove' || PT[m.id]?.role === 'coveFeed';   // weak = the cove; a room without one yet: its lamps, dimmed
-      const lamp1 = cove ? (mode.includes('w') ? 'weak' : '') : mode.includes('d') ? 'day' : mode === 'w' && !coves.has(z) ? 'weak' : '';
-      swap(it, !on ? null : lamp ? (lamp1 ? (lit && lamp1 === 'day' ? lampDay : lit ? lampWeak : lampOn) : lampOff) : has || m.kind === 'elLine' ? null : dead);   // a cable keeps its colour, with power and without (Avihai: "שינית להם את הצבעים")
-      if (on && lamp1 && it.object.visible && m.kind === 'elPoint') { const p = PT[m.id]; glow.push(...L([...p.ITM, p.H - (p.mount === 'ceiling' ? 0.06 : 0)]).toArray()); tint.push(...haloC[!lit ? 'halo' : lamp1 === 'day' ? 'haloDay' : 'haloWeak'].toArray()); }
+      const z = m.kind === 'elCove' ? m.id.replace(/-COVE$/, '') : PT[m.id]?.zone, lamp1 = lamp && has && (!lit || !!lit[z]);   // the cove with the lamps of its room
+      swap(it, !on ? null : lamp ? (lamp1 ? (lit ? lampDay : lampOn) : lampOff) : has || m.kind === 'elLine' ? null : dead);   // a cable keeps its colour, with power and without (Avihai: "שינית להם את הצבעים")
+      if (on && lamp1 && it.object.visible && m.kind === 'elPoint') { const p = PT[m.id]; glow.push(...L([...p.ITM, p.H - (p.mount === 'ceiling' ? 0.06 : 0)]).toArray()); tint.push(...haloC[lit ? 'haloDay' : 'halo'].toArray()); }
     }
     halo.visible = W.glow && glow.length > 0; if (halo.visible) { halo.geometry.dispose(); halo.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(glow, 3)).setAttribute('color', new THREE.Float32BufferAttribute(tint, 3)); }
   };

@@ -414,15 +414,15 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       return !n ? 'no rays' : n1 ? 'rays with an open shutter' : !(d < e) ? `daylight ${d} ${e}` : 'ok';
     });
     if (info.windows !== 'ok') errors.push('windows: ' + info.windows);
-    // control: a breaker that is down stops shutters and lamps, a switch lights only its room, weak / full, both sides of every bed, and back to the house as it was
+    // control: a breaker that is down stops shutters and lamps, a switch lights only its room, one light on / off with its cove, a socket on both sides of every bed, and back to the house as it was
     info.control = await page.evaluate(() => {
       const a = window.__app, C = a.tools.control, P = a.data.electricalPoints.points, keep = a.store.get(), of = (id) => C.rooms.find(r => r.z.id === id), item = (id) => a.registry.items.find(i => i.meta.kind === 'elPoint' && i.meta.id === id); if (!C?.rooms) return 'missing';
-      const beds = ['G-BED', 'G-MAMAD', 'G-MASTER', 'F-R1', 'F-R2'].filter(z => P.filter(p => p.zone === z && p.role === 'bedSocket').length !== 2 || P.filter(p => p.zone === z && p.role === 'bedSwitch').length !== 2 || new Set(P.filter(p => p.zone === z && /^bedS/.test(p.role)).map(p => p.heightAboveFloor)).size !== 1); if (beds.length) return 'beds: ' + beds;
+      const beds = ['G-BED', 'G-MAMAD', 'G-MASTER', 'F-R1', 'F-R2'].filter(z => P.filter(p => p.zone === z && p.role === 'bedSocket').length !== 2 || P.filter(p => p.zone === z && p.role === 'bedSwitch').length !== (z === 'G-MASTER' ? 2 : 0) || new Set(P.filter(p => p.zone === z && /^bedS/.test(p.role)).map(p => p.heightAboveFloor)).size !== 1); if (beds.length) return 'beds: ' + beds;
       const dark = a.data.windows.items.filter(i => i.shutter && !a.data.electricalShutters.circuits.some(c => c.motors.some(m => m.window === i.id && m.cable3d.length > 1))).map(i => i.id); if (dark.length) return 'motor without a feed: ' + dark;
-      const M = of('G-MASTER'); C.lights(''); item('G-MASTER-11').meta.onClick(); if (JSON.stringify(C.lit()) !== '{"G-MASTER":"w"}') return 'door switch: ' + JSON.stringify(C.lit());
-      item('G-MASTER-11').meta.onClick(); if (C.lit()['G-MASTER'] !== 'd') return 'second press'; item('G-MASTER-15').meta.onClick(); if (C.isLit(M)) return 'bed switch';
+      const M = of('G-MASTER'), door = P.find(p => p.zone === 'G-MASTER' && p.role === 'switch').id, bed = P.find(p => p.zone === 'G-MASTER' && p.role === 'bedSwitch').id; C.lights(false); item(door).meta.onClick(); if (JSON.stringify(C.lit()) !== '{"G-MASTER":"on"}') return 'door switch: ' + JSON.stringify(C.lit());
+      const led = a.registry.items.find(i => i.meta.id === 'G-MASTER-COVE').object.children[0].material, lamp = item(P.find(p => p.zone === 'G-MASTER' && p.role === 'ceilingLight').id).object.children[0].material; if (led !== lamp) return 'the cove is not lit with the lamps'; item(bed).meta.onClick(); if (C.isLit(M)) return 'bed switch'; item(door).meta.onClick(); item(door).meta.onClick(); if (C.isLit(M)) return 'second press';
       const sw = of('G-BED').shutters[0], o = sw.windows[0].drives[0], s0 = a.store.get(); C.live.toggle ? null : 0; o.set(0);
-      a.store.set({ elLive: { ...C.live.state(), on: true, off: [sw.line, ...M.lines] } }); const down = !C.power(sw.line); if (down && (C.run(sw, 1) || C.set(M, 'd'))) return 'works without power'; if (!down) return 'breaker: ' + JSON.stringify(C.live.state()); a.store.set({ elLive: s0.elLive });
+      a.store.set({ elLive: { ...C.live.state(), on: true, off: [sw.line, ...M.lines] } }); const down = !C.power(sw.line); if (down && (C.run(sw, 1) || C.set(M, true))) return 'works without power'; if (!down) return 'breaker: ' + JSON.stringify(C.live.state()); a.store.set({ elLive: s0.elLive });
       for (const t of ['shutters', 'lights', 'doors', 'power']) { const el = a.ui.panel_operate(); const b = [el].flat().find(e => e.querySelector?.('[data-ctl]'))?.querySelector(`[data-ctl=${t}]`); if (!b) return 'tab ' + t; b.click(); }
       C.lookWindow('G19'); C.done(); if (a.store.get().elLit) return 'not back'; a.store.set(keep, { record: false }); return 'ok';
     });
@@ -433,9 +433,34 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       if (I.length !== V.items.length) return `${I.length} of ${V.items.length} parts`;
       for (const u of V.units) for (const id of [u.id, 'H-' + u.id, 'G-' + u.id, 'C-' + u.id]) if (!I.some(i => i.meta.id === id)) return `no ${id}`;
       const p = a.ui.panel_hvac(); if (p.querySelectorAll('.lit').length !== 1) return 'no single recommendation';
-      return a.defaults.layers.droppedCeiling ? 'the gypsum hides the work' : 'ok';
+      return 'ok';
     });
     if (info.hvac !== 'ok') errors.push('hvac: ' + info.hvac);
+    // the dropped ceilings: boards with an opening for every lamp, the lamp at the level of its board, both layers off with one switch
+    info.gypsum = await page.evaluate(() => {
+      const a = window.__app, B = a.data.droppedBuild.areas, P = a.data.electricalPoints.points.filter(p => p.inDrop && p.mount === 'ceiling' && p.role !== 'coveFeed'), I = a.registry.items.filter(i => i.meta.kind === 'droppedCeiling'), keep = a.store.get();
+      const holes = Object.values(B).flatMap(x => x.boards.flatMap(b => b.holesITM.map(h => ({ h: b.h, c: [0, 1].map(k => h.reduce((s, q) => s + q[k], 0) / h.length) })))), bad = P.filter(p => !holes.some(o => Math.abs(o.h - p.ceilingRel) < 0.005 && Math.hypot(o.c[0] - p.ITM[0], o.c[1] - p.ITM[1]) < 0.01)).map(p => p.id);
+      if (I.length !== 2 * Object.keys(B).length) return `${I.length} parts`; if (bad.length) return 'no opening for ' + bad; const el = a.ui.panel_settings().querySelector('[data-drop="droppedCeiling,droppedFrame"]'); if (!el) return 'no switch'; el.checked = false; el.onchange?.({ target: el }); el.dispatchEvent(new Event('change'));
+      const off = I.every(i => !i.object.visible); a.store.set(keep, { record: false }); return off ? 'ok' : 'does not switch off';
+    });
+    if (info.gypsum !== 'ok') errors.push('gypsum: ' + info.gypsum);
+    // the electrical plan: a sign for every point, a switch marks exactly the lamps of its room
+    info.ePlan = await page.evaluate(() => {
+      const a = window.__app, E = (a.ui.openPlan(), a.ui.ePlan), P = a.data.electricalPoints.points; for (const [f] of E.tabs) { E.on = null; E.open(f); const n = E.box.querySelectorAll('.ep-sign').length, m = P.filter(p => p.floor === f && p.role !== 'coveFeed').length; if (n !== m) return `${f}: ${n} of ${m}`; }
+      E.open('ground'); const p = P.find(q => q.zone === 'G-KIT' && q.role === 'switch'); E.pick(p); const on = [...E.box.querySelectorAll('.ep-sign.on')].map(e => e.dataset.id).sort().join(), want = [p.id, ...P.filter(q => q.zone === 'G-KIT' && q.role === 'ceilingLight').map(q => q.id)].sort().join(); const code = /[A-Z]-[A-Z0-9]+-\d/.test(E.box.textContent); E.close(); return on !== want ? on : code ? 'codes in the text' : 'ok';
+    });
+    if (info.ePlan !== 'ok') errors.push('plan: ' + info.ePlan);
+    // the sun against a second, simpler formula (Spencer), and the rays through a shutter only while the sun really stands in front of that window
+    info.sunRays = await page.evaluate(() => {
+      const a = window.__app, W = a.modules.windows, keep = a.store.get(), r = Math.PI / 180, la = a.coords.lat * r; let worst = 0, seen = 0, none = 0;
+      const spencer = (date, min) => { const [Y, M, D] = date.split('-').map(Number), n = Math.round((Date.UTC(Y, M - 1, D) - Date.UTC(Y, 0, 0)) / 864e5), off = M > 3 && M < 11 ? 3 : 2, G = 2 * Math.PI * (n - 1 + (min / 60 - off - 12) / 24) / 365, d = 0.006918 - 0.399912 * Math.cos(G) + 0.070257 * Math.sin(G) - 0.006758 * Math.cos(2 * G) + 0.000907 * Math.sin(2 * G) - 0.002697 * Math.cos(3 * G) + 0.00148 * Math.sin(3 * G), e = 229.18 * (0.000075 + 0.001868 * Math.cos(G) - 0.032077 * Math.sin(G) - 0.014615 * Math.cos(2 * G) - 0.040849 * Math.sin(2 * G)), h = ((min + e + 4 * a.coords.lon - 60 * off) / 4 - 180) * r;
+        const up = Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(h), east = -Math.cos(d) * Math.sin(h), north = Math.cos(la) * Math.sin(d) - Math.sin(la) * Math.cos(d) * Math.cos(h), g = a.coords.trueNorthGridAz * r; return [east * Math.cos(g) + north * Math.sin(g), up, -(north * Math.cos(g) - east * Math.sin(g))]; };
+      for (const date of ['2026-12-24', '2026-03-21', '2026-06-21', '2026-09-21']) for (let m = 480; m <= 1080; m += 60) { const s = spencer(date, m), d = a.sun.dirAt(date, m); if (s[1] < 0.08) continue; worst = Math.max(worst, Math.acos(Math.min(1, s[0] * d.x + s[1] * d.y + s[2] * d.z)) / r); }
+      if (worst > 0.6) return `the sun is ${worst.toFixed(2)} degrees away`;
+      for (const id of ['F03', 'F04', 'G17']) { const o = W.shutters.find(s => s.it.id === id); if (!o) continue; for (const x of W.shutters) x.set(0); o.set(o.vent()); for (const m of [540, 720, 900]) { a.store.set({ sun: { ...a.store.get().sun, date: '2026-12-24', minutes: m } }, { record: false }); W.light.make(); const s = spencer('2026-12-24', m), front = s[0] * o.f.V.x + s[2] * o.f.V.z; if (W.light.count && front <= 0) return `${id} ${m}: rays with the sun behind the wall`; W.light.count ? seen++ : none++; } o.set(0); }
+      a.store.set(keep, { record: false }); return `ok, ${worst.toFixed(2)} deg, rays ${seen}, none ${none}`;
+    });
+    if (!info.sunRays.startsWith('ok')) errors.push('sun: ' + info.sunRays);
     // house map: a plan per floor, a click on the ground slab starts walk mode there; a click while walking opens the inspect card
     info.mapWalk = await (async () => {
       const r = await page.evaluate(() => {

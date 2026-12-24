@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { DrivePad } from './drivePad.js';
 
 // One screen runs the house on another (Avihai 24.12.2026: "ואני אשלוט בהכל"): a computer shows the house large, a tablet or a phone is the remote.
 // The remote is the same model; everything done on it is done on the other screens of the SAME person, and back: what is shown, floors, building stage,
@@ -6,6 +7,7 @@ import * as THREE from 'three';
 // Inside claude.ai: "room" and the person's own private "db" documents. Elsewhere: BroadcastChannel, windows of one browser.
 // The documents are deleted when the page closes. What is heard is checked before use.
 const OWN = new Set(['version', 'quality', 'notes', 'bookmarks', 'mode', '__proto__']);   // belong to the screen itself
+const FOV = [3, 120], CAM_EPS = 0.004;
 const TICK_MS = 120, NEAR_MAX = 3800, DB_MS = 350, DB_SLOW_MS = 1500, EASE = 9;
 const r3 = (x) => +x.toFixed(3), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // plain data only: numbers, booleans, short strings, lists and maps of them
@@ -15,6 +17,8 @@ const plain = (v, n = 0) => v === null || typeof v === 'boolean' || (typeof v ==
 export class PanelLink {
   constructor(pv) {
     this.pv = pv; this.app = pv.app; this.id = [...crypto.getRandomValues(new Uint32Array(2))].map(x => x.toString(36)).join(''); this.me = { v: 0, by: this.id };
+    // the camera has a version of its own: a switch pressed on one screen never moves the walk on the other (Avihai 24.12.2026: "אני רוצה ללכת בתוך הבית... אני לא יכול")
+    this.cv = { v: 0, by: this.id }; this.bare = false; this.drive = new DrivePad(this);
     this.remote = false; this.muted = false; this.peers = []; this.known = new Set(); this.ready = null; this.busy = false; this.goal = null;
     this.badge = document.createElement('div'); this.badge.id = 'pvLink'; this.badge.className = 'hidden'; this.badge.setAttribute('role', 'status'); document.body.append(this.badge);
     const v = this.app.viewer; v.controls.addEventListener('start', () => { this.goal = null; }); v.updaters.push((dt) => this.ease(dt));
@@ -37,9 +41,16 @@ export class PanelLink {
   camera() { if (this.goal) return this.goal.raw; const c = this.app.viewer.camera, t = this.app.nav?.walking ? c.getWorldDirection(new THREE.Vector3()).multiplyScalar(3).add(c.position) : this.app.viewer.controls.target; return [...c.position.toArray(), ...t.toArray()].map(r3); }
   toggles() { const R = this.app.registry.items, H = this.app.modules.finishes?.hatches; this.tog ||= ['G09-leaves', 'G21-leaf'].map(id => R.find(i => i.meta.id === id)).filter(i => i?.meta.toggleState).map(i => ({ get: () => +!!i.meta.toggleState(), flip: () => i.meta.onClick() })).concat(Object.keys(H?.lids || {}).map(id => ({ get: () => +((H.lids[id].goal ?? H.lids[id].t) > 0.5), flip: () => H.toggle(id) }))); return this.tog; }
   motors() { const C = this.app.tools.control; return { sh: (C?.shutters || []).map(o => +o.target.toFixed(2)), lv: (C?.leaves || []).map(o => +o.target.toFixed(2)), tg: this.toggles().map(t => t.get()) }; }
-  state() { return { view: this.view(), cam: this.camera(), mot: this.motors() }; }
+  state() { return { view: this.view(), mot: this.motors(), ...this.camState() }; }
+  camState() { return { cam: this.camera(), cv: this.cv.v, cb: this.cv.by, fov: this.app.viewer.camera.fov }; }
+  key() { return JSON.stringify([this.view(), this.motors()]); }
   // did something change here since the last word?
-  look() { if (this.busy || !this.app.tools.control) return; const k = JSON.stringify(this.state()); if (k === this.last) return; this.last = k; this.changed(); }
+  look() { if (this.busy || !this.app.tools.control) return; const cam = this.moved(), k = this.key(); if (k !== this.last) { this.last = k; this.changed(); } else if (cam) this.publish(); }
+  // the camera was moved here by hand (not by following the other screen)
+  moved() {
+    const c = this.camera(), was = this.lastCam; if (this.goal) { this.lastCam = null; return false; } if (!was) { this.lastCam = c; return false; }
+    if (c.every((x, i) => Math.abs(x - was[i]) < CAM_EPS)) return false; this.lastCam = c; this.cv = { v: Math.max(this.cv.v, ...this.peers.map(p => p.cv)) + 1, by: this.id }; return true;
+  }
   changed() { this.me = { v: Math.max(this.me.v, ...this.peers.map(p => p.v)) + 1, by: this.id }; this.publish(); }
 
   // Two roads carry the same state, and either is enough (Avihai 24.12.2026: "הוא לא מגיב" between a computer and a tablet):
@@ -90,28 +101,38 @@ export class PanelLink {
     }, () => this.road('db', false));
   }
   // a page heard on both roads counts once, by its last word
-  merge() { const m = new Map(this.far); for (const [id, d] of this.near) if (!(m.get(id)?.s > d.s)) m.set(id, d); this.hear([...m.values()]); }
+  // a "light" word brings the camera only: what is shown stays as the document said
+  merge() { const m = new Map(this.far); for (const [id, d] of this.near) { const f = m.get(id); if (!(f?.s > d.s)) m.set(id, d.light && f ? { ...f, ...d, v: f.v, by: f.by } : d); } this.hear([...m.values()]); }
   publish() {
     const d = { id: this.id, s: this.s = (this.s || 0) + 1, remote: this.remote, ...this.me, ...(this.on ? this.state() : {}) };
-    if (new Blob([JSON.stringify(d)]).size < NEAR_MAX || !this.store) this.send?.(d);   // a larger state goes by the documents alone
+    if (new Blob([JSON.stringify(d)]).size < NEAR_MAX || !this.store) this.send?.(d); else if (this.on) this.send?.({ id: d.id, s: d.s, remote: d.remote, light: true, ...this.camState() });   // a larger state goes by the documents, the camera still at once
     if (this.remote) this.stored = true; if (this.stored) this.store?.(d);   // a house alone writes nothing
   }
 
   clean(d) {
     if (!d || typeof d.id !== 'string' || d.id === this.id) return null;
     const list = (a, n) => Array.isArray(a) && a.length === n && a.every(Number.isFinite) ? a : null, w = d.view && typeof d.view === 'object' && !Array.isArray(d.view) ? plain(d.view) : null, M = d.mot || {}, C = this.app.tools.control;
-    return { id: d.id, s: +d.s || 0, v: w && Number.isSafeInteger(d.v) && d.v > 0 ? d.v : 0, by: String(d.by), remote: d.remote === true, view: w, cam: list(d.cam, 6), mot: { sh: list(M.sh, C?.shutters?.length ?? -1), lv: list(M.lv, C?.leaves?.length ?? -1), tg: list(M.tg, this.toggles().length) } };
+    return { id: d.id, s: +d.s || 0, v: w && Number.isSafeInteger(d.v) && d.v > 0 ? d.v : 0, by: String(d.by), remote: d.remote === true, view: w, cam: list(d.cam, 6), cv: list(d.cam, 6) && Number.isSafeInteger(d.cv) && d.cv > 0 ? d.cv : 0, cb: String(d.cb), fov: Number.isFinite(d.fov) && d.fov >= FOV[0] && d.fov <= FOV[1] ? d.fov : null, mot: { sh: list(M.sh, C?.shutters?.length ?? -1), lv: list(M.lv, C?.leaves?.length ?? -1), tg: list(M.tg, this.toggles().length) } };
   }
   hear(list) {
     const had = this.on; this.peers = list.map(d => this.clean(d)).filter(Boolean);
     const fresh = this.remotes.filter(p => !this.known.has(p.id)); fresh.forEach(p => this.known.add(p.id)); if (fresh.length) this.muted = false;
     if (this.on) {
-      const best = this.newest(); if (best) this.adopt(best); else if (!this.remote && fresh.length) this.changed();   // a new remote starts from the house as it is
+      const join = !this.remote && fresh.length > 0, best = this.newest(); if (join) this.cv.v ||= 1; if (best) this.adopt(best); if (join) best ? this.publish() : this.changed();   // a new remote starts from the house as it is
+      const c = this.newestCam(); if (c) this.adoptCam(c);
     }
     if (!this.remote && had !== this.on) this.app.ui.toast(this.on ? 'שלט מחובר: מה שעושים שם קורה כאן' : 'השלט התנתק');
     this.paint();
   }
   newest() { return this.peers.filter(p => p.v > this.me.v || (p.v && p.v === this.me.v && p.by > this.me.by)).sort((a, b) => b.v - a.v || (b.by > a.by ? 1 : -1))[0]; }
+  newestCam() { return this.peers.filter(p => p.cv > this.cv.v || (p.cv && p.cv === this.cv.v && p.cb > this.cv.by)).sort((a, b) => b.cv - a.cv || (b.cb > a.cb ? 1 : -1))[0]; }
+  adoptCam(p) {
+    const { nav, viewer } = this.app; this.cv = { v: p.cv, by: p.cb }; if (same(p.cam, this.camera()) && viewer.camera.fov === (p.fov ?? viewer.camera.fov)) return;
+    nav?.stopWalk?.(); if (nav?.plan) nav.planView(false); viewer.flying = null; if (p.fov && p.fov !== viewer.camera.fov) nav?.setFov(p.fov);
+    this.goal = { raw: p.cam, p: new THREE.Vector3(...p.cam.slice(0, 3)), t: new THREE.Vector3(...p.cam.slice(3)) }; this.lastCam = null; if (viewer.paused) this.settle(); viewer.invalidate();
+  }
+  // be where the other screen is, now
+  settle() { const g = this.goal; if (!g) return; const v = this.app.viewer; this.goal = null; v.camera.position.copy(g.p); v.controls.target.copy(g.t); v.camera.lookAt(g.t); v.camera.updateMatrixWorld(); this.lastCam = null; }
   adopt(p) {
     const { app, pv } = this, S = app.store.get(), D = app.defaults, w = p.view, P = {}, N = pv.N, was = pv.live.state(), first = !this.me.v; this.busy = true; this.me = { v: p.v, by: p.by };
     for (const k of new Set([...Object.keys(D), ...Object.keys(w)])) {
@@ -126,8 +147,7 @@ export class PanelLink {
     }
     if (Object.keys(P).length) app.store.set(P, { record: false });
     const C = app.tools.control, put = (O, a) => a && O?.forEach((o, i) => { if (Math.abs(o.target - a[i]) > 0.005) o.target = a[i]; }); put(C?.shutters, p.mot.sh); put(C?.leaves, p.mot.lv); if (p.mot.tg) this.toggles().forEach((t, i) => { if (t.get() !== p.mot.tg[i]) t.flip(); });
-    if (p.cam && !same(p.cam, this.camera())) { app.nav?.stopWalk?.(); app.viewer.flying = null; this.goal = { raw: p.cam, p: new THREE.Vector3(...p.cam.slice(0, 3)), t: new THREE.Vector3(...p.cam.slice(3)) }; }
-    app.viewer.invalidate(); this.last = JSON.stringify(this.state()); this.busy = false; if (!this.remote && !first) this.tell(was, pv.live.state());
+    app.viewer.invalidate(); this.last = this.key(); this.busy = false; if (!this.remote && !first) this.tell(was, pv.live.state());
   }
   // the camera glides after the other screen
   ease(dt) {
@@ -141,26 +161,29 @@ export class PanelLink {
   }
   // this screen becomes the remote, or stops being one
   setRemote(on) {
-    this.remote = on; if (on) { this.muted = false; this.me = { v: 0, by: this.id }; } this.last = JSON.stringify(this.state()); this.publish(); const best = on && this.newest(); if (best) this.adopt(best);
-    if (!on) this.app.ui.quick(false); this.paint(); if (on) this.go('board'); else if (this.pv.shown) this.pv.close(); this.app.ui.refreshPanel('operate');
+    this.remote = on; if (on) { this.muted = false; this.me = { v: 0, by: this.id }; this.cv = { v: 0, by: this.id }; } this.last = this.key(); this.lastCam = null; this.publish(); const best = on && this.newest(); if (best) this.adopt(best); const c = on && this.newestCam(); if (c) this.adoptCam(c);
+    if (!on) { this.app.ui.quick(false); this.drive.close(); } this.paint(); if (on) this.go('board'); else if (this.pv.shown) this.pv.close(); this.app.ui.refreshPanel('operate');
   }
-  // the remote shows only the remote, the other screen only the house (Avihai 24.12.2026: "במסך אחד יהיה השלט, ומסך שני יהיה רק הבית")
+  // the remote shows only the remote. The house keeps its buttons (Avihai 24.12.2026: "הוא מכבה לי את המתגים, הוא משאיר רק את הבית... לא בא לי ככה");
+  // "רק הבית" in the badge hides them
   layout() {
-    const b = document.body.classList, { h } = this.pv, ui = this.app.ui, house = !this.remote && this.on; if (b.contains('remote') === this.remote && b.contains('house-only') === house) return;
+    const b = document.body.classList, { h } = this.pv, ui = this.app.ui, house = !this.remote && this.on && this.bare; if (b.contains('remote') === this.remote && b.contains('house-only') === house) return;
     b.toggle('remote', this.remote); b.toggle('house-only', house); b.remove('r-look');
-    if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'חשמל'], ['operate', 'שליטה'], ['mine', 'שמורות'], ['control', 'תצוגה'], ['look', 'מבט']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
+    if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'חשמל'], ['operate', 'שליטה'], ['mine', 'שמורות'], ['control', 'תצוגה'], ['move', 'תנועה']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
     if (house) { this.wasOpen = ui.panelOpen(); if (this.pv.shown) this.pv.close(); this.app.tools.inspect?.clear(); ui.setPanel(false, undefined, false); } else ui.setPanel(this.remote || (this.wasOpen ?? ui.panelOpen()), undefined, false); this.rest();
   }
   // a phone that is only a remote does not draw the house behind the buttons
   rest() { const b = document.body.classList, v = this.app.viewer, p = b.contains('remote') && !b.contains('r-look') && this.app.ui.isMobile(); if (v.paused && !p) v.invalidate(); v.paused = p; }
   go(k) {
-    const { pv } = this, ui = this.app.ui; document.body.classList.toggle('r-look', k === 'look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); ui.quick(k === 'mine'); this.rest(); if (k === 'look') return;
-    if (k === 'board') return pv.open(); if (pv.shown) pv.close(); if (k === 'mine') return ui.setPanel(false, undefined, false); ui.openTab(k); ui.setPanel(true, undefined, false);
+    const { pv } = this, ui = this.app.ui; document.body.classList.remove('r-look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); ui.quick(k === 'mine'); this.rest(); if (k !== 'move') this.drive.close();
+    if (k === 'board') return pv.open(); if (pv.shown) pv.close(); if (k === 'move') { ui.setPanel(false, undefined, false); return this.drive.open(); } if (k === 'mine') return ui.setPanel(false, undefined, false); ui.openTab(k); ui.setPanel(true, undefined, false);
   }
+  // the phone shows the house too, to move it with the fingers; the tab brings the page back
+  lookHere() { this.drive.close(); document.body.classList.add('r-look'); this.rest(); this.app.ui.toast('לחזרה: תנועה'); }
   status() { return !this.ready ? (this.ready === null ? 'מתחבר' : 'אין חיבור בין מסכים כאן') : this.houses.length || this.remotes.length ? 'מחובר לבית' : 'מחכה: פותחים את המודל גם במסך השני'; }
   paint() {
     this.layout(); const { h } = this.pv, was = this.remote || (!this.muted && (this.remotes.length || this.known.size)), ok = this.remote ? this.ready === true && this.peers.length > 0 : this.remotes.length > 0, t = this.remote ? `שלט, ${this.status()}` : ok ? 'שלט מחובר' : 'השלט התנתק';
-    this.badge.classList.toggle('hidden', !was); this.badge.classList.toggle('off', !ok); if (this.said === t && was) return; this.said = was ? t : null;
-    if (was) this.badge.replaceChildren(h('i'), h('span', {}, t), h('button', { title: 'סיום', 'aria-label': 'סיום החיבור לשלט', onclick: () => { if (this.remote) return this.setRemote(false); this.muted = true; this.known.clear(); this.peers.forEach(p => this.known.add(p.id)); this.paint(); } }, '✕'));
+    this.badge.classList.toggle('hidden', !was); this.badge.classList.toggle('off', !ok); const key = t + this.bare; if (this.said === key && was) return; this.said = was ? key : null;
+    if (was) this.badge.replaceChildren(h('i'), h('span', {}, t), this.remote || !ok ? '' : h('button', { class: 'word', 'data-bare': '', onclick: () => { this.bare = !this.bare; this.paint(); } }, this.bare ? 'הצג כפתורים' : 'רק הבית'), h('button', { title: 'סיום', 'aria-label': 'סיום החיבור לשלט', onclick: () => { if (this.remote) return this.setRemote(false); this.muted = true; this.known.clear(); this.peers.forEach(p => this.known.add(p.id)); this.paint(); } }, '✕'));
   }
 }

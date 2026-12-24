@@ -524,6 +524,7 @@
   "profileWidth_px": 2.4,
   "labelLift_m": 0.45
  },
+ "remote": { "_doc": "עמוד תנועה בשלט (js/ui/drivePad.js): רגישות הגרירה וגבולות הקירוב, תצוגה בלבד", "turn_rad": 3.8, "maxPhi_rad": 3.0, "lookGain": 1.5, "zoomStep": 1.3, "minDist_m": 1, "maxDist_m": 150, "nearFloor_m": 0.4 },
  "control": { "_doc": "שליטה בבית (js/tools/control.js): מאיפה מסתכלים, תצוגה בלבד", "roomDir": [0.35, 1, 0.55], "roomFit": 1.25, "roomMin_m": 4, "windowUp": [0.12, 0.35, 0.8, 1.4], "insideFit": 1.2, "windowIn_m": 2.9, "windowNear_m": 0.6, "windowTry": [1, 0.75, 0.55], "windowFit": 1.35, "windowMin_m": 4.5, "inside_m": 4.2, "insideWall_m": 0.45, "insideSide": 0.45, "insideUp": 0.12, "leave_m": 9, "dark": 0.12, "ventLight": 0.16, "sunStep": 10, "sunFace": 0.22, "sunLow": 0.1 },
   "hatches": {
   "steelColor": "#c9cdd1",

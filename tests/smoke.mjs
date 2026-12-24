@@ -394,6 +394,15 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       C.lookWindow('G19'); C.done(); if (a.store.get().elLit) return 'not back'; a.store.set(keep, { record: false }); return 'ok';
     });
     if (info.control !== 'ok') errors.push('control: ' + info.control);
+    // air conditioning: every item of the data is in the model, and the tab names one recommended place
+    info.hvac = await page.evaluate(() => {
+      const a = window.__app, V = a.data.hvac, I = a.registry.items.filter(i => i.tags.system === 'hvac'); if (V.failed) return `${V.failed} failed checks`;
+      if (I.length !== V.items.length) return `${I.length} of ${V.items.length} parts`;
+      for (const u of V.units) for (const id of [u.id, 'H-' + u.id, 'G-' + u.id, 'C-' + u.id]) if (!I.some(i => i.meta.id === id)) return `no ${id}`;
+      const p = a.ui.panel_hvac(); if (p.querySelectorAll('.lit').length !== 1) return 'no single recommendation';
+      return a.store.get().layers.droppedCeiling ? 'the gypsum hides the work' : 'ok';
+    });
+    if (info.hvac !== 'ok') errors.push('hvac: ' + info.hvac);
     // house map: a plan per floor, a click on the ground slab starts walk mode there; a click while walking opens the inspect card
     info.mapWalk = await (async () => {
       const r = await page.evaluate(() => {

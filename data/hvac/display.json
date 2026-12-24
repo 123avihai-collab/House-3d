@@ -1,0 +1,14 @@
+{
+ "_doc": "קבועי תצוגה של שכבת המיזוג (צבעים וחלוקת גלילים). לא מידות",
+ "segments": 14, "tint": "#3aa0c8", "glow": 0.08, "labelOffset_m": 0.35, "jetLength": 0.7, "fanBlades": 5,
+ "materials": {
+  "unit": { "color": "#d9dee2", "roughness": 0.45, "metalness": 0.35 }, "duct": { "color": "#b4bdc4", "roughness": 0.35, "metalness": 0.65 },
+  "flex": { "color": "#8f9aa3", "roughness": 0.5, "metalness": 0.45, "ribs": true }, "steel": { "color": "#6d757c", "roughness": 0.4, "metalness": 0.7 },
+  "rubber": { "color": "#22262a", "roughness": 0.9 }, "grille": { "color": "#f4f4f0", "roughness": 0.6 }, "jet": { "color": "#ffffff", "roughness": 0.4, "metalness": 0.1 },
+  "pipe": { "color": "#c9764a", "roughness": 0.6 }, "cable": { "color": "#2f3b8f", "roughness": 0.6 }, "drain": { "color": "#2f8fd0", "roughness": 0.5 },
+  "cond": { "color": "#e6e3da", "roughness": 0.5, "metalness": 0.2 }, "fan": { "color": "#34393d", "roughness": 0.6 }, "isolator": { "color": "#d8452e", "roughness": 0.5 },
+  "shaft": { "color": "#e9e4d8", "roughness": 0.9, "opacity": 0.35 }
+ },
+ "view": { "dist_m": 3.1, "bigDist_m": 6.2, "bigDown": 0.22, "down": 0.42 },
+ "ribPitch_m": 0.05, "statusLabel": "הצעה, לאישור יועץ מיזוג"
+}

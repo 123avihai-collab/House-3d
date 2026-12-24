@@ -568,3 +568,5 @@ details.elmore { border-top: 1px solid var(--line, #d9d4ca); padding: 8px 0; } d
 .ctl-bulb { width: 20px; height: 20px; border-radius: 50%; background: #c5ccd1; flex: none; } .lit .ctl-bulb { background: #ffd43b; box-shadow: 0 0 10px #ffd43b; }
 .ctl .lamps button { width: auto; min-width: 58px; padding: 0 8px; font-size: 13px; } .ctl .lamps button.on { background: #ffb347; border-color: #e08a00; color: #1c2430; } .ctl .lamps [data-act=day].on { background: #fff3a8; border-color: #d1b400; } .ctl-row.lit.day { background: #fffde8; } .day .ctl-bulb { background: #fff7b8; }
 body.ctl-lit .sh-pow { display: none !important; }
+/* מיזוג: comparison and units */
+.hvac .ctl-row { align-items: flex-start; } .hvac .hv-o { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; white-space: normal; } .hvac small { line-height: 1.45; }

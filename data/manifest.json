@@ -68,6 +68,8 @@
   "hatches": "data/finishes/exterior/hatches.json",
   "electricalUnits": "data/electrical/units.json",
   "electricalCircuits": "data/electrical/circuits.json",
+  "hvac": "data/hvac/hvac.json",
+  "hvacDisplay": "data/hvac/display.json",
   "electricalPoints": "data/electrical/points.json",
   "electricalShutters": "data/electrical/shutters.json",
   "cladding": "data/finishes/cladding/surfaces.json",

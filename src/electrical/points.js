@@ -35,7 +35,7 @@ export function buildElectricalPoints(ctx, add) {
       const m = new THREE.Mesh(disc, mat('c' + p.type, color, D.lightGlow)); m.position.copy(pos); g.add(m);
     } else if (p.mount === 'plenum') {
       pos = L([p.ITM[0], p.ITM[1], p.H]);
-      const m = new THREE.Mesh(new THREE.BoxGeometry(...D.plenumBox_m), mat('pl', color)); m.position.copy(pos);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(...(data.hvac?.units.some(u => u.point === p.id) ? D.acBox_m : D.plenumBox_m)), mat('pl', color)); m.position.copy(pos);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(P.frame.v[0], 0, -P.frame.v[1]).normalize()); g.add(m);
     } else if (p.mount === 'floorBox') {
       pos = L([p.ITM[0], p.ITM[1], p.H + 0.005]);

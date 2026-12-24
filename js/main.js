@@ -27,6 +27,7 @@ import { buildOwnerElements } from './geometry/ownerElements.js';
 import { buildAttention } from './geometry/attention.js';
 import { buildPlumbing } from '../src/plumbing/index.js';
 import { buildElectrical } from '../src/electrical/index.js';
+import { buildHvac } from '../src/hvac/index.js';
 import { buildFinishes } from '../src/finishes/index.js';
 import { SunController } from './tools/sun.js';
 import { MeasureTool } from './tools/measure.js';
@@ -81,6 +82,7 @@ async function main() {
   buildOwnerElements(ctx);   // OC-12 / OC-13 – elements from the architectural plans, red, for Avihai's check
   const plumbing = tm('plumbing', () => buildPlumbing(ctx));   // plumbing layer (separate module, src/plumbing)
   const electrical = tm('electrical', () => buildElectrical(ctx));
+  const hvac = tm('hvac', () => buildHvac(ctx));   // air conditioning: units, ducts, pipes, drains, condensers (src/hvac)
   const finishes = tm('finishes', () => buildFinishes(ctx));   // plaster / waterproofing / tiling prep / room names (src/finishes) – layers off on open, built when first shown   // electrical layer (separate module, src/electrical) – stage ח1: main supply
 
   const pc = centroid(data.plot.ring);
@@ -127,7 +129,7 @@ async function main() {
   app.sun.center.copy(plotCenter);
   app.environment = environment;
   environment.attach(app);
-  app.modules = { plumbing, electrical, finishes, windows }; plumbing?.attach(app); finishes?.attach(app); electrical?.boards?.attach(app);
+  app.modules = { plumbing, electrical, finishes, windows, hvac }; plumbing?.attach(app); finishes?.attach(app); electrical?.boards?.attach(app);
   app.tools.shutter = new ShutterView(app);
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();

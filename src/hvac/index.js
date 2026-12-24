@@ -1,0 +1,63 @@
+import * as THREE from 'three';
+import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// Air conditioning – a proposal (Avihai 24.12.2026): a concealed unit in every room, a strong one for the central space, ducts, jets, diffusers,
+// return grilles that open for service, hangers, refrigerant lines, drains, condensers on the roof.
+// Data: data/hvac/hvac.json (tools/hvac/propose_hvac.py), display constants: data/hvac/display.json. No dimensions here.
+export function buildHvac(ctx) {
+  const { data, coords, registry, scene } = ctx, V = data.hvac, D = data.hvacDisplay; if (!V || !D) return null;
+  const L = (p) => coords.toLocal(p[0], p[1], p[2]), UP = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), one = new THREE.Vector3(1, 1, 1);
+  const ax = new THREE.Vector3(V.frame.v[0], 0, -V.frame.v[1]).normalize(), qv = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), ax);
+  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 16; const cx = cv.getContext('2d'), gr = cx.createLinearGradient(0, 0, 0, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(0.5, '#fff'); gr.addColorStop(0.8, '#777'); gr.addColorStop(1, '#fff'); cx.fillStyle = gr; cx.fillRect(0, 0, 4, 16);
+  const ribs = new THREE.CanvasTexture(cv); ribs.wrapS = ribs.wrapT = THREE.RepeatWrapping; ribs.colorSpace = THREE.SRGBColorSpace;
+  const mats = {}, mat = (m) => mats[m] ||= (() => { const { ribs: r, opacity, ...c } = D.materials[m]; return new THREE.MeshStandardMaterial({ ...c, map: r ? ribs : null, emissive: new THREE.Color(D.tint), emissiveIntensity: D.glow, side: r ? THREE.DoubleSide : THREE.FrontSide, ...(opacity ? { transparent: true, opacity, depthWrite: false } : {}) }); })();
+  const put = (geo, pos, q) => geo.applyMatrix4(new THREE.Matrix4().compose(pos, q, one));
+  const make = {
+    box: (s) => [put(new THREE.BoxGeometry(...s.s), L(s.c), qv)],
+    tube(s) {
+      const o = [], r = s.d / 2, P = s.pts.map(L);
+      for (let i = 0; i + 1 < P.length; i++) {
+        const d = P[i + 1].clone().sub(P[i]), n = d.length(); if (n < 1e-4) continue;
+        const g = new THREE.CylinderGeometry(r, r, n, D.segments), uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setY(j, uv.getY(j) * n / D.ribPitch_m);
+        o.push(put(g, P[i].clone().addScaledVector(d, 0.5), new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()))); if (i) o.push(new THREE.SphereGeometry(r, D.segments, 8).translate(...P[i].toArray()));
+      } return o;
+    },
+    // a round jet: a bell that narrows to its throat
+    nozzle(s) { const d = new THREE.Vector3(s.dir[0], 0, -s.dir[1]).normalize(), R = s.D / 2, r = s.d / 2, n = s.D * D.jetLength, g = new THREE.LatheGeometry([[R * 1.25, 0], [R * 1.25, n * 0.08], [R, n * 0.12], [r, n * 0.8], [r, n], [r * 0.9, n], [r * 0.9, n * 0.1]].map(p => new THREE.Vector2(...p)), D.segments * 2); return [put(g, L(s.c), new THREE.Quaternion().setFromUnitVectors(UP, d))]; },
+    fan(s) {
+      const d = new THREE.Vector3(s.dir[0], 0, -s.dir[1]).normalize(), q = new THREE.Quaternion().setFromUnitVectors(Z, d), r = s.d / 2, o = [1, 0.75, 0.5, 0.25].map(k => new THREE.TorusGeometry(r * k, r * 0.02, 6, 36));
+      for (let i = 0; i < D.fanBlades; i++) o.push(new THREE.BoxGeometry(r * 2, r * 0.05, r * 0.03).rotateZ(i * Math.PI / D.fanBlades)); return o.map(g => put(g, L(s.c), q));
+    },
+  };
+  const items = [], nameOf = Object.fromEntries(V.units.map(u => [u.id, u]));
+  for (const it of V.items) {
+    const g = new THREE.Group(), by = new Map(); for (const s of it.shapes) by.set(s.m, [...(by.get(s.m) || []), ...make[s.t](s).map(x => x.index ? x.toNonIndexed() : x)]);
+    for (const [m, geos] of by) { const me = new THREE.Mesh(mergeGeometries(geos), mat(m)); me.castShadow = me.receiveShadow = true; me.userData.keep = true; g.add(me); }
+    if (nameOf[it.id]) { const d = document.createElement('div'); d.className = 'lbl el'; d.textContent = `${it.id} ${nameOf[it.id].name}`; const o = new CSS2DObject(d), c = L(it.shapes[0].c); o.position.set(c.x, c.y - D.labelOffset_m, c.z); o.userData.annotation = true; g.add(o); }
+    scene.add(g);
+    items.push(registry.add(g, { floor: it.floor, system: 'hvac', stage: 'finishes', layer: it.layer, step: 'electricalRough' }, { id: it.id, name: it.name, kind: 'hvac', status: 'provisional', source: V.source,
+      rows: [['מעמד', D.statusLabel], ...it.rows, ...(it.warn ? [['⚠ לאישור', it.warn]] : [])], note: 'לא מופיע בתוכניות. הצעה בלבד' }));
+  }
+  return { items, data: V };
+}
+
+// "מיזוג": which place is best for the big unit, why, and a way to every unit
+export function hvacPanel(app, h) {
+  const V = app.data.hvac; if (!V) return h('p', {}, 'אין נתוני מיזוג');
+  const look = (id) => { const i = app.registry.items.find(x => x.meta.id === id); if (i) app.tools.search.show(i); }, P = V.load, end = (q) => q.lowest_m <= 0.3 ? 'מגיע לרצפה' : `יורד עד ${q.lowest_m} מ'`;
+  // a unit is seen from inside its room, looking up – there is no gypsum yet
+  const K = app.data.hvacDisplay.view, room = (u) => { const f = app.store.get().floors, l = app.store.get().layers, on = Object.fromEntries(Object.keys(l).filter(k => k.startsWith('hvac')).map(k => [k, true]));
+    app.store.set({ layers: { ...l, ...on }, floors: { ...f, [u.floor]: { ...f[u.floor], visible: true } } }); app.ui.flyCentred(app.coords.toLocal(...u.at), new THREE.Vector3(u.blow[0], -(u.eq === 'big' ? K.bigDown : K.down), -u.blow[1]).normalize(), u.eq === 'big' ? K.bigDist_m : K.dist_m); app.viewer.invalidate(); };
+  const btn = (t, id) => h('button', { class: 'small', 'data-hvac': id, onclick: () => look(id) }, t);
+  return h('div', { class: 'hvac' },
+    h('p', { class: 'muted' }, 'הצעה, לאישור יועץ מיזוג. לא מופיע בתוכניות.'),
+    h('h4', {}, 'החלל המרכזי'), h('p', {}, `${Math.round(P.area_m2 + P.gallery_m2)} מ"ר כולל הגלריה, ${P.volume_m3} מ"ק. ${P.why}.`),
+    h('h4', {}, 'איפה לשים אותו'),
+    ...V.options.map(o => h('div', { class: 'ctl-row' + (o.recommended ? ' lit day' : '') }, h('div', { class: 'hv-o' }, h('b', {}, (o.recommended ? '✓ מומלץ: ' : '') + o.name), h('small', {}, `קירור: ${end(o.cool)}. חימום: ${end(o.heat)}.`), h('small', { class: 'muted' }, `בעד: ${o.pros}. נגד: ${o.cons}.`)))),
+    h('small', { class: 'muted' }, V.jetNote),
+    h('h4', {}, 'היחידות'),
+    ...V.units.map(u => h('div', { class: 'ctl-row' }, h('div', { class: 'hv-o' }, h('b', {}, `${u.id} ${u.name}`), h('small', { class: 'muted' }, `${V.equipment[u.eq].name}. צנרת ${u.pipe_m.toFixed(0)} מ'`)), h('span', { class: 'ctl-btn' }, h('button', { class: 'small', 'data-hvac': u.id, onclick: () => room(u) }, 'יחידה'), btn('מדחס', 'C-' + u.id)))),
+    h('h4', {}, 'פיר וניקוזים'), h('div', { class: 'btns' }, btn('הפיר לגג', 'SH-AC'), ...V.items.filter(i => i.layer === 'hvacDrains').map(i => btn(i.name, i.id))),
+    h('small', { class: 'muted' }, V.notIncluded + '.'));
+}

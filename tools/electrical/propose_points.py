@@ -297,7 +297,7 @@ def run_zone(z):
         if a.get('mount') == 'plenum':
             zz = dict(z, id=z['id'])
             v, u = a['at']; p = add_point(z, typ, a['role'], a['label'], v, u, 0, 'plenum')
-            c = ceiling_at(z['floor'], v, u); p['H'] = r3(H0 + (DROP_REL + c[0]) / 2); p['ceilingRel'] = r3(DROP_REL); p['inDrop'] = True
+            c = ceiling_at(z['floor'], v, u); p['H'] = r3(H0 + (DROP_REL + c[0]) / 2); p['ceilingRel'] = r3(DROP_REL); p['inDrop'] = True; p['dropAt'] = r3(DROP_REL)
             p['plenum'] = f'בין ההנמכה ‎+{DROP_REL:.2f} לתחתית התקרה ‎+{c[0]:.2f} – {round((c[0] - DROP_REL) * 100)} ס"מ'
             placed[typ] += 1; continue
         if a.get('atFurniture'):
@@ -386,6 +386,10 @@ def run_zone(z):
                 wall_pt('כ', 'bathHeater', 'תנור חימום לאמבטיה (הרחק מהמקלחת)', m[0], m[1], sg[2], 'bathHeater')
 
     # AC: longest free segment, exterior wall preferred, not the bed-head wall
+    if z.get('acAt') and cnt.get('כ', 0) - placed['כ'] > 0:   # a concealed unit in the ceiling (tools/hvac): fed from above, beside the unit
+        A = z['acAt']; v, u = A['at']; p = add_point(z, 'כ', 'ac', z['ac'] + ' (הזנה, צנרת וניקוז: שכבת מיזוג)', v, u, 0, 'plenum'); c = ceiling_at(z['floor'], v, u)
+        p['H'] = r3(H0 + A['hRel']); p['inDrop'] = z['floor'] == 'ground' and not z.get('mamad'); p['ceilingRel'] = r3(DROP_REL if p['inDrop'] else c[0]); p['dropAt'] = A['drop']
+        p['plenum'] = f'בין ההנמכה ‎+{A["drop"]:.2f} לתחתית התקרה ‎+{c[0]:.2f} – {round((c[0] - A["drop"]) * 100)} ס"מ'; placed['כ'] += 1
     if z.get('ac') and cnt.get('כ', 0) - placed['כ'] > 0:
         fs = free_segments(edges, z['floor'], taken)
         bw = z.get('_bedWall')
@@ -618,7 +622,7 @@ for z in INP['zones']:
 for p in points:
     if p['mount'] == 'plenum':
         c = ceiling_at(p['floor'], *p['loc'])
-        chk(p['id'] + '/plenum', (c[0] - DROP_REL) >= 0.30, f"{p['id']}: חלל ההנמכה {round((c[0] - DROP_REL) * 100)} ס\"מ (מיני מרכזי דורש כ-30)")
+        chk(p['id'] + '/plenum', (c[0] - p['dropAt']) >= 0.30, f"{p['id']}: חלל ההנמכה {round((c[0] - p['dropAt']) * 100)} ס\"מ (מיני מרכזי דורש כ-30)")
 
 # one line to the room, split at a double switch into two circuits of the ceiling: weak / full (E33). Not outdoors, on the stairs or on the roof
 _double = {z['id'] for z in INP['zones'] if not z.get('outdoor') and z['id'] not in ('G-STAIR', 'R-ROOF')}

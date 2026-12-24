@@ -60,6 +60,7 @@
   "ceilingR_m": 0.06,
   "ceilingH_m": 0.025,
   "floorBox_m": 0.12,
+  "acBox_m": [0.16, 0.12, 0.08],
   "plenumBox_m": [
    1.0,
    0.25,

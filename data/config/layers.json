@@ -827,25 +827,23 @@
     {
      "id": "droppedCeiling",
      "label": "הנמכת תקרה – גבס (זמני, ‎+3.10 בקרקע)",
-     "visible": true,
+     "visible": false,
      "buildStep": "finishes"
     }
    ]
   },
   {
    "id": "hvac",
-   "label": "מיזוג",
+   "label": "מיזוג (הצעה)",
    "system": "hvac",
-   "implemented": false,
+   "implemented": true,
    "layers": [
-    {
-     "id": "hvacUnits",
-     "label": "יחידות"
-    },
-    {
-     "id": "hvacDucts",
-     "label": "תעלות"
-    }
+    { "id": "hvacUnits", "label": "יחידות פנימיות ותלייה" },
+    { "id": "hvacDucts", "label": "תעלות" },
+    { "id": "hvacGrilles", "label": "ג'טים, מפזרים ופתחי תחזוקה" },
+    { "id": "hvacPipes", "label": "צנרת גז, כבל ופיר" },
+    { "id": "hvacDrains", "label": "ניקוזים" },
+    { "id": "hvacRoof", "label": "מדחסים על הגג" }
    ]
   },
   {

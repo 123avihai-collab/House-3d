@@ -76,7 +76,7 @@
   { "id": "W6", "panel": "MDB", "cls": "socket", "group": "RCD-4", "kW": 0.5, "name": "שקעים: רחצה 1 ו-2, קומה א'", "take": [["F-BATH1", "ש"], ["F-BATH2", "ש"]] },
   { "id": "W7", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.0, "name": "תנור חימום: רחצה 1, קומה א'", "take": [["F-BATH1", "כ"]] },
   { "id": "W8", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.0, "name": "תנור חימום: רחצה 2, קומה א'", "take": [["F-BATH2", "כ"]] },
-  { "id": "A1", "panel": "MDB", "cls": "power3", "group": "RCD-5", "kW": 5.0, "name": "מזגן מיני מרכזי, סלון", "climb": "riser", "take": [["G-LIV", "ת"]] },
+  { "id": "A1", "panel": "MDB", "cls": "power3", "group": "RCD-5", "kW": 5.0, "name": "מזגן נסתר, החלל המרכזי", "climb": "riser", "take": [["G-LIV", "ת"]] },
   { "id": "A2", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: חדר שינה", "take": [["G-BED", "כ"]] },
   { "id": "A3", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: ממ\"ד", "take": [["G-MAMAD", "כ"]] },
   { "id": "A4", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: הורים", "take": [["G-MASTER", "כ"]] },

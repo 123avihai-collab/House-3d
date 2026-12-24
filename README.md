@@ -128,6 +128,7 @@ assets/                    טקסטורות PBR ו-HDRI (Poly Haven, CC0 – ass
 vendor/                    three.js 0.186.1, delaunator 5.1.0 (ללא שלב build)
 tools/                     צינור חילוץ מקבצי המקור + אימות
 tests/smoke.mjs            בדיקת דפדפן headless
+tests/support.mjs          שום נקודת חשמל או קו לא באוויר: מרחק מהמשטח הקרוב
 tests/editor.mjs           בדיקת דפדפן של עורך הצנרת (קומות, בחירה, שכבות, הצמדה)
 tests/editor-checks.mjs    בדיקות העורך מול שלד אמיתי (עמוד, קורה, קיר, שיפוע, חיבורים, בזמן גרירה)
 tests/editor-edit.mjs      בדיקת עריכה: יישור, גרירת מקטע ופינה, ביטול/חזרה, נקודות, מאפיינים, שיפוע, צינור חדש, שמירה

@@ -1,5 +1,6 @@
 import { cabinet } from './cabinet.js';
 import { fmtMin } from '../tools/sun.js';
+import { offNow, raiseAll } from './powerBar.js';
 
 // "שליטה": everything that works in the house, in one place. Logic: js/tools/control.js. The breakers: the same cabinet as in js/ui/cabinet.js, here the lever cuts the power.
 const FL = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['roof', 'גג'], ['site', 'חוץ']], mem = { tab: 'power' };
@@ -13,6 +14,7 @@ export function controlPanel(app, h) {
   if (ui.panelView.remote && mem.tab === 'power') mem.tab = 'lights';   // on the remote the board has a place of its own
   root.append(h('div', { class: 'seg ctl-tabs' }, [['power', 'לוח חשמל'], ['lights', 'תאורה'], ['shutters', 'תריסים'], ['doors', 'חלונות']].filter(([id]) => id !== 'power' || !ui.panelView.remote).map(([id, t]) => h('button', { class: mem.tab === id ? 'on' : '', 'data-ctl': id, onclick: () => pick(id) }, t))));
 
+  const Q = offNow(null, C.live); if (!Q.none) root.append(h('div', { class: 'ctl-off' + (Q.cut ? ' cut' : '') }, h('span', {}, Q.text), b('הרם הכול', () => raiseAll(C.live), { cls: 'primary', act: 'raise' })));
   if (mem.tab === 'shutters') {
     root.append(h('div', { class: 'btns' }, b('סגור הכול', () => C.all(0), { cls: 'primary', act: 'closeAll' }), b('פתח הכול', () => C.all(1), { cls: '', act: 'openAll' }), b('עצור', () => C.shutters.forEach(o => C.halt(o)), { cls: '', act: 'stopAll' })));
     root.append(...floors(f => C.rooms.filter(r => r.z.floor === f).flatMap(r => r.shutters.map(s => {
@@ -27,9 +29,10 @@ export function controlPanel(app, h) {
     root.append(h('small', { class: 'muted' }, 'לחיצה על השם פותחת עוד מצבים. גם במודל: לחיצה על המתג שבקיר או על התריס. סדר הלחיצות: קרני אור, פתוח, סגור. לחיצה בזמן תנועה עוצרת.'));
   }
   if (mem.tab === 'lights') {
+    root.append(h('div', { class: 'btns' }, b('תאורת חוץ: הדלק', () => C.outside(true), { cls: 'primary', act: 'outOn' }), b('תאורת חוץ: כבה', () => C.outside(false), { cls: '', act: 'outOff' })));
     root.append(h('div', { class: 'btns' }, b('הכול חלש', () => C.lights('w'), { cls: '', act: 'allWeak' }), b('הכול אור יום', () => C.lights('d'), { cls: 'primary', act: 'allOn' }), b('כבה הכול', () => C.lights(''), { cls: '', act: 'allOff' })));
     root.append(...floors(f => C.rooms.filter(r => r.z.floor === f && r.lamps.length).map(r => { const pw = C.hasPower(r), on = (k) => pw && C.isLit(r, k), go = (k) => () => C.flip(r, k);
-      return h('div', { class: 'ctl-row' + (on('d') ? ' lit day' : on('w') ? ' lit' : ''), 'data-room': r.z.id }, h('span', { class: 'ctl-bulb' }), h('button', { class: 'ctl-name', title: 'להראות בבית', onclick: () => C.lookRoom(r) }, h('b', {}, r.name), h('small', { class: 'muted' }, pw ? `מאז ${r.lines.join(', ')}` : `אין חשמל, מאז ${r.lines.join(', ')} מורד`)),
+      return h('div', { class: 'ctl-row' + (on('d') ? ' lit day' : on('w') ? ' lit' : ''), 'data-room': r.z.id }, h('span', { class: 'ctl-bulb' }), h('button', { class: 'ctl-name', title: 'להראות בבית', onclick: () => C.lookRoom(r) }, h('b', {}, r.name), h('small', { class: 'muted' }, pw ? (r.lamps.length === 1 ? 'גוף אחד' : `${r.lamps.length} גופים`) : C.dead(r.lines))),
         h('span', { class: 'ctl-btn lamps' }, r.double ? b('חלשה', go('w'), { cls: on('w') ? 'on' : '', act: 'weak' }) : '', b(r.double ? 'אור יום' : 'תאורה', go('d'), { cls: on('d') ? 'on' : '', act: 'day' }))); })));
     root.append(h('small', { class: 'muted' }, 'גם במודל: לחיצה על המפסק שבקיר מדליקה את החדר שלו. מאז אחד מזין את החדר, והמפסק הכפול מפצל לחלשה ולאור יום.'));
   }

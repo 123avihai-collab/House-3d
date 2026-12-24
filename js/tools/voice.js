@@ -1,3 +1,4 @@
+import { raiseAll } from '../ui/powerBar.js';
 import { parse, split } from './voiceParse.js';
 import { electricView, floorOf } from '../ui/electricBoard.js';
 import { roomInside, showLayers } from '../ui/cabinet.js';
@@ -39,15 +40,17 @@ export class Voice {
   do_mine() { const P = this.app.prefs, v = P?.list()[0]; if (!v) return 'עוד לא שמרת תצוגה. לוחצים על "מוצג" בצד, ואז "שמור"'; P.use(v.id); return v.name; }
   do_subject(c) { this.app.ui.subject(c.id, c.on); return `${this.app.data.layers.subjects.find(x => x.id === c.id)?.label || this.app.data.layers.subjects.flatMap(x => x.rows).find(r => r.layers.includes(c.id)).label}: ${c.on ? 'מוצג' : 'מוסתר'}`; }
   do_home() { this.C.done(); return 'כל הבית'; }
+  do_grid(c) { const v = this.app.modules.electrical.boards.live; if (c.on) v.act({ conn: true }); else v.act({ conn: false }); return c.on ? 'הבית מחובר לרשת' : 'הבית מנותק מהרשת, אין חשמל'; }
+  do_raise(c) { const v = this.app.modules.electrical.boards.live; if (c.on) raiseAll(v); else v.act({ off: ['Q0'] }); return c.on ? 'כל המאזים למעלה' : 'המפסק הראשי הורד, אין חשמל בבית'; }
   do_board() { const p = this.app.ui.panelView; if (p.remote) p.link.go('board'); else p.open('MDB'); return 'לוח החשמל'; }
   do_shutters(c, { rooms, names }) {
     const S = rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)); if (!S.length) return `אין תריס: ${names}`;
-    const ok = S.filter(s => this.C.power(s.line)); if (!ok.length) return `אין חשמל: מאז ${S[0].line} מורד`;
+    const ok = S.filter(s => this.C.power(s.line)); if (!ok.length) return this.C.dead([S[0].line]);
     ok.forEach(s => c.to === 0 || c.to === 1 ? this.C.run(s, c.to) : this.C.stop(s, c.to)); return `תריסים ${{ 0: 'נסגרים', 1: 'נפתחים', v: 'לקרני אור' }[c.to] || 'לחצי או רבע'}: ${names}`;
   }
   do_lights(c, { all, rooms, names }) {
     const { C } = this, R = rooms.filter(r => r.lamps.length); if (!R.length) return `אין תאורה: ${names}`; if (all) { C.lights(c.mode); return c.mode ? 'כל האורות דלוקים' : 'כל האורות כבויים'; }
-    const ok = c.mode ? R.filter(r => C.hasPower(r)) : R; if (!ok.length) return `אין חשמל: מאז ${R[0].lines.join(', ')} מורד`;
+    const ok = c.mode ? R.filter(r => C.hasPower(r)) : R; if (!ok.length) return C.dead(R[0].lines);
     const L = { ...C.lit() }; for (const r of ok) if (c.mode) L[r.z.id] = r.double ? c.mode : 'd'; else delete L[r.z.id]; C.setLit(L); return `אור ${c.mode ? 'דלוק' : 'כבוי'}: ${names}`;
   }
   do_windows(c, { all, rooms, has, z, names }) {
@@ -64,7 +67,7 @@ export class Voice {
     if (I.length > 1) return this.mark(I, this.near(false, has, z), names);
     // where he stands when he is in that room, else the whole line from above
     if (has.has(roomInside(this.app)?.id)) this.app.store.set({ elCircuit: I[0], elKeep: null, elShow: null, ...showLayers(this.app) }, { label: 'elShow' }); else { const l = D.find(q => q.id === I[0]); this.view(floorOf(l), I[0]); }
-    return `קו ${I[0]}: ${this.X.dev[I[0]]?.name || D.find(q => q.id === I[0]).name}`;
+    return this.X.dev[I[0]]?.name || D.find(q => q.id === I[0]).name;
   }
   // a room he is not in: go and look at it, so what is marked is seen and not hidden behind walls
   near(all, has, z) { const r = roomInside(this.app)?.id; if (all || !z[0] || has.has(r)) return 'here'; const R = this.C.rooms.find(q => q.z.id === z[0].id); if (!R) return z[0].floor; this.C.lookRoom(R); return z[0].floor; }
@@ -72,7 +75,7 @@ export class Voice {
   do_kind(c, { all, has, z, names }) { return this.mark(this.lines(c, has, all), this.near(all, has, z), `${this.X.KINDS.find(k => k.id === c.kind).label}, ${names}`); }
   do_breaker(c, { has, names }) {
     const A = this.C.live, I = this.lines(c, has); if (!I.length) return `לא מצאתי מאז כזה: ${names}`; const F = I.filter(i => !!A.isOff(i) === c.up); F.forEach(i => A.toggle(i));
-    return F.length ? `${c.up ? 'הורם' : 'הורד'}: מאז ${F.join(', ')}` : `המאז כבר ${c.up ? 'למעלה' : 'למטה'}: ${I.join(', ')}`;
+    return F.length ? `${c.up ? 'הורם' : 'הורד'}: ${F.map(i => this.C.nameOf(i)).join(', ')}` : `המאז כבר ${c.up ? 'למעלה' : 'למטה'}: ${I.map(i => this.C.nameOf(i)).join(', ')}`;
   }
   do_go(c, { z, names }) {
     if (c.ids.length) { const r = this.C.rooms.find(q => q.z.id === c.ids[0]); if (r) this.C.lookRoom(r); return names; }

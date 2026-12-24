@@ -42,6 +42,7 @@ export function buildCircuits(ctx, add) {
   const PN = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p.normalITM])), castM = new THREE.MeshStandardMaterial({ color: D.castColor, roughness: 0.95 });
   const marksOf = {}; for (const m of C.marks) (marksOf[`${m.circuit}|${m.floor}`] ||= []).push(m);
   const dev = Object.fromEntries(C.boards.flatMap(b => [...(b.groups || []).flatMap(g => g.circuits), ...(b.circuits || [])]).map(d => [d.id, d]));
+  const leads = []; registry.onChange((s) => { for (const m of leads) m.visible = !!s.layers.droppedCeiling; });   // from the concrete down to the lamp: only when the gypsum it hangs in is there
   for (const l of C.lines) {
     const parts = new Map(); for (const s of l.segs) { const st = stepOf(s), key = `${s.floor}|${st}`; if (!parts.has(key)) parts.set(key, { floor: s.floor, step: st, segs: [] }); parts.get(key).segs.push(s); }
     const d = dev[l.id], kinds = [...new Set(l.segs.map(s => s.kind))], types = [...new Set(l.segs.map(s => s.type))];
@@ -49,8 +50,9 @@ export function buildCircuits(ctx, add) {
       ['איפה עובר', kinds.map(x => `${WAY[x]} (${l.by[x].toFixed(1)} מ')`).join(' ← ')], ...(l.farthest ? [['הנקודה הרחוקה', `${l.farthest}, ${l.farthest_m.toFixed(1)} מ' מהלוח${l.voltDrop_pct != null ? `, מפל מתח ${l.voltDrop_pct.toFixed(1)}%` : ''}`]] : []),
       ...(l.points.length ? [['נקודות', l.points.join(', ')]] : []), ...(l.ask ? [['לבירור', l.ask]] : [])];
     for (const P of parts.values()) {
-      const g = new THREE.Group(), by = new Map(); for (const s of P.segs) { const ring = C.conduitTypes[s.type].corrugated ? 1 : 0; by.set(ring, [...(by.get(ring) || []), ...pipe(s.pts, l.conduit_mm / 2000)]); }
+      const g = new THREE.Group(), by = new Map(); for (const s of P.segs) { if (s.lead) continue; const ring = C.conduitTypes[s.type].corrugated ? 1 : 0; by.set(ring, [...(by.get(ring) || []), ...pipe(s.pts, l.conduit_mm / 2000)]); }
       for (const [ring, geos] of by) if (geos.length) g.add(new THREE.Mesh(mergeGeometries(geos), matOf(l.cls, ring)));
+      const down = P.segs.filter(s => s.lead).flatMap(s => pipe(s.pts, l.conduit_mm / 2000)); if (down.length) { const m = new THREE.Mesh(mergeGeometries(down), matOf(l.cls, 1)); m.userData.keep = true; g.add(m); leads.push(m); }
       if (!g.children.length) continue;
       add(g, { floor: P.floor, system: 'electrical', stage: 'walls', layer: 'elLines', step: P.step }, { name: `קו ${l.id}: ${l.name}`, kind: 'elLine', id: `EL-${l.id}-${P.floor}-${P.step}`, line: l.id, concealed: P.step !== 'electricalRough', status: 'provisional', rows, source: src, note });
     }
@@ -149,7 +151,7 @@ export function buildCircuits(ctx, add) {
     }
     const best = {}; for (const s of l?.segs || []) if (SHORT[s.kind] && through) for (let i = 0; i + 1 < s.pts.length; i++) { const a = L(s.pts[i]), b = L(s.pts[i + 1]), n = a.distanceTo(b); if (n > (best[s.kind]?.n || W.signMin_m)) best[s.kind] = { n, at: a.lerp(b, 0.5) }; }
     for (const [k, b] of Object.entries(best)) say(b.at, SHORT[k], 'elway');
-    const sp = ctx.elSpots?.[id]; if (sp && (through || !here)) { over(new THREE.SphereGeometry(W.spot_m, 16, 12).translate(sp.x, sp.y, sp.z), { color: W.spotColor, opacity: 0.95, order: 13 }); say(sp, `מאז ${id}, ${boardOf[id]?.short || ''}`, 'elspot'); }
+    const sp = ctx.elSpots?.[id]; if (sp && (through || !here)) { over(new THREE.SphereGeometry(W.spot_m, 16, 12).translate(sp.x, sp.y, sp.z), { color: W.spotColor, opacity: 0.95, order: 13 }); say(sp, dev[id]?.name || l?.name || id, 'elspot'); }
   };
   const draw = (key, ways, points, one = null) => {
     if (key === overId) return; overId = key; mark(one); if (over) { over.removeFromParent(); over.geometry.dispose(); over = null; }
@@ -160,7 +162,7 @@ export function buildCircuits(ctx, add) {
   };
   const pointsOf = (id) => (C.lines.find(l => l.id === id)?.points || []).map(i => PTS[i]).filter(Boolean);
   const part = (id, r, c, s) => (here ? inRoom(id) : FEED[id] || !s ? wayOf(id) : (C.lines.find(l => l.id === id)?.segs || []).filter(q => s.floors[q.floor]?.visible !== false).map(q => q.pts)).map(p => [p, r, c]), herePts = (ps) => here ? ps.filter(p => here.some(z => z.id === p.zone)) : ps;
-  const focus = (id, dead, k, s) => draw(id + dead + k, [...upOf(id).flatMap(i => part(i, V.feedR_m, dead ? V.dead : V.feedColor, s)), ...part(id, D.focusR_m, dead ? V.dead : colorOf(id), s)], herePts(pointsOf(id)).map(p => [p, dead ? V.dead : colorOf(id)]), id);
+  const focus = (id, dead, k, s) => draw(id + dead + k, [...upOf(id).flatMap(i => part(i, V.feedR_m, V.feedColor, s)), ...part(id, D.focusR_m, colorOf(id), s)], herePts(pointsOf(id)).map(p => [p, colorOf(id)]), id);
 
   // by kind (Avihai 24.12.2026: "אם אני מסמן תאורה, אתה מציג לי רק תאורה"): the lamps, the switches and the cables from the board, and nothing else. state.elShow = ids of lines and feeders, state.elShowFl = floor
   const FEEDS = ['QH', 'QU1', 'QU2', 'Y4', 'Y6', 'P-3'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
@@ -172,8 +174,8 @@ export function buildCircuits(ctx, add) {
     const id = s.elCircuit, fl = s.elShowFl || 'all', lines = s.layers.elLines !== false; if (!lines || (!id && !s.elShow)) { here = null; return draw(null, [], []); }
     const Q = seen(s) ? null : roomNow(); through = seen(s); here = Q && (id || fl === 'here' || fl === Q[0].floor) ? Q : null;
     const vis = Object.entries(s.floors).filter(([, f]) => f.visible !== false).map(([k]) => k), k = `|${through}|${here?.map(z => z.id)}|${vis}|${s.stageIndex}|${here ? ['floorTile', 'plaster', 'droppedCeiling'].map(l => s.layers[l]) : ''}`;
-    if (id) return focus(id, !!s.elLive?.on && !!ctx.elNow && !ctx.elNow().live.has(id), k, s); const show = s.elShow.filter(x => onFloor(x, fl));
-    draw(show.join() + fl + k, show.flatMap(i => part(i, FEED[i] ? V.feedR_m : W.lineR_m, FEEDS.includes(i) ? V.feedColor : colorOf(i), s)), show.flatMap(i => herePts(pointsOf(i)).filter(p => vis.includes(p.floor) && (fl === 'all' || fl === 'here' || p.floor === fl)).map(p => [p, colorOf(i)])));
+    if (id) return focus(id, !!s.elLive?.on && !!ctx.elNow && !ctx.elNow().live.has(id), k, s); const show = s.elShow.filter(x => onFloor(x, fl) && (!here || s.elPass || herePts(pointsOf(x)).length));   // in a room: what serves this room. What only passes under its floor – elPass
+    draw(show.join() + fl + k + !!s.elPass, show.flatMap(i => part(i, FEED[i] ? V.feedR_m : W.lineR_m, FEEDS.includes(i) ? V.feedColor : colorOf(i), s)), show.flatMap(i => herePts(pointsOf(i)).filter(p => vis.includes(p.floor) && (fl === 'all' || fl === 'here' || p.floor === fl)).map(p => [p, colorOf(i)])));
   };
   registry.onChange((s) => {
     document.body.classList.toggle('el-only', !!((s.elCircuit && !s.elKeep) || s.elShow));
@@ -184,5 +186,6 @@ export function buildCircuits(ctx, add) {
   });
   // walking from room to room changes what is marked
   const attach = (a) => { app = a; let t = 0, was = ''; a.viewer.updaters.push((dt) => { const s = a.store.get(); if ((t += dt) < W.every_s || (!s.elShow && !s.elCircuit)) return false; t = 0; const r = roomInside(a)?.id || ''; if (r === was) return false; was = r; paint(s); a.viewer.invalidate(); return false; }); paint(a.store.get()); };
-  return { attach, C, dev, KINDS, onFloor, pointsOf, wayOf, upOf, boardOf, box: (ids) => { const b = new THREE.Box3(); for (const id of ids) for (const q of wayOf(id)) for (const p of q) b.expandByPoint(L(p)); return b; } };
+  const passing = (ids) => here ? ids.filter(x => !herePts(pointsOf(x)).length && inRoom(x).length).length : 0;   // lines that only pass under the floor of this room
+  return { attach, passing, C, dev, KINDS, onFloor, pointsOf, wayOf, upOf, boardOf, box: (ids) => { const b = new THREE.Box3(); for (const id of ids) for (const q of wayOf(id)) for (const p of q) b.expandByPoint(L(p)); return b; } };
 }

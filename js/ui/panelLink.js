@@ -156,7 +156,7 @@ export class PanelLink {
   }
   // the house says what the remote did
   tell(a, b) {
-    const A = new Set([...a.off, ...a.trip]), B = new Set([...b.off, ...b.trip]), down = [...B].filter(x => !A.has(x)), up = [...A].filter(x => !B.has(x)), N = this.pv.N, nm = (l) => l.length === 1 ? `${N.get(l[0]).name} (${l[0]})` : `${l.length} מאזים`;
+    const A = new Set([...a.off, ...a.trip]), B = new Set([...b.off, ...b.trip]), down = [...B].filter(x => !A.has(x)), up = [...A].filter(x => !B.has(x)), N = this.pv.N, nm = (l) => l.length === 1 ? N.get(l[0]).name : `${l.length} מאזים`;
     const t = a.conn !== b.conn ? (b.conn ? 'הבית מחובר לרשת' : 'הבית מנותק מהרשת') : down.length ? `ירד: ${nm(down)}` : up.length ? `עלה: ${nm(up)}` : ''; if (t) this.app.ui.toast('שלט: ' + t);
   }
   // this screen becomes the remote, or stops being one

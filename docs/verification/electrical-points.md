@@ -56,7 +56,7 @@
 | islandSocket | 0.90 | 2 |
 | wetSocket | 1.20 | 8 |
 | outdoorSocket | 0.40 | 8 |
-| switch | 1.10 | 28 |
+| switch | 1.10 | 27 |
 | shutterSwitch | 1.10 | 10 |
 | comm | 0.30 | 9 |
 | tv | 1.20 | 2 |
@@ -68,9 +68,12 @@
 | oven | 0.30 | 1 |
 | dishwasher | 0.30 | 1 |
 | microwave | 1.50 | 1 |
-| boiler | 0.80 | 3 |
+| boiler | 0.80 | 0 |
+| boilerBox | 0.15 | 3 |
+| roofLight | 0.85 | 1 |
+| roofSwitch | 0.75 | 1 |
 | gate | 1.00 | 1 |
-| wallLight | 2.20 | 20 |
+| wallLight | 2.20 | 19 |
 | mirrorLight | 2.00 | 5 |
 | stepLight | 0.40 | 23 |
 | poolLight | -0.60 | 3 |
@@ -87,7 +90,7 @@
 - הנמכת גבס בקומת הקרקע: ‎+3.10 (provisional) – נקודות התקרה וצנרת התקרה בתוך ההנמכה. בממ"ד, בקומה א', ביחידת הדיור ומעל החלל הכפול – צנרת ביציקת התקרה.
 - קרניז LED היקפי: 56.6 מ' – מטבח (בחלל המרכזי) 9.3 מ', מסדרון 14.7 מ', חדר שינה 13.6 מ', יחידת הורים 19.1 מ'
 - צנרת, חציבות ומעגלים: docs/verification/electrical-circuits.md
-- נקודות תקרה לפי סוג תקרה: first – תקרת בטון RS1: 9, ground – הנמכת גבס: 20, ground – תקרת בטון FS1: 1, ground – תקרת בטון RS1: 10, unit – תקרת בטון GS1: 9, unit – תקרת בטון RS1: 1
+- נקודות תקרה לפי סוג תקרה: first – תקרת בטון RS1: 9, ground – הנמכת גבס: 20, ground – תקרת בטון FS1: 1, ground – תקרת בטון RS1: 10, unit – תקרת בטון GS1: 10
 
 ## 4. בדיקות
 

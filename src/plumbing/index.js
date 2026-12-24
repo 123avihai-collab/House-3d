@@ -36,7 +36,7 @@ export function buildPlumbing(ctx) {
 
   // ---- layers group (in memory) + older sewer layers off by default
   const g = data.layers.groups.find(x => x.id === 'plumbing');
-  Object.assign(g, { label: 'אינסטלציה – תוכנית היועץ', implemented: true, system: 'plumbing', layers: LAYERS.map(([id, label]) => ({ id, label })) });
+  Object.assign(g, { label: 'אינסטלציה – תוכנית היועץ', implemented: true, system: 'plumbing', layers: LAYERS.map(([id, label]) => ({ id, label, visible: false })) });   // parked: off until he turns it on, so it does not mix with the electricity (Avihai 24.12.2026)
   for (const grp of data.layers.groups) for (const l of grp.layers) if (OLD_LAYERS.includes(l.id)) { l.visible = false; l.label += ' (תצוגה קודמת)'; }
 
   const H0 = coords.H0;

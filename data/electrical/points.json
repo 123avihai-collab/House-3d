@@ -65,6 +65,10 @@
   "dishwasher": 0.3,
   "microwave": 1.5,
   "boiler": 0.8,
+  "boilerBox": 0.15,
+  "roofLight": 0.85,
+  "roofSwitch": 0.75,
+  "_roof": "מעקה הגג נגמר ב-8.00: הגוף והמפסק עליו, מתחת לראש שלו. קופסת הדוד על בסיס נמוך על הגג",
   "gate": 1.0,
   "wallLight": 2.2,
   "mirrorLight": 2.0,
@@ -82,6 +86,8 @@
   "wallSetback_m": 0.15,
   "cornerSetback_m": 0.25,
   "switchPitch_m": 0.08,
+  "openAbove_m": 0.5,
+  "pairSockets_m": 1.2,
   "_switchPitch": "מרחק בין מרכזי שני מפסקים צמודים. הנחה, אין פרט",
   "openingSetback_m": 0.2,
   "minSpacing_m": 0.4,
@@ -3505,6 +3511,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": null,
+   "slabRel": -0.15,
    "panel": "MDB"
   },
   {
@@ -3652,12 +3659,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179606.717,
-    576241.825
+    179606.656,
+    576241.672
    ],
    "loc": [
     12.947,
-    12.587
+    12.422
    ],
    "mount": "wall",
    "normalITM": [
@@ -3685,12 +3692,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179606.511,
-    576241.313
+    179606.624,
+    576241.593
    ],
    "loc": [
     12.947,
-    12.035
+    12.337
    ],
    "mount": "wall",
    "normalITM": [
@@ -3718,12 +3725,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179606.304,
-    576240.801
+    179606.294,
+    576240.777
    ],
    "loc": [
     12.947,
-    11.483
+    11.457
    ],
    "mount": "wall",
    "normalITM": [
@@ -3751,12 +3758,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179606.098,
-    576240.289
+    179606.263,
+    576240.698
    ],
    "loc": [
     12.947,
-    10.931
+    11.372
    ],
    "mount": "wall",
    "normalITM": [
@@ -3784,12 +3791,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179605.891,
-    576239.778
+    179605.933,
+    576239.881
    ],
    "loc": [
     12.947,
-    10.38
+    10.491
    ],
    "mount": "wall",
    "normalITM": [
@@ -3817,12 +3824,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179605.197,
-    576238.061
+    179605.901,
+    576239.802
    ],
    "loc": [
-    12.946,
-    8.528
+    12.947,
+    10.406
    ],
    "mount": "wall",
    "normalITM": [
@@ -3830,8 +3837,8 @@
     0.374
    ],
    "normalLoc": [
-    -0.9999999972403973,
-    7.429135380627903e-05
+    -0.9999999907806294,
+    -0.00013578932643578838
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 0.3,
@@ -3850,12 +3857,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179604.99,
-    576237.549
+    179605.084,
+    576237.78
    ],
    "loc": [
     12.946,
-    7.976
+    8.225
    ],
    "mount": "wall",
    "normalITM": [
@@ -3940,6 +3947,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -3971,6 +3979,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4002,6 +4011,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4033,6 +4043,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4064,6 +4075,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4095,6 +4107,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4126,6 +4139,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4157,6 +4171,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4188,6 +4203,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4219,6 +4235,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -4386,6 +4403,7 @@
    "layer": "elPower",
    "status": "proposal",
    "heightKey": "dishwasher",
+   "slabRel": -0.15,
    "note": "בתוך האי – הזנה מהרצפה",
    "panel": "MDB"
   },
@@ -4552,6 +4570,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "islandSocket",
+   "slabRel": -0.15,
    "note": "בתוך האי – הזנה מהרצפה",
    "panel": "MDB"
   },
@@ -4586,6 +4605,7 @@
    "layer": "sockets",
    "status": "proposal",
    "heightKey": "islandSocket",
+   "slabRel": -0.15,
    "note": "בתוך האי – הזנה מהרצפה",
    "panel": "MDB"
   },
@@ -4598,12 +4618,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179596.462,
-    576242.628
+    179596.58,
+    576242.92
    ],
    "loc": [
     3.136,
-    9.493
+    9.807
    ],
    "mount": "wall",
    "normalITM": [
@@ -4631,21 +4651,21 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179598.15,
-    576245.59
+    179596.611,
+    576242.999
    ],
    "loc": [
-    3.593,
-    12.871
+    3.136,
+    9.892
    ],
    "mount": "wall",
    "normalITM": [
-    -0.374,
-    -0.927
+    0.927,
+    -0.374
    ],
    "normalLoc": [
-    2.165358703658716e-05,
-    -0.9999999997655612
+    0.9999999964400149,
+    -8.437991603340474e-05
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 0.3,
@@ -4664,21 +4684,21 @@
    "role": "switch",
    "label": "מפסק תאורה כפול: חלשה / מלאה",
    "ITM": [
-    179595.772,
-    576240.92
+    179596.016,
+    576240.284
    ],
    "loc": [
-    3.136,
-    7.65
+    3.6,
+    7.152
    ],
    "mount": "wall",
    "normalITM": [
-    0.927,
-    -0.374
+    -0.374,
+    -0.927
    ],
    "normalLoc": [
-    0.9999999964400149,
-    -8.437991603340474e-05
+    0,
+    -1
    ],
    "floorRel": 0.0,
    "heightAboveFloor": 1.1,
@@ -4701,12 +4721,12 @@
    "role": "coveFeed",
    "label": "ספק כוח לקרניז LED ההיקפי",
    "ITM": [
-    179595.865,
-    576240.882
+    179596.091,
+    576240.47
    ],
    "loc": [
-    3.236,
-    7.65
+    3.6,
+    7.352
    ],
    "mount": "ceiling",
    "normalITM": null,
@@ -4721,6 +4741,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -4752,6 +4773,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -4783,6 +4805,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -4814,6 +4837,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -4916,6 +4940,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS2",
    "inDrop": true,
+   "soffitRel": 3.5,
    "panel": "MDB"
   },
   {
@@ -4947,6 +4972,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS2",
    "inDrop": true,
+   "soffitRel": 3.5,
    "panel": "MDB"
   },
   {
@@ -4956,7 +4982,7 @@
    "type": "ר",
    "typeName": "תריס",
    "role": "shutter",
-   "label": "הכנה למפסק תריס G15",
+   "label": "מפסק תריס G15",
    "ITM": [
     179598.189,
     576235.598
@@ -4982,7 +5008,6 @@
    "heightKey": "shutterSwitch",
    "window": "G15",
    "windowHeadRel": 3.65,
-   "prepared": true,
    "panel": "MDB"
   },
   {
@@ -5117,6 +5142,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -5148,6 +5174,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -5179,6 +5206,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -5210,6 +5238,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -5910,6 +5939,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -5941,6 +5971,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -6279,6 +6310,7 @@
    "ceiling": "תקרת בטון FS1 ‎+3.45",
    "slab": "FS1",
    "inDrop": false,
+   "soffitRel": 3.45,
    "panel": "MDB",
    "mamad": "צנרת ביציקת קירות / תקרת הממ\"ד – לתאם מראש (פיקוד העורף)"
   },
@@ -6516,6 +6548,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -6717,6 +6750,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7117,6 +7151,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7148,6 +7183,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7179,6 +7215,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7347,6 +7384,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7378,6 +7416,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7579,6 +7618,7 @@
    "ceiling": "הנמכת גבס ‎+3.10",
    "slab": "FS1",
    "inDrop": true,
+   "soffitRel": 3.45,
    "panel": "MDB"
   },
   {
@@ -7911,6 +7951,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -7942,6 +7983,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -8340,6 +8382,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -8371,6 +8414,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -8604,6 +8648,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -8771,6 +8816,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -8938,6 +8984,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -8969,6 +9016,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -9000,6 +9048,7 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "soffitRel": 6.65,
    "panel": "MDB"
   },
   {
@@ -9566,6 +9615,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U2"
   },
   {
@@ -9597,6 +9647,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U2"
   },
   {
@@ -9642,12 +9693,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179591.228,
-    576243.025
+    179591.276,
+    576243.144
    ],
    "loc": [
     -1.866,
-    7.901
+    8.029
    ],
    "mount": "wall",
    "normalITM": [
@@ -9675,12 +9726,12 @@
    "role": "socket",
    "label": "שקע",
    "ITM": [
-    179596.072,
-    576241.931
+    179596.307,
+    576242.514
    ],
    "loc": [
     3.036,
-    8.701
+    9.329
    ],
    "mount": "wall",
    "normalITM": [
@@ -9688,8 +9739,8 @@
     0.374
    ],
    "normalLoc": [
-    -0.9999999924891313,
-    -0.00012256319825749867
+    -0.9999999998863248,
+    1.5078139984723417e-05
    ],
    "floorRel": -2.6,
    "heightAboveFloor": 0.3,
@@ -9765,6 +9816,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U2"
   },
   {
@@ -9796,6 +9848,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U2"
   },
   {
@@ -10262,6 +10315,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U1"
   },
   {
@@ -10293,6 +10347,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U1"
   },
   {
@@ -10324,6 +10379,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U1"
   },
   {
@@ -10355,6 +10411,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U1"
   },
   {
@@ -10399,26 +10456,27 @@
    "role": "ceilingLight",
    "label": "גוף תאורה, מיועד להיות שקוע בגבס (אין עדיין הנמכה)",
    "ITM": [
-    179597.3,
-    576236.402
+    179595.592,
+    576236.445
    ],
    "loc": [
-    6.244,
-    4.034
+    4.644,
+    3.434
    ],
    "mount": "ceiling",
    "normalITM": null,
    "normalLoc": null,
    "floorRel": -2.6,
    "heightAboveFloor": null,
-   "H": 287.15,
+   "H": 280.1,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.65,
-   "ceiling": "תקרת בטון RS1 ‎+6.65",
-   "slab": "RS1",
+   "ceilingRel": -0.4,
+   "ceiling": "תקרת בטון GS1 ‎-0.40",
+   "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U1"
   },
   {
@@ -10450,6 +10508,7 @@
    "ceiling": "תקרת בטון GS1 ‎-0.40",
    "slab": "GS1",
    "inDrop": false,
+   "soffitRel": -0.4,
    "panel": "DB-U1"
   },
   {
@@ -10478,11 +10537,11 @@
     1
    ],
    "floorRel": 6.9,
-   "heightAboveFloor": 0.8,
-   "H": 288.2,
+   "heightAboveFloor": 0.15,
+   "H": 287.55,
    "layer": "elPower",
    "status": "proposal",
-   "heightKey": "boiler",
+   "heightKey": "boilerBox",
    "heater": "HTR@roof",
    "panel": "MDB"
   },
@@ -10512,11 +10571,11 @@
     1
    ],
    "floorRel": 6.9,
-   "heightAboveFloor": 0.8,
-   "H": 288.2,
+   "heightAboveFloor": 0.15,
+   "H": 287.55,
    "layer": "elPower",
    "status": "proposal",
-   "heightKey": "boiler",
+   "heightKey": "boilerBox",
    "heater": "HTR-UNIT2@roof",
    "panel": "DB-U2"
   },
@@ -10546,11 +10605,11 @@
     1
    ],
    "floorRel": 6.9,
-   "heightAboveFloor": 0.8,
-   "H": 288.2,
+   "heightAboveFloor": 0.15,
+   "H": 287.55,
    "layer": "elPower",
    "status": "proposal",
-   "heightKey": "boiler",
+   "heightKey": "boilerBox",
    "heater": "HTR-UNIT1@roof",
    "panel": "DB-U1"
   },
@@ -10561,14 +10620,14 @@
    "type": "מ",
    "typeName": "תאורה",
    "role": "wallLight",
-   "label": "גוף תאורה מוגן מים ביציאה לגג",
+   "label": "גוף תאורה מוגן מים על הגג",
    "ITM": [
-    179594.14,
-    576238.021
+    179594.638,
+    576239.254
    ],
    "loc": [
     2.708,
-    4.351
+    5.681
    ],
    "mount": "wall",
    "normalITM": [
@@ -10580,11 +10639,11 @@
     0.9999999981143589
    ],
    "floorRel": 6.9,
-   "heightAboveFloor": 2.2,
-   "H": 289.6,
+   "heightAboveFloor": 0.85,
+   "H": 288.25,
    "layer": "lighting",
    "status": "proposal",
-   "heightKey": "wallLight",
+   "heightKey": "roofLight",
    "panel": "MDB"
   },
   {
@@ -10596,12 +10655,12 @@
    "role": "socket",
    "label": "שקע מוגן מים (IP44)",
    "ITM": [
-    179593.584,
-    576238.246
+    179594.082,
+    576239.479
    ],
    "loc": [
     2.108,
-    4.351
+    5.681
    ],
    "mount": "wall",
    "normalITM": [
@@ -10627,14 +10686,14 @@
    "type": "switch",
    "typeName": "מפסק",
    "role": "switch",
-   "label": "מפסק תאורת הגג (ביציאה)",
+   "label": "מפסק תאורת הגג",
    "ITM": [
-    179594.604,
-    576237.834
+    179595.102,
+    576239.067
    ],
    "loc": [
     3.208,
-    4.351
+    5.681
    ],
    "mount": "wall",
    "normalITM": [
@@ -10646,11 +10705,11 @@
     0.9999999981143589
    ],
    "floorRel": 6.9,
-   "heightAboveFloor": 1.1,
-   "H": 288.5,
+   "heightAboveFloor": 0.75,
+   "H": 288.15,
    "layer": "switches",
    "status": "proposal",
-   "heightKey": "switch",
+   "heightKey": "roofSwitch",
    "panel": "MDB"
   },
   {
@@ -14539,7 +14598,7 @@
   {
    "ref": "R-ROOF-04/h",
    "ok": true,
-   "text": "R-ROOF-04: גובה 2.2 לפי הטבלה (wallLight)"
+   "text": "R-ROOF-04: גובה 0.85 לפי הטבלה (roofLight)"
   },
   {
    "ref": "R-ROOF-05/h",
@@ -14549,7 +14608,7 @@
   {
    "ref": "R-ROOF-06/h",
    "ok": true,
-   "text": "R-ROOF-06: גובה 1.1 לפי הטבלה (switch)"
+   "text": "R-ROOF-06: גובה 0.75 לפי הטבלה (roofSwitch)"
   },
   {
    "ref": "X-FACE-01/h",

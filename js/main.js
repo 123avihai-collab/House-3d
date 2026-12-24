@@ -111,6 +111,7 @@ async function main() {
     proposals: true, proposalShow: {},
     elKeep: null, // the chosen line is drawn over the house, nothing is hidden (js/ui/panelView.js)
     elLit: null,   // the light of every room: {zone: 'w' weak | 'd' full | 'wd'}; null = all (js/tools/control.js)
+    elPass: false,   // in a room: also the lines that only pass under its floor
     elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
     elLive: { on: false, conn: true, scn: 'normal', off: [], trip: [] },   // the breakers: what is on, what is off, what tripped (src/electrical/live.js)
@@ -222,6 +223,12 @@ async function main() {
   // deep link
   const hp = new URLSearchParams(location.hash.slice(1));
   if (hp.get('v')) { const a = hp.get('v').split(',').map(Number); if (a.length === 6) { viewer.camera.position.set(a[0], a[1], a[2]); viewer.controls.target.set(a[3], a[4], a[5]); } }
+  // a refresh comes back to the same place (Avihai 24.12.2026: "עשיתי רענון אז זה זורק אותי"): this tab only, for a few hours
+  try {
+    const key = 'house3d-place', was = JSON.parse(sessionStorage.getItem(key) || 'null'), ok = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+    if (was && !hp.get('v') && Date.now() - was.at < data.display.placeKeep_h * 36e5 && ok(was.cam) && ok(was.target)) { viewer.camera.position.set(...was.cam); viewer.controls.target.set(...was.target); viewer.controls.update?.(); if (was.remote) setTimeout(() => app.ui.panelView.asRemote(true)); }
+    addEventListener('pagehide', () => { try { const w = app.nav?.walking, c = viewer.camera, d = c.getWorldDirection(new THREE.Vector3()), t = w ? c.position.clone().addScaledVector(d, 3) : viewer.controls.target; sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), cam: c.position.toArray(), target: t.toArray(), remote: app.ui.panelView.remote })); } catch { /* private mode */ } });
+  } catch { /* private mode */ }
   // proposals mode from a link (&prop=1; older links: &oc=OC-n:1 – any change on = proposals mode)
   if (hp.get('prop') || hp.get('oc')) store.set({ proposals: hp.get('prop') === '1' || /:1/.test(hp.get('oc') || '') }, { record: false });
   if (hp.get('stage') || hp.get('date')) {
@@ -259,10 +266,12 @@ async function main() {
     if (app.tools.shutter.on) { pick(e); app.tools.shutter.click(ray); return; }
     const hit = pick(e);
     const map = { inspect: 'inspect', measure: 'measure', note: 'notes' };
-    if (app.activeTool === 'measure') app.tools.measure.handleClick(hit, e); else app.tools[map[app.activeTool]]?.handleClick(hit);
+    if (app.activeTool === 'measure') app.tools.measure.handleClick(hit, e); else if (!(app.activeTool === 'inspect' && ownWindow(hit?.object.userData.component))) app.tools[map[app.activeTool]]?.handleClick(hit);
     if (hit && app.activeTool === 'inspect' && hit.object.userData.component?.meta.onClick) { hit.object.userData.component.meta.onClick(hit); app.viewer.invalidate(); }   // mamad window / sliding door: open / close
     if (hit) showReadout(hit);
   });
+  // no card on top of the electric board (Avihai 24.12.2026: "קופץ לי חלון שמסתיר לי את לוח החשמל"): the board and its lines answer inside its own window
+  const ownWindow = (c) => c && (c.meta.ownWindow || (app.ui.panelView?.shown && (['elLine', 'elPoint', 'elCastMark'].includes(c.meta.kind) || app.ui.isMobile())));
   let hoverT = 0;
   const hover = (e) => { const now = performance.now(); if (now - hoverT < 50) return; hoverT = now; const hit = pick(e); if (hit) showReadout(hit);
     if (app.activeTool === 'measure' && !down) app.tools.measure.handleHover(hit, e); };   // snap marker + live line (not while orbiting)

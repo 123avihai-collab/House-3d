@@ -30,6 +30,9 @@ export function parse(t, V) {
   const off = has(s, OFF), on = has(s, ON), shut = has(s, SHUT), open = has(s, OPEN), show = has(s, SHOW), go = has(s, GO);
   const sub = SUBJECTS.find(([, w]) => has(s, w))?.[0], hide = has(s, HIDE) || off || has(s, 'תוריד|תורידי|הורד');
   if (sub && !some && (hide || on || show || has(s, 'תוסיף|תחזיר')) && !(kind && !hide && sub !== 'hvac')) return { do: 'subject', id: sub, on: !hide };
+  // the grid, and every breaker at once
+  if (has(s, 'רשת') && (off || on || has(s, 'תנתק|נתק|לנתק|תחבר|חבר|לחבר'))) return { do: 'grid', on: on || has(s, 'תחבר|חבר|לחבר') };
+  if (has(s, 'מאזים|לוח') && has(s, ALL) && !some && !show && (shut || open || off || on)) return { do: 'raise', on: open || on };
   // the breaker itself: only when it is said. Before the line, "תוריד את המאז של המטבח"
   if (has(s, CUT) && !has(s, 'לוח') && (off || on || shut || open || has(s, 'תנתק|נתק|תחבר|חבר')) && !show) return some ? { do: 'breaker', up: on || open || has(s, 'תחבר|חבר'), kind: kind || 'light', ...W } : { do: 'ask' };
   if (has(s, 'לוח')) return { do: 'board' };

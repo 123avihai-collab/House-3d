@@ -31,14 +31,14 @@ export class HouseControl {
   run(sw, to) {
     const O = sw.windows.flatMap(w => w.drives); if (!O.length) { this.app.ui.toast('הארגז ריק: אין תריס בחלון הזה'); return false; }
     if (to === null) { O.forEach(o => this.halt(o)); return true; }
-    if (!this.power(sw.line)) { this.app.ui.toast(`אין חשמל: מאז ${sw.line} מורד`); return false; }
+    if (!this.power(sw.line)) { this.app.ui.toast(this.dead([sw.line])); return false; }
     O.forEach(o => { o.target = to; }); this.app.viewer.invalidate(); return true;
   }
   // the switch on the wall: moving -> stop, else the other way
   // closed -> rays of light, a stop -> open -> closed. x: 0 closed, 'v' rays, up to 1 open
   press(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return this.run(sw, !o ? 0 : o.t !== o.target ? null : o.next()); }
   stop(sw, x) { const o = sw.windows.flatMap(w => w.drives)[0]; return this.run(sw, !o ? 0 : x === 'v' ? o.vent() : o.at(x)); }
-  all(to) { const S = this.rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)), on = S.filter(s => this.power(s.line)); on.forEach(s => this.run(s, to)); if (on.length < S.length) this.app.ui.toast('חלק מהתריסים בלי חשמל: המאז שלהם מורד'); }
+  all(to) { const S = this.rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)), on = S.filter(s => this.power(s.line)); on.forEach(s => this.run(s, to)); if (on.length < S.length) this.app.ui.toast(`${S.length - on.length} תריסים לא זזו. ${this.dead([...new Set(S.map(s => s.line))])}`); }
   stateOf(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return !o ? null : { t: o.t, moving: o.t !== o.target, lift: o.c.lift, air: o.c.air }; }
 
   // ---- lamps: every room has a weak light (w: the LED cove) and a full daylight one (d: the recessed lamps), one line split at a double switch (E33)
@@ -46,11 +46,15 @@ export class HouseControl {
   isLit(r, k) { const m = this.lit()[r.z.id] || ''; return k ? m.includes(k) : !!m; }
   hasPower(r) { return r.lines.some(l => this.power(l)); }
   setLit(map) { const s = this.app.store.get(); this.app.store.set({ elLit: map, elLive: { ...this.live.state(), on: true }, layers: { ...s.layers, lighting: true, elCove: true } }, { label: 'elLit' }); }
-  set(r, mode) { if (mode && !this.hasPower(r)) { this.app.ui.toast(`אין חשמל: מאז ${r.lines.join(', ')} מורד`); return false; } const L = { ...this.lit() }; if (mode) L[r.z.id] = mode; else delete L[r.z.id]; this.setLit(L); return true; }
+  nameOf(id) { return this.app.modules.electrical?.circuits?.dev[id]?.name || id; }
+  dead(ids) { return `אין חשמל. בלוח כבוי: ${ids.filter(i => !this.power(i)).map(i => this.nameOf(i)).join(', ') || ids.map(i => this.nameOf(i)).join(', ')}`; }
+  set(r, mode) { if (mode && !this.hasPower(r)) { this.app.ui.toast(this.dead(r.lines)); return false; } const L = { ...this.lit() }; if (mode) L[r.z.id] = mode; else delete L[r.z.id]; this.setLit(L); return true; }
   flip(r, k) { const m = this.lit()[r.z.id] || ''; return this.set(r, m.includes(k) ? m.replace(k, '') : k === 'w' ? 'w' + m : m + 'd'); }
   // the switch at the door goes round: weak, full, off. A single switch and the one beside the bed: the full light on / off
   pressLight(r, double) { return double ? this.set(r, { '': 'w', w: 'd' }[this.lit()[r.z.id] || ''] || '') : this.flip(r, 'd'); }
   lights(mode) { this.setLit(mode ? Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, mode])) : {}); }
+  // all the lamps around the house, the rooms stay as they are
+  outside(on) { const L = { ...this.lit() }, R = this.rooms.filter(r => r.z.floor === 'site' && r.lamps.length); if (on && !R.some(r => this.hasPower(r))) { this.app.ui.toast(this.dead([...new Set(R.flatMap(r => r.lines))])); return; } for (const r of R) if (on) L[r.z.id] = 'd'; else delete L[r.z.id]; this.setLit(L); }
   done() { this.inside = null; this.show(['unit', 'ground', 'first', 'roof'], null, { elLit: null, elLive: { ...this.live.state(), on: false } }); }
 
   // ---- where to look

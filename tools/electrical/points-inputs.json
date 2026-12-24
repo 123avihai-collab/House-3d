@@ -79,6 +79,10 @@
   "dishwasher": 0.3,
   "microwave": 1.5,
   "boiler": 0.8,
+  "boilerBox": 0.15,
+  "roofLight": 0.85,
+  "roofSwitch": 0.75,
+  "_roof": "מעקה הגג נגמר ב-8.00: הגוף והמפסק עליו, מתחת לראש שלו. קופסת הדוד על בסיס נמוך על הגג",
   "gate": 1.0,
   "wallLight": 2.2,
   "mirrorLight": 2.0,
@@ -96,6 +100,7 @@
   "wallSetback_m": 0.15,
   "cornerSetback_m": 0.25,
   "switchPitch_m": 0.08,
+  "openAbove_m": 0.5, "pairSockets_m": 1.2,
   "_switchPitch": "מרחק בין מרכזי שני מפסקים צמודים. הנחה, אין פרט",
   "openingSetback_m": 0.2,
   "minSpacing_m": 0.4,
@@ -346,12 +351,16 @@
    },
    "panel": "MDB",
    "cove": true,
+   "switchOutside": true,
+   "_switch": "על הדופן של הקיר הקצר בכניסה למטבח, מהצד של המעבר, לא מאחורי הארונות (אביחי 24.12.2026)",
    "switchAt": {
+    "exact": true,
+    "wall": "BK-G50",
     "at": [
-     3.15,
-     7.65
+     3.6,
+     7.152
     ],
-    "normal": "+v"
+    "normal": "-u"
    },
    "anchors": [
     {
@@ -484,9 +493,7 @@
    "switchAt": {
     "door": "G01"
    },
-   "preparedShutters": [
-    "G15"
-   ]
+   "ownShutters": ["G15"]
   },
   {
    "id": "G-COR",

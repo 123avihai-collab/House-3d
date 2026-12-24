@@ -4,7 +4,7 @@
  "source": "הצעת תכנון 24.12.2026. עומסים: docs/electrical/01-program.md. נקודות: data/electrical/points.json. החלטות אביחי 13.11.2026 (E19, E23: הכול מהלוח הראשי, קו נפרד לכל מעגל) ו-24.12.2026 (החשמל מגיע מהרצפה ועולה בחציבה לגובה הנקודה)",
  "routing": {
   "grid_m": 0.1, "turnCost_m": 0.4, "wallNear_m": 0.3, "nearWallFactor": 1.4, "blockCrossFactor": 4, "reach_m": 0.26,
-  "conduitAboveSlab_m": 0.015, "layerStep_m": 0.025, "layers": 3, "lanes": 3, "lanePitch_m": 0.033, "sameLaneFactor": 2, "bundleFactor": 0.55,
+  "conduitAboveSlab_m": 0.015, "layerStep_m": 0.025, "layers": 3, "lanes": 3, "lanePitch_m": 0.033, "sameLaneFactor": 2, "bundleFactor": 0.55, "clip_m": 0.03, "islandStub_m": 0.17, "laneGap_m": 0.003, "laneTry_m": 0.05, "laneShift_m": 1.2, "treeFactor": 0.6, "fan_m": 0.35,
   "plenumAboveDrop_m": 0.12, "slabAboveSoffit_m": 0.06, "aboveRoof_m": 0.03, "maxVoltDrop_pct": 3.0
  },
  "chase": { "cover_m": 0.008, "side_m": 0.008, "pitch_m": 0.045, "boxDeep_m": 0.05, "box_m": 0.075, "maxDepthRatio": 0.3333, "minBackToBack_m": 0.12,

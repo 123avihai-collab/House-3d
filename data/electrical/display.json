@@ -54,6 +54,7 @@
    "switch": "#eceff1"
   },
   "rockerColor": "#455a64",
+  "stub_m": [0.12, 0.1],
   "plate_m": 0.085,
   "plateDepth_m": 0.014,
   "wallGap_m": 0.012,
@@ -154,6 +155,7 @@
   "lampOn": "#fff2b0",
   "lampWeak": "#ffb45e",
   "lampDay": "#ffffff",
+  "glow": false,
   "haloWeak": "#ff9d3c",
   "haloDay": "#fffbe8",
   "poolWeak": "#ffa94d",

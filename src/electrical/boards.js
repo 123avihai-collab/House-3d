@@ -41,7 +41,7 @@ export function buildBoards(ctx, add) {
     const [floor, layer] = where[b.id];
     const it = add(g, { floor, system: 'electrical', stage: 'walls', layer, step: 'electricalRough' }, { name: `${b.name}, מבפנים`, kind: 'elBoard', id: `${b.id}-IN`, board: b.id, status: 'provisional', source: src, note,
       rows: [['מעמד', D.circuits.statusLabel], ['מוזן מ', b.fedBy ? `מאז ${b.fedBy}` : 'חברת החשמל'], ...b.head.map(x => [x.name, x.text]), ['מאזים', String(b.breakers)], ['מקום', `${b.used} מודולים בשימוש, ${b.spare} פנויים`], ['הערה', b.note]] });
-    it.meta.onClick = (hit) => { const p = hit.point.clone().sub(at.mid).applyQuaternion(q.clone().invert()), c = cells.find(c => Math.abs(p.x - c.x) < c.w / 2 + 0.002 && Math.abs(p.y - c.y) < b.rowPitch_m / 2); out.open?.(b.id, c?.e.id); };
+    it.meta.ownWindow = true; it.meta.onClick = (hit) => { const p = hit.point.clone().sub(at.mid).applyQuaternion(q.clone().invert()), c = cells.find(c => Math.abs(p.x - c.x) < c.w / 2 + 0.002 && Math.abs(p.y - c.y) < b.rowPitch_m / 2); out.open?.(b.id, c?.e.id); };
   }
 
   // the cabinet in the pillar: sheet-metal box, two doors that open to the street, a warning sign. A tap opens and closes
@@ -90,17 +90,17 @@ export function buildBoards(ctx, add) {
         lever.instanceMatrix.needsUpdate = led.instanceMatrix.needsUpdate = true; if (led.instanceColor) led.instanceColor.needsUpdate = true;
       }
     }
-    for (const { z, m } of pools) { const k = on && s.elLit?.[z.id]; m.visible = !!k && !!s.floors?.[z.floor]?.visible && data.electricalPoints.points.some(p => p.zone === z.id && p.layer === 'lighting' && live.has(lineOf[p.id])); if (m.visible) { const day = k.includes('d'); m.material.color.set(day ? W.poolDay : W.poolWeak); m.material.opacity = day ? W.poolDayOpacity : W.poolWeakOpacity; } }
+    for (const { z, m } of pools) { const k = W.glow && on && s.elLit?.[z.id]; m.visible = !!k && !!s.floors?.[z.floor]?.visible && data.electricalPoints.points.some(p => p.zone === z.id && p.layer === 'lighting' && live.has(lineOf[p.id])); if (m.visible) { const day = k.includes('d'); m.material.color.set(day ? W.poolDay : W.poolWeak); m.material.opacity = day ? W.poolDayOpacity : W.poolWeakOpacity; } }
     if (!on && !was) { halo.visible = false; return; } was = on; const glow = [], tint = [];
     for (const it of registry.items) {
       const m = it.meta, id = m.kind === 'elLine' ? m.line : m.kind === 'elPoint' ? lineOf[m.id] : m.kind === 'elShutterMotor' ? lineOf[m.switch] : m.kind === 'elCove' ? zoneLine[m.id.replace(/-COVE$/, '')] : null;
       if (!id || !A.N.has(id)) continue; const has = live.has(id), lamp = m.kind === 'elCove' || (m.kind === 'elPoint' && PT[m.id].type === 'מ');
       const z = m.kind === 'elCove' ? m.id.replace(/-COVE$/, '') : PT[m.id]?.zone, mode = !lamp || !has ? '' : lit ? lit[z] || '' : 'wd', cove = m.kind === 'elCove' || PT[m.id]?.role === 'coveFeed';   // weak = the cove; a room without one yet: its lamps, dimmed
       const lamp1 = cove ? (mode.includes('w') ? 'weak' : '') : mode.includes('d') ? 'day' : mode === 'w' && !coves.has(z) ? 'weak' : '';
-      swap(it, !on ? null : lamp ? (lamp1 ? (lit && lamp1 === 'day' ? lampDay : lit ? lampWeak : lampOn) : lampOff) : has ? null : dead);
+      swap(it, !on ? null : lamp ? (lamp1 ? (lit && lamp1 === 'day' ? lampDay : lit ? lampWeak : lampOn) : lampOff) : has || m.kind === 'elLine' ? null : dead);   // a cable keeps its colour, with power and without (Avihai: "שינית להם את הצבעים")
       if (on && lamp1 && it.object.visible && m.kind === 'elPoint') { const p = PT[m.id]; glow.push(...L([...p.ITM, p.H - (p.mount === 'ceiling' ? 0.06 : 0)]).toArray()); tint.push(...haloC[!lit ? 'halo' : lamp1 === 'day' ? 'haloDay' : 'haloWeak'].toArray()); }
     }
-    halo.visible = glow.length > 0; if (glow.length) { halo.geometry.dispose(); halo.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(glow, 3)).setAttribute('color', new THREE.Float32BufferAttribute(tint, 3)); }
+    halo.visible = W.glow && glow.length > 0; if (halo.visible) { halo.geometry.dispose(); halo.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(glow, 3)).setAttribute('color', new THREE.Float32BufferAttribute(tint, 3)); }
   };
   out.attach = (app) => { out.live = buildLive(C, app.store); ctx.elNow = () => out.live.now(); if (out.live.state().on) app.store.set({ elLive: { ...out.live.state(), on: false } }, { record: false }); registry.onChange(paint); paint(app.store.get()); };
   return out;

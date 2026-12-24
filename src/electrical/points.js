@@ -11,7 +11,7 @@ export function buildElectricalPoints(ctx, add) {
   if (!P || !D) return [];
   const H0 = coords.H0, fmtH = (H) => coords.fmtH(H);
   const L = (p) => coords.toLocal(p[0], p[1], p[2]);
-  const items = [], fans = [];
+  const items = [], fans = [], inGypsum = [];
   const mats = {};
   const mat = (key, color, emissive = 0) => mats[key] || (mats[key] = new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.05,
     emissive: new THREE.Color(emissive ? color : D.tint), emissiveIntensity: emissive || 0.12 }));
@@ -33,6 +33,7 @@ export function buildElectricalPoints(ctx, add) {
     if (p.mount === 'ceiling') {
       pos = L([p.ITM[0], p.ITM[1], p.H - D.ceilingH_m / 2]);
       const m = new THREE.Mesh(disc, mat('c' + p.type, color, D.lightGlow)); m.position.copy(pos); g.add(m);
+      if (p.inDrop && p.soffitRel != null) { g.userData.up = H0 + p.soffitRel - p.H; inGypsum.push(g); }   // no gypsum on the screen: the lamp sits on the concrete ceiling, not in the air
     } else if (p.mount === 'plenum') {
       pos = L([p.ITM[0], p.ITM[1], p.H]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(...(data.hvac?.units.some(u => u.point === p.id) ? D.acBox_m : D.plenumBox_m)), mat('pl', color)); m.position.copy(pos);
@@ -46,7 +47,9 @@ export function buildElectricalPoints(ctx, add) {
       const m = new THREE.Mesh(mergeGeometries(parts), mat('fan', F.color)); m.userData.keep = true; rot.add(m); rot.userData.keep = true; g.add(rot); fans.push({ rot, p });
     } else if (p.mount === 'floorBox') {
       pos = L([p.ITM[0], p.ITM[1], p.H + 0.005]);
-      const m = new THREE.Mesh(new THREE.BoxGeometry(D.floorBox_m, 0.01, D.floorBox_m), mat('fb' + p.type, color)); m.position.copy(pos); g.add(m);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(D.floorBox_m, p.H + 0.01 - (H0 + p.slabRel), D.floorBox_m), mat('fb' + p.type, color)); m.position.copy(L([p.ITM[0], p.ITM[1], (p.H + 0.01 + H0 + p.slabRel) / 2])); g.add(m);   // from the concrete up to the finished floor
+    } else if (p.mount === 'island' || p.mount === 'post') {   // nothing to fix it to yet (the kitchen, a boiler): a low closed box on the floor where the conduit comes out
+      const y0 = H0 + (p.slabRel ?? p.floorRel), h = H0 + p.floorRel + D.stub_m[1] - y0; pos = L([p.ITM[0], p.ITM[1], y0 + h / 2]); const m = new THREE.Mesh(new THREE.BoxGeometry(D.stub_m[0], h, D.stub_m[0]), mat('st' + p.type, color)); m.position.copy(pos); g.add(m);
     } else {
       const n = p.normalITM || [0, 1];
       const nv = new THREE.Vector3(n[0], 0, -n[1]).normalize();
@@ -61,7 +64,7 @@ export function buildElectricalPoints(ctx, add) {
     }
     g.traverse(o => { o.castShadow = false; });
     const rows = [['מעמד', D.statusLabel], ['סוג', `${p.typeName}${p.type !== 'switch' ? ` (${p.type})` : ''} – ${p.label}`], ['אזור', `${z ? z.name : p.zone} · שורה ${z ? z.excelRow : '—'} באקסל`],
-      ['התקנה', p.mount === 'ceiling' ? `בתקרה – ${p.ceiling}` : p.mount === 'plenum' ? `בהנמכה – ${p.plenum}` : p.mount === 'island' ? `באי המטבח, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף – ${p.note}` : p.mount === 'floorBox' ? 'קופסת רצפה' : `בקיר, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף (${heightNote})`],
+      ['התקנה', p.mount === 'ceiling' ? `בתקרה – ${p.ceiling}` : p.mount === 'plenum' ? `בהנמכה – ${p.plenum}` : p.mount === 'island' ? `באי המטבח, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף כשהמטבח ייבנה. בינתיים יציאה סגורה ברצפה. ${p.note}` : p.mount === 'post' ? 'יציאה סגורה על הגג ליד מקום הדוד' : p.mount === 'floorBox' ? 'קופסת רצפה' : `בקיר, ${Math.round(p.heightAboveFloor * 100)} ס"מ מעל הריצוף (${heightNote})`],
       ['רום', fmtH(p.H)], ['קו', lineOf[p.id] ? `${lineOf[p.id].id} (${lineOf[p.id].name}) מלוח ${p.panel}` : `—`], ...(boxOf[p.id] ? [['איך מגיע', HOW[boxOf[p.id].host]]] : [])];
     if (p.ask) rows.push(['לבירור', p.ask]);
     if (p.gangs) rows.push(['פיצול', 'קו אחד מהמאז נכנס לכאן, ומכאן עולים שני מעגלים לתקרה: תאורה חלשה ותאורה מלאה']);
@@ -72,6 +75,8 @@ export function buildElectricalPoints(ctx, add) {
     items.push(add(g, { floor: p.floor, system: 'electrical', stage: 'finishes', layer: p.layer, step: 'electricalRough' },
       { name: `${p.id} · ${p.label}`, kind: 'elPoint', id: p.id, rows, source: P.source, note: 'הצעה בלבד – ממתין לאישור' }, `${p.typeName}: ${stepRows.electricalRough}`));
   }
+
+  if (inGypsum.length) registry.onChange((s) => { for (const g of inGypsum) g.position.y = s.layers.droppedCeiling ? 0 : g.userData.up; });
 
   if (fans.length) {   // they turn while the light of their place is on ("שליטה")
     let on = false, t0 = 0; registry.onChange((s) => { on = !!(s.elLive?.on && s.elLit?.[fans[0].p.zone] && ctx.elNow?.().live.has(lineOf[fans[0].p.id]?.id)); if (on) ctx.viewer.invalidate(); });
@@ -96,7 +101,7 @@ export function buildElectricalPoints(ctx, add) {
       geo.translate(...a.clone().addScaledVector(d, len / 2).toArray()); geos.push(geo);
     }
     if (!geos.length) continue;
-    const grp = new THREE.Group(); grp.add(new THREE.Mesh(mergeGeometries(geos), coveM));
+    const grp = new THREE.Group(), led = new THREE.Mesh(mergeGeometries(geos), coveM); led.userData.keep = true; grp.add(led); registry.onChange((s) => { led.visible = !!s.layers.droppedCeiling; });   // the strip is part of the gypsum
     items.push(add(grp, { floor: z.floor, system: 'electrical', stage: 'finishes', layer: 'elCove', step: 'finishes' },
       { name: `קרניז LED היקפי – ${z.name}`, kind: 'elCove', id: `${z.id}-COVE`,
         rows: [['מעמד', D.statusLabel], ['אורך', `${c.length_m.toFixed(1)} מ'`], ['מיקום', `${Math.round(c.offset_m * 100)} ס"מ מהקיר, בשקע ${Math.round(c.recess_m * 100)} ס"מ בהנמכה ${fmtH(c.H)} (‎+${c.Hrel.toFixed(2)})`],

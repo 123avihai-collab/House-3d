@@ -244,20 +244,30 @@ def add_point(z, typ, role, label, v, u, h, mount, normal=None, floor=None, floo
          'floorRel': r3(frel), 'heightAboveFloor': r3(hrel) if mount in ('wall', 'island', 'post') else None,
          'H': r3(H0 + frel + hrel) if mount in ('wall', 'island', 'post') else None, 'layer': LAYER.get(typ, 'elPower'), 'status': 'proposal',
          'heightKey': h if isinstance(h, str) else None}
+    if mount in ('island', 'floorBox') and floor in SLAB_REL: p['slabRel'] = SLAB_REL[floor]   # the box stands on the concrete, under the screed
     if extra: p.update(extra)
     points.append(p); return p
+
+
+SLAB_REL = {fl: min(t['slabTop'] for t in J('data/finishes/tiling/surfaces.json')['rooms'] if t['floor'] == fl and t['slabTop'] is not None and t['area'] > 6) for fl in ('unit', 'ground', 'first')}
 
 
 def place_ceiling(z, pts_vu, label, role='ceilingLight', typ='מ'):
     out = []
     for v, u in pts_vu:
-        c = ceiling_at(z['floor'], v, u)
+        c = ceiling_at(z['floor'], v, u); top = z['floor'] == 'unit' and c and c[0] > RU['openAbove_m']
+        if top:
+            zin = zone_poly(z)[1].buffer(-.4)   # over a stair opening there is no ceiling to hang it on: the nearest place that has one
+            alt = [(math.hypot(a, b), v + a, u + b, ceiling_at(z['floor'], v + a, u + b)) for a in [i / 10 for i in range(-30, 31)] for b in [i / 10 for i in range(-30, 31)] if zin.contains(Point(v + a, u + b))]
+            alt = [x for x in alt if x[3] and x[3][0] < RU['openAbove_m'] and all(math.dist(x[1:3], q['loc']) > 1 for q in points if q['zone'] == z['id'] and q['mount'] == 'ceiling') and all((x[1], x[2]) != tuple(q) and math.dist(x[1:3], q) > 1 for q in pts_vu if (ceiling_at(z['floor'], *q) or [9])[0] < RU['openAbove_m'])]
+            if not alt: continue
+            _, v, u, c = min(alt, key=lambda x: x[0]); v, u = float(v), float(u)
         if c is None: continue
         zrel, slab, isdrop = c
         crel = DROP_REL if isdrop else zrel
         p = add_point(z, typ, role, label, v, u, 0, 'ceiling')
         p['H'] = r3(H0 + crel); p['ceilingRel'] = r3(crel); p['ceiling'] = ('הנמכת גבס ‎+%.2f' % crel) if isdrop else f'תקרת בטון {slab} ‎{zrel:+.2f}'
-        p['slab'] = slab; p['inDrop'] = isdrop; out.append(p)
+        p['slab'] = slab; p['inDrop'] = isdrop; p['soffitRel'] = r3(zrel); out.append(p)
     return out
 
 
@@ -431,8 +441,9 @@ def run_zone(z):
         if tot <= 0: warnings.append(f"{z['id']}: אין קיר פנוי ל-{rest} שקעים")
         else:
             hk = 'outdoorSocket' if z.get('outdoor') else ('wetSocket' if z.get('wet') else 'socket')
+            pair = not z.get('outdoor') and not z.get('wet') and tot / rest < RU['pairSockets_m']; places = math.ceil(rest / 2) if pair else rest   # a short free wall: sockets in pairs side by side, not a row of single ones
             for k in range(rest):
-                d = (k + 0.5) / rest * tot
+                d = ((k // 2 if pair else k) + 0.5) / places * tot + ((k % 2 - 0.5) * RU['plateSize_m'] if pair else 0)
                 for a, b, n, L in fs:
                     if d <= L:
                         t = d / L; wall_pt('ש', 'socket', 'שקע' + (' מוגן מים (IP44)' if z.get('outdoor') else ''), a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, n, hk); break
@@ -449,13 +460,15 @@ def run_zone(z):
     sw = None
     if not z.get('noSwitch'):
         sa = z.get('switchAt') or {}
-        if sa.get('at') and z.get('switchOutside'):   # a given place on the wall of the neighbouring space
+        if sa.get('exact'):   # on a given wall that the rooms file does not outline
+            sw = add_point(z, 'switch', 'switch', 'מפסקי תאורה', *sa['at'], 'switch', 'wall', NORM[sa['normal']]); taken.append(tuple(sa['at']))
+        elif sa.get('at') and z.get('switchOutside'):   # a given place on the wall of the neighbouring space
             best = None
             for r in rooms.values():
                 if r['floor'] != z['floor'] or r['key'] == z.get('room'): continue
                 q = lpoly(r['ringITM']); s = snap_to_wall(wall_edges(q, q), *sa['at'], NORM.get(sa.get('normal')))
                 if s and (best is None or s[0] < best[0]): best = s
-            sw = add_point(z, 'switch', 'switch', 'מפסקי תאורה (מחוץ לחדר הרטוב)', best[1][0], best[1][1], 'switch', 'wall', best[2]); taken.append(best[1])
+            sw = add_point(z, 'switch', 'switch', 'מפסקי תאורה' + (' (מחוץ לחדר הרטוב)' if z.get('wet') else ''), best[1][0], best[1][1], 'switch', 'wall', best[2]); taken.append(best[1])
         elif sa.get('at'):
             sw = wall_pt('switch', 'switch', 'מפסקי תאורה', sa['at'][0], sa['at'][1], NORM.get(sa.get('normal')), 'switch')
         else:
@@ -527,7 +540,7 @@ def run_zone(z):
         near = next((x for x in points if x.get('windowHeadRel') is not None and x['floor'] == z['floor'] and math.dist(x['loc'], q) < RU['switchPitch_m']), None)
         if near:   # its own switch beside the one of the window below, on the side away from the opening
             t = (-n[1], n[0]); sg = 1 if (q[0] - c[0]) * t[0] + (q[1] - c[1]) * t[1] >= 0 else -1; q = (near['loc'][0] + sg * t[0] * RU['switchPitch_m'], near['loc'][1] + sg * t[1] * RU['switchPitch_m'])
-        p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid} (חלון עליון)', q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
+        p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid}' + (' (חלון עליון)' if z['floor'] != o['floor'] else ''), q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
         if oid in z.get('preparedShutters', []): p['prepared'] = True
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)
@@ -572,7 +585,7 @@ def roof_zone(z):
         heaters.insert(0, (m.group(1), float(m.group(2)), float(m.group(3)), 'דוד שמש הבית – גיבוי חשמלי'))
     for hid, E, N, title in heaters[:3]:
         v, u = to_loc(E, N)
-        p = add_point(z, 'כ', 'boiler', f'{title} – גוף חימום (דרך שעון שבת / טיימר)', v, u - 0.55, 'boiler', 'post', (0, 1), 'roof', ROOF_TOP_REL)
+        p = add_point(z, 'כ', 'boiler', f'{title} – גוף חימום (דרך שעון שבת / טיימר)', v, u - 0.55, 'boilerBox', 'post', (0, 1), 'roof', ROOF_TOP_REL)
         p['heater'] = hid; placed['כ'] += 1
     # light + socket by the roof exit (roof room = stair exit)
     rr = next((r for r in rooms.values() if r['floor'] == 'roof'), None)
@@ -580,10 +593,12 @@ def roof_zone(z):
         rp = lpoly(rr['ringITM']); e = wall_edges(rp, rp)
         a, b, n = max(e, key=lambda s: math.dist(s[0], s[1]))
         m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-        add_point(z, 'מ', 'wallLight', 'גוף תאורה מוגן מים ביציאה לגג', m[0], m[1], 'wallLight', 'wall', n, 'roof', ROOF_TOP_REL); placed['מ'] += 1
+        walls_ = unary_union([lpoly(w['footprintITM']) for w in J('data/structure/floor-roof.json')['walls']])   # the strip itself is open (no slab, K-41): the points go to the other side of its wall, over the deck
+        ray = LineString([m, (m[0] + n[0] * 3, m[1] + n[1] * 3)]).intersection(walls_); far_ = max((c for g in getattr(ray, 'geoms', [ray]) for c in g.coords if math.dist(c, m) > 0.3), key=lambda c: math.dist(c, m)); m = (far_[0], far_[1])
+        add_point(z, 'מ', 'wallLight', 'גוף תאורה מוגן מים על הגג', m[0], m[1], 'roofLight', 'wall', n, 'roof', ROOF_TOP_REL); placed['מ'] += 1
         t = (b[0] - a[0], b[1] - a[1]); Lt = math.hypot(*t); t = (t[0] / Lt, t[1] / Lt)
         add_point(z, 'ש', 'socket', 'שקע מוגן מים (IP44)', m[0] + t[0] * 0.6, m[1] + t[1] * 0.6, 'outdoorSocket', 'wall', n, 'roof', ROOF_TOP_REL); placed['ש'] += 1
-        add_point(z, 'switch', 'switch', 'מפסק תאורת הגג (ביציאה)', m[0] - t[0] * 0.5, m[1] - t[1] * 0.5, 'switch', 'wall', n, 'roof', ROOF_TOP_REL)
+        add_point(z, 'switch', 'switch', 'מפסק תאורת הגג', m[0] - t[0] * 0.5, m[1] - t[1] * 0.5, 'roofSwitch', 'wall', n, 'roof', ROOF_TOP_REL)
     zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': 'roof', 'panel': z['panel'], 'counts': z['counts'],
                       'placed': {k: placed.get(k, 0) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}, 'switches': 1, 'cove': None, 'note': z.get('note', ''), 'polyITM': None})
 
@@ -605,7 +620,7 @@ for C in SC['circuits']:
     motors = []
     prep = {x['window']: x['with'] for x in SC['prepared']}; VIA = {x['window']: x['via'] for x in SC['prepared'] if x.get('via')}
     for p in sw:
-        for w in [w for w in WIN if w.get('box') and (w['id'] == p['window'] if w.get('shutter') else prep.get(w['id']) == p['window'])]:
+        for w in [w for w in WIN if w.get('box') and (prep[w['id']] == p['window'] if w['id'] in prep else w['id'] == p['window'])]:
             ready = not w.get('shutter')
             B, h = w['box'], w['width_m'] / 2; o = to_loc(*w['originITM']); f = lambda a: (a[0] * VV[0] + a[1] * VV[1], a[0] * UU[0] + a[1] * UU[1])
             u, v = f(w['uITM']), f(w['vITM']); d = (p['loc'][0] - o[0], p['loc'][1] - o[1]); s = 1 if d[0] * u[0] + d[1] * u[1] >= 0 else -1

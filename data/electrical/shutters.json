@@ -22,8 +22,8 @@
    "rcd_mA": 30,
    "supplyCable": "3×1.5 ממ\"ר",
    "motorCable": "4×1.5 ממ\"ר (עלייה, ירידה, אפס, הארקה)",
-   "amps": 5.85,
-   "motorLength_m": 18.721,
+   "amps": 7.35,
+   "motorLength_m": 35.832,
    "motors": [
     {
      "window": "G16",
@@ -209,10 +209,9 @@
       ]
      ],
      "length_m": 5.625,
-     "motor_Nm": null,
-     "amps": 1.6,
-     "ampsKnown": false,
-     "prepared": true
+     "motor_Nm": 10,
+     "amps": 0.5,
+     "ampsKnown": true
     },
     {
      "window": "F10",
@@ -292,10 +291,9 @@
       ]
      ],
      "length_m": 4.267,
-     "motor_Nm": null,
-     "amps": 1.6,
-     "ampsKnown": false,
-     "prepared": true
+     "motor_Nm": 10,
+     "amps": 0.5,
+     "ampsKnown": true
     },
     {
      "window": "F11",
@@ -339,10 +337,9 @@
       ]
      ],
      "length_m": 7.219,
-     "motor_Nm": null,
-     "amps": 1.6,
-     "ampsKnown": false,
-     "prepared": true
+     "motor_Nm": 10,
+     "amps": 0.5,
+     "ampsKnown": true
     },
     {
      "window": "G14",

@@ -534,6 +534,7 @@ def run_zone(z):
             bad = unary_union([p for p, zr, slab, rt in ceil_polys['unit'] if slab == 'GS7'])
             area = zp.difference(bad.buffer(0.15)) if not bad.is_empty else zp
             if area.is_empty or area.area < 0.5: area = zp
+        if z.get('lampKeepOut'): area = area.difference(box(*z['lampKeepOut']))   # [v0, u0, v1, u1]: the return grille of the AC and the way around it
         lp = kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
         for p in place_ceiling(z, lp, 'גוף תאורה שקוע בגבס'):
             if not p['inDrop']: p['label'] = 'גוף תאורה בתקרת הבטון (אין כאן הנמכה)'

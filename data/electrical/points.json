@@ -7962,24 +7962,24 @@
    "role": "ceilingLight",
    "label": "גוף תאורה שקוע בגבס",
    "ITM": [
-    179591.923,
-    576240.53
+    179594.209,
+    576241.305
    ],
    "loc": [
-    -0.287,
-    5.848
+    1.543,
+    7.423
    ],
    "mount": "ceiling",
    "normalITM": null,
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 286.81,
+   "H": 287.0,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.31,
-   "ceiling": "הנמכת גבס ‎+6.31",
+   "ceilingRel": 6.5,
+   "ceiling": "הנמכת גבס ‎+6.50",
    "slab": "RS1",
    "inDrop": true,
    "soffitRel": 6.65,
@@ -7994,12 +7994,12 @@
    "role": "ceilingLight",
    "label": "גוף תאורה שקוע בגבס",
    "ITM": [
-    179595.283,
-    576240.987
+    179596.074,
+    576240.562
    ],
    "loc": [
-    2.657,
-    7.53
+    3.55,
+    7.431
    ],
    "mount": "ceiling",
    "normalITM": null,

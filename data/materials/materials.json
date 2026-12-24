@@ -165,6 +165,12 @@
    "envMapIntensity": 1.0,
    "_note": "מסגרת אלומיניום – צבע לפי מסמך העיצוב (חסר)"
   },
+  "pergolaAlu": {
+   "color": "#5d646a",
+   "roughness": 0.45,
+   "envMapIntensity": 1.0,
+   "_note": "צלעות אלומיניום של הפרגולה. הגוון לא במקורות"
+  },
   "windowCoping": {
    "color": "#cfc9bd",
    "roughness": 0.55,

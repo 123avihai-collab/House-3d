@@ -91,7 +91,8 @@ export class Voice {
     this.box = h('div', { id: 'say', class: 'hidden' }, this.said, h('div', { class: 'say-row' }, box, h('button', { class: 'primary', onclick: send }, 'עשה'), h('button', { title: 'סגירה', 'aria-label': 'סגירה', onclick: () => this.close() }, '✕')));
     this.mic = h('button', { id: 'mic', title: 'להגיד מה לעשות', 'aria-label': 'להגיד מה לעשות', 'aria-pressed': 'false', onclick: () => this.on ? this.close() : this.open(SR) });
     this.mic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-    document.body.append(this.mic, this.box);
+    document.body.append(this.mic, this.box);   // the round button is for the remote; on the model it stands in the "מבט" list (Avihai 24.12.2026: "תזיז אותו")
+    const more = document.querySelector('#toolbar .tb-more'); if (more) { const b = h('button', { 'data-k': 'voice', title: 'להגיד או לכתוב מה לעשות', onclick: () => this.mic.click() }, 'דיבור למודל'); more.append(b); }
   }
   tell(t, cls = '') { this.said.className = 'say-t ' + cls; this.said.textContent = t; }
   heard(t) { const r = this.run(t); if (r === null) this.tell(`שמעתי: ${t}. לא הבנתי מה לעשות. לדוגמה: ${HELP[this.n = ((this.n ?? -1) + 1) % HELP.length]}`, 'no'); else this.tell(`${t} ← ${r}`, 'ok'); return r; }

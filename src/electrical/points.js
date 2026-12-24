@@ -42,9 +42,8 @@ export function buildElectricalPoints(ctx, add) {
       pos = L([p.ITM[0], p.ITM[1], p.H]);
       const m = new THREE.Mesh(new THREE.BoxGeometry(...(data.hvac?.units.some(u => u.point === p.id) ? D.acBox_m : D.plenumBox_m)), mat('pl', color)); m.position.copy(pos);
       m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(P.frame.v[0], 0, -P.frame.v[1]).normalize()); g.add(m);
-    } else if (p.mount === 'fan') {   // hangs from a light cross beam that is not in the plans
-      const F = D.fan, top = L([...p.hangFrom[0], p.hangH]), end = L([...p.hangFrom[1], p.hangH]), d = end.clone().sub(top), len = d.length(); pos = L([p.ITM[0], p.ITM[1], p.H]);
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(F.bar_m, F.bar_m, len), mat('fanBar', F.barColor)); bar.position.copy(top).addScaledVector(d, 0.5); bar.quaternion.setFromUnitVectors(Z, d.normalize()); g.add(bar);
+    } else if (p.mount === 'fan') {   // hangs from a rib of the pergola (data/architecture/pergola.json)
+      const F = D.fan, top = L([...p.hangFrom[0], p.hangH]); pos = L([p.ITM[0], p.ITM[1], p.H]);
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(F.rod_m, F.rod_m, top.y - pos.y, 10), mat('fanRod', F.color)); rod.position.copy(pos).setY((top.y + pos.y) / 2); g.add(rod);
       const rot = new THREE.Group(); rot.position.copy(pos); const parts = [new THREE.CylinderGeometry(F.hubR_m, F.hubR_m, F.hubH_m, 20).toNonIndexed()];
       for (let i = 0; i < F.blades; i++) parts.push(new THREE.BoxGeometry(F.blade_m, F.bladeT_m, F.bladeW_m).rotateX(F.pitch).translate(F.hubR_m + F.blade_m / 2, 0, 0).rotateY(i * 2 * Math.PI / F.blades).toNonIndexed());

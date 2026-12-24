@@ -19,8 +19,8 @@ export class InspectTool {
   activate() {  }
   deactivate() { this.app.tools.inside?.close(); this.clear(); }
   clear() { for (const o of this.group.children) if (o.userData.own) o.geometry.dispose(); this.group.clear(); this.marked = null; this.app.viewer.invalidate(); }
-  // the whole element that was clicked, over its full length / width / height (Avihai 22.12.2026): its own geometry drawn once more in
-  // the mark colour – strong where it is seen, faint where it runs behind / inside others – and its edges. No copy of the geometry.
+  // the whole element that was clicked, over its full length / width / height (Avihai 22.12.2026): its edges, and in
+  // the remote's mode also its own geometry in the mark colour – strong where it is seen, faint where it runs behind / inside others. No copy of the geometry.
   mark(comp) {
     const C = this.app.display.highlight, root = comp?.object; if (!root || C.skipLayers.includes(comp.tags.layer)) return;
     this.mats ||= { seen: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }),
@@ -32,14 +32,17 @@ export class InspectTool {
     // thick frame around the element: where it starts and where it ends
     const frame = (pos, src) => { const g = new LineSegmentsGeometry(); g.setPositions(pos); const l = new LineSegments2(g, this.mats.edge); l.userData.own = true; put(l, src, 10); };
     for (const l of lines) { const g = l.geometry.index ? l.geometry.toNonIndexed() : l.geometry; frame(g.attributes.position.array, l); if (g !== l.geometry) g.dispose(); }
+    // a frame only. The full colour stays for the screen that is run from the remote, seen from far (Avihai 24.12.2026: "מסגרת בלבד, בלי הקיר השקוף הכתום")
+    const full = document.body.matches('.house-only, .remote');
     root.traverse((o) => {
       if (!o.isMesh || !o.visible || o.userData.sectionCap || !o.geometry?.attributes?.position) return;
-      for (const [mat, order] of [[this.mats.behind, 8], [this.mats.seen, 9]]) {
+      for (const [mat, order] of full ? [[this.mats.behind, 8], [this.mats.seen, 9]] : []) {
         const m = o.isInstancedMesh ? new THREE.InstancedMesh(o.geometry, mat, 0) : new THREE.Mesh(o.geometry, mat);
         if (o.isInstancedMesh) { m.instanceMatrix = o.instanceMatrix; m.count = o.count; m.frustumCulled = false; }
         put(m, o, order);
       }
-      if (lines.length || o.isInstancedMesh) return;
+      if (lines.length || (o.isInstancedMesh && full)) return;
+      if (o.isInstancedMesh) { const bx = new THREE.Box3().setFromObject(o), s = bx.getSize(new THREE.Vector3()), c = bx.getCenter(new THREE.Vector3()), q = new THREE.BoxGeometry(s.x, s.y, s.z).translate(c.x, c.y, c.z), e = new THREE.EdgesGeometry(q); frame(e.attributes.position.array, { matrixWorld: new THREE.Matrix4() }); q.dispose(); e.dispose(); return; }
       const E = this.snap.edgesOf(o.geometry); if (!E) return;
       frame(E.pos, o);
     });

@@ -270,7 +270,7 @@ export class TilingWorkshop {
       const grp = new THREE.Group(); grp.add(m);
       const q = lay.q, sz = lay.size;
       const it = F.add(grp, { floor: z.floor, step: 'tiling', layer: z.r.outdoor || z.tileLayer?.id === 'extTile' ? 'extTile' : 'floorTile' }, {
-        name: `ריצוף ${sz.label} ${fin.label} – ${z.name}`, kind: 'tiles', id: 'TL-' + hash(z.key), pickable: true,
+        name: `ריצוף ${sz.label} ${fin.label} – ${F.ctx.data.layers.tileNames?.[z.key] || z.name}`, kind: 'tiles', zone: z.follow || z.key, id: 'TL-' + hash(z.key), pickable: true,
         ...(z.r.variant ? { variant: z.r.variant, status: 'provisional' } : {}),
         rows: [...(z.follow ? [['המשך', `${z.r.grid ? `ריצוף החוץ (רשת משותפת – ${this.C.gridGroups?.[z.r.grid]?.label || z.r.grid})` : `הריצוף של ${this.zoneBy[z.follow]?.name || z.follow}`} – אותו אריח, אותה רשת, הפוגות ממשיכות (הצעה ${z.r.variant?.change}, לא בכמויות)`]] : []),['אזור', `${z.name} (${FLOOR_HE[z.floor]})`], ['אריח', `${sz.label} ס"מ · ${fin.label} · ${lay.pat.label} · ${lay.dir.label}`], ['פוגה / רובה', `${c.joint_mm} מ"מ · רובה ${gr.label}`],
           ['שטח', `${f2(q.area_m2)} מ"ר`], ['אריחים', `${q.full} שלמים + ${q.cut} חתוכים${q.slivers ? ` (${q.slivers} צרים מ-5 ס"מ!)` : ''}`],

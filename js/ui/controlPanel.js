@@ -14,7 +14,7 @@ export function controlPanel(app, h) {
   if (ui.panelView.remote && mem.tab === 'power') mem.tab = 'lights';   // on the remote the board has a place of its own
   root.append(h('div', { class: 'seg ctl-tabs' }, [['power', 'לוח חשמל'], ['lights', 'תאורה'], ['shutters', 'תריסים'], ['doors', 'חלונות']].filter(([id]) => id !== 'power' || !ui.panelView.remote).map(([id, t]) => h('button', { class: mem.tab === id ? 'on' : '', 'data-ctl': id, onclick: () => pick(id) }, t))));
 
-  root.append(b('תוכנית חשמל, מבט על', () => ui.openPlan(), { cls: 'elopen', act: 'plan', title: 'איפה כל מפסק ושקע, ומה כל מפסק מדליק' }));
+  root.append(b('תוכנית הבית עם המפסקים', () => ui.openPlan(), { cls: 'elopen', act: 'plan', title: 'איפה כל מפסק ושקע, ומה כל מפסק מדליק' }));
   const Q = offNow(null, C.live); if (!Q.none) root.append(h('div', { class: 'ctl-off' + (Q.cut ? ' cut' : '') }, h('span', {}, Q.text), b('הרם הכול', () => raiseAll(C.live), { cls: 'primary', act: 'raise' })));
   if (mem.tab === 'shutters') {
     root.append(h('div', { class: 'btns' }, b('סגור הכול', () => C.all(0), { cls: 'primary', act: 'closeAll' }), b('פתח הכול', () => C.all(1), { cls: '', act: 'openAll' }), b('עצור', () => C.shutters.forEach(o => C.halt(o)), { cls: '', act: 'stopAll' })));
@@ -40,6 +40,7 @@ export function controlPanel(app, h) {
   if (mem.tab === 'doors') {
     const items = [], it = (id) => app.registry.items.find(i => i.meta.id === id), look = (o) => app.tools.search.show(o);
     for (const [id, t] of [['G09-leaves', 'חלון הממ"ד'], ['G21-leaf', 'דלת הממ"ד']]) { const o = it(id); if (o) items.push([id, t, () => o.meta.toggleState() ? 'פתוח' : 'סגור', () => o.meta.onClick(), () => look(o)]); }
+    const N = it('G09-leaves')?.meta.niches; if (N) root.append(h('label', { class: 'row lrow' }, h('span', {}, 'לראות דרך קיר הממ"ד לאן הכנפיים נכנסות'), h('input', { type: 'checkbox', checked: N(), 'data-act': 'niches', onchange: (e) => N(e.target.checked) })));
     const H = app.modules.finishes?.hatches || app.modules.finishes?.F?.hatches; if (H) for (const id of Object.keys(H.lids)) items.push([id, `מכסה חדר המכונות ${id}`, () => H.lids[id].t > 0.5 ? 'פתוח' : 'סגור', () => H.toggle(id), null]);
     const p = it('MC'); if (p) items.push(['MC', 'ארון החשמל בפילר', () => 'פותח וסוגר', () => p.meta.onClick(), () => look(p)]);
     const V = C.leaves.filter(m => !m.it.variant || m.item.object.visible), row = (m) => [`WL-${m.it.id}`, `${m.it.kind === 'vitrine' ? 'ויטרינה' : 'חלון'} ${m.it.id}`, () => m.target ? 'פתוח' : 'סגור', m.toggle, () => C.lookWindow(m.it.id)];

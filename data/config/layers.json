@@ -29,6 +29,7 @@
       {"label": "עמודי קומה א'", "layers": ["firstColumns"], "colorOf": "עמודים"},
       {"label": "תקרת הגג", "layers": ["firstCeiling"], "colorOf": "רצפות ותקרות"},
       {"label": "מעקות וקורות הגג", "layers": ["roofWalls", "roofCeilingBeams"], "colorOf": "מעקות גג"},
+      {"label": "צלעות הפרגולות", "layers": ["pergolaRibs"]},
       {"label": "תמיכות זמניות וקוצים", "layers": ["props", "starters"]} ] },
     { "id": "walls", "label": "קירות בלוקים", "rows": [
       {"label": "קירות ומחיצות", "layers": ["blockWalls"]},
@@ -68,14 +69,15 @@
       {"label": "צנרת גז ופיר", "layers": ["hvacPipes"]},
       {"label": "ניקוזים", "layers": ["hvacDrains"]},
       {"label": "מדחסים על הגג", "layers": ["hvacRoof"]} ] },
+    { "id": "tile", "label": "ריצוף", "rows": [
+      {"label": "פנים", "layers": ["floorFill", "floorScreed", "floorAdhesive", "floorTile"]},
+      {"label": "חוץ", "layers": ["extFill", "extProofing", "extAdhesive", "extTile"]},
+      {"label": "בריכה", "layers": ["poolTile", "poolCoping"]},
+      {"label": "מכסי חדר המכונות", "layers": ["poolHatches"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
       {"label": "הנמכות תקרה", "layers": ["droppedCeiling", "droppedFrame"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
       {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
-      {"label": "ריצוף פנים", "layers": ["floorFill", "floorScreed", "floorAdhesive", "floorTile"]},
-      {"label": "ריצוף חוץ", "layers": ["extFill", "extProofing", "extAdhesive", "extTile"]},
-      {"label": "ריצוף הבריכה", "layers": ["poolTile", "poolCoping"]},
-      {"label": "מכסי חדר המכונות", "layers": ["poolHatches"]},
       {"label": "חיפוי חוץ", "layers": ["claddingSchlicht", "claddingAluminium", "claddingOther"]} ] },
     { "id": "marks", "label": "סימונים וקווים", "rows": [
       {"label": "סימון באדום", "layers": ["ownerChanges", "attentionMarks"], "red": true},
@@ -94,7 +96,16 @@
       {"label": "קווים ומספרי מגרשים בסביבה", "layers": ["neighborLotLines", "neighborBuildingLines", "neighborLabels", "contextParcels", "itmGrid"]},
       {"label": "בתי שכנים כגושים", "layers": ["neighborHouses", "neighborEnvelopes"]} ] }
   ],
- "groups": [
+ "_docTile": "קטגוריית ריצוף (js/ui/tilePanel.js): לכל אזור השכבות שלו, מהבטון ומעלה. tileSteps = 'עד איזו שכבה', לפי מקום בסדר",
+  "tileKinds": [
+    { "id": "in", "area": "פנים", "label": "פנים, מהבטון למעלה", "layers": [["floorFill", "מילוי סומסום וחול"], ["floorScreed", "מדה"], ["floorAdhesive", "דבק"], ["floorTile", "אריח"]] },
+    { "id": "out", "area": "חוץ", "label": "חוץ ומרפסות, מהבטון למעלה", "layers": [["extFill", "בטון שיפועים"], ["extProofing", "איטום"], ["extAdhesive", "דבק"], ["extTile", "אריח"]] },
+    { "id": "pool", "area": "בריכה", "label": "בריכה", "layers": [["poolTile", "אריחי הבריכה"], ["poolCoping", "קופינג"]] },
+    { "id": "more", "label": "מכסים", "layers": [["poolHatches", "מכסי חדר המכונות"]] }
+  ],
+  "tileNames": {"unit@179593.75,576242.50": "יחידות הדיור", "ground@179593.25,576243.50": "ממ\"ד", "ground@179599.75,576240.00": "סלון, אוכל ומטבח", "ground@179595.75,576236.75": "שירותי אורחים", "ground@179593.50,576237.50": "חדר שינה", "ground@179593.00,576246.75": "רחצה הורים", "ground@179590.25,576238.50": "חדר רחצה", "first@179601.75,576240.25": "גלריה", "first@179596.50,576244.25": "חדר 1 (צפון)", "first@179595.25,576241.00": "חדר 2 (דרום)", "first@179592.25,576243.25": "רחצה, חדר 1", "first@balcony-1": "מרפסת צפונית", "first@balcony-2": "מרפסת דרומית"},
+  "tileSteps": ["מילוי", "מדה או איטום", "דבק", "אריח"],
+  "groups": [
   {
    "id": "terrainStreet",
    "label": "קרקע, מדרכה וכביש",
@@ -509,6 +520,11 @@
     {
      "id": "roofCeilingBeams",
      "label": "קורות גג ופרגולות (K-41)",
+     "visible": true
+    },
+    {
+     "id": "pergolaRibs",
+     "label": "צלעות הפרגולות (אדריכל, לא בתוכניות הקונסטרוקטור)",
      "visible": true
     },
     {

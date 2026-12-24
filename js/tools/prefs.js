@@ -111,7 +111,7 @@ export class Prefs {
   // covered the beams and columns. The finishes that are off by default go off once; from then on the model opens as it was left
   heal4(p) {
     if (p.healed4) return; p.healed4 = true; const L = p.last?.layers; if (!L) return;
-    const D = this.app.defaults.layers; for (const id of this.app.data.layers.subjects.find(x => x.id === 'fin').rows.flatMap(r => r.layers)) if (D[id] === false && L[id]) L[id] = false;
+    const D = this.app.defaults.layers; for (const id of this.app.data.layers.subjects.filter(x => ['fin', 'tile'].includes(x.id)).flatMap(x => x.rows.flatMap(r => r.layers))) if (D[id] === false && L[id]) L[id] = false;
   }
   // one-time (Avihai 24.12.2026: "אני רציתי אותה, אין לי אותה"): with no saved view yet, what was shown last becomes the first one
   heal5(p) {
@@ -123,8 +123,12 @@ export class Prefs {
   heal6(p) {
     if (p.healed6) return; p.healed6 = true; if (p.last?.layers) p.last.layers.droppedCeiling = p.last.layers.droppedFrame = true;
   }
+  // one-time (Avihai 24.12.2026: "לא עשינו אבל צלעות של הפרגולה"): the new ribs show also in the views saved before them
+  heal7(p) {
+    if (p.healed7) return; p.healed7 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.pergolaRibs = true;
+  }
   restore(p) {
-    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p);
+    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);

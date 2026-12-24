@@ -31,7 +31,7 @@ export function buildMamad(ctx) {
 
   // "איפה החלונות של הממ"ד מתחבאים" (Avihai 24.12.2026): while a leaf is open the mamad walls are see-through, so the leaf is seen inside its
   // hollow niche (window) or beside the opening (door); closing it brings the concrete back
-  const ghosts = new Map(), swapped = new Map(), insides = [];
+  const ghosts = new Map(), swapped = new Map(), insides = []; let look = false;   // the look into the niches is his own switch (24.12.2026: "הוא הוריד לי פה קיר", nothing turns see-through by itself)
   const lookIn = (on) => {
     for (const n of insides) n.visible = on;
     if (!on) { for (const [m, old] of swapped) { if (m.material === ghosts.get(old)) m.material = old; m.castShadow = true; } swapped.clear(); return; }
@@ -46,7 +46,7 @@ export function buildMamad(ctx) {
   const movers = [];
   const slider = (parts) => {     // parts: [{ object, shift: Vector3 (closed -> open) }]
     const s = { t: 0, target: 0, parts: parts.map(p => ({ ...p, home: p.object.position.clone() })) };
-    s.toggle = () => { s.target = s.target ? 0 : 1; lookIn(movers.some(m => m.target)); viewer.invalidate(); return s.target; };
+    s.toggle = () => { s.target = s.target ? 0 : 1; lookIn(look && movers.some(m => m.target)); viewer.invalidate(); return s.target; };
     movers.push(s); return s;
   };
   viewer.updaters.push((dt) => {
@@ -62,7 +62,7 @@ export function buildMamad(ctx) {
   });
   const hook = (id, s, items) => {     // the cast frame (js/geometry/openings.js) toggles it too
     for (const it of registry.items) if (it.meta.id === id && it.tags.layer === 'mamadFrames') items.push(it);
-    for (const it of items) { it.meta.onClick = s.toggle; it.meta.toggleState = () => s.target; it.meta.toggleSettled = () => s.t === s.target; }
+    for (const it of items) { it.meta.onClick = s.toggle; it.meta.toggleState = () => s.target; it.meta.niches = (v) => { if (v !== undefined) { look = v; lookIn(look); viewer.invalidate(); } return look; }; it.meta.toggleSettled = () => s.t === s.target; }
   };
   const HINT = 'לחיצה פותחת וסוגרת. כשפתוח, קירות הממ"ד נהיים שקופים ורואים איפה הכנף.';
   let count = 0;

@@ -8,6 +8,7 @@ import { ic } from './icons.js';
 import { tidy } from './tidy.js';
 import { electricBoard } from './electricBoard.js';
 import { ElectricPlan } from './electricPlan.js';
+import { tilePanel } from './tilePanel.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
 import { hvacPanel } from '../../src/hvac/index.js';
@@ -161,8 +162,9 @@ export class UI {
       const on = !document.body.classList.contains('tb-open'); document.body.classList.toggle('tb-open', on);
       tb.querySelector('[data-k="more"]').classList.toggle('on', on);
     } }, lbl('eye', 'מבט')), more);
-    tb.insertBefore(h('button', { 'data-k': 'mine', title: 'מה מוצג: התצוגות ששמרת ושקיפות', onclick: () => this.quick() }, lbl('layers', 'מוצג')), tb.querySelector('[data-k="more"]'));
-    document.addEventListener('pointerdown', (e) => { if (this.quickBox && !this.quickBox.contains(e.target) && !e.target.closest('[data-k="mine"], dialog, .ask')) this.quick(false); }); app.store.on(() => this.quickBox && this.drawQuick());
+    tb.insertBefore(h('button', { 'data-k': 'mine', title: 'מה מוצג: התצוגות ששמרת ושקיפות', onclick: () => this.quick(this.quickBox?.dataset.kind !== 'mine') }, lbl('layers', 'מוצג')), tb.querySelector('[data-k="more"]'));
+    tb.insertBefore(h('button', { 'data-k': 'openings', title: 'פתיחה וסגירה של כל התריסים והחלונות', onclick: () => this.quick(this.quickBox?.dataset.kind !== 'openings', 'openings') }, lbl('window', 'פתחים')), tb.querySelector('[data-k="more"]'));
+    document.addEventListener('pointerdown', (e) => { if (this.quickBox && !this.quickBox.contains(e.target) && !e.target.closest('[data-k="mine"], [data-k="openings"], dialog, .ask')) this.quick(false); }); app.store.on(() => this.quickBox && this.drawQuick());
     const fold = () => { document.body.classList.remove('tb-open'); tb.querySelector('[data-k="more"]').classList.remove('on'); };
     document.addEventListener('pointerdown', (e) => { if (!tb.contains(e.target)) fold(); });
     more.append(h('button', { title: 'מבט כללי', onclick: () => app.nav.goTo(app.nav.viewpoints()[0]) }, 'כללי'));
@@ -359,7 +361,7 @@ export class UI {
     const fl = new Set(B.filter(([, b]) => b.floor).flatMap(([id]) => [...I[id].floors])); if (fl.size) P.floors = Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, fl.has(k) ? { ...f, visible: true } : f]));
     return P;
   }
-  finishLayers() { return this.app.data.layers.subjects.find(x => x.id === 'fin').rows.flatMap(r => r.layers); }
+  finishLayers() { return this.app.data.layers.subjects.filter(x => ['fin', 'tile'].includes(x.id)).flatMap(x => x.rows.flatMap(r => r.layers)); }
   // a small line on the model itself when what is shown is not the whole house, or the finishes cover the concrete – with one button
   syncChip(s = this.app.store.get()) {
     if (!this.chip) { this.chip = h('div', { id: 'viewchip', class: 'hidden' }); this.$('viewport').append(this.chip); }
@@ -394,18 +396,25 @@ export class UI {
     S.set({ layers: { ...s.layers, ...Object.fromEntries(use.map(i => [i, on])) }, ...(on ? this.unblock(use, s) : {}) }, { label: 'layer' });
   }
   // quick access from the toolbar (Avihai 24.12.2026: "גישה מהירה", "אני פשוט אשמור את זה"): his saved views, one press each, and the see-through switch
-  quick(on = !this.quickBox) {
-    this.quickBox?.remove(); this.quickBox = null; const btn = document.querySelector('#toolbar [data-k="mine"]'); btn?.classList.toggle('on', on); if (!on) return;
-    this.quickBox = h('div', { id: 'quick' }); (document.body.classList.contains('remote') ? document.body : document.getElementById('viewport')).append(this.quickBox); this.drawQuick();
+  // and the shutters and windows of the whole house (Avihai 24.12.2026: "קיצור מהיר לפתיחת התריסים והחלונות. בסרגל המהיר")
+  quick(on = !this.quickBox, kind = 'mine') {
+    this.quickBox?.remove(); this.quickBox = null; for (const k of ['mine', 'openings']) document.querySelector(`#toolbar [data-k="${k}"]`)?.classList.toggle('on', on && k === kind); if (!on) return;
+    this.quickBox = h('div', { id: 'quick', 'data-kind': kind }); (document.body.classList.contains('remote') ? document.body : document.getElementById('viewport')).append(this.quickBox); this.drawQuick();
+  }
+  drawOpenings(box) {
+    const C = this.app.tools.control; if (!C?.rooms) return box.replaceChildren('אין נתונים'); const b = (t, k, fn) => h('button', { 'data-op': k, onclick: fn }, t), pair = (name, k, fn) => h('div', { class: 'q-open' }, h('b', {}, name), b('פתח', k + '1', () => fn(1)), b('סגור', k + '0', () => fn(0)));
+    if (box.childElementCount) return;
+    box.append(pair('תריסים', 'sh', (v) => C.all(v)), pair('חלונות', 'wn', (v) => C.openAll(v)), pair('הכול יחד', 'al', (v) => { C.all(v); C.openAll(v); }), h('button', { class: 'q-row', 'data-op': 'one', onclick: () => { this.quick(false); this.openTab('operate'); } }, 'חלון אחד או חדר אחד'));
   }
   drawQuick() {
+    if (this.quickBox?.dataset.kind === 'openings') return this.drawOpenings(this.quickBox);
     const P = this.app.prefs, box = this.quickBox; if (!box || !P) return; const vs = P.list(), all = h('button', { class: 'q-row', 'data-q': 'plain', title: 'בלי אינסטלציה, חשמל ומיזוג', onclick: () => { P.current = null; this.showAll(false); for (const i of ['pipes', 'el', 'hvac']) this.subject(i, false); this.toast('הכול, בלי מערכות'); } }, 'הכול, בלי מערכות');
     const save = async () => { const n = vs.length ? await askText('שם לתצוגה', `תצוגה ${vs.length + 1}`) : 'התצוגה שלי'; if (!n?.trim()) return; P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.drawQuick(); };
     box.replaceChildren(h('b', {}, 'מה מוצג'),
       ...vs.map(v => h('div', { class: 'q-view' + (v.id === P.current ? ' on' : '') }, h('button', { class: 'q-row', 'data-view': v.id, onclick: () => { P.use(v.id); this.toast(v.name); this.drawQuick(); } }, v.name),
         h('button', { class: 'small', title: `לשמור ב"${v.name}" את מה שמוצג עכשיו`, onclick: async () => { if (await askConfirm(`להחליף את "${v.name}" במה שמוצג עכשיו?`, { ok: 'החלף' })) { P.update(v.id); P.current = v.id; this.toast(`"${v.name}" עודכנה`); this.drawQuick(); } } }, 'עדכן'),
         h('button', { class: 'small x', title: `מחיקת "${v.name}"`, 'aria-label': `מחיקת "${v.name}"`, onclick: async () => { if (await askConfirm(`למחוק את "${v.name}"?`, { ok: 'מחק', danger: true })) { P.remove(v.id); this.drawQuick(); } } }, '✕'))),
-      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), this.seeBox());
+      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.seeBox());
   }
   // nothing turns see-through by itself (Avihai 24.12.2026: "רק אם אני בוחר"): only the sliders and the switch under "שקיפות". One press puts all back to 100%
   opaque() {
@@ -436,6 +445,7 @@ export class UI {
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
+    if (s.tileZones) R.push({ k: 'tile', t: 'ריצוף: מוצגים רק חלק מהאזורים', b: 'כל האזורים', p: { tileZones: null } });
     if (s.elShow && !s.elCircuit) R.push({ k: 'elShow', t: `חשמל: מוצגים רק ${this.app.modules.electrical.circuits.KINDS.filter(k => k.ids.some(i => s.elShow.includes(i))).map(k => k.label).join(', ') || 'הקווים שנבחרו'}`, b: 'כל הקווים', p: { elShow: null } });
     if (s.elCircuit) R.push({ k: 'elLine', t: `חשמל: מוצג רק קו ${s.elCircuit}`, b: 'כל הקווים', p: { elCircuit: null } });
     if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'שקיפות: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
@@ -501,7 +511,7 @@ export class UI {
           col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers, x)(e.target.checked) }));
       };
       box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
-        ...(x.id === 'el' && app.modules.electrical?.circuits ? [cabinet(app, h), h('details', { class: 'cc-more' }, h('summary', {}, 'שכבות החשמל, אחת אחת'), ...x.rows.map(row))] : x.rows.map(row))), false));
+        ...(x.id === 'el' && app.modules.electrical?.circuits ? [cabinet(app, h), h('details', { class: 'cc-more' }, h('summary', {}, 'שכבות החשמל, אחת אחת'), ...x.rows.map(row))] : x.id === 'tile' ? tilePanel(app, h, { isOn, row }) : x.rows.map(row))), false));
     }
     wrap.append(box);
 
@@ -998,7 +1008,7 @@ export class UI {
 
         h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
     const more = (t, x) => x && h('details', { class: 'elmore' }, h('summary', {}, t), x);
-    return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית חשמל, מבט על'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
+    return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
   openPlan(floor) { (this.ePlan ||= new ElectricPlan(this.app, h)).open(floor); }

@@ -256,7 +256,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     if (info.walk !== 'ok') errors.push('walk on slab: ' + info.walk);
     // panel (11.11): every tab has a main button; a saved view never "resets" when a layer is added later; the two
     // waterproofing layers are separate; the left toolbar has no pipe / section button and 📝 = edit mode
-    info.panel = await page.evaluate(() => {
+    info.panel = await page.evaluate(async () => {
       const a = window.__app, U = a.ui, P = a.prefs, bad = [];
       for (const [id] of U.tabs) { U.openTab(id); if (!document.querySelector(`.mainbar button.on`) || U.tab !== id) bad.push('tab ' + id); }
       if (U.sectionOf('sun').id !== 'view' || U.sectionOf('fixes').id !== 'review' || U.sectionOf('finishes').id !== 'data') bad.push('sections');
@@ -285,7 +285,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       }
       // the X / Y / Z icon has its switch; a click marks the whole element and a new click / hiding it clears the mark
       const ax = () => document.querySelector('.cc [data-quality="houseAxes"] input'); ax().click(); if (a.frame.icon.visible) bad.push('axes off'); U.refreshPanel(); ax().click(); if (!a.frame.icon.visible) bad.push('axes on');
-      const T = a.tools.inspect, bm = a.registry.items.find(i => i.meta.id === 'B-53'); T.showFor(bm); if (T.marked !== bm || T.group.children.length < 3) bad.push('mark');
+      const T = a.tools.inspect, bm = a.registry.items.find(i => i.meta.id === 'B-53'); T.showFor(bm); if (T.marked !== bm || T.group.children.length < 1 || T.group.children.some(o => o.isMesh && !o.isLineSegments2)) bad.push('mark');
       a.store.set({ layers: { ...K, [bm.tags.layer]: false } }, { record: false }); if (T.group.children.length) bad.push('mark stays'); a.store.set({ layers: K }, { record: false }); U.showInfo(null);
       const frame = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'שלד').querySelector('summary input');
       a.store.set({ layers: { ...K, groundColumns: true } }); frame().click(); const off = a.store.get().layers.groundColumns; if (off === false) frame().click();
@@ -319,6 +319,14 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       back(); if (box('pipes').checked && !box('pipes').indeterminate) box('pipes').click(); box('pipes').click();
       const conc = ['groundWalls', 'ceilingBeams', 'groundColumns'].map(l => a.registry.items.find(i => i.tags.layer === l)); const op = () => conc.map(i => { let m; i.object.traverse(o => { if (o.isMesh) m ||= [o.material].flat()[0]; }); return m.opacity; });
       if (op().some(v => v < 1)) bad.push('see-through by itself ' + op()); document.querySelector('.vm [data-see]').click(); if (op().some(v => v > 0.5)) bad.push('see-through switch ' + op()); document.querySelector('.vm [data-see]').click(); if (op().some(v => v < 1)) bad.push('concrete stays see-through ' + op());
+      // model 64: the tiling subject – areas and every layer; the ribs of the pergolas; shutters and windows from the toolbar; the plan with the architect's lines; no microphone on the model
+      const S0 = a.store.get(), Q = (x) => document.querySelector(x), kinds = a.data.layers.tileKinds.flatMap(k => k.layers.map(l => l[0])), tiled = a.data.layers.subjects.find(x => x.id === 'tile').rows.flatMap(r => r.layers); if (kinds.join() !== tiled.join()) bad.push('tile layers listed twice differ');
+      a.store.set({ systemFilter: null, stageIndex: a.registry.steps.length - 1, floors: Object.fromEntries(Object.entries(S0.floors).map(([k, f]) => [k, { ...f, visible: true, slab: true }])) }, { record: false }); U.openTab('control'); Q('[data-tile="out"]').click(); const tv = () => a.registry.items.filter(i => i.object.visible && tiled.includes(i.tags.layer)); if (!tv().length || tv().some(i => /^floor/.test(i.tags.layer) && i.tags.floor === 'ground')) bad.push('tiling outside only');
+      Q('[data-tile="ground@179593.50,576237.50"]').click(); Q('[data-tile="out"]').click(); if (new Set(tv().map(i => i.meta.zone)).size !== 1 || tv().length < 3) bad.push('tiling of one room ' + tv().length); Q('[data-tile="step0"]').click(); if (tv().length !== 1) bad.push('tiling first layer ' + tv().length); Q('[data-tile="all"]').click(); if (a.store.get().tileZones) bad.push('tiling all');
+      if (a.registry.items.filter(i => i.tags.layer === 'pergolaRibs').length !== a.data.pergola.sets.length) bad.push('pergola ribs');
+      Q('#toolbar [data-k="openings"]').click(); const C = a.tools.control; Q('[data-op="al1"]').click(); if (C.leaves.some(o => !o.target) || !C.shutters.some(o => o.target === 1)) bad.push('open all'); Q('[data-op="al0"]').click(); if (C.leaves.some(o => o.target) || C.shutters.some(o => o.target)) bad.push('close all'); U.quick(false);
+      if (getComputedStyle(Q('#mic')).display !== 'none' || !Q('#toolbar [data-k="voice"]')) bad.push('microphone'); a.store.set(S0, { record: false });
+      U.openPlan('ground'); await new Promise(r => setTimeout(r, 1500)); if (!Q('.ep-arch.furn') || document.querySelectorAll('.ep-size').length < 15) bad.push('plan lines'); U.ePlan.close();
       return bad.length ? bad.join(' | ') : 'ok';
     });
     // element card: at the side, never over the element; the way inside shows the sheet's steel and comes back

@@ -328,8 +328,8 @@ class Finishes {
     for (const r of [...this.TL.rooms, ...(this.EX?.rooms || []), ...(this.TL.proposalRooms || [])]) for (const l of r.layers || []) for (const p of r.parts) {
       if (r.hatch) continue;   // a hatch lid: its tray is drawn by src/tiling/hatches.js, its tiles by the workshop
       if ((l.id === 'floorTile' || l.id === 'extTile') && this.tiling?.has(r.room)) continue;   // tiles chosen in the workshop – drawn by src/tiling instead of the placeholder
-      const vk = r.variant ? `|${r.variant.change}:${r.variant.show}` : '';
-      const g = byLayer[l.id + '|' + r.floor + vk] ||= { l, fl: r.floor, pts: [], map: [], rooms: new Set(), outdoor: !!r.outdoor, variant: r.variant };
+      const vk = '|' + r.room + (r.variant ? `|${r.variant.change}:${r.variant.show}` : '');   // one item per area, so one room can be shown alone
+      const g = byLayer[l.id + '|' + r.floor + vk] ||= { l, fl: r.floor, zone: r.follow || r.room, name: this.ctx.data.layers.tileNames?.[r.room] || this.tiling?.zoneBy[r.room]?.name || r.zoneName || r.roomName || this.rooms?.[r.room]?.name, pts: [], map: [], rooms: new Set(), outdoor: !!r.outdoor, variant: r.variant };
       const z0 = this.layerZ(r, l, 'z0'), z1 = this.layerZ(r, l, 'z1');
       const at = (z, E, N) => typeof z === 'function' ? z(E, N) : z;
       const tris = (z) => r.zAt ? this.slopedTris(p.ringITM, p.holesITM, z) : this.ringTris(p.ringITM, p.holesITM, z);
@@ -368,8 +368,8 @@ class Finishes {
       const thick = g.outdoor && d.thickness_m == null ? `${f2(Math.min(...ls.map(x => x.min_m)) * 100)}–${f2(Math.max(...ls.map(x => x.max_m)) * 100)} ס"מ, ממוצע ${f2(vol / area * 100)} (משתנה לאורך השיפוע – זמני)`
         : `${f2(g.l.thickness_m * 100)} ס"מ (${d.status === 'placeholder' ? 'מקום שמור' : 'זמני'})`;
       this.add(grp, { floor: g.fl, step: 'tiling', layer: g.l.id }, {
-        name: `${d.label} – ${g.outdoor ? 'חוץ' : FLOOR_HE[g.fl]}${g.variant ? ` (${rs[0]?.roomName || 'הצעה ' + g.variant.change})` : ''}`, kind: 'floorLayer',
-        id: g.l.id + '-' + g.fl + (g.variant ? '-' + g.variant.change : ''), ...(g.variant ? { variant: g.variant, status: 'provisional' } : {}),
+        name: `${d.label} – ${g.name || (g.outdoor ? 'חוץ' : FLOOR_HE[g.fl])}`, kind: 'floorLayer', zone: g.zone,
+        id: g.l.id + '-' + [...g.rooms][0] + (g.variant ? '-' + g.variant.change : ''), ...(g.variant ? { variant: g.variant, status: 'provisional' } : {}),
         rows: [['שכבה', d.label], ...(g.variant ? [['הצעה', `${g.variant.change} – לא בכמויות; ${rs[0]?.source || ''}`]] : []), ['שטח', `${f2(area)} מ"ר`], ['עובי', thick],
           ['נפח', `${f2(vol)} מ"ק`], ['סדר', g.outdoor || /^ext/.test(g.l.id) ? 'רצפת בטון → בטון שיפועים → איטום → דבק → אריח חוץ' : 'יציקה → סומסום → טיט / מדה → דבק → אריח'],
           ...(g.outdoor ? [['אזורים', rs.map(r => `${r.roomName} (${r.slab})`).join(' · ')], ['מצב', '⚠ זמני – אין פרט ריצוף / איטום חוץ במקורות (open-issues #170, #200)'],
@@ -393,7 +393,7 @@ class Finishes {
       const strips = (h_) => Math.max(1, Math.floor((sz.w_m + 1e-9) / h_)) * Math.max(1, Math.floor((sz.l_m + 1e-9) / S.pieces[0].width_m));
       const tr = S.pieces.filter(p => p.kind === 'tread'), rs = S.pieces.filter(p => p.kind === 'riser');
       const tiles = Math.ceil(tr.length / strips(Math.max(...tr.map(p => p.depth_m)))) + Math.ceil(rs.length / strips(Math.max(...rs.map(p => p.height_m))));
-      this.add(grp, { floor: S.floor, step: 'tiling', layer: 'extTile' }, { name: `ריצוף מדרגות ${S.id} – מדרכים ורומים`, kind: 'stairTiles', id: 'stairTiles-' + S.id, status: 'provisional',
+      this.add(grp, { floor: S.floor, step: 'tiling', layer: 'extTile' }, { name: `ריצוף מדרגות ${S.id} – מדרכים ורומים`, kind: 'stairTiles', zone: 'ext:ST3L', id: 'stairTiles-' + S.id, status: 'provisional',
         rows: [['אריח', `${sz.label} · ${fin.label} (כמו רשת ריצוף החוץ)`], ['מדרכים', `${S.treads} · ${f2(S.treadArea_m2)} מ"ר`], ['רומים', `${S.risers} · ${f2(S.riserArea_m2)} מ"ר`],
           ['שכבות', `דבק ${Math.round(S.adhesive_m * 1000)} מ"מ + אריח ${Math.round(S.tile_m * 1000)} מ"מ – זמני`], ['אריחים', `${tiles} (חיתוך רצועות מאריח ${sz.label}, בלי רזרבה)`],
           ['מפלסים', 'הגמר לפי המקור (‎−2.62 ← 280.31); הבטון זז פנימה בעובי האריח + הדבק'], ['מצב', '⚠ זמני – פרט מדרגה (אף / פנל צד) לא במקורות (open-issues #215)']],
@@ -445,7 +445,7 @@ class Finishes {
         const grp = new THREE.Group(); grp.add(m);
         const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(g.lines, 3));
         const ln = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: new THREE.Color(g.grout).multiplyScalar(this.ctx.data.display.tiling?.riserJointShade ?? 0.75) })); ln.userData.keep = true; grp.add(ln);
-        this.add(grp, { floor: 'ground', step: 'tiling', layer: 'extTile' }, { name: 'חיפוי פרונט מדרגות – ריצוף חוץ', kind: 'riserTiles', id: 'risers-' + g.fin.color, status: 'provisional',
+        this.add(grp, { floor: 'ground', step: 'tiling', layer: 'extTile' }, { name: 'חיפוי פרונט מדרגות – ריצוף חוץ', kind: 'riserTiles', zone: this.EX.risers.map(R => R.hi), id: 'risers-' + g.fin.color, status: 'provisional',
           rows: [['קצוות', this.EX.risers.map(R => `${this.EX.rooms.find(r => r.room === R.hi)?.roomName} ← ${this.EX.rooms.find(r => r.room === R.lo)?.roomName}: ${f2(R.length_m)} מ' · עד ${Math.round(R.maxStep_m * 100)} ס"מ`).join(' | ')],
             ['שטח', `${f2(area)} מ"ר · ${pieces} חלקים`], ['פוגות', 'בהמשך קווי הפוגה של האריחים באזור הגבוה (הרשת המשותפת)'], ['שכבות', `דבק + אריח (${f2(t * 100)} ס"מ) – זמני`]],
           source: 'data/finishes/tiling/exterior.json risers (tools/finishes/derive_exterior.py)', note: 'פרונט המדרגה מכוסה מפני הריצוף הנמוך עד הגבוה (אביחי 14.11.2026). פרט אף / פינה – לא במקורות (open-issues #217).' });
@@ -464,7 +464,7 @@ class Finishes {
       let cx = 0, cy = 0; const ring = r.parts[0].ringITM; ring.forEach(([x, y]) => { cx += x; cy += y; }); cx /= ring.length; cy /= ring.length;
       const d = h('div', { class: 'lbl oc-tag' }, `${r.change} – לשינוי: ${r.roomName}`);
       const o = new CSS2DObject(d); o.position.set(...this.V(cx, cy, r.zAt(cx, cy) + 0.3)); o.userData.annotation = true; grp.add(o);
-      this.add(grp, { floor: r.floor, step: 'tiling', layer: 'extTile' }, { name: `${r.change} – ${r.roomName} (לשינוי)`, kind: 'changeMark', id: 'chg-' + r.slab, pickable: false });
+      this.add(grp, { floor: r.floor, step: 'tiling', layer: 'extTile' }, { name: `${r.change} – ${r.roomName} (לשינוי)`, kind: 'changeMark', zone: r.room, id: 'chg-' + r.slab, pickable: false });
     }
     this.tiling?.build3D();
     this.floorItems = this.items.slice(n0);

@@ -18,6 +18,7 @@ import { buildStairs } from './geometry/stairs.js';
 import { buildPerimeter } from './geometry/perimeter.js';
 import { buildMamadFrames } from './geometry/openings.js';
 import { buildWindows } from './geometry/windows.js';
+import { buildPergola } from './geometry/pergola.js';
 import { buildMamad } from './geometry/mamad.js';
 import { buildStarters } from './geometry/starters.js';
 import { buildWallProposals } from './geometry/proposals.js';
@@ -79,6 +80,7 @@ async function main() {
     proposals: tm('proposals', () => buildWallProposals(ctx)), props: tm('props', () => buildProps(ctx)), blocks: tm('blocks', () => buildBlocks(ctx)) };
   const windows = tm('windows', () => buildWindows(ctx));   // windows, stone sills, door frames, roller shutters with their mechanism (Avihai 24.12.2026); after the blocks – the shutter boxes are theirs
   buildOwnerChangeZones(ctx);
+  buildPergola(ctx);   // ribs of the pergolas per the architect (data/architecture/pergola.json)
   buildAttention(ctx);   // red marks where two sheets disagree (Avihai 11.12.2026)
   buildOwnerElements(ctx);   // OC-12 / OC-13 – elements from the architectural plans, red, for Avihai's check
   const plumbing = tm('plumbing', () => buildPlumbing(ctx));   // plumbing layer (separate module, src/plumbing)
@@ -112,6 +114,7 @@ async function main() {
     elLit: null,   // the light of every room: {zone: 'on'}; null = all (js/tools/control.js)
     elPass: false,   // in a room: also the lines that only pass under its floor
     elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
+    tileZones: null,   // the areas whose tiling is shown, null = all (js/ui/tilePanel.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
     elLive: { on: false, conn: true, scn: 'normal', off: [], trip: [] },   // the breakers: what is on, what is off, what tripped (src/electrical/live.js)
     quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },

@@ -44,6 +44,7 @@
   "windows": "data/architecture/windows.json",
   "windowsCfg": "data/config/windows.json",
   "mamad": "data/architecture/mamad.json",
+  "pergola": "data/architecture/pergola.json",
   "envLots": "data/environment/lots.json",
   "envStreets": "data/environment/streets.json",
   "envDisplay": "data/environment/display.json",

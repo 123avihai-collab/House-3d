@@ -206,7 +206,7 @@ export class PoolFinish {
       quad(G.edge, [this.V(...a, H), this.V(...b, H), this.V(...ib, H), this.V(...ia, H)], [this.uv(a), this.uv(b), this.uv(ib), this.uv(ia)]);
     }
     const q = this.quantities(), prov = this.chosen() ? '' : ' (ברירת מחדל – טרם נבחר)';
-    const meta = (name, rows) => ({ name, kind: 'poolTiles', id: 'POOL-' + name, pickable: true, status: 'provisional', rows,
+    const meta = (name, rows) => ({ name, kind: 'poolTiles', zone: 'pool', id: 'POOL-' + name, pickable: true, status: 'provisional', rows,
       source: 'src/tiling/pool.js – data/finishes/pool/catalog.json; משטחים: data/finishes/pool/surfaces.json ← data/structure/pool.json', note: 'מידות אריח, אריזה ומקדמי צריכה – זמניים (open-issues #194).',
       onClick: () => this.app?.ui.openTab('tiling') });
     const add = (g, col, name, rows) => {
@@ -253,7 +253,7 @@ export class PoolFinish {
     }
     const grp = new THREE.Group(); grp.add(this.mesh(pos, uv, this.copMat(cm), col));
     const st = L.stock, cnt = (t) => L.pieces.filter(p => p.type === t).length;
-    this.items.push(this.F.add(grp, { floor: 'unit', step: 'tiling', layer: 'poolCoping' }, { name: `קופינג – ${cm.label}${prov}`, kind: 'poolCoping', id: 'POOL-coping', pickable: true, status: 'provisional',
+    this.items.push(this.F.add(grp, { floor: 'unit', step: 'tiling', layer: 'poolCoping' }, { name: `קופינג – ${cm.label}${prov}`, kind: 'poolCoping', zone: 'pool', id: 'POOL-coping', pickable: true, status: 'provisional',
       rows: [['חומר', cm.label], ['חתך', `רוחב ${f1(L.W * 100)} ס"מ (קיר ${f1(wt * 100)} + בליטה ${f1(oh * 100)}) · עובי ${f1(c.thick_m * 100)} ס"מ · ${this.C.coping.edges.find(e => e.id === c.edge)?.label}`],
         ['פינות / פריסה', `${this.C.coping.corners.find(x => x.id === c.corner)?.label} · ${this.C.coping.layouts.find(x => x.id === c.layout)?.label}`],
         ['ראש', `${this.F.ctx.coords.fmtH(zt)} (= המשטח המרוצף)`],

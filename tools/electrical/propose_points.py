@@ -568,13 +568,16 @@ def wall_face(wid, n, v=None, u=None):
     return (q[2] if n[0] > 0 else q[0], u)
 
 
+RIBS = next(s for s in json.load(open(os.path.join(ROOT, 'data/architecture/pergola.json') if 'ROOT' in globals() else 'data/architecture/pergola.json', encoding='utf-8'))['sets'] if s['id'] == 'PG')   # the fans hang from the architect's ribs
+
+
 def outdoor_zone(z):
     """outside the house: every point is placed by hand in points-inputs.json (no plan of the outdoor lighting exists)"""
     placed = defaultdict(int)
     for a in z['pts']:
         at = a.get('at') or wall_face(a['wall'], a['n'], a.get('v'), a.get('u')); fan = a.get('mount') == 'fan'
         p = add_point(z, a['t'], a['role'], a['label'], *at, 0 if fan else a.get('h', 0), a.get('mount', 'wall'), tuple(a['n']) if a.get('n') else None, a.get('floor', 'site'), a.get('base', 0.0))
-        if fan: p['H'] = r3(H0 + a['hang']); p['hangH'] = r3(H0 + HT['pergolaLight']); p['hangFrom'] = [[r3(x) for x in to_itm(at[0], w)] for w in (13.17, 16.275)]
+        if fan: p['H'] = r3(H0 + a['hang']); p['hangH'] = r3(H0 + RIBS['bottomRel']); p['hangFrom'] = [[r3(x) for x in to_itm(at[0], w)] for w in (13.17, 16.275)]
         if a.get('mount') == 'ceiling': p.update(H=r3(H0 + a['rel']), ceilingRel=a['rel'], ceiling=a['what'], slab='', inDrop=bool(a.get('inDrop')), soffitRel=a.get('soffit', a['rel']))
         for k in ('ask', 'wall', 'beam', 'pool', 'outlets', 'rcdNearWater'):
             if a.get(k): p[k] = a[k]

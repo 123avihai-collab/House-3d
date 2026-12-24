@@ -86,6 +86,7 @@ export class Registry {
       const varOk = (c) => (this.ocChanged ? this.ocChanged(c.change, state) : false) === (c.show === 'changed');
       const varOn = !v || (v.all ? v.all.every(varOk) : varOk(v));
       let visible = layerOn && floor.visible && sysOn && varOn && si >= from && si <= to;
+      if (visible && state.tileZones && it.meta.zone && ![it.meta.zone].flat().some(z => state.tileZones.includes(z))) visible = false;   // tiling of the chosen areas only (js/ui/tilePanel.js)
       // "צנרת מוסתרת": pipes hidden by the pour (meta.concealed) are shown again from their own step on
       if (!visible && state.showHidden && it.meta.concealed && layerOn && floor.visible && sysOn && varOn && si >= from) visible = true;
       // horizontal floor section: the beams of the floor being cut (the ceiling beams under / on the slab you stand on) are hidden

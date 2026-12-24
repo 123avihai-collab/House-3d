@@ -608,7 +608,7 @@ for PASS in (0, 1):
                         if p['loc'][0] != vf or p is sw: continue
                         pv, pu = p['loc']; h = p['H'] - H0
                         if p['role'] == 'ribLight': reach(A + abs(pu - 13.17), p)
-                        elif p['role'] == 'fan': reach(A + seg('crossBeam', [(vf, 13.17, zb), (vf, 16.275, zb)], 'site') * 0.5 + seg('crossBeam', [(pv, pu, zb), (pv, pu, h)], 'site'), p)
+                        elif p['role'] == 'fan': zr = OD['ribZ']; reach(A + seg('beam', [(vf, ub, zb), (vf, ub, zr), (vf, 13.17, zr)], 'ground') + seg('crossBeam', [(vf, 13.17, zr), (vf, 16.275, zr)], 'site') * 0.5 + seg('crossBeam', [(pv, pu, zr), (pv, pu, h)], 'site'), p)
                         elif pu < 14: reach(A + seg('beam', [(vf, ub, zb), (pv, pu, h)], 'ground'), p)
                         else: reach(A + abs(pu - 13.17), p)
             return st

@@ -25,7 +25,7 @@ export function buildGateApron(ctx) {
     name: 'כניסת החניה – אבן משתלבת (בתוך המגרש)', kind: 'paving', id: 'gateApron', provisional: true,
     rows: [['שטח', `${G.area_m2.toFixed(2)} מ"ר`], ['אבן', G.paver.name], ['פני ריצוף', `${G.finishMin.toFixed(2)}–${G.finishMax.toFixed(2)} (קו המגרש ${G.lotLineH.toFixed(2)})`],
       ['מתחת לאבן', `${prov} – אין פרט (זמני)`], ['מקור האבן', G.paver.source]],
-    note: 'שכבות המצע זמניות; ההפרש לרחוב בקו המגרש – באבן הגן (docs/open-issues.md)', source: G.source,
+    note: 'שכבות המצע זמניות. מתחבר ישר לריצוף הרחוב, בלי אבן גן', source: G.source,
   });
   scene.add(m);
   // the fill under the pavers: from the underside of the stones down to the underside of the lean concrete of the parking slab (from the data);

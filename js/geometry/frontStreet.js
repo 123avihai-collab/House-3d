@@ -75,21 +75,6 @@ export function buildFrontStreet(ctx) {
       const g = new THREE.ExtrudeGeometry(sh, { depth: D.wheelStopHeight_m, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, Y(Math.min(...h)), 0); return g; }),
     materials.get('envFsCurb'), 'frontStreet', { name: 'מעצורי גלגלים (מפה למשתכן)', kind: 'wheelStop', rows: [['מיקום ומידות בתוכנית', 'מהמפה'], ['גובה', 'תצוגה בלבד – לא כתוב']], source: PK.source }, true);
   }
-  // ---------------- edge stone at the parking entrance ----------------
-  const E = F.edgeStone, eg = [];
-  for (let i = 0; i < E.line.length - 1; i++) {
-    const a = E.line[i], b = E.line[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-    const nx = -dy / L, ny = dx / L;                         // toward the lot
-    const cx = (a[0] + b[0]) / 2 + nx * E.width_m / 2, cy = (a[1] + b[1]) / 2 + ny * E.width_m / 2;
-    const zt = hAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + E.reveal_m + D.paveLift_m + D.edgeAbovePave_m;
-    const g = new THREE.BoxGeometry(L - D.edgeJoint_m, E.height_m, E.width_m);
-    g.rotateY(Math.atan2(dy, dx)); g.translate(X(cx), Y(zt - E.height_m / 2), Z(cy)); eg.push(g);
-  }
-  add(eg, materials.get('envFsEdge'), 'frontStreet', {
-    name: `אבן גן בפתח החניה – ${E.product}`, kind: 'edge', provisional: E.status === 'provisional',
-    rows: [['מוצר', E.product], ['מיקום', `רק ברוחב פתח החניה, ${E.stones} אבנים, בין ריצוף הרחוב לריצוף המגרש`], ['בליטה מעל הריצוף', 'בלי בליטה – רכב עובר מעליה']],
-    note: E.why, source: F.materials.source,
-  }, true);
   // ---------------- skirt: the paving edge down to the ground below (strip outline) ----------------
   const sk = regionMesh(F.outline, hAt, coords, materials.get('envFsWalk'), materials.get('envFsBase'), T, []);
   sk.remove(sk.children[0]); sk.position.y -= D.underDrop_m;   // under the paving around it

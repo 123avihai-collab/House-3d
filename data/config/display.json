@@ -499,8 +499,6 @@
   "gutterLift_m": 0.012,
   "underEdge_m": 0.3,
   "underDrop_m": 0.05,
-  "edgeAbovePave_m": 0.004,
-  "edgeJoint_m": 0.006,
   "parkMarkWidth_m": 0.1,
   "parkMarkLift_m": 0.014,
   "wheelStopHeight_m": 0.1,

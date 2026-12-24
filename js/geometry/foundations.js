@@ -50,26 +50,60 @@ export function buildFoundations(ctx) {
     wc.pieces.forEach((p, i) => wallList.push({ ...w, id: `${w.id}·${ch.id}-${i + 1}`, footprintITM: p.footprintITM, holesITM: p.holesITM,
       area_m2: null, variant: { change: ch.id, show: 'changed' }, note: `${w.note} | ${ch.id}: בלי קיר ${ch.openWall.piece} (פתח מעבר)` }));
   }
+  // a window that becomes a door (owner-changes.json doorway, tools/derive_doorway.py): each wall version is drawn as in the plan / with the door
+  const doorCh = OC.find(c => c.doorway && data.doorwayGeometry?.changes?.[c.id]), DW = doorCh && data.doorwayGeometry.changes[doorCh.id];
+  for (const w of doorCh ? [...wallList] : []) {
+    const dw = DW.walls[w.id]; if (!dw) continue;
+    const both = (show) => ({ all: [...(w.variant ? [w.variant] : []), { change: doorCh.id, show }] });
+    wallList[wallList.indexOf(w)] = { ...w, shape: w.id, variant: both('original') };
+    wallList.push({ ...w, shape: w.id, doorPieces: dw.pieces, id: `${w.id}·${doorCh.id}`, area_m2: null, variant: both('changed'), note: `${w.note} | ${doorCh.id}: דלת במקום החלון ${doorCh.doorway.window}` });
+  }
   const castWith = new Set(Object.values(data.jointDisplay?.bodies || {}).flatMap(b => b.with_ || []));   // short walls cast with the main wall (Avihai 23.12.2026)
   for (const w of wallList) {
     if (castWith.has(w.id)) continue;
     // windows / doors (tools/extract_openings.py): the wall around the openings + concrete sill / lintel in them
     const g = new THREE.Group();
-    const own = !w.variant || w.variant.show === 'original';
+    const v0 = w.variant?.all ? w.variant.all.find(v => v.change !== doorCh.id) : w.variant, own = !v0 || v0.show === 'original';
     const pieces = own && w.partsITM ? w.partsITM.map((p) => [p.ringITM, p.holesITM, w.bottomRel, w.topRel]) : [[w.footprintITM, w.holesITM, w.bottomRel, w.topRel]];
     if (own) for (const f of w.infill || []) pieces.push([f.ringITM, [], f.bottomRel, f.topRel]);
-    const body = data.jointDisplay?.bodies?.[`basement:${w.id}`], jw = body || jointOf(data, `basement:${w.id}`);   // stops at the beams it carries
+    const sk = `basement:${w.shape || w.id}`, body = data.jointDisplay?.bodies?.[sk], jw = w.doorPieces ? { pieces: w.doorPieces, lines: [] } : body || jointOf(data, sk);   // stops at the beams it carries
     if (jw) { for (const p of jw.pieces) g.add(prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), concWall)); g.add(jointLines(jw, coords, w.status === 'provisional' ? D.provisionalEdgeColor : D.elementEdgeColor)); }
     else for (const [r, h, b, t] of pieces) { const m = prism(r, h, H(b), H(t), concWall); g.add(m); g.add(edges(m, w.status === 'provisional' ? D.provisionalEdgeColor : (D.elementEdgeColor || '#7d848a'))); }
     const area = w.area_m2 == null ? null : w.area_m2 + F.basementWalls.filter(x => body?.with_?.includes(x.id)).reduce((s, x) => s + x.area_m2, 0);
-    if (area != null && w.variant?.show !== 'changed') stats.walls_m3 += area * (w.topRel - w.bottomRel);
+    if (area != null && v0?.show !== 'changed') stats.walls_m3 += area * (w.topRel - w.bottomRel);
     registry.add(g, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'basementWalls' }, {
-      id: w.id, ...(body ? { bodyKind: body.kind } : {}), label: sheetName(data, w.id).label, name: `${sheetName(data, w.id).label} (${OURS})${w.variant?.show === 'original' ? ' – לפי התוכניות' : ''}`, status: w.status, variant: w.variant,
+      id: w.id, ...(body ? { bodyKind: body.kind } : {}), label: sheetName(data, w.id).label, name: `${sheetName(data, w.id).label} (${OURS})${v0?.show === 'original' && !w.doorPieces ? ' – לפי התוכניות' : ''}`, status: w.status, variant: w.variant,
       rows: [['שם בתוכנית', '— (אין שם בגיליון)'], [OURS, sheetName(data, w.id).label], ['תחתית / ראש', `${coords.fmtH(H(w.bottomRel))} / ${coords.fmtH(H(w.topRel))}`]].concat(area != null ? [['שטח חתך אופקי', `${area.toFixed(2)} מ"ר`],
         ['נפח בטון', `${(area * (w.topRel - w.bottomRel)).toFixed(2)} מ"ק`]] : []),
       note: w.note, source: w.source,
     });
     scene.add(g);
+  }
+  // the cancelled beams (red ghosts) and what is cast in their place
+  if (doorCh) {
+    const on = { change: doorCh.id, show: 'changed' }, tags = { floor: 'unit', system: 'structure', stage: 'walls' };
+    const g = new THREE.Group();
+    for (const p of DW.fill) { const m = prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), concWall); g.add(m, edges(m, D.ownerChangeColor)); }
+    registry.add(g, { ...tags, layer: 'basementWalls' }, { name: `${doorCh.id} – השלמת קיר במקום הקורות ${doorCh.doorway.beams.join(', ')}`, status: 'provisional', variant: on, note: doorCh.description, source: DW.source });
+    scene.add(g);
+    // the door itself, closed: width and head of the window it replaces, from the finished floor
+    const dd = doorCh.doorway, o = data.openings?.openings?.find(x => x.id === dd.window);
+    if (o) {
+      const [ux, uy] = o.axisITM, [cx, cy] = o.centerITM, hw = o.width_m / 2, ht = display.openings.doorLeaf_m / 2;
+      const ringOf = [[-hw, -ht], [hw, -ht], [hw, ht], [-hw, ht]].map(([a, b]) => [cx + ux * a - uy * b, cy + uy * a + ux * b]);
+      const q = new THREE.Group(), m = prism(ringOf, [], H(dd.finishRel), H(o.headRel), materials.get('doorLeaf')); q.add(m, edges(m, D.ownerChangeColor));
+      registry.add(q, { ...tags, layer: 'ownerChanges' }, { id: dd.doorId, name: `${doorCh.id} – ${dd.name}`, status: 'provisional', variant: on,
+        rows: [['רוחב × גובה', `${Math.round(o.width_m * 100)} × ${Math.round((o.headRel - dd.finishRel) * 100)} ס"מ (כולל משקוף)`], ['במקום', `חלון ${o.id}`]], note: doorCh.description, source: DW.source });
+      scene.add(q);
+    }
+    for (const [id, b] of Object.entries(DW.beams)) {
+      const ghost = new THREE.MeshBasicMaterial({ color: D.ownerChangeRemovedColor, transparent: true, opacity: D.ownerChangeRemovedOpacity, depthWrite: false });
+      const m = prism(b.ringITM, [], H(b.bottomRel), H(b.topRel), ghost); m.castShadow = false; m.renderOrder = 4;
+      const ls = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), new THREE.LineDashedMaterial({ color: D.ownerChangeRemovedColor, dashSize: 0.15, gapSize: 0.1 })); ls.computeLineDistances();
+      const q = new THREE.Group(); q.add(m, ls);
+      registry.add(q, { ...tags, layer: 'ownerChanges' }, { name: `${doorCh.id} – מבוטל: קורה ${id}`, status: 'owner-change', variant: on, pickable: false, note: doorCh.description, source: DW.source });
+      scene.add(q);
+    }
   }
   // owner-change wall marks: opening (red ghost, dashed) and new door (purple frame) – only with the change on
   for (const ch of OC) {
@@ -177,7 +211,7 @@ export function buildFoundations(ctx) {
     stats.beams_m3 += L * b.width_m * (b.depth_m - ovl); stats.beamsCount++;
     const outdoor = (data.tags.outdoorZones || []).includes(data.floorGround?.beamZones?.[b.id]);   // beam of an outdoor slab
     registry.add(g, { floor: b.sheet === 'K-11' ? 'unit' : 'ground', system: 'structure', stage: b.stage, layer: b.layer || 'groundBeams', ...(outdoor ? { step: 'outdoorBeams' } : {}) }, {
-      grown: [2 * EB, 2 * EB], id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS})` : `קורה ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, status: b.status,
+      grown: [2 * EB, 2 * EB], id: b.id, label: bn ? bn.label : b.id, name: bn ? `${bn.label} (${OURS})` : `קורה ${b.id} · ${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)}`, status: b.status, ...(DW?.beams[b.id] ? { variant: { change: doorCh.id, show: 'original' } } : {}),
       rows: [...(bn ? [['שם בתוכנית', '— (אין מספר קורה בגיליון)'], [OURS, bn.label]] : []), ['חתך (רוחב/גובה)', `${Math.round(b.width_m * 100)}/${Math.round(b.depth_m * 100)} ס"מ`], ['מפלס עליון (O.K)', coords.fmtH(H(b.topRel))],
         ['מפלס תחתון', coords.fmtH(H(b.bottomRel))], ['אורך (בקירוב)', `${L.toFixed(2)} מ'`], ['גיליון', b.sheet]],
       note: (b.layer === 'ceilingBeams' ? 'קורה של תקרת הקרקע מעל המרתף – יושבת על קיר המרתף. ' : b.layer === 'groundFloorBeams' ? 'קורת קומת הקרקע על כלונסאות – נוצקת אחרי קירות המרתף והמילוי, יחד עם רצפת הקרקע. ' : '') + 'חתך ומפלס – מדויקים, מתווית הקורה. מיקום ואורך – בקירוב, לפי פס הבטון בתכנית K-400 (PDF). יוחלף ב-IFC.', source: `${b.source}; ${b.geometrySource}`,

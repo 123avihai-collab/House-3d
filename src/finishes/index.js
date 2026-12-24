@@ -76,6 +76,13 @@ class Finishes {
       ...(P.patches || []).map(s => ({ ...s, cat: 'patch', amount: s.area })),   // round 4: the exposed skin nothing else covers (tools/finishes/skin.py)
       ...(P.fillers || []).map(s => ({ ...s, cat: 'filler', amount: 0 })),       // display only: mm slits between pieces (tools/finishes/flatten.py)
     ];
+    // a window that becomes a door in an owner change (owner-changes.json doorway): the plaster of what it cancels shows with the plan only
+    for (const c of ctx.data.ownerChanges?.changes || []) {
+      const d = c.doorway, o = d && ctx.data.openings?.openings?.find(x => x.id === d.window); if (!o) continue;
+      const [ux, uy] = o.axisITM, [cx, cy] = o.centerITM, t = o.hostThickness_m;
+      const inDoor = (s) => { if (!s.a || !(s.z1 <= o.sillRel + 0.001)) return false; const x = (s.a[0] + s.b[0]) / 2 - cx, y = (s.a[1] + s.b[1]) / 2 - cy; return Math.abs(x * ux + y * uy) < o.width_m / 2 && Math.abs(x * uy - y * ux) < t; };
+      for (const s of this.surf) if (!s.variant && s.floor === o.floor && (d.plasterOwners.includes(s.owner) || inDoor(s))) s.variant = { change: c.id, show: 'original' };
+    }
     this.byKey = Object.fromEntries(this.surf.map(s => [s.key, s]));
     this.live = {};          // overrides made in the model (db / this browser): key -> type
     this.prices = {};        // type / extra id -> price per unit
@@ -212,7 +219,7 @@ class Finishes {
         const c = this.mesh(o.pts, o.map, m.material); c.userData.overhead = o; m.add(c); this.overhead.push(c);
       }
       const it = this.add(m, { floor: g.fl, step: 'plaster', layer: 'plaster_' + g.ty }, {
-        name: `${t.label} – ${FLOOR_HE[g.fl]}${g.variant ? ` (הצעה ${g.variant.change})` : ''}`, kind: 'plaster',
+        name: `${t.label} – ${FLOOR_HE[g.fl]}${g.variant ? (g.variant.show === 'original' ? ` (מבוטל בהצעה ${g.variant.change})` : ` (הצעה ${g.variant.change})`) : ''}`, kind: 'plaster',
         id: 'PL-' + g.ty + '-' + g.fl + (g.variant ? '-' + g.variant.change : ''), pickable: true, ...(g.variant ? { variant: g.variant, status: 'provisional' } : {}),
         rows: [], source: 'data/finishes/plaster/surfaces.json (נגזר מהגיאומטריה – tools/finishes/derive_finishes.py)', note: this.T.scratchNote,
         onClick: (hit) => this.pick(hit) });

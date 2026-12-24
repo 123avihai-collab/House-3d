@@ -16,7 +16,7 @@ node tools/verify_stage1.mjs   # טבלת אימות שלב 1
 node tools/verify_stage2.mjs   # טבלת אימות שלב 2 (חפירה + כלונסאות)
 python3 tools/environment/extract_environment.py   # סביבה: מגרשים שכנים, רחובות, מעטפות -> data/environment/
 python3 tools/environment/extract_sheet04.py       # גיליון 04 סרוק: בית/חניה/כניסה לכל שכן -> data/environment/sheet04.json (אחריו להריץ שוב extract_environment)
-python3 tools/derive_slab_display.py && python3 tools/derive_joints.py   # קווי העצירה בין רצפות, קורות, קירות ועמודים לפי סדר היציקה -> data/structure/{slab,joint}-display.json (--check ב-npm test)
+python3 tools/derive_slab_display.py && python3 tools/derive_joints.py && python3 tools/derive_doorway.py   # קווי העצירה בין רצפות, קורות, קירות ועמודים לפי סדר היציקה -> data/structure/{slab,joint}-display.json (--check ב-npm test)
 python3 tools/environment/derive_details.py        # בינוי ופיתוח מפורטים -> data/environment/details.json
 python3 tools/environment/verify_environment.py    # טבלת אימות סביבה -> docs/verification/environment.md
 python3 tools/verify_stage2b.py # טבלת אימות שלב 2ב (קורות, רצפות, קירות מרתף)

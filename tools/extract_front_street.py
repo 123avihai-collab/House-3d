@@ -265,12 +265,8 @@ gutter = [{'ring': r, 'heights': hs, **({'heightStatus': 'provisional'} if hs ==
 isl_out = [{'ring': rings(g)[0], 'source': f'{DWG} layer HW-CURB-ILND', **({'completed': {'area_m2': r3(sum(c.area for c in completed if c.intersects(g))), 'status': 'provisional',
             'why': 'מסגרת המפה חותכת את האי. הקצה הדרומי הושלם עד קו הגב של שני האיים המלאים'}} if any(c.intersects(g) for c in completed) else {})} for g in islands]
 
-# edge stone 'רמות' – only across the parking opening (detail 10: between the street paving and the paving inside the lot, flush);
-# along the wall the paving meets the wall, there is no edge stone there (Avihai 24.12.2026)
-EDGE_W, EDGE_L = 0.125, 0.5
-park0, park1 = C0 + sum(chain_cm[:3]) / 100, C0 + sum(chain_cm[:4]) / 100
-n_st = round((park1 - park0) / EDGE_L)
-edge = [[r3(S(s).x), r3(S(s).y)] for s in np.linspace(park0, park1, n_st + 1)]
+park0, park1 = C0 + sum(chain_cm[:3]) / 100, C0 + sum(chain_cm[:4]) / 100   # the parking opening
+# no edge stone 'רמות' anywhere on the lot line (Avihai 24.12.2026): the street paving meets the paving inside the lot
 
 # cross slope from the DWG: lot line -> channel centre, at the stations of the width check
 slopes = []
@@ -335,9 +331,6 @@ out = {
     'zones': zones,
     'gutter': gutter,
     'islands': isl_out,
-    'edgeStone': {'line': edge, 'width_m': EDGE_W, 'height_m': 0.1875, 'reveal_m': 0.0, 'side': 'lot', 'stones': n_st,
-                  'status': 'provisional', 'product': 'אבן גן "רמות" אפור 12.5/18.75/50',
-                  'why': 'נספח 003 פרט 10 (כניסה לחניה): האבן בין ריצוף הרחוב לריצוף שבתוך המגרש, רק ברוחב פתח החניה, בגובה הריצוף. המיקום המדויק ביחס לקו המגרש לא כתוב – שורטטה בצד המגרש (open-issues FS2)'},
     # one level surface: inside the map frame the DWG levels; outside – the estimated levels, corrected at the frame so that they meet the
     # DWG levels exactly and fade back over width_m. The owner correction fades beyond the ends of the strip over ownerFade_m.
     'heightBlend': {'width_m': 12.0, 'ownerFade_m': 8.0, 'status': 'provisional', 'why': 'מעבר רציף בין המפלסים שבמפה למשתכן למפלסים המשוערים שמחוץ לה (open-issues E1)'},

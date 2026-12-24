@@ -18,8 +18,8 @@
    0.226
   ],
   "under-beam": [
-   35,
-   2.16
+   36,
+   2.385
   ],
   "yard": [
    14,
@@ -1270,7 +1270,7 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:B-32",
    "rule": "under-beam",
-   "volume_m3": 0.1153,
+   "volume_m3": 0.1776,
    "height_m": 0.45
   },
   {
@@ -1326,12 +1326,20 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:B-35",
    "rule": "under-beam",
-   "volume_m3": 0.0164,
+   "volume_m3": 0.0736,
    "height_m": 0.45
   },
   {
    "a": "found:B-31",
    "b": "basement:BW1",
+   "owner": "found:B-31",
+   "rule": "under-beam",
+   "volume_m3": 0.0744,
+   "height_m": 0.25
+  },
+  {
+   "a": "found:B-31",
+   "b": "basement:BW1·OC-1-2",
    "owner": "found:B-31",
    "rule": "under-beam",
    "volume_m3": 0.0744,
@@ -1382,7 +1390,7 @@
    "b": "basement:BW1·OC-1-2",
    "owner": "found:BU-1",
    "rule": "under-beam",
-   "volume_m3": 0.1103,
+   "volume_m3": 0.14,
    "height_m": 0.4
   },
   {

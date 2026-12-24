@@ -65,7 +65,10 @@ def load():
     for ch, G in J('data/changes/owner-changes-geometry.json')['changes'].items():
         for x in G.get('wallsChanged') or []:
             w = next(w for w in fr['basementWalls'] if w['id'] == x['replaces'])
-            for i, p in enumerate(x['pieces']): add(f"basement:{w['id']}·{ch}-{i + 1}", 'wall', [(P(p['footprintITM'], p.get('holesITM')), w['bottomRel'], w['topRel'])], variant=True)
+            for i, p in enumerate(x['pieces']): 
+                q = P(p['footprintITM'], p.get('holesITM'))   # + the concrete sill / lintel of the windows that stay in this piece
+                fill = [(P(f['ringITM']).difference(q), f['bottomRel'], f['topRel']) for f in w.get('infill') or [] if P(f['ringITM']).buffer(0.01).intersection(q).area > 0.002]
+                add(f"basement:{w['id']}·{ch}-{i + 1}", 'wall', [(q, w['bottomRel'], w['topRel'])] + [f for f in fill if f[0].area > 0.002], variant=True)
     sl = lambda key, s, ring, z: add(key, 'slab', [(P(d['ringITM'], d['holesITM']), d.get('bottomRel', s[0]), d.get('topRel', s[1])) for d in sd.get(key.split(':')[1]) or [dict(ringITM=ring[0], holesITM=ring[1])]], step='outdoor' if z in outdoor else 'house')
     for s in fr['slabs']: sl(f"basement:{s['id']}", (s['top'] - s['thickness_m'], s['top']), (s['outlineITM'], s.get('holesITM')), None)
     for f, F in fl.items():

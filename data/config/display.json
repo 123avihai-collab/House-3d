@@ -1,4 +1,5 @@
 {
+ "seeThrough": { "opacity": 0.35, "source": "תצוגה בלבד" },
  "_doc": "Display-only constants (not model dimensions). Changing these never changes geometry positions.",
  "terrain": {
   "sampleSpacing_m": 0.75,

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 59,
+ "model": 60,
  "date": "24.12.2026",
- "time": "21:32",
- "note": "שלט לכל הבית ממסך שני, כפתורי החשמל מסמנים במקום שבו עומדים, ואין יותר שקיפות אוטומטית",
+ "time": "21:46",
+ "note": "דיבור למודל, תצוגות שמורות בלחיצה אחת, מתג שקיפות פשוט עם בחירת אזורים, מיזוג ברשימת השכבות",
  "history": [
+  {
+   "model": 60,
+   "date": "24.12.2026",
+   "time": "21:46",
+   "note": "דיבור למודל, תצוגות שמורות בלחיצה אחת, מתג שקיפות פשוט עם בחירת אזורים, מיזוג ברשימת השכבות"
+  },
   {
    "model": 59,
    "date": "24.12.2026",

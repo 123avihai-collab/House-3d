@@ -47,6 +47,7 @@ import { Navigation, Minimap } from './tools/navigation.js';
 import { UI, h } from './ui/ui.js';
 import { PanelView } from './ui/panelView.js';
 import { HouseControl } from './tools/control.js';
+import { Voice } from './tools/voice.js';
 import { HouseFrame } from './core/houseFrame.js';
 
 window.__errors = [];
@@ -138,7 +139,7 @@ async function main() {
   app.frame = new HouseFrame(app);   // X / Y / Z of the house (origin: data/site/house-axes.json)
   app.tools.section = new SectionTool(app);   // before the UI: the stage bar's "גובה קיר" row reads its floors / fill colours
   app.ui = new UI(app); app.ui.panelView = new PanelView(app, h);   // the electric board, alive
-  app.tools.control = new HouseControl(app);   // shutters and lamps from their switches
+  app.tools.control = new HouseControl(app); app.tools.voice = new Voice(app, h);   // shutters and lamps from their switches
   app.nav = new Navigation(app);
   app.tools.inspect = new InspectTool(app);
   app.tools.measure = new MeasureTool(app);

@@ -115,6 +115,7 @@ data/
   manifest.json            רשימת קובצי הנתונים
   site/                    נתוני מגרש וסביבה (נוצרים ע"י tools/, כל רשומה עם source); פני הקרקע הסופיים של המגרש לפי גבהי הפיתוח בגרמושקה – development-heights.json (tools/extract_dev_heights.py, אחריו derive_site.py); הרחוב בחזית – front-street.json (tools/extract_front_street.py; DWG + חזית החומה הקדמית, אימות docs/verification/front-street.md)
   architecture/windows.json  חלונות, אדנים, משקופי דלתות ותריסים (tools/apply_opening_sizes.py, tools/derive_windows.py; js/geometry/windows.js; docs/verification/windows.md)
+  config/voice.json          שליטה בקול: שמות החדרים בדיבור (js/tools/voice.js, js/tools/voiceParse.js; docs/voice.md)
   electrical/shutters.json   חשמל לתריסים: מהמפסק עד המנוע (tools/electrical/propose_points.py; src/electrical/shutters.js; docs/electrical/05-shutters.md)
   hvac/hvac.json             מיזוג: יחידות, תעלות, צנרת, ניקוזים, מדחסים וחישוב (tools/hvac/propose_hvac.py; src/hvac; docs/hvac/01-proposal.md)
   electrical/circuits.json   קווי החשמל: צנרת, חציבות, העלייה לקומה א', כל הלוחות (tools/electrical/propose_circuits.py אחרי propose_units.py ו-propose_points.py; src/electrical/circuits.js, הלוח החי: live.js, boards.js, js/ui/panelView.js, הארון בלשונית תצוגה: js/ui/cabinet.js; docs/electrical/06-circuits-and-panel.md)

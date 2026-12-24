@@ -160,6 +160,8 @@ export class UI {
       const on = !document.body.classList.contains('tb-open'); document.body.classList.toggle('tb-open', on);
       tb.querySelector('[data-k="more"]').classList.toggle('on', on);
     } }, lbl('eye', 'מבט')), more);
+    tb.insertBefore(h('button', { 'data-k': 'mine', title: 'מה מוצג: התצוגות ששמרת ושקיפות', onclick: () => this.quick() }, lbl('layers', 'מוצג')), tb.querySelector('[data-k="more"]'));
+    document.addEventListener('pointerdown', (e) => { if (this.quickBox && !this.quickBox.contains(e.target) && !e.target.closest('[data-k="mine"], dialog, .ask')) this.quick(false); }); app.store.on(() => this.quickBox && this.drawQuick());
     const fold = () => { document.body.classList.remove('tb-open'); tb.querySelector('[data-k="more"]').classList.remove('on'); };
     document.addEventListener('pointerdown', (e) => { if (!tb.contains(e.target)) fold(); });
     more.append(h('button', { title: 'מבט כללי', onclick: () => app.nav.goTo(app.nav.viewpoints()[0]) }, 'כללי'));
@@ -372,6 +374,38 @@ export class UI {
     } }, cover ? 'הצג שלד' : 'הצג הכול'));
   }
   // the reasons something is hidden right now, each with the patch that undoes it
+  // see-through: one switch, and which areas (Avihai 24.12.2026: "מתג פשוט, ואנחנו נבחר אזורים"). Off = everything at 100%
+  seeAreas() {
+    const { app } = this, S = app.store, O = app.display.seeThrough.opacity, s = S.get(), nm = (t) => t.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''), F = app.data.tags.floors;
+    return [{ id: 'concrete', label: 'בטון וקרקע', on: !!(s.showHidden || s.plumbing?.xray), set: (v) => S.set({ showHidden: v, plumbing: { ...(S.get().plumbing || {}), xray: v } }, { label: 'see' }) },
+      ...F.filter(f => f.level != null).map(f => ({ id: f.id, label: f.label, on: (s.floors[f.id]?.opacity ?? 1) < 0.999, set: (v) => { const q = S.get().floors; S.set({ floors: { ...q, [f.id]: { ...q[f.id], opacity: v ? O : 1 } } }, { label: 'see' }); } })),
+      ...F.flatMap(f => f.parts || []).filter(p => p.opacity !== false && !['neighbors', 'front'].includes(p.id)).map(p => ({ id: p.id, label: nm(p.label), on: (s.partOpacity?.[p.id] ?? 1) < 0.999, set: (v) => S.set({ partOpacity: { ...(S.get().partOpacity || {}), [p.id]: v ? O : 1 } }, { label: 'see' }) }))];
+  }
+  seeBox() {
+    const A = this.seeAreas(), on = A.some(a => a.on);
+    return h('div', { class: 'see' }, h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, 'שקיפות'), h('input', { type: 'checkbox', checked: on, 'data-see': '1', onchange: (e) => e.target.checked ? A[0].set(true) : this.opaque() })),
+      on ? h('div', { class: 'btns' }, A.map(a => h('button', { class: 'small' + (a.on ? ' on' : ''), 'data-area': a.id, 'aria-pressed': String(a.on), onclick: () => a.set(!a.on) }, a.label))) : '');
+  }
+  // a whole subject on or off (the words of js/tools/voice.js and the quick list). an id that is no subject = one layer
+  subjectIds(id) { const D = this.app.data.layers, x = D.subjects.find(q => q.id === id); return x ? x.rows.flatMap(r => r.layers) : [id]; }
+  subject(id, on) {
+    const S = this.app.store, s = S.get(), ids = this.subjectIds(id).filter(i => i in s.layers || this.app.registry.items.some(q => q.tags.layer === i)), D = this.app.defaults.layers, use = on && ids.some(i => D[i] !== false) ? ids.filter(i => D[i] !== false) : ids;
+    S.set({ layers: { ...s.layers, ...Object.fromEntries(use.map(i => [i, on])) }, ...(on ? this.unblock(use, s) : {}) }, { label: 'layer' });
+  }
+  // quick access from the toolbar (Avihai 24.12.2026: "גישה מהירה", "אני פשוט אשמור את זה"): his saved views, one press each, and the see-through switch
+  quick(on = !this.quickBox) {
+    this.quickBox?.remove(); this.quickBox = null; const btn = document.querySelector('#toolbar [data-k="mine"]'); btn?.classList.toggle('on', on); if (!on) return;
+    this.quickBox = h('div', { id: 'quick' }); document.getElementById('viewport').append(this.quickBox); this.drawQuick();
+  }
+  drawQuick() {
+    const P = this.app.prefs, box = this.quickBox; if (!box || !P) return; const vs = P.list(), all = h('button', { class: 'q-row', 'data-q': 'plain', title: 'בלי אינסטלציה, חשמל ומיזוג', onclick: () => { P.current = null; this.showAll(false); for (const i of ['pipes', 'el', 'hvac']) this.subject(i, false); this.toast('הכול, בלי מערכות'); } }, 'הכול, בלי מערכות');
+    const save = async () => { const n = vs.length ? await askText('שם לתצוגה', `תצוגה ${vs.length + 1}`) : 'התצוגה שלי'; if (!n?.trim()) return; P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.drawQuick(); };
+    box.replaceChildren(h('b', {}, 'מה מוצג'),
+      ...vs.map(v => h('div', { class: 'q-view' + (v.id === P.current ? ' on' : '') }, h('button', { class: 'q-row', 'data-view': v.id, onclick: () => { P.use(v.id); this.toast(v.name); this.drawQuick(); } }, v.name),
+        h('button', { class: 'small', title: `לשמור ב"${v.name}" את מה שמוצג עכשיו`, onclick: async () => { if (await askConfirm(`להחליף את "${v.name}" במה שמוצג עכשיו?`, { ok: 'החלף' })) { P.update(v.id); P.current = v.id; this.toast(`"${v.name}" עודכנה`); this.drawQuick(); } } }, 'עדכן'),
+        h('button', { class: 'small x', title: `מחיקת "${v.name}"`, 'aria-label': `מחיקת "${v.name}"`, onclick: async () => { if (await askConfirm(`למחוק את "${v.name}"?`, { ok: 'מחק', danger: true })) { P.remove(v.id); this.drawQuick(); } } }, '✕'))),
+      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), this.seeBox());
+  }
   // nothing turns see-through by itself (Avihai 24.12.2026: "רק אם אני בוחר"): only the sliders and the switch under "שקיפות". One press puts all back to 100%
   opaque() {
     const s = this.app.store.get(); this.app.store.set({ floors: Object.fromEntries(Object.entries(s.floors).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {}, showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) }, { label: 'opacityReset' });
@@ -406,11 +440,11 @@ export class UI {
     if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'שקיפות: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
     return R;
   }
-  showAll() {
+  showAll(say = true) {
     const s = this.app.store.get(); const patch = {};
     for (const r of this.hiddenNow(s)) Object.assign(patch, r.p);
     if (Object.keys(patch).length) this.app.store.set(patch, { label: 'showAll' });
-    this.toast('הכול מוצג – עד השלב האחרון, בלי חתך, כל הקומות והשכבות');
+    if (say) this.toast('הכול מוצג – עד השלב האחרון, בלי חתך, כל הקומות והשכבות');
   }
   // Control centre (rebuilt shorter 22.12.2026 – "יותר מדי כפתורים כדי להציג את אותם דברים"): one floor row, then one line per subject
   // with ONE switch; opening a line shows its layers in building order. Every layer is in exactly one place. What is hidden shows
@@ -618,16 +652,6 @@ export class UI {
     const cur = upTo === ids.at(-1) ? null : upTo || only, below = !only;
     const pick = (id, withBelow) => id == null ? setFloors(() => true) : withBelow ? setFloors(k => site.includes(k) || (ids.indexOf(k) >= 0 && ids.indexOf(k) <= ids.indexOf(id))) : setFloors(k => k === id);
     const FS = { unit: 'מרתף' };
-    const op = (id) => s.floors[id]?.opacity ?? 1;
-    const pct = (v) => `${Math.round(v * 100)}%`;
-    const slider = (label, val, onv) => h('label', { class: 'row vm-op' }, h('span', {}, label),
-      h('input', { type: 'range', min: 0.1, max: 1, step: 0.05, value: val, 'aria-label': 'שקיפות – ' + label, oninput: (e) => { e.target.nextSibling.textContent = pct(+e.target.value); onv(+e.target.value); } }),
-      h('small', {}, pct(val)));
-    const floorOp = (id) => (v) => { const F = app.store.get().floors; app.store.setCoalesced('floorOp' + id, { floors: { ...F, [id]: { ...F[id], opacity: v } } }); };
-    const partOp = (id) => (v) => app.store.setCoalesced('partOp' + id, { partOpacity: { ...(app.store.get().partOpacity || {}), [id]: v } });
-    // the plot's own parts that have their own transparency: the soil and the gardens (data/config/tags.json floors[site].parts)
-    const parts = app.data.tags.floors.filter(f => f.level == null).flatMap(f => f.parts || []).filter(p => p.opacity !== false && !['neighbors', 'front'].includes(p.id));
-    const xr = !!(s.showHidden || s.plumbing?.xray), anyOp = xr || ids.some(id => op(id) < 0.999) || site.some(id => op(id) < 0.999) || Object.values(s.partOpacity || {}).some(v => v < 0.999);
     const line = (label, on, fn) => h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, label), h('input', { type: 'checkbox', checked: on, onchange: (e) => fn(e.target.checked) }));
     const skel = !!s.systemFilter;
     return h('div', { class: 'vm' },
@@ -636,11 +660,7 @@ export class UI {
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
-      keep('opacity', h('details', { class: 'cc-more' }, h('summary', {}, 'שקיפות'),
-        ...B.map(f => slider(FS[f.id] || f.label, op(f.id), floorOp(f.id))),
-        ...parts.map(p => slider(p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''), s.partOpacity?.[p.id] ?? 1, partOp(p.id))),
-        line('בטון וקרקע שקופים, לראות צנרת', xr, (v) => app.store.set({ showHidden: v, plumbing: { ...(app.store.get().plumbing || {}), xray: v } }, { label: 'xray' }))), anyOp),
-      h('button', { class: 'small' + (anyOp ? ' primary' : ''), 'data-opaque': '1', disabled: !anyOp, onclick: () => this.opaque() }, anyOp ? 'בטל שקיפות, הכול 100%' : 'הכול ב-100%, אין שקיפות'));
+      this.seeBox());
   }
 
   panel_sun() {

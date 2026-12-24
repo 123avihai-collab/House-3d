@@ -30,16 +30,16 @@ select, input[type=search], input[type=text], input[type=number], textarea { bor
   :root { --panel: rgba(255, 255, 255, .86); }
   #topbar, #panel, #toolbar, #info { -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); }
 }
-#panel input[type=checkbox]:checked { box-shadow: 0 2px 8px rgba(31, 174, 133, .3); }
+:is(#panel, #quick) input[type=checkbox]:checked { box-shadow: 0 2px 8px rgba(31, 174, 133, .3); }
 button.primary { box-shadow: 0 2px 10px rgba(29, 120, 214, .3); }
 /* on / off = one switch shape everywhere in the panel */
-#panel input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 10px; background: #c6ced8; position: relative; cursor: pointer; transition: background .15s; }
-#panel input[type=checkbox]::before { content: ''; position: absolute; top: 2px; inset-inline-start: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .3); transition: inset-inline-start .15s; }
-#panel input[type=checkbox]:checked { background: var(--go); }
-#panel input[type=checkbox]:checked::before { inset-inline-start: 16px; }
-#panel input[type=checkbox]:indeterminate { background: #7cc8ee; }
-#panel input[type=checkbox]:indeterminate::before { inset-inline-start: 9px; }
-#panel input[type=checkbox]:disabled { opacity: .4; }
+:is(#panel, #quick) input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 10px; background: #c6ced8; position: relative; cursor: pointer; transition: background .15s; }
+:is(#panel, #quick) input[type=checkbox]::before { content: ''; position: absolute; top: 2px; inset-inline-start: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .3); transition: inset-inline-start .15s; }
+:is(#panel, #quick) input[type=checkbox]:checked { background: var(--go); }
+:is(#panel, #quick) input[type=checkbox]:checked::before { inset-inline-start: 16px; }
+:is(#panel, #quick) input[type=checkbox]:indeterminate { background: #7cc8ee; }
+:is(#panel, #quick) input[type=checkbox]:indeterminate::before { inset-inline-start: 9px; }
+:is(#panel, #quick) input[type=checkbox]:disabled { opacity: .4; }
 details.tip > summary { cursor: pointer; font-size: 12px; color: var(--accent); width: max-content; padding: 2px 0; }
 details.tip > .muted { margin: 2px 0 6px; }
 
@@ -485,10 +485,6 @@ body.cc-on #topbar .oc-badge { display: none !important; }
 .cc-stage { padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
 .cc-stage h4 { margin: 0 0 6px; }
 .cc-stage.hidden { display: none; }
-.vm .vm-op { gap: 8px; }
-.vm .vm-op > span { min-width: 86px; font-size: 12px; }
-.vm .vm-op input[type=range] { flex: 1; }
-.vm .vm-op small { min-width: 34px; text-align: end; }
 /* roller shutter: the live section in the info card (js/geometry/windows.js) */
 #info .shcard { margin-top: 10px; display: grid; gap: 7px; }
 #info .shcard canvas { border-radius: 9px; height: auto; justify-self: center; } #info .shcard input { width: 100%; margin: 0; } #info .shcard .muted { font-size: 12px; } #info .shcard [hidden] { display: none; }
@@ -595,3 +591,15 @@ body.remote #panel, body.remote.panel-closed #panel, body.remote #pv { top: 52px
 body.remote #pv .pv-card table.kv { grid-template-columns: 1fr; }
 @media (min-width: 761px) { #rbar [data-r=look] { display: none; } body.remote #rbar { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { body.remote #panel, body.remote.panel-open #panel, body.remote #pv { width: 100%; left: 0; height: auto !important; } body.remote #rbar { width: 100%; } body.remote.r-look :is(#panel, #pv) { display: none; } }
+/* saying what to do: js/tools/voice.js */
+#mic { position: fixed; left: var(--gap); bottom: calc(var(--dock-b, 0px) + var(--gap)); z-index: 21; width: 54px; height: 54px; padding: 13px; border-radius: 50%; background: var(--navy, #1c3a63); border: 0; box-shadow: var(--shadow); }
+#mic svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; } #mic.on { background: #d6322d; animation: mic 1.6s infinite; } @keyframes mic { 50% { box-shadow: 0 0 0 9px rgba(214, 50, 45, .25); } } @media (prefers-reduced-motion: reduce) { #mic.on { animation: none; } }
+#say { position: fixed; left: calc(var(--gap) + 64px); bottom: calc(var(--dock-b, 0px) + var(--gap)); z-index: 21; width: min(400px, calc(100vw - 88px)); box-sizing: border-box; padding: 9px 11px; background: #fff; border-radius: 14px; box-shadow: var(--shadow); display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; } #say.hidden { display: none; }
+.say-t { font-size: 15px; line-height: 1.4; } .say-t.ok { color: #0c7a56; } .say-t.no { color: #8a5300; } .say-row { display: flex; gap: 6px; } .say-row input { flex: 1; min-width: 0; font-size: 16px; } .say-row button { min-height: 40px; }
+body:is(.loading, .house-only) :is(#mic, #say) { display: none; } body.walking #mic, body.walking #say { bottom: calc(var(--dock-b, 0px) + 146px); }
+body.remote :is(#mic, #say) { z-index: 47; bottom: 76px; } body.remote.r-look :is(#mic, #say) { bottom: 76px; }
+@media (max-width: 760px) { body.panel-open:not(.remote) #mic { left: auto; right: 8px; } #say { left: 8px; right: 8px; width: auto; bottom: calc(var(--dock-b, 0px) + 74px) !important; } body.remote #say { bottom: 138px !important; } }
+/* quick access: what is shown */
+#quick { position: absolute; top: var(--below-top); left: calc(var(--gap) + 72px); z-index: 20; width: min(270px, calc(100vw - 100px)); max-height: calc(100dvh - var(--below-top) - 20px); overflow: auto; box-sizing: border-box; padding: 11px; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); display: grid; gap: 7px; }
+#quick button { min-height: 42px; } .q-row { width: 100%; text-align: start; font-size: 15px; } .q-view { display: flex; gap: 5px; } .q-view .q-row { flex: 1; min-width: 0; } .q-view.on .q-row { background: var(--navy, #1c3a63); color: #fff; } .see .btns { margin-top: 6px; }
+

@@ -62,6 +62,12 @@
       {"label": "תקשורת", "layers": ["comm"]},
       {"label": "חשמל לתריסים", "layers": ["elShutters"]},
       {"label": "צנרת חשמל", "layers": ["elLines"]} ] },
+    { "id": "hvac", "label": "מיזוג אוויר", "rows": [
+      {"label": "יחידות פנימיות", "layers": ["hvacUnits"]},
+      {"label": "תעלות, ג'טים ומפזרים", "layers": ["hvacDucts", "hvacGrilles"]},
+      {"label": "צנרת גז ופיר", "layers": ["hvacPipes"]},
+      {"label": "ניקוזים", "layers": ["hvacDrains"]},
+      {"label": "מדחסים על הגג", "layers": ["hvacRoof"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
       {"label": "תקרות מונמכות", "layers": ["droppedCeiling"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},

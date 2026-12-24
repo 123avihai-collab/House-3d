@@ -13,6 +13,14 @@ export const countOf = (ps) => {
   return [a && many(a, 'גוף תאורה אחד', 'גופי תאורה'), b && many(b, 'מתג אחד', 'מתגים'), c && many(c, 'שקע אחד', 'שקעים'), d && many(d, 'נקודה אחת', 'נקודות')].filter(Boolean).join(' · ');
 };
 
+export const showLayers = (app) => ({ layers: { ...app.store.get().layers, ...Object.fromEntries(['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm'].map(l => [l, true])) } });
+// the room the camera stands in, or null from outside
+export function roomInside(app) {
+  const c = app.viewer.camera.position, D = app.data.electricalPoints, K = app.data.electricalDisplay.circuits.show, p = app.coords.fromLocal(c), y = {}; for (const q of D.points) y[q.zone] ??= q.floorRel;
+  const near = (q, m) => [[0, p.E], [1, p.N]].every(([i, x]) => { const a = q.map(v => v[i]); return x > Math.min(...a) - m && x < Math.max(...a) + m; }), hit = D.zones.filter(z => z.polyITM && z.floor !== 'site' && c.y > y[z.id] && c.y < y[z.id] + K.room_m);
+  return hit.find(z => near(z.polyITM, 0)) || hit.find(z => near(z.polyITM, K.near_m)) || null;
+}
+
 // where a breaker goes: the rooms, the floor, and a small plan with them coloured
 export function whereOf(app, id) {
   const X = app.modules.electrical.circuits, D = app.data.electricalPoints, by = new Map(); for (const p of X.pointsOf(id)) { if (!by.has(p.zone)) by.set(p.zone, []); by.get(p.zone).push(p); }
@@ -38,13 +46,8 @@ export function cabinet(app, h, power = false) {
   // the panel is rebuilt when the display changes: the cabinet stays at the same place under the finger, and a chosen breaker is seen with its card
   // what is chosen is marked where he stands: no camera, no floor and no building stage changes (Avihai 24.12.2026: "לראות במקום שהייתי בו איפה השקעים").
   // Only "מבט מלמעלה" opens the house from above
-  const LAY = ['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm'], here = (patch) => S.set({ elKeep: true, layers: { ...S.get().layers, ...Object.fromEntries(LAY.map(l => [l, true])) }, ...patch }, { label: 'elShow' });
-  // the floor of the room the camera stands in, or null from outside
-  const near = (q, p) => [[0, p.E], [1, p.N]].every(([i, x]) => { const a = q.map(c => c[i]), m = app.data.electricalDisplay.circuits.show.near_m; return x > Math.min(...a) - m && x < Math.max(...a) + m; });
-  const inside = () => {
-    const c = app.viewer.camera.position, D = app.data.electricalPoints, y = {}; for (const p of D.points) y[p.zone] ??= p.floorRel; const p = app.coords.fromLocal(c);
-    const hit = D.zones.filter(z => z.polyITM && z.floor !== 'site' && c.y > y[z.id] && c.y < y[z.id] + app.data.electricalDisplay.circuits.show.room_m && near(z.polyITM, p)); return hit[0]?.floor || null;
-  };
+  const here = (patch) => S.set({ elKeep: true, ...showLayers(app), ...patch }, { label: 'elShow' });
+  const inside = () => roomInside(app)?.floor || null;   // null from outside
   const above = () => { const s = S.get(), i = s.elCircuit, l = byId[i], fl = s.elShowFl || 'all', on = (s.elShow || []).filter(x => X.onFloor(x, fl)), show = s.elShow && { ids: s.elShow, fl }; if (i) view(l ? floorOf(l) : i.startsWith('QU') ? 'unit' : 'ground', i, true, X.box([i]), show); else view(fl === 'site' ? 'all' : fl, null, true, on.length ? X.box(on) : null, show); draw(); };
   const steady = (sel) => {
     const c = app.ui.body, top = el.getBoundingClientRect().top; if (!el.isConnected) return;

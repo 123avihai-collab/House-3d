@@ -317,7 +317,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       for (const id of ['walls', 'pipes', 'el', 'neighbors']) { if (box(id).checked) box(id).click(); box(id).click(); if (!box(id).checked || !seenIn(id)) bad.push(`skeleton + ${id}: ${box(id).checked} ${seenIn(id)}`); box(id).click(); if (box(id).checked || seenIn(id)) bad.push(`skeleton - ${id}`); }
       back(); if (box('pipes').checked && !box('pipes').indeterminate) box('pipes').click(); box('pipes').click();
       const conc = ['groundWalls', 'ceilingBeams', 'groundColumns'].map(l => a.registry.items.find(i => i.tags.layer === l)); const op = () => conc.map(i => { let m; i.object.traverse(o => { if (o.isMesh) m ||= [o.material].flat()[0]; }); return m.opacity; });
-      if (op().some(v => v < 1)) bad.push('see-through by itself ' + op()); a.store.set({ showHidden: true }); if (op().some(v => v > 0.5)) bad.push('see-through switch ' + op()); document.querySelector('.vm [data-opaque]').click(); if (op().some(v => v < 1)) bad.push('concrete stays see-through ' + op());
+      if (op().some(v => v < 1)) bad.push('see-through by itself ' + op()); document.querySelector('.vm [data-see]').click(); if (op().some(v => v > 0.5)) bad.push('see-through switch ' + op()); document.querySelector('.vm [data-see]').click(); if (op().some(v => v < 1)) bad.push('concrete stays see-through ' + op());
       return bad.length ? bad.join(' | ') : 'ok';
     });
     // element card: at the side, never over the element; the way inside shows the sheet's steel and comes back

@@ -177,7 +177,7 @@ export class Prefs {
     const x = this.p.presets.find(v => v.id === id); if (!x) return;
     const off = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id)), L0 = this.app.store.get().layers;
     this.apply(x.view); this.current = id;
-    const L = this.app.store.get().layers; this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(k => [k, L0[k] === true])) } }, { record: false });
+    const L = this.app.store.get().layers; this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(k => [k, L0[k] === true])) }, elShow: null, elCircuit: null, elKeep: null }, { record: false });
   }
   setStart(id) { this.p.start = this.p.start === id ? null : id; this.persist(); }
   // ---- expanded groups ----

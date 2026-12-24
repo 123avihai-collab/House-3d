@@ -4,49 +4,22 @@ import { Line2 } from 'three/addons/lines/Line2.js';
 import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { makeInterpolator } from './tin.js';
 import { regionMesh } from './terrain.js';
+import { makeStreetHeights, alongStreet, streetRibbon } from './streetHeights.js';
+import { plantingIsland } from './plantingIsland.js';
 
 // Street in front of lot 5187 (רחוב משולב 960) from data/site/front-street.json (tools/extract_front_street.py):
-// paving zones of the typical section, the DWG drainage channel and planting islands, the edge stone on the lot line,
-// and – for comparison – the street line of the front-wall elevation with its written levels.
-// Heights: the buyer's-map planned street (contours + spot levels, DWG); outside the map frame the derived
-// (provisional) street levels of the environment module. No dimension is written here.
+// one paving from lot line to lot line, the DWG drainage channel, planting islands, parking marks and wheel stops, the edge stone
+// at the parking entrance, and – for comparison – the street line of the front-wall elevation with its written levels.
+// Heights: js/geometry/streetHeights.js (the same surface as the streets around). No dimension is written here.
 export function buildFrontStreet(ctx) {
   const { data, coords, registry, scene, display, materials, ground, lineMats } = ctx;
   const F = data.frontStreet; if (!F) return null;
   const D = display.frontStreet, T = display.terrain;
   const tags = (layer) => ({ floor: 'site', system: 'site', stage: 'existing', layer });
-  const ctrl = [];
-  for (const c of data.street.contours) for (const [x, y] of c.points) ctrl.push({ x, y, z: c.z });
-  for (const s of data.heights.streetSpots) ctrl.push({ x: s.at[0], y: s.at[1], z: s.z });
-  const interp = makeInterpolator(ctrl);
-  const dCtrl = (data.envStreets?.derivedHeightControl?.points || []).map(p => ({ x: p.E, y: p.N, z: p.z })).concat(ctrl);
-  const dInterp = makeInterpolator(dCtrl);
-  const frame = data.envStreets.frameITM, inFrame = (E, N) => pin(E, N, frame);
-  // owner decision (F.ownerLevels): + (architect line − DWG) on the lot line, fading linearly to 0 at the far lot line
-  const OL = F.ownerLevels, fl0 = F.frontLine.points, sOff = F.frontLine.s2457_on_line;
-  const flCum = [0]; for (let i = 1; i < fl0.length; i++) flCum.push(flCum[i - 1] + Math.hypot(fl0[i][0] - fl0[i - 1][0], fl0[i][1] - fl0[i - 1][1]));
-  const project = (E, N) => {   // -> [s from 2457, distance toward the street]
-    let best = null;
-    for (let i = 0; i < fl0.length - 1; i++) {
-      const [ax, ay] = fl0[i], [bx, by] = fl0[i + 1], dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
-      const t = Math.max(0, Math.min(1, ((E - ax) * dx + (N - ay) * dy) / L2)), px = ax + dx * t, py = ay + dy * t, d2 = (E - px) ** 2 + (N - py) ** 2;
-      if (!best || d2 < best.d2) { const L = Math.sqrt(L2); best = { d2, s: flCum[i] + t * L - sOff, side: ((E - ax) * dy - (N - ay) * dx) / L }; }
-    }
-    return [best.s, Math.max(0, best.side)];
-  };
-  const deltaAt = (s) => { const P = OL.points; if (s <= P[0].s) return P[0].delta; if (s >= P[P.length - 1].s) return P[P.length - 1].delta;
-    let i = 1; while (P[i].s < s) i++; const f = (s - P[i - 1].s) / (P[i].s - P[i - 1].s); return P[i - 1].delta + (P[i].delta - P[i - 1].delta) * f; };
-  const lift = (f) => !OL ? f : (E, N) => { const [s, d] = project(E, N); return f(E, N) + deltaAt(s) * Math.max(0, 1 - d / OL.taperWidth_m); };
-  const interpO = lift(interp), dInterpO = lift(dInterp);
-  const hAt = (E, N) => (inFrame(E, N) ? interpO(E, N) : dInterpO(E, N));
+  const { hAt } = makeStreetHeights(data), OL = F.ownerLevels;
   const X = (E) => E - coords.E0, Z = (N) => -(N - coords.N0), Y = (H) => H - coords.H0;
-  // pavers laid along the street: rotate the metre UVs by the street direction
-  const ang = -F.displayAngle_deg * Math.PI / 180, ca = Math.cos(ang), sa = Math.sin(ang);
-  const alongStreet = (g) => { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) { const u = uv.getX(i), v = uv.getY(i); uv.setXY(i, u * ca - v * sa, u * sa + v * ca); } return g; };
-  const top = (ring, f, lift = 0) => { const g = regionMesh(ring, f, coords, materials.get('envFsWalk'), null, T, []).children[0].geometry; g.translate(0, lift, 0); return alongStreet(g); };
-  const fn = (hs) => (hs === 'derived' ? dInterpO : interpO);
+  const top = (ring, lift = 0) => { const g = regionMesh(ring, hAt, coords, null, null, T, []).children[0].geometry; g.translate(0, lift, 0); return alongStreet(g, F.displayAngle_deg); };
   const add = (geos, mat, layer, meta, cast = false) => {
     const gs = geos.filter(Boolean); if (!gs.length) return null;
     const m = new THREE.Mesh(mergeGeometries(gs, false), mat); m.receiveShadow = true; m.castShadow = cast;
@@ -60,53 +33,66 @@ export function buildFrontStreet(ctx) {
     ['שיפוע רוחבי', `בחתך: ${sec.crossSlope}; במפה למשתכן (קו מגרש ← תעלה): ${Math.min(...sec.crossSlopeDWG.map(s => s.slope_pct)).toFixed(1)}–${Math.max(...sec.crossSlopeDWG.map(s => s.slope_pct)).toFixed(1)}%`],
   ];
 
-  // ---------------- paving zones ----------------
-  const byMat = {};
-  for (const z of F.zones) (byMat[z.material + '|' + z.heights] ||= []).push(z);
-  for (const [key, zs] of Object.entries(byMat)) {
-    const [mat, hs] = key.split('|');
-    const geos = zs.map(z => top(z.ring, fn(hs), D.paveLift_m));
-    const labels = [...new Set(zs.map(z => z.label))];
-    add(geos, materials.get(mat), 'frontStreet', {
-      name: `רחוב בחזית – ${labels.join(' / ')}${hs === 'derived' ? ' (גובה משוער)' : ''}`, kind: 'street', role: 'frontStreet', provisional: hs === 'derived' || !!OL,
-      rows: [...zs.map(z => [z.label, `${z.from_m.toFixed(2)}–${z.to_m.toFixed(2)} מ' מקו המגרש · ${z.area_m2.toFixed(1)} מ"ר`]),
-        ['גבהים', (hs === 'derived' ? 'בסיס משוער – מחוץ למסגרת המפה למשתכן (E1)' : 'בסיס: המפה למשתכן – קווי גובה מתוכננים + "גובה מתוכנן מדרכה"') + (OL ? `; מוגבה לפי קו האדריכל בחזית (עד ${Math.round(Math.max(...OL.points.map(p => p.delta)) * 100)} ס"מ בקו המגרש, יורד ל-0 בצד הנגדי)` : '')],
-        ...(OL ? [['החלטה', OL.decision]] : []),
-        ['ריצוף', mat === 'envFsLane' ? 'אבן משתלבת "מלבן" שחור 20/8/10 (נספח 003 פרט 14)' : F.materials.street], ...secRows],
-      note: [hs === 'derived' ? 'גובה משוער – מסומן זמני' : null, OL ? 'מפלס לפי קו האדריכל – לבדיקה מול האדריכל (FS1)' : null].filter(Boolean).join(' · ') || null, source: zs[0].source,
-    });
-  }
+  // ---------------- paving: one surface, wall to wall ----------------
+  const zr = {}; for (const z of F.zones) { const q = (zr[z.label] ||= { from: z.from_m, to: z.to_m, area: 0 }); q.area += z.area_m2; }
+  const est = F.zones.filter(z => z.heights === 'derived').reduce((s, z) => s + z.area_m2, 0);
+  add([F.outline, ...(F.gapFill || [])].map(r => top(r, D.paveLift_m)), materials.get('envFsWalk'), 'frontStreet', {
+    name: 'הרחוב המשולב מול הבית', kind: 'street', role: 'frontStreet', provisional: true,
+    rows: [...Object.entries(zr).map(([l, z]) => [l, `${z.from.toFixed(2)}–${z.to.toFixed(2)} מ' מקו המגרש · ${z.area.toFixed(1)} מ"ר`]),
+      ['גבהים', `המפה למשתכן – קווי גובה מתוכננים ו"גובה מתוכנן מדרכה"${OL ? `; מוגבה לפי קו האדריכל בחזית (עד ${Math.round(Math.max(...OL.points.map(p => p.delta)) * 100)} ס"מ בקו המגרש, יורד ל-0 בצד הנגדי)` : ''}`],
+      ...(est ? [['גובה משוער', `${est.toFixed(0)} מ"ר בפינה הדרום-מזרחית, מחוץ למפה למשתכן – המשך רציף (E1)`]] : []),
+      ...(OL ? [['החלטה', OL.decision]] : []),
+      ['ריצוף', 'אבן "מלבן" אפור גרפיט 15/30/7, הנחה בהזזה של חצי אבן (נספח 003 פרט 14). גוון אחד לכל הרחוב – החלטת אביחי 24.12.2026'], ...secRows],
+    note: 'אין תוכנית כביש מאושרת לביצוע. המפלסים לפי המפה למשתכן וקו האדריכל (FS1)', source: F.zones[0].source,
+  });
   // ---------------- drainage channel ----------------
-  add(F.gutter.map(g => top(g.ring, fn(g.heights), D.gutterLift_m)), materials.get('envFsGutter'), 'frontStreet', {
+  add(F.gutter.map(g => top(g.ring, D.gutterLift_m)), materials.get('envFsGutter'), 'frontStreet', {
     name: 'תעלת ניקוז – אבן תעלה דו-שיפועית 30/10/50', kind: 'gutter',
     rows: [['מיקום', `${ch.inner_m.toFixed(2)}–${ch.outer_m.toFixed(2)} מ' מקו המגרש, רוחב ${ch.width_m.toFixed(2)}`], ['חומר', F.materials.gutter],
       ['צורה', 'מוצגת שטוחה – עומק ה-V לא כתוב במקורות']],
     source: ch.source,
   });
   // ---------------- planting islands ----------------
-  add(F.islands.map(g => top(g.ring, fn(g.heights), D.islandLift_m)), materials.get('envFsIsland'), 'frontStreet', {
-    name: 'איי שתילה (מפה למשתכן)', kind: 'island',
-    rows: [['שטח', `${F.islands.reduce((s, g) => s + Math.abs(area(g.ring)), 0).toFixed(1)} מ"ר (בתחום הרצועה)`], ['עצים / אבן שפה', 'לא כתובים במקורות – לא שורטטו']],
-    source: `${F.section.channel.source.split(' layer')[0]} layer HW-CURB-ILND`,
-  });
-  // ---------------- edge stone on the lot line ----------------
+  const IC = data.envDetails.config.street.islandEdge, isl = F.islands.map(g => plantingIsland(g.ring, hAt, coords, IC, T));
+  const im = {
+    name: 'איי שתילה (מפה למשתכן)', kind: 'island', provisional: F.islands.some(g => g.completed),
+    rows: [['שטח', `${F.islands.reduce((s, g) => s + Math.abs(area(g.ring)), 0).toFixed(1)} מ"ר`], ['מיקום וצורה', 'מהמפה למשתכן של חברת הפיתוח'],
+      ...F.islands.filter(g => g.completed).map(g => ['האי המזרחי', `${g.completed.why} (${g.completed.area_m2.toFixed(1)} מ"ר, זמני)`]),
+      ['אבן שפה', IC.why], ['עצים', 'המחשה – לא מופיעים במפה']],
+    source: F.islands[0]?.source,
+  };
+  add(isl.map(i => i.soil), materials.get('envFsIsland'), 'frontStreet', im);
+  add(isl.map(i => i.curb), materials.get('envFsCurb'), 'frontStreet', im, true);
+  // ---------------- parking marks + wheel stops ----------------
+  const PK = F.parking;
+  const ribbon = (pts, w, lift) => streetRibbon(pts, w, lift, hAt, coords, T.boundaryDensify_m);
+  if (PK) {
+    add(PK.marks.map(m => ribbon(m.points, D.parkMarkWidth_m, D.parkMarkLift_m)), materials.get('envFsMark'), 'frontStreet', {
+      name: 'סימון מקומות חניה (מפה למשתכן)', kind: 'marks', rows: [['מקור', 'שכבת TR-MARK-PARK במפה של חברת הפיתוח'], ['רוחב הקו והצבע', 'תצוגה בלבד']], source: PK.source });
+    add(PK.extended.map(m => ribbon(m.points, D.parkMarkWidth_m, D.parkMarkLift_m)), materials.get('envFsMark'), 'frontStreet', {
+      name: 'סימון חניה – המשך מחוץ למפה (לא מאומת)', kind: 'marks', provisional: true, rows: [['מה הושלם', PK.why]], note: 'השלמה, לא מופיע במקור', source: PK.source });
+    add(PK.wheelStops.map(w => { const h = w.ring.map(p => hAt(...p)), sh = new THREE.Shape(w.ring.map(([e, n]) => new THREE.Vector2(X(e), -Z(n))));
+      const g = new THREE.ExtrudeGeometry(sh, { depth: D.wheelStopHeight_m, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, Y(Math.min(...h)), 0); return g; }),
+    materials.get('envFsCurb'), 'frontStreet', { name: 'מעצורי גלגלים (מפה למשתכן)', kind: 'wheelStop', rows: [['מיקום ומידות בתוכנית', 'מהמפה'], ['גובה', 'תצוגה בלבד – לא כתוב']], source: PK.source }, true);
+  }
+  // ---------------- edge stone at the parking entrance ----------------
   const E = F.edgeStone, eg = [];
   for (let i = 0; i < E.line.length - 1; i++) {
     const a = E.line[i], b = E.line[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-    const nx = dy / L, ny = -dx / L;                         // toward the street
+    const nx = -dy / L, ny = dx / L;                         // toward the lot
     const cx = (a[0] + b[0]) / 2 + nx * E.width_m / 2, cy = (a[1] + b[1]) / 2 + ny * E.width_m / 2;
-    const zt = hAt(cx, cy) + E.reveal_m + D.paveLift_m + D.edgeAbovePave_m;
-    const g = new THREE.BoxGeometry(L + 0.002, E.height_m, E.width_m);
+    const zt = hAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) + E.reveal_m + D.paveLift_m + D.edgeAbovePave_m;
+    const g = new THREE.BoxGeometry(L - D.edgeJoint_m, E.height_m, E.width_m);
     g.rotateY(Math.atan2(dy, dx)); g.translate(X(cx), Y(zt - E.height_m / 2), Z(cy)); eg.push(g);
   }
   add(eg, materials.get('envFsEdge'), 'frontStreet', {
-    name: `אבן גן בקו המגרש – ${E.product}`, kind: 'edge', provisional: E.status === 'provisional',
-    rows: [['מוצר', E.product], ['מיקום', 'לאורך קו המגרש, בצד הרחוב'], ['בליטה מעל הריצוף', `${(E.reveal_m * 100).toFixed(0)} ס"מ – לא כתוב (זמני)`]],
+    name: `אבן גן בפתח החניה – ${E.product}`, kind: 'edge', provisional: E.status === 'provisional',
+    rows: [['מוצר', E.product], ['מיקום', `רק ברוחב פתח החניה, ${E.stones} אבנים, בין ריצוף הרחוב לריצוף המגרש`], ['בליטה מעל הריצוף', 'בלי בליטה – רכב עובר מעליה']],
     note: E.why, source: F.materials.source,
   }, true);
   // ---------------- skirt: the paving edge down to the ground below (strip outline) ----------------
   const sk = regionMesh(F.outline, hAt, coords, materials.get('envFsWalk'), materials.get('envFsBase'), T, []);
-  sk.remove(sk.children[0]);
+  sk.remove(sk.children[0]); sk.position.y -= D.underDrop_m;   // under the paving around it
   registry.add(sk, tags('frontStreet'), { name: 'רחוב בחזית – שולי הריצוף', kind: 'street', pickable: false });
   scene.add(sk);
   ground.add(F.outline, hAt, 'env', 'front-street');
@@ -144,12 +130,4 @@ export function buildFrontStreet(ctx) {
   return { interp: hAt, area: F.outlineArea_m2 };
 }
 
-function pin(x, y, r) {
-  let ins = false;
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    const [xi, yi] = r[i], [xj, yj] = r[j];
-    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) ins = !ins;
-  }
-  return ins;
-}
 function area(r) { let a = 0; for (let i = 0; i < r.length; i++) { const [x1, y1] = r[i], [x2, y2] = r[(i + 1) % r.length]; a += x1 * y2 - x2 * y1; } return a / 2; }

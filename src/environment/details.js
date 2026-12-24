@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { regionMesh } from '../../js/geometry/terrain.js';
 import { pointInRing } from '../../js/geometry/tin.js';
+import { streetRibbon } from '../../js/geometry/streetHeights.js';
+import { plantingIsland } from '../../js/geometry/plantingIsland.js';
 import { ENV_TAGS } from './common.js';
 import { treeGeometry, shrubGeometry } from './vegetation.js';
 
@@ -18,7 +20,6 @@ export function buildDetails(ctx, mats, lots) {
   const M = (n) => mats.get(n);
   // street in front of lot 5187: modelled in detail by js/geometry/frontStreet.js – lane / channel / islands are skipped inside it
   const fs = data.frontStreet?.outline, inFs = (p) => !!fs && pointInRing(p[0], p[1], fs);
-  const fsHole = fs ? [fs] : [];
 
   // box between two plan points a,b (ITM), from z0 to z1, thickness t, pushed out by `off` along the outward normal
   // UVs in metres (texture tile size from the material)
@@ -96,10 +97,9 @@ export function buildDetails(ctx, mats, lots) {
     if (b.kind === 'line') { const z = gAt(...b.pts[0]); S.lines.push(box(b.pts[0], b.pts[b.pts.length - 1], z + 0.005, z + 0.02, 0.1, 0, [0, 0])); }
     else if (inFs(centre(b.ring))) continue;
     else {
-      // planting island: soil 5 cm below a raised edge stone (אבן גן) all around it
-      const zs = b.ring.map(p => gAt(...p)), zt = Math.max(...zs), r = b.ring, ec = D.config.street.islandEdge;
-      S.island.push(extrude(r, Math.min(...zs) - 0.2, zt + ec.height_m - ec.soilBelow_m));
-      for (let i = 0; i < r.length; i++) S.curb.push(box(r[i], r[(i + 1) % r.length], zt - 0.25, zt + ec.height_m, ec.width_m, 0, [0, 0]));
+      // planting island: a raised edge stone all around it, soil a little lower (one builder for every island on the streets)
+      const g = plantingIsland(b.ring, gAt, coords, D.config.street.islandEdge, T);
+      S.island.push(g.soil); S.curb.push(g.curb);
     }
   }
   for (const m of D.marks || []) {
@@ -107,23 +107,27 @@ export function buildDetails(ctx, mats, lots) {
     else { const a = m.pts[0], b = m.pts[m.pts.length - 1], z = Math.max(gAt(...a), gAt(...b)); S.lines.push(box(a, b, z + 0.005, z + 0.02, m.w, 0, [0, 0])); }
   }
   // integrated street lane (dark 'מלבן' pavers), regular-road parking bays, driveway crossings, bollards
-  const curbH = D.config.street.curbHeight_m, LaneG = [], BayG = [], CrossG = [], BolG = [];
+  const curbH = D.config.street.curbHeight_m, BayG = [], CrossG = [], BolG = [];
   const flat = (ring, lift, arr) => { const zs = ring.map(p => gAt(...p)); arr.push(extrude(ring, Math.min(...zs) + lift - 0.01, Math.max(...zs) + lift)); };
-  for (const r of D.lane || []) { const g = regionMesh(r, (E, N) => gAt(E, N), coords, M('envLane'), null, T, [], fsHole).children[0].geometry; g.translate(0, 0.012, 0); LaneG.push(g); }
+  // the integrated street is one paving, wall to wall: no dark lane and no other paving at the driveways (Avihai 24.12.2026) – D.lane stays in the data
   for (const b of D.bayPave || []) { const g = regionMesh(b.ring, (E, N) => gAt(E, N), coords, M('envBay'), null, T, []).children[0].geometry; g.translate(0, 0.01, 0); BayG.push(g); }
-  for (const c of D.crossings || []) { const g = regionMesh(c.ring, (E, N) => gAt(E, N), coords, M('nbDriveway'), null, T, []).children[0].geometry; g.translate(0, (c.curbCut ? curbH : 0) + 0.02, 0); CrossG.push(g); }
-  for (const b of D.bollards || []) { const g = new THREE.CylinderGeometry(0.07, 0.08, 0.8, 10); g.translate(X(b.at[0]), Y(b.z) + 0.4, Z(b.at[1])); BolG.push(g); }
-  merged(LaneG, M('envLane'), 'streetFurniture', { name: 'רחוב משולב – נתיב נסיעה (אבן מלבן שחור 20/8/10), שיקנה', kind: 'street-lane', note: 'צורת השיקנה ואורכי האיים – המחשה לפי נספח 003 פרט 14', source: D.config.street.detail_source }, false);
+  for (const c of (D.crossings || []).filter(c => c.curbCut)) { const g = regionMesh(c.ring, (E, N) => gAt(E, N), coords, M('nbDriveway'), null, T, []).children[0].geometry; g.translate(0, (c.curbCut ? curbH : 0) + 0.02, 0); CrossG.push(g); }
+  for (const b of (D.bollards || []).filter(b => !inFs(b.at))) {   // none are drawn in the buyer map in front of the lot
+     const g = new THREE.CylinderGeometry(0.07, 0.08, 0.8, 10); g.translate(X(b.at[0]), Y(gAt(...b.at)) + 0.4, Z(b.at[1])); BolG.push(g); }
   merged(BayG, M('envBay'), 'streetFurniture', { name: 'מפרצי חניה', kind: 'street-bays', source: D.config.street.detail_source }, false);
   merged(CrossG, M('nbDriveway'), 'streetFurniture', { name: 'כניסה לחניה – ריצוף מלבן גרפיט במעבר המדרכה (נספח 003 פרט 10)', kind: 'crossing', source: D.config.street.detail_source }, false);
   merged(BolG, M('nbMetal'), 'streetFurniture', { name: 'עמודונים', kind: 'bollards', note: 'המחשה (נספח 003 פרט 14)' });
   const GutG = [];
-  for (const gt of D.gutters || []) for (let i = 0; i < gt.pts.length - 1; i++) {
-    const a = gt.pts[i], b = gt.pts[i + 1], z = Math.min(gAt(...a), gAt(...b));
-    if (inFs(a) && inFs(b)) continue;
-    GutG.push(box(a, b, z - 0.1, z + 0.015, gt.width, 0, [0, 0]));
+  for (const gt of D.gutters || []) {
+    const P = [];                      // short pieces, so that the channel stops exactly at the strip in front of the lot
+    for (let i = 0; i < gt.pts.length - 1; i++) { const a = gt.pts[i], b = gt.pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / T.boundaryDensify_m)); for (let k = 0; k < n; k++) P.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+    P.push(gt.pts[gt.pts.length - 1]);
+    for (let i = 0, run = []; i <= P.length; i++) {
+      if (i < P.length && !inFs(P[i])) { run.push(P[i]); continue; }
+      if (run.length > 1) GutG.push(streetRibbon(run, gt.width, display.frontStreet.gutterLift_m, gAt, coords, T.boundaryDensify_m)); run = [];
+    }
   }
-  merged(GutG, M('curb'), 'streetFurniture', { name: 'תעלת ניקוז – אבן תעלה דו-שיפועית 30/10/50', kind: 'gutter', source: D.config.street.gutter_why }, false);
+  merged(GutG, ctx.materials.get('envFsGutter'), 'streetFurniture', { name: 'תעלת ניקוז – אבן תעלה דו-שיפועית 30/10/50', kind: 'gutter', source: D.config.street.gutter_why }, false);
   const sm = { name: 'פיתוח רחוב – אבני שפה, סימון כביש, מעברי חצייה, חניות, איי שתילה', kind: 'street-furniture', note: 'מקצב החניות והאיים – המחשה' };
   merged(S.curb, M('curb'), 'streetFurniture', sm);
   merged(S.lines, M('nbLine'), 'streetFurniture', sm, false);
@@ -132,7 +136,8 @@ export function buildDetails(ctx, mats, lots) {
   const fol = M('nbFoliage'); fol.vertexColors = true; fol.needsUpdate = true;
   const Tr = { wood: [], leaves: [] };
   for (const t of D.trees) {
-    const g = treeGeometry(X(t.at[0]), Y(t.z), Z(t.at[1]), t.height, t.crown, t.species);
+    const z = t.kind === 'street' ? gAt(...t.at) : t.z;
+    const g = treeGeometry(X(t.at[0]), Y(z), Z(t.at[1]), t.height, t.crown, t.species);
     Tr.wood.push(...g.wood); Tr.leaves.push(...g.leaves);
   }
   for (const sh of D.shrubs || []) {
@@ -143,17 +148,25 @@ export function buildDetails(ctx, mats, lots) {
   merged(Tr.leaves, M('nbFoliage'), 'neighborTrees', tm);
 
   const Lp = { pole: [], head: [] };
-  for (const l of D.lamps) {
-    const [E, N] = l.at, z = l.z, h = l.height;
+  const real = (data.frontStreet?.lamps || []);       // lamps drawn in the buyer map (js/geometry/frontStreet.js marks them as such)
+  const near = (l) => real.some(r => Math.hypot(r.at[0] - l.at[0], r.at[1] - l.at[1]) < D.config.street.lampMinGap_m);
+  const lamp = (l, h, Lp) => {
+    const [E, N] = l.at, z = gAt(E, N);
     const p = new THREE.BoxGeometry(0.15, h, 0.15); p.translate(X(E), Y(z) + h / 2, Z(N)); Lp.pole.push(p);
     // arm points over the walkway (data: unit vector toward the lot side)
     const a = [E + l.arm[0] * 1.3, N + l.arm[1] * 1.3];
     Lp.pole.push(box([E, N], a, z + h - 0.1, z + h, 0.1, 0, [0, 0]));
     Lp.head.push(box([a[0] - l.arm[0] * 0.15, a[1] - l.arm[1] * 0.15], [a[0] + l.arm[0] * 0.45, a[1] + l.arm[1] * 0.45], z + h - 0.18, z + h - 0.06, 0.28, 0, [0, 0]));
-  }
+  };
+  for (const l of D.lamps) if (!near(l)) lamp(l, l.height, Lp);
+  const LpR = { pole: [], head: [] };
+  for (const l of real) lamp(l, D.config.street.lampHeight_m, LpR);
   const lm = { name: 'עמודי תאורה 15X15, 6 מ\' (גיליון 04 – מקרא)', kind: 'lamps', note: 'מיקום העמודים – המחשה', source: D.sources.lamp };
   merged(Lp.pole, M('nbMetal'), 'streetFurniture', lm);
   merged(Lp.head, M('nbLamp'), 'streetFurniture', lm);
+  const lr = { ...lm, name: 'עמודי תאורה מול הבית – מיקום לפי המפה למשתכן', note: 'המיקום מהמפה של חברת הפיתוח; הגובה 6 מ\' לפי המקרא בגיליון 04', source: real[0]?.source };
+  merged(LpR.pole, M('nbMetal'), 'streetFurniture', lr);
+  merged(LpR.head, M('nbLamp'), 'streetFurniture', lr);
   return { houseMaterials: houseMats };
 }
 

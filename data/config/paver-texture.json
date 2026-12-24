@@ -1,0 +1,8 @@
+{
+ "_doc": "טקסטורת אבן משתלבת 'מלבן' 15/30 בהנחה בהזזה של חצי אבן. מידת האבן: נספח פרטי פיתוח 003 פרט 14 (מדרכות וחניות). שאר הערכים: תצוגה בלבד. tools/make_paver_texture.py",
+ "source": "sources/neighborhood/development-B1/נספח פרטי פיתוח מהדורה 003.pdf פרט 14",
+ "out": "assets/textures/pavers_running_bond",
+ "stone_m": [0.3, 0.15], "stonesAlong": 8, "rows": 16, "pixels": 1024,
+ "joint_m": 0.004, "chamfer_m": 0.006, "chamferDepth_m": 0.0025, "grainHeight_m": 0.002,
+ "base": 0.74, "toneSpread": 0.045, "grain": 0.8, "jointShade": 0.4, "roughness": 0.86, "aoDepth": 0.5, "seed": 5187
+}

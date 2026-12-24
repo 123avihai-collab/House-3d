@@ -218,5 +218,14 @@
    2000,
    2000
   ]
+ },
+ "pavers_running_bond": {
+  "name": "Pavers 15/30 running bond (made here)",
+  "authors": {
+   "project tools/make_paver_texture.py": "pattern",
+   "ambientCG (Lennart Demes)": "grain of Concrete 016"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Concrete016"
  }
 }

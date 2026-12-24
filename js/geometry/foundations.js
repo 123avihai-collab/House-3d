@@ -102,6 +102,15 @@ export function buildFoundations(ctx) {
   // both variants are built; the registry shows one of them by state.ownerChanges[id] (meta.variant)
   const slabs = [];
   for (const s0 of F.slabs) {
+    // a whole slab moved to another level (OC-20): the slab of the plan / the lowered one + a ghost of what is cancelled
+    const lw = OC.find(c => c.slabLower?.id === s0.id);
+    if (lw) {
+      const L = lw.slabLower, on = { change: lw.id, show: 'changed' };
+      slabs.push({ ...s0, variant: { change: lw.id, show: 'original' } });
+      slabs.push({ ...s0, id: `${s0.id}→${lw.id}`, top: L.top, thickness_m: L.thickness_m, status: 'owner-change', change: lw, replaced: s0, variant: on, source: L.source });
+      slabs.push({ ...s0, id: `${s0.id} (מבוטל)`, removedBy: lw, variant: on });
+      continue;
+    }
     const c = OC.find(c => c.slab?.split === s0.id && OCG[c.id]?.slabSplit);
     if (!c) { slabs.push(s0); continue; }
     const sp = OCG[c.id].slabSplit, keep = sp.lowered === 'south' ? 'north' : 'south';

@@ -9,11 +9,12 @@
    "envMapIntensity": 0.7
   },
   "envStreet": {
-   "texture": "assets/textures/herringbone_pavement_03",
+   "texture": "assets/textures/pavers_running_bond",
    "size_m": 2.4,
-   "tint": "#c9c4bb",
+   "tint": "#a6a5a1",
    "roughness": 1.0,
-   "envMapIntensity": 0.8
+   "envMapIntensity": 0.8,
+   "_why": "אבן משתלבת 'מלבן' 15/30/7 אפור גרפיט, הנחה בהזזה של חצי אבן, גוון אחד לכל הרחוב המשולב (נספח 003 פרט 14; גוון אחד – אביחי 24.12.2026). הגוון על המסך – קירוב"
   },
   "envStreetNoData": {
    "texture": "assets/textures/interlocking_concrete_pavers",

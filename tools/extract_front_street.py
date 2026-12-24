@@ -4,6 +4,7 @@ along the frontage drawn in the front-wall elevation.
 
 Sources (CLAUDE.md §1 – DWG first, scaled PDF second):
   * sources/survey/INDEX_F02628-36-MIG-5187.dwg (via data/site/street.json, planned-heights.json, parcels.json):
+    parking marks (TR-MARK-PARK), wheel stops (HW-CURB-SHLD), lamps (teu) via data/site/street-details.json;
     edge line on the lot front (HW-CURB-BRDR), drainage channel (HW-CURB-GUTR, 3 lines), planting islands
     (HW-CURB-ILND, closed rings from data/environment/details.json), planned street contours + spot levels.
   * sources/architecture/חומה קדמית+ חומה אחורית - מבט על קנמ 1-10.pdf, upper view (front wall, seen from the street):
@@ -35,6 +36,7 @@ pillar = J('data/structure/stairs.json')['pillar']
 env = J('data/environment/streets.json')
 details = J('data/environment/details.json')
 readings = J('data/environment/manual-readings.json')
+SD = J('data/site/street-details.json')                       # parking marks, wheel stops, lamps (tools/extract_street_details.py)
 
 P2457 = (plot['points']['2457']['E'], plot['points']['2457']['N'])
 P2420 = (plot['points']['2420']['E'], plot['points']['2420']['N'])
@@ -203,7 +205,7 @@ gutter_poly = Polygon(ec + oc[::-1]).buffer(0).intersection(strip)
 sec = readings['integratedStreetSection']
 zones_def = [  # lot side -> far side; widths from the typical section, the channel from the DWG
     ('walkNear', 'שביל (צד המגרש)', 0.0, sec['zones'][0]['width_m'], 'envFsWalk'),
-    ('lane', 'מיסעה / הולכי רגל – נתיב נסיעה', sec['zones'][0]['width_m'], g_in, 'envFsLane'),
+    ('lane', 'מיסעה / הולכי רגל', sec['zones'][0]['width_m'], g_in, 'envFsWalk'),
     ('zoneFar', 'חניה / אזור שתילה / מיתון', g_out, sec['zones'][0]['width_m'] + sec['zones'][1]['width_m'] + sec['zones'][2]['width_m'], 'envFsWalk'),
     ('walkFar', 'שביל (צד נגדי)', sec['zones'][0]['width_m'] + sec['zones'][1]['width_m'] + sec['zones'][2]['width_m'], W + 0.5, 'envFsWalk'),
 ]
@@ -212,8 +214,36 @@ for b in details['bays']:
     if b.get('kind') != 'island' or 'HW-CURB-ILND' not in (b.get('source') or ''): continue
     g = Polygon(b['ring']).buffer(0)
     if g.intersection(strip).area > 0.5:
-        islands.append(g.intersection(strip))
+        islands.append(g)
+# the map frame cuts the eastern island and the eastern bays: they are completed to the back line of the islands / bays the DWG does
+# draw in full (the same offsets from the lot line) and stay marked provisional
+off_of = lambda q: front.distance(Point(q))
+full = [g for g in islands if g.distance(frame.exterior) > 0.2]
+isl_back = max(off_of(q) for g in full for q in g.exterior.coords)
+bay_back = max(off_of(q) for m in SD['parkingMarks'] for q in m['points'] if Point(q).distance(frame.exterior) > 0.2)
+def to_back(a, b, d):
+    """the line a -> b continued to the offset d from the lot line"""
+    L = math.dist(a, b); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); lo, hi = 0.0, 8.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if off_of((b[0] + u[0] * m, b[1] + u[1] * m)) < d else (lo, m)
+    return (b[0] + u[0] * lo, b[1] + u[1] * lo)
+completed = []
+for i, g in enumerate(islands):
+    if g.distance(frame.exterior) > 0.2: continue
+    c = list(g.exterior.coords)[:-1]; on = [k for k, q in enumerate(c) if Point(q).distance(frame.exterior) < 0.1]
+    k = next(k for k in on if (k + 1) % len(c) in on)          # the edge along the frame: k -> k+1 is the cut, not an island edge
+    c = c[k + 1:] + c[:k + 1]
+    ext = Polygon(c + [to_back(c[-2], c[-1], isl_back), to_back(c[1], c[0], isl_back)]).buffer(0)
+    completed.append(ext.difference(g)); islands[i] = unary_union([g, ext]).buffer(0.001).buffer(-0.001)
 isl_u = unary_union(islands) if islands else Polygon()
+marks_ext, cut_ends = [], []
+for m in SD['parkingMarks']:
+    a, b = m['points'][0], m['points'][-1]
+    if Point(a).distance(frame.exterior) > 0.2: continue
+    e = to_back(b, a, bay_back); cut_ends.append(e)
+    marks_ext.append({'points': [[r3(a[0]), r3(a[1])], [r3(e[0]), r3(e[1])]]})
+if len(cut_ends) == 2: marks_ext.append({'points': [[r3(x), r3(y)] for x, y in cut_ends]})
 
 def rings(g):
     gs = [g] if g.geom_type == 'Polygon' else [x for x in getattr(g, 'geoms', []) if x.geom_type == 'Polygon']
@@ -232,11 +262,15 @@ for zid, label, d0, d1, mat in zones_def:
                           **({'heightStatus': 'provisional'} if hs == 'derived' else {}),
                           'source': f'{DWG} (רצועה בין קו המגרש לקו המגרש שממול – parcels.json; תעלה HW-CURB-GUTR; איים HW-CURB-ILND); רוחבי האזורים: {sec["source"]}'})
 gutter = [{'ring': r, 'heights': hs, **({'heightStatus': 'provisional'} if hs == 'derived' else {})} for hs, rr in split(gutter_poly) for r in rr]
-isl_out = [{'ring': r, 'heights': hs, **({'heightStatus': 'provisional'} if hs == 'derived' else {})} for hs, rr in split(isl_u) for r in rr]
+isl_out = [{'ring': rings(g)[0], 'source': f'{DWG} layer HW-CURB-ILND', **({'completed': {'area_m2': r3(sum(c.area for c in completed if c.intersects(g))), 'status': 'provisional',
+            'why': 'מסגרת המפה חותכת את האי. הקצה הדרומי הושלם עד קו הגב של שני האיים המלאים'}} if any(c.intersects(g) for c in completed) else {})} for g in islands]
 
-# edge stone 'רמות' on the lot line (street side), along the strip
-EDGE_W = 0.125
-edge = [[r3(S(s).x), r3(S(s).y)] for s in np.linspace(s0, s1, 40)]
+# edge stone 'רמות' – only across the parking opening (detail 10: between the street paving and the paving inside the lot, flush);
+# along the wall the paving meets the wall, there is no edge stone there (Avihai 24.12.2026)
+EDGE_W, EDGE_L = 0.125, 0.5
+park0, park1 = C0 + sum(chain_cm[:3]) / 100, C0 + sum(chain_cm[:4]) / 100
+n_st = round((park1 - park0) / EDGE_L)
+edge = [[r3(S(s).x), r3(S(s).y)] for s in np.linspace(park0, park1, n_st + 1)]
 
 # cross slope from the DWG: lot line -> channel centre, at the stations of the width check
 slopes = []
@@ -252,7 +286,6 @@ diffs = [p['diff'] for p in profile if p['diff'] is not None]
 # Avihai 23.12.2026: at the parking the street follows the level WRITTEN in the elevation ("280.00 מפלס הרחוב ע"פ המשתכן") over the whole
 # parking opening (chain 600), not the line drawn a few cm under it; to the west / east – straight to the next written mark (279.79 / 280.01)
 mk = {m['label']: m['s'] for m in level_marks}
-park0, park1 = C0 + sum(chain_cm[:3]) / 100, C0 + sum(chain_cm[:4]) / 100
 wr = [(mk['279.79'], 279.79), (min(park0, mk['280.00']), 280.00), (park1, 280.00), (mk['280.01'], 280.01)]
 written = lambda s: float(np.interp(s, [a for a, _ in wr], [b for _, b in wr]))
 own = [{'s': p['s'], 'delta': p['diff']} for p in profile if p['diff'] is not None and p['s'] < wr[0][0]]
@@ -302,9 +335,19 @@ out = {
     'zones': zones,
     'gutter': gutter,
     'islands': isl_out,
-    'edgeStone': {'line': edge, 'width_m': EDGE_W, 'height_m': 0.1875, 'reveal_m': 0.0, 'side': 'street',
+    'edgeStone': {'line': edge, 'width_m': EDGE_W, 'height_m': 0.1875, 'reveal_m': 0.0, 'side': 'lot', 'stones': n_st,
                   'status': 'provisional', 'product': 'אבן גן "רמות" אפור 12.5/18.75/50',
-                  'why': 'נספח 003 פרט 14 / פרט 10: "אבן גן מפרידה בין המדרכה למגרש – רמות 12.5/18.75/50". הבליטה מעל הריצוף והצד ביחס לקו המגרש לא כתובים – שורטט בצד הרחוב, במפלס הריצוף (open-issues FS2)'},
+                  'why': 'נספח 003 פרט 10 (כניסה לחניה): האבן בין ריצוף הרחוב לריצוף שבתוך המגרש, רק ברוחב פתח החניה, בגובה הריצוף. המיקום המדויק ביחס לקו המגרש לא כתוב – שורטטה בצד המגרש (open-issues FS2)'},
+    # one level surface: inside the map frame the DWG levels; outside – the estimated levels, corrected at the frame so that they meet the
+    # DWG levels exactly and fade back over width_m. The owner correction fades beyond the ends of the strip over ownerFade_m.
+    'heightBlend': {'width_m': 12.0, 'ownerFade_m': 8.0, 'status': 'provisional', 'why': 'מעבר רציף בין המפלסים שבמפה למשתכן למפלסים המשוערים שמחוץ לה (open-issues E1)'},
+    'gapFill': [r for g in [public.intersection(strip.buffer(12)).difference(unary_union([Polygon(q['ring']).buffer(0.002) for q in env['surfaces']] + [strip.buffer(0.002)]))]
+                for p in getattr(g, 'geoms', [g]) if p.geom_type == 'Polygon' and 0.02 < p.area < 2 for r in rings(p.buffer(0.02, join_style='mitre'))],   # slivers left between the parcel pieces of streets.json
+    'derivedArea': rings(strip.difference(frame)),
+    'parking': {'marks': SD['parkingMarks'], 'extended': marks_ext, 'extendedStatus': 'provisional', 'wheelStops': SD['wheelStops'],
+                'back_m': r3(bay_back), 'source': SD['source'],
+                'why': 'סימוני החניה והמעצורים מהמפה למשתכן. במזרח מסגרת המפה חותכת את הסימונים – ההמשך עד קו הגב הושלם ומסומן זמני'},
+    'lamps': [{'at': l['at'], 'source': l['source'], 'arm': (lambda n: [r3(-n[0]), r3(-n[1])])(normal(front.project(Point(l['at'])) - s2457))} for l in SD['lamps']],
     'displayAngle_deg': r3(math.degrees(math.atan2(S(s1).y - S(s0).y, S(s1).x - S(s0).x))),
     'materials': {'street': readings['streetMaterials']['paving'], 'edge': readings['streetMaterials']['edgeAtLot'], 'gutter': readings['streetMaterials']['gutter'],
                   'source': readings['streetMaterials']['source']},

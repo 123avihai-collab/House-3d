@@ -209,20 +209,12 @@
    "_doc": "שכבת מילוי סומסום וחול מתחת לריצוף – טקסטורת אבנים קטנות (Poly Haven gravel_stones, CC0; מפת הצבע הובהרה לגוון בז' כדי שיהיה שונה מהבטון) כדי לזהות את השכבה; קנה מידה 1.2 מ' – תצוגה, לא מידת אבן"
   },
   "envFsWalk": {
-   "texture": "assets/textures/rectangular_paving_grey",
-   "size_m": 1.0,
-   "tint": "#b9b8b5",
+   "texture": "assets/textures/pavers_running_bond",
+   "size_m": 2.4,
+   "tint": "#a6a5a1",
    "roughness": 1.0,
    "envMapIntensity": 0.8,
-   "_why": "אבן משתלבת 'מלבן' 20/8/10 בגוון אפור (נספח 003 פרט 14 – 'גוון לבחירה, לא ניתן לבחור את גוון הרחוב'); 10 אבנים × 0.10 מ' באריח הטקסטורה = 1.0 מ'"
-  },
-  "envFsLane": {
-   "texture": "assets/textures/rectangular_paving_grey",
-   "size_m": 1.0,
-   "tint": "#3c3c3e",
-   "roughness": 1.0,
-   "envMapIntensity": 0.7,
-   "_why": "אבן משתלבת 'מלבן' שחור 20/8/10 – נתיב הנסיעה (נספח 003 פרט 14)"
+   "_why": "אבן משתלבת 'מלבן' 15/30/7 אפור גרפיט, הנחה בהזזה של חצי אבן, גוון אחד לכל הרחוב המשולב (נספח 003 פרט 14; גוון אחד – אביחי 24.12.2026). הגוון על המסך – קירוב"
   },
   "envFsGutter": {
    "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
@@ -239,6 +231,20 @@
    "roughness": 1.0,
    "envMapIntensity": 0.8,
    "_why": "אבן גן 'רמות' אפור 12.5/18.75/50"
+  },
+  "envFsCurb": {
+   "texture": "assets/textures/concrete_016", "maps": ["color", "normal", "roughness"],
+   "size_m": 1.0,
+   "tint": "#d8d5cd",
+   "roughness": 1.0,
+   "envMapIntensity": 0.8,
+   "_why": "אבן שפה בהירה סביב איי השתילה (נספח 003 פרט 14, 20/30/50) – הגוון קירוב"
+  },
+  "envFsMark": {
+   "color": "#e8e6df",
+   "roughness": 0.85,
+   "envMapIntensity": 0.8,
+   "_why": "סימון מקומות החניה (מפה למשתכן TR-MARK-PARK) – הצבע והרוחב תצוגה בלבד"
   },
   "envFsIsland": {
    "texture": "assets/textures/dry_ground_01",
@@ -281,12 +287,12 @@
    "_doc": "דשא סינטטי בגינות (OC-17) – טקסטורת דשא (Poly Haven leafy_grass, CC0) בגוון ירוק אחיד, תצוגה בלבד"
   },
   "envDriveway": {
-   "texture": "assets/textures/rectangular_paving_grey",
-   "size_m": 1.5,
-   "tint": "#6e6f72",
+   "texture": "assets/textures/pavers_running_bond",
+   "size_m": 2.4,
+   "tint": "#a6a5a1",
    "roughness": 1.0,
    "envMapIntensity": 0.75,
-   "_why": "אבן משתלבת \"מלבן\" אפור גרפיט 15/30/7 – כניסת החניה בתוך המגרש (נספח פרטי פיתוח 003, פרט 10); אריח הטקסטורה = 10 אבנים × 0.15 מ' = 1.5 מ'; הגוון – קירוב (תצוגה)"
+   "_why": "אבן משתלבת \"מלבן\" אפור גרפיט 15/30/7 – כניסת החניה בתוך המגרש (נספח פרטי פיתוח 003, פרט 10); אותו ריצוף כמו הרחוב; הגוון – קירוב (תצוגה)"
   },
   "ownerChangeHeld": {
    "_doc": "קיר ששינוי של אביחי עליו בהמתנה (OC-2, קיר 60 בפינת הפרגולה) – אדום בוהק, אותו אדום של סימוני הבעיה (#e53935), שונה מהבורדו העמום של העמודים (בקשת אביחי 11.12.2026). בלי טקסטורה כדי שהאדום יהיה נקי",

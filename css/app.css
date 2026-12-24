@@ -533,7 +533,7 @@ details.elmore { border-top: 1px solid var(--line, #d9d4ca); padding: 8px 0; } d
 /* the electric board, alive (js/ui/panelView.js) */
 .elboard .elopen { width: 100%; padding: 11px; font-size: 15px; margin: 6px 0; }
 #pv { position: fixed; top: var(--below-top); right: var(--gap); bottom: var(--gap); width: min(800px, 60vw); z-index: 18; background: var(--panel); border-radius: var(--r); box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; }
-#pv.hidden { display: none; } body.pv-open :is(#panel, #info) { visibility: hidden; }
+#pv.hidden { display: none; } body.pv-open:not(.pv-float) :is(#panel, #info) { visibility: hidden; }
 #pv > header { padding: 8px 12px 0; } #pv .pv-h { display: flex; align-items: center; gap: 8px; } #pv .pv-h b { font-size: 16px; margin-inline-end: auto; } #pv .pv-x { width: 34px; height: 34px; padding: 0; border-color: transparent; } #pv .pv-look { display: none; }
 #pv .pv-tabs { display: flex; gap: 5px; overflow-x: auto; padding: 6px 0; scrollbar-width: none; }
 #pv .pv-tab { flex: 1 0 auto; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 0 6px; padding: 5px 9px; border-radius: 10px; text-align: start; } #pv .pv-tab small { grid-column: 2; font-size: 11px; color: var(--muted); } #pv .pv-tab.on { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--on); color: var(--fg); }
@@ -571,3 +571,16 @@ body.ctl-lit .sh-pow { display: none !important; }
 /* מיזוג: comparison and units */
 .hvac .ctl-row { align-items: flex-start; } .hvac .hv-o { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; white-space: normal; } .hvac small { line-height: 1.45; }
 .ctl-more { display: grid; gap: 6px; padding: 0 4px 6px; } .ctl-stops { display: flex; gap: 5px; } .ctl-stops button { flex: 1; min-width: 0; min-height: 40px; padding: 4px 2px; font-size: 13px; } .ctl-win i.air { background: repeating-linear-gradient(#ffe9a0 0 2px, #6d7982 2px 6px); }
+/* the board as a floating window over the house, and as the remote of another screen */
+#pv .pv-grip, #pv .pv-state { display: none; } #pv .pv-h b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.pv-float #pv { inset: auto; border-radius: var(--r); z-index: 30; padding: 0; box-shadow: 0 10px 34px rgba(20, 35, 55, .34); }
+body.pv-float #pv .pv-h { cursor: move; touch-action: none; user-select: none; } body.pv-float #pv .pv-look { display: none; }
+body.pv-float #pv .pv-grip { display: block; position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 55%, #8b98a5 55% 62%, transparent 62% 72%, #8b98a5 72% 79%, transparent 79%); }
+body.pv-float #pv .pv-scroll:not(.fit) svg { width: var(--w); max-width: none; } body.pv-float #pv .pv-card { max-height: 34%; } body.pv-float #pv .pv-card table.kv, body.pv-float #pv .pv-card .kv tbody { grid-template-columns: 1fr; }
+body.pv-float #pv .pv-load > small { display: none; } body.pv-float #pv .pv-card.empty { display: none; }
+body.pv-remote #pv { inset: 0; width: 100%; border-radius: 0; z-index: 60; } body.pv-remote #pv .pv-state { display: inline-flex; font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 9px; background: #fff0dc; color: #7a4300; } body.pv-remote #pv .pv-state.ok { background: #dff5e8; color: #11603a; }
+#pvLink { position: fixed; top: calc(var(--below-top) + 2px); left: 50%; transform: translateX(-50%); z-index: 19; display: flex; align-items: center; gap: 7px; padding: 3px 6px 3px 12px; padding-inline: 12px 4px; border-radius: 99px; background: var(--panel); box-shadow: var(--shadow); font-size: 13px; font-weight: 600; }
+#pvLink.hidden { display: none; } #pvLink i { width: 9px; height: 9px; border-radius: 50%; background: #1fbf6c; } #pvLink.off i { background: #ff8a1f; } #pvLink button { width: 32px; height: 32px; padding: 0; border-color: transparent; }
+body.pv-float #pv { background: var(--panel-solid, #fff); } body.pv-float #pv .pv-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } body.pv-float #pv .pv-bar > * { flex: none; }
+body.pv-float #pv .pv-card { max-height: min(34%, 128px); }
+@media (max-width: 760px) { body.pv-float #pv :is(.pv-load, .pv-msg) { display: none; } body.pv-float #pv .pv-card { max-height: 92px; } }

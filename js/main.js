@@ -108,6 +108,7 @@ async function main() {
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: true, proposalShow: {},
+    elKeep: null, // the chosen line is drawn over the house, nothing is hidden (js/ui/panelView.js)
     elLit: null,   // the light of every room: {zone: 'w' weak | 'd' full | 'wd'}; null = all (js/tools/control.js)
     elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)

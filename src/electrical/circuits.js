@@ -121,12 +121,13 @@ export function buildCircuits(ctx, add) {
   const onFloor = (id, fl) => { if (fl === 'all') return true; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : (id === 'QH' ? fl === 'ground' : fl === 'site'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
   const FEED_ITEMS = new Set(['elFeeder', 'elUnitFeeder', 'elTrench', 'elSand', 'elPit', 'elPitCover', 'elCable', 'elSleeve', 'elRise']);
   registry.onChange((s) => {
-    document.body.classList.toggle('el-only', !!(s.elCircuit || s.elShow));
+    document.body.classList.toggle('el-only', !!((s.elCircuit && !s.elKeep) || s.elShow));
     const id = s.elCircuit, fl = s.elShowFl || 'all', show = !id && s.elShow ? s.elShow.filter(x => onFloor(x, fl)) : null, lines = s.layers.elLines !== false;
     if (id && lines) focus(id, !!s.elLive?.on && !!ctx.elNow && !ctx.elNow().live.has(id));
     else if (show && lines) draw(show.join() + fl, show.flatMap(i => wayOf(i).map(p => [p, FEED[i] ? V.feedR_m : W.lineR_m, FEEDS.includes(i) ? V.feedColor : colorOf(i)])), show.flatMap(i => pointsOf(i).filter(p => fl === 'all' || p.floor === fl).map(p => [p, colorOf(i)])));
     else draw(null, [], []);
-    if (!id && !show) return; const set = new Set(id ? [id] : show), on = new Set([...set].flatMap(i => pointsOf(i).map(p => p.id))), feed = !show || show.some(i => FEEDS.includes(i));
+    if ((!id && !show) || (id && s.elKeep)) return;   // elKeep: the line lies over the house as it is
+    const set = new Set(id ? [id] : show), on = new Set([...set].flatMap(i => pointsOf(i).map(p => p.id))), feed = !show || show.some(i => FEEDS.includes(i));
     for (const it of registry.items) { const k = it.meta.kind; if (it.meta.line ? !set.has(it.meta.line) : k === 'elPoint' ? !on.has(it.meta.id) : k === 'elShutterMotor' ? !on.has(it.meta.switch) : show && (FEED_ITEMS.has(k) ? !feed : k === 'elCove' ? !show.some(i => KINDS[1].ids.includes(i)) : k === 'elSleeves' || k === 'elNote' || k === 'elRiser')) it.object.visible = false; }
   });
   return { C, dev, KINDS, onFloor, pointsOf, wayOf, upOf, boardOf, box: (ids) => { const b = new THREE.Box3(); for (const id of ids) for (const q of wayOf(id)) for (const p of q) b.expandByPoint(L(p)); return b; } };

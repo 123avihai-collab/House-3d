@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 57,
+ "model": 58,
  "date": "24.12.2026",
- "time": "18:12",
- "note": "חשמל ותאורה בחוץ: חזיתות, חומות, חניה, שער, אינטרקום, פרגולה ומאווררים, תאורת בריכה במתח נמוך עם ארון משלה, ארון לבר (הצעה)",
+ "time": "20:47",
+ "note": "לוח החשמל בחלון צף ובשלט ממסך שני, ומתגים כבר לא מזיזים את המצלמה",
  "history": [
+  {
+   "model": 58,
+   "date": "24.12.2026",
+   "time": "20:47",
+   "note": "לוח החשמל בחלון צף ובשלט ממסך שני, ומתגים כבר לא מזיזים את המצלמה"
+  },
   {
    "model": 57,
    "date": "24.12.2026",

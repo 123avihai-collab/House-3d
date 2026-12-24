@@ -44,9 +44,10 @@ export function cabinet(app, h, power = false) {
   const choose = (i) => {
     const s = S.get(), l = byId[i], show = { ids: s.elShow, fl: s.elShowFl || 'all' }; mem.sel = mem.sel === i ? null : i;
     if (!mem.sel) { if (s.elShow) go(s.elShow, show.fl); else end(); return; }
+    if (power) { S.set({ elCircuit: X.wayOf(i).length ? i : null, elKeep: true }, { record: false }); steady(true); draw(); return; }   // the camera stays
     steady(true); if (kindOf[i]) view(l ? floorOf(l) : i.startsWith('QU') ? 'unit' : 'ground', i, true, X.box([i]), show); draw();
   };
-  const end = () => { mem.sel = null; S.set({ elShow: null, elCircuit: null, floors: Object.fromEntries(Object.entries(S.get().floors).map(([k, f]) => [k, { ...f, opacity: 1 }])) }, { label: 'elShow' }); draw(); };
+  const end = () => { mem.sel = null; S.set({ elShow: null, elCircuit: null, elKeep: null, floors: Object.fromEntries(Object.entries(S.get().floors).map(([k, f]) => [k, { ...f, opacity: 1 }])) }, { label: 'elShow' }); draw(); };
   const go = (ids, fl) => { mem.sel = null; steady(); const on = ids.filter(i => X.onFloor(i, fl)); view(fl, null, on.length > 0, on.length ? X.box(on) : null, { ids, fl }); draw(); };
   const cut = (id) => { const was = A.isOff(id), fell = A.toggle(id); app.ui.toast(fell.length ? `קפץ מעומס: ${fell.map(f => f.id).join(', ')}` : `${id} ${was ? 'הורם' : 'הורד'}`); draw(); };
   const lever = (id, name) => { const f = A.isOff(id); return h('button', { class: 'cb-main' + (f ? '' : ' up'), 'data-lev': id, 'aria-pressed': String(!f), onclick: () => cut(id) }, h('i', {}, h('span', {})), h('b', {}, name), h('small', {}, f === 'trip' ? 'קפץ' : f ? 'מורד' : A.now().live.has(id) ? 'מורם' : 'אין הזנה')); };

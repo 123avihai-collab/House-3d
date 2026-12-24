@@ -13,7 +13,7 @@ export function electricView(app) {
   return (fl, id = null, fly = true, at = null, show = null) => {
     const cur = S.get(), on = { ground: ['ground'], first: ['ground', 'first'], unit: ['unit'], all: ['unit', 'ground', 'first', 'roof'] }[fl];
     const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: show ? app.data.electricalDisplay.circuits.show.houseOpacity : 1, ceiling: fl === 'all' || k !== on.at(-1), slab: true }]));
-    S.set({ stageIndex: app.registry.stepById('electricalRough'), floors, systemFilter: null, elCircuit: id, elShow: show?.ids ?? null, elShowFl: show?.fl || 'all', section: { ...cur.section, hOn: false, vOn: false }, showHidden: false,
+    S.set({ stageIndex: app.registry.stepById('electricalRough'), floors, systemFilter: null, elCircuit: id, elKeep: null, elShow: show?.ids ?? null, elShowFl: show?.fl || 'all', section: { ...cur.section, hOn: false, vOn: false }, showHidden: false,
       layers: { ...cur.layers, ...Object.fromEntries(['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm', 'blockWalls'].map(l => [l, true])), plannedHeights: false, buildingLines: false }, ...(cur.plumbing ? { plumbing: { ...cur.plumbing, xray: false } } : {}) }, { label: 'elView' });
     app.tools.inspect.clear(); if (!fly) return;
     const box = at || new THREE.Box3(); if (!at) for (const it of app.registry.items) if (it.meta.line && it.object.visible && (id ? it.meta.line === id : fl === 'all' || it.tags.floor === fl)) box.expandByObject(it.object);
@@ -47,6 +47,7 @@ export function electricBoard(app, h) {
   const el = h('div', { class: 'elboard' },
     h('p', { class: 'warn' }, 'הצעה, לא לביצוע: אין תוכנית של מתכנן חשמל. חשמלאי מוסמך צריך לאשר.'),
     h('button', { class: 'primary elopen', onclick: () => app.ui.panelView.open('MDB') }, 'פתח את לוח החשמל'),
+    h('button', { class: 'elopen', onclick: () => app.ui.panelView.asRemote(true) }, 'המסך הזה כשלט ללוח'),
     h('div', { class: 'btns' }, C.boards.map(b => h('button', { class: 'small', onclick: () => app.ui.panelView.open(b.id) }, b.short))),
     h('p', { class: 'muted' }, 'לוח חי: מרימים ומורידים מאזים, ורואים מה דולק ומה נופל.'),
     h('h4', {}, 'מה להציג'), cabinet(app, h),

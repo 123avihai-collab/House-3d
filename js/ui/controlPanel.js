@@ -14,7 +14,7 @@ export function controlPanel(app, h) {
   if (mem.tab === 'shutters') {
     root.append(h('div', { class: 'btns' }, b('סגור הכול', () => C.all(0), { cls: 'primary', act: 'closeAll' }), b('פתח הכול', () => C.all(1), { cls: '', act: 'openAll' }), b('עצור', () => C.shutters.forEach(o => C.halt(o)), { cls: '', act: 'stopAll' })));
     root.append(...floors(f => C.rooms.filter(r => r.z.floor === f).flatMap(r => r.shutters.map(s => {
-      const W = s.windows, live = W.filter(w => w.drives.length), none = W.filter(w => !w.drives.length), st = h('small', { class: 'muted' }), bar = h('i', {}), go = (to) => { if (C.run(s, to) && to !== null && live[0]) C.lookWindow(live[0].id); };
+      const W = s.windows, live = W.filter(w => w.drives.length), none = W.filter(w => !w.drives.length), st = h('small', { class: 'muted' }), bar = h('i', {}), go = (to) => C.run(s, to);   // a switch never moves the camera, a name does
       if (live.length) marks.push(() => { const q = C.stateOf(s), p = Math.round(q.lift * 100); st.textContent = (q.moving ? 'זז, ' : '') + (p === 0 ? (q.air > 0.5 ? 'קרני אור' : 'סגור') : p === 100 ? 'פתוח' : `פתוח ${p}%`); bar.style.height = `${100 - p}%`; bar.classList.toggle('air', q.air > 0.5); });
       const id = live[0]?.id, stopAt = (x) => () => C.stop(s, x), more = mem.open === s.id && live.length ? h('div', { class: 'ctl-more', 'data-more': id },
         h('div', { class: 'ctl-stops' }, b('סגור', stopAt(0), { act: 's0' }), b('קרני אור', stopAt('v'), { act: 'sv' }), b('רבע', stopAt(0.25), { act: 's25' }), b('חצי', stopAt(0.5), { act: 's50' }), b('פתוח', stopAt(1), { act: 's1' })),
@@ -26,7 +26,7 @@ export function controlPanel(app, h) {
   }
   if (mem.tab === 'lights') {
     root.append(h('div', { class: 'btns' }, b('הכול חלש', () => C.lights('w'), { cls: '', act: 'allWeak' }), b('הכול אור יום', () => C.lights('d'), { cls: 'primary', act: 'allOn' }), b('כבה הכול', () => C.lights(''), { cls: '', act: 'allOff' })));
-    root.append(...floors(f => C.rooms.filter(r => r.z.floor === f && r.lamps.length).map(r => { const pw = C.hasPower(r), on = (k) => pw && C.isLit(r, k), go = (k) => () => { if (C.flip(r, k)) C.lookRoom(r); };
+    root.append(...floors(f => C.rooms.filter(r => r.z.floor === f && r.lamps.length).map(r => { const pw = C.hasPower(r), on = (k) => pw && C.isLit(r, k), go = (k) => () => C.flip(r, k);
       return h('div', { class: 'ctl-row' + (on('d') ? ' lit day' : on('w') ? ' lit' : ''), 'data-room': r.z.id }, h('span', { class: 'ctl-bulb' }), h('button', { class: 'ctl-name', title: 'להראות בבית', onclick: () => C.lookRoom(r) }, h('b', {}, r.name), h('small', { class: 'muted' }, pw ? `מאז ${r.lines.join(', ')}` : `אין חשמל, מאז ${r.lines.join(', ')} מורד`)),
         h('span', { class: 'ctl-btn lamps' }, r.double ? b('חלשה', go('w'), { cls: on('w') ? 'on' : '', act: 'weak' }) : '', b(r.double ? 'אור יום' : 'תאורה', go('d'), { cls: on('d') ? 'on' : '', act: 'day' }))); })));
     root.append(h('small', { class: 'muted' }, 'גם במודל: לחיצה על המפסק שבקיר מדליקה את החדר שלו. מאז אחד מזין את החדר, והמפסק הכפול מפצל לחלשה ולאור יום.'));

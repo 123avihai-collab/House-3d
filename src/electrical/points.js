@@ -80,7 +80,8 @@ export function buildElectricalPoints(ctx, add) {
 
   // before the plaster: the boxes. From the finishes on: the plates
   if (two.length) { for (const g of two) g.traverse(o => { if (o.isMesh) o.userData.keep = true; });
-    const fin = registry.stepById('finishes'); registry.onChange((s) => { const done = s.stageIndex >= fin; for (const g of two) g.traverse(o => { if (o.isMesh) o.visible = !!o.userData.elBox !== done; }); }); }
+    const fin = registry.stepById('finishes'); registry.onChange((s) => { const done = s.stageIndex >= fin || !!s.elShow || !!s.elCircuit;   // a marked line: the switch and the socket themselves
+      for (const g of two) g.traverse(o => { if (o.isMesh) o.visible = !!o.userData.elBox !== done; }); }); }
 
   // ---- LED cove (perimeter lighting in the gypsum drop)
   const coveM = mat('cove', D.coveColor, D.coveGlow);

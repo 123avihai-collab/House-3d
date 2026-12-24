@@ -143,7 +143,7 @@ export class Viewer {
       let active = false;
       for (const u of this.updaters) active = u(dt) || active;
       if (this.controls.enabled && this.controls.update()) active = true;
-      if (this.needsRender || active) {
+      if ((this.needsRender || active) && !this.paused) {   // paused: a remote on a phone, where the house is not on the screen
         this.needsRender = false;
         this.composer.render();
         this.beforeLabels?.();

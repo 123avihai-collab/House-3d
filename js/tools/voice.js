@@ -61,13 +61,15 @@ export class Voice {
   lines(c, has, all) { return this.X.KINDS.find(k => k.id === c.kind).ids.filter(i => all || this.X.pointsOf(i).some(p => has.has(p.zone))); }
   do_line(c, { has, z, names }) {
     const I = this.lines(c, has), D = this.app.data.electricalCircuits.lines; if (!I.length) return `לא מצאתי קו כזה: ${names}`;
-    if (I.length > 1) return this.mark(I, z[0].floor, names);
+    if (I.length > 1) return this.mark(I, this.near(false, has, z), names);
     // where he stands when he is in that room, else the whole line from above
     if (has.has(roomInside(this.app)?.id)) this.app.store.set({ elCircuit: I[0], elKeep: null, elShow: null, ...showLayers(this.app) }, { label: 'elShow' }); else { const l = D.find(q => q.id === I[0]); this.view(floorOf(l), I[0]); }
     return `קו ${I[0]}: ${this.X.dev[I[0]]?.name || D.find(q => q.id === I[0]).name}`;
   }
+  // a room he is not in: go and look at it, so what is marked is seen and not hidden behind walls
+  near(all, has, z) { const r = roomInside(this.app)?.id; if (all || !z[0] || has.has(r)) return 'here'; const R = this.C.rooms.find(q => q.z.id === z[0].id); if (!R) return z[0].floor; this.C.lookRoom(R); return z[0].floor; }
   mark(ids, fl, names) { this.app.store.set({ elKeep: true, elCircuit: null, elShow: ids, elShowFl: fl, ...showLayers(this.app) }, { label: 'elShow' }); return `מסומן: ${ids.length < 6 ? `${ids.join(', ')}, ` : ''}${names}`; }
-  do_kind(c, { all, has, z, names }) { return this.mark(this.lines(c, has, all), (all ? roomInside(this.app)?.floor : z[0]?.floor) || 'all', `${this.X.KINDS.find(k => k.id === c.kind).label}, ${names}`); }
+  do_kind(c, { all, has, z, names }) { return this.mark(this.lines(c, has, all), this.near(all, has, z), `${this.X.KINDS.find(k => k.id === c.kind).label}, ${names}`); }
   do_breaker(c, { has, names }) {
     const A = this.C.live, I = this.lines(c, has); if (!I.length) return `לא מצאתי מאז כזה: ${names}`; const F = I.filter(i => !!A.isOff(i) === c.up); F.forEach(i => A.toggle(i));
     return F.length ? `${c.up ? 'הורם' : 'הורד'}: מאז ${F.join(', ')}` : `המאז כבר ${c.up ? 'למעלה' : 'למטה'}: ${I.join(', ')}`;

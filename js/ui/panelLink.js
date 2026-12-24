@@ -142,18 +142,20 @@ export class PanelLink {
   // this screen becomes the remote, or stops being one
   setRemote(on) {
     this.remote = on; if (on) { this.muted = false; this.me = { v: 0, by: this.id }; } this.last = JSON.stringify(this.state()); this.publish(); const best = on && this.newest(); if (best) this.adopt(best);
-    this.paint(); if (on) this.go('board'); else if (this.pv.shown) this.pv.close(); this.app.ui.refreshPanel('operate');
+    if (!on) this.app.ui.quick(false); this.paint(); if (on) this.go('board'); else if (this.pv.shown) this.pv.close(); this.app.ui.refreshPanel('operate');
   }
   // the remote shows only the remote, the other screen only the house (Avihai 24.12.2026: "במסך אחד יהיה השלט, ומסך שני יהיה רק הבית")
   layout() {
     const b = document.body.classList, { h } = this.pv, ui = this.app.ui, house = !this.remote && this.on; if (b.contains('remote') === this.remote && b.contains('house-only') === house) return;
     b.toggle('remote', this.remote); b.toggle('house-only', house); b.remove('r-look');
-    if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'לוח חשמל'], ['operate', 'שליטה'], ['control', 'תצוגה'], ['look', 'מבט']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
-    if (house) { this.wasOpen = ui.panelOpen(); if (this.pv.shown) this.pv.close(); this.app.tools.inspect?.clear(); ui.setPanel(false, undefined, false); } else ui.setPanel(this.remote || (this.wasOpen ?? ui.panelOpen()), undefined, false);
+    if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'חשמל'], ['operate', 'שליטה'], ['mine', 'שמורות'], ['control', 'תצוגה'], ['look', 'מבט']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
+    if (house) { this.wasOpen = ui.panelOpen(); if (this.pv.shown) this.pv.close(); this.app.tools.inspect?.clear(); ui.setPanel(false, undefined, false); } else ui.setPanel(this.remote || (this.wasOpen ?? ui.panelOpen()), undefined, false); this.rest();
   }
+  // a phone that is only a remote does not draw the house behind the buttons
+  rest() { const b = document.body.classList, v = this.app.viewer, p = b.contains('remote') && !b.contains('r-look') && this.app.ui.isMobile(); if (v.paused && !p) v.invalidate(); v.paused = p; }
   go(k) {
-    const { pv } = this, ui = this.app.ui; document.body.classList.toggle('r-look', k === 'look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); if (k === 'look') return;
-    if (k === 'board') return pv.open(); if (pv.shown) pv.close(); ui.openTab(k); ui.setPanel(true, undefined, false);
+    const { pv } = this, ui = this.app.ui; document.body.classList.toggle('r-look', k === 'look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); ui.quick(k === 'mine'); this.rest(); if (k === 'look') return;
+    if (k === 'board') return pv.open(); if (pv.shown) pv.close(); if (k === 'mine') return ui.setPanel(false, undefined, false); ui.openTab(k); ui.setPanel(true, undefined, false);
   }
   status() { return !this.ready ? (this.ready === null ? 'מתחבר' : 'אין חיבור בין מסכים כאן') : this.houses.length || this.remotes.length ? 'מחובר לבית' : 'מחכה: פותחים את המודל גם במסך השני'; }
   paint() {

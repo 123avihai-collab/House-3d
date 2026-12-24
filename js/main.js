@@ -131,7 +131,7 @@ async function main() {
   app.sun.center.copy(plotCenter);
   app.environment = environment;
   environment.attach(app);
-  app.modules = { plumbing, electrical, finishes, windows, hvac }; plumbing?.attach(app); finishes?.attach(app); electrical?.boards?.attach(app);
+  app.modules = { plumbing, electrical, finishes, windows, hvac }; plumbing?.attach(app); finishes?.attach(app); electrical?.boards?.attach(app); electrical?.circuits?.attach(app);
   app.tools.shutter = new ShutterView(app);
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();

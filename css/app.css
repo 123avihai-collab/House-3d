@@ -581,7 +581,7 @@ body.pv-float #pv .pv-card { max-height: min(34%, 128px); }
 @media (max-width: 760px) { body.pv-float #pv :is(.pv-load, .pv-msg) { display: none; } body.pv-float #pv .pv-card { max-height: 92px; } }
 .ctl-far { display: grid; gap: 5px; margin-bottom: 10px; } .ctl-far button { min-height: 44px; font-size: 14.5px; } .elshow .elopen, .ctl .elopen { width: 100%; min-height: 46px; font-size: 15px; margin: 8px 0; }
 /* two screens: this one is only the remote / only the house */
-#rbar { display: none; } body.remote #rbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: fixed; z-index: 45; right: 0; bottom: 0; width: 100%; height: 66px; padding: 7px 8px; box-sizing: border-box; background: #fff; border-top: 1px solid var(--line); }
+#rbar { display: none; } body.remote #rbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; position: fixed; z-index: 45; right: 0; bottom: 0; width: 100%; height: 66px; padding: 7px 8px; box-sizing: border-box; background: #fff; border-top: 1px solid var(--line); }
 #rbar button { font-size: 15px; font-weight: 600; border-radius: 12px; } #rbar button.on { background: var(--navy, #1c3a63); color: #fff; }
 body:is(.remote, .house-only) :is(#topbar, #toolbar, #minimap, #minimapClose, #mapbar, #hint, #compass, #viewchip, #status) { display: none !important; }
 body.house-only :is(#panel, #info) { display: none !important; } body:is(.remote, .house-only) #pvLink { top: 6px; }
@@ -589,7 +589,7 @@ body.remote .mainbar, body.remote .panel-head, body.remote #pv .pv-h button { di
 body.remote #pvLink { z-index: 46; }
 body.remote #panel, body.remote.panel-closed #panel, body.remote #pv { top: 52px; right: 0; left: auto; bottom: 66px; width: 64vw; height: auto; border-radius: 0; z-index: 40; padding-bottom: 0; } body.remote #rbar { width: 64vw; }
 body.remote #pv .pv-card table.kv { grid-template-columns: 1fr; }
-@media (min-width: 761px) { #rbar [data-r=look] { display: none; } body.remote #rbar { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 761px) { #rbar [data-r=look] { display: none; } body.remote #rbar { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 760px) { body.remote #panel, body.remote.panel-open #panel, body.remote #pv { width: 100%; left: 0; height: auto !important; } body.remote #rbar { width: 100%; } body.remote.r-look :is(#panel, #pv) { display: none; } }
 /* saying what to do: js/tools/voice.js */
 #mic { position: fixed; left: var(--gap); bottom: calc(var(--dock-b, 0px) + var(--gap)); z-index: 21; width: 54px; height: 54px; padding: 13px; border-radius: 50%; background: var(--navy, #1c3a63); border: 0; box-shadow: var(--shadow); }
@@ -602,4 +602,15 @@ body.remote :is(#mic, #say) { z-index: 47; bottom: 76px; } body.remote.r-look :i
 /* quick access: what is shown */
 #quick { position: absolute; top: var(--below-top); left: calc(var(--gap) + 72px); z-index: 20; width: min(270px, calc(100vw - 100px)); max-height: calc(100dvh - var(--below-top) - 20px); overflow: auto; box-sizing: border-box; padding: 11px; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); display: grid; gap: 7px; }
 #quick button { min-height: 42px; } .q-row { width: 100%; text-align: start; font-size: 15px; } .q-view { display: flex; gap: 5px; } .q-view .q-row { flex: 1; min-width: 0; } .q-view.on .q-row { background: var(--navy, #1c3a63); color: #fff; } .see .btns { margin-top: 6px; }
-
+/* the board as a list, and the remote on a phone: nothing to zoom, no sideways scroll */
+#pv .pv-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 4px 12px 16px; overscroll-behavior: contain; } #pv .pv-list h4 { margin: 14px 0 6px; }
+#pv .pv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; min-height: 60px; border-bottom: 1px solid var(--line); } #pv .pv-row.main { border: 0; background: #eaf3fb; border-radius: 12px; padding: 0 10px; margin-top: 6px; } #pv .pv-row.grp { margin-top: 14px; }
+#pv .pv-row.grp b { color: var(--muted); font-size: 14px; } #pv .pv-row.off:not(.grp) b { color: #8a949e; }
+#pv .pv-nm { background: none; border: 0; box-shadow: none; padding: 8px 0; text-align: start; display: grid; gap: 2px; min-height: 56px; align-content: center; } #pv .pv-nm b { font-size: 17px; line-height: 1.25; white-space: normal; } #pv .pv-nm small { font-size: 13px; color: var(--muted); white-space: normal; }
+#pv .pv-sw { width: 66px; height: 38px; min-height: 38px; border-radius: 19px; border: 0; padding: 0; background: #b9c2cc; position: relative; } #pv .pv-sw i { position: absolute; top: 4px; inset-inline-start: 4px; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, .35); transition: inset-inline-start .15s; } #pv .pv-sw.on { background: var(--go); } #pv .pv-sw.on i { inset-inline-start: 32px; } #pv .pv-sw.trip { background: #ff8a1f; }
+#pv .pv-row.me { background: #f4f8fc; border-radius: 12px; padding: 0 10px 10px; } #pv .pv-more { grid-column: 1 / -1; display: grid; gap: 8px; } #pv .pv-more .primary { min-height: 46px; font-size: 16px; }
+body.remote #pv.list :is(.pv-load, .pv-h) { display: none; } body.remote #pv.list .pv-bar > [data-pv=top] { display: none; } body.remote #pv .pv-bar button { min-height: 42px; font-size: 14px; }
+#pv .pv-pick { width: 100%; background: #eaf3fb; min-height: 50px; font-size: 17px; font-weight: 700; margin: 8px 0 6px; padding: 0 12px; border-radius: 12px; }
+#rbar button { padding: 0 2px; } body.remote #quick { position: fixed; inset: 52px 0 66px auto; width: 64vw; max-height: none; border-radius: 0; box-shadow: none; z-index: 40; align-content: start; padding: 14px; } body.remote #quick button { min-height: 52px; font-size: 16px; }
+body.remote #mic, body.remote.r-look #mic { top: 4px; bottom: auto; left: 6px; width: 44px; height: 44px; padding: 10px; } body.remote #say, body.remote.r-look #say { bottom: 74px !important; left: 8px; right: 8px; width: auto; }
+@media (max-width: 760px) { body.remote #quick { width: 100%; } body.remote #panel :is(button.small, .btns button) { min-height: 42px; font-size: 14px; } }

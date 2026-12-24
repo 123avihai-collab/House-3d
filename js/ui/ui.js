@@ -395,7 +395,7 @@ export class UI {
   // quick access from the toolbar (Avihai 24.12.2026: "גישה מהירה", "אני פשוט אשמור את זה"): his saved views, one press each, and the see-through switch
   quick(on = !this.quickBox) {
     this.quickBox?.remove(); this.quickBox = null; const btn = document.querySelector('#toolbar [data-k="mine"]'); btn?.classList.toggle('on', on); if (!on) return;
-    this.quickBox = h('div', { id: 'quick' }); document.getElementById('viewport').append(this.quickBox); this.drawQuick();
+    this.quickBox = h('div', { id: 'quick' }); (document.body.classList.contains('remote') ? document.body : document.getElementById('viewport')).append(this.quickBox); this.drawQuick();
   }
   drawQuick() {
     const P = this.app.prefs, box = this.quickBox; if (!box || !P) return; const vs = P.list(), all = h('button', { class: 'q-row', 'data-q': 'plain', title: 'בלי אינסטלציה, חשמל ומיזוג', onclick: () => { P.current = null; this.showAll(false); for (const i of ['pipes', 'el', 'hvac']) this.subject(i, false); this.toast('הכול, בלי מערכות'); } }, 'הכול, בלי מערכות');

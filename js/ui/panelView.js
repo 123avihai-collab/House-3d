@@ -1,7 +1,7 @@
 import { PanelLink } from './panelLink.js';
-import { whereBox } from './cabinet.js';
+import { whereBox, whereOf, byUse } from './cabinet.js';
 import { electricView, floorOf } from './electricBoard.js';
-import { WAY } from '../../src/electrical/circuits.js';
+import { WAY, roomName } from '../../src/electrical/circuits.js';
 import { peak } from '../../src/electrical/live.js';
 
 // The electric board as it looks on the wall, alive (Avihai 24.12.2026: "that the board will look real, with the breakers, and when I choose
@@ -79,25 +79,38 @@ export class PanelView {
     const n = this.N.get(id), W = fell?.length ? fell.map(f => `${this.N.get(f.id).name} (${f.id}) קפץ: ${A(f.amps)} אמפר על ${this.N.get(f.id).amps}`).join(', ') + '. מה שלא תחתיו ממשיך לעבוד' : ''; this.msg = W || (n && this.live.isOff(id) ? 'מורד. כל מה שתחתיו בלי חשמל' : ''); this.draw();
   }
 
+  // the board as a list: a line in its words with a big switch (Avihai 24.12.2026: "השלט לא נוח, צריך להקריב, להרחיק"). It is how the remote opens
+  get asList() { return this.list ?? this.remote; }
+  rows(B, R) {
+    const { h, live } = this, sw = (id, name) => { const f = live.isOff(id); return h('button', { class: 'pv-sw' + (f ? f === 'trip' ? ' trip' : '' : ' on'), role: 'switch', 'aria-checked': String(!f), 'aria-label': name, 'data-sw': id, onclick: () => { this.sel = null; this.after(live.toggle(id), id); } }, h('i')); };
+    const row = (id, name, cls = '') => {
+      const n = this.N.get(id), on = R.live.has(id), f = live.isOff(id), W = n.kind === 'breaker' ? whereOf(this.app, id) : null, rooms = W?.rooms.length ? [...new Set(W.rooms.map(r => roomName(r.z)))].join(', ') : '', me = this.sel === id;
+      return h('div', { class: `pv-row ${cls}` + (on ? '' : ' off') + (me ? ' me' : ''), 'data-row': id }, h('button', { class: 'pv-nm', onclick: () => { if (me) { this.sel = null; this.app.store.set({ elCircuit: null, elKeep: null }, { record: false }); this.draw(); } else this.pick(id); } }, h('b', {}, name), h('small', {}, [f === 'trip' ? 'קפץ' : f ? 'כבוי' : on ? '' : 'אין חשמל לפניו', rooms && !name.includes(rooms) ? rooms : '', id].filter(Boolean).join(' · '))), this.can(n) ? sw(id, name) : '',
+        me && n.kind === 'breaker' ? h('div', { class: 'pv-more' }, whereBox(this.app, h, id, this.C.classes[n.cls]?.color || this.app.data.electricalDisplay.live.feedColor) || '', this.wire(id) ? h('button', { class: 'primary', 'data-see-line': id, onclick: () => this.show() }, 'הראה את הקו בבית') : '') : '');
+    };
+    const main = B.head.filter(x => x.kind === 'main').map(x => row(x.id, `כל ${B.short}`, 'main'));
+    return h('div', { class: 'pv-list', 'data-b': B.id }, main, B.groups.flatMap(g => [g.poles ? row(g.id, g.name, 'grp') : h('h4', {}, g.name), ...g.circuits.filter(c => this.N.has(c.id)).map(c => row(c.id, c.name))]));
+  }
+
   draw() {
     const { h, C, live } = this, S = live.state(), R = live.now(), B = C.boards.find(b => b.id === this.board), n = this.sel && this.N.get(this.sel);
-    const old = this.el.querySelector('.pv-scroll'), sc = old && old.dataset.b === B.id ? [old.scrollLeft, old.scrollTop] : null;
+    const list = this.asList, old = this.el.querySelector(list ? '.pv-list' : '.pv-scroll'), sc = old && old.dataset.b === B.id ? [old.scrollLeft, old.scrollTop] : null;
     const root = (b) => b.head.find(x => ['main'].includes(x.kind) || x.id === 'Q0').id, load = (b) => peak(R.I[root(b)]);
     const tab = (b) => h('button', { class: 'pv-tab' + (b.id === B.id ? ' on' : ''), onclick: () => { this.board = b.id; if (n?.board !== b.id) this.sel = null; this.msg = ''; this.draw(); } }, h('i', { class: R.live.has(root(b)) ? 'ok' : 'no' }), h('b', {}, b.short), h('small', {}, `${A(load(b))} אמפר`));
     const mainN = this.N.get(root(B)), I = R.I[root(B)], max = mainN.amps, sum = I.reduce((a, b) => a + b, 0), un = sum > 0.5 ? (Math.max(...I) - Math.min(...I)) / (sum / 3) : 0;
     const bars = h('div', { class: 'pv-ph' }, I.map((x, i) => h('div', { title: `פאזה L${i + 1}` }, h('span', {}, `L${i + 1}`), h('em', {}, h('i', { class: x > max ? 'bad' : x > max * 0.8 ? 'hi' : '', style: `width:${Math.min(100, x / max * 100)}%;--w:${WIRE[i]}` })), h('small', {}, `${A(x)}/${max}A`))));
     const bal = !R.live.has(root(B)) ? 'אין חשמל בלוח' : un <= 0.25 || Math.max(...I) < max * 0.3 ? 'הפאזות מאוזנות' : `פער בין הפאזות ${Math.round(un * 100)}%`;
-    const svg = document.createElement('div'); svg.className = 'pv-scroll' + (this.fit ? ' fit' : ''); svg.dataset.b = B.id; svg.innerHTML = this.svg(B, R);
-    svg.addEventListener('click', (e) => { const g = e.target.closest('[data-id]'); if (!g) return; const id = g.dataset.id; if (!this.N.has(id)) return; if ((this.sel === id || this.remote) && e.target.closest('[data-lever]')) { this.sel = id; this.after(live.toggle(id), id); } else this.pick(id); });
+    const svg = list ? this.rows(B, R) : document.createElement('div'); if (!list) { svg.className = 'pv-scroll' + (this.fit ? ' fit' : ''); svg.dataset.b = B.id; svg.innerHTML = this.svg(B, R); }
+    if (!list) svg.addEventListener('click', (e) => { const g = e.target.closest('[data-id]'); if (!g) return; const id = g.dataset.id; if (!this.N.has(id)) return; if ((this.sel === id || this.remote) && e.target.closest('[data-lever]')) { this.sel = id; this.after(live.toggle(id), id); } else this.pick(id); });
     const seg = (v, t) => h('button', { class: S.scn === v ? 'on' : '', onclick: () => { const f = live.act({ scn: v, trip: [] }); this.after(f); } }, t);
-    this.el.replaceChildren(
-      h('header', {}, h('div', { class: 'pv-h' }, h('b', {}, B.name), ...([h('button', { class: 'small pv-look', onclick: () => this.min(true) }, 'במודל'), h('button', { class: 'small', 'data-pv': 'float', title: this.win.float ? 'הצמדה לצד המסך' : 'חלון שגוררים מעל המודל', onclick: () => this.setFloat(!this.win.float) }, this.win.float ? 'הצמד' : 'חלון צף'), h('button', { class: 'small', 'data-pv': 'remote', title: 'המסך הזה שולט במודל שפתוח במסך אחר', onclick: () => this.asRemote(!this.remote) }, this.remote ? 'סיום שלט' : 'שלט')]), h('button', { class: 'pv-x', title: 'סגירה', onclick: () => this.close() }, '✕')), h('nav', { class: 'pv-tabs' }, C.boards.map(tab))),
-      h('div', { class: 'pv-bar' }, h('button', { class: 'pv-grid' + (S.conn ? ' on' : ''), onclick: () => { live.act({ conn: !S.conn }); this.after(); } }, h('i'), S.conn ? 'מחובר לרשת' : 'מנותק מהרשת'), h('div', { class: 'seg' }, seg('normal', 'ערב רגיל'), seg('full', 'הכול דולק')), ...(S.off.length || S.trip.length || !S.conn ? [h('button', { class: 'small', onclick: () => { live.reset(); this.after(); } }, 'הרם הכול')] : []), ...([h('button', { class: 'small', 'data-pv': 'top', onclick: () => { document.body.classList.toggle('pv-min', this.app.ui.isMobile() && !this.win.float); this.overview(); } }, 'מבט מלמעלה')]), h('button', { class: 'small pv-fit', onclick: () => { this.fit = !this.fit; this.draw(); } }, this.fit ? 'מקרוב' : 'כל הלוח')),
+    this.el.classList.toggle('list', list); this.el.replaceChildren(
+      h('header', {}, h('div', { class: 'pv-h' }, h('b', {}, B.name), ...([h('button', { class: 'small pv-look', onclick: () => this.min(true) }, 'במודל'), h('button', { class: 'small', 'data-pv': 'float', title: this.win.float ? 'הצמדה לצד המסך' : 'חלון שגוררים מעל המודל', onclick: () => this.setFloat(!this.win.float) }, this.win.float ? 'הצמד' : 'חלון צף'), h('button', { class: 'small', 'data-pv': 'remote', title: 'המסך הזה שולט במודל שפתוח במסך אחר', onclick: () => this.asRemote(!this.remote) }, this.remote ? 'סיום שלט' : 'שלט')]), h('button', { class: 'pv-x', title: 'סגירה', onclick: () => this.close() }, '✕')), list && this.remote ? h('select', { class: 'pv-pick', 'aria-label': 'איזה לוח', onchange: (e) => { this.board = e.target.value; this.sel = null; this.msg = ''; this.draw(); } }, byUse(C.boards).map(b => h('option', { value: b.id, selected: b.id === B.id }, b.name))) : h('nav', { class: 'pv-tabs' }, byUse(C.boards).map(tab))),
+      h('div', { class: 'pv-bar' }, h('button', { class: 'pv-grid' + (S.conn ? ' on' : ''), onclick: () => { live.act({ conn: !S.conn }); this.after(); } }, h('i'), S.conn ? 'מחובר לרשת' : 'מנותק מהרשת'), h('div', { class: 'seg' }, seg('normal', 'ערב רגיל'), seg('full', 'הכול דולק')), ...(S.off.length || S.trip.length || !S.conn ? [h('button', { class: 'small', onclick: () => { live.reset(); this.after(); } }, 'הרם הכול')] : []), ...([h('button', { class: 'small', 'data-pv': 'top', onclick: () => { document.body.classList.toggle('pv-min', this.app.ui.isMobile() && !this.win.float); this.overview(); } }, 'מבט מלמעלה')]), h('button', { class: 'small', 'data-pv': 'list', onclick: () => { this.list = !list; this.draw(); } }, list ? 'כמו לוח אמיתי' : 'רשימה'), list ? '' : h('button', { class: 'small pv-fit', onclick: () => { this.fit = !this.fit; this.draw(); } }, this.fit ? 'מקרוב' : 'כל הלוח')),
       h('div', { class: 'pv-load' }, bars, h('small', { class: un > 0.25 && Math.max(...I) >= max * 0.3 ? 'hi' : '' }, bal)),
-      ...(this.msg ? [h('div', { class: 'pv-msg' }, this.msg)] : []), svg, this.card(n, R),
+      ...(this.msg ? [h('div', { class: 'pv-msg' }, this.msg)] : []), ...(list ? [svg] : [svg, this.card(n, R)]),
       h('div', { class: 'pv-mini' }, h('span', {}, n ? `${n.id}: ${n.name}` : B.name), ...(n && this.can(n) ? [this.lev(n)] : []), h('button', { class: 'primary', onclick: () => this.min(false) }, 'חזרה ללוח')), h('i', { class: 'pv-grip', title: 'שינוי גודל' }));
     if (sc) [svg.scrollLeft, svg.scrollTop] = sc; else svg.scrollLeft = 0;
-    if (n && (!sc || this.seenSel !== n.id)) { const g = svg.querySelector(`[data-id="${n.id}"]`)?.getBoundingClientRect(), v = svg.getBoundingClientRect(); if (g && (g.top < v.top || g.bottom > v.bottom)) svg.scrollTop += g.top + g.height / 2 - v.top - v.height / 2; if (g && (g.left < v.left || g.right > v.right)) svg.scrollLeft += g.left + g.width / 2 - v.left - v.width / 2; }
+    if (n && (!sc || this.seenSel !== n.id)) { const g = svg.querySelector(`[data-${list ? 'row' : 'id'}="${n.id}"]`)?.getBoundingClientRect(), v = svg.getBoundingClientRect(); if (g && (g.top < v.top || g.bottom > v.bottom)) svg.scrollTop += g.top + g.height / 2 - v.top - v.height / 2; if (g && (g.left < v.left || g.right > v.right)) svg.scrollLeft += g.left + g.width / 2 - v.left - v.width / 2; }
     this.seenSel = n?.id;
   }
   can(n) { return ['breaker', 'rcd', 'main'].includes(n.kind); }

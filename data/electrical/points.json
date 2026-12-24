@@ -81,6 +81,8 @@
  "rules": {
   "wallSetback_m": 0.15,
   "cornerSetback_m": 0.25,
+  "switchPitch_m": 0.08,
+  "_switchPitch": "מרחק בין מרכזי שני מפסקים צמודים. הנחה, אין פרט",
   "openingSetback_m": 0.2,
   "minSpacing_m": 0.4,
   "showerClear_m": 0.6,
@@ -4217,6 +4219,41 @@
    "ceiling": "תקרת בטון RS1 ‎+6.65",
    "slab": "RS1",
    "inDrop": false,
+   "panel": "MDB"
+  },
+  {
+   "id": "G-LIV-28",
+   "zone": "G-LIV",
+   "floor": "ground",
+   "type": "ר",
+   "typeName": "תריס",
+   "role": "shutter",
+   "label": "מפסק תריס F10 (חלון עליון)",
+   "ITM": [
+    179601.176,
+    576244.369
+   ],
+   "loc": [
+    6.856,
+    12.872
+   ],
+   "mount": "wall",
+   "normalITM": [
+    -0.374,
+    -0.927
+   ],
+   "normalLoc": [
+    0.0003039160009147462,
+    -0.9999999538175312
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.1,
+   "H": 281.6,
+   "layer": "switches",
+   "status": "proposal",
+   "heightKey": "shutterSwitch",
+   "window": "F10",
+   "windowHeadRel": 6.3,
    "panel": "MDB"
   },
   {
@@ -13750,6 +13787,11 @@
    "text": "G-LIV-17: גובה 1.1 לפי הטבלה (switch)"
   },
   {
+   "ref": "G-LIV-28/h",
+   "ok": true,
+   "text": "G-LIV-28: גובה 1.1 לפי הטבלה (shutterSwitch)"
+  },
+  {
    "ref": "G-KIT-01/h",
    "ok": true,
    "text": "G-KIT-01: גובה 0.6 לפי הטבלה (fridge)"
@@ -14926,7 +14968,7 @@
    "ר": 8,
    "נ": 13
   },
-  "points": 281,
+  "points": 282,
   "switchStations": 38,
   "coves_m": 56.646,
   "checksFailed": 0

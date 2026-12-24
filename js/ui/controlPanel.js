@@ -10,7 +10,8 @@ export function controlPanel(app, h) {
   const b = (text, fn, o = {}) => h('button', { class: o.cls || 'small', title: o.title || text, 'data-act': o.act, disabled: !!o.off, onclick: fn }, text);
   const floors = (rows) => FL.map(([f, t]) => { const r = rows(f); return r.length ? h('div', { class: 'ctl-fl' }, h('h4', {}, t), r) : ''; });
   if (!ui.panelView.remote) root.append(h('div', { class: 'ctl-far' }, b('הפוך את המסך הזה לשלט', () => ui.panelView.asRemote(true), { cls: '', act: 'remote' }), h('small', { class: 'muted' }, 'המודל פתוח גם במסך אחר? שם יישאר רק הבית, וכאן רק השלט.')));
-  root.append(h('div', { class: 'seg ctl-tabs' }, [['power', 'לוח חשמל'], ['lights', 'תאורה'], ['shutters', 'תריסים'], ['doors', 'חלונות']].map(([id, t]) => h('button', { class: mem.tab === id ? 'on' : '', 'data-ctl': id, onclick: () => pick(id) }, t))));
+  if (ui.panelView.remote && mem.tab === 'power') mem.tab = 'lights';   // on the remote the board has a place of its own
+  root.append(h('div', { class: 'seg ctl-tabs' }, [['power', 'לוח חשמל'], ['lights', 'תאורה'], ['shutters', 'תריסים'], ['doors', 'חלונות']].filter(([id]) => id !== 'power' || !ui.panelView.remote).map(([id, t]) => h('button', { class: mem.tab === id ? 'on' : '', 'data-ctl': id, onclick: () => pick(id) }, t))));
 
   if (mem.tab === 'shutters') {
     root.append(h('div', { class: 'btns' }, b('סגור הכול', () => C.all(0), { cls: 'primary', act: 'closeAll' }), b('פתח הכול', () => C.all(1), { cls: '', act: 'openAll' }), b('עצור', () => C.shutters.forEach(o => C.halt(o)), { cls: '', act: 'stopAll' })));

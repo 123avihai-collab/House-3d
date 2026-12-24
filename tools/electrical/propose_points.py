@@ -521,10 +521,14 @@ def run_zone(z):
     # beside every bed, on both sides: a light switch next to the socket, two-way with the one at the entrance (last, so the other ids stay)
     for v, u, n in bedSw: add_point(z, 'switch', 'bedSwitch', 'מפסק תאורה ליד המיטה (מחליף)', v, u, 'bedSocket', 'wall', n)
     # boxes with no motor in the plans (Avihai 24.12.2026: "every shutter box must get power"): a prepared switch, not counted against the Excel
-    for oid in z.get('preparedShutters', []):
+    for oid in z.get('preparedShutters', []) + z.get('ownShutters', []):
         o = OPN[oid]; c = to_loc(*o['centerITM']); ax = o['axisITM']; a = (ax[0] * VV[0] + ax[1] * VV[1], ax[0] * UU[0] + ax[1] * UU[1]); keep = placed['ר']
         q, n = min(((s_[0], s_[1], s_[2]) for s_ in (snap_to_wall(edges, c[0] + sg * a[0] * (o['width_m'] / 2 + RU['openingSetback_m']), c[1] + sg * a[1] * (o['width_m'] / 2 + RU['openingSetback_m'])) for sg in (1, -1)) if s_ and zp.buffer(0.3).contains(Point(s_[1]))), key=lambda x: x[0])[1:]
-        p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}', q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); p['prepared'] = True; placed['ר'] = keep
+        near = next((x for x in points if x.get('windowHeadRel') is not None and x['floor'] == z['floor'] and math.dist(x['loc'], q) < RU['switchPitch_m']), None)
+        if near:   # its own switch beside the one of the window below, on the side away from the opening
+            t = (-n[1], n[0]); sg = 1 if (q[0] - c[0]) * t[0] + (q[1] - c[1]) * t[1] >= 0 else -1; q = (near['loc'][0] + sg * t[0] * RU['switchPitch_m'], near['loc'][1] + sg * t[1] * RU['switchPitch_m'])
+        p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid} (חלון עליון)', q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
+        if oid in z.get('preparedShutters', []): p['prepared'] = True
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)
     zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': z['floor'], 'panel': z['panel'], 'counts': z['counts'],

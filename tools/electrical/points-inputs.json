@@ -95,6 +95,8 @@
  "rules": {
   "wallSetback_m": 0.15,
   "cornerSetback_m": 0.25,
+  "switchPitch_m": 0.08,
+  "_switchPitch": "מרחק בין מרכזי שני מפסקים צמודים. הנחה, אין פרט",
   "openingSetback_m": 0.2,
   "minSpacing_m": 0.4,
   "showerClear_m": 0.6,
@@ -181,10 +183,6 @@
     "note": "בתוך קיר הבטון GW19 (מונח לפני היציקה) ומעל המדרגות"
    },
    {
-    "window": "F10",
-    "with": "G16"
-   },
-   {
     "window": "F09",
     "with": "G20"
    }
@@ -226,6 +224,8 @@
  "zones": [
   {
    "id": "G-LIV",
+   "ownShutters": ["F10"],
+   "_ownShutters": "ויטרינה מעל החלל הכפול: מפסק משלה למטה, ליד המפסק של הוויטרינה שמתחתיה",
    "excel": 1,
    "floor": "ground",
    "name": "חלל מרכזי – סלון ופינת אוכל",

@@ -7,7 +7,7 @@ import { WAY, roomName } from '../../src/electrical/circuits.js';
 const FL = { ground: 'קרקע', first: "קומה א'", unit: 'יחידות דיור', roof: 'גג', site: 'חוץ' }, SEG = { all: 'כל הבית', ground: 'קומת קרקע', first: "קומה א'", unit: 'יחידות הדיור', site: 'חוץ' };
 const iso = (t) => `\u2066${t}\u2069`, esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const many = (n, one, more) => n === 1 ? one : `${n} ${more}`;
-const mem = { board: 'MDB', sel: null };
+const mem = { board: 'MDB', sel: null, open: false };
 export const countOf = (ps) => {
   const n = (f) => ps.filter(f).length, a = n(p => p.layer === 'lighting'), b = n(p => p.role === 'switch'), c = n(p => p.layer === 'sockets'), d = ps.length - a - b - c;
   return [a && many(a, 'גוף תאורה אחד', 'גופי תאורה'), b && many(b, 'מתג אחד', 'מתגים'), c && many(c, 'שקע אחד', 'שקעים'), d && many(d, 'נקודה אחת', 'נקודות')].filter(Boolean).join(' · ');
@@ -36,21 +36,33 @@ export function cabinet(app, h, power = false) {
   const X = app.modules.electrical?.circuits; if (!X) return null; const C = X.C, S = app.store, A = power ? app.modules.electrical.boards.live : null, view = electricView(app), el = h('div', { class: 'elshow' });
   const ALL = X.KINDS.flatMap(k => k.ids), kindOf = Object.fromEntries(X.KINDS.flatMap(k => k.ids.map(i => [i, k]))), byId = Object.fromEntries(C.lines.map(l => [l.id, l]));
   // the panel is rebuilt when the display changes: the cabinet stays at the same place under the finger, and a chosen breaker is seen with its card
+  // what is chosen is marked where he stands: no camera, no floor and no building stage changes (Avihai 24.12.2026: "לראות במקום שהייתי בו איפה השקעים").
+  // Only "מבט מלמעלה" opens the house from above
+  const LAY = ['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm'], here = (patch) => S.set({ elKeep: true, layers: { ...S.get().layers, ...Object.fromEntries(LAY.map(l => [l, true])) }, ...patch }, { label: 'elShow' });
+  // the floor of the room the camera stands in, or null from outside
+  const near = (q, p) => [[0, p.E], [1, p.N]].every(([i, x]) => { const a = q.map(c => c[i]), m = app.data.electricalDisplay.circuits.show.near_m; return x > Math.min(...a) - m && x < Math.max(...a) + m; });
+  const inside = () => {
+    const c = app.viewer.camera.position, D = app.data.electricalPoints, y = {}; for (const p of D.points) y[p.zone] ??= p.floorRel; const p = app.coords.fromLocal(c);
+    const hit = D.zones.filter(z => z.polyITM && z.floor !== 'site' && c.y > y[z.id] && c.y < y[z.id] + app.data.electricalDisplay.circuits.show.room_m && near(z.polyITM, p)); return hit[0]?.floor || null;
+  };
+  const above = () => { const s = S.get(), i = s.elCircuit, l = byId[i], fl = s.elShowFl || 'all', on = (s.elShow || []).filter(x => X.onFloor(x, fl)), show = s.elShow && { ids: s.elShow, fl }; if (i) view(l ? floorOf(l) : i.startsWith('QU') ? 'unit' : 'ground', i, true, X.box([i]), show); else view(fl === 'site' ? 'all' : fl, null, true, on.length ? X.box(on) : null, show); draw(); };
   const steady = (sel) => {
     const c = app.ui.body, top = el.getBoundingClientRect().top; if (!el.isConnected) return;
     requestAnimationFrame(() => requestAnimationFrame(() => { const n = c.querySelector('.elshow'), g = n && sel && n.querySelector('.cb.sel'); if (n) c.scrollTop += g ? g.getBoundingClientRect().top - c.getBoundingClientRect().top - 8 : n.getBoundingClientRect().top - top; }));
   };
   // a tap on a breaker: its rooms, its place in the board and its whole line are marked in the house. A second tap lets go
   const choose = (i) => {
-    const s = S.get(), l = byId[i], show = { ids: s.elShow, fl: s.elShowFl || 'all' }; mem.sel = mem.sel === i ? null : i;
-    if (!mem.sel) { if (s.elShow) go(s.elShow, show.fl); else end(); return; }
+    const s = S.get(); mem.sel = mem.sel === i ? null : i;
+    if (!mem.sel) { if (s.elShow) go(s.elShow, s.elShowFl || 'all'); else end(); return; }
     if (power) { S.set({ elCircuit: X.wayOf(i).length ? i : null, elKeep: true }, { record: false }); steady(true); draw(); return; }   // the camera stays
-    steady(true); if (kindOf[i]) view(l ? floorOf(l) : i.startsWith('QU') ? 'unit' : 'ground', i, true, X.box([i]), show); draw();
+    steady(true); if (kindOf[i]) here({ elCircuit: i }); draw();
   };
-  const end = () => { mem.sel = null; S.set({ elShow: null, elCircuit: null, elKeep: null, floors: Object.fromEntries(Object.entries(S.get().floors).map(([k, f]) => [k, { ...f, opacity: 1 }])) }, { label: 'elShow' }); draw(); };
-  const go = (ids, fl) => { mem.sel = null; steady(); const on = ids.filter(i => X.onFloor(i, fl)); view(fl, null, on.length > 0, on.length ? X.box(on) : null, { ids, fl }); draw(); };
+  const end = () => { mem.sel = null; S.set({ elShow: null, elCircuit: null, elKeep: null }, { label: 'elShow' }); draw(); };
+  const go = (ids, fl) => { mem.sel = null; steady(); if (!S.get().elShow && fl === 'all') fl = inside() || fl; here({ elCircuit: null, elShow: ids, elShowFl: fl }); draw(); };
   const cut = (id) => { const was = A.isOff(id), fell = A.toggle(id); app.ui.toast(fell.length ? `קפץ מעומס: ${fell.map(f => f.id).join(', ')}` : `${id} ${was ? 'הורם' : 'הורד'}`); draw(); };
   const lever = (id, name) => { const f = A.isOff(id); return h('button', { class: 'cb-main' + (f ? '' : ' up'), 'data-lev': id, 'aria-pressed': String(!f), onclick: () => cut(id) }, h('i', {}, h('span', {})), h('b', {}, name), h('small', {}, f === 'trip' ? 'קפץ' : f ? 'מורד' : A.now().live.has(id) ? 'מורם' : 'אין הזנה')); };
+  // in the display tab: the kinds first, then the live board, and breaker by breaker only for who wants it
+  const fold = (box) => power ? [box] : [h('button', { class: 'primary elopen', onclick: () => app.ui.panelView.open('MDB') }, 'פתח את לוח החשמל'), h('details', { class: 'cc-more', open: mem.open || !!mem.sel, ontoggle: (e) => { mem.open = e.target.open; } }, h('summary', {}, 'סינון לפי מאז'), box)];
   const draw = () => {
     const s = S.get(), ids = s.elShow || ALL, fl = s.elShow ? s.elShowFl || 'all' : 'all', any = !!s.elShow, B = C.boards.find(b => b.id === mem.board), flip = (i) => go(ids.includes(i) ? ids.filter(x => x !== i) : [...ids, i], fl);
     const full = (k) => any && k.ids.some(i => ids.includes(i)), pickKind = (k) => go(full(k) ? ids.filter(i => !k.ids.includes(i)) : [...(any ? ids : []), ...k.ids], fl);
@@ -74,9 +86,9 @@ export function cabinet(app, h, power = false) {
       h('div', { class: 'elkinds' }, X.KINDS.map(k => h('button', { class: full(k) ? 'on' : '', style: `--c:${k.color}`, 'data-kind': k.id, onclick: () => pickKind(k) }, k.label))),
       h('div', { class: 'btns' }, Object.entries(SEG).map(([f, t]) => h('button', { class: 'small' + (any && fl === f ? ' on' : ''), 'data-fl': f, onclick: () => go(ids, f) }, t))),
       h('small', { class: 'muted' }, any ? 'עיגול צהוב: גוף תאורה. ריבוע לבן: מתג. ריבוע צבעוני: שקע או מכשיר.' : 'בוחרים סוג ורואים רק אותו: מהלוח, בצינורות, עד כל נקודה. אפשר כמה סוגים יחד.')]),
-      h('div', { class: 'cabinet' }, h('div', { class: 'cb-head' }, C.boards.map(b => h('button', { class: b.id === B.id ? 'on' : '', 'data-board': b.id, onclick: () => { mem.board = b.id; mem.sel = null; draw(); } }, b.short))),
-        h('div', { class: 'cb-all' }, h('span', {}, power ? 'ידית: מורידה או מרימה את החשמל. לחיצה על שם: איפה הוא בבית ובלוח' : 'לחיצה על שם: איפה הוא בבית ובלוח. ידית: להציג או להסתיר'), ...(power ? [h('button', { class: 'small', onclick: () => { A.act({ off: [], trip: [] }); draw(); } }, 'הרם הכול')] : [h('button', { class: 'small', onclick: () => go([...ALL], fl) }, 'הרם הכול'), h('button', { class: 'small', onclick: () => go([], fl) }, 'הורד הכול')]), any || S.get().elCircuit ? h('button', { class: 'small', onclick: end }, power ? 'הסר סימון' : 'סיום') : ''), ...main,
-        ...B.groups.map(g => grp(g.name, g.circuits, g)), comm.length && !power ? grp('תקשורת וצינורות שמורים', comm) : ''),
+      ...fold(h('div', { class: 'cabinet' }, h('div', { class: 'cb-head' }, C.boards.map(b => h('button', { class: b.id === B.id ? 'on' : '', 'data-board': b.id, onclick: () => { mem.board = b.id; mem.sel = null; draw(); } }, b.short))),
+        h('div', { class: 'cb-all' }, h('span', {}, power ? 'ידית: מורידה או מרימה את החשמל. לחיצה על שם: איפה הוא בבית ובלוח' : 'לחיצה על שם: איפה הוא בבית ובלוח. ידית: להציג או להסתיר'), ...(power ? [h('button', { class: 'small', onclick: () => { A.act({ off: [], trip: [] }); draw(); } }, 'הרם הכול')] : [h('button', { class: 'small', onclick: () => go([...ALL], fl) }, 'הרם הכול'), h('button', { class: 'small', onclick: () => go([], fl) }, 'הורד הכול')]), any || S.get().elCircuit ? h('button', { class: 'small', 'data-above': '1', onclick: above }, 'מבט מלמעלה') : '', any || S.get().elCircuit ? h('button', { class: 'small', onclick: end }, power ? 'הסר סימון' : 'סיום') : ''), ...main,
+        ...B.groups.map(g => grp(g.name, g.circuits, g)), comm.length && !power ? grp('תקשורת וצינורות שמורים', comm) : '')),
       h('small', { class: 'muted' }, 'הצעה, אין תוכנית חשמל. הצבעים הם סימון במודל, לא צבע הצינור באתר.'));
   };
   draw(); return el;

@@ -12,7 +12,7 @@ export function electricView(app) {
   const S = app.store;
   return (fl, id = null, fly = true, at = null, show = null) => {
     const cur = S.get(), on = { ground: ['ground'], first: ['ground', 'first'], unit: ['unit'], all: ['unit', 'ground', 'first', 'roof'] }[fl];
-    const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: show ? app.data.electricalDisplay.circuits.show.houseOpacity : 1, ceiling: fl === 'all' || k !== on.at(-1), slab: true }]));
+    const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), ceiling: fl === 'all' || k !== on.at(-1), slab: true }]));
     S.set({ stageIndex: app.registry.stepById('electricalRough'), floors, systemFilter: null, elCircuit: id, elKeep: null, elShow: show?.ids ?? null, elShowFl: show?.fl || 'all', section: { ...cur.section, hOn: false, vOn: false }, showHidden: false,
       layers: { ...cur.layers, ...Object.fromEntries(['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm', 'blockWalls'].map(l => [l, true])), plannedHeights: false, buildingLines: false }, ...(cur.plumbing ? { plumbing: { ...cur.plumbing, xray: false } } : {}) }, { label: 'elView' });
     app.tools.inspect.clear(); if (!fly) return;
@@ -35,8 +35,8 @@ export function electricBoard(app, h) {
     info.replaceChildren(h('b', {}, `${d.id}: ${d.name}`), h('table', { class: 'kv' }, ...(d.text ? [tr('מאז', iso(d.text)), tr('כבל', `${iso(d.cable)}, צינור ø${l?.conduit_mm || K.conduit_mm}`)] : []), ...(d.phase ? [tr('פאזה', `L${d.phase}`)] : []),
       ...(l ? [tr('עובר', [...new Set(l.segs.map(s => WAY[s.kind]))].join(' ← ')), tr('אורך', `${l.length_m.toFixed(0)} מ' צינור${l.points.length ? `, ${l.points.length} נקודות` : ''}`), ...(l.voltDrop_pct != null ? [tr('מפל מתח', `${l.voltDrop_pct.toFixed(1)}% בנקודה הרחוקה`)] : [])] : []),
       ...(d.reserve ? [tr('מקום שמור', d.reserve)] : []), ...(d.drawn ? [tr('הקו', d.drawn)] : []), ...(d.ask ? [tr('לבירור', d.ask)] : [])),
-      ...(l ? [h('button', { class: 'small', onclick: () => { view('all', null, false); view(floorOf(l)); for (const t of tiles.values()) t.classList.remove('on'); info.replaceChildren(); } }, 'חזרה לכל הקווים')] : []));
-    if (go && l) view(floorOf(l), d.id);
+      ...(l ? [h('button', { class: 'small', onclick: () => { view('all', null, false); view(floorOf(l)); for (const t of tiles.values()) t.classList.remove('on'); info.replaceChildren(); } }, 'חזרה לכל הקווים'), h('button', { class: 'small', onclick: () => view(floorOf(l), d.id) }, 'מבט מלמעלה')] : []));
+    if (go && l) S.set({ elCircuit: d.id, elKeep: true, layers: { ...S.get().layers, elLines: true } }, { label: 'elView' });   // marked where he stands
   };
   const tile = (d) => { const l = line[d.id], t = h('button', { class: 'elbr' + (d.reserve ? ' res' : ''), style: `--c:${C.classes[d.cls].color}`, title: d.name, onclick: () => pick(d) }, h('b', {}, d.id), h('span', {}, d.text || 'CAT6'), h('small', {}, d.name)); if (!l && !d.drawn && !d.reserve) t.classList.add('res'); tiles.set(d.id, t); return t; };
   const sum = (g) => g.circuits.length === 1 ? 'מאז אחד' : `${g.circuits.length} מאזים`;
@@ -47,7 +47,7 @@ export function electricBoard(app, h) {
   const el = h('div', { class: 'elboard' },
     h('p', { class: 'warn' }, 'הצעה, לא לביצוע: אין תוכנית של מתכנן חשמל. חשמלאי מוסמך צריך לאשר.'),
     h('button', { class: 'primary elopen', onclick: () => app.ui.panelView.open('MDB') }, 'פתח את לוח החשמל'),
-    h('button', { class: 'elopen', onclick: () => app.ui.panelView.asRemote(true) }, 'המסך הזה כשלט ללוח'),
+    h('button', { class: 'elopen', onclick: () => app.ui.panelView.asRemote(true) }, 'הפוך את המסך הזה לשלט'),
     h('div', { class: 'btns' }, C.boards.map(b => h('button', { class: 'small', onclick: () => app.ui.panelView.open(b.id) }, b.short))),
     h('p', { class: 'muted' }, 'לוח חי: מרימים ומורידים מאזים, ורואים מה דולק ומה נופל.'),
     h('h4', {}, 'מה להציג'), cabinet(app, h),

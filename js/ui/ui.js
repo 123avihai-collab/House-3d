@@ -78,6 +78,7 @@ export class UI {
     this.topMenu = h('div', { class: 'top-menu hidden' },
       h('button', { class: 'narrow-only', onclick: () => app.store.undo() }, 'ביטול הפעולה האחרונה'),
       h('button', { class: 'narrow-only', onclick: () => app.store.redo() }, 'חזרה על הפעולה'),
+      h('button', { onclick: () => this.panelView.asRemote(true) }, 'הפוך את המסך הזה לשלט'),
       h('button', { onclick: () => this.copy(app.viewLink(), 'הקישור הועתק') }, 'העתקת קישור לתצוגה'),
       h('button', { onclick: async () => save(`house3d-5187-${Date.now()}.png`, await (await fetch(app.viewer.screenshot())).blob()) }, 'צילום מסך'),
       h('button', { onclick: () => save(`house3d-5187-settings-${new Date().toISOString().slice(0, 10)}.json`, new Blob([app.store.exportJson()], { type: 'application/json' })) }, 'ייצוא הגדרות'),
@@ -94,9 +95,7 @@ export class UI {
       } }, '')),
       // floors / soil / garden made see-through in the view modes: shown here, one click restores
       (this.opBadge_ = h('button', { class: 'oc-badge op-badge', title: 'משהו שקוף (מרכז התצוגה ← מצבי תצוגה). לחיצה – הכול אטום', onclick: () => {
-        const f = app.store.get().floors;
-        app.store.set({ floors: Object.fromEntries(Object.entries(f).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {} }, { label: 'opacityReset' });
-        this.toast('כל הקומות אטומות');
+        this.opaque();
       } }, '')),
       // the ceiling removed in the view modes: shown here, one click puts it back
       (this.ceBadge_ = h('button', { class: 'oc-badge op-badge', title: 'תקרה מוסתרת (מרכז התצוגה ← מצבי תצוגה). לחיצה – החזרת כל התקרות', onclick: () => {
@@ -129,8 +128,9 @@ export class UI {
       // the soil / garden transparency of the view modes counts too – it used to stay see-through with no badge
       const see = this.app.data.tags.floors.filter(f => (s.floors[f.id]?.opacity ?? 1) < 0.999).map(f => f.label);
       const parts = this.app.data.tags.floors.flatMap(f => f.parts || []).filter(p => (s.partOpacity?.[p.id] ?? 1) < 0.999).map(p => p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''));
+      if (s.showHidden || s.plumbing?.xray) parts.push('בטון וקרקע');
       this.opBadge.style.display = see.length || parts.length ? '' : 'none';
-      this.opBadge.textContent = `שקיפות: ${[...see, ...parts].join(', ')} · איפוס`;
+      this.opBadge.textContent = `שקיפות: ${[...see, ...parts].join(', ')} · החזר 100%`;
     }
     if (this.ceBadge) {
       const off = this.app.data.tags.floors.filter(f => f.ceilingLayers && s.floors[f.id]?.ceiling === false);
@@ -286,7 +286,7 @@ export class UI {
     if (persist) try { localStorage.setItem('panelState', JSON.stringify({ open, wide })); } catch {}
     // the model fills the window; the part the panel covers is reported to the viewer, which centres the picture in the free area
     const rs = () => { const pv = b.contains('pv-open') && !b.contains('pv-float'), r = this.$(pv ? 'pv' : 'panel').getBoundingClientRect(), on = pv || this.panelOpen(), m = this.isMobile();
-      this.app.viewer.dock = { right: on && !m ? r.width : 0, bottom: on && m && !b.contains('panel-wide') ? r.height : 0 };
+      this.app.viewer.dock = { right: on && !m ? r.width : 0, bottom: on && m && !b.contains('remote') && !b.contains('panel-wide') ? r.height : 0 };
       const st = document.documentElement.style; st.setProperty('--dock-r', (m ? 0 : r.width + 12) + 'px'); st.setProperty('--dock-b', (m ? r.height + 8 : 0) + 'px');
       window.dispatchEvent(new Event('resize')); };
     requestAnimationFrame(rs); setTimeout(rs, 260);
@@ -372,6 +372,11 @@ export class UI {
     } }, cover ? 'הצג שלד' : 'הצג הכול'));
   }
   // the reasons something is hidden right now, each with the patch that undoes it
+  // nothing turns see-through by itself (Avihai 24.12.2026: "רק אם אני בוחר"): only the sliders and the switch under "שקיפות". One press puts all back to 100%
+  opaque() {
+    const s = this.app.store.get(); this.app.store.set({ floors: Object.fromEntries(Object.entries(s.floors).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {}, showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) }, { label: 'opacityReset' });
+    this.toast('הכול ב-100%, בלי שקיפות');
+  }
   hiddenNow(s = this.app.store.get()) {
     const { app } = this; const seq = app.data.tags.sequence, last = seq.length - 1, R = [];
     const FL = (id) => app.data.tags.floors.find(f => f.id === id)?.label || id;
@@ -398,8 +403,7 @@ export class UI {
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
     if (s.elShow && !s.elCircuit) R.push({ k: 'elShow', t: `חשמל: מוצגים רק ${this.app.modules.electrical.circuits.KINDS.filter(k => k.ids.some(i => s.elShow.includes(i))).map(k => k.label).join(', ') || 'הקווים שנבחרו'}`, b: 'כל הקווים', p: { elShow: null } });
     if (s.elCircuit) R.push({ k: 'elLine', t: `חשמל: מוצג רק קו ${s.elCircuit}`, b: 'כל הקווים', p: { elCircuit: null } });
-    const pipes = app.data.layers.subjects.filter(x => x.seeThrough).flatMap(x => x.rows.flatMap(r => r.layers));   // see-through concrete goes with the pipes switch: not a "hidden" line
-    if ((s.showHidden || s.plumbing?.xray) && !pipes.some(id => s.layers[id] !== false)) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
+    if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'שקיפות: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
     return R;
   }
   showAll() {
@@ -442,12 +446,10 @@ export class UI {
       if (v) {
         const usual = ids.filter(i => D[i] !== false), on = was.length ? was : W.get(key)?.length ? W.get(key) : usual.length ? usual : ids;
         patch = { layers: { ...st.layers, ...Object.fromEntries(on.map(i => [i, true])) }, ...this.unblock(on, st) };
-        if (x.seeThrough) Object.assign(patch, { showHidden: true, plumbing: { ...(st.plumbing || {}), xray: true, floors: {} } });   // the pipes run inside concrete and soil: both turn see-through with them
+        if (x.seeThrough) patch.plumbing = { ...(st.plumbing || {}), floors: {} };   // the pipes run inside concrete and soil. See-through is his own switch (opaque)
       } else {
         W.set(key, now); const added = st.systemFilter ? now.filter(i => also.includes(i)) : [];   // added on top of "רק שלד": only taken off it
         patch = { layers: { ...st.layers, ...Object.fromEntries(now.filter(i => !added.includes(i)).map(i => [i, false])) }, ...(added.length ? { alsoLayers: also.filter(i => !added.includes(i)) } : {}) };
-        const rest = x.seeThrough && x.rows.flatMap(r => r.layers).some(i => isOn(i) && !now.includes(i));
-        if (x.seeThrough && !rest) Object.assign(patch, { showHidden: false, plumbing: { ...(st.plumbing || {}), xray: false } });
       }
       if (ids.includes('ownerChanges')) patch.proposals = v;   // the red marks: one state (redSwitch)
       if (ids.includes('plProposal')) patch.plumbing = { ...(patch.plumbing || st.plumbing || {}), proposal: patch.layers.plProposal !== false };   // the plumbing module's "with proposal" mode follows its layer
@@ -463,7 +465,7 @@ export class UI {
         return h('label', { class: 'row lrow' + (on ? ' on' : '') + (dark ? ' cc-dark' : ''), 'data-layers': r.layers.join(' '), title: (dark ? 'לא נראה עכשיו: קומה מוסתרת, חתך או שלב בנייה מוקדם\n' : '') + r.layers.map(i => label[i]).join('\n') },
           col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers, x)(e.target.checked) }));
       };
-      box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0 && x.seeThrough && !s.showHidden ? null : n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
+      box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
         ...(x.id === 'el' && app.modules.electrical?.circuits ? [cabinet(app, h), h('details', { class: 'cc-more' }, h('summary', {}, 'שכבות החשמל, אחת אחת'), ...x.rows.map(row))] : x.rows.map(row))), false));
     }
     wrap.append(box);
@@ -553,7 +555,7 @@ export class UI {
       if (g.id === 'environment' && app.environment) box.append(app.environment.panel());
       const pl = app.modules?.plumbing;
       if (['plumbing', 'sewage', 'drainage'].includes(g.id)) box.append(h('div', { class: 'btns' },
-        pl?.toggle ? h('button', { class: pl.isOn?.() ? 'on' : '', title: 'כל שכבות הצנרת דלוקות, קרקע שקופה, בלי שלד וסביבה (לחיצה נוספת – חזרה)', onclick: () => pl.toggle() }, pl.isOn?.() ? '↩ חזרה לתצוגה רגילה' : '🔧 הצג את כל הצנרת') : '',
+        pl?.toggle ? h('button', { class: pl.isOn?.() ? 'on' : '', title: 'כל שכבות הצנרת דלוקות, בלי קרקע, בלי שלד וסביבה (לחיצה נוספת – חזרה)', onclick: () => pl.toggle() }, pl.isOn?.() ? '↩ חזרה לתצוגה רגילה' : '🔧 הצג את כל הצנרת') : '',
         h('button', { class: s.showHidden ? 'on' : '', title: 'צנרת מתחת לרצפות ובתוך הקירות (בטון שקוף למחצה)', onclick: () => app.store.set({ showHidden: !s.showHidden }, { label: 'xray' }) }, s.showHidden ? '✓ צנרת מוסתרת' : 'צנרת מוסתרת')));
       if (g.id === 'plumbing' && pl?.panel) box.append(pl.panel());
       else if (g.id !== 'environment' && app.modules?.[g.id]?.panel && !['finishes'].includes(g.id)) box.append(app.modules[g.id].panel());
@@ -625,7 +627,7 @@ export class UI {
     const partOp = (id) => (v) => app.store.setCoalesced('partOp' + id, { partOpacity: { ...(app.store.get().partOpacity || {}), [id]: v } });
     // the plot's own parts that have their own transparency: the soil and the gardens (data/config/tags.json floors[site].parts)
     const parts = app.data.tags.floors.filter(f => f.level == null).flatMap(f => f.parts || []).filter(p => p.opacity !== false && !['neighbors', 'front'].includes(p.id));
-    const anyOp = ids.some(id => op(id) < 0.999) || site.some(id => op(id) < 0.999) || Object.values(s.partOpacity || {}).some(v => v < 0.999);
+    const xr = !!(s.showHidden || s.plumbing?.xray), anyOp = xr || ids.some(id => op(id) < 0.999) || site.some(id => op(id) < 0.999) || Object.values(s.partOpacity || {}).some(v => v < 0.999);
     const line = (label, on, fn) => h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, label), h('input', { type: 'checkbox', checked: on, onchange: (e) => fn(e.target.checked) }));
     const skel = !!s.systemFilter;
     return h('div', { class: 'vm' },
@@ -637,7 +639,8 @@ export class UI {
       keep('opacity', h('details', { class: 'cc-more' }, h('summary', {}, 'שקיפות'),
         ...B.map(f => slider(FS[f.id] || f.label, op(f.id), floorOp(f.id))),
         ...parts.map(p => slider(p.label.replace(/\s*\(.*\)$/, '').replace(/ – .*$/, ''), s.partOpacity?.[p.id] ?? 1, partOp(p.id))),
-        anyOp ? h('button', { class: 'small', onclick: () => app.store.set({ floors: Object.fromEntries(Object.entries(app.store.get().floors).map(([k, v]) => [k, { ...v, opacity: 1 }])), partOpacity: {} }, { label: 'opacityReset' }) }, 'הכול אטום') : ''), anyOp));
+        line('בטון וקרקע שקופים, לראות צנרת', xr, (v) => app.store.set({ showHidden: v, plumbing: { ...(app.store.get().plumbing || {}), xray: v } }, { label: 'xray' }))), anyOp),
+      h('button', { class: 'small' + (anyOp ? ' primary' : ''), 'data-opaque': '1', disabled: !anyOp, onclick: () => this.opaque() }, anyOp ? 'בטל שקיפות, הכול 100%' : 'הכול ב-100%, אין שקיפות'));
   }
 
   panel_sun() {
@@ -925,8 +928,8 @@ export class UI {
     const { app } = this; const el = app.data.tools.electrical;
     const S = app.data.electricalSupply, ED = app.data.electricalDisplay, E = app.modules.electrical;
     const goStep = (st) => {   // construction step of the supply + only the systems that matter for it, then frame the feeder
-      const cur = app.store.get();   // ground and concrete see-through (the conduits are buried / cast in)
-      app.store.set({ stageIndex: app.registry.stepById(st.step), layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elStep' });
+      const cur = app.store.get();
+      app.store.set({ stageIndex: app.registry.stepById(st.step), layers: { ...cur.layers, elSupply: true } }, { label: 'elStep' });
       const it = E?.items.find(i => i.meta.kind === 'elFeeder'); if (it) app.tools.search.show(it);
     };
     const supply = S ? h('div', {},
@@ -945,7 +948,7 @@ export class UI {
       h('table', { class: 'kv' }, ...UN.units.map(u => tr(`${u.panel.id} · ${u.name}`, `ליד ${u.door} · ${u.feeder.protection} · ${u.feeder.length_m.toFixed(1)} מ'${u.warning ? ' · ⚠' : ''}`)),
         tr('מונים', `${UN.subMeter.count} × ${UN.subMeter.type} – ${UN.subMeter.where}`), tr('בדיקות', `${UN.summary.checks} · נכשלו ${UN.summary.failed}`)),
       h('div', { class: 'list' }, UN.units.map(u => h('button', { class: 'li', onclick: () => {
-        const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elUnit' });
+        const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), layers: { ...cur.layers, elSupply: true } }, { label: 'elUnit' });
         const it = E?.items.find(i => i.meta.id === u.panel.id); if (it) app.tools.search.show(it); } }, `הצג את ${u.panel.id}`)))) : null;
     // the shutter circuits (data/electrical/shutters.json, src/electrical/shutters.js)
     const SH = app.data.electricalShutters, openSh = (m) => { const o = app.modules.windows?.shutters.find(s => s.it.id === m.window && s.item.object.visible) || app.modules.windows?.shutters.find(s => s.it.id === m.window); if (o) { app.tools.search.show(o.item); app.tools.shutter.open(o, 'motor'); } };
@@ -1152,7 +1155,7 @@ export class UI {
   freeArea() {
     const c = this.app.viewer.renderer.domElement.getBoundingClientRect(), f = { l: 0, r: c.width, t: 0, b: c.height }, m = this.isMobile();
     for (const id of ['topbar', 'panel', 'info', 'pv']) {
-      const e = this.$(id); if (!e || e.classList.contains('hidden') || (id === 'pv' && document.body.classList.contains('pv-float'))) continue; const q = e.getBoundingClientRect(); if (!q.width) continue;
+      const e = this.$(id); if (!e || e.classList.contains('hidden') || (id === 'pv' && document.body.classList.contains('pv-float')) || (m && document.body.classList.contains('remote')) || document.body.classList.contains('house-only')) continue; const q = e.getBoundingClientRect(); if (!q.width) continue;
       if (id === 'topbar') f.t = Math.max(f.t, q.bottom - c.top); else if (m) f.b = Math.min(f.b, q.top - c.top); else f.r = Math.min(f.r, q.left - c.left);
     }
     return { ...f, W: c.width, H: c.height, w: Math.max(80, f.r - f.l), h: Math.max(80, f.b - f.t), cx: (f.l + f.r) / 2, cy: (f.t + f.b) / 2 };

@@ -2,14 +2,15 @@ import { cabinet } from './cabinet.js';
 import { fmtMin } from '../tools/sun.js';
 
 // "שליטה": everything that works in the house, in one place. Logic: js/tools/control.js. The breakers: the same cabinet as in js/ui/cabinet.js, here the lever cuts the power.
-const FL = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['roof', 'גג'], ['site', 'חוץ']], mem = { tab: 'shutters' };
+const FL = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['roof', 'גג'], ['site', 'חוץ']], mem = { tab: 'power' };
 
 export function controlPanel(app, h) {
   const C = app.tools.control, ui = app.ui; if (!C?.rooms) return h('p', {}, 'אין נתוני חשמל'); const root = h('div', { class: 'ctl' }), marks = [];
   const pick = (id) => { mem.tab = id; ui.refreshPanel('operate'); };
   const b = (text, fn, o = {}) => h('button', { class: o.cls || 'small', title: o.title || text, 'data-act': o.act, disabled: !!o.off, onclick: fn }, text);
   const floors = (rows) => FL.map(([f, t]) => { const r = rows(f); return r.length ? h('div', { class: 'ctl-fl' }, h('h4', {}, t), r) : ''; });
-  root.append(h('div', { class: 'seg ctl-tabs' }, [['shutters', 'תריסים'], ['lights', 'תאורה'], ['doors', 'חלונות'], ['power', 'לוח חשמל']].map(([id, t]) => h('button', { class: mem.tab === id ? 'on' : '', 'data-ctl': id, onclick: () => pick(id) }, t))));
+  if (!ui.panelView.remote) root.append(h('div', { class: 'ctl-far' }, b('הפוך את המסך הזה לשלט', () => ui.panelView.asRemote(true), { cls: '', act: 'remote' }), h('small', { class: 'muted' }, 'המודל פתוח גם במסך אחר? שם יישאר רק הבית, וכאן רק השלט.')));
+  root.append(h('div', { class: 'seg ctl-tabs' }, [['power', 'לוח חשמל'], ['lights', 'תאורה'], ['shutters', 'תריסים'], ['doors', 'חלונות']].map(([id, t]) => h('button', { class: mem.tab === id ? 'on' : '', 'data-ctl': id, onclick: () => pick(id) }, t))));
 
   if (mem.tab === 'shutters') {
     root.append(h('div', { class: 'btns' }, b('סגור הכול', () => C.all(0), { cls: 'primary', act: 'closeAll' }), b('פתח הכול', () => C.all(1), { cls: '', act: 'openAll' }), b('עצור', () => C.shutters.forEach(o => C.halt(o)), { cls: '', act: 'stopAll' })));
@@ -40,7 +41,7 @@ export function controlPanel(app, h) {
     root.append(h('div', { class: 'btns' }, b('פתח חלונות', () => C.openAll(1), { cls: 'primary', act: 'openWin' }), b('סגור חלונות', () => C.openAll(0), { cls: '', act: 'closeWin' })), h('small', { class: 'muted' }, 'צד הפתיחה לא מופיע בתוכניות. זו הנחה.')); items.unshift(...[...V].sort((x, y) => (y.it.kind === 'vitrine') - (x.it.kind === 'vitrine')).map(row));
     root.append(...items.map(([id, t, st, fn, go]) => { const s = h('small', { class: 'muted' }); marks.push(() => { s.textContent = st(); }); return h('div', { class: 'ctl-row', 'data-door': id }, h(go ? 'button' : 'span', { class: 'ctl-name', ...(go ? { onclick: go } : {}) }, h('b', {}, t), s), b('פתח / סגור', () => { fn(); app.viewer.invalidate(); }, { act: 'door' })); }), h('small', { class: 'muted' }, 'אלה נפתחים ביד, בלי מנוע. כאן רק רואים איך הם נפתחים.'));
   }
-  if (mem.tab === 'power') root.append(cabinet(app, h, true));
+  if (mem.tab === 'power') root.append(b('פתח את הלוח', () => ui.panelView.remote ? ui.panelView.link.go('board') : ui.panelView.open('MDB'), { cls: 'primary elopen', act: 'board' }), cabinet(app, h, true));
   root.append(h('div', { class: 'btns' }, b('סיום, חזרה לבית הרגיל', () => { C.done(); ui.refreshPanel('operate'); }, { act: 'done' })));
   // positions change while a motor runs, without a change of the state
   const tick = () => { marks.forEach(f => f()); if (marks.length) setTimeout(() => root.isConnected && tick(), 200); }; tick();

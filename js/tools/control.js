@@ -57,7 +57,7 @@ export class HouseControl {
   show(on, cut, more = {}) {
     const { app } = this, s = app.store.get(), last = app.registry.steps.length - 1;
     app.store.set({ stageIndex: last, systemFilter: null, elCircuit: null, elKeep: null, elShow: null, section: { ...s.section, hOn: false, vOn: false }, layers: { ...s.layers, ...Object.fromEntries(['lighting', 'elCove', 'switches', 'shutters', 'shutterBoxes', 'windows'].map(l => [l, true])) },
-      floors: Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: 1, slab: true, ceiling: k !== cut }])), ...more }, { label: 'control' });
+      floors: Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), slab: true, ceiling: k !== cut }])), ...more }, { label: 'control' });
   }
   // the distance from which a size fills the free part of the screen
   far(size) { const f = this.app.ui.freeArea(); return size / 2 / Math.tan(this.app.viewer.camera.fov * Math.PI / 360) / Math.min(f.w, f.h) * f.H; }

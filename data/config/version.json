@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 58,
+ "model": 59,
  "date": "24.12.2026",
- "time": "20:47",
- "note": "לוח החשמל בחלון צף ובשלט ממסך שני, ומתגים כבר לא מזיזים את המצלמה",
+ "time": "21:32",
+ "note": "שלט לכל הבית ממסך שני, כפתורי החשמל מסמנים במקום שבו עומדים, ואין יותר שקיפות אוטומטית",
  "history": [
+  {
+   "model": 59,
+   "date": "24.12.2026",
+   "time": "21:32",
+   "note": "שלט לכל הבית ממסך שני, כפתורי החשמל מסמנים במקום שבו עומדים, ואין יותר שקיפות אוטומטית"
+  },
   {
    "model": 58,
    "date": "24.12.2026",

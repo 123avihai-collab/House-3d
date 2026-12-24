@@ -30,11 +30,11 @@ export function buildPanel(app, pl) {
     const L = { ...cur.layers };
     for (const g of app.data.layers.groups) for (const l of g.layers) {
       if (g.id === 'plumbing') L[l.id] = l.id !== 'plFindings';
-      else if (g.id === 'site') L[l.id] = ['topoPlanned', 'plotBoundary'].includes(l.id);
+      else if (g.id === 'site') L[l.id] = l.id === 'plotBoundary';   // the ground is off, not see-through
       else L[l.id] = false;
     }
     const lo = { ...(cur.labelsOff || {}) }; for (const id of ['plSewage', 'plCold', 'plRain', 'plPumped', 'plHot', 'plProposal', 'plChambers', 'plotBoundary']) lo[id] = true;
-    app.store.set({ layers: L, labelsOff: lo, systemFilter: null, stageIndex: app.data.tags.sequence.length - 1, plumbing: { ...st(), xray: true, proposal: true, floors: {} } }, { label: 'אינסטלציה – הצג את כל הצנרת' });
+    app.store.set({ layers: L, labelsOff: lo, systemFilter: null, stageIndex: app.data.tags.sequence.length - 1, plumbing: { ...st(), xray: false, proposal: true, floors: {} } }, { label: 'אינסטלציה – הצג את כל הצנרת' });
     const c = app.plotCenter.clone(); app.viewer.flyTo(c, c.clone().add({ x: D.view.camOffset_m[0], y: D.view.camOffset_m[1], z: D.view.camOffset_m[2] }));
     sync();
   };

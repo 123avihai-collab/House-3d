@@ -189,6 +189,26 @@
    "envMapIntensity": 1,
    "_note": "ציר, תושבות ושלב תחתון של התריס – צבע להמחשה"
   },
+  "shutterMotorBody": {
+   "color": "#e3a25c",
+   "roughness": 0.35,
+   "metalness": 0.3,
+   "envMapIntensity": 1,
+   "_note": "גוף המנוע הצינורי – צבע להמחשה"
+  },
+  "shutterStrap": {
+   "color": "#7d868d",
+   "roughness": 0.35,
+   "metalness": 0.6,
+   "envMapIntensity": 1,
+   "_note": "רצועות ותושבות פלדה – צבע להמחשה"
+  },
+  "shutterCable": {
+   "color": "#1d2126",
+   "roughness": 0.6,
+   "envMapIntensity": 0.8,
+   "_note": "כבל המנוע – צבע להמחשה"
+  },
   "shutterMotor": {
    "color": "#c9772b",
    "roughness": 0.5,

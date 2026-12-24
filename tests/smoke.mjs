@@ -344,9 +344,16 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
           for (let l = 0; l <= c.T; l += 0.01) { const [v, z] = c.at(l), h = c.th / 2; if (z > B.z[0] + 0.01 && (v - h < B.v[0] || v + h > B.v[1] || z + h > B.z[1])) return `${id}: slat outside the box at ${t.toFixed(2)}`; }
         }
         if (Math.abs(s.c.at(0)[1] - B.z[0]) > 0.002) return `${id}: not fully open`;
-        if (s.c.r * 2 > s.it.shutter.roll_d_m + 0.002) return `${id}: roll ${(s.c.r * 2).toFixed(3)} > ${s.it.shutter.roll_d_m}`;
+        if (Math.abs(s.c.env - s.it.shutter.roll_d_m) > 0.002) return `${id}: roll ${s.c.env.toFixed(3)} != ${s.it.shutter.roll_d_m}`;
+        if (!s.power) return `${id}: no power point`;
+        const e = a.coords.toLocal(...s.power.boxITM), ends = [-1, 1].map(q => s.f.at(q * s.it.width_m / 2, s.it.wallV[0], e.y).distanceTo(e)); if (Math.min(...ends) > 0.05 || e.y < B.z[0] || e.y > B.z[1]) return `${id}: the power point is not at the end of the box`;
         s.set(0); if (Math.abs(s.c.at(0)[1] - s.it.zRel[0]) > 0.002) return `${id}: not closed`;
       }
+      // the look into the box: three looks, another slat type, and back to the house as it was
+      const o = W.shutters.find(s => s.it.id === 'G16'), V = a.tools.shutter, n = () => a.registry.items.filter(i => i.object.visible).length, was = n();
+      a.ui.showInfoFor(o.item); for (const m of ['all', 'motor', 'cut']) { V.open(o, m); if (!V.on || n() > 12 || !o.mech.g.children.length) return `look ${m}: ${n()} items`; }
+      o.setType('45'); if (o.k.slat !== '45' || document.querySelector('#info .shcard .warn').hidden) return 'slat type not tried'; V.go(W.shutters.find(s => s.it.id === 'G19')); if (!V.on || !document.querySelector('#info h3').textContent.includes('G19')) return 'next shutter';
+      V.close(); if (n() !== was || o.k !== o.it.shutter) return `not back: ${n()} / ${was}`;
       const it = a.registry.items.find(i => i.meta.id === 'SB-G16'); it.meta.onClick(); a.tools.inspect.showFor(a.registry.items.find(i => i.meta.id === 'SH-G16'));
       return document.querySelector('#info .shcard canvas') ? 'ok' : 'no section card';
     });

@@ -276,8 +276,11 @@
  },
  "windows": {
   "_doc": "js/geometry/windows.js: חלונות ותריסים – קבועי תצוגה בלבד. coverOpacity – הדופן הפנימית של ארגז התריס שקופה כדי לראות את המנגנון; slatFill – המרווח שרואים בין השלבים; speedUp – פי כמה מהר מהמנוע האמיתי; card – חתך הארגז בכרטיס המידע",
-  "coverOpacity": 0.22, "slatPlay_m": 0.006, "slatFill": 0.94, "bracket_m": 0.012, "axleSides": 8, "motorHead": 1.25, "speedUp": 5, "minSeconds": 2,
-  "card": { "width_px": 200, "margin_m": 0.03, "below_m": 0.12, "font_px": 13, "bg": "#f7f8f9", "wall": "#e3ddcf", "shell": "#7d868e", "frame": "#3f4448", "glass": "#a9cfe0", "slat": "#4d6a86", "bar": "#b3541e", "axle": "#2f3a44", "text": "#36424e" }
+  "coverOpacity": 0.22, "slatPlay_m": 0.003, "slatFill": 0.94, "bracket_m": 0.006, "motorHead": 1.18, "pin": 0.35, "round": 24, "speedUp": 5, "minSeconds": 2, "axleOpacity": 0.3, "cableR_m": 0.004, "cableSlack_m": 0.03,
+  "profile": { "_doc": "צורת השלב להמחשה, ביחס לפסיעה ולעובי: [מיקום לאורך הפסיעה, עובי יחסי]", "bow": 0.32, "body": 0.32, "stations": [[0.02, 0.55], [0.08, 1], [0.25, 1], [0.42, 1], [0.6, 1], [0.78, 1], [0.9, 1], [0.95, 0.35], [1.05, 0.35]] },
+  "tips": { "slat": "שלב של התריס", "bar": "שלב תחתון", "strap": "רצועת פלדה: מחברת את התריס לציר", "axle": "ציר: צינור פלדה מתומן שהתריס מתגלגל עליו", "head": "ראש המנוע: קבוע לתושבת, כאן נכנס הכבל ומכוונים עצירות", "motor": "מנוע צינורי, יושב בתוך הציר", "crown": "טבעת: מודדת את הסיבובים ועוצרת בקצוות", "drive": "גלגל הנעה: מסובב את הציר", "pin": "פין בקצה השני של הציר", "bracket": "תושבת", "cable": "כבל המנוע" },
+  "view": { "fit": 1.15, "motorDist_m": 0.95, "cutDist_m": 0.72, "cutWidth_m": 0.42, "bare_m": 0.65, "bareShare": 0.72, "glow": 0.2, "partGlow": 0.05, "cutLift": 0.12, "allLift": -0.18 },
+  "card": { "width_px": 230, "motor": "#e08a2e", "strap": "#8a5a2b", "power": "#d61f1f", "margin_m": 0.03, "below_m": 0.12, "font_px": 13, "bg": "#f7f8f9", "wall": "#e3ddcf", "shell": "#7d868e", "frame": "#3f4448", "glass": "#a9cfe0", "slat": "#4d6a86", "bar": "#b3541e", "axle": "#2f3a44", "text": "#36424e" }
  },
  "highlight": {
   "_doc": "js/tools/inspect.js: האלמנט שנלחץ מסומן במלואו (אורך, רוחב, גובה), גם מאחורי אלמנטים אחרים – אביחי 22.12.2026. ערכי תצוגה בלבד. skipLayers: משטחי קרקע, שסימון שלהם צובע את כל המגרש",

@@ -36,6 +36,7 @@ import { NotesTool } from './tools/notes.js';
 import { FixTool } from './tools/fixes.js';
 import { RebarTool } from './tools/rebar.js';
 import { InsideTool } from './tools/inside.js';
+import { ShutterView } from './tools/shutterView.js';
 import { Prefs } from './tools/prefs.js';
 import { compactRegistry } from './core/compact.js';
 import { SearchTool } from './tools/search.js';
@@ -121,6 +122,7 @@ async function main() {
   app.environment = environment;
   environment.attach(app);
   app.modules = { plumbing, electrical, finishes, windows }; plumbing?.attach(app); finishes?.attach(app);
+  app.tools.shutter = new ShutterView(app);
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();
   registry.compactor = (fresh) => { compactRegistry(registry, viewer.scene, fresh); viewer.invalidate(); };   // layers built later (registry.defer) – compacted the same way
@@ -234,7 +236,7 @@ async function main() {
   el.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; });
   el.addEventListener('pointermove', (e) => {
     if (app.nav.walking && down) { app.nav.look(e.clientX - down.lx, e.clientY - down.ly); down.lx = e.clientX; down.ly = e.clientY; return; }
-    if (e.pointerType === 'mouse' && !app.tools.inside.on) hover(e);
+    if (e.pointerType === 'mouse' && !app.tools.inside.on && !app.tools.shutter.on) hover(e);
   });
   el.addEventListener('pointerleave', () => { if (app.activeTool === 'measure') app.tools.measure.hideMarker(); });
   el.addEventListener('pointerup', (e) => {
@@ -243,6 +245,7 @@ async function main() {
     down = null;
     if (moved) return;   // a drag = orbit / look around; a click works in walk mode too (inspect, note, measure, fix)
     if (app.tools.inside.on) { pick(e); app.tools.inside.click(ray); return; }
+    if (app.tools.shutter.on) { pick(e); app.tools.shutter.click(ray); return; }
     const hit = pick(e);
     const map = { inspect: 'inspect', measure: 'measure', note: 'notes' };
     if (app.activeTool === 'measure') app.tools.measure.handleClick(hit, e); else app.tools[map[app.activeTool]]?.handleClick(hit);

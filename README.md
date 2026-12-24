@@ -94,6 +94,7 @@ src/finishes/index.js      שלב 5א: טיח לפי סוג (7 סוגים, צב�
     rebar.js               ברזל לכל אלמנט + ביקורת ברזל לפי שלב
     fixes.js               הערות כתובות על אלמנטים (אפשרות בתוך כרטיס האלמנט)
     inside.js              מבט מבפנים: האלמנט לבדו והברזל מגיליונות הקונסטרוקטור
+    shutterView.js         מבט לתוך ארגז התריס: כל התריס, המנוע בתוך הציר, חתך בגליל (js/geometry/shutterMech.js, js/ui/shutterCard.js)
     section.js             חתך אופקי ואנכי + מילוי חתך (אלמנט חתוך מלא, צבע לפי סוג: בטון / עמוד / קורה / בלוק / משקוף – display.json sectionCut) ו"✂ גובה קיר" בסרגל השלבים (20 ס"מ מעל הריצוף ← גובה מלא) · [אימות](docs/verification/section-fill.md)
                            מילוי חתך = משטח אמיתי במישור החתך (stencil: ספירת פאות קדמיות/אחוריות לכל סוג) – מלא גם מבט מהצד · 6 מצבים: 10 / 40 / 120 / משקוף / הנמכה / מלא (display.json sectionCut.wallCut.presets) · צבעים כמו אצל האדריכל (כחול בטון, אדום בלוק), קורות מעל החתך מקווקו, ◼ שחור – כל המילויים בשחור (תכנון ריהוט)
                            הנמכת תקרה (זמני): src/finishes (buildDropped) ← data/finishes/dropped-ceiling.json, גובה לשינוי במודל (state.dropCeiling) · בדיקת צנרת: python3 tools/finishes/check_dropped_ceiling.py → docs/verification/dropped-ceiling-pipes.md
@@ -114,6 +115,7 @@ data/
   manifest.json            רשימת קובצי הנתונים
   site/                    נתוני מגרש וסביבה (נוצרים ע"י tools/, כל רשומה עם source); פני הקרקע הסופיים של המגרש לפי גבהי הפיתוח בגרמושקה – development-heights.json (tools/extract_dev_heights.py, אחריו derive_site.py); הרחוב בחזית – front-street.json (tools/extract_front_street.py; DWG + חזית החומה הקדמית, אימות docs/verification/front-street.md)
   architecture/windows.json  חלונות, אדנים, משקופי דלתות ותריסים (tools/apply_opening_sizes.py, tools/derive_windows.py; js/geometry/windows.js; docs/verification/windows.md)
+  electrical/shutters.json   חשמל לתריסים: קו מהלוח, מפסקים, כניסה למנוע (tools/electrical/propose_points.py; src/electrical/shutters.js; docs/electrical/05-shutters.md)
   structure/               כלונסאות, קו מרתף, חפירה (tools/extract_structure.py); קורות/רצפות/קירות (tools/extract_framing.py); בריכה (tools/extract_pool.py); שלד הקומות (tools/extract_floor.py → floor-ground.json, floor-first.json, floor-roof.json); מדרגות ופילר (tools/extract_stairs.py → stairs.json); חומות היקפיות (tools/extract_perimeter.py → perimeter.json); פתחים (tools/extract_openings.py → ../architecture/openings.json + חיתוך קירות הבטון – להריץ אחרי extract_floor.py ו-extract_framing.py); בדיקה עצמית tools/overlay_check.py; בדיקת תקרות ומעקות מול התוכניות tools/plan_check.py → docs/verification/plan-check.json
   config/                  תגיות, שכבות, כלים, קבועי תצוגה, חוקי מעטפת שכנים
   environment/             lots.json, streets.json (נוצרים ע"י tools/environment/), config, קריאות ידניות, תצוגה, חומרים

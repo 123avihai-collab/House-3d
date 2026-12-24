@@ -4,8 +4,8 @@
 In : data/architecture/openings.json (sizes and family band of the permit), blocks.json (wall faces, shutter boxes, owner
      change variants), data/config/windows.json (profiles read from the permit families, slats of the shutter supplier).
 Out: every opening in its own frame: u along the wall, v outward from the family centre, levels relative to ±0.00.
-Shutter: the roll is an Archimedes spiral around the axle – R = sqrt(r0² + t·L/π) – the same as in the shutter simulator; the
-first slat type that is wide enough and leaves minClear_m on every side of the inner box is taken.
+Shutter: roll, axle (the lightest tube that does not sag too much), weight, torque and motor for every slat type – shutter(); the
+first type of autoOrder that is wide enough, carries itself and leaves minClear_m on every side of the inner box is taken.
 Run after tools/apply_opening_sizes.py:  python3 tools/derive_windows.py [--check]"""
 import json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -14,15 +14,53 @@ r3 = lambda v: round(float(v), 3)
 OUT = 'data/architecture/windows.json'
 
 
-def shutter(C, W, H, box, depth, shell):
-    """-> chosen slat + the fit of every type"""
-    S = C['shutter']; rows = []
+def sag(kg, W, d, wall, E, rho):
+    """mid-span sag of the octagonal tube: curtain + own weight, simply supported"""
+    I = math.pi / 64 * (d ** 4 - (d - 2 * wall) ** 4); q = (kg / W + math.pi * (d - wall) * wall * rho) * 9.81
+    return 5 * q * W ** 4 / (384 * E * I)
+
+
+def shutter(S, W, H, B, shell):
+    """-> chosen slat + the whole calculation for every slat type.
+    Roll: R = sqrt(r0^2 + t*L/pi) on the wound length L. The size across the finished roll is 2R + t/2 (the last layer ends on
+    one side only) – checked against the maker's table and the supplier's calculator in checks()."""
+    ax = [(B['v'][0] + B['v'][1]) / 2, (B['z'][0] + B['z'][1]) / 2]; D = math.hypot(ax[0] - B['slotV'], ax[1] - B['z'][0]); A, M = S['axles'], S['motor']; rows = []
     for k in S['slats']:
-        L = H + S['extra_m'] - S['bottomBar_m']; r0 = k['axle_m'] / 2
-        R = math.sqrt(r0 * r0 + k['roll_m'] * L / math.pi)
-        clear = min(box, depth) / 2 - shell - R
-        rows.append(dict(slat=k['id'], roll_d_m=r3(2 * R), clear_m=r3(clear), widthOk=W <= k['maxWidth_m'] + 1e-6, ok=W <= k['maxWidth_m'] + 1e-6 and clear >= S['minClear_m'] - 1e-6))
-    return next((r for r in rows if r['ok']), None), rows
+        t = k['roll_m']; pick = None
+        for a in A['list']:
+            if a['size_m'] < k['axle_m'] - 1e-9: continue
+            r0 = a['size_m'] / 2; line0 = math.sqrt(max(0, D * D - r0 * r0))          # closed: from the slot straight to the axle
+            T = H + max(S['strap_m'], line0 + 2 * math.pi * r0 * S['strapGrip'])      # curtain + straps, bottom edge to the end on the axle
+            R = r0
+            for _ in range(12):
+                line = math.sqrt(max(0, D * D - R * R)); R = math.sqrt(r0 * r0 + t * max(0, T - line) / math.pi)
+            env = 2 * R + t / 2; clear = min(B['height_m'], B['depth_m']) / 2 - shell - env / 2; kg = k['kg_m2'] * W * (T - S['strap_m'])
+            sg = sag(kg, W, a['size_m'], a['wall_m'], A['E_Pa'], A['steel_kg_m3'])
+            row = dict(slat=k['id'], axle_m=a['size_m'], axleWall_m=a['wall_m'], length_m=r3(T), roll_d_m=r3(env), clear_m=r3(clear), kg=round(kg, 1), sag_m=round(sg, 4), sagMax_m=round(A['maxSag_m_per_m'] * W, 4),
+                       turns=round((R - r0) / t, 2), widthOk=W <= k['maxWidth_m'] + 1e-6, sagOk=sg <= A['maxSag_m_per_m'] * W)
+            pick = row
+            if row['sagOk']: break
+        r0 = pick['axle_m'] / 2; q = pick['kg'] / (pick['length_m'] - S['strap_m']); Nm = 0
+        for i in range(101):                                                            # the worst moment on the way up: hanging weight x lever
+            up = H * (1 - i / 100); r = math.sqrt(r0 * r0 + t * max(0, pick['length_m'] - up - D) / math.pi); Nm = max(Nm, q * up * 9.81 * (r + t / 2))
+        need = Nm * M['margin']; size = next((x for x in M['sizes_Nm'] if x >= need), None)
+        pick.update(torque_Nm=round(need, 1), motor_Nm=size, amps=M['amps'].get(str(size)), motorD_m=M['smallBodyD_m'] if pick['axle_m'] <= M['smallAxle_m'] else M['bigBodyD_m'] if (size or 999) >= M['bigFrom_Nm'] else M['bodyD_m'],
+                    ok=bool(pick['widthOk'] and pick['sagOk'] and size and pick['clear_m'] >= S['minClear_m'] - 1e-6))
+        rows.append(pick)
+    by = {r['slat']: r for r in rows}
+    return next((by[i] for i in S['autoOrder'] if by[i]['ok']), None), rows
+
+
+def checks(S, shell):
+    """the formula against published figures: [text, calculated, published, ok]"""
+    out = []; m = S['makerCheck']; env = lambda r0, t, L: 2 * math.sqrt(r0 * r0 + t * L / math.pi) + t / 2
+    for r in m['rows']:
+        d = env(m['axle_m'] / 2, m['roll_m'], r['curtain_m']); out.append(dict(kind='maker', what=f"RS 55 SL, גובה {round(r['curtain_m'] * 100)}", calc_m=r3(d), published_m=r['D_m'], ok=abs(d - r['D_m']) <= m['tolerance_m']))
+    c = S['supplierCheck']
+    for k in S['slats']:
+        d = env(k['axle_m'] / 2, k['roll_m'], c['opening_m'] + S['strap_m'] - S['bottomBar_m']); b = c['box_m'][k['id']]
+        out.append(dict(kind='supplier', what=f"{k['label']}, פתח {round(c['opening_m'] * 100)}", calc_m=r3(d), published_m=b, ok=(b - d) / 2 >= c['okClear_m']))
+    return out
 
 
 def build():
@@ -57,10 +95,10 @@ def build():
             if b:
                 it['box'] = {'z': [r3(head - bx), r3(head)], 'v': [r3(off - t / 2), r3(off - t / 2 + b['depth_m'])], 'height_m': bx, 'depth_m': b['depth_m'], 'slotV': r3(off + t / 2 - C['box']['slotFromFace_m'])}
             if b and o['id'] in C['shutter']['ids']:
-                pick, rows = shutter(C, W, it['zRel'][1] - it['zRel'][0], bx, b['depth_m'], C['box']['shell_m'])
+                pick, rows = shutter(C['shutter'], W, it['zRel'][1] - it['zRel'][0], it['box'], C['box']['shell_m'])
                 it['shutter'] = {**(pick or rows[0]), 'fits': bool(pick), 'types': rows}
             items.append(it)
-    return {'_doc': 'Generated by tools/derive_windows.py – do not edit. u along the wall, v outward from originITM, levels relative to ±0.00.', 'items': items}
+    return {'_doc': 'Generated by tools/derive_windows.py – do not edit. u along the wall, v outward from originITM, levels relative to ±0.00.', 'rollChecks': checks(C['shutter'], C['box']['shell_m']), 'items': items}
 
 
 def main():
@@ -70,7 +108,8 @@ def main():
     open(p, 'w', encoding='utf-8').write(new)
     for i in json.loads(new)['items']:
         s = i.get('shutter')
-        print(i['id'], i['kind'], i['width_m'], i['zRel'], (i.get('variant') or {}).get('show', ''), 'coping' if i.get('coping') else '-', (s['slat'], 'Ø', s['roll_d_m'], 'clear', s['clear_m'], s['fits'], [(t['slat'], t['clear_m'], t['ok']) for t in s['types']]) if s else '')
+        print(i['id'], i['kind'], i['width_m'], i['zRel'], (i.get('variant') or {}).get('show', ''), 'coping' if i.get('coping') else '-', {k: v for k, v in s.items() if k != 'types'} if s else '')
+    for c in json.loads(new)['rollChecks']: print(c)
 
 
 if __name__ == '__main__': main()

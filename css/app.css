@@ -487,5 +487,8 @@ body.cc-on #topbar .oc-badge { display: none !important; }
 .vm .vm-op input[type=range] { flex: 1; }
 .vm .vm-op small { min-width: 34px; text-align: end; }
 /* roller shutter: the live section in the info card (js/geometry/windows.js) */
-#info .shcard { margin-top: 10px; display: grid; gap: 7px; justify-items: center; }
-#info .shcard canvas { border-radius: 9px; height: auto; } #info .shcard input { width: 100%; margin: 0; } #info .shcard button { width: 100%; padding: 8px; } #info .shcard .muted { font-size: 12px; }
+#info .shcard { margin-top: 10px; display: grid; gap: 7px; }
+#info .shcard canvas { border-radius: 9px; height: auto; justify-self: center; } #info .shcard input { width: 100%; margin: 0; } #info .shcard .muted { font-size: 12px; } #info .shcard [hidden] { display: none; }
+#info .shcard .shrow { display: flex; gap: 6px; } #info .shcard .shrow button { flex: 1; padding: 8px 4px; }
+#info .shcard .seg button { flex: 1; } #info .shcard .shchips { display: flex; flex-wrap: wrap; gap: 5px; } #info .shcard .shchips button { min-width: 38px; }
+#info .shcard .tip { font-size: 12.5px; color: var(--muted); } #info .shcard .tip.on { color: var(--fg); font-weight: 600; } #info .shcard .warn { margin: 0; } #info .shpower { font-size: 12.5px; } body.inside #info:has(.shcard) :is(.size, .lines) { display: none; }

@@ -60,6 +60,7 @@
       {"label": "שקעים ונקודות כוח", "layers": ["sockets", "elPower"]},
       {"label": "מפסקים", "layers": ["switches"]},
       {"label": "תקשורת", "layers": ["comm"]},
+      {"label": "חשמל לתריסים", "layers": ["elShutters"]},
       {"label": "צנרת חשמל", "layers": ["elConduits"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
       {"label": "תקרות מונמכות", "layers": ["droppedCeiling"]},
@@ -803,6 +804,11 @@
     {
      "id": "elCove",
      "label": "קרניז LED היקפי בהנמכות (ח4)",
+     "visible": true
+    },
+    {
+     "id": "elShutters",
+     "label": "חשמל לתריסים (הצעה): קו מהלוח, מפסקים, כניסה למנוע",
      "visible": true
     },
     {

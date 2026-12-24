@@ -109,7 +109,7 @@ export class UI {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
       if ((e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && !e.shiftKey) { app.store.undo(); e.preventDefault(); }
       if ((e.ctrlKey || e.metaKey) && (e.code === 'KeyY' || (e.code === 'KeyZ' && e.shiftKey))) { app.store.redo(); e.preventDefault(); }
-      if (e.code === 'Escape') { if (app.activeTool === 'measure' && app.tools.measure.undoPoint()) return; app.nav.stopWalk(); app.tools.inside.close(); app.setTool('inspect'); }
+      if (e.code === 'Escape') { if (app.activeTool === 'measure' && app.tools.measure.undoPoint()) return; app.nav.stopWalk(); app.tools.inside.close(); app.tools.shutter.close(); app.setTool('inspect'); }
       if (e.code === 'F8' && app.activeTool === 'measure') { const m = app.tools.measure; m.setOpt('ortho', !m.opts.ortho); this.toast(m.opts.ortho ? 'מדידה ישרה' : 'מדידה באלכסון'); e.preventDefault(); }
     });
   }
@@ -937,6 +937,13 @@ export class UI {
       h('div', { class: 'list' }, UN.units.map(u => h('button', { class: 'li', onclick: () => {
         const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elUnit' });
         const it = E?.items.find(i => i.meta.id === u.panel.id); if (it) app.tools.search.show(it); } }, `הצג את ${u.panel.id}`)))) : null;
+    // the shutter circuits (data/electrical/shutters.json, src/electrical/shutters.js)
+    const SH = app.data.electricalShutters, openSh = (m) => { const o = app.modules.windows?.shutters.find(s => s.it.id === m.window && s.item.object.visible) || app.modules.windows?.shutters.find(s => s.it.id === m.window); if (o) { app.tools.search.show(o.item); app.tools.shutter.open(o, 'motor'); } };
+    const showLine = (c) => { const cur = app.store.get(); app.store.set({ stageIndex: app.registry.steps.length - 1, layers: { ...cur.layers, elShutters: true, elSupply: true, shutters: true, shutterBoxes: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elShutters' });
+      const it = E?.items.find(i => i.meta.id === 'SC-' + c.id); if (it) app.tools.search.show(it); };
+    const shutters = SH ? h('div', {}, h('h4', {}, 'חשמל לתריסים (הצעה)'),
+      ...SH.circuits.map(c => h('div', {}, h('table', { class: 'kv' }, tr(`${c.id} · ${c.name}`, `מלוח ${c.panel} · ${c.breaker} · פחת ${c.rcd_mA} מ"א`), tr('קו ראשי', `${c.supplyCable} · ${c.lineLength_m.toFixed(1)} מ' במילוי הרצפה`), tr('מפסק ← מנוע', `${c.motorCable} · ${c.motorLength_m.toFixed(1)} מ' בקירות`)),
+        h('div', { class: 'btns' }, h('button', { class: 'small', onclick: () => showLine(c) }, 'הצגת הקו'), ...[...new Map(c.motors.map(m => [m.window, m])).values()].map(m => h('button', { class: 'small', title: 'המנוע בתוך הארגז', onclick: () => openSh(m) }, m.window)))))) : null;
     // ח4 – points per room (data/electrical/points.json, src/electrical/points.js)
     const PT = app.data.electricalPoints;
     const T = ['מ', 'ש', 'כ', 'ת', 'ר', 'נ'], TN = { 'מ': 'מאור', 'ש': 'שקע', 'כ': 'כוח', 'ת': 'תלת', 'ר': 'תריס', 'נ': 'תקשורת' };
@@ -959,7 +966,7 @@ export class UI {
       h('div', { class: 'btns' },
 
         h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
-    return h('div', {}, supply, units, points);
+    return h('div', {}, supply, units, shutters, points);
   }
 
   panel_settings() {
@@ -1084,14 +1091,14 @@ export class UI {
   // the element card (Avihai 22.12.2026): at the side – over the panel on a computer, low at the bottom on a phone – never over the element.
   // Its number, size, what it belongs to, where it stands, and the way inside. No action buttons: what to change he says to Claude.
   showInfo(info) {
-    const el = this.$('info'); this.app.tools.inside?.close();
+    const el = this.$('info'); this.app.tools.inside?.close(); const SV = this.app.tools.shutter; if (SV?.on && SV.o.item !== info?.comp) SV.close();
     this.chip?.classList.toggle('low', !!info);
     if (!info) { el.classList.add('hidden'); return; }
     const T = this.app.data.tags, t = info.tags, step = t ? this.app.registry.range(t)[0] : -1, name = (list, id) => list.find(x => x.id === id)?.label;
     const line = (k, v, ltr) => v ? h('div', { class: 'ln' }, h('span', {}, k), h('b', ltr ? { dir: 'ltr' } : {}, v)) : '';
     const inside = this.app.tools.inside.possible(info.comp);
     el.replaceChildren(
-      h('button', { class: 'x close', title: 'סגירה', onclick: () => { el.classList.add('hidden'); this.chip?.classList.remove('low'); this.app.tools.inside.close(); this.app.tools.inspect?.clear(); } }, ic('close')),
+      h('button', { class: 'x close', title: 'סגירה', onclick: () => { el.classList.add('hidden'); this.chip?.classList.remove('low'); this.app.tools.inside.close(); this.app.tools.shutter.close(); this.app.tools.inspect?.clear(); } }, ic('close')),
       h('small', { class: 'kick' }, 'אלמנט' + (info.number ? ' ' + info.number : '')),
       h('h3', {}, info.title),
       info.size ? h('div', { class: 'size' }, ...(info.comp?.meta.size || [['אורך', info.size[0].toFixed(2)], ['רוחב', info.size[1].toFixed(2)], ['גובה', info.size[2].toFixed(2)]]).map(([k, v]) => h('div', {}, h('b', { dir: 'ltr' }, v), h('small', {}, k)))) : '',

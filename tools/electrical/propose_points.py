@@ -618,6 +618,7 @@ for p in points:
     if p['floor'] == 'unit' and p['zone'] == 'G-STAIR': panel = 'DB-U1'
     if p['floor'] == 'first' and p['zone'] == 'G-STAIR': panel = 'DB-1'
     p['panel'] = panel
+    if p['type'] == 'ר': continue   # shutters: circuits of their own, below
     groups[(p['zone'], p['floor'], pkey(p), panel)].append(p)
 
 PLANE_STEP = {'floor': 'electricalRough', 'plenum': 'electricalRough', 'slab': None, 'roof': 'electricalRough', 'wall': 'electricalRough'}
@@ -657,6 +658,57 @@ M = PANELS['MDB']; D1 = PANELS['DB-1']
 zc = H0 + DROP_REL + RU['plenumConduitAboveDrop_m']
 add_route('FEED', 'feeder', [(M['face'][0], M['face'][1], M['top']), (M['face'][0], M['face'][1], zc)] + [(q[0], q[1], zc) for q in orth(M['face'], D1['face'])[1:]] + [(D1['face'][0], D1['face'][1], D1['bottom'])],
           'feeder', 32, "הזנה לתת-לוח קומה א' – בהנמכה ואז בקיר הגלריה")
+
+# ---------------------------------------------------------------- shutter circuits: panel -> switch -> switch, and switch -> motor
+SC = INP['shutterCircuits']; WIN = J('data/architecture/windows.json')['items']; shc = []
+at3 = lambda q: [r3(c) for c in to_itm(q[0], q[1])] + [r3(q[2])]
+plen = lambda q: r3(sum(math.dist(q[i], q[i + 1]) for i in range(len(q) - 1)))
+def inside_path(a, b, area):
+    """the axis-parallel way from a to b that stays in the house (one or two bends); cost = length, heavily more outside"""
+    ways = [[a, (a[0], b[1]), b], [a, (b[0], a[1]), b]]
+    for t in (0.2, 0.35, 0.5, 0.65, 0.8):
+        m = a[0] + (b[0] - a[0]) * t; ways.append([a, (m, a[1]), (m, b[1]), b]); m = a[1] + (b[1] - a[1]) * t; ways.append([a, (a[0], m), (b[0], m), b])
+    def cost(w):
+        l = LineString(w); return l.length + 100 * l.difference(area).length + 0.2 * len(w)
+    w = min(ways, key=cost); out = [w[0]]
+    for q in w[1:]:
+        if math.dist(q, out[-1]) > 0.02: out.append(q)
+    return cost(w), out, LineString(w).difference(area).length
+
+
+for C in SC['circuits']:
+    P = PANELS[C['panel']]; pv, pu = P['face']; sw = [p for p in points if p['type'] == 'ר' and p['floor'] == C['floor']]
+    runs, motors = [], []
+    # in the floor fill: one level all the way, short rises to the switches, and no crossing of the double-height rooms (stairs, living)
+    side = {p['id']: 'floor' for p in sw}
+    for s, ps in (('floor', sw),):
+        lv = [route_level(p, s) for p in ps]; zl = route_level(dict(ps[0], loc=[pv, pu], floor=P['floor'], floorRel=FLOOR_REL[P['floor']]), s)
+        runs.append([(pv, pu, P['top'] if s == 'ceiling' else P['bottom']), (pv, pu, zl)])
+        area = unary_union([p for p, zr, slab, rt in ceil_polys[C['floor']] if rt not in ('mamad', 'wet')]).buffer(SC['wallReach_m'], join_style=2); allp = [(pv, pu)] + [tuple(p['loc']) for p in ps]; lev = [zl] + lv; inT = {0}
+        while len(inT) < len(allp):
+            (_, way, out), i, j = min(((inside_path(allp[i], allp[j], area), i, j) for i in inT for j in range(len(allp)) if j not in inT), key=lambda x: x[0][0]); inT.add(j)
+            if out > 0.01: warnings.append(f"{C['id']}: {out:.2f} מ' מהקו מחוץ לבית")
+            q = [(a[0], a[1], lev[i]) for a in way]
+            if abs(lev[i] - lev[j]) > 1e-3: q.append((*allp[j], lev[j]))
+            runs.append(q)
+        for p, z in zip(ps, lv): runs.append([(*p['loc'], z), (*p['loc'], p['H'])]); p['route'] = plane_kind(p, s)
+    for p in sw:
+        for w in [w for w in WIN if w['id'] == p['window'] and w.get('shutter')]:
+            B, h = w['box'], w['width_m'] / 2; o = to_loc(*w['originITM']); f = lambda a: (a[0] * VV[0] + a[1] * VV[1], a[0] * UU[0] + a[1] * UU[1])
+            u, v = f(w['uITM']), f(w['vITM']); d = (p['loc'][0] - o[0], p['loc'][1] - o[1]); s = 1 if d[0] * u[0] + d[1] * u[1] >= 0 else -1
+            su = d[0] * u[0] + d[1] * u[1]; at = lambda a, b, z: (o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b, H0 + z)
+            z = B['z'][1] - SC['junction']['belowBoxTop_m']; vi = w['wallV'][0] + SC['junction']['insetFromInnerFace_m']
+            path = [(*p['loc'], p['H']), at(su, vi, p['H'] - H0), at(su, vi, z), at(s * h, vi, z)]
+            m = dict(window=w['id'], switch=p['id'], side=s, boxITM=at3(at(s * h, vi, z)), cable3d=[at3(q) for q in path], length_m=plen(path), motor_Nm=w['shutter']['motor_Nm'], amps=w['shutter']['amps'] or SC['typicalAmps_strong'], ampsKnown=w['shutter']['amps'] is not None)
+            if w.get('variant'): m['variant'] = w['variant']
+            motors.append(m)
+    live = [m for m in motors if (m.get('variant') or {}).get('show') != 'changed']
+    shc.append({**C, 'breaker': SC['breaker'], 'rcd_mA': SC['rcd_mA'], 'supplyCable': SC['supplyCable'], 'motorCable': SC['motorCable'], 'amps': round(sum(m['amps'] for m in live), 2), 'lineLength_m': r3(sum(plen(q) for q in runs)),
+                'motorLength_m': r3(sum(m['length_m'] for m in live)), 'runs3d': [[at3(q) for q in r] for r in runs], 'sides': side, 'motors': motors})
+json.dump({'_doc': 'מעגלי התריסים: קו מהלוח למפסקים, ומכל מפסק למנוע בקצה ארגז התריס. נוצר ע"י tools/electrical/propose_points.py – לא לערוך ידנית.', 'status': SC['status'], 'source': SC['source'], 'conduitD_mm': SC['conduitD_mm'], 'junction': SC['junction'], 'circuits': shc},
+          open(os.path.join(ROOT, 'data/electrical/shutters.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+for c in shc: print(c['id'], c['panel'], c['amps'], 'A, line', c['lineLength_m'], 'm, motors', c['motorLength_m'], 'm', c['sides'], [(m['window'], m['side'], m['length_m']) for m in c['motors']])
+
 
 # ---------------------------------------------------------------- checks
 def chk(ref, ok, text):

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { buildShutterCircuits } from './shutters.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { cylBetween, collar, sphere } from '../plumbing/geom.js';
 import { buildElectricalPoints } from './points.js';
@@ -138,6 +139,7 @@ export function buildElectrical(ctx) {
       name: P.name, kind: 'elPanel', id: P.id,
       rows: [['מעמד', st(P.status)], ['החלטה', P.decision], ['קיר', `${P.hostWall} · בלוקים ${Math.round(P.wallThickness_m * 100)} ס"מ · אורך ${P.wallClearLength_m.toFixed(2)} מ'`],
         ['מידות (ר×ג×ע)', `${P.width_m} × ${P.height_m} × ${P.depth_m} מ'`], ['מפלס תחתית / ראש', `${fmtH(H0 + P.bottomRel)} / ${fmtH(H0 + P.topRel)}`], ['הערה', P.note],
+        ...(data.electricalShutters?.circuits || []).filter(c => c.panel === P.id).map(c => [`מעגל ${c.id}`, `${c.name} · ${c.breaker} · הצעה`]),
         ...(data.electricalUnits ? [['מוני משנה', data.electricalUnits.units.map(u => `${u.meter.id} (${u.name}) – ${u.feeder.protection}`).join(' · ') + ` · ${data.electricalUnits.subMeter.type}`]] : [])],
       source: P.source, note: 'הצעה בלבד – ממתין לאישור' });
     const gk = new THREE.Group(), km = std(D.cableColor, 0.5), q = lanes[0];
@@ -189,5 +191,6 @@ export function buildElectrical(ctx) {
   // ---- ח4: points per room, conduits, LED cove (src/electrical/points.js)
   const addP = (grp, tags, meta, stepLabel) => { scene.add(grp); const it = registry.add(grp, tags, { ...meta, rows: [...(meta.rows || []), ['שלב ביצוע', stepLabel || tags.step]] }); it.meta.electrical = true; items.push(it); return it; };
   buildElectricalPoints(ctx, addP);
+  buildShutterCircuits(ctx, addP);
   return { items, supply: S, units: UN, points: data.electricalPoints };
 }

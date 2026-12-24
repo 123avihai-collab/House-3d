@@ -1,4 +1,5 @@
 {
+ "shutters": { "lineColor": "#d61f1f", "motorColor": "#f08a00", "glow": 0.35, "segments": 10, "entryR_m": 0.03 },
  "_doc": "קבועי תצוגה לשכבת החשמל (לא מידות של הבית).",
  "source": "קבועי תצוגה – לא מידות",
  "radialSegments": 16,

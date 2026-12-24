@@ -326,7 +326,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       if (a.registry.items.filter(i => i.tags.layer === 'pergolaRibs').length !== a.data.pergola.sets.length) bad.push('pergola ribs');
       Q('#toolbar [data-k="openings"]').click(); const C = a.tools.control; Q('[data-op="al1"]').click(); if (C.leaves.some(o => !o.target) || !C.shutters.some(o => o.target === 1)) bad.push('open all'); Q('[data-op="al0"]').click(); if (C.leaves.some(o => o.target) || C.shutters.some(o => o.target)) bad.push('close all'); U.quick(false);
       if (getComputedStyle(Q('#mic')).display !== 'none' || !Q('#toolbar [data-k="voice"]')) bad.push('microphone'); a.store.set(S0, { record: false });
-      U.openPlan('ground'); await new Promise(r => setTimeout(r, 1500)); if (!Q('.ep-arch.furn') || document.querySelectorAll('.ep-size').length < 15) bad.push('plan lines'); U.ePlan.close();
+      U.openPlan('ground'); for (let i = 0; i < 100 && !Q('.ep-arch.furn'); i++) await new Promise(r => setTimeout(r, 200)); if (!Q('.ep-arch.furn') || document.querySelectorAll('.ep-size').length < 15) bad.push('plan lines'); U.ePlan.close();
       return bad.length ? bad.join(' | ') : 'ok';
     });
     // element card: at the side, never over the element; the way inside shows the sheet's steel and comes back

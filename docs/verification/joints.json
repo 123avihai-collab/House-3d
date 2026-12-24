@@ -19,7 +19,7 @@
   ],
   "under-beam": [
    36,
-   2.385
+   2.378
   ],
   "yard": [
    14,
@@ -41,10 +41,6 @@
    2,
    0.043
   ],
-  "corner": [
-   3,
-   0.044
-  ],
   "niche": [
    3,
    0.1
@@ -60,6 +56,10 @@
   "pillar": [
    1,
    0.004
+  ],
+  "corner": [
+   1,
+   0.009
   ]
  },
  "stillShared": [],
@@ -402,36 +402,6 @@
    ]
   },
   {
-   "a": "SB-G15",
-   "b": "ground:GW14",
-   "kind": "box",
-   "volume_l": 1.4,
-   "z": [
-    3.3,
-    3.45
-   ]
-  },
-  {
-   "a": "SB-G19",
-   "b": "ground:C2",
-   "kind": "box",
-   "volume_l": 2.3,
-   "z": [
-    2.5,
-    2.85
-   ]
-  },
-  {
-   "a": "SB-F11",
-   "b": "first:FW2",
-   "kind": "box",
-   "volume_l": 2.9,
-   "z": [
-    6.25,
-    6.6
-   ]
-  },
-  {
    "a": "LT-F07-L",
    "b": "LT-F08-F61",
    "kind": "lintel-lintel",
@@ -457,7 +427,7 @@
    "a": "SB-G20",
    "b": "ground:B-27",
    "kind": "box",
-   "volume_l": 78.3,
+   "volume_l": 74.7,
    "z": [
     3.45,
     3.65
@@ -1110,7 +1080,7 @@
    "b": "basement:BW4",
    "owner": "found:B-43",
    "rule": "under-beam",
-   "volume_m3": 0.0332,
+   "volume_m3": 0.0335,
    "height_m": 0.25
   },
   {
@@ -1254,7 +1224,7 @@
    "b": "basement:BW1",
    "owner": "found:B-32",
    "rule": "under-beam",
-   "volume_m3": 0.1775,
+   "volume_m3": 0.1745,
    "height_m": 0.45
   },
   {
@@ -1262,7 +1232,7 @@
    "b": "basement:BW3",
    "owner": "found:B-32",
    "rule": "under-beam",
-   "volume_m3": 0.0989,
+   "volume_m3": 0.0959,
    "height_m": 0.45
   },
   {
@@ -1270,7 +1240,7 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:B-32",
    "rule": "under-beam",
-   "volume_m3": 0.1776,
+   "volume_m3": 0.1746,
    "height_m": 0.45
   },
   {
@@ -1310,7 +1280,7 @@
    "b": "basement:BW1",
    "owner": "found:B-35",
    "rule": "under-beam",
-   "volume_m3": 0.0736,
+   "volume_m3": 0.0704,
    "height_m": 0.45
   },
   {
@@ -1326,7 +1296,7 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:B-35",
    "rule": "under-beam",
-   "volume_m3": 0.0736,
+   "volume_m3": 0.0705,
    "height_m": 0.45
   },
   {
@@ -1334,7 +1304,7 @@
    "b": "basement:BW1",
    "owner": "found:B-31",
    "rule": "under-beam",
-   "volume_m3": 0.0744,
+   "volume_m3": 0.0745,
    "height_m": 0.25
   },
   {
@@ -1342,7 +1312,7 @@
    "b": "basement:BW1·OC-1-2",
    "owner": "found:B-31",
    "rule": "under-beam",
-   "volume_m3": 0.0744,
+   "volume_m3": 0.0745,
    "height_m": 0.25
   },
   {
@@ -1374,7 +1344,7 @@
    "b": "basement:BW1",
    "owner": "found:BU-1",
    "rule": "under-beam",
-   "volume_m3": 0.3033,
+   "volume_m3": 0.3105,
    "height_m": 0.4
   },
   {
@@ -1440,22 +1410,6 @@
    "rule": "lean",
    "volume_m3": 0.1587,
    "height_m": 0.25
-  },
-  {
-   "a": "basement:BW1",
-   "b": "basement:BW2",
-   "owner": "basement:BW1",
-   "rule": "corner",
-   "volume_m3": 0.0106,
-   "height_m": 2.6
-  },
-  {
-   "a": "basement:BW1",
-   "b": "basement:BW3",
-   "owner": "basement:BW1",
-   "rule": "corner",
-   "volume_m3": 0.0241,
-   "height_m": 2.6
   },
   {
    "a": "ground:GW4",

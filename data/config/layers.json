@@ -32,8 +32,14 @@
       {"label": "תמיכות זמניות וקוצים", "layers": ["props", "starters"]} ] },
     { "id": "walls", "label": "קירות בלוקים", "rows": [
       {"label": "קירות ומחיצות", "layers": ["blockWalls"]},
-      {"label": "משקופים", "layers": ["lintels"]},
-      {"label": "ארגזי תריס", "layers": ["shutterBoxes"]} ] },
+      {"label": "קורות משקוף מעל הפתחים", "layers": ["lintels"]} ] },
+    { "id": "windows", "label": "חלונות", "rows": [
+      {"label": "אדנים (קופינג)", "layers": ["windowCopings"]},
+      {"label": "מסגרות (משקופי חלונות)", "layers": ["windowFrames"]},
+      {"label": "כנפיים וזכוכית", "layers": ["windowLeaves"]},
+      {"label": "תריסים", "layers": ["shutters"]},
+      {"label": "ארגזי תריס", "layers": ["shutterBoxes"]},
+      {"label": "משקופי דלתות", "layers": ["doorFrames"]} ] },
     { "id": "yard", "label": "חומות, רצפות חוץ וגינה", "rows": [
       {"label": "חומה היקפית", "layers": ["perimeterWalls", "claddingStone"]},
       {"label": "פילר וארון חשמל", "layers": ["pillar", "electricCabinet"]},
@@ -536,6 +542,19 @@
      "label": "ארגזי תריס גלילה",
      "visible": true
     }
+   ]
+  },
+  {
+   "id": "windows",
+   "label": "חלונות, אדנים ותריסים",
+   "system": "finishes",
+   "implemented": true,
+   "layers": [
+    { "id": "windowCopings", "label": "אדנים (קופינג)", "visible": true },
+    { "id": "windowFrames", "label": "מסגרות חלונות", "visible": true },
+    { "id": "windowLeaves", "label": "כנפיים וזכוכית", "visible": true },
+    { "id": "shutters", "label": "תריסי גלילה ומסילות", "visible": true },
+    { "id": "doorFrames", "label": "משקופי דלתות", "visible": true }
    ]
   },
   {

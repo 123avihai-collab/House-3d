@@ -16,17 +16,17 @@
    "cutPieces": 10,
    "blocksForCuts": 6,
    "blocks": 16,
-   "area_m2": 1.82
+   "area_m2": 1.9
   },
   {
    "floor": "ground",
    "thickness_cm": 10,
    "full": 300,
-   "cutPositions": 416,
-   "cutPieces": 415,
-   "blocksForCuts": 200,
-   "blocks": 500,
-   "area_m2": 72.7
+   "cutPositions": 430,
+   "cutPieces": 429,
+   "blocksForCuts": 201,
+   "blocks": 501,
+   "area_m2": 73.1
   },
   {
    "floor": "ground",
@@ -51,22 +51,22 @@
   {
    "floor": "ground",
    "thickness_cm": 22,
-   "full": 321,
-   "cutPositions": 385,
-   "cutPieces": 402,
-   "blocksForCuts": 220,
-   "blocks": 541,
-   "area_m2": 74.63
+   "full": 308,
+   "cutPositions": 370,
+   "cutPieces": 388,
+   "blocksForCuts": 212,
+   "blocks": 520,
+   "area_m2": 71.45
   },
   {
    "floor": "ground",
    "thickness_cm": 30,
-   "full": 157,
-   "cutPositions": 138,
-   "cutPieces": 142,
-   "blocksForCuts": 55,
-   "blocks": 212,
-   "area_m2": 30.19
+   "full": 161,
+   "cutPositions": 141,
+   "cutPieces": 140,
+   "blocksForCuts": 56,
+   "blocks": 217,
+   "area_m2": 30.55
   },
   {
    "floor": "first",
@@ -81,28 +81,28 @@
   {
    "floor": "first",
    "thickness_cm": 22,
-   "full": 212,
-   "cutPositions": 161,
-   "cutPieces": 165,
-   "blocksForCuts": 97,
-   "blocks": 309,
-   "area_m2": 44.08
+   "full": 214,
+   "cutPositions": 159,
+   "cutPieces": 163,
+   "blocksForCuts": 96,
+   "blocks": 310,
+   "area_m2": 44.13
   },
   {
    "floor": "first",
    "thickness_cm": 30,
-   "full": 92,
-   "cutPositions": 183,
-   "cutPieces": 184,
-   "blocksForCuts": 95,
-   "blocks": 187,
-   "area_m2": 26.64
+   "full": 96,
+   "cutPositions": 187,
+   "cutPieces": 181,
+   "blocksForCuts": 93,
+   "blocks": 189,
+   "area_m2": 26.96
   }
  ],
  "total": {
-  "full": 1384,
-  "blocksForCuts": 832,
-  "blocks": 2216,
-  "area_m2": 313.38
+  "full": 1381,
+  "blocksForCuts": 823,
+  "blocks": 2204,
+  "area_m2": 311.41
  }
 }

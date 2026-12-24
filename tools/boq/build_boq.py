@@ -611,6 +611,7 @@ def build_blocks(B):
     k = 0
     for w in BA['walls']:
         for lt in w.get('lintels', []):
+            if lt.get('closure'): continue
             k += 1
             thin = w['thickness_m'] < BC['lintel']['thinBelow_m']
             S.row(r, [k, lt['id'], f"{w['id']} / {lt['opening']}", w['thickness_m'], lt['length_m'], lt.get('bearR_m', 0), lt.get('bearL_m', 0), f"=F{r}+G{r}+H{r}",

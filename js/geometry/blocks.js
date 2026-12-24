@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { orientedBox } from './orientedBox.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { fitOf } from './joints.js';
+import { shutterBoxShell, localFrame } from './windows.js';
 
 // Stage 4a – block walls (data/architecture/blocks.json, tools/extract_blocks.py): every run laid course by course in the
 // owner's block (blocks.json block: Ytong 60×25), half-block bond on every other course, blocks cut at the openings and at
@@ -156,23 +157,25 @@ export function buildBlocks(ctx) {
       const lg = new THREE.Group(); lg.add(m);   // no outline (Avihai 09.11: the yellow lines around lintels / boxes)
       const bear = [...lt.onConcrete.map(x => `${SIDE[x]} – על הבטון`), ...(lt.continues || []).map(x => `${SIDE[x]} – המשך בקטע הסמוך`), ...(lt.intoCrossWall || []).map(x => `${SIDE[x]} – נכנס לקיר הבלוקים הניצב`), ...(lt.pier || []).map(x => `${SIDE[x]} – עד אמצע הפילר בין שני פתחים`), ...(lt.shortBearing || []).map(x => `${SIDE[x]} – בלי הישענות, לבדיקה`)];
       registry.add(lg, { floor: w.floor, system: 'walls', stage: 'walls', layer: 'lintels', step: 'blockWalls' }, {
-        ...vmeta(w), id: lt.id, name: `משקוף ${lt.opening} – ${t >= (LT?.thinBelow_m ?? 0) ? LT?.type : LT?.typeThin}`, status: lt.status,
-        rows: [['אורך משקוף', `${Math.round(lt.length_m * 100)} ס"מ (פתח ${Math.round((lt.length_m - lt.bearL_m - lt.bearR_m) * 100)} + הישענות ${Math.round(lt.bearL_m * 100)} / ${Math.round(lt.bearR_m * 100)})`],
+        ...vmeta(w), id: lt.id, name: lt.closure ? `סגירה מעל ${lt.opening} – בין הארגז לבטון (לא משקוף)` : `משקוף ${lt.opening} – ${t >= (LT?.thinBelow_m ?? 0) ? LT?.type : LT?.typeThin}`, status: lt.status,
+        ...(lt.closure ? { bodyKind: 'closure' } : {}),
+        rows: lt.closure ? [['אורך', `${Math.round(lt.length_m * 100)} ס"מ`], ['חתך', `${Math.round(t * 100)} × ${Math.round((lt.z1 - lt.z0) * 100)} ס"מ`], ['תחתית', coords.fmtH(coords.H0 + lt.z0)], ['קיר', w.id]] : [['אורך משקוף', `${Math.round(lt.length_m * 100)} ס"מ (פתח ${Math.round((lt.length_m - lt.bearL_m - lt.bearR_m) * 100)} + הישענות ${Math.round(lt.bearL_m * 100)} / ${Math.round(lt.bearR_m * 100)})`],
           ['חתך', `${Math.round(t * 100)} × ${Math.round((lt.z1 - lt.z0) * 100)} ס"מ (עובי הקיר × נדבך)`], ['תחתית', coords.fmtH(coords.H0 + lt.z0)], ['קיר', w.id],
           ['הישענות', bear.join('; ') || (Math.min(lt.bearL_m, lt.bearR_m) < 0.05 ? 'בלי הישענות על בלוקים, לבדיקה' : `${Math.round(lt.bearL_m * 100)} / ${Math.round(lt.bearR_m * 100)} ס"מ`)]],
-        note: `בחירת אביחי: בלוק משקוף כמקובל. הישענות ${Math.round((LT?.bearing_m?.value ?? 0) * 100)} ס"מ – ${LT?.bearing_m?.source || ''}. זיון ויציקה לפי פרט יצרן / מהנדס.`, source: w.source,
+        note: lt.closure ? 'הבטון שמעל הפתח נושא את העומס. נשאר רווח קטן מנדבך אחד, ובלוק משקוף לא נכנס בו. חומר הסגירה לא מופיע בתוכניות.' : `בחירת אביחי: בלוק משקוף כמקובל. הישענות ${Math.round((LT?.bearing_m?.value ?? 0) * 100)} ס"מ – ${LT?.bearing_m?.source || ''}. זיון ויציקה לפי פרט יצרן / מהנדס.`, source: w.source,
       });
-      scene.add(lg); if (asDrawn) { stats.lintels = (stats.lintels || 0) + 1; stats.lintel_m = (stats.lintel_m || 0) + lt.length_m; }
+      scene.add(lg); if (asDrawn && !lt.closure) { stats.lintels = (stats.lintels || 0) + 1; stats.lintel_m = (stats.lintel_m || 0) + lt.length_m; }
     }
   }
   // roller-shutter boxes: inside the top of the opening; depth = the host wall (blocks.json depth_m – built-in box, Avihai 08.11)
+  const covers = new Map(), coverOf = (mat) => covers.get(mat) || covers.set(mat, Object.assign(mat.clone(), { transparent: true, opacity: display.windows.coverOpacity, depthWrite: false })).get(mat);
   for (const b of B.shutterBoxes) {
     const o = data.openings?.openings?.find(x => x.id === b.opening); if (!o || b.box_m == null) continue;
     const w = B.walls.find(x => x.openings.some(y => y.id === b.opening)); const t = b.depth_m ?? (w ? w.thickness_m : display.openings.defaultWallDepth_m);
-    const [E, N] = o.centerITM, c = coords.toLocal(E, N, coords.H0 + b.headRel - b.box_m / 2);
-    const [x1, z1] = coords.xz(E + o.axisITM[0], N + o.axisITM[1]), dir = new THREE.Vector3(x1 - c.x, 0, z1 - c.z).normalize();
-    const m = new THREE.Mesh(unit, b.clash ? clashM : b.variant?.show === 'changed' ? ocM : boxM); const bf = fitOf(data, 'boxes', `SB-${b.opening}`) || [-o.width_m / 2, o.width_m / 2]; m.scale.set(bf[1] - bf[0], b.box_m, t); m.position.copy(c).addScaledVector(dir, (bf[0] + bf[1]) / 2); m.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), dir);
-    m.castShadow = true; const g = new THREE.Group(); g.add(m); if (b.ownerChange) g.add(orientedBox(m, DF.ownerChangeColor));
+    // hollow, with the slot of the curtain (data/architecture/windows.json) – the mechanism inside is js/geometry/windows.js
+    const wi = data.windows.items.find(x => x.id === b.opening && x.box && x.variant?.show === b.variant?.show); if (!wi) continue;
+    const c = localFrame(coords, wi).at(0, (wi.box.v[0] + wi.box.v[1]) / 2, (wi.box.z[0] + wi.box.z[1]) / 2), mat = b.clash ? clashM : b.variant?.show === 'changed' ? ocM : boxM;
+    const g = shutterBoxShell(coords, wi, data.windowsCfg, fitOf(data, 'boxes', `SB-${b.opening}`) || [-o.width_m / 2, o.width_m / 2], mat, coverOf(mat)); if (b.ownerChange) g.add(orientedBox(g, DF.ownerChangeColor));
     const d = document.createElement('div'); d.className = 'lbl ' + (b.ownerChange ? 'oc-tag' : 'beam'); d.textContent = b.clash ? `התנגשות: ארגז ${b.opening} חודר ${Math.round(b.clash.into_m * 100)} ס"מ ל-B-27 · ${b.ownerChange}` : `ארגז תריס ${b.opening} · ${Math.round(b.box_m * 100)}${b.variant?.show === 'changed' ? ' · ' + b.ownerChange : ''}`;
     const lo = new CSS2DObject(d); lo.position.copy(c).add(new THREE.Vector3(0, b.box_m / 2 + DB.labelLift_m, 0)); g.add(lo);
     registry.add(g, { floor: b.floor, system: 'finishes', stage: 'walls', layer: 'shutterBoxes', step: 'blockWalls' }, {

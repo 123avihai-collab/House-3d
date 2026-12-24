@@ -134,6 +134,34 @@ def view_heights():
     return dict(out), fam
 
 
+def rough_width(kind, along):
+    """(from, to) of the opening along the wall, metres from the family centre: the outermost line of the frame itself.
+    Windows: the stone sill has 3-4 cm ears beyond it; doors: the casing covers 7.6 cm of the wall; vitrines have neither."""
+    v = sorted({round(abs(a), 1) for a in along}, reverse=True)
+    if kind == 'vitrine': c = v[0]
+    elif kind == 'door': c = next((q for q in v if q <= v[0] - 7.5), None)
+    else: c = next((q for q in v if 2.5 <= v[0] - q <= 4.5), None)
+    return (-c / 100, c / 100) if c else None
+
+
+def family_depth(kind, along, across, half):
+    """the family across the wall (metres from its centre, v): the frame band, the wall face and the outer side (+1 / -1). The
+    windows carry a stone sill whose ears are only on the outside; the vitrines have none – there the frame sits at the inner
+    face, like in every window of the sheets, so the outside is the other side."""
+    h = half * 100
+    fr = [v for a, v in zip(along, across) if abs(a) <= h - 3.4]
+    if not fr: return None
+    lo, hi = min(fr), max(fr); vmax = max(abs(v) for v in across)
+    out = 1 if (lo + hi) / 2 < 0 else -1
+    ear = 0
+    if kind != 'vitrine':
+        e = [v for a, v in zip(along, across) if abs(a) > h + 2]
+        if e: out = 1 if sum(e) > 0 else -1; far = sorted({round(abs(v), 1) for v in across}, reverse=True); ear = far[0] - far[1]     # sill edge, then the wall face
+    face = vmax - ear if kind != 'vitrine' else vmax
+    v = sorted((out * lo / 100, out * hi / 100))
+    return {'outSide': out, 'frameV': [r3(v[0]), r3(v[1])], 'faceV': r3(face / 100), 'sillOut_m': r3(ear / 100)}
+
+
 def kind_of(name, layer):
     if layer == 'A-DOOR': return 'door'
     if 'צינור' in name or 'Zinor' in name: return 'vent'
@@ -179,6 +207,7 @@ def main():
             if pts and kind != 'door' and max(across) - min(across) < 10: continue
             band = lambda r: ffl - 0.05 <= r[0] / 100 < ffl + 3.30
             own = [r for r in H.get(eid, []) if band(r)]
+            ro = rough_width(kind, along) if along else None
             famr = [r for r in FAM.get(nm, []) if band(r)]
             st, note, hsrc = 'source', '', ''
             if own:
@@ -200,11 +229,26 @@ def main():
                     hsrc = f'{PERMIT_SRC}: אותה משפחה באותה קומה ("{nm}")'; st = 'approx'; note = 'מזהה Revit שונה בתוכנית – גובה לפי מופע אחר של אותה משפחה באותה קומה.'
                 else:
                     sill, head, width = ffl, ffl + 2.10, None; st = 'provisional'; note = 'אין גובה במקורות (לא מופיע בחזיתות/חתכים) – זמני 2.10.'; hsrc = '—'
+            # head: the interior casing (4 cm, drawn only in the sections) is not part of the opening – the elevation gives the head
+            ev = [r for r in own if 'חזית' in r[3]]
+            if own and kind != 'door' and ev and head - max(r[1] for r in ev) / 100 > 0.005 and 'ממד' not in nm and 'mamad' not in nm.lower():
+                head = max(r[1] for r in ev) / 100
+            famW = None
+            if ro and 'mamad' not in nm.lower() and 'ממד' not in nm:
+                # the dimension written on the permit plan (125 / 60 / 100 / 200 …): without the ears of the stone sill
+                # (3–4 cm each side) and without the casing of the doors (24.12.2026)
+                famW, width = r3(max(along) / 100 - min(along) / 100), ro[1] - ro[0]
             if width is None:   # plan width: extent of the family geometry along the wall
                 width = (max(along) - min(along)) / 100; note += ' רוחב לפי היקף המשפחה בתוכנית (כולל משקוף / כיס הזזה).'
+            fd = family_depth(kind, along, across, ro[1]) if ro and kind != 'door' and 'mamad' not in nm.lower() else None
+            if fd:   # outward unit vector in ITM; v of the family = metres outward from its centre
+                q = to_itm(x - 100 * fd['outSide'] * math.sin(rot), y + 100 * fd['outSide'] * math.cos(rot)); n_ = np.subtract(q, c); n_ = n_ / np.linalg.norm(n_)
+                fd['outITM'] = [round(float(n_[0]), 6), round(float(n_[1]), 6)]; fd.pop('outSide')
             openings.append({'id': f'{floor[0].upper()}{len([o for o in openings if o["floor"] == floor]) + 1:02d}', 'floor': floor, 'kind': kind, 'name': nm,
                              'revitId': eid, 'centerITM': [r3(c[0]), r3(c[1])], 'axisITM': [round(ax[0], 6), round(ax[1], 6)], 'width_m': r3(width),
+                             **({'familyWidth_m': famW} if famW and famW - width > 0.005 else {}),
                              'sillRel': r3(sill), 'headRel': r3(head), 'floorFinishRel': ffl, 'UK_cm': round((sill - ffl) * 100), 'OK_cm': round((head - ffl) * 100),
+                             **({'family': fd} if fd else {}),
                              'status': st, 'note': note, 'heightSource': hsrc,
                              'source': f'{SRC} בלוק {blk}, שכבה {v.dxf.layer}, "{nm}" (מזהה {eid}); גובה: {hsrc}'})
     # owner changes (data/changes/owner-changes-geometry.json "openings"): the opening stays as drawn; the change is a

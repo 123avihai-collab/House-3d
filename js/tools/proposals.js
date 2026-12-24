@@ -77,7 +77,10 @@ export class Proposals {
     it.object.updateWorldMatrix(true, true);
     const box = new THREE.Box3();
     for (const o of ms) {
-      const m = new THREE.Mesh(o.geometry, this.markM); m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; box.expandByObject(o); o.add(m); it._oc.basic.push(m);
+      // blocks are one instanced unit cube: the red copy needs the same instances (a plain mesh was a loose 1 m cube at the model origin – Avihai 24.12.2026)
+      const m = o.isInstancedMesh ? new THREE.InstancedMesh(o.geometry, this.markM, 0) : new THREE.Mesh(o.geometry, this.markM);
+      if (o.isInstancedMesh) { m.instanceMatrix = o.instanceMatrix; m.count = o.count; m.frustumCulled = false; }
+      m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; box.expandByObject(o); o.add(m); it._oc.basic.push(m);
     }
     const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = c.tag || `${c.id} · ${c.markLabel || 'לבדיקה'}`;
     const l = new CSS2DObject(d); box.getCenter(l.position); l.position.y = box.max.y + this.app.display.framing.labelLift_m; it.object.worldToLocal(l.position);

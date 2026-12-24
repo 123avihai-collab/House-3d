@@ -17,6 +17,7 @@ import { buildFloorSkeleton } from './geometry/floors.js';
 import { buildStairs } from './geometry/stairs.js';
 import { buildPerimeter } from './geometry/perimeter.js';
 import { buildMamadFrames } from './geometry/openings.js';
+import { buildWindows } from './geometry/windows.js';
 import { buildMamad } from './geometry/mamad.js';
 import { buildStarters } from './geometry/starters.js';
 import { buildWallProposals } from './geometry/proposals.js';
@@ -70,7 +71,8 @@ async function main() {
     plumbing: tm('plumbingFoundations', () => buildPlumbingFoundations(ctx)), pool: tm('pool', () => buildPool(ctx)), groundFloor: tm('groundFloor', () => buildFloorSkeleton(ctx, data.floorGround)),
     firstFloor: tm('firstFloor', () => buildFloorSkeleton(ctx, data.floorFirst)), roof: tm('roof', () => buildFloorSkeleton(ctx, data.floorRoof)), stairs: tm('stairs', () => buildStairs(ctx)),
     perimeter: tm('perimeter', () => buildPerimeter(ctx)), mamadFrames: tm('mamadFrames', () => buildMamadFrames(ctx)), mamad: tm('mamad', () => buildMamad(ctx)), starters: tm('starters', () => buildStarters(ctx)),
-    proposals: tm('proposals', () => buildWallProposals(ctx)), props: tm('props', () => buildProps(ctx)), blocks: tm('blocks', () => buildBlocks(ctx)) };   // windows / doors: on hold (Avihai 07.11 – skeleton first) – only the mamad frames, cast with the walls (ק15); data in data/architecture/openings.json, module js/geometry/openings.js
+    proposals: tm('proposals', () => buildWallProposals(ctx)), props: tm('props', () => buildProps(ctx)), blocks: tm('blocks', () => buildBlocks(ctx)) };
+  const windows = tm('windows', () => buildWindows(ctx));   // windows, stone sills, door frames, roller shutters with their mechanism (Avihai 24.12.2026); after the blocks – the shutter boxes are theirs
   buildOwnerChangeZones(ctx);
   buildAttention(ctx);   // red marks where two sheets disagree (Avihai 11.12.2026)
   buildOwnerElements(ctx);   // OC-12 / OC-13 – elements from the architectural plans, red, for Avihai's check
@@ -118,7 +120,7 @@ async function main() {
   app.sun.center.copy(plotCenter);
   app.environment = environment;
   environment.attach(app);
-  app.modules = { plumbing, electrical, finishes }; plumbing?.attach(app); finishes?.attach(app);
+  app.modules = { plumbing, electrical, finishes, windows }; plumbing?.attach(app); finishes?.attach(app);
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();
   registry.compactor = (fresh) => { compactRegistry(registry, viewer.scene, fresh); viewer.invalidate(); };   // layers built later (registry.defer) – compacted the same way

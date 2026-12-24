@@ -15,27 +15,27 @@
    "thickness_cm": 22,
    "firstCourse_m": 16.04,
    "mortar_l": 70.6,
-   "bedJoints_m2": 36.51,
-   "headJoints_m2": 20.03,
-   "adhesive_l": 169.6
+   "bedJoints_m2": 36.56,
+   "headJoints_m2": 20.14,
+   "adhesive_l": 170.1
   },
   {
    "floor": "first",
    "thickness_cm": 30,
-   "firstCourse_m": 9.44,
-   "mortar_l": 56.6,
-   "bedJoints_m2": 30.07,
-   "headJoints_m2": 20.02,
-   "adhesive_l": 150.3
+   "firstCourse_m": 9.5,
+   "mortar_l": 57.0,
+   "bedJoints_m2": 30.47,
+   "headJoints_m2": 20.52,
+   "adhesive_l": 153.0
   },
   {
    "floor": "ground",
    "thickness_cm": 10,
-   "firstCourse_m": 18.73,
-   "mortar_l": 37.5,
-   "bedJoints_m2": 28.62,
-   "headJoints_m2": 17.18,
-   "adhesive_l": 137.4
+   "firstCourse_m": 18.9,
+   "mortar_l": 37.8,
+   "bedJoints_m2": 28.77,
+   "headJoints_m2": 17.54,
+   "adhesive_l": 138.9
   },
   {
    "floor": "ground",
@@ -58,20 +58,20 @@
   {
    "floor": "ground",
    "thickness_cm": 22,
-   "firstCourse_m": 22.85,
-   "mortar_l": 100.5,
-   "bedJoints_m2": 65.48,
-   "headJoints_m2": 38.34,
-   "adhesive_l": 311.5
+   "firstCourse_m": 21.87,
+   "mortar_l": 96.2,
+   "bedJoints_m2": 62.29,
+   "headJoints_m2": 36.08,
+   "adhesive_l": 295.1
   },
   {
    "floor": "ground",
    "thickness_cm": 30,
    "firstCourse_m": 11.26,
    "mortar_l": 67.6,
-   "bedJoints_m2": 35.82,
-   "headJoints_m2": 21.29,
-   "adhesive_l": 171.4
+   "bedJoints_m2": 36.27,
+   "headJoints_m2": 21.66,
+   "adhesive_l": 173.8
   },
   {
    "floor": "unit",
@@ -84,8 +84,8 @@
   }
  ],
  "total": {
-  "firstCourse_m": 101.23,
-  "mortar_l": 384.1,
-  "adhesive_l": 1061.8
+  "firstCourse_m": 100.49,
+  "mortar_l": 380.5,
+  "adhesive_l": 1052.5
  }
 }

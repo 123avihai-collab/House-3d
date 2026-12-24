@@ -1098,6 +1098,7 @@ export class UI {
       h('div', { class: 'lines' }, t ? line('שייך ל', [name(T.floors, t.floor), name(T.systems, t.system)].filter(Boolean).join(' · ')) : '',
         step >= 0 ? line('נבנה בשלב', `${step + 1} · ${T.sequence[step].label}`) : '', line('מיקום', info.place, true)),
       (() => { const u = info.comp && this.app.proposals?.unsureOf(info.comp); return u ? h('div', { class: 'warn' }, h('b', {}, `לא מאומת · ${u.whom}: `), u.what) : ''; })(),
+      info.comp?.meta.panel ? info.comp.meta.panel() : '',   // a live drawing of the element itself (the roller shutter)
       info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)

@@ -41,12 +41,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 2.08,
+   "width_m": 2.0,
+   "familyWidth_m": 2.08,
    "sillRel": -1.3,
-   "headRel": -0.46,
+   "headRel": -0.5,
    "floorFinishRel": -2.6,
    "UK_cm": 130,
-   "OK_cm": 214,
+   "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.11,
+     0.025
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.04,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית, חתך ב-ב (מזהה 929916)",
@@ -67,34 +80,47 @@
     -0.927276,
     0.374379
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": -1.3,
    "headRel": -0.5,
    "floorFinishRel": -2.6,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.1,
+     0.0
+    ],
+    "faceV": 0.1,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.374379,
+     -0.927276
+    ]
+   },
    "status": "source",
-   "note": " רוחב לפי היקף המשפחה בתוכנית (כולל משקוף / כיס הזזה).",
+   "note": "",
    "heightSource": "תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf בלוק martef, שכבה A-GLAZ, \"חלון חד כנפי - שירותים מרתף\" (מזהה 930096); גובה: תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "host": "BW1",
-   "hostThickness_m": 0.202,
+   "hostThickness_m": 0.2,
    "cutITM": [
     [
-     179595.677,
-     576235.733
+     179595.649,
+     576235.744
     ],
     [
-     179595.065,
-     576235.98
+     179595.092,
+     576235.968
     ],
     [
-     179594.989,
-     576235.793
+     179595.017,
+     576235.782
     ],
     [
-     179595.601,
-     576235.546
+     179595.574,
+     576235.558
     ]
    ]
   },
@@ -112,12 +138,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": -1.3,
    "headRel": -0.5,
    "floorFinishRel": -2.6,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית (מזהה 930204)",
@@ -126,20 +165,20 @@
    "hostThickness_m": 0.22,
    "cutITM": [
     [
-     179591.814,
-     576247.006
+     179591.825,
+     576247.034
     ],
     [
-     179592.061,
-     576247.618
+     179592.05,
+     576247.59
     ],
     [
-     179591.857,
-     576247.7
+     179591.846,
+     576247.673
     ],
     [
-     179591.61,
-     576247.088
+     179591.621,
+     576247.116
     ]
    ]
   },
@@ -157,34 +196,47 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": -1.3,
    "headRel": -0.5,
    "floorFinishRel": -2.6,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "source",
-   "note": " רוחב לפי היקף המשפחה בתוכנית (כולל משקוף / כיס הזזה).",
+   "note": "",
    "heightSource": "תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf בלוק martef, שכבה A-GLAZ, \"חלון חד כנפי - שירותים מרתף\" (מזהה V321); גובה: תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "host": "BW3",
    "hostThickness_m": 0.22,
    "cutITM": [
     [
-     179592.178,
-     576247.906
+     179592.189,
+     576247.934
     ],
     [
-     179592.425,
-     576248.518
+     179592.414,
+     576248.49
     ],
     [
-     179592.221,
-     576248.6
+     179592.21,
+     576248.572
     ],
     [
-     179591.974,
-     576247.988
+     179591.985,
+     576248.016
     ]
    ]
   },
@@ -202,14 +254,27 @@
     -0.374379,
     -0.927276
    ],
-   "width_m": 0.43,
+   "width_m": 0.4,
+   "familyWidth_m": 0.43,
    "sillRel": -1.3,
    "headRel": -0.5,
    "floorFinishRel": -2.6,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.1,
+     0.0
+    ],
+    "faceV": 0.1,
+    "sillOut_m": 0.03,
+    "outITM": [
+     0.927276,
+     -0.374379
+    ]
+   },
    "status": "source",
-   "note": " רוחב לפי היקף המשפחה בתוכנית (כולל משקוף / כיס הזזה).",
+   "note": "",
    "heightSource": "תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf בלוק martef, שכבה A-GLAZ, \"חלון חד כנפי - חדר מרתף\" (מזהה 930859); גובה: תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "host": null
@@ -228,7 +293,8 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.96,
+   "width_m": 0.9,
+   "familyWidth_m": 1.052,
    "sillRel": -2.6,
    "headRel": -0.5,
    "floorFinishRel": -2.6,
@@ -242,20 +308,20 @@
    "hostThickness_m": 0.22,
    "cutITM": [
     [
-     179589.843,
-     576241.613
+     179589.854,
+     576241.641
     ],
     [
-     179590.202,
-     576242.503
+     179590.191,
+     576242.475
     ],
     [
-     179589.998,
-     576242.585
+     179589.987,
+     576242.558
     ],
     [
-     179589.639,
-     576241.695
+     179589.65,
+     576241.723
     ]
    ]
   },
@@ -273,12 +339,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 1.081,
+   "width_m": 1.0,
+   "familyWidth_m": 1.08,
    "sillRel": -1.3,
    "headRel": -0.5,
    "floorFinishRel": -2.6,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.15,
+     0.025
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.04,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "source",
    "note": "הפתח בין שני קירות בטון (1.00 מ' מפאה לפאה): האדן / המשקוף מעל הדלת – בטון עם הקירות; אין במקורות פרט בטון / בלוקים מעל הדלת.",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית (מזהה 1082385)",
@@ -292,7 +371,7 @@
      576243.416
     ],
     [
-     179591.758,
+     179591.759,
      576244.339
     ],
     [
@@ -303,9 +382,6 @@
      179591.108,
      576243.528
     ]
-   ],
-   "alsoCut": [
-    "BW1"
    ]
   },
   {
@@ -322,14 +398,15 @@
     -0.927276,
     0.374379
    ],
-   "width_m": 1.352,
+   "width_m": 1.2,
+   "familyWidth_m": 1.352,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
    "UK_cm": 0,
    "OK_cm": 210,
    "status": "provisional",
-   "note": "אין גובה במקורות (לא מופיע בחזיתות/חתכים) – זמני 2.10. רוחב לפי היקף המשפחה בתוכנית (כולל משקוף / כיס הזזה).",
+   "note": "אין גובה במקורות (לא מופיע בחזיתות/חתכים) – זמני 2.10.",
    "heightSource": "—",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf בלוק pituah, שכבה A-DOOR, \"דלת חד כנפית - דלת כניסה קו 0\" (מזהה 904220); גובה: —",
    "host": null
@@ -348,7 +425,8 @@
     0.927276,
     -0.374379
    ],
-   "width_m": 0.96,
+   "width_m": 0.9,
+   "familyWidth_m": 1.052,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -374,7 +452,8 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.96,
+   "width_m": 0.9,
+   "familyWidth_m": 1.052,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -400,7 +479,8 @@
     -0.927276,
     0.374379
    ],
-   "width_m": 0.96,
+   "width_m": 0.9,
+   "familyWidth_m": 1.052,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -427,6 +507,7 @@
     -0.374379
    ],
    "width_m": 0.76,
+   "familyWidth_m": 0.912,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -453,6 +534,7 @@
     -0.374379
    ],
    "width_m": 0.76,
+   "familyWidth_m": 0.912,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -479,6 +561,7 @@
     0.374379
    ],
    "width_m": 0.76,
+   "familyWidth_m": 0.912,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -506,6 +589,7 @@
     0.927276
    ],
    "width_m": 0.76,
+   "familyWidth_m": 0.912,
    "sillRel": 0.0,
    "headRel": 2.1,
    "floorFinishRel": 0.0,
@@ -601,12 +685,25 @@
     -0.374379,
     -0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": 1.5,
    "headRel": 2.3,
    "floorFinishRel": 0.0,
    "UK_cm": 150,
    "OK_cm": 230,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית (מזהה 906784)",
@@ -627,12 +724,25 @@
     -0.374379,
     -0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": 1.5,
    "headRel": 2.3,
    "floorFinishRel": 0.0,
    "UK_cm": 150,
    "OK_cm": 230,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "approx",
    "note": "מזהה Revit שונה בתוכנית – גובה לפי מופע אחר של אותה משפחה באותה קומה.",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: אותה משפחה באותה קומה (\"חלון חד כנפי - שירותים מרתף\")",
@@ -653,12 +763,25 @@
     0.927276,
     -0.374379
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": 1.5,
    "headRel": 2.3,
    "floorFinishRel": 0.0,
    "UK_cm": 150,
    "OK_cm": 230,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.374379,
+     -0.927276
+    ]
+   },
    "status": "approx",
    "note": "מזהה Revit שונה בתוכנית – גובה לפי מופע אחר של אותה משפחה באותה קומה.",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: אותה משפחה באותה קומה (\"חלון חד כנפי - שירותים מרתף\")",
@@ -679,12 +802,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": 1.5,
    "headRel": 2.3,
    "floorFinishRel": 0.0,
    "UK_cm": 150,
    "OK_cm": 230,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מערבית (מזהה 907261)",
@@ -705,12 +841,25 @@
     0.927276,
     -0.374379
    ],
-   "width_m": 1.31,
+   "width_m": 1.25,
+   "familyWidth_m": 1.31,
    "sillRel": 0.8,
    "headRel": 3.25,
    "floorFinishRel": 0.0,
    "UK_cm": 80,
    "OK_cm": 325,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.374379,
+     -0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית דרומית (מזהה 1069676)",
@@ -731,12 +880,25 @@
     -0.927276,
     0.374379
    ],
-   "width_m": 1.31,
+   "width_m": 1.25,
+   "familyWidth_m": 1.31,
    "sillRel": 1.1,
    "headRel": 3.65,
    "floorFinishRel": 0.0,
    "UK_cm": 110,
    "OK_cm": 365,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.374379,
+     -0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית דרומית, חתך ב-ב (מזהה 1071027)",
@@ -763,6 +925,18 @@
    "floorFinishRel": 0.0,
    "UK_cm": 0,
    "OK_cm": 335,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.0,
+    "outITM": [
+     0.374379,
+     0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית צפונית, חתך א-א (מזהה 909893)",
@@ -783,12 +957,25 @@
     0.927276,
     -0.374379
    ],
-   "width_m": 1.68,
+   "width_m": 1.6,
+   "familyWidth_m": 1.66,
    "sillRel": 0.4,
-   "headRel": 2.79,
+   "headRel": 2.75,
    "floorFinishRel": 0.0,
    "UK_cm": 40,
-   "OK_cm": 279,
+   "OK_cm": 275,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.03,
+    "outITM": [
+     0.374379,
+     0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית צפונית, חתך א-א (מזהה 910150)",
@@ -815,6 +1002,18 @@
    "floorFinishRel": 0.0,
    "UK_cm": 0,
    "OK_cm": 280,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.0,
+    "outITM": [
+     0.374379,
+     0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית צפונית (מזהה 910490)",
@@ -835,12 +1034,25 @@
     -0.374379,
     -0.927276
    ],
-   "width_m": 1.06,
+   "width_m": 1.0,
+   "familyWidth_m": 1.06,
    "sillRel": -0.0,
    "headRel": 2.85,
    "floorFinishRel": 0.0,
    "UK_cm": 0,
    "OK_cm": 285,
+   "family": {
+    "frameV": [
+     -0.175,
+     -0.075
+    ],
+    "faceV": 0.175,
+    "sillOut_m": 0.03,
+    "outITM": [
+     0.927276,
+     -0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מזרחית, חתך ב-ב (מזהה 1111972)",
@@ -861,12 +1073,25 @@
     -0.374379,
     -0.927276
    ],
-   "width_m": 1.31,
+   "width_m": 1.25,
+   "familyWidth_m": 1.31,
    "sillRel": 1.1,
    "headRel": 3.65,
    "floorFinishRel": 0.0,
    "UK_cm": 110,
    "OK_cm": 365,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.03,
+    "outITM": [
+     0.927276,
+     -0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מזרחית (מזהה 961565)",
@@ -983,12 +1208,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": 5.15,
    "headRel": 5.95,
    "floorFinishRel": 3.85,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "approx",
    "note": "מזהה Revit שונה בתוכנית – גובה לפי מופע אחר של אותה משפחה באותה קומה.",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: אותה משפחה באותה קומה (\"חלון חד כנפי - שירותים מרתף\")",
@@ -1009,12 +1247,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 0.66,
+   "width_m": 0.6,
+   "familyWidth_m": 0.66,
    "sillRel": 5.15,
    "headRel": 5.95,
    "floorFinishRel": 3.85,
    "UK_cm": 130,
    "OK_cm": 210,
+   "family": {
+    "frameV": [
+     -0.11,
+     -0.01
+    ],
+    "faceV": 0.11,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.927276,
+     0.374379
+    ]
+   },
    "status": "approx",
    "note": "מזהה Revit שונה בתוכנית – גובה לפי מופע אחר של אותה משפחה באותה קומה. הפתח בקיר שאינו בטון (מחיצה / בלוקים) – בלי אדן / משקוף בטון בשלד; נבנה עם קירות הבלוקים.",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: אותה משפחה באותה קומה (\"חלון חד כנפי - שירותים מרתף\")",
@@ -1041,6 +1292,18 @@
    "floorFinishRel": 3.85,
    "UK_cm": 0,
    "OK_cm": 260,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.0,
+    "outITM": [
+     0.374379,
+     0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית צפונית, חתך א-א (מזהה 919626)",
@@ -1067,6 +1330,18 @@
    "floorFinishRel": 3.85,
    "UK_cm": 0,
    "OK_cm": 260,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.0,
+    "outITM": [
+     -0.374379,
+     -0.927276
+    ]
+   },
    "status": "source",
    "note": " אדן לפי תגית התוכנית \"U.K.=0\" (בחזית החלק התחתון מוסתר במעקה).",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית דרומית (מזהה 1070952)",
@@ -1088,6 +1363,7 @@
     -0.374379
    ],
    "width_m": 0.86,
+   "familyWidth_m": 1.012,
    "sillRel": 3.85,
    "headRel": 5.95,
    "floorFinishRel": 3.85,
@@ -1114,6 +1390,7 @@
     -0.374379
    ],
    "width_m": 0.86,
+   "familyWidth_m": 1.012,
    "sillRel": 3.85,
    "headRel": 5.95,
    "floorFinishRel": 3.85,
@@ -1140,6 +1417,7 @@
     -0.927276
    ],
    "width_m": 0.86,
+   "familyWidth_m": 1.012,
    "sillRel": 3.85,
    "headRel": 5.95,
    "floorFinishRel": 3.85,
@@ -1166,6 +1444,7 @@
     0.927276
    ],
    "width_m": 0.86,
+   "familyWidth_m": 1.012,
    "sillRel": 3.85,
    "headRel": 5.95,
    "floorFinishRel": 3.85,
@@ -1191,12 +1470,25 @@
     0.374379,
     0.927276
    ],
-   "width_m": 1.31,
+   "width_m": 1.25,
+   "familyWidth_m": 1.31,
    "sillRel": 4.05,
    "headRel": 6.6,
    "floorFinishRel": 3.85,
    "UK_cm": 20,
    "OK_cm": 275,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.03,
+    "outITM": [
+     0.927276,
+     -0.374379
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית מזרחית (מזהה 961650)",
@@ -1223,6 +1515,18 @@
    "floorFinishRel": 3.85,
    "UK_cm": 0,
    "OK_cm": 245,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.0,
+    "outITM": [
+     0.374379,
+     0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית צפונית, חתך א-א (מזהה 943972)",
@@ -1243,12 +1547,25 @@
     -0.927276,
     0.374379
    ],
-   "width_m": 1.31,
+   "width_m": 1.25,
+   "familyWidth_m": 1.31,
    "sillRel": 4.05,
    "headRel": 6.6,
    "floorFinishRel": 3.85,
    "UK_cm": 20,
    "OK_cm": 275,
+   "family": {
+    "frameV": [
+     -0.15,
+     -0.05
+    ],
+    "faceV": 0.15,
+    "sillOut_m": 0.03,
+    "outITM": [
+     -0.374379,
+     -0.927276
+    ]
+   },
    "status": "source",
    "note": "",
    "heightSource": "sources/permit/permit-sheet1-gramushka.dwg: חזית דרומית (מזהה 1071027)",

@@ -330,6 +330,31 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       return 'ok';
     })();
     if (info.mamad !== 'ok') errors.push('mamad open / close: ' + info.mamad);
+    // red marks: no loose unit cube – the mark of an instanced element carries its instances
+    const loose = await page.evaluate(() => window.__app.registry.items.filter(i => (i._oc?.basic || []).some(m => m.parent?.isInstancedMesh && !m.isInstancedMesh)).map(i => i.meta.id));
+    if (loose.length) errors.push('red mark drawn as a loose cube: ' + loose.join(', '));
+    // roller shutters: every one opens into its box – no slat leaves the box, the bar stops at its underside – and closes back to the sill
+    info.shutters = await page.evaluate(() => {
+      const a = window.__app, W = a.modules.windows, want = a.data.windows.items.filter(i => i.shutter).length;
+      if (!want || W.shutters.length !== want) return `${W.shutters.length} / ${want}`;
+      for (const s of W.shutters) {
+        const B = s.it.box, id = s.it.id;
+        for (let t = 0; t <= 1.0001; t += 0.05) {
+          s.set(Math.min(1, t)); const c = s.c;
+          for (let l = 0; l <= c.T; l += 0.01) { const [v, z] = c.at(l), h = c.th / 2; if (z > B.z[0] + 0.01 && (v - h < B.v[0] || v + h > B.v[1] || z + h > B.z[1])) return `${id}: slat outside the box at ${t.toFixed(2)}`; }
+        }
+        if (Math.abs(s.c.at(0)[1] - B.z[0]) > 0.002) return `${id}: not fully open`;
+        if (s.c.r * 2 > s.it.shutter.roll_d_m + 0.002) return `${id}: roll ${(s.c.r * 2).toFixed(3)} > ${s.it.shutter.roll_d_m}`;
+        s.set(0); if (Math.abs(s.c.at(0)[1] - s.it.zRel[0]) > 0.002) return `${id}: not closed`;
+      }
+      const it = a.registry.items.find(i => i.meta.id === 'SB-G16'); it.meta.onClick(); a.tools.inspect.showFor(a.registry.items.find(i => i.meta.id === 'SH-G16'));
+      return document.querySelector('#info .shcard canvas') ? 'ok' : 'no section card';
+    });
+    if (info.shutters === 'ok') {
+      await page.waitForFunction(() => { const s = window.__app.modules.windows.shutters.find(x => x.it.id === 'G16'); return s.target === 1 && s.t > 0.05; }, null, { timeout: 90000 }).catch(() => { info.shutters = 'a click on the box did not start it'; });   // moving is enough – the software renderer is slow, the end positions were checked above
+      await page.evaluate(() => { window.__app.modules.windows.shutters.forEach(s => s.set(0)); document.getElementById('info').classList.add('hidden'); });
+    }
+    if (info.shutters !== 'ok') errors.push('roller shutters: ' + info.shutters);
     // house map: a plan per floor, a click on the ground slab starts walk mode there; a click while walking opens the inspect card
     info.mapWalk = await (async () => {
       const r = await page.evaluate(() => {

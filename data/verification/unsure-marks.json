@@ -234,6 +234,122 @@
      "id": "BK-G35"
     }
    ]
+  },
+  {
+   "id": "U-win-rails",
+   "title": "מסילות התריסים",
+   "whom": "ספק התריסים",
+   "what": "פרופיל המסילה (5.3×2.7 ס\"מ) להמחשה, אין אותו במקור. גם סוג השלב נבחר לפי המחשבון שבהדמיה של אביחי ומחכה לאישור הספק.",
+   "issue": "#290",
+   "marks": [
+    {
+     "layer": "shutters",
+     "id": "SR-G14"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-G16"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-G17"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-G18"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-G19"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-G20"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-G20~OC-4"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-F03"
+    },
+    {
+     "layer": "shutters",
+     "id": "SR-F04"
+    }
+   ]
+  },
+  {
+   "id": "U-win-boxes",
+   "title": "ארגז בלי תריס",
+   "whom": "אביחי",
+   "what": "בתוכנית ההיתר יש ארגז תריס, ובקובץ חישוב החלונות אין תריס לפתח הזה. הארגז מוצג ריק.",
+   "issue": "#291",
+   "marks": [
+    {
+     "layer": "shutterBoxes",
+     "id": "SB-G15"
+    },
+    {
+     "layer": "shutterBoxes",
+     "id": "SB-F09"
+    },
+    {
+     "layer": "shutterBoxes",
+     "id": "SB-F10"
+    },
+    {
+     "layer": "shutterBoxes",
+     "id": "SB-F11"
+    }
+   ]
+  },
+  {
+   "id": "U-win-g18",
+   "title": "ויטרינה G18: גובה",
+   "whom": "אדריכל",
+   "what": "המשפחה בהיתר מצוירת עד 2.80, ושרשרת המידות בתוכנית כותבת 250+35 = 2.85. המודל לפי 2.80, לכן נשארים 2.45 מתחת לארגז במקום 2.50.",
+   "issue": "#292",
+   "marks": [
+    {
+     "layer": "windowFrames",
+     "id": "WF-G18"
+    }
+   ]
+  },
+  {
+   "id": "U-win-closure",
+   "title": "סגירה מעל הארגז",
+   "whom": "אדריכל",
+   "what": "בין הפתח לבטון שמעליו נשארו 5 עד 20 ס\"מ. בלוק משקוף לא נכנס שם ולא נדרש. חומר הסגירה לא מופיע בתוכניות.",
+   "issue": "#264",
+   "marks": [
+    {
+     "layer": "lintels",
+     "id": "LT-G14"
+    },
+    {
+     "layer": "lintels",
+     "id": "LT-G16"
+    },
+    {
+     "layer": "lintels",
+     "id": "LT-F03"
+    },
+    {
+     "layer": "lintels",
+     "id": "LT-F04"
+    },
+    {
+     "layer": "lintels",
+     "id": "LT-F09"
+    },
+    {
+     "layer": "lintels",
+     "id": "LT-F11"
+    }
+   ]
   }
  ]
 }

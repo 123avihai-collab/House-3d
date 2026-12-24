@@ -29,10 +29,10 @@
     {
      "id": "U01",
      "kind": "sliding",
-     "s0": 0.0,
+     "s0": 0.001,
      "s1": 2.0,
      "z0": -1.3,
-     "z1": -0.46,
+     "z1": -0.5,
      "clip": [
       "L",
       "R"
@@ -43,7 +43,7 @@
    "courses": 7,
    "blocksFull": 10,
    "blocksCut": 10,
-   "area_m2": 1.82,
+   "area_m2": 1.901,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit martef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [],
@@ -59,7 +59,7 @@
     "mortar_l": 8.8,
     "bedJoints_m2": 1.76,
     "headJoints_m2": 0.968,
-    "adhesive_l": 8.184
+    "adhesive_l": 8.183
    },
    "note": "עומד על קורה הפוכה B-36 (ראש ‎-2.40, K-11 / K-12)"
   },
@@ -196,8 +196,8 @@
     {
      "id": "G12",
      "kind": "window",
-     "s0": 0.011,
-     "s1": 0.671,
+     "s0": 0.041,
+     "s1": 0.641,
      "z0": 1.5,
      "z1": 2.3,
      "clip": [],
@@ -207,7 +207,7 @@
    "courses": 14,
    "blocksFull": 4,
    "blocksCut": 22,
-   "area_m2": 1.628,
+   "area_m2": 1.676,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -218,8 +218,8 @@
      "s1": 0.731,
      "z0": 2.3,
      "z1": 2.6,
-     "bearL_m": 0.011,
-     "bearR_m": 0.06,
+     "bearL_m": 0.041,
+     "bearR_m": 0.09,
      "length_m": 0.731,
      "status": "provisional",
      "onConcrete": [
@@ -242,9 +242,9 @@
    "bonding": {
     "firstCourse_m": 0.731,
     "mortar_l": 3.216,
-    "bedJoints_m2": 1.494,
+    "bedJoints_m2": 1.534,
     "headJoints_m2": 1.364,
-    "adhesive_l": 8.575
+    "adhesive_l": 8.694
    }
   },
   {
@@ -309,8 +309,8 @@
     {
      "id": "G14",
      "kind": "window",
-     "s0": 0.62,
-     "s1": 1.93,
+     "s0": 0.65,
+     "s1": 1.9,
      "z0": 0.8,
      "z1": 3.25,
      "clip": [],
@@ -319,27 +319,28 @@
    ],
    "courses": 14,
    "blocksFull": 57,
-   "blocksCut": 57,
-   "area_m2": 12.978,
+   "blocksCut": 58,
+   "area_m2": 13.217,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G14",
      "opening": "G14",
-     "s0": 0.42,
-     "s1": 2.13,
+     "s0": 0.65,
+     "s1": 1.9,
      "z0": 3.25,
      "z1": 3.45,
-     "bearL_m": 0.2,
-     "bearR_m": 0.2,
-     "length_m": 1.71,
+     "bearL_m": 0.0,
+     "bearR_m": 0.0,
+     "length_m": 1.25,
      "status": "provisional",
      "onConcrete": [],
      "continues": [],
      "pier": [],
      "intoCrossWall": [],
-     "shortBearing": []
+     "shortBearing": [],
+     "closure": true
     }
    ],
    "drawnThickness_m": 0.22,
@@ -381,9 +382,9 @@
    "bonding": {
     "firstCourse_m": 5.086,
     "mortar_l": 22.378,
-    "bedJoints_m2": 11.288,
-    "headJoints_m2": 5.962,
-    "adhesive_l": 51.749
+    "bedJoints_m2": 11.521,
+    "headJoints_m2": 5.94,
+    "adhesive_l": 52.383
    }
   },
   {
@@ -407,7 +408,7 @@
     {
      "id": "G11",
      "kind": "window",
-     "s0": 0.518,
+     "s0": 0.548,
      "s1": 1.148,
      "z0": 1.5,
      "z1": 2.3,
@@ -429,8 +430,8 @@
     {
      "id": "G10",
      "kind": "window",
-     "s0": 2.336,
-     "s1": 2.996,
+     "s0": 2.366,
+     "s1": 2.966,
      "z0": 1.5,
      "z1": 2.3,
      "clip": [],
@@ -440,20 +441,20 @@
    "courses": 15,
    "blocksFull": 58,
    "blocksCut": 66,
-   "area_m2": 13.059,
+   "area_m2": 13.14,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G11",
      "opening": "G11",
-     "s0": 0.318,
+     "s0": 0.348,
      "s1": 1.148,
      "z0": 2.3,
      "z1": 2.6,
      "bearL_m": 0.2,
      "bearR_m": 0.0,
-     "length_m": 0.83,
+     "length_m": 0.8,
      "status": "provisional",
      "onConcrete": [],
      "continues": [
@@ -505,8 +506,8 @@
      "s1": 3.111,
      "z0": 2.3,
      "z1": 2.6,
-     "bearL_m": 0.053,
-     "bearR_m": 0.115,
+     "bearL_m": 0.083,
+     "bearR_m": 0.145,
      "length_m": 0.828,
      "status": "provisional",
      "onConcrete": [],
@@ -581,9 +582,9 @@
    "bonding": {
     "firstCourse_m": 3.871,
     "mortar_l": 17.032,
-    "bedJoints_m2": 11.397,
+    "bedJoints_m2": 11.463,
     "headJoints_m2": 6.842,
-    "adhesive_l": 54.716
+    "adhesive_l": 54.914
    }
   },
   {
@@ -647,8 +648,8 @@
     {
      "id": "G04",
      "kind": "door",
-     "s0": 1.319,
-     "s1": 2.279,
+     "s0": 1.35,
+     "s1": 2.25,
      "z0": -0.15,
      "z1": 2.1,
      "clip": [],
@@ -657,21 +658,21 @@
    ],
    "courses": 15,
    "blocksFull": 29,
-   "blocksCut": 36,
-   "area_m2": 6.572,
+   "blocksCut": 41,
+   "area_m2": 6.715,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G04",
      "opening": "G04",
-     "s0": 1.119,
+     "s0": 1.15,
      "s1": 2.291,
      "z0": 2.1,
      "z1": 2.35,
      "bearL_m": 0.2,
-     "bearR_m": 0.012,
-     "length_m": 1.172,
+     "bearR_m": 0.041,
+     "length_m": 1.141,
      "status": "provisional",
      "onConcrete": [],
      "continues": [
@@ -729,11 +730,11 @@
     "BK-G13"
    ],
    "bonding": {
-    "firstCourse_m": 1.555,
-    "mortar_l": 3.11,
-    "bedJoints_m2": 2.621,
-    "headJoints_m2": 1.55,
-    "adhesive_l": 12.513
+    "firstCourse_m": 1.617,
+    "mortar_l": 3.234,
+    "bedJoints_m2": 2.673,
+    "headJoints_m2": 1.675,
+    "adhesive_l": 13.044
    }
   },
   {
@@ -818,8 +819,8 @@
     {
      "id": "G03",
      "kind": "door",
-     "s0": 0.954,
-     "s1": 1.904,
+     "s0": 0.974,
+     "s1": 1.874,
      "z0": -0.15,
      "z1": 2.1,
      "clip": [
@@ -830,8 +831,8 @@
    ],
    "courses": 15,
    "blocksFull": 31,
-   "blocksCut": 41,
-   "area_m2": 7.418,
+   "blocksCut": 46,
+   "area_m2": 7.538,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -856,12 +857,12 @@
      "id": "LT-G03",
      "opening": "G03",
      "s0": 0.954,
-     "s1": 2.104,
+     "s1": 2.074,
      "z0": 2.1,
      "z1": 2.35,
-     "bearL_m": 0.0,
+     "bearL_m": 0.02,
      "bearR_m": 0.2,
-     "length_m": 1.15,
+     "length_m": 1.12,
      "status": "provisional",
      "onConcrete": [],
      "continues": [
@@ -902,11 +903,11 @@
     "BK-G15"
    ],
    "bonding": {
-    "firstCourse_m": 1.794,
-    "mortar_l": 3.588,
-    "bedJoints_m2": 2.951,
-    "headJoints_m2": 1.725,
-    "adhesive_l": 14.027
+    "firstCourse_m": 1.848,
+    "mortar_l": 3.696,
+    "bedJoints_m2": 2.995,
+    "headJoints_m2": 1.85,
+    "adhesive_l": 14.536
    }
   },
   {
@@ -1216,8 +1217,8 @@
     {
      "id": "G20",
      "kind": "window",
-     "s0": 0.039,
-     "s1": 1.349,
+     "s0": 0.069,
+     "s1": 1.319,
      "z0": 1.1,
      "z1": 3.65,
      "clip": [],
@@ -1225,9 +1226,9 @@
     }
    ],
    "courses": 15,
-   "blocksFull": 69,
-   "blocksCut": 36,
-   "area_m2": 12.284,
+   "blocksFull": 73,
+   "blocksCut": 37,
+   "area_m2": 12.437,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [],
@@ -1246,9 +1247,9 @@
    "bonding": {
     "firstCourse_m": 4.332,
     "mortar_l": 25.992,
-    "bedJoints_m2": 14.281,
-    "headJoints_m2": 7.605,
-    "adhesive_l": 65.659
+    "bedJoints_m2": 14.461,
+    "headJoints_m2": 7.935,
+    "adhesive_l": 67.189
    }
   },
   {
@@ -1392,8 +1393,8 @@
     {
      "id": "G01",
      "kind": "door",
-     "s0": 0.415,
-     "s1": 1.767,
+     "s0": 0.492,
+     "s1": 1.692,
      "z0": -0.15,
      "z1": 2.1,
      "clip": [],
@@ -1402,21 +1403,21 @@
    ],
    "courses": 16,
    "blocksFull": 12,
-   "blocksCut": 40,
-   "area_m2": 4.635,
+   "blocksCut": 46,
+   "area_m2": 5.015,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G01",
      "opening": "G01",
-     "s0": 0.215,
-     "s1": 1.967,
+     "s0": 0.292,
+     "s1": 1.892,
      "z0": 2.1,
      "z1": 2.35,
      "bearL_m": 0.2,
      "bearR_m": 0.2,
-     "length_m": 1.752,
+     "length_m": 1.6,
      "status": "provisional",
      "onConcrete": [],
      "continues": [],
@@ -1461,11 +1462,11 @@
     "BK-G30"
    ],
    "bonding": {
-    "firstCourse_m": 0.889,
-    "mortar_l": 3.912,
-    "bedJoints_m2": 4.684,
-    "headJoints_m2": 3.399,
-    "adhesive_l": 24.248
+    "firstCourse_m": 1.041,
+    "mortar_l": 4.58,
+    "bedJoints_m2": 4.48,
+    "headJoints_m2": 3.08,
+    "adhesive_l": 22.681
    },
    "note": "BK-G30 (19 ס\"מ בקצה, ליד GW19): עולה עד תחתית FW2 (+3.70) – לא דרך התקרה FS2 ובתוך FW2 עד +6.65 (הערות אביחי ק31, ק45)."
   },
@@ -1500,30 +1501,28 @@
    ],
    "courses": 15,
    "blocksFull": 0,
-   "blocksCut": 28,
-   "area_m2": 0.487,
+   "blocksCut": 30,
+   "area_m2": 0.5,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G16",
      "opening": "G16",
-     "s0": 0.0,
-     "s1": 5.139,
+     "s0": 0.07,
+     "s1": 5.07,
      "z0": 3.35,
      "z1": 3.45,
-     "bearL_m": 0.07,
-     "bearR_m": 0.069,
-     "length_m": 5.139,
+     "bearL_m": 0.0,
+     "bearR_m": 0.0,
+     "length_m": 5.0,
      "status": "provisional",
-     "onConcrete": [
-      "L",
-      "R"
-     ],
+     "onConcrete": [],
      "continues": [],
      "pier": [],
      "intoCrossWall": [],
-     "shortBearing": []
+     "shortBearing": [],
+     "closure": true
     }
    ],
    "drawnThickness_m": 0.3,
@@ -1536,9 +1535,9 @@
    "bonding": {
     "firstCourse_m": 0.137,
     "mortar_l": 0.822,
-    "bedJoints_m2": 0.538,
-    "headJoints_m2": 2.1,
-    "adhesive_l": 7.915
+    "bedJoints_m2": 0.58,
+    "headJoints_m2": 2.16,
+    "adhesive_l": 8.219
    }
   },
   {
@@ -1562,8 +1561,8 @@
     {
      "id": "G19",
      "kind": "window",
-     "s0": 1.827,
-     "s1": 2.858,
+     "s0": 1.857,
+     "s1": 2.857,
      "z0": -0.15,
      "z1": 2.85,
      "clip": [
@@ -1575,20 +1574,20 @@
    "courses": 15,
    "blocksFull": 36,
    "blocksCut": 26,
-   "area_m2": 6.884,
+   "area_m2": 6.985,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G19",
      "opening": "G19",
-     "s0": 1.627,
+     "s0": 1.657,
      "s1": 2.858,
      "z0": 2.85,
      "z1": 3.1,
      "bearL_m": 0.2,
-     "bearR_m": 0.0,
-     "length_m": 1.231,
+     "bearR_m": 0.001,
+     "length_m": 1.201,
      "status": "provisional",
      "onConcrete": [
       "R"
@@ -1629,11 +1628,11 @@
     "BK-G33"
    ],
    "bonding": {
-    "firstCourse_m": 1.826,
-    "mortar_l": 8.034,
-    "bedJoints_m2": 6.035,
+    "firstCourse_m": 1.856,
+    "mortar_l": 8.166,
+    "bedJoints_m2": 6.114,
     "headJoints_m2": 3.245,
-    "adhesive_l": 27.839
+    "adhesive_l": 28.077
    }
   },
   {
@@ -1739,10 +1738,10 @@
     {
      "id": "G17",
      "kind": "window",
-     "s0": 0.03,
-     "s1": 1.71,
+     "s0": 0.07,
+     "s1": 1.67,
      "z0": 0.4,
-     "z1": 2.79,
+     "z1": 2.75,
      "clip": [],
      "shutter": true
     }
@@ -1750,7 +1749,7 @@
    "courses": 15,
    "blocksFull": 14,
    "blocksCut": 36,
-   "area_m2": 3.961,
+   "area_m2": 4.153,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -1758,12 +1757,12 @@
      "id": "LT-G17",
      "opening": "G17",
      "s0": 0.0,
-     "s1": 1.91,
-     "z0": 2.79,
+     "s1": 1.87,
+     "z0": 2.75,
      "z1": 3.1,
-     "bearL_m": 0.03,
+     "bearL_m": 0.07,
      "bearR_m": 0.2,
-     "length_m": 1.91,
+     "length_m": 1.87,
      "status": "provisional",
      "onConcrete": [
       "L"
@@ -1784,9 +1783,9 @@
    "bonding": {
     "firstCourse_m": 2.378,
     "mortar_l": 14.268,
-    "bedJoints_m2": 4.883,
-    "headJoints_m2": 3.579,
-    "adhesive_l": 25.385
+    "bedJoints_m2": 5.111,
+    "headJoints_m2": 3.555,
+    "adhesive_l": 25.997
    }
   },
   {
@@ -1944,8 +1943,8 @@
     {
      "id": "G02",
      "kind": "door",
-     "s0": 0.142,
-     "s1": 1.102,
+     "s0": 0.172,
+     "s1": 1.072,
      "z0": -0.15,
      "z1": 2.1,
      "clip": [],
@@ -1954,8 +1953,8 @@
    ],
    "courses": 15,
    "blocksFull": 4,
-   "blocksCut": 29,
-   "area_m2": 1.997,
+   "blocksCut": 33,
+   "area_m2": 2.132,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -1966,8 +1965,8 @@
      "s1": 1.241,
      "z0": 2.1,
      "z1": 2.35,
-     "bearL_m": 0.142,
-     "bearR_m": 0.139,
+     "bearL_m": 0.172,
+     "bearR_m": 0.169,
      "length_m": 1.241,
      "status": "provisional",
      "onConcrete": [
@@ -1988,11 +1987,11 @@
    },
    "courseDatum": -0.15,
    "bonding": {
-    "firstCourse_m": 0.281,
-    "mortar_l": 0.562,
-    "bedJoints_m2": 0.844,
-    "headJoints_m2": 0.78,
-    "adhesive_l": 4.871
+    "firstCourse_m": 0.341,
+    "mortar_l": 0.682,
+    "bedJoints_m2": 0.893,
+    "headJoints_m2": 0.88,
+    "adhesive_l": 5.32
    }
   },
   {
@@ -2056,8 +2055,8 @@
     {
      "id": "G13",
      "kind": "window",
-     "s0": 1.156,
-     "s1": 1.816,
+     "s0": 1.186,
+     "s1": 1.786,
      "z0": 1.5,
      "z1": 2.3,
      "clip": [],
@@ -2065,22 +2064,22 @@
     }
    ],
    "courses": 15,
-   "blocksFull": 36,
-   "blocksCut": 40,
-   "area_m2": 8.049,
+   "blocksFull": 37,
+   "blocksCut": 41,
+   "area_m2": 8.106,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-G13",
      "opening": "G13",
-     "s0": 0.956,
+     "s0": 0.986,
      "s1": 1.995,
      "z0": 2.3,
      "z1": 2.6,
      "bearL_m": 0.2,
-     "bearR_m": 0.179,
-     "length_m": 1.039,
+     "bearR_m": 0.209,
+     "length_m": 1.009,
      "status": "provisional",
      "onConcrete": [],
      "continues": [
@@ -2175,9 +2174,9 @@
    "bonding": {
     "firstCourse_m": 2.733,
     "mortar_l": 12.025,
-    "bedJoints_m2": 7.156,
-    "headJoints_m2": 4.191,
-    "adhesive_l": 34.041
+    "bedJoints_m2": 7.202,
+    "headJoints_m2": 4.29,
+    "adhesive_l": 34.476
    }
   },
   {
@@ -2535,8 +2534,8 @@
     {
      "id": "F01",
      "kind": "window",
-     "s0": 1.338,
-     "s1": 1.969,
+     "s0": 1.368,
+     "s1": 1.968,
      "z0": 5.15,
      "z1": 5.95,
      "clip": [
@@ -2548,20 +2547,20 @@
    "courses": 12,
    "blocksFull": 23,
    "blocksCut": 21,
-   "area_m2": 5.096,
+   "area_m2": 5.128,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-F01",
      "opening": "F01",
-     "s0": 1.138,
+     "s0": 1.168,
      "s1": 1.969,
      "z0": 5.95,
      "z1": 6.2,
      "bearL_m": 0.2,
-     "bearR_m": 0.0,
-     "length_m": 0.831,
+     "bearR_m": 0.001,
+     "length_m": 0.801,
      "status": "provisional",
      "onConcrete": [
       "R"
@@ -2582,9 +2581,9 @@
    "bonding": {
     "firstCourse_m": 1.969,
     "mortar_l": 8.664,
-    "bedJoints_m2": 4.166,
+    "bedJoints_m2": 4.192,
     "headJoints_m2": 2.409,
-    "adhesive_l": 19.724
+    "adhesive_l": 19.803
    }
   },
   {
@@ -2741,8 +2740,8 @@
    ],
    "courses": 12,
    "blocksFull": 44,
-   "blocksCut": 45,
-   "area_m2": 10.611,
+   "blocksCut": 46,
+   "area_m2": 10.691,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "joinedGap_m": 0.05,
@@ -2750,19 +2749,20 @@
     {
      "id": "LT-F03",
      "opening": "F03",
-     "s0": 2.694,
-     "s1": 4.794,
+     "s0": 2.894,
+     "s1": 4.594,
      "z0": 6.45,
      "z1": 6.65,
-     "bearL_m": 0.2,
-     "bearR_m": 0.2,
-     "length_m": 2.1,
+     "bearL_m": 0.0,
+     "bearR_m": 0.0,
+     "length_m": 1.7,
      "status": "provisional",
      "onConcrete": [],
      "continues": [],
      "pier": [],
      "intoCrossWall": [],
-     "shortBearing": []
+     "shortBearing": [],
+     "closure": true
     }
    ],
    "drawnThickness_m": 0.301,
@@ -2804,9 +2804,9 @@
    "bonding": {
     "firstCourse_m": 3.624,
     "mortar_l": 21.744,
-    "bedJoints_m2": 11.83,
-    "headJoints_m2": 6.585,
-    "adhesive_l": 55.246
+    "bedJoints_m2": 11.95,
+    "headJoints_m2": 6.645,
+    "adhesive_l": 55.786
    }
   },
   {
@@ -3166,7 +3166,7 @@
     {
      "id": "F02",
      "kind": "window",
-     "s0": 2.386,
+     "s0": 2.416,
      "s1": 2.798,
      "z0": 5.15,
      "z1": 5.95,
@@ -3177,9 +3177,9 @@
     }
    ],
    "courses": 12,
-   "blocksFull": 42,
-   "blocksCut": 28,
-   "area_m2": 8.35,
+   "blocksFull": 44,
+   "blocksCut": 26,
+   "area_m2": 8.373,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -3190,7 +3190,7 @@
      "s1": 2.798,
      "z0": 5.95,
      "z1": 6.2,
-     "bearL_m": 0.138,
+     "bearL_m": 0.168,
      "bearR_m": 0.0,
      "length_m": 0.55,
      "status": "provisional",
@@ -3269,9 +3269,9 @@
    "bonding": {
     "firstCourse_m": 3.048,
     "mortar_l": 13.411,
-    "bedJoints_m2": 6.873,
-    "headJoints_m2": 3.883,
-    "adhesive_l": 32.269
+    "bedJoints_m2": 6.893,
+    "headJoints_m2": 3.993,
+    "adhesive_l": 32.658
    }
   },
   {
@@ -3497,21 +3497,21 @@
    ],
    "courses": 12,
    "blocksFull": 0,
-   "blocksCut": 29,
-   "area_m2": 1.901,
+   "blocksCut": 30,
+   "area_m2": 1.965,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-F04",
      "opening": "F04",
-     "s0": 0.346,
-     "s1": 2.366,
+     "s0": 0.546,
+     "s1": 2.246,
      "z0": 6.45,
      "z1": 6.65,
-     "bearL_m": 0.2,
-     "bearR_m": 0.12,
-     "length_m": 2.02,
+     "bearL_m": 0.0,
+     "bearR_m": 0.0,
+     "length_m": 1.7,
      "status": "provisional",
      "onConcrete": [],
      "continues": [],
@@ -3519,7 +3519,8 @@
      "intoCrossWall": [
       "R"
      ],
-     "shortBearing": []
+     "shortBearing": [],
+     "closure": true
     }
    ],
    "drawnThickness_m": 0.3,
@@ -3532,9 +3533,9 @@
    "bonding": {
     "firstCourse_m": 0.666,
     "mortar_l": 3.996,
-    "bedJoints_m2": 2.093,
-    "headJoints_m2": 2.16,
-    "adhesive_l": 12.758
+    "bedJoints_m2": 2.187,
+    "headJoints_m2": 2.22,
+    "adhesive_l": 13.221
    }
   },
   {
@@ -3638,8 +3639,8 @@
     {
      "id": "F09",
      "kind": "window",
-     "s0": 0.041,
-     "s1": 1.351,
+     "s0": 0.071,
+     "s1": 1.321,
      "z0": 4.05,
      "z1": 6.6,
      "clip": [],
@@ -3647,30 +3648,29 @@
     }
    ],
    "courses": 11,
-   "blocksFull": 36,
-   "blocksCut": 35,
-   "area_m2": 7.866,
+   "blocksFull": 40,
+   "blocksCut": 37,
+   "area_m2": 8.034,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-F09",
      "opening": "F09",
-     "s0": 0.0,
-     "s1": 1.551,
+     "s0": 0.071,
+     "s1": 1.321,
      "z0": 6.6,
      "z1": 6.65,
-     "bearL_m": 0.041,
-     "bearR_m": 0.2,
-     "length_m": 1.551,
+     "bearL_m": 0.0,
+     "bearR_m": 0.0,
+     "length_m": 1.25,
      "status": "provisional",
-     "onConcrete": [
-      "L"
-     ],
+     "onConcrete": [],
      "continues": [],
      "pier": [],
      "intoCrossWall": [],
-     "shortBearing": []
+     "shortBearing": [],
+     "closure": true
     }
    ],
    "drawnThickness_m": 0.3,
@@ -3681,11 +3681,11 @@
    },
    "courseDatum": 3.7,
    "bonding": {
-    "firstCourse_m": 3.023,
-    "mortar_l": 18.138,
-    "bedJoints_m2": 9.079,
-    "headJoints_m2": 5.085,
-    "adhesive_l": 42.494
+    "firstCourse_m": 3.083,
+    "mortar_l": 18.498,
+    "bedJoints_m2": 9.259,
+    "headJoints_m2": 5.46,
+    "adhesive_l": 44.159
    }
   },
   {
@@ -3870,7 +3870,7 @@
     {
      "id": "F11",
      "kind": "window",
-     "s0": 0.0,
+     "s0": 0.003,
      "s1": 1.25,
      "z0": 4.05,
      "z1": 6.6,
@@ -3884,29 +3884,27 @@
    "courses": 11,
    "blocksFull": 0,
    "blocksCut": 0,
-   "area_m2": 0.0,
+   "area_m2": 0.008,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
     {
      "id": "LT-F11",
      "opening": "F11",
-     "s0": 0.0,
+     "s0": 0.003,
      "s1": 1.25,
      "z0": 6.6,
      "z1": 6.65,
      "bearL_m": 0.0,
      "bearR_m": 0.0,
-     "length_m": 1.25,
+     "length_m": 1.247,
      "status": "provisional",
-     "onConcrete": [
-      "L",
-      "R"
-     ],
+     "onConcrete": [],
      "continues": [],
      "pier": [],
      "intoCrossWall": [],
-     "shortBearing": []
+     "shortBearing": [],
+     "closure": true
     }
    ],
    "drawnThickness_m": 0.3,
@@ -3945,8 +3943,8 @@
     {
      "id": "G20",
      "kind": "window",
-     "s0": 0.039,
-     "s1": 1.349,
+     "s0": 0.069,
+     "s1": 1.319,
      "z0": 1.1,
      "z1": 3.45,
      "clip": [],
@@ -3954,9 +3952,9 @@
     }
    ],
    "courses": 15,
-   "blocksFull": 69,
-   "blocksCut": 36,
-   "area_m2": 12.546,
+   "blocksFull": 73,
+   "blocksCut": 37,
+   "area_m2": 12.687,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit pituah: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [],
@@ -3975,9 +3973,9 @@
    "bonding": {
     "firstCourse_m": 4.332,
     "mortar_l": 25.992,
-    "bedJoints_m2": 14.281,
-    "headJoints_m2": 7.605,
-    "adhesive_l": 65.659
+    "bedJoints_m2": 14.461,
+    "headJoints_m2": 7.935,
+    "adhesive_l": 67.189
    }
   },
   {
@@ -4145,7 +4143,7 @@
   {
    "opening": "G14",
    "floor": "ground",
-   "width_m": 1.31,
+   "width_m": 1.25,
    "headRel": 3.25,
    "box_m": 0.35,
    "frameTop_m": -0.0,
@@ -4158,7 +4156,7 @@
   {
    "opening": "G15",
    "floor": "ground",
-   "width_m": 1.31,
+   "width_m": 1.25,
    "headRel": 3.65,
    "box_m": 0.35,
    "frameTop_m": -0.0,
@@ -4184,10 +4182,10 @@
   {
    "opening": "G17",
    "floor": "ground",
-   "width_m": 1.68,
-   "headRel": 2.79,
+   "width_m": 1.6,
+   "headRel": 2.75,
    "box_m": 0.35,
-   "frameTop_m": 0.04,
+   "frameTop_m": 0.0,
    "status": "source",
    "source": "Drive: תוכניות בנייה / תוכניות חזיתות ושטחים מהגרמושקא - PDF / קומה קרקע - מבט על קנמ 1-10.pdf: \"200 +35\" (שרשרת עליונה (חזית צפונית), פתח ברוחב ~1.6 מ')",
    "depth_m": 0.3,
@@ -4210,7 +4208,7 @@
   {
    "opening": "G19",
    "floor": "ground",
-   "width_m": 1.06,
+   "width_m": 1.0,
    "headRel": 2.85,
    "box_m": 0.35,
    "frameTop_m": -0.0,
@@ -4224,7 +4222,7 @@
   {
    "opening": "G20",
    "floor": "ground",
-   "width_m": 1.31,
+   "width_m": 1.25,
    "headRel": 3.65,
    "box_m": 0.35,
    "frameTop_m": -0.0,
@@ -4272,7 +4270,7 @@
   {
    "opening": "F09",
    "floor": "first",
-   "width_m": 1.31,
+   "width_m": 1.25,
    "headRel": 6.6,
    "box_m": 0.35,
    "frameTop_m": -0.0,
@@ -4298,7 +4296,7 @@
   {
    "opening": "F11",
    "floor": "first",
-   "width_m": 1.31,
+   "width_m": 1.25,
    "headRel": 6.6,
    "box_m": 0.35,
    "frameTop_m": -0.0,
@@ -4311,7 +4309,7 @@
   {
    "opening": "G20",
    "floor": "ground",
-   "width_m": 1.31,
+   "width_m": 1.25,
    "headRel": 3.45,
    "box_m": 0.24,
    "frameTop_m": -0.0,
@@ -4492,35 +4490,35 @@
   "unit": {
    "t22_cut": 10,
    "t22_full": 10,
-   "t22_m2": 1.82
+   "t22_m2": 1.9
   },
   "ground": {
-   "t10_cut": 416,
+   "t10_cut": 430,
    "t10_full": 300,
-   "t10_m2": 72.7,
+   "t10_m2": 73.1,
    "t15_cut": 15,
    "t15_full": 0,
    "t15_m2": 1.09,
    "t16_cut": 22,
    "t16_full": 0,
    "t16_m2": 1.26,
-   "t22_cut": 362,
-   "t22_full": 307,
-   "t22_m2": 70.55,
-   "t30_cut": 138,
-   "t30_full": 157,
-   "t30_m2": 30.19
+   "t22_cut": 370,
+   "t22_full": 308,
+   "t22_m2": 71.45,
+   "t30_cut": 141,
+   "t30_full": 161,
+   "t30_m2": 30.55
   },
   "first": {
    "t10_cut": 204,
    "t10_full": 292,
    "t10_m2": 60.97,
-   "t22_cut": 161,
-   "t22_full": 212,
-   "t22_m2": 44.08,
-   "t30_cut": 183,
-   "t30_full": 92,
-   "t30_m2": 26.64
+   "t22_cut": 159,
+   "t22_full": 214,
+   "t22_m2": 44.13,
+   "t30_cut": 187,
+   "t30_full": 96,
+   "t30_m2": 26.96
   }
  }
 }

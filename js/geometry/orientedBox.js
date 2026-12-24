@@ -10,7 +10,10 @@ export function orientedBox(obj, color) {
   obj.traverse(m => {
     if (!m.isMesh || !m.geometry?.attributes?.position) return;
     const a = m.geometry.attributes.position;
-    for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); P.push([v.x, v.z]); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    const M = new THREE.Matrix4();   // blocks: every instance of the unit cube, not the cube itself (a frame that reached the model origin – Avihai 24.12.2026)
+    if (m.isInstancedMesh) for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, M); M.premultiply(m.matrixWorld);
+      for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(M); P.push([v.x, v.z]); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } }
+    else for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld); P.push([v.x, v.z]); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
   });
   if (P.length < 3) return new THREE.Group();
   P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);

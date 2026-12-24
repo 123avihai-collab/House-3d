@@ -165,6 +165,36 @@
    "envMapIntensity": 1.0,
    "_note": "מסגרת אלומיניום – צבע לפי מסמך העיצוב (חסר)"
   },
+  "windowCoping": {
+   "color": "#cfc9bd",
+   "roughness": 0.55,
+   "envMapIntensity": 0.9,
+   "_note": "אדן החלון (קופינג) – הסוג לא נבחר, צבע להמחשה"
+  },
+  "doorFrame": {
+   "color": "#8d9499",
+   "roughness": 0.5,
+   "envMapIntensity": 0.9,
+   "_note": "משקוף הדלת – צבע להמחשה"
+  },
+  "shutterSlat": {
+   "color": "#a9b4bd",
+   "roughness": 0.45,
+   "envMapIntensity": 1,
+   "_note": "שלבי התריס – צבע להמחשה"
+  },
+  "shutterMech": {
+   "color": "#59636b",
+   "roughness": 0.4,
+   "envMapIntensity": 1,
+   "_note": "ציר, תושבות ושלב תחתון של התריס – צבע להמחשה"
+  },
+  "shutterMotor": {
+   "color": "#c9772b",
+   "roughness": 0.5,
+   "envMapIntensity": 0.9,
+   "_note": "ראש המנוע הצינורי – צבע להמחשה"
+  },
   "doorLeaf": {
    "color": "#9a7b5c",
    "roughness": 0.6,

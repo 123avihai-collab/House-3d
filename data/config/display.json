@@ -274,10 +274,15 @@
   "mortarInset": 0.985,
   "bedProud_m": 0.006
  },
+ "windows": {
+  "_doc": "js/geometry/windows.js: חלונות ותריסים – קבועי תצוגה בלבד. coverOpacity – הדופן הפנימית של ארגז התריס שקופה כדי לראות את המנגנון; slatFill – המרווח שרואים בין השלבים; speedUp – פי כמה מהר מהמנוע האמיתי; card – חתך הארגז בכרטיס המידע",
+  "coverOpacity": 0.22, "slatPlay_m": 0.006, "slatFill": 0.94, "bracket_m": 0.012, "axleSides": 8, "motorHead": 1.25, "speedUp": 5, "minSeconds": 2,
+  "card": { "width_px": 200, "margin_m": 0.03, "below_m": 0.12, "font_px": 13, "bg": "#f7f8f9", "wall": "#e3ddcf", "shell": "#7d868e", "frame": "#3f4448", "glass": "#a9cfe0", "slat": "#4d6a86", "bar": "#b3541e", "axle": "#2f3a44", "text": "#36424e" }
+ },
  "highlight": {
   "_doc": "js/tools/inspect.js: האלמנט שנלחץ מסומן במלואו (אורך, רוחב, גובה), גם מאחורי אלמנטים אחרים – אביחי 22.12.2026. ערכי תצוגה בלבד. skipLayers: משטחי קרקע, שסימון שלהם צובע את כל המגרש",
   "color": "#ff8a1f", "edgeColor": "#d14900", "opacity": 0.85, "behindOpacity": 0.35, "edgeWidth_px": 2,
-  "skipLayers": ["topoPlanned", "topoExisting2025", "existingOverlay", "backfill", "earthworks", "excavation"]
+  "skipLayers": ["shutters", "topoPlanned", "topoExisting2025", "existingOverlay", "backfill", "earthworks", "excavation"]
  },
  "inside": {
   "_doc": "js/tools/inside.js: מבט מבפנים - האלמנט לבדו, הבטון שקוף והברזל מגיליונות הקונסטרוקטור. צבעי תצוגה בלבד, כמו ב-plans.html",

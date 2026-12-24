@@ -486,3 +486,6 @@ body.cc-on #topbar .oc-badge { display: none !important; }
 .vm .vm-op > span { min-width: 86px; font-size: 12px; }
 .vm .vm-op input[type=range] { flex: 1; }
 .vm .vm-op small { min-width: 34px; text-align: end; }
+/* roller shutter: the live section in the info card (js/geometry/windows.js) */
+#info .shcard { margin-top: 10px; display: grid; gap: 7px; justify-items: center; }
+#info .shcard canvas { border-radius: 9px; height: auto; } #info .shcard input { width: 100%; margin: 0; } #info .shcard button { width: 100%; padding: 8px; } #info .shcard .muted { font-size: 12px; }

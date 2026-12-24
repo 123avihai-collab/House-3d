@@ -25,6 +25,9 @@ export function buildHvac(ctx) {
     },
     // a round jet: a bell that narrows to its throat
     nozzle(s) { const d = new THREE.Vector3(s.dir[0], 0, -s.dir[1]).normalize(), R = s.D / 2, r = s.d / 2, n = s.D * D.jetLength, g = new THREE.LatheGeometry([[R * 1.25, 0], [R * 1.25, n * 0.08], [R, n * 0.12], [r, n * 0.8], [r, n], [r * 0.9, n], [r * 0.9, n * 0.1]].map(p => new THREE.Vector2(...p)), D.segments * 2); return [put(g, L(s.c), new THREE.Quaternion().setFromUnitVectors(UP, d))]; },
+    // where a drain ends (a ring on the floor around the trap) and which way the water runs (a cone on the pipe)
+    ring: (s) => [new THREE.TorusGeometry(D.ring_m[0], D.ring_m[1], 10, 40).rotateX(Math.PI / 2).translate(...L(s.c).toArray())],
+    arrow(s) { const a = L(s.a), b = L(s.b), d = b.clone().sub(a).normalize(); return [put(new THREE.ConeGeometry(D.arrow_m[0], D.arrow_m[1], 14), a.lerp(b, 0.5), new THREE.Quaternion().setFromUnitVectors(UP, d))]; },
     fan(s) {
       const d = new THREE.Vector3(s.dir[0], 0, -s.dir[1]).normalize(), q = new THREE.Quaternion().setFromUnitVectors(Z, d), r = s.d / 2, o = [1, 0.75, 0.5, 0.25].map(k => new THREE.TorusGeometry(r * k, r * 0.02, 6, 36));
       for (let i = 0; i < D.fanBlades; i++) o.push(new THREE.BoxGeometry(r * 2, r * 0.05, r * 0.03).rotateZ(i * Math.PI / D.fanBlades)); return o.map(g => put(g, L(s.c), q));

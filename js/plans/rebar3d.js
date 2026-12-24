@@ -13,7 +13,7 @@ async function lib() {
   return T;
 }
 
-const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
+const css = (v) => getComputedStyle(document.querySelector('.pl-app') || document.documentElement).getPropertyValue(v).trim() || '#888';
 const ROLE_CSS = { long: '--steel-long', top: '--steel-top', tie: '--steel-tie', ring: '--steel-ring', start: '--steel-start', mesh: '--steel-mesh', anchor: '--steel-top' };
 const spOf = (s) => +((String(s).match(/@\s*(\d+)/) || [])[1] || 0) / 100;
 const range = (a, b, s) => { const o = []; if (s <= 0) return o; const n = Math.floor((b - a) / s + 1e-9); const off = (b - a - n * s) / 2; for (let i = 0; i <= n; i++) o.push(a + off + i * s); return o; };

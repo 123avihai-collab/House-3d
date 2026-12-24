@@ -75,7 +75,7 @@ body.panel-wide { --panel-w: min(620px, 55vw); }
 .panel-head { display: flex; align-items: center; gap: 4px; padding: 8px 8px 2px; padding-inline-start: 14px; order: 1; }
 .panel-head b { font-size: 15px; margin-inline-end: auto; }
 .panel-head button { width: 32px; height: 32px; padding: 0; border-color: transparent; display: grid; place-items: center; color: var(--muted); }
-.mainbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 8px 8px 4px; }
+.mainbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 8px 8px 4px; }
 .mainbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; font-size: 12px; border-color: transparent; }
 .subtabs { order: 2; } .cc-stage { order: 3; } .panel-body { order: 4; }
 /* closed: the four section buttons stay – a press opens the section, a press on the open one closes */
@@ -157,7 +157,7 @@ body.walking #walkspeed { display: flex; }
   #panel, body.panel-closed #panel { top: auto; right: 0; left: 0; bottom: 0; width: 100%; height: 56dvh; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); transition: none; }
   body.panel-closed #panel { height: auto; }
   body.panel-wide:not(.panel-closed) #panel { height: calc(100dvh - var(--below-top)); }
-  .mainbar, body.panel-closed .mainbar { order: 9; grid-template-columns: repeat(5, 1fr); padding: 4px 8px; border-top: 1px solid var(--line); }
+  .mainbar, body.panel-closed .mainbar { order: 9; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 4px 8px; border-top: 1px solid var(--line); }
   body.panel-closed .mainbar { border-top: 0; }
   .mainbar button { padding: 5px 2px; }
   #toolbar > button { width: 48px; height: 46px; }
@@ -645,3 +645,10 @@ body.remote #joy, body.remote #walkspeed { bottom: 90px; } body.remote:not(.r-lo
 .ep-arch { fill: none; stroke: #55606d; } .ep-arch.thin { stroke: #a9b2bc; } .ep-arch.furn { stroke: #b08a5a; } .ep-size { fill: #1c2430; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: #fff; stroke-width: .05; font-weight: 600; pointer-events: none; }
 .ep-wire { fill: none; stroke: #d99a00; stroke-dasharray: .14 .09; } .ep-wire.on { stroke: #e06500; stroke-dasharray: none; } .ep-cove { fill: none; stroke: #ffc400; stroke-dasharray: .3 .12; } .ep-wire.dim, .ep-cove.dim { opacity: .12; }
 @media (max-width: 760px) { .ep-head { padding: 6px 8px; gap: 6px; } .ep-head b { font-size: 15px; } .ep-tabs { order: 3; width: 100%; } .ep-tabs button { flex: 1; padding: 0 4px; font-size: 13px; } .ep-foot { padding: 6px 8px; gap: 6px; } .ep-note { flex-basis: 100%; } .ep-kinds button { padding: 0 8px; font-size: 13px; min-height: 36px; } }
+
+/* "תוכניות": the live plans and the skeleton check */
+.plans-tab { display: flex; flex-direction: column; gap: 8px; } .plans-tab .wide { width: 100%; min-height: 40px; } .plans-tab h4 { margin: 8px 0 0; } .plans-tab p { margin: 0; }
+.sk-h { margin: 8px 0 0; font-size: 13px; } .sk-h.s1 { color: #b91c1c; } .sk-h.s2 { color: #b45309; }
+.sk-row { border: 1px solid #d9eaf5; border-inline-start: 4px solid #8aa0b2; border-radius: 8px; padding: 6px 10px; } .sk-row.s1 { border-inline-start-color: #dc2626; } .sk-row.s2 { border-inline-start-color: #ea8a0c; }
+.sk-row summary { cursor: pointer; font-weight: 600; min-height: 28px; } .sk-row summary i { font-style: normal; font-size: 11px; background: #1b3a5f; color: #fff; border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; } .sk-row p { margin: 4px 0; }
+.sk-el { display: flex; align-items: center; gap: 6px; padding: 3px 0; } .sk-el b { flex: 1; font-weight: 500; } .sk-el button { min-height: 32px; }

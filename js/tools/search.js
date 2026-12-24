@@ -57,8 +57,20 @@ export class SearchTool {
     if (box.isEmpty()) return;
     const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()).length();
     const d = Math.max(4, sz * 1.3);
-    app.viewer.flyTo(c, c.clone().add(new THREE.Vector3(d * 0.6, d * 0.55, d * 0.6)));
+    app.viewer.flyTo(c, c.clone().addScaledVector(this.clearDir(it, box, d), d));
     this.highlight(it);
     app.ui.showInfoFor?.(it);
+  }
+  // the side the element is really seen from: the usual one, unless something shown stands in front of it (a beam behind a retaining wall)
+  clearDir(it, box, d) {
+    const list = [], own = new Set(); it.object.traverse((m) => own.add(m)); for (const o of this.app.registry.items) o.object.traverseVisible?.((m) => { if (m.isMesh && !m.userData.annotation && !(m.material.transparent && m.material.opacity < 0.6)) list.push(m); });
+    const shown = list.filter((m) => { for (let p = m; p; p = p.parent) if (!p.visible) return false; return true; }), ray = new THREE.Raycaster(), v = this.app.viewer;
+    const pts = [0.5, 0.15, 0.85].map((k) => new THREE.Vector3().lerpVectors(box.min, box.max, k)); let best = null;
+    for (const y of [0.65, 0.15, -0.35]) for (let a = 1; a < 16; a += 2) {
+      const dir = new THREE.Vector3(Math.cos(a * Math.PI / 8 - Math.PI / 8 + Math.PI / 4), y, Math.sin(a * Math.PI / 8 - Math.PI / 8 + Math.PI / 4)).normalize(), eye = pts[0].clone().addScaledVector(dir, d);
+      let n = 0; for (const p of pts) { const to = p.clone().sub(eye), L = to.length(); ray.set(eye, to.normalize()); ray.camera = v.camera; ray.near = 0; ray.far = L; const hit = ray.intersectObjects(shown, false)[0]; if (!hit || own.has(hit.object)) n++; }
+      if (!best || n > best.n) best = { n, dir }; if (n === pts.length) return dir;
+    }
+    return best.dir;
   }
 }

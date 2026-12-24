@@ -1,0 +1,29 @@
+{
+ "_doc": "tools/headroom_check.py",
+ "finishedFloor": {
+  "unit": -2.6,
+  "ground": 0.0,
+  "first": 3.85
+ },
+ "soffit": {
+  "unit": -0.4,
+  "ground": 3.45,
+  "first": 6.65
+ },
+ "items": [
+  {
+   "room": "אחסנה בלבד / ירידת קירות ממ / מרתף שירות",
+   "floor": "unit",
+   "element": "קורת יסוד BU-2",
+   "bottomRel": -0.8,
+   "clear_m": 1.8,
+   "under_ceiling_cm": 40,
+   "length_m": 2.83,
+   "area_m2": 0.71,
+   "at": [
+    179594.97,
+    576243.13
+   ]
+  }
+ ]
+}

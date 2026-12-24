@@ -16,6 +16,7 @@ const P = {
   review: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 13l2.5 2.5 4.5-5"/>',
   control: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',
   data: '<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>',
+  plans: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
   window: '<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 8h16M4 12h16M12 12v8"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/>',
 };

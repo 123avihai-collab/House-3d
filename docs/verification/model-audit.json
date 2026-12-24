@@ -32,10 +32,11 @@
   },
   {
    "el": "C10 [ground:C10]",
-   "bottom": -0.4,
-   "share": 0.25,
+   "bottom": -0.15,
+   "share": 1.0,
    "on": [
-    "BW2 [basement:BW2]"
+    "B-46 [found:B-46]",
+    "K-21 · רצפה 25 · הבית [ground:GS1]"
    ]
   },
   {

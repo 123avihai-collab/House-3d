@@ -160,6 +160,10 @@ def main():
     out['footings'] = [dict(f, rebar=rebar_rows(byId.get(f['id'], {}))) for f in per['footings']]
     out['perimeterWalls'] = [{k: w[k] for k in ('id', 'side', 'ringITM', 'thickness_m', 'length_m', 'topRel', 'topAbs', 'status', 'topSource') if k in w}
                              for w in per['walls']]
+    names = elements.J('data/structure/our-names.json')['names']     # elements without a number on the sheet: the model's own words
+    for k in ('basementWalls', 'footings', 'pileCaps', 'perimeterWalls'):
+        for w in out[k]:
+            if names.get(w['id']): w['ourName'] = names[w['id']]['name']
     link(out)
     plot = elements.J('data/site/plot-5187.json')
     out['plot'] = {'ringITM': plot['ring'], 'source': plot['source']}

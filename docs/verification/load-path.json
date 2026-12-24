@@ -285,14 +285,14 @@
      ]
     },
     {
-     "from": 1.57,
+     "from": 1.54,
      "to": 1.98,
      "by": [
       "BW3"
      ]
     },
     {
-     "from": 2.55,
+     "from": 2.52,
      "to": 3.42,
      "by": [
       "BW1"
@@ -300,8 +300,8 @@
     }
    ],
    "spans_m": [
-    0.56,
-    0.57
+    0.53,
+    0.54
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": 0.0,
@@ -323,7 +323,7 @@
      ]
     },
     {
-     "from": 1.78,
+     "from": 1.75,
      "to": 2.16,
      "by": [
       "BW1"
@@ -331,7 +331,7 @@
     }
    ],
    "spans_m": [
-    0.57
+    0.54
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": -0.0,
@@ -376,7 +376,7 @@
      ]
     },
     {
-     "from": 1.25,
+     "from": 1.22,
      "to": 1.59,
      "by": [
       "BW4"
@@ -391,7 +391,7 @@
     }
    ],
    "spans_m": [
-    0.87,
+    0.84,
     1.94
    ],
    "freeStart_m": 0.0,
@@ -711,14 +711,14 @@
      ]
     },
     {
-     "from": 0.88,
+     "from": 0.85,
      "to": 1.28,
      "by": [
       "BW3"
      ]
     },
     {
-     "from": 1.85,
+     "from": 1.82,
      "to": 2.74,
      "by": [
       "BW1"
@@ -726,8 +726,8 @@
     }
    ],
    "spans_m": [
-    0.57,
-    0.57
+    0.54,
+    0.54
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": -0.0,
@@ -781,7 +781,7 @@
      ]
     },
     {
-     "from": 1.6,
+     "from": 1.57,
      "to": 1.78,
      "by": [
       "BW1"
@@ -789,7 +789,7 @@
     }
    ],
    "spans_m": [
-    0.57
+    0.54
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": 0.0,
@@ -807,13 +807,13 @@
    "supports": [
     {
      "from": 0.0,
-     "to": 0.0,
+     "to": 0.03,
      "by": [
       "BW1"
      ]
     },
     {
-     "from": 1.0,
+     "from": 0.97,
      "to": 1.0,
      "by": [
       "BW1"
@@ -821,7 +821,7 @@
     }
    ],
    "spans_m": [
-    1.0
+    0.94
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": -0.0,
@@ -843,7 +843,7 @@
      ]
     },
     {
-     "from": 1.05,
+     "from": 1.02,
      "to": 1.05,
      "by": [
       "BW4"
@@ -851,7 +851,7 @@
     }
    ],
    "spans_m": [
-    0.87
+    0.84
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": 0.0,
@@ -899,13 +899,13 @@
    "supports": [
     {
      "from": 0.0,
-     "to": 1.42,
+     "to": 1.46,
      "by": [
       "BW1"
      ]
     },
     {
-     "from": 2.44,
+     "from": 2.4,
      "to": 3.36,
      "by": [
       "BW1"
@@ -913,7 +913,7 @@
     }
    ],
    "spans_m": [
-    1.02
+    0.94
    ],
    "freeStart_m": 0.0,
    "freeEnd_m": -0.0,
@@ -1891,7 +1891,7 @@
    "floor": "K-11",
    "tag": null,
    "bottom": -3.0,
-   "area_m2": 14.74,
+   "area_m2": 14.78,
    "onWall_pct": 14,
    "onBeam_pct": 0,
    "onSlabOnly_pct": 0,
@@ -1944,7 +1944,7 @@
    "floor": "K-11",
    "tag": null,
    "bottom": -3.0,
-   "area_m2": 0.07,
+   "area_m2": 0.08,
    "onWall_pct": 0,
    "onBeam_pct": 0,
    "onSlabOnly_pct": 0,
@@ -1958,7 +1958,7 @@
    "floor": "K-11",
    "tag": null,
    "bottom": -3.0,
-   "area_m2": 0.06,
+   "area_m2": 0.07,
    "onWall_pct": 0,
    "onBeam_pct": 0,
    "onSlabOnly_pct": 0,
@@ -2176,8 +2176,8 @@
    "tag": null,
    "bottom": -0.15,
    "area_m2": 0.28,
-   "onWall_pct": 95,
-   "onBeam_pct": 4,
+   "onWall_pct": 100,
+   "onBeam_pct": 0,
    "onSlabOnly_pct": 0,
    "onNothing_pct": 0,
    "farthestFromSupport_m": 0.0,
@@ -4134,13 +4134,13 @@
    "sheet": "K-21",
    "size": "20/60",
    "length_m": 3.42,
-   "maxSpan_m": 0.57,
+   "maxSpan_m": 0.54,
    "maxFree_m": 0,
-   "tributary_m2": 2.28,
+   "tributary_m2": 2.51,
    "carries": [
     "GW15"
    ],
-   "qu_t_m": 2.01,
+   "qu_t_m": 2.13,
    "M_static_tm": 0.08,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
@@ -4155,12 +4155,12 @@
    "sheet": "K-21",
    "size": "20/60",
    "length_m": 2.16,
-   "maxSpan_m": 0.57,
+   "maxSpan_m": 0.54,
    "maxFree_m": 0,
-   "tributary_m2": 0.65,
+   "tributary_m2": 0.64,
    "carries": [],
-   "qu_t_m": 0.93,
-   "M_static_tm": 0.04,
+   "qu_t_m": 0.92,
+   "M_static_tm": 0.03,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
     5.39,
@@ -4198,12 +4198,12 @@
    "length_m": 3.56,
    "maxSpan_m": 1.94,
    "maxFree_m": 0,
-   "tributary_m2": 5.07,
+   "tributary_m2": 5.05,
    "carries": [
     "C8"
    ],
-   "qu_t_m": 3.16,
-   "M_static_tm": 1.49,
+   "qu_t_m": 3.15,
+   "M_static_tm": 1.48,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
     4.39,
@@ -4453,11 +4453,11 @@
    "sheet": "K-11",
    "size": "22/45",
    "length_m": 2.74,
-   "maxSpan_m": 0.57,
+   "maxSpan_m": 0.54,
    "maxFree_m": 0,
-   "tributary_m2": 0.49,
+   "tributary_m2": 0.66,
    "carries": [],
-   "qu_t_m": 0.62,
+   "qu_t_m": 0.71,
    "M_static_tm": 0.03,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
@@ -4491,18 +4491,18 @@
    "sheet": "K-11",
    "size": "22/45",
    "length_m": 1.78,
-   "maxSpan_m": 0.57,
+   "maxSpan_m": 0.54,
    "maxFree_m": 0,
    "tributary_m2": 0.57,
    "carries": [],
    "qu_t_m": 0.89,
-   "M_static_tm": 0.04,
+   "M_static_tm": 0.03,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
     3.9,
     3.9
    ],
-   "useSpan_pct": 1,
+   "useSpan_pct": 0,
    "useFree_pct": 0
   },
   {
@@ -4510,18 +4510,18 @@
    "sheet": "K-11",
    "size": "40/25",
    "length_m": 1.0,
-   "maxSpan_m": 1.0,
+   "maxSpan_m": 0.94,
    "maxFree_m": 0,
    "tributary_m2": 3.3,
    "carries": [],
    "qu_t_m": 6.09,
-   "M_static_tm": 0.76,
+   "M_static_tm": 0.67,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
     3.76,
     3.76
    ],
-   "useSpan_pct": 10,
+   "useSpan_pct": 9,
    "useFree_pct": 0
   },
   {
@@ -4529,12 +4529,12 @@
    "sheet": "K-11",
    "size": "22/25",
    "length_m": 1.05,
-   "maxSpan_m": 0.87,
+   "maxSpan_m": 0.84,
    "maxFree_m": 0,
    "tributary_m2": 2.11,
    "carries": [],
    "qu_t_m": 3.69,
-   "M_static_tm": 0.35,
+   "M_static_tm": 0.33,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": [
     1.89,
@@ -4567,16 +4567,16 @@
    "sheet": "K-21",
    "size": "30/60",
    "length_m": 3.36,
-   "maxSpan_m": 1.02,
+   "maxSpan_m": 0.94,
    "maxFree_m": 0,
-   "tributary_m2": 1.48,
+   "tributary_m2": 1.37,
    "carries": [
     "GW7",
     "GW10",
     "GW18"
    ],
-   "qu_t_m": 3.62,
-   "M_static_tm": 0.47,
+   "qu_t_m": 3.57,
+   "M_static_tm": 0.39,
    "M_free_tm": 0.0,
    "Mr_bottom_top_tm": null
   },
@@ -5210,7 +5210,7 @@
   {
    "slab": "BS2",
    "thickness_cm": 20,
-   "maxDistToSupport_m": 0.84,
+   "maxDistToSupport_m": 0.82,
    "at": [
     179590.7,
     576244.23

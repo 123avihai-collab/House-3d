@@ -43,7 +43,7 @@ node tools/plumbing/editor_findings.mjs            # עורך הצנרת: ממצ
 
 ```
 index.html                 מעטפת הדף + importmap
-plans.html                 תוכניות קונסטרוקציה חיות (js/plans/, css/plans.css, data/plans/, tools/plans/)
+plans.html                 תוכניות קונסטרוקציה חיות (js/plans/, css/plans.css, data/plans/, tools/plans/). נפתח גם בתוך המודל: js/ui/plansView.js, לשונית "תוכניות"
 editor.html                עורך צנרת דו-ממדי (js/editor/, css/editor.css) – docs/plumbing/editor.md
 css/app.css                עיצוב (RTL, מותאם לטלפון)
 js/

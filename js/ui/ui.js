@@ -9,6 +9,7 @@ import { tidy } from './tidy.js';
 import { electricBoard } from './electricBoard.js';
 import { ElectricPlan } from './electricPlan.js';
 import { tilePanel } from './tilePanel.js';
+import { PlansView } from './plansView.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
 import { hvacPanel } from '../../src/hvac/index.js';
@@ -256,6 +257,8 @@ export class UI {
       { id: 'layers', icon: 'layers', label: 'תצוגה', tabs: [['control', 'מרכז תצוגה']] },
       // what works in the house: shutters, lamps, doors, the breakers (Avihai 24.12.2026)
       { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
+      // the live structural plans and the list of what does not add up in the skeleton (Avihai 24.12.2026)
+      { id: 'plans', icon: 'plans', label: 'תוכניות', tabs: [['plans', 'תוכניות ובדיקת שלד']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
@@ -263,7 +266,7 @@ export class UI {
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
     const placed = new Set(this.sections.flatMap(x => x.tabs.map(t => t[0])));
     for (const k of ['layers', 'floors']) placed.add(k);   // inside the control center
-    for (const k of Object.getOwnPropertyNames(Object.getPrototypeOf(this))) if (k.startsWith('panel_') && !placed.has(k.slice(6))) this.sections[3].tabs.push([k.slice(6), k.slice(6)]);
+    for (const k of Object.getOwnPropertyNames(Object.getPrototypeOf(this))) if (k.startsWith('panel_') && !placed.has(k.slice(6))) this.sections.find(x => x.id === 'data').tabs.push([k.slice(6), k.slice(6)]);
     this.tabs = this.sections.flatMap(x => x.tabs);
     try { this.lastTab = JSON.parse(localStorage.getItem('panelTabs') || '{}'); } catch { this.lastTab = {}; }
     this.mainBar = h('nav', { class: 'mainbar' }, this.sections.map(x => h('button', { 'data-sec': x.id, title: x.tabs.map(t => t[1]).join(' · '),
@@ -1011,6 +1014,8 @@ export class UI {
     return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
+  get plans() { return this.plansView ||= new PlansView(this.app, h); }
+  panel_plans() { return this.plans.panel(); }
   openPlan(floor) { (this.ePlan ||= new ElectricPlan(this.app, h)).open(floor); }
 
   panel_settings() {
@@ -1150,6 +1155,7 @@ export class UI {
       info.comp?.meta.panel ? info.comp.meta.panel() : '',   // a live drawing of the element itself (the roller shutter)
       info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
+      (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.plans.open(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)
         return how ? h('details', { class: 'more how' }, h('summary', {}, 'איך בונים את זה'), h('ol', {}, how.map(x => h('li', {}, x))), h('div', { class: 'muted' }, HB.disclaimer)) : ''; })(),
       (() => { const d = h('details', { class: 'more' }, h('summary', {}, info.note ? 'פרטים והערה' : 'פרטים'),

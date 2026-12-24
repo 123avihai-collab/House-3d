@@ -453,6 +453,18 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     });
     if (info.gypsum !== 'ok') errors.push('gypsum: ' + info.gypsum);
     // the electrical plan: a sign for every point, a switch marks exactly the lamps of its room
+    // the structural plans inside the model: every finding of the skeleton check has its element in 3D and on its sheet; there and back
+    info.plans = await page.evaluate(async () => {
+      const a = window.__app, V = a.ui.plans, bad = [], one = (r) => { const [sh, k] = r.split('|'), [kind, id] = k.split(/:(.*)/); return [sh, kind, id]; };
+      a.ui.openTab('plans'); if (!document.querySelector('.plans-tab .sk-row')) bad.push('no list');
+      await V.open('K-21', 'beam:BU-2'); const P = await V.api; if (!V.on || !document.querySelector('.pl-host #pl-card [data-3d]')) bad.push('no card with a way to 3D');
+      for (const f of a.data.skeletonFindings.items) for (const r of f.el) { const [sh, kind, id] = one(r); if (!V.item(kind, id, sh)) bad.push('3D ' + r); if (!P.has(sh, `${kind}:${kind === 'column' ? id.split('@')[0] : id}`)) bad.push('sheet ' + r); }
+      for (const i of a.registry.items) { const w = V.constructor.where(i); if (w && !P.has(w.sheet, w.key)) bad.push(`${i.meta.id} -> ${w.key}`); }
+      if (document.documentElement.scrollWidth > innerWidth) bad.push('wide'); const hash = location.hash;
+      document.querySelector('.pl-host [data-3d]').click(); if (V.on) bad.push('not back in the model'); if (location.hash !== hash) bad.push('hash');
+      if (document.getElementById('info').classList.contains('hidden')) bad.push('no 3D card'); const b = document.querySelector('[data-act=plan-of]'); if (!b) bad.push('no way to the plan'); else { b.click(); if (!V.on) bad.push('plan did not open'); }
+      document.querySelector('.pl-host [data-model]').click(); if (V.on) bad.push('back button'); a.ui.showInfo(null); a.store.set({ systemFilter: null, stageIndex: a.registry.steps.length - 1 }); return bad.length ? bad.join(', ') : 'ok'; });
+    if (info.plans !== 'ok') errors.push('plans in the model: ' + info.plans);
     info.ePlan = await page.evaluate(() => {
       const a = window.__app, E = (a.ui.openPlan(), a.ui.ePlan), P = a.data.electricalPoints.points; for (const [f] of E.tabs) { E.on = null; E.open(f); const n = E.box.querySelectorAll('.ep-sign').length, m = P.filter(p => p.floor === f && p.role !== 'coveFeed').length; if (n !== m) return `${f}: ${n} of ${m}`; }
       E.open('ground'); const p = P.find(q => q.zone === 'G-KIT' && q.role === 'switch'); E.pick(p); const on = [...E.box.querySelectorAll('.ep-sign.on')].map(e => e.dataset.id).sort().join(), want = [p.id, ...P.filter(q => q.zone === 'G-KIT' && q.role === 'ceilingLight').map(q => q.id)].sort().join(); const code = /[A-Z]-[A-Z0-9]+-\d/.test(E.box.textContent); E.close(); return on !== want ? on : code ? 'codes in the text' : 'ok';

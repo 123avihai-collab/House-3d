@@ -37,6 +37,9 @@ export class Proposals {
     this.marked = [...this.queries, ...this.gaps, ...this.held, ...this.unsure];
     this.qById = Object.fromEntries(this.marked.map(c => [c.id, c]));
     this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    // inside the house a red paint hides the thing itself (Avihai 24.12.2026: "מה אני צריך את הקווים האלה באמצע הבית"): these keep their own look,
+    // without red lines, and only the tag says that the value is not verified / waits for approval (display.json proposals.soft*)
+    this.softL = new Set(P.softLayers || []); this.softC = new Set(P.softChanges || []);
     this.live = {};   // id -> status changed in the model
     try { this.live = JSON.parse(localStorage.getItem(LS) || '{}').status || {}; } catch {}
     this.where = 'local';
@@ -70,13 +73,16 @@ export class Proposals {
     return this.markOf(it)?.id || null;
   }
   markOf(it) { return it.meta.kind === 'ghost' || it.meta.id == null ? null : this.marked.find(c => c.marks?.some(k => String(k.id) === String(it.meta.id) && (!k.layer || k.layer === it.tags.layer))); }
+  soft(it, id) { return this.softL.has(it.tags.layer) && !(this.byId[id] && !this.softC.has(id)) || this.softC.has(id); }
   // the red copy of a marked element + its tag
   addMark(it, c) {
     const ms = []; it.object.traverse(o => { if (o.isMesh && !o.userData.sectionCap) ms.push(o); });
     if (!ms.length) return;
     it.object.updateWorldMatrix(true, true);
     const box = new THREE.Box3();
+    const soft = this.soft(it, c.id);
     for (const o of ms) {
+      if (soft) { box.expandByObject(o); continue; }
       // blocks are one instanced unit cube: the red copy needs the same instances (a plain mesh was a loose 1 m cube at the model origin – Avihai 24.12.2026)
       const m = o.isInstancedMesh ? new THREE.InstancedMesh(o.geometry, this.markM, 0) : new THREE.Mesh(o.geometry, this.markM);
       if (o.isInstancedMesh) { m.instanceMatrix = o.instanceMatrix; m.count = o.count; m.frustumCulled = false; }
@@ -105,6 +111,7 @@ export class Proposals {
     // an item that is only a red ghost (the removed element, a zone box): hidden once the change is approved
     let other = false; it.object.traverse(o => { if (o.isMesh && !it._oc.basic.includes(o) && !it._oc.meshes.some(x => x.o === o)) other = true; });
     it._oc.ghost = it._oc.basic.length > 0 && !other && !it._oc.meshes.length;
+    it._oc.soft = this.soft(it, it._oc.id);
   }
   paint() {
     const s = this.app.store.get();
@@ -113,10 +120,12 @@ export class Proposals {
       if (!it._oc) this.scan(it);
       const id = it._oc.id; if (!id) continue;
       const on = this.marksOn(id, s);
-      for (const o of it._oc.lines) o.visible = on;
+      const soft = it._oc.soft;
+      for (const o of it._oc.lines) o.visible = on && !soft;
       for (const o of it._oc.basic) o.visible = on;
       for (const o of it._oc.labels) o.userData.ocHide = !on;   // js/core/labels.js
-      for (const x of it._oc.meshes) { const want = on ? x.red : this.neutral; if (x.o.material !== want) x.o.material = want; }
+      for (const x of it._oc.meshes) { if (x.o.userData.ocZone) { x.o.visible = on && !soft; continue; }   // only a mark over an opening
+        const want = on && !soft ? x.red : this.neutral; if (x.o.material !== want) x.o.material = want; }
       if (it._oc.ghost && !on) it.object.visible = false;
     }
   }

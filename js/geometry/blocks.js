@@ -133,7 +133,7 @@ export function buildBlocks(ctx) {
     // with the change: the new / changed opening is filled red, half transparent (as the removed beam of OC-2) – Avihai 09.11
     if (w.ownerChange && w.variant?.show === 'changed') for (const o of w.openings) {
       const c = p0.clone().addScaledVector(dir, (o.s0 + o.s1) / 2); c.y = (o.z0 + o.z1) / 2;
-      const m = new THREE.Mesh(unit, ocM); m.position.copy(c); m.quaternion.copy(q); m.scale.set(o.s1 - o.s0, o.z1 - o.z0, t * 1.02); m.renderOrder = 3; g.add(m);
+      const m = new THREE.Mesh(unit, ocM); m.position.copy(c); m.quaternion.copy(q); m.scale.set(o.s1 - o.s0, o.z1 - o.z0, t * 1.02); m.renderOrder = 3; m.userData.ocZone = true; g.add(m);
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(unit), new THREE.LineBasicMaterial({ color: DF.ownerChangeColor })); e.position.copy(c); e.quaternion.copy(q); e.scale.copy(m.scale); g.add(e);
     }
     if (w.ownerChange) {
@@ -180,7 +180,7 @@ export function buildBlocks(ctx) {
     const w = B.walls.find(x => x.openings.some(y => y.id === b.opening)); const t = b.depth_m ?? (w ? w.thickness_m : display.openings.defaultWallDepth_m);
     // hollow, with the slot of the curtain (data/architecture/windows.json) – the mechanism inside is js/geometry/windows.js
     const wi = data.windows.items.find(x => x.id === b.opening && x.box && x.variant?.show === b.variant?.show); if (!wi) continue;
-    const c = localFrame(coords, wi).at(0, (wi.box.v[0] + wi.box.v[1]) / 2, (wi.box.z[0] + wi.box.z[1]) / 2), mat = b.clash ? clashM : b.variant?.show === 'changed' ? ocM : boxM;
+    const c = localFrame(coords, wi).at(0, (wi.box.v[0] + wi.box.v[1]) / 2, (wi.box.z[0] + wi.box.z[1]) / 2), mat = b.clash ? clashM : boxM;
     const g = shutterBoxShell(coords, wi, data.windowsCfg, fitOf(data, 'boxes', `SB-${b.opening}`) || [-o.width_m / 2, o.width_m / 2], mat, coverOf(mat)); if (b.ownerChange) g.add(orientedBox(g, DF.ownerChangeColor));
     const d = document.createElement('div'); d.className = 'lbl ' + (b.ownerChange ? 'oc-tag' : 'beam'); d.textContent = b.clash ? `התנגשות: ארגז ${b.opening} חודר ${Math.round(b.clash.into_m * 100)} ס"מ ל-B-27 · ${b.ownerChange}` : `ארגז תריס ${b.opening} · ${Math.round(b.box_m * 100)}${b.variant?.show === 'changed' ? ' · ' + b.ownerChange : ''}`;
     const lo = new CSS2DObject(d); lo.position.copy(c).add(new THREE.Vector3(0, b.box_m / 2 + DB.labelLift_m, 0)); g.add(lo);

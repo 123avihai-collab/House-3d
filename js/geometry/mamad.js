@@ -29,11 +29,24 @@ export function buildMamad(ctx) {
     return m;
   };
 
+  // "איפה החלונות של הממ"ד מתחבאים" (Avihai 24.12.2026): while a leaf is open the mamad walls are see-through, so the leaf is seen inside its
+  // hollow niche (window) or beside the opening (door); closing it brings the concrete back
+  const ghosts = new Map(), swapped = new Map(), insides = [];
+  const lookIn = (on) => {
+    for (const n of insides) n.visible = on;
+    if (!on) { for (const [m, old] of swapped) { if (m.material === ghosts.get(old)) m.material = old; m.castShadow = true; } swapped.clear(); return; }
+    for (const it of registry.items) if (it.meta.bodyKind === 'mamad') it.object.traverse((m) => {
+      if (!m.isMesh || swapped.has(m) || m.userData.sectionCap || Array.isArray(m.material)) return;
+      const old = m.material; if (!ghosts.has(old)) ghosts.set(old, Object.assign(old.clone(), { transparent: true, opacity: D.wallSeeThrough, depthWrite: false }));
+      swapped.set(m, old); m.material = ghosts.get(old); m.castShadow = false;
+    });
+  };
+
   // ---- sliding: every moving part goes from its closed to its open position along u ----
   const movers = [];
   const slider = (parts) => {     // parts: [{ object, shift: Vector3 (closed -> open) }]
     const s = { t: 0, target: 0, parts: parts.map(p => ({ ...p, home: p.object.position.clone() })) };
-    s.toggle = () => { s.target = s.target ? 0 : 1; viewer.invalidate(); return s.target; };
+    s.toggle = () => { s.target = s.target ? 0 : 1; lookIn(movers.some(m => m.target)); viewer.invalidate(); return s.target; };
     movers.push(s); return s;
   };
   viewer.updaters.push((dt) => {
@@ -51,7 +64,7 @@ export function buildMamad(ctx) {
     for (const it of registry.items) if (it.meta.id === id && it.tags.layer === 'mamadFrames') items.push(it);
     for (const it of items) { it.meta.onClick = s.toggle; it.meta.toggleState = () => s.target; it.meta.toggleSettled = () => s.t === s.target; }
   };
-  const HINT = 'לחיצה (בכלי "מידע") – פתיחה / סגירה.';
+  const HINT = 'לחיצה פותחת וסוגרת. כשפתוח, קירות הממ"ד נהיים שקופים ורואים איפה הכנף.';
   let count = 0;
 
   // ---------------- window ----------------
@@ -67,9 +80,13 @@ export function buildMamad(ctx) {
     const pane = box(f, [G.u[0] + st, G.u[1] - st], G.paneV, [G.zRel[0] + st, G.zRel[1] - st], glassM); pane.castShadow = false; g.add(pane);
     // the niches: inside the concrete – outlined (seen in a section / with a transparent floor)
     const nm = new THREE.LineBasicMaterial({ color: D.nicheColor, transparent: true, opacity: 0.85 });
+    const insideM = new THREE.MeshStandardMaterial({ color: D.nicheInside, side: THREE.BackSide, roughness: 0.9 }), hideM = new THREE.MeshBasicMaterial({ visible: false });
     for (const n of W.niches) {
       const b = box(f, n.u, n.v, n.zRel, steel), e = new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry), nm);
       e.position.copy(b.position); e.rotation.copy(b.rotation); e.renderOrder = 6; e.userData.annotation = true; g.add(e);
+      // the hollow itself: its five inner faces, open to the frame
+      const faces = [0, 1, 2, 3, 4, 5].map(i => (i === (n.u[1] <= W.frame.u[0] + 1e-3 ? 0 : 1) ? hideM : insideM));
+      const c = new THREE.Mesh(b.geometry, faces); c.position.copy(b.position); c.rotation.copy(b.rotation); c.userData.keep = true; c.visible = false; c.raycast = () => {}; insides.push(c, e); e.visible = false; g.add(c);
     }
     const s = slider(parts), L = W.leaves[0], N = W.niches[0];
     const it = registry.add(g, { floor: 'ground', system: 'finishes', stage: 'finishes', layer: 'mamadLeaves' }, {

@@ -82,9 +82,9 @@ export function buildFloorSkeleton(ctx, F) {
   for (const o of F.openZones || []) {
     const ring = o.footprintITM.concat([o.footprintITM[0]]);
     const pts = ring.map(([E, N]) => coords.toLocal(E, N, H(F.slab[0]?.topRel ?? 0)));
-    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: D.ownerChangeRemovedColor, dashSize: 0.2, gapSize: 0.12 }));
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: D.openZoneColor, dashSize: 0.2, gapSize: 0.12 }));
     ln.computeLineDistances(); ln.userData.annotation = true;
-    const g = new THREE.Group(); g.add(ln); g.add(label(`${o.label} – בלי רצפה`, o.footprintITM, H(F.slab[0]?.topRel ?? 0) + D.labelLift_m, 'lbl removed'));
+    const g = new THREE.Group(); g.add(ln); g.add(label(`${o.label} – בלי רצפה`, o.footprintITM, H(F.slab[0]?.topRel ?? 0) + D.labelLift_m));
     registry.add(g, { floor, system: 'structure', stage: 'slab', layer: L('OpenZones') }, { name: `${o.label} (${o.area_m2.toFixed(1)} מ"ר)`, pickable: false, note: o.note, source: o.source });
     scene.add(g);
   }

@@ -36,7 +36,7 @@ export function electricBoard(app, h) {
       ...(l ? [tr('עובר', [...new Set(l.segs.map(s => WAY[s.kind]))].join(' ← ')), tr('אורך', `${l.length_m.toFixed(0)} מ' צינור${l.points.length ? `, ${l.points.length} נקודות` : ''}`), ...(l.voltDrop_pct != null ? [tr('מפל מתח', `${l.voltDrop_pct.toFixed(1)}% בנקודה הרחוקה`)] : [])] : []),
       ...(d.reserve ? [tr('מקום שמור', d.reserve)] : []), ...(d.drawn ? [tr('הקו', d.drawn)] : []), ...(d.ask ? [tr('לבירור', d.ask)] : [])),
       ...(l ? [h('button', { class: 'small', onclick: () => { view('all', null, false); view(floorOf(l)); for (const t of tiles.values()) t.classList.remove('on'); info.replaceChildren(); } }, 'חזרה לכל הקווים'), h('button', { class: 'small', onclick: () => view(floorOf(l), d.id) }, 'מבט מלמעלה')] : []));
-    if (go && l) S.set({ elCircuit: d.id, elKeep: true, layers: { ...S.get().layers, elLines: true } }, { label: 'elView' });   // marked where he stands
+    if (go && l) S.set({ elCircuit: d.id, elKeep: null, layers: { ...S.get().layers, elLines: true } }, { label: 'elView' });   // its line alone, where he stands
   };
   const tile = (d) => { const l = line[d.id], t = h('button', { class: 'elbr' + (d.reserve ? ' res' : ''), style: `--c:${C.classes[d.cls].color}`, title: d.name, onclick: () => pick(d) }, h('b', {}, d.id), h('span', {}, d.text || 'CAT6'), h('small', {}, d.name)); if (!l && !d.drawn && !d.reserve) t.classList.add('res'); tiles.set(d.id, t); return t; };
   const sum = (g) => g.circuits.length === 1 ? 'מאז אחד' : `${g.circuits.length} מאזים`;

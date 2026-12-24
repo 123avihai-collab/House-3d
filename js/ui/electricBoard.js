@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { cabinet } from './cabinet.js';
 import { WAY } from '../../src/electrical/circuits.js';
 
 // "חשמל" – the main board and the lines in the walls (Avihai 24.12.2026: how many breakers, main switch, secondary switches; where every line passes).
@@ -9,10 +10,10 @@ const FL = { ground: 'קומת קרקע', first: "קומה א'", unit: 'יחיד
 // the house before the plaster, open from above, with the lines and the chases. box = what to look at (default: the line, or the lines of the floor)
 export function electricView(app) {
   const S = app.store;
-  return (fl, id = null, fly = true, at = null) => {
+  return (fl, id = null, fly = true, at = null, show = null) => {
     const cur = S.get(), on = { ground: ['ground'], first: ['ground', 'first'], unit: ['unit'], all: ['unit', 'ground', 'first', 'roof'] }[fl];
-    const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: 1, ceiling: fl === 'all' || k !== on.at(-1), slab: true }]));
-    S.set({ stageIndex: app.registry.stepById('electricalRough'), floors, systemFilter: null, elCircuit: id, section: { ...cur.section, hOn: false, vOn: false }, showHidden: false,
+    const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: show ? app.data.electricalDisplay.circuits.show.houseOpacity : 1, ceiling: fl === 'all' || k !== on.at(-1), slab: true }]));
+    S.set({ stageIndex: app.registry.stepById('electricalRough'), floors, systemFilter: null, elCircuit: id, elShow: show?.ids ?? null, elShowFl: show?.fl || 'all', section: { ...cur.section, hOn: false, vOn: false }, showHidden: false,
       layers: { ...cur.layers, ...Object.fromEntries(['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm', 'blockWalls'].map(l => [l, true])), plannedHeights: false, buildingLines: false }, ...(cur.plumbing ? { plumbing: { ...cur.plumbing, xray: false } } : {}) }, { label: 'elView' });
     app.tools.inspect.clear(); if (!fly) return;
     const box = at || new THREE.Box3(); if (!at) for (const it of app.registry.items) if (it.meta.line && it.object.visible && (id ? it.meta.line === id : fl === 'all' || it.tags.floor === fl)) box.expandByObject(it.object);
@@ -48,6 +49,7 @@ export function electricBoard(app, h) {
     h('button', { class: 'primary elopen', onclick: () => app.ui.panelView.open('MDB') }, 'פתח את לוח החשמל'),
     h('div', { class: 'btns' }, C.boards.map(b => h('button', { class: 'small', onclick: () => app.ui.panelView.open(b.id) }, b.short))),
     h('p', { class: 'muted' }, 'לוח חי: מרימים ומורידים מאזים, ורואים מה דולק ומה נופל.'),
+    h('h4', {}, 'מה להציג'), cabinet(app, h),
     h('h4', {}, 'חשמל בקירות, לפני הטיח'),
     h('div', { class: 'btns' }, ['ground', 'first', 'unit', 'all'].map(f => h('button', { class: 'small', onclick: () => view(f) }, FL[f])), h('button', { class: 'small', onclick: () => { view('ground', null, false); const it = app.registry.items.find(i => i.meta.id === C.riser.id); app.tools.search.show(it); } }, "העלייה לקומה א'")),
     h('div', { class: 'ellegend' }, K.map(k => h('span', { style: `--c:${k.color}` }, k.label))),

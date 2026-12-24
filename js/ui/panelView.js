@@ -1,3 +1,4 @@
+import { whereBox } from './cabinet.js';
 import { electricView, floorOf } from './electricBoard.js';
 import { WAY } from '../../src/electrical/circuits.js';
 import { peak } from '../../src/electrical/live.js';
@@ -63,7 +64,7 @@ export class PanelView {
     const bars = h('div', { class: 'pv-ph' }, I.map((x, i) => h('div', { title: `פאזה L${i + 1}` }, h('span', {}, `L${i + 1}`), h('em', {}, h('i', { class: x > max ? 'bad' : x > max * 0.8 ? 'hi' : '', style: `width:${Math.min(100, x / max * 100)}%;--w:${WIRE[i]}` })), h('small', {}, `${A(x)}/${max}A`))));
     const bal = !R.live.has(root(B)) ? 'אין חשמל בלוח' : un <= 0.25 || Math.max(...I) < max * 0.3 ? 'הפאזות מאוזנות' : `פער בין הפאזות ${Math.round(un * 100)}%`;
     const svg = document.createElement('div'); svg.className = 'pv-scroll' + (this.fit ? ' fit' : ''); svg.dataset.b = B.id; svg.innerHTML = this.svg(B, R);
-    svg.addEventListener('click', (e) => { const g = e.target.closest('[data-id]'); if (!g) return; const id = g.dataset.id; if (!this.N.has(id)) return; if (e.target.closest('[data-lever]')) { this.sel = id; const f = live.toggle(id); this.app.store.set({ elCircuit: this.wire(id) }, { record: false }); this.after(f, id); } else this.pick(id); });
+    svg.addEventListener('click', (e) => { const g = e.target.closest('[data-id]'); if (!g) return; const id = g.dataset.id; if (!this.N.has(id)) return; if (this.sel === id && e.target.closest('[data-lever]')) { this.sel = id; const f = live.toggle(id); this.app.store.set({ elCircuit: this.wire(id) }, { record: false }); this.after(f, id); } else this.pick(id); });
     const seg = (v, t) => h('button', { class: S.scn === v ? 'on' : '', onclick: () => { const f = live.act({ scn: v, trip: [] }); this.after(f); } }, t);
     this.el.replaceChildren(
       h('header', {}, h('div', { class: 'pv-h' }, h('b', {}, B.name), h('button', { class: 'small pv-look', onclick: () => this.min(true) }, 'במודל'), h('button', { class: 'pv-x', title: 'סגירה', onclick: () => this.close() }, '✕')), h('nav', { class: 'pv-tabs' }, C.boards.map(tab))),
@@ -80,7 +81,7 @@ export class PanelView {
 
   // the chosen device: where the power comes from, step by step, and where it goes
   card(n, R) {
-    const { h, C } = this; if (!n) return h('div', { class: 'pv-card empty' }, 'לחיצה על מאז מראה את כל הקו שלו. לחיצה על הידית מורידה או מרימה אותו.');
+    const { h, C } = this; if (!n) return h('div', { class: 'pv-card empty' }, 'לחיצה על מאז מראה את כל הקו שלו. לחיצה נוספת על הידית מורידה או מרימה אותו.');
     const tr = (a, b) => h('tr', {}, h('td', {}, a), h('td', {}, b)), on = R.live.has(n.id), f = this.live.isOff(n.id), l = C.lines.find(x => x.id === n.id), d = n.d || {}, amp = peak(R.I[n.id]), K = C.classes[n.cls];
     const chain = this.live.path(n.id).map(id => { const x = this.N.get(id); return h('button', { class: 'pv-step' + (R.live.has(id) ? ' ok' : '') + (id === n.id ? ' me' : ''), title: x.name, onclick: () => x.board && this.pick(id) }, h('b', {}, id === 'STREET' ? 'רחוב' : id), h('small', {}, id === 'STREET' ? 'רשת החשמל' : x.kind === 'breaker' && id === n.id ? 'המאז הזה' : x.kind === 'rcd' ? 'פחת' : x.kind === 'meter' ? 'מונה' : C.boards.find(b => b.id === x.board).short)); });
     const to = d.toBoard ? C.boards.find(b => b.id === d.toBoard) : null;
@@ -90,7 +91,7 @@ export class PanelView {
     const fault = (kind) => { const hit = this.live.fault(n.id, kind); this.msg = kind === 'leak' ? `זליגה בקו ${n.id}: ${hit} קפץ. כל מה שתחתיו כבוי, השאר עובד` : `קצר בקו ${n.id}: רק ${hit} קפץ, השאר עובד`; this.draw(); };
     return h('div', { class: 'pv-card', style: K ? `--c:${K.color}` : '' },
       h('div', { class: 'pv-t' }, h('i', { class: f === 'trip' ? 'trip' : on ? 'ok' : 'no' }), h('b', {}, `${n.id}: ${n.name}`), ...(i >= 0 ? [h('button', { class: 'small', title: 'הקודם', onclick: () => go(-1) }, '›'), h('button', { class: 'small', title: 'הבא', onclick: () => go(1) }, '‹')] : []), ...(this.can(n) ? [this.lev(n)] : [])),
-      h('div', { class: 'pv-chain' }, chain),
+      h('div', { class: 'pv-chain' }, chain), ...[n.kind === 'breaker' && whereBox(this.app, h, n.id, K?.color || this.app.data.electricalDisplay.live.feedColor)].filter(Boolean),
       h('table', { class: 'kv' }, tr('עכשיו', f === 'trip' ? 'קפץ' : f ? 'מורד' : on ? `חי, ${A(amp)} אמפר${n.amps ? ` מתוך ${n.amps}` : ''}` : 'אין חשמל, משהו לפניו מורד'), ...(n.text ? [tr('גודל', iso(n.text))] : []), ...(d.cable ? [tr('כבל', iso(d.cable) + (l ? `, צינור ø${l.conduit_mm}` : ''))] : []), ...(n.phase ? [tr('פאזה', iso(`L${n.phase}`))] : []),
         ...(l ? [tr('עובר', [...new Set(l.segs.map(s => WAY[s.kind]))].join(' ← ')), tr('אורך', `${l.length_m.toFixed(0)} מ' צינור${l.voltDrop_pct != null ? `, מפל מתח ${l.voltDrop_pct.toFixed(1)}%` : ''}`)] : []), ...(n.note ? [tr('מה זה', n.note)] : []), ...(d.reserve ? [tr('שמור', `${d.reserve}. עוד אין קו במודל`)] : []), ...(d.ask ? [tr('לבירור', d.ask)] : [])),
       h('div', { class: 'btns' }, ...(this.wire(n.id) ? [h('button', { class: 'small', onclick: () => { document.body.classList.toggle('pv-min', this.app.ui.isMobile()); this.show(); } }, 'הקו במודל'), h('button', { class: 'small', onclick: () => { document.body.classList.toggle('pv-min', this.app.ui.isMobile()); this.show(true); } }, 'כל הדרך מהרחוב')] : []),

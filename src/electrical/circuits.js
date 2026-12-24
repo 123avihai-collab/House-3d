@@ -7,6 +7,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // Data: data/electrical/circuits.json (tools/electrical/propose_circuits.py), display constants: data/electrical/display.json (circuits). A proposal.
 export const WAY = { panel: 'ירידה מהלוח לרצפה', floor: 'ברצפה, על הבטון ומתחת לריצוף', wallPass: 'דרך תחתית הקיר', chase: 'חציבה בקיר בלוקים', cast: 'בתוך קיר בטון, הונח לפני היציקה', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון, הונח לפני היציקה',
   riser: "בעלייה לקומה א'", sleeve: 'שרוול דרך התקרה', roof: 'על הגג', island: 'עלייה באי המטבח', floorBox: 'קופסת רצפה', open: 'צמוד לקיר', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ' };
+// the same in two or three words, for the signs on the line
+const SHORT = { floor: 'מתחת לריצוף', chase: 'בתוך הקיר, בחציבה', cast: 'בתוך קיר הבטון', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון', riser: "עולה לקומה א'", roof: 'על הגג', island: 'עולה באי', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', open: 'צמוד לקיר' };
+export const roomName = (z) => { const t = z.name.replace(/^(חלל מרכזי|יחידת דיור) – /, '').replace(/ \((?!חדר )[^)]*\)/g, '').split(' – ')[0]; return z.floor === 'unit' ? `יחידת דיור: ${t}` : t; };
 
 export function buildCircuits(ctx, add) {
   const { data, coords, registry } = ctx, C = data.electricalCircuits, D = data.electricalDisplay?.circuits; if (!C || !D) return null;
@@ -81,16 +84,50 @@ export function buildCircuits(ctx, add) {
   const boardOf = Object.fromEntries(C.boards.flatMap(b => [...b.head, ...b.groups, ...b.groups.flatMap(g => g.circuits)].map(d => [d.id, b])));
   const upOf = (id) => { const r = [], seen = new Set(); for (let b = boardOf[id]; b?.fedBy && !seen.has(b.id); b = boardOf[b.fedBy]) { seen.add(b.id); r.push(b.fedBy); } return r; };
   const wayOf = (id) => FEED[id]?.pts || C.lines.find(l => l.id === id)?.segs.map(s => s.pts) || [];
-  let over = null, overId = null; const overM = {}, PTS = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p]));
-  const focus = (id, dead = false) => {
-    const key = id && id + dead; if (key === overId) return; overId = key; if (over) { over.removeFromParent(); over.geometry.dispose(); over = null; }
-    if (!id) return; const l = C.lines.find(x => x.id === id), geos = [], mat = [], put = (list, m) => { for (const g of list) { geos.push(g.index ? g.toNonIndexed() : g); mat.push(m); } };
-    put(wayOf(id).flatMap(p => pipe(p, D.focusR_m)).concat((l?.points || []).map(i => PTS[i]).filter(Boolean).map(p => { const q = L([...p.ITM, p.H]); return new THREE.CylinderGeometry(D.focusDot_m, D.focusDot_m, D.focusDot_m * 1.6, 14).translate(q.x, q.y, q.z); })), dead ? V.dead : l ? C.classes[l.cls].color : V.feedColor);
-    put(upOf(id).flatMap(wayOf).flatMap(p => pipe(p, V.feedR_m)), dead ? V.dead : V.feedColor);
+  let over = null, overId = null; const overM = {}, W = D.show, PTS = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p]));
+  // a sign for every kind of point, with a dark edge (no depth test: what comes later in the mesh is drawn on top): a lamp is a yellow ball where it hangs, a switch a white square, the rest a square in the colour of the line
+  const sign = (p, color, put) => {
+    const q = L([...p.ITM, p.H]), lamp = p.layer === 'lighting', at = (g) => g.translate(q.x, q.y, q.z), geo = (k) => at(lamp ? new THREE.SphereGeometry(W.lamp_m * k, 14, 10) : new THREE.BoxGeometry(W.mark_m * k, W.mark_m * k, W.mark_m * k));
+    put([geo(W.edge)], W.edgeColor); put([geo(1)], lamp ? W.lampColor : p.role === 'switch' ? W.switchColor : color);
+  };
+  const colorOf = (id) => { const l = C.lines.find(x => x.id === id); return l ? C.classes[l.cls].color : V.feedColor; };
+  // one chosen breaker (Avihai 24.12.2026: "קודם כל הוא מסמן אותו בבית, איפה הוא נמצא בלוח, וגם את הקו, איפה הוא עובר"): its rooms coloured, its place in the board, and signs on the line
+  const signs = new THREE.Group(); signs.name = 'elSigns'; ctx.scene.add(signs);
+  const mark = (id) => {
+    for (const o of [...signs.children]) { signs.remove(o); o.geometry?.dispose(); o.material?.dispose?.(); } if (!id) return;
+    const l = C.lines.find(x => x.id === id), say = (pos, text, cls = 'elway') => { label(signs, pos, text); signs.children.at(-1).element.className = `lbl ${cls}`; }, over = (geo, o) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, side: THREE.DoubleSide, ...o })); m.renderOrder = o.order; m.raycast = () => {}; signs.add(m); };
+    const ps = pointsOf(id), zones = new Set(ps.map(p => p.zone));
+    for (const z of (data.electricalPoints?.zones || []).filter(z => zones.has(z.id) && z.polyITM)) {
+      const y = ps.find(p => p.zone === z.id), q = z.polyITM.map(p => L([p[0], p[1], 0])), sh = new THREE.Shape(q.map(p => new THREE.Vector2(p.x, -p.z))), g = new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2).translate(0, y.floorRel, 0);
+      over(g, { color: colorOf(id), opacity: W.roomOpacity, order: 11 }); const c = q.reduce((a, p) => a.add(p), new THREE.Vector3()).divideScalar(q.length); say(new THREE.Vector3(c.x, y.floorRel, c.z), roomName(z), 'elroom');
+    }
+    const best = {}; for (const s of l?.segs || []) if (SHORT[s.kind]) for (let i = 0; i + 1 < s.pts.length; i++) { const a = L(s.pts[i]), b = L(s.pts[i + 1]), n = a.distanceTo(b); if (n > (best[s.kind]?.n || W.signMin_m)) best[s.kind] = { n, at: a.lerp(b, 0.5) }; }
+    for (const [k, b] of Object.entries(best)) say(b.at, SHORT[k], 'elway');
+    const sp = ctx.elSpots?.[id]; if (sp) { over(new THREE.SphereGeometry(W.spot_m, 16, 12).translate(sp.x, sp.y, sp.z), { color: W.spotColor, opacity: 0.95, order: 13 }); say(sp, `מאז ${id}, ${boardOf[id]?.short || ''}`, 'elspot'); }
+  };
+  const draw = (key, ways, points, one = null) => {
+    if (key === overId) return; overId = key; mark(one); if (over) { over.removeFromParent(); over.geometry.dispose(); over = null; }
+    const geos = [], mat = [], put = (list, m) => { for (const g of list) { geos.push(g.index ? g.toNonIndexed() : g); mat.push(m); } };
+    for (const [pts, r, c] of ways) put(pipe(pts, r), c); for (const [p, c] of points) sign(p, c, put);
     if (!geos.length) return; geos.forEach((g, i) => { const c = new THREE.Color(mat[i]), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let k = 0; k < n; k++) c.toArray(a, k * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); });
     over = new THREE.Mesh(mergeGeometries(geos), overM.m ||= new THREE.MeshBasicMaterial({ vertexColors: true, depthTest: false, transparent: true, opacity: D.focusOpacity })); over.renderOrder = 12; over.raycast = () => {}; over.name = 'elFocus'; ctx.scene.add(over);
   };
-  registry.onChange((s) => { const id = s.elCircuit; focus(id && s.layers.elLines !== false ? id : null, !!s.elLive?.on && !!ctx.elNow && !ctx.elNow().live.has(id)); if (!id) return; const on = new Set(C.lines.find(l => l.id === id)?.points || []);
-    for (const it of registry.items) if (it.meta.line ? it.meta.line !== id : it.meta.kind === 'elPoint' ? !on.has(it.meta.id) : it.meta.kind === 'elShutterMotor' && !on.has(it.meta.switch)) it.object.visible = false; });
-  return { C, dev, wayOf, upOf, boardOf, box: (ids) => { const b = new THREE.Box3(); for (const id of ids) for (const q of wayOf(id)) for (const p of q) b.expandByPoint(L(p)); return b; } };
+  const pointsOf = (id) => (C.lines.find(l => l.id === id)?.points || []).map(i => PTS[i]).filter(Boolean);
+  const focus = (id, dead) => draw(id + dead, [...upOf(id).flatMap(wayOf).map(p => [p, V.feedR_m, dead ? V.dead : V.feedColor]), ...wayOf(id).map(p => [p, D.focusR_m, dead ? V.dead : colorOf(id)])], pointsOf(id).map(p => [p, dead ? V.dead : colorOf(id)]), id);
+
+  // by kind (Avihai 24.12.2026: "אם אני מסמן תאורה, אתה מציג לי רק תאורה"): the lamps, the switches and the cables from the board, and nothing else. state.elShow = ids of lines and feeders, state.elShowFl = floor
+  const FEEDS = ['QH', 'QU1', 'QU2', 'Y4'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
+  const KINDS = [{ id: 'feed', label: 'הזנה', color: V.feedColor, ids: FEEDS }, { id: 'light', label: 'תאורה', ids: ids('light') }, { id: 'socket', label: 'שקעים', ids: ids('socket') }, { id: 'power', label: 'מכשירים', ids: ids('power', 'power3') }, { id: 'shutter', label: 'תריסים', ids: ids('shutter') }, { id: 'comm', label: 'תקשורת', ids: ids('comm') }].map(k => ({ color: C.classes[k.id]?.color, ...k }));
+  const onFloor = (id, fl) => { if (fl === 'all') return true; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : fl === 'ground' && !id.startsWith('QU'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
+  const FEED_ITEMS = new Set(['elFeeder', 'elUnitFeeder', 'elTrench', 'elSand', 'elPit', 'elPitCover', 'elCable', 'elSleeve', 'elRise']);
+  registry.onChange((s) => {
+    document.body.classList.toggle('el-only', !!(s.elCircuit || s.elShow));
+    const id = s.elCircuit, fl = s.elShowFl || 'all', show = !id && s.elShow ? s.elShow.filter(x => onFloor(x, fl)) : null, lines = s.layers.elLines !== false;
+    if (id && lines) focus(id, !!s.elLive?.on && !!ctx.elNow && !ctx.elNow().live.has(id));
+    else if (show && lines) draw(show.join() + fl, show.flatMap(i => wayOf(i).map(p => [p, FEED[i] ? V.feedR_m : W.lineR_m, FEEDS.includes(i) ? V.feedColor : colorOf(i)])), show.flatMap(i => pointsOf(i).filter(p => fl === 'all' || p.floor === fl).map(p => [p, colorOf(i)])));
+    else draw(null, [], []);
+    if (!id && !show) return; const set = new Set(id ? [id] : show), on = new Set([...set].flatMap(i => pointsOf(i).map(p => p.id))), feed = !show || show.some(i => FEEDS.includes(i));
+    for (const it of registry.items) { const k = it.meta.kind; if (it.meta.line ? !set.has(it.meta.line) : k === 'elPoint' ? !on.has(it.meta.id) : k === 'elShutterMotor' ? !on.has(it.meta.switch) : show && (FEED_ITEMS.has(k) ? !feed : k === 'elCove' ? !show.some(i => KINDS[1].ids.includes(i)) : k === 'elSleeves' || k === 'elNote' || k === 'elRiser')) it.object.visible = false; }
+  });
+  return { C, dev, KINDS, onFloor, pointsOf, wayOf, upOf, boardOf, box: (ids) => { const b = new THREE.Box3(); for (const id of ids) for (const q of wayOf(id)) for (const p of q) b.expandByPoint(L(p)); return b; } };
 }

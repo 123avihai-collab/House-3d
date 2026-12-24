@@ -12,7 +12,7 @@ import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 // shows (registry.ocChanged) and hides / neutralises the red parts of every item that belongs to a change.
 // Which variant is "the proposal": owner-changes.json proposalVariant (default 'changed'; OC-12 / OC-13 – 'original').
 const LS = 'house3d.proposals';
-export const STATUS_HE = { pending: 'ממתין לאדריכל', approved: 'אושר', rejected: 'נדחה' };
+export const STATUS_HE = { pending: 'ממתין לאדריכל', approved: 'אושר', rejected: 'נדחה', noted: 'רשום לאדריכל, במודל לפי התוכנית' };   // noted: a wish, written down; the model stays as in the plans (Avihai 24.12.2026)
 const LABEL_RE = /\b(oc-tag|removed|removed-q|change)\b/;
 const OC_RE = /OC-?(\d+)/;
 const RED = 'red';   // red lines / labels of the skeleton that belong to no change (provisional slab, opening outlines)

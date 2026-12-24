@@ -10,7 +10,7 @@ export function buildBoards(ctx, add) {
   const V = D.circuits.device, K = D.cabinet, W = D.live, UP = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), src = 'data/electrical/circuits.json', note = 'הצעה, לאישור חשמלאי מוסמך. אין תוכנית של מתכנן חשמל.';
   const L = (p) => coords.toLocal(p[0], p[1], p[2]), dir = (n) => new THREE.Vector3(n[0], 0, -n[1]).normalize(), H0 = coords.H0;
   const label = (parent, pos, text) => { const d = document.createElement('div'); d.className = 'lbl el'; d.textContent = text; const o = new CSS2DObject(d); o.position.copy(pos); o.userData.annotation = true; parent.add(o); };
-  const out = { live: null, open: null, levers: [], place: {} };   // open(boardId, deviceId): set by the board window
+  const out = { live: null, open: null, levers: [], place: {}, spots: {} }; ctx.elSpots = out.spots;   // open(boardId, deviceId): set by the board window
 
   // where a board stands: the middle of its device plane, and the way it faces
   const place = (b) => {
@@ -37,7 +37,7 @@ export function buildBoards(ctx, add) {
     // the levers and the small lights: one instanced mesh each, moved by the live state
     const sw = cells.filter(c => ['breaker', 'rcd', 'main'].includes(c.e.kind)), lever = new THREE.InstancedMesh(new THREE.BoxGeometry(1, V.leverH_m, V.depth_m * 0.45), std(V.lever), sw.length), led = new THREE.InstancedMesh(new THREE.SphereGeometry(W.ledR_m, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff' }), sw.length);
     for (const m of [lever, led]) { m.position.copy(at.mid); m.quaternion.copy(q); m.userData.keep = true; m.frustumCulled = false; g.add(m); }
-    out.levers.push({ b, sw, lever, led });
+    out.levers.push({ b, sw, lever, led }); for (const c of cells) out.spots[c.e.id] = new THREE.Vector3(c.x, c.y, 0).applyQuaternion(q).add(at.mid);
     const [floor, layer] = where[b.id];
     const it = add(g, { floor, system: 'electrical', stage: 'walls', layer, step: 'electricalRough' }, { name: `${b.name}, מבפנים`, kind: 'elBoard', id: `${b.id}-IN`, board: b.id, status: 'provisional', source: src, note,
       rows: [['מעמד', D.circuits.statusLabel], ['מוזן מ', b.fedBy ? `מאז ${b.fedBy}` : 'חברת החשמל'], ...b.head.map(x => [x.name, x.text]), ['מאזים', String(b.breakers)], ['מקום', `${b.used} מודולים בשימוש, ${b.spare} פנויים`], ['הערה', b.note]] });

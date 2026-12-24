@@ -105,6 +105,7 @@ async function main() {
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: true, proposalShow: {},
+    elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
     elLive: { on: false, conn: true, scn: 'normal', off: [], trip: [] },   // the breakers: what is on, what is off, what tripped (src/electrical/live.js)
     quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },

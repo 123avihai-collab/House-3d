@@ -7,6 +7,7 @@ import { saveFile } from '../core/save.js';
 import { ic } from './icons.js';
 import { tidy } from './tidy.js';
 import { electricBoard } from './electricBoard.js';
+import { cabinet } from './cabinet.js';
 
 const h = (tag, attrs = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -391,6 +392,7 @@ export class UI {
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
+    if (s.elShow && !s.elCircuit) R.push({ k: 'elShow', t: `חשמל: מוצגים רק ${this.app.modules.electrical.circuits.KINDS.filter(k => k.ids.some(i => s.elShow.includes(i))).map(k => k.label).join(', ') || 'הקווים שנבחרו'}`, b: 'כל הקווים', p: { elShow: null } });
     if (s.elCircuit) R.push({ k: 'elLine', t: `חשמל: מוצג רק קו ${s.elCircuit}`, b: 'כל הקווים', p: { elCircuit: null } });
     const pipes = app.data.layers.subjects.filter(x => x.seeThrough).flatMap(x => x.rows.flatMap(r => r.layers));   // see-through concrete goes with the pipes switch: not a "hidden" line
     if ((s.showHidden || s.plumbing?.xray) && !pipes.some(id => s.layers[id] !== false)) R.push({ k: 'xray', t: 'מצב צנרת: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
@@ -458,7 +460,7 @@ export class UI {
           col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers, x)(e.target.checked) }));
       };
       box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0 && x.seeThrough && !s.showHidden ? null : n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
-        ...x.rows.map(row)), false));
+        ...(x.id === 'el' && app.modules.electrical?.circuits ? [cabinet(app, h), h('details', { class: 'cc-more' }, h('summary', {}, 'שכבות החשמל, אחת אחת'), ...x.rows.map(row))] : x.rows.map(row))), false));
     }
     wrap.append(box);
 

@@ -505,7 +505,8 @@ function applyLayers() {
    One view {x, y, w} in sheet pt; applied once per animation frame. Pinch keeps the sheet point that was under
    the fingers' midpoint at the start under the current midpoint (zoom + pan together, no drift). */
 let rect = null, rafId = 0, pendingView = null, anim = null;
-function measure() { rect = $('#pl-svg').getBoundingClientRect(); }
+// closed inside the model the drawing has no size: the last one stays, so the view is where it was when it opens again
+function measure() { const r = $('#pl-svg').getBoundingClientRect(); if (r.width > 0 || !rect) rect = r; }
 function clampW(w) { return Math.min(Math.max(w, state.wMin), state.wMax); }
 function applyView() {
   rafId = 0; const v = pendingView; if (!v) return; pendingView = null;

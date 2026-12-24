@@ -200,7 +200,7 @@ export function buildStairs(ctx) {
     });
     scene.add(g);
     const C = P.cabinet;
-    if (C) {
+    if (C && !data.electricalCircuits) {   // with the electrical data the cabinet is drawn open, with its board: src/electrical/boards.js
       const cg = new THREE.Group(); const m = prism(C.ringITM, null, C.bottomRel, C.topRel, steel); cg.add(m, edges(m, D.provisionalEdgeColor));
       const cc = centroid(C.ringITM); cg.add(label(C.name, cc[0], cc[1], C.topRel + DS.labelLift_m));
       registry.add(cg, { floor: 'site', system: 'electrical', stage: 'finishes', layer: 'electricCabinet' }, {

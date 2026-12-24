@@ -275,7 +275,7 @@ out = {
   'steps': I['steps'], 'approval': I.get('approval'),
   'checks': checks, 'summary': {'length_m': r3(length), 'checks': len(checks), 'failed': sum(1 for c in checks if not c['ok']), 'bendsTotal_deg': round(sum(p_['bends_deg'] for p_ in pulls), 1)},
 }
-json.dump(out, open(os.path.join(ROOT, 'data/electrical/supply.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+if __name__ == '__main__': json.dump(out, open(os.path.join(ROOT, 'data/electrical/supply.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 if __name__ == '__main__':
     print('summary', out['summary']); print('pit', out['pullPit']['centreITM'], 'depth', out['pullPit']['depth_m'], 'top', pitTop); print('pulls', pulls)
     for c in checks[:0]: print(' ', 'OK ' if c['ok'] else 'XX ', c['kind'], c['ref'], c['clear_m'], '/', c['required_m'])

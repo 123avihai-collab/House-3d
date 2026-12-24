@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""ח1ב – לוח לכל יחידת דיור במרתף: מיקום הלוח ליד פתח הכניסה, צנרת הזנה ביציקת רצפת הקרקע מהלוח הראשי, ירידה ללוח.
+"""ח1ב – לוח לכל יחידת דיור במרתף, מוזן ישירות מהפילר ולא מהלוח של הבית (אביחי 24.12.2026: "כדי שאם החשמל של כל הבית קופץ, הם לא נדפקים").
+התוואי: ארון החשמל בפילר -> תא המשיכה -> תעלה ברצועה המערבית -> לאורך קיר המרתף, בתוך היציקה -> גב הלוח.
 קלט: tools/electrical/units-inputs.json + data/ (גיאומטריה) + data/electrical/supply.json (הלוח הראשי).
 פלט: data/electrical/units.json.  הרצה: python3 tools/electrical/propose_units.py"""
-import json, math, os, heapq
+import json, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import propose_supply as PS   # the way out of the pillar and the obstacles (imported: it writes nothing)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 L = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 I = L('tools/electrical/units-inputs.json'); H0 = L('data/site/origin.json')['H0']
@@ -38,37 +41,13 @@ def offset_ring(ring, d):   # outward offset of a polygon by d (miter, convex-is
         out.append((p1[0]+m[0]/ml*d/cos, p1[1]+m[1]/ml*d/cos))
     return out
 
-gs1 = next(s for s in fg['slab'] if s['id'] == I['slabRoute']['inSlab'])
-soffit = H0+gs1['bottomRel']; zSlab = soffit+I['slabRoute']['coverFromSoffit_m']+I['feeder']['conduitD_mm']/2000
-floorU = H0-2.60
-buf = I['slabRoute']['obstacleBuffer_m']
-obst = [(z['label'], z['footprintITM']) for z in fg['openZones']]+[(s['zoneLabel'], s['footprintITM']) for s in fg['slab'] if s['id'] == 'GS7']
-obst += [('פתח ברצפה', h) for h in (gs1.get('holesITM') or [])]
-obstB = [(n, offset_ring(r, buf)) for n, r in obst]
-def free_seg(a, b):
-    if not inside(((a[0]+b[0])/2, (a[1]+b[1])/2), gs1['footprintITM']): return False
-    for _, r in obstB:
-        if any(seg_x(a, b, c, d) for c, d in edges(r)) or inside(((a[0]+b[0])/2, (a[1]+b[1])/2), r): return False
-    return True
-def route(a, b):           # shortest path in the slab around the buffered obstacles (visibility graph)
-    nodes = [a, b]+[p for _, r in obstB for p in r if inside(p, gs1['footprintITM']) and not any(inside(p, rr) for _, rr in obstB if rr is not r)]
-    dist = {0: 0}; prev = {}; pq = [(0, 0)]
-    while pq:
-        d, i = heapq.heappop(pq)
-        if i == 1: break
-        if d > dist.get(i, 1e9): continue
-        for j in range(len(nodes)):
-            if j == i: continue
-            if free_seg(nodes[i], nodes[j]):
-                nd = d+math.dist(nodes[i], nodes[j])
-                if nd < dist.get(j, 1e9): dist[j] = nd; prev[j] = i; heapq.heappush(pq, (nd, j))
-    if 1 not in prev: return None
-    path = [1]
-    while path[-1] != 0: path.append(prev[path[-1]])
-    return [nodes[i] for i in reversed(path)]
+floorU = H0-2.60; soffit = H0+next(q for q in fg['slab'] if q['id'] == 'GS1')['bottomRel']
+SF = sup['feeder']['pts3d']; PIT, CC, CABR, ZIN = sup['pullPit']['centreITM'], SF[0], SF[1], SF[0][2]   # the approved route of the house feeder (10.11.2026), not searched again
+W = I['way']; O_, U_, V_ = (179590, 576235), (0.374379, 0.927276), (0.927276, -0.374379)   # the house axes, as in points.json
+loc = lambda p: ((p[0]-O_[0])*V_[0]+(p[1]-O_[1])*V_[1], (p[0]-O_[0])*U_[0]+(p[1]-O_[1])*U_[1])
+itm = lambda v, u: (O_[0]+v*V_[0]+u*U_[0], O_[1]+v*V_[1]+u*U_[1])
 
-P = I['panel']; mdb = sup['mainPanel']
-mdbOut = (mdb['faceITM'][0]+mdb['normalITM'][0]*0.1+mdb['alongITM'][0]*0.25, mdb['faceITM'][1]+mdb['normalITM'][1]*0.1+mdb['alongITM'][1]*0.25)
+P = I['panel']
 units = []; checks = []
 def chk(kind, ref, v, need, note=''): checks.append({'kind': kind, 'ref': ref, 'clear_m': r3(v), 'required_m': need, 'ok': v >= need-1e-6, 'note': note})
 for k, U in enumerate(I['units']):
@@ -106,7 +85,8 @@ for k, U in enumerate(I['units']):
                 dm = min((math.dist(room, (f_[1], f_[2])) for f_ in fx[U['id']] if vis((f_[1], f_[2]))), default=99)
                 do = min((math.dist(room, (f_[1], f_[2])) for f_ in fx[other['id']] if vis((f_[1], f_[2]))), default=99)
                 mine = dm < 99 and dm < do          # the room of this unit's fixtures (seen without crossing a concrete wall)
-                if clear >= P['gapFromOpening_m'] and mine and inside(room, bs['outlineITM']) and not in_wall(room):
+                indoor = (room[0]-c[0])*nrm[0]+(room[1]-c[1])*nrm[1] > 0.2          # behind the door, not on the open stairs outside it
+                if clear >= P['gapFromOpening_m'] and indoor and mine and inside(room, bs['outlineITM']) and not in_wall(room):
                     sc = dd
                     if not best or sc < best[0]: best = (sc, pc_, fu_, fn, clear)
             k_ += 0.05
@@ -116,63 +96,60 @@ for k, U in enumerate(I['units']):
     chk('opening', f"{U['panelId']} – מרחק מפתח קרוב", clearOp, P['gapFromOpening_m'], f"מרחק הלוח מפתח {U['door']}: {math.dist(pc, c):.2f} מ' (מרכז למרכז)")
     chk('panelWall', f"{U['panelId']} – על קיר המרתף לכל רוחבו", 1 if okWall else -1, 0, 'הלוח כולו על קיר (לא חורג מפינה או מפתח)')
     chk('panelRoom', f"{U['panelId']} – בתוך היחידה", 1 if okRoom else -1, 0, 'צד הלוח הרחוק בתוך המרתף')
-    # drop point in the slab above the panel (just off the wall face), then the slab route from the main panel
-    above = (pc[0]+nrm[0]*0.08, pc[1]+nrm[1]*0.08)        # just off the wall face, over the panel
-    dropP = above; soff = []                 # soffit (surface) run: list of plan points from the slab exit to above the panel
-    if any(inside(dropP, r) for _, r in obstB):   # over an opening / the mamad floor: slab exit at the nearest free point by a wall,
-        # then a surface run in the ceiling-wall corner along the house axes (two straight legs, hugging the walls)
-        hx = ax; hy = (-ax[1], ax[0])
-        def wall_d(q): return min(seg_pt(a_, b_, q) for a_, b_ in faces)
-        def ok_leg(p0, p1):
-            if any(seg_x(p0, p1, a_, b_) for a_, b_ in wallEdges): return False
-            n_ = max(2, int(math.dist(p0, p1)/0.1))
-            return all(inside(q, bs['outlineITM']) and not in_wall(q) for q in [(p0[0]+(p1[0]-p0[0])*i/n_, p0[1]+(p1[1]-p0[1])*i/n_) for i in range(n_+1)])
-        bestE = None
-        for i in range(-130, 131):
-            for j in range(-130, 131):
-                q = (above[0]+hx[0]*i*0.05+hy[0]*j*0.05, above[1]+hx[1]*i*0.05+hy[1]*j*0.05)
-                if not inside(q, bs['outlineITM']) or in_wall(q) or any(inside(q, r) for _, r in obstB): continue
-                if not 0.06 <= wall_d(q) <= 0.2: continue
-                for corner in ((q[0]+hx[0]*((above[0]-q[0])*hx[0]+(above[1]-q[1])*hx[1]), q[1]+hx[1]*((above[0]-q[0])*hx[0]+(above[1]-q[1])*hx[1])),
-                               (q[0]+hy[0]*((above[0]-q[0])*hy[0]+(above[1]-q[1])*hy[1]), q[1]+hy[1]*((above[0]-q[0])*hy[0]+(above[1]-q[1])*hy[1]))):
-                    if not (ok_leg(q, corner) and ok_leg(corner, above)): continue
-                    legs = [q, corner, above]
-                    hug = sum(wall_d(((legs[k][0]+legs[k+1][0])/2, (legs[k][1]+legs[k+1][1])/2)) for k in range(2))
-                    cost = math.dist(q, corner)+math.dist(corner, above)+4*hug
-                    if not bestE or cost < bestE[0]: bestE = (cost, q, corner)
-        if not bestE: raise SystemExit(f"no slab exit for {U['panelId']}")
-        dropP = bestE[1]; soff = [bestE[1], bestE[2], above]
-    soffitRun = sum(math.dist(soff[k], soff[k+1]) for k in range(len(soff)-1)) if soff else 0.0
-    inMamad = any(inside(above, r) for n, r in obst if 'ממ' in n)
-    path = route(mdbOut, dropP)
-    if path is None: raise SystemExit(f"no slab route to {U['panelId']}")
-    ln = sum(math.dist(path[i], path[i+1]) for i in range(len(path)-1))
-    for n, r in obst:
-        d = min(seg_pt(path[i], path[i+1], q) for i in range(len(path)-1) for q in r)
-        dd = min(min(seg_pt(a, b, q) for a, b in edges(r)) for q in path)
-        chk('slabObstacle', f"{U['panelId']} – {n}", min(d, dd), buf-0.001, 'מרחק אופקי של הצינור ביציקה מפתח / ממ"ד')
-    top = floorU+P['bottomAboveFloor_m']+P['height_m']
-    pts3d = [[r3(mdb['faceITM'][0]+mdb['normalITM'][0]*0.1+mdb['alongITM'][0]*0.25), r3(mdb['faceITM'][1]+mdb['normalITM'][1]*0.1+mdb['alongITM'][1]*0.25), r3(H0+mdb['bottomRel'])]]
-    pts3d += [[r3(p[0]), r3(p[1]), r3(zSlab)] for p in path]
-    zSoff = soffit-I['feeder']['conduitD_mm']/2000-0.02
-    if soffitRun > 0.01: pts3d += [[r3(q[0]), r3(q[1]), r3(zSoff)] for q in soff if math.dist(q, soff[0]) > 1e-6 or q is soff[0]]
-    pts3d += [[r3(above[0]), r3(above[1]), r3(top)]]
-    tot = sum(math.dist(pts3d[i], pts3d[i+1]) for i in range(len(pts3d)-1))
+    # ---- the feeder: pillar -> pit -> trench along the west side -> inside the cast basement wall -> the back of the panel
+    F = I['feeder']; r = F['conduitD_mm']/2000; off = W['pitchInTrench_m']*(k+W['besideMain']); zc = H0+W['centreRel']; zw = H0+W['inWallRel']-k*W['pitchInWall_m']
+    pv, pu = loc(pc); uw = W['wallAxis_u']; vs = W['strip_v']-off
+    pit = loc(PIT); cab = [loc(CC), loc(CABR)]; side_ = W['pitchInTrench_m']*(k+1)*0.5
+    q = [(*cab[0], ZIN+side_), (*cab[1], ZIN+side_), (cab[1][0]+side_, cab[1][1], ZIN+side_), (cab[1][0]+side_, cab[1][1], zc), (*pit, zc), (vs, pit[1], zc), (vs, uw, zc), (W['wallOuter_v']-W['riserOffset_m'], uw, zc), (W['wallOuter_v']-W['riserOffset_m'], uw, zw), (W['wallOuter_v'], uw, zw)]
+    inWall = [(W['wallOuter_v'], uw, zw)]
+    if abs(pu-uw) < 0.3: inWall += [(pv, uw, zw), (pv, pu, zw)]          # the panel is on this wall
+    else: inWall += [(W['crossWallAxis_v'], uw, zw), (W['crossWallAxis_v'], pu, zw), (pv, pu, zw)]
+    d3 = lambda t: sum(math.dist(t[i], t[i+1]) for i in range(len(t)-1)); to3 = lambda t: [[*(r3(x) for x in itm(a_, b_)), r3(z_)] for a_, b_, z_ in t]
+    plan = [itm(a_, b_) for a_, b_, z_ in q[4:8]]; top_ = zc+r
+    for kind, ref, val, need in PS.path_checks(plan):
+        if kind == 'basement' or (kind in ('pile', 'chamber') and val > 1.0): continue
+        chk('unitFeeder', f"FD-{U['id'].upper()} – {ref}", val+PS.halfB-r, need, 'מרחק אופקי')
+    segs = [(plan[i], plan[i+1]) for i in range(len(plan)-1)]
+    for g in PS.beams:
+        ax_ = g['axisITM']
+        if any(PS.seg_x(s_[0], s_[1], ax_[i], ax_[i+1]) for s_ in segs for i in range(len(ax_)-1)): chk('unitFeeder', f"FD-{U['id'].upper()} – {g['id']}", H0+g['bottomRel']-top_, 0.1, 'מתחת לתחתית הקורה')
+    for f_ in PS.perim['footings']:
+        if any(PS.seg_x(s_[0], s_[1], a_, b_) for s_ in segs for a_, b_ in edges(f_['ringITM'])) or any(inside(p_, f_['ringITM']) for p_ in plan): chk('unitFeeder', f"FD-{U['id'].upper()} – {f_['id']}", H0+f_['bottomRel']-top_, 0.1, 'מתחת לתחתית יסוד החומה')
+    for r_ in PS.net['runs']:
+        if r_.get('ILup') is None or r_['floor'] not in ('site', 'ground', 'unit'): continue
+        pp = r_['pts']; tot_ = sum(math.dist(pp[i], pp[i+1]) for i in range(len(pp)-1)); run_ = 0
+        for i in range(len(pp)-1):
+            for s_ in segs:
+                x_ = PS.seg_x(pp[i], pp[i+1], s_[0], s_[1])
+                if x_:
+                    il = r_['ILup']+(r_['ILdown']-r_['ILup'])*(run_+x_[0]*math.dist(pp[i], pp[i+1]))/tot_
+                    gap = max(il-top_, zc-r-(il+r_['D_mm']/1000)); chk('unitFeeder', f"FD-{U['id'].upper()} – צינור {r_['id']}", gap, 0.1, f"ø{r_['D_mm']}, תחתית {il:.2f}. הקו עובר {'מתחת' if il > top_ else 'מעל'}")
+            run_ += math.dist(pp[i], pp[i+1])
+    for w_ in fr['basementWalls']: pass
+    mids = [((a_[0]+b_[0])/2, (a_[1]+b_[1])/2) for a_, b_ in zip(inWall, inWall[1:])]
+    chk('unitFeeder', f"FD-{U['id'].upper()} – בתוך קיר המרתף", 1 if all(in_wall(itm(*m_)) for m_ in mids[:-1]) else -1, 0, 'הקטע הזה מונח בזיון הקיר לפני היציקה')
+    top = floorU+P['bottomAboveFloor_m']+P['height_m']; tot = d3(q)+d3(inWall)
+    chk('unitFeeder', f"FD-{U['id'].upper()} – יציאה בגב הלוח", min(zw-r-(top-P['height_m']), top-zw-r), 0.02, 'הצינור יוצא מהקיר מאחורי הלוח, ולא רואים אותו')
     units.append({'id': U['id'], 'name': U['name'], 'door': U['door'], 'doorKind': o['kind'], 'doorName': o['name'], 'doorSill_rel': o['sillRel'], 'warning': U.get('warning'),
       'panel': {'id': U['panelId'], 'name': f"לוח {U['name']}", 'centreITM': [r3(pc[0]), r3(pc[1])], 'faceITM': [r3(pc[0]), r3(pc[1])], 'alongITM': [r3(ax[0]), r3(ax[1])], 'normalITM': [r3(nrm[0]), r3(nrm[1])],
                 'width_m': P['width_m'], 'height_m': P['height_m'], 'depth_m': P['depth_m'], 'bottomAbs': r3(floorU+P['bottomAboveFloor_m']), 'topAbs': r3(top), 'modules': P['modules'],
-                'fromDoor_m': r3(math.dist(pc, c)), 'status': 'provisional', 'note': P['note'], 'source': f"ליד פתח {U['door']} (data/architecture/openings.json); החלטת אביחי 10.11.2026; מידות: הנחת תכנון"},
-      'feeder': {'id': f"FD-{U['id'].upper()}", 'from': 'MDB', 'to': U['panelId'], 'protection': I['feeder']['protection'], 'cable': I['feeder']['cable'], 'conduit': I['feeder']['conduit'],
-                 'conduitD_mm': I['feeder']['conduitD_mm'], 'pts3d': pts3d, 'slabLength_m': r3(ln), 'soffitRun_m': r3(soffitRun), 'slabExitITM': [r3(dropP[0]), r3(dropP[1])], 'length_m': r3(tot), 'cableLength_m': r3(tot+2.0), 'dropInMamadZone': inMamad,
-                 'status': 'provisional', 'source': 'tools/electrical/propose_units.py'},
+                'fromDoor_m': r3(math.dist(pc, c)), 'status': 'provisional', 'note': P['note'], 'source': f"בתוך היחידה, ליד פתח {U['door']} (data/architecture/openings.json); מידות: הנחת תכנון"},
+      'feeder': {'id': f"FD-{U['id'].upper()}", 'from': 'PIL', 'to': U['panelId'], 'protection': F['protection'], 'cable': F['cable'], 'conduit': F['conduit'], 'conduitD_mm': F['conduitD_mm'],
+                 'ground3d': to3(q), 'wall3d': to3(inWall), 'wallLength_m': r3(d3(inWall)), 'length_m': r3(tot), 'cableLength_m': r3(tot+2.0), 'status': 'provisional', 'source': 'tools/electrical/propose_units.py'},
       'meter': {'id': U['meterId'], 'type': I['subMeter']['type'], 'where': I['subMeter']['where'], 'modules': I['subMeter']['modules']}})
+for kind, ref, val, need in PS.path_checks([p_[:2] for p_ in SF[1:-1]]):   # the approved feeder against the plans as they are now
+    if kind not in ('pile', 'chamber') or val < 1.0: chk('mainFeeder', f'קו הבית – {ref}', val, need, 'התוואי שאושר מול הנתונים של היום')
+half = W['pitchInTrench_m']*len(units)/2+0.1; vm = W['strip_v']-W['pitchInTrench_m']*(W['besideMain']+0.5); pu_ = loc(PIT)[1]
+trench = [{'from': [r3(x) for x in itm(vm, pu_)], 'to': [r3(x) for x in itm(vm, W['wallAxis_u'])]}, {'from': [r3(x) for x in itm(vm, W['wallAxis_u'])], 'to': [r3(x) for x in itm(W['wallOuter_v']-W['riserOffset_m'], W['wallAxis_u'])]}]
+gs5 = next(q for q in fg['slab'] if q['id'] == 'GS5')
+trench = {'segments': trench, 'width_m': r3(2*half), 'bottomAbs': r3(H0+W['centreRel']-0.12), 'topAbs': r3(H0+gs5['bottomRel']-0.30), 'note': W['note']}
 out = {'_doc': 'ח1ב – לוחות יחידות הדיור במרתף. נוצר ע"י tools/electrical/propose_units.py – לא לערוך ידנית. הצעת תכנון (provisional).',
        'status': 'proposal', 'source': 'tools/electrical/propose_units.py + tools/electrical/units-inputs.json', 'decision': I['decision'],
-       'units': units, 'subMeter': I['subMeter'], 'slabRoute': I['slabRoute'], 'drop': I['drop'], 'steps': I['steps'],
-       'levels': {'unitFloorAbs': r3(floorU), 'slabSoffitAbs': r3(soffit), 'conduitInSlabAbs': r3(zSlab), 'source': 'רצפת המרתף ‎-2.60; תחתית GS1 (data/structure/floor-ground.json)'},
+       'units': units, 'trench': trench, 'sleeve': I['sleeve'], 'subMeter': I['subMeter'], 'steps': I['steps'],
+       'levels': {'unitFloorAbs': r3(floorU), 'source': 'רצפת המרתף ‎-2.60'},
        'checks': checks, 'summary': {'checks': len(checks), 'failed': sum(1 for c in checks if not c['ok'])}}
 json.dump(out, open(os.path.join(ROOT, 'data/electrical/units.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(out['summary'])
-for u in units: print(u['panel']['id'], u['panel']['centreITM'], u['panel']['fromDoor_m'], 'slab', u['feeder']['slabLength_m'], 'soffit', u['feeder']['soffitRun_m'], 'total', u['feeder']['length_m'], 'mamad', u['feeder']['dropInMamadZone'], len(u['feeder']['pts3d']))
+for u in units: print(u['panel']['id'], [r3(x) for x in loc(u['panel']['centreITM'])], u['panel']['fromDoor_m'], 'wall', u['feeder']['wallLength_m'], 'total', u['feeder']['length_m'])
 for c in checks:
     if not c['ok'] or c['clear_m'] < 0.5: print('  ', 'OK' if c['ok'] else 'XX', c['ref'], c['clear_m'])

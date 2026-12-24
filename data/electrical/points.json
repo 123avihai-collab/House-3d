@@ -4422,6 +4422,42 @@
    "panel": "MDB"
   },
   {
+   "id": "G-ENT-05",
+   "zone": "G-ENT",
+   "floor": "ground",
+   "type": "ר",
+   "typeName": "תריס",
+   "role": "shutter",
+   "label": "הכנה למפסק תריס G15",
+   "ITM": [
+    179598.189,
+    576235.598
+   ],
+   "loc": [
+    7.37,
+    3.62
+   ],
+   "mount": "wall",
+   "normalITM": [
+    0.374,
+    0.927
+   ],
+   "normalLoc": [
+    -0.00041357250388833185,
+    0.9999999144788885
+   ],
+   "floorRel": 0.0,
+   "heightAboveFloor": 1.1,
+   "H": 281.6,
+   "layer": "switches",
+   "status": "proposal",
+   "heightKey": "shutterSwitch",
+   "window": "G15",
+   "windowHeadRel": 3.65,
+   "prepared": true,
+   "panel": "MDB"
+  },
+  {
    "id": "G-COR-01",
    "zone": "G-COR",
    "floor": "ground",
@@ -9569,7 +9605,7 @@
    "status": "proposal",
    "heightKey": "boiler",
    "heater": "HTR-UNIT2@roof",
-   "panel": "MDB"
+   "panel": "DB-U2"
   },
   {
    "id": "R-ROOF-03",
@@ -9603,7 +9639,7 @@
    "status": "proposal",
    "heightKey": "boiler",
    "heater": "HTR-UNIT1@roof",
-   "panel": "MDB"
+   "panel": "DB-U1"
   },
   {
    "id": "R-ROOF-04",
@@ -10592,6 +10628,11 @@
    "text": "G-ENT-02: גובה 1.1 לפי הטבלה (switch)"
   },
   {
+   "ref": "G-ENT-05/h",
+   "ok": true,
+   "text": "G-ENT-05: גובה 1.1 לפי הטבלה (shutterSwitch)"
+  },
+  {
    "ref": "G-COR-01/h",
    "ok": true,
    "text": "G-COR-01: גובה 0.3 לפי הטבלה (socket)"
@@ -11398,7 +11439,7 @@
    "ר": 8,
    "נ": 10
   },
-  "points": 209,
+  "points": 210,
   "switchStations": 26,
   "coves_m": 56.646,
   "checksFailed": 0

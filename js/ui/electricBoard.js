@@ -6,23 +6,26 @@ import { WAY } from '../../src/electrical/circuits.js';
 const iso = (t) => `\u2066${t}\u2069`;   // figures keep their direction inside Hebrew
 const FL = { ground: 'קומת קרקע', first: "קומה א'", unit: 'יחידות הדיור', all: 'כל הבית' };
 
-export function electricBoard(app, h) {
-  const C = app.data.electricalCircuits; if (!C) return null;
-  const S = app.store, B = C.boards.find(b => b.id === 'MDB'), line = Object.fromEntries(C.lines.map(l => [l.id, l])), tr = (a, b) => h('tr', {}, h('td', {}, a), h('td', {}, b));
-
-  // the house before the plaster, open from above, with the lines and the chases
-  const view = (fl, id = null, fly = true) => {
+// the house before the plaster, open from above, with the lines and the chases. box = what to look at (default: the line, or the lines of the floor)
+export function electricView(app) {
+  const S = app.store;
+  return (fl, id = null, fly = true, at = null) => {
     const cur = S.get(), on = { ground: ['ground'], first: ['ground', 'first'], unit: ['unit'], all: ['unit', 'ground', 'first', 'roof'] }[fl];
     const floors = Object.fromEntries(Object.entries(cur.floors).map(([k, f]) => [k, k === 'site' ? f : { ...f, visible: on.includes(k), opacity: 1, ceiling: fl === 'all' || k !== on.at(-1), slab: true }]));
     S.set({ stageIndex: app.registry.stepById('electricalRough'), floors, systemFilter: null, elCircuit: id, section: { ...cur.section, hOn: false, vOn: false }, showHidden: false,
       layers: { ...cur.layers, ...Object.fromEntries(['elLines', 'elSupply', 'elShutters', 'lighting', 'sockets', 'elPower', 'switches', 'comm', 'blockWalls'].map(l => [l, true])), plannedHeights: false, buildingLines: false }, ...(cur.plumbing ? { plumbing: { ...cur.plumbing, xray: false } } : {}) }, { label: 'elView' });
     app.tools.inspect.clear(); if (!fly) return;
-    const box = new THREE.Box3(); for (const it of app.registry.items) if (it.meta.line && it.object.visible && (id ? it.meta.line === id : fl === 'all' || it.tags.floor === fl)) box.expandByObject(it.object);
+    const box = at || new THREE.Box3(); if (!at) for (const it of app.registry.items) if (it.meta.line && it.object.visible && (id ? it.meta.line === id : fl === 'all' || it.tags.floor === fl)) box.expandByObject(it.object);
     if (box.isEmpty()) return;
     const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2, cam = app.viewer.camera, f = app.ui.freeArea(), t = Math.tan(cam.fov * Math.PI / 360);
-    app.ui.flyCentred(c, new THREE.Vector3(0.45, 1, 0.75).normalize(), Math.max(4, r / t / Math.min(1, cam.aspect, f.h / f.H) * app.data.electricalDisplay.circuits.viewFit)); app.viewer.invalidate();
+    app.ui.flyCentred(c, new THREE.Vector3(0.45, 1, 0.75).normalize(), Math.max(4, r / t / Math.min(1, f.w / f.H, f.h / f.H) * app.data.electricalDisplay.circuits.viewFit)); app.viewer.invalidate();
   };
-  const floorOf = (l) => { const f = new Set(l.segs.map(s => s.floor)); return f.has('roof') ? 'all' : f.has('first') ? 'first' : f.has('ground') ? 'ground' : 'unit'; };
+}
+export const floorOf = (l) => { const f = new Set(l.segs.map(s => s.floor)); return f.has('roof') ? 'all' : f.has('first') ? 'first' : f.has('ground') ? 'ground' : 'unit'; };
+
+export function electricBoard(app, h) {
+  const C = app.data.electricalCircuits; if (!C) return null;
+  const S = app.store, B = C.boards.find(b => b.id === 'MDB'), line = Object.fromEntries(C.lines.map(l => [l.id, l])), tr = (a, b) => h('tr', {}, h('td', {}, a), h('td', {}, b)), view = electricView(app);
 
   const info = h('div', { class: 'elinfo' }), tiles = new Map();
   const pick = (d, go = true) => {
@@ -42,6 +45,9 @@ export function electricBoard(app, h) {
 
   const el = h('div', { class: 'elboard' },
     h('p', { class: 'warn' }, 'הצעה, לא לביצוע: אין תוכנית של מתכנן חשמל. חשמלאי מוסמך צריך לאשר.'),
+    h('button', { class: 'primary elopen', onclick: () => app.ui.panelView.open('MDB') }, 'פתח את לוח החשמל'),
+    h('div', { class: 'btns' }, C.boards.map(b => h('button', { class: 'small', onclick: () => app.ui.panelView.open(b.id) }, b.short))),
+    h('p', { class: 'muted' }, 'לוח חי: מרימים ומורידים מאזים, ורואים מה דולק ומה נופל.'),
     h('h4', {}, 'חשמל בקירות, לפני הטיח'),
     h('div', { class: 'btns' }, ['ground', 'first', 'unit', 'all'].map(f => h('button', { class: 'small', onclick: () => view(f) }, FL[f])), h('button', { class: 'small', onclick: () => { view('ground', null, false); const it = app.registry.items.find(i => i.meta.id === C.riser.id); app.tools.search.show(it); } }, "העלייה לקומה א'")),
     h('div', { class: 'ellegend' }, K.map(k => h('span', { style: `--c:${k.color}` }, k.label))),
@@ -50,7 +56,7 @@ export function electricBoard(app, h) {
     h('table', { class: 'kv' }, tr('מפסק ראשי', `מנתק את כל הבית, ${iso(B.head[0].text)}`), tr('מפסקים משניים', `${B.rcds} מפסקי פחת. כל אחד מגן על קבוצה`), tr('מאזים', `${B.breakers}, מהם ${B.groups.flatMap(g => g.circuits).filter(c => c.reserve).length} שמורים למשהו שעוד לא נסגר`), tr('מקום בלוח', `${B.used} מודולים בשימוש, ${B.spare} פנויים. ${B.rows} שורות של ${B.rowModules}`), tr('מידות', `${iso(B.box[0] + '×' + B.box[1])} מ'. דרוש גובה ${B.needHeight_m} מ'`), tr('חלוקה לפאזות', 'קילוואט, לפני מקדם: ' + Object.entries(B.phases_kW).map(([k, v]) => iso(`${k} ${v}`)).join(' · ')), ...B.head.slice(1).map(x => tr(x.name, x.note))),
     h('p', { class: 'muted' }, 'לחיצה על מאז מציגה במודל רק את הקו שלו. אפור מקווקו = מקום שמור.'), info,
     ...B.groups.map(group), h('div', { class: 'elgrp' }, h('div', { class: 'elrcd' }, h('b', {}, 'תקשורת וצינורות שמורים'), h('small', { class: 'muted' }, C.commCabinet.note)), h('div', { class: 'elbrs' }, comm.map(tile))),
-    ...C.boards.filter(b => b.id !== 'MDB').map(b => group({ name: `לוח יחידה ${b.id}`, circuits: b.circuits, why: b.head })));
-  if (sel) { const d = [...C.boards.flatMap(b => [...(b.groups || []).flatMap(g => g.circuits), ...(b.circuits || [])]), ...comm].find(d => d.id === sel); if (d) pick(d, false); }
+    ...C.boards.filter(b => b.id !== 'MDB').flatMap(b => b.groups.map(g => group({ ...g, name: `${b.name}: ${g.name}` }))));
+  if (sel) { const d = [...C.boards.flatMap(b => [...b.groups.flatMap(g => g.circuits)]), ...comm].find(d => d.id === sel); if (d) pick(d, false); }
   return el;
 }

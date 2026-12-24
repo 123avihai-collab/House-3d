@@ -280,7 +280,7 @@ export class UI {
     this.$('panelToggle')?.classList.toggle('on', open);
     if (persist) try { localStorage.setItem('panelState', JSON.stringify({ open, wide })); } catch {}
     // the model fills the window; the part the panel covers is reported to the viewer, which centres the picture in the free area
-    const rs = () => { const r = this.$('panel').getBoundingClientRect(), on = this.panelOpen(), m = this.isMobile();
+    const rs = () => { const pv = b.contains('pv-open'), r = this.$(pv ? 'pv' : 'panel').getBoundingClientRect(), on = pv || this.panelOpen(), m = this.isMobile();
       this.app.viewer.dock = { right: on && !m ? r.width : 0, bottom: on && m && !b.contains('panel-wide') ? r.height : 0 };
       const st = document.documentElement.style; st.setProperty('--dock-r', (m ? 0 : r.width + 12) + 'px'); st.setProperty('--dock-b', (m ? r.height + 8 : 0) + 'px');
       window.dispatchEvent(new Event('resize')); };
@@ -933,9 +933,9 @@ export class UI {
       h('div', { class: 'btns' }, h('button', { class: 'small', onclick: () => app.store.set({ systemFilter: null }, { label: 'all' }) }, 'הצג את כל המערכות'))) : null;
     const UN = app.data.electricalUnits;
     const units = UN ? h('div', {},
-      h('h4', {}, 'ח1ב – לוח לכל יחידת דיור (הצעה)'),
+      h('h4', {}, 'לוח לכל יחידת דיור, ישירות מהפילר (הצעה)'),
       h('table', { class: 'kv' }, ...UN.units.map(u => tr(`${u.panel.id} · ${u.name}`, `ליד ${u.door} · ${u.feeder.protection} · ${u.feeder.length_m.toFixed(1)} מ'${u.warning ? ' · ⚠' : ''}`)),
-        tr('מוני משנה', `${UN.subMeter.count} × ${UN.subMeter.type} – ${UN.subMeter.where}`), tr('בדיקות', `${UN.summary.checks} · נכשלו ${UN.summary.failed}`)),
+        tr('מונים', `${UN.subMeter.count} × ${UN.subMeter.type} – ${UN.subMeter.where}`), tr('בדיקות', `${UN.summary.checks} · נכשלו ${UN.summary.failed}`)),
       h('div', { class: 'list' }, UN.units.map(u => h('button', { class: 'li', onclick: () => {
         const cur = app.store.get(); app.store.set({ stageIndex: app.registry.stepById('finishes'), layers: { ...cur.layers, elSupply: true }, plumbing: { ...(cur.plumbing || {}), xray: true }, showHidden: true }, { label: 'elUnit' });
         const it = E?.items.find(i => i.meta.id === u.panel.id); if (it) app.tools.search.show(it); } }, `הצג את ${u.panel.id}`)))) : null;
@@ -1143,7 +1143,7 @@ export class UI {
   // the part of the picture nothing covers (panel / card / toolbar), in pixels of the canvas
   freeArea() {
     const c = this.app.viewer.renderer.domElement.getBoundingClientRect(), f = { l: 0, r: c.width, t: 0, b: c.height }, m = this.isMobile();
-    for (const id of ['topbar', 'panel', 'info']) {
+    for (const id of ['topbar', 'panel', 'info', 'pv']) {
       const e = this.$(id); if (!e || e.classList.contains('hidden')) continue; const q = e.getBoundingClientRect(); if (!q.width) continue;
       if (id === 'topbar') f.t = Math.max(f.t, q.bottom - c.top); else if (m) f.b = Math.min(f.b, q.top - c.top); else f.r = Math.min(f.r, q.left - c.left);
     }

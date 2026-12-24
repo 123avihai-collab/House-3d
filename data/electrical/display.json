@@ -109,5 +109,41 @@
    "recess_m": 0.05,
    "back": "#c9ced3"
   }
+ },
+ "trenchUnitColor": "#a0522d",
+ "cabinet": {
+  "_doc": "הארון בפילר: עובי פח, דלתות, זווית פתיחה (תצוגה)",
+  "color": "#8c979f",
+  "sheet_m": 0.012,
+  "openDeg": 105,
+  "seconds": 0.7,
+  "handle_m": [
+   0.018,
+   0.12,
+   0.025
+  ],
+  "handleColor": "#33393e",
+  "signColor": "#ffd23f",
+  "sign_m": 0.13,
+  "backBoard": "#d8dcdf"
+ },
+ "live": {
+  "_doc": "המצב החי: צבעים וזוהר (תצוגה)",
+  "dead": "#8d949a",
+  "lampOff": "#6d7278",
+  "lampOn": "#fff2b0",
+  "halo": "#ffe08a",
+  "halo_m": 0.9,
+  "haloOpacity": 0.75,
+  "feedColor": "#e6007a",
+  "viewDist_m": {
+   "PIL": 2.6,
+   "DB-P": 1.05
+  },
+  "feedR_m": 0.045,
+  "ledR_m": 0.006,
+  "ledOn": "#27d07a",
+  "ledOff": "#8d949a",
+  "ledTrip": "#ff7a00"
  }
 }

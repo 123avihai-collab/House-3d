@@ -43,7 +43,8 @@ import { SearchTool } from './tools/search.js';
 import { LabelManager } from './core/labels.js';
 import { Proposals } from './tools/proposals.js';
 import { Navigation, Minimap } from './tools/navigation.js';
-import { UI } from './ui/ui.js';
+import { UI, h } from './ui/ui.js';
+import { PanelView } from './ui/panelView.js';
 import { HouseFrame } from './core/houseFrame.js';
 
 window.__errors = [];
@@ -105,6 +106,7 @@ async function main() {
     // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
     proposals: true, proposalShow: {},
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
+    elLive: { on: false, conn: true, scn: 'normal', off: [], trip: [] },   // the breakers: what is on, what is off, what tripped (src/electrical/live.js)
     quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },
   };
   const store = new StateStore(defaults);
@@ -122,14 +124,14 @@ async function main() {
   app.sun.center.copy(plotCenter);
   app.environment = environment;
   environment.attach(app);
-  app.modules = { plumbing, electrical, finishes, windows }; plumbing?.attach(app); finishes?.attach(app);
+  app.modules = { plumbing, electrical, finishes, windows }; plumbing?.attach(app); finishes?.attach(app); electrical?.boards?.attach(app);
   app.tools.shutter = new ShutterView(app);
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();
   registry.compactor = (fresh) => { compactRegistry(registry, viewer.scene, fresh); viewer.invalidate(); };   // layers built later (registry.defer) – compacted the same way
   app.frame = new HouseFrame(app);   // X / Y / Z of the house (origin: data/site/house-axes.json)
   app.tools.section = new SectionTool(app);   // before the UI: the stage bar's "גובה קיר" row reads its floors / fill colours
-  app.ui = new UI(app);
+  app.ui = new UI(app); app.ui.panelView = new PanelView(app, h);   // the electric board, alive
   app.nav = new Navigation(app);
   app.tools.inspect = new InspectTool(app);
   app.tools.measure = new MeasureTool(app);

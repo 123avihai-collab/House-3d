@@ -503,6 +503,11 @@ def run_zone(z):
             if area.is_empty or area.area < 0.5: area = zp
         lp = kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
         place_ceiling(z, lp, 'נקודת תאורה בתקרה'); placed['מ'] += len(lp)
+    # boxes with no motor in the plans (Avihai 24.12.2026: "every shutter box must get power"): a prepared switch, not counted against the Excel
+    for oid in z.get('preparedShutters', []):
+        o = OPN[oid]; c = to_loc(*o['centerITM']); ax = o['axisITM']; a = (ax[0] * VV[0] + ax[1] * VV[1], ax[0] * UU[0] + ax[1] * UU[1]); keep = placed['ר']
+        q, n = min(((s_[0], s_[1], s_[2]) for s_ in (snap_to_wall(edges, c[0] + sg * a[0] * (o['width_m'] / 2 + RU['openingSetback_m']), c[1] + sg * a[1] * (o['width_m'] / 2 + RU['openingSetback_m'])) for sg in (1, -1)) if s_ and zp.buffer(0.3).contains(Point(s_[1]))), key=lambda x: x[0])[1:]
+        p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}', q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); p['prepared'] = True; placed['ר'] = keep
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)
     zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': z['floor'], 'panel': z['panel'], 'counts': z['counts'],
@@ -542,6 +547,7 @@ for z in INP['zones']: run_zone(z)
 # ---------------------------------------------------------------- the panel of every point
 zmap = {z['id']: z for z in INP['zones']}
 for p in points: p['panel'] = 'MDB' if p['floor'] == 'roof' or p['zone'] == 'G-STAIR' else zmap[p['zone']]['panel']
+for p in points: p['panel'] = INP.get('panelOf', {}).get(p['id'], p['panel'])   # the boilers of the units: each on the board of its unit (Avihai 24.12.2026)
 
 # ---------------------------------------------------------------- shutter circuits: panel -> switch -> switch, and switch -> motor
 SC = INP['shutterCircuits']; WIN = J('data/architecture/windows.json')['items']; shc = []
@@ -551,17 +557,21 @@ plen = lambda q: r3(sum(math.dist(q[i], q[i + 1]) for i in range(len(q) - 1)))
 for C in SC['circuits']:
     sw = [p for p in points if p['type'] == 'ר' and p['floor'] == C['floor']]
     motors = []
+    prep = {x['window']: x['with'] for x in SC['prepared']}; VIA = {x['window']: x['via'] for x in SC['prepared'] if x.get('via')}
     for p in sw:
-        for w in [w for w in WIN if w['id'] == p['window'] and w.get('shutter')]:
+        for w in [w for w in WIN if w.get('box') and (w['id'] == p['window'] if w.get('shutter') else prep.get(w['id']) == p['window'])]:
+            ready = not w.get('shutter')
             B, h = w['box'], w['width_m'] / 2; o = to_loc(*w['originITM']); f = lambda a: (a[0] * VV[0] + a[1] * VV[1], a[0] * UU[0] + a[1] * UU[1])
             u, v = f(w['uITM']), f(w['vITM']); d = (p['loc'][0] - o[0], p['loc'][1] - o[1]); s = 1 if d[0] * u[0] + d[1] * u[1] >= 0 else -1
             su = d[0] * u[0] + d[1] * u[1]; at = lambda a, b, z: (o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b, H0 + z)
             z = B['z'][1] - SC['junction']['belowBoxTop_m']; vi = w['wallV'][0] + SC['junction']['insetFromInnerFace_m']
             path = [(*p['loc'], p['H']), at(su, vi, p['H'] - H0), at(su, vi, z), at(s * h, vi, z)]
-            m = dict(window=w['id'], switch=p['id'], side=s, boxITM=at3(at(s * h, vi, z)), cable3d=[at3(q) for q in path], length_m=plen(path), motor_Nm=w['shutter']['motor_Nm'], amps=w['shutter']['amps'] or SC['typicalAmps_strong'], ampsKnown=w['shutter']['amps'] is not None)
+            if w['id'] in VIA:   # the switch is on another wall: inside the concrete wall and over to the window
+                q = VIA[w['id']]; end = path[-1]; path = [path[0], (*q['pts'][0], p['H']), *[(*x, H0 + q['z']) for x in q['pts']], (*end[:2], H0 + q['z']), end]
+            m = dict(window=w['id'], switch=p['id'], side=s, boxITM=at3(at(s * h, vi, z)), cable3d=[at3(q) for q in path], length_m=plen(path), **(dict(motor_Nm=None, amps=SC['typicalAmps_strong'], ampsKnown=False, prepared=True) if ready else dict(motor_Nm=w['shutter']['motor_Nm'], amps=w['shutter']['amps'] or SC['typicalAmps_strong'], ampsKnown=w['shutter']['amps'] is not None)))
             if w.get('variant'): m['variant'] = w['variant']
             motors.append(m)
-    live = [m for m in motors if (m.get('variant') or {}).get('show') != 'changed']
+    live = [m for m in motors if not m.get('prepared') and (m.get('variant') or {}).get('show') != 'changed']
     shc.append({**C, 'breaker': SC['breaker'], 'rcd_mA': SC['rcd_mA'], 'supplyCable': SC['supplyCable'], 'motorCable': SC['motorCable'], 'amps': round(sum(m['amps'] for m in live), 2),
                 'motorLength_m': r3(sum(m['length_m'] for m in live)), 'motors': motors})
 json.dump({'_doc': 'מעגלי התריסים: קו מהלוח למפסקים, ומכל מפסק למנוע בקצה ארגז התריס. נוצר ע"י tools/electrical/propose_points.py – לא לערוך ידנית.', 'status': SC['status'], 'source': SC['source'], 'conduitD_mm': SC['conduitD_mm'], 'junction': SC['junction'], 'circuits': shc},

@@ -31,6 +31,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
   page.on('requestfailed', r => errors.push('request failed: ' + r.url()));
   await page.goto(url);
   await page.waitForFunction(() => window.__ready === true || (window.__errors && window.__errors.length), null, { timeout: 120000 });
+  if (!await page.evaluate(() => !!window.__app)) throw new Error('load: ' + JSON.stringify(await page.evaluate(() => window.__errors)));
   await page.waitForTimeout(1000);
   const info = await page.evaluate(async () => {
     const a = window.__app, W = a.modules.finishes.tiling;

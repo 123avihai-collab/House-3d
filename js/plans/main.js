@@ -838,7 +838,7 @@ function drawCard(t, id) {
       `<div class="sec"><h3>מחובר אל</h3><div class="links">${[...p.beams.map((b) => go('beam:' + b, b)), ...p.walls.map((w) => go('wall:' + w, 'קיר ' + w)), ...p.footings.map((f) => go('footing:' + f, 'יסוד ' + f))].join('') || '<span class="note">לא שויך לקורה או לקיר בתוכנית הזו</span>'}</div></div>` +
       `<div class="sec"><h3>השורה בטבלת הכלונסאות (K-400)</h3>${kv(d.pileTableColumns.filter((c) => c.key !== 'id').map((c) => [esc(c.label), esc(tb[c.key] ?? '—')]))}` +
       `<p class="note warn">שימו לב: בטבלה הכותרות "זיון כלונס" ו"קוצים לעמודים" נראות מוחלפות. ${det.longBars[String(p.diameter_m)]}Φ16 תואם את חתך A-A (זיון הכלונס). לבירור מול הקונסטרוקטור.</p></div>` +
-      `<p class="note">${esc(p.tipNote || '')}</p>` + srcLine(p.source);
+      `<p class="note">${esc(p.tipNote || '')}</p>` + (p.modelHeadRel != null ? `<p class="note warn">במודל הראש ב-${f2(p.modelHeadRel)}: ${esc(p.headNote || '')}</p>` : '') + srcLine(p.source);
   } else if (t === 'beam') {
     const b = state.beams[id];
     const tie = b.rebar.find((r) => role(r.desc) === 'tie');

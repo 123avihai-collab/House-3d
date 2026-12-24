@@ -141,6 +141,8 @@ def main():
            'pileTableColumns': SHEET['pileTable']['columns'], 'piles': [], 'beams': [], 'pileCaps': [], 'basementWalls': []}
     for p in piles['piles']:
         e = byId.get('P' + p['id'], {})
+        if 'sheetHeadRel' in p:   # a proposal of ours in the model: the plan keeps the level of the sheet and says what the model has
+            p = dict(p, modelHeadRel=p['headRel'], headRel=p['sheetHeadRel'], tipRel=r3(p['sheetHeadRel'] - p['length_m']))
         out['piles'].append(dict(p, rebar=rebar_rows(e), volume_m3=r3(math.pi / 4 * p['diameter_m'] ** 2 * p['length_m']), table=table.get(p['id'])))
     for b in fr['groundBeams']:
         if not b.get('axisITM'):

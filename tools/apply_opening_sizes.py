@@ -21,6 +21,17 @@ def main(check=False):
     for w in B['walls']:
         a, b = w['axisITM']; L = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5; u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
         touched = False
+        for o in w['openings']:         # a window over the joint of two merged parts was cut only in the part of its centre (F02, a toilet window half swallowed, Avihai 25.12.2026)
+            q = OP.get(o['id'])
+            if not q or not o.get('clip') or not w.get('mergedFrom') or sum(x['id'] == o['id'] for x in w['openings']) > 1: continue
+            c = (q['centerITM'][0] - a[0]) * u[0] + (q['centerITM'][1] - a[1]) * u[1]; lo, hi = r3(max(0, c - q['width_m'] / 2)), r3(min(w['length_m'], c + q['width_m'] / 2))
+            if o['s0'] - lo < 0.004 and hi - o['s1'] < 0.004: continue
+            log.append((w['id'], o['id'], 'over the joint', (o['s0'], o['s1']), (lo, hi))); touched = True; o['s0'], o['s1'] = lo, hi
+            o['clip'] = [k for k, v in (('L', c - q['width_m'] / 2 < -0.004), ('R', c + q['width_m'] / 2 > w['length_m'] + 0.004)) if v]
+            mine = [lt for lt in w['lintels'] if lt['opening'] == o['id']]; m = next(lt for lt in mine if not lt.get('stubOf')); w['lintels'] = [lt for lt in w['lintels'] if lt is m or lt not in mine]
+            m['s0'], m['s1'] = min(lt['s0'] for lt in mine), max(lt['s1'] for lt in mine); m['length_m'] = r3(m['s1'] - m['s0']); m['bearL_m'], m['bearR_m'] = r3(max(0, lo - m['s0'])), r3(max(0, m['s1'] - hi))
+            m['continues'] = []; m.pop('continuedIn', None)
+            if m['s1'] > w['length_m'] - 0.005: m['onConcrete'] = sorted(set(m['onConcrete']) | {'R'})     # the run ends on concrete (FW6)
         for o in w['openings']:
             q = OP.get(o['id'])
             if not q or q.get('castFrame'): continue

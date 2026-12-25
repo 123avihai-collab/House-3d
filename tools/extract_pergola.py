@@ -35,6 +35,7 @@ def main():
     lines = sorted({round(v.dxf.start.x, 1) for v in gag if v.dxftype() == 'LINE' and v.dxf.layer == 'A-FLOR' and abs(v.dxf.start.x - v.dxf.end.x) < .5
                     and abs(min(v.dxf.start.y, v.dxf.end.y) + 482) < 2 and abs(max(v.dxf.start.y, v.dxf.end.y) + 172) < 2})
     big = [(a, b) for a, b in zip(lines, lines[1:]) if 38 < b - a < 42]
+    pitch = big[1][0] - big[0][0]; big += [(a, b) for a, b in zip(lines, lines[1:]) if 42 < b - a < 65 and abs(a - big[-1][0] - pitch) < 1]     # the last one is drawn on the pitch but 59 cm wide (it was dropped, Avihai 25.12.2026)
     lau = [g for g in G if '957492' in g[0]]
     sets = [
         {'id': 'PG', 'name': 'צלעות הפרגולה ליד הבריכה', 'floor': 'ground', 'step': 'cladding', 'mat': 'pergolaAlu', 'bottomRel': SEC[0], 'topRel': SEC[1], 'section_mm': [40, 60], 'material': 'אלומיניום', 'status': 'architect',
@@ -47,7 +48,7 @@ def main():
          'ribs': [ring(g[1] + dx, g[2] + dx, g[3] + dy, g[4] + dy) for g in lau]},
         {'id': 'PN', 'name': 'צלעות הפרגולה העליונה', 'floor': 'roof', 'step': 'roofBeams', 'mat': 'concreteBeam', 'bottomRel': UP[0], 'topRel': UP[1], 'section_mm': [400, 550], 'material': 'לא ברור: בטון או אלומיניום', 'status': 'provisional',
          'source': f'{PLAN} בלוק gag, שכבה A-FLOR, זוגות קווים 40 ס"מ כל מטר; הגובה זמני, כמו קורות המסגרת ב-K-41',
-         'ask': 'בתוכנית הגג יש צלעות ברוחב 40 ס"מ כל מטר. כתוב "פרגולת בטון" וגם "הצללת אלומיניום". אין גובה, והן לא מופיעות ב-K-41.', 'whom': 'קונסטרוקטור, אדריכל',
+         'ask': 'בתוכנית הגג 15 צלעות כל מטר: 14 ברוחב 40 ס"מ והאחרונה, ליד קיר הפינה, מצוירת 59 ס"מ. בתוכנית כתוב "פרגולת בטון, 40% הצללה", ובחזיתות "פרגולת בטון בנויה, הצללת אלומיניום 40%". אין גובה, והן לא מופיעות ב-K-41.', 'whom': 'קונסטרוקטור, אדריכל',
          'ribs': [ring(a + dx, b + dx, -482.0 + dy, -172.0 + dy) for a, b in big]},
     ]
     out = {'_doc': 'צלעות הפרגולות לפי האדריכל. נוצר ע"י tools/extract_pergola.py, לא לערוך ידנית. ribs = מתאר ITM של כל צלע; מפלסים מ-±0.00.',

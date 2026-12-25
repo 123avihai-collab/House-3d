@@ -222,6 +222,8 @@ def model_prisms(G):
             pcs += [(f_['ringITM'], f_.get('holesITM', []), f_['bottomRel'], f_['topRel']) for f_ in w.get('raisedITM') or []]
             for r_, h_, b_, t_ in pcs: P.append(dict(id=w['id'], kind='concrete', poly=poly_(r_, h_), bottom=b_, top=t_, floor=fl, src=w['source']))
         for c in D['columns']: P.append(dict(id=c['id'], kind='column', poly=poly_(c['footprintITM']), bottom=c['bottomRel'], top=c['topRel'], floor=fl, src=c['source']))
+        for c in D['columns']:   # the foot of a column wider than the upstand beam it stands on: without it the plaster stops over the beam and leaves holes (C1, Avihai 25.12.2026)
+            for q in (c.get('foot') or {}).get('pieces', []): P.append(dict(id=c['id'], kind='column', poly=poly_(q['ringITM']), bottom=q['bottomRel'], top=c['bottomRel'], floor=fl, src=c['source']))
         for c in D.get('basementWallCaps') or []: P.append(dict(id=c['wall'], kind='concrete', poly=poly_(c['footprintITM'], c.get('holesITM', [])), bottom=c['bottomRel'], top=c['topRel'], floor='unit', src=c['source']))
     for w in G['FR']['basementWalls']:
         pcs = [(p_['ringITM'], p_.get('holesITM', [])) for p_ in w['partsITM']] if w.get('partsITM') else [(w['footprintITM'], w.get('holesITM', []))]

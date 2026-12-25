@@ -203,7 +203,7 @@
    "side": -1,
    "behind_m": 0.1,
    "underSill_m": 0.22,
-   "offWindowAxis_m": 0.072,
+   "offWindowAxis_m": -0.037,
    "toWallEnds_m": [
     2.459,
     0.15

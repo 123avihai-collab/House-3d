@@ -110,6 +110,46 @@
    }
   },
   {
+   "id": "furniture",
+   "name": "ריהוט חדרים ומשרד",
+   "word": "ריהוט",
+   "design": "ריהוט החדרים והמשרד, רקפות 5187",
+   "link": "https://claude.ai/artifact/TKWGidjN3LRN2hMg4xnwWX",
+   "slug": "d523082b-69d8-494d-ba8b-6fa94d2a4060",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "גרסה ראשונה מוכנה. אישור שלך, ושקעים לשולחן המשרד ולמקרר",
+   "inModel": "עוד לא במודל.",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   }
+  },
+  {
+   "id": "closets",
+   "name": "חדרי ארונות",
+   "word": "חדרי ארונות",
+   "design": "חדרי ארונות עם לדים ודלתות זכוכית, רקפות 5187",
+   "link": "https://claude.ai/artifact/UUpsG9VJMtKdzVXn3xqFdV",
+   "slug": "de89530e-01a0-40b7-87af-3ca92ae38bac",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "גרסה ראשונה מוכנה. אישור שלך, והזנת חשמל ללדים בכל חדר",
+   "inModel": "עוד לא במודל.",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   }
+  },
+  {
    "id": "windows",
    "name": "חלונות ותריסים",
    "word": "חלונות",
@@ -299,6 +339,32 @@
    "inModel": "העיצוב עוד לא במודל."
   },
   {
+   "id": "poolcover",
+   "name": "כיסוי הבריכה",
+   "word": "כיסוי בריכה",
+   "design": "כיסוי הבריכה ומנגנון הפיר, רקפות 5187",
+   "link": "https://claude.ai/artifact/7CXBUXNzjvQRgwWmFoo3Ug",
+   "slug": "32329ce5-e40e-452d-8339-a3162c32d2dd",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "גרסה ראשונה מוכנה. אדריכל וקונסטרוקטור: עומק הפיר. חשמלאי בריכות. ספק",
+   "inModel": "הפיר במודל, הכיסוי והמנגנון עוד לא.",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   },
+   "also": [
+    {
+     "label": "גרסה קודמת (נובמבר)",
+     "link": "https://claude.ai/artifact/BbV3vnEeXth1pyaUsgxzR7"
+    }
+   ]
+  },
+  {
    "id": "gratings",
    "name": "סבכות לחצרות האנגליות",
    "word": "סבכות",
@@ -419,7 +485,13 @@
    "chat": {
     "label": "מודל ריצוף וחיפוי",
     "link": "https://claude.ai/code/session_012mX9nv1eTVSA29im9iECn4"
-   }
+   },
+   "also": [
+    {
+     "label": "מעבדת ריצוף (נובמבר)",
+     "link": "https://claude.ai/artifact/5R8nXjHMpQw8ieCvwfHmMz"
+    }
+   ]
   },
   {
    "id": "units",
@@ -440,8 +512,12 @@
    "missing": "אדריכל: עומק פיר הכיסוי",
    "also": [
     {
-     "label": "כיסוי הבריכה (נובמבר)",
-     "link": "https://claude.ai/artifact/BbV3vnEeXth1pyaUsgxzR7"
+     "label": "מערכת סחרור הבריכה (אוקטובר)",
+     "link": "https://claude.ai/artifact/1D8xJCEvufL4gitCYFHcP6"
+    },
+    {
+     "label": "כוחות מכסה חדר משאבות",
+     "link": "https://claude.ai/artifact/G7x6sfYtVaE3RWdnYGgERP"
     }
    ]
   },
@@ -456,6 +532,19 @@
    "chat": {
     "label": "חיפוי אבן לחומה החיצונית",
     "link": "https://claude.ai/code/session_012mX9nwMLukrrPZyC9Z3Nhd"
+   }
+  },
+  {
+   "id": "planters",
+   "area": "out",
+   "name": "אדניות בנויות",
+   "state": "in",
+   "work": "build",
+   "inModel": "האדנית ליד פרגולת החניה, לפי האדריכל. השנייה, מתחת לחלון המדרגות, עוד לא.",
+   "missing": "אדריכל: האם חובה, גובה האדמה וניקוז",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
    }
   },
   {

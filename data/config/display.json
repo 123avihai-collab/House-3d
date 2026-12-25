@@ -263,7 +263,7 @@
   "color": "#d39e00"
  },
  "proposals": {
-  "softLayers": ["floorTile", "wcFrames", "wcClosure", "showerFalls", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions", "unitStuds", "unitFixtures", "kitchen", "kitchenStools"],
+  "softLayers": ["floorTile", "wcFrames", "wcClosure", "showerFalls", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "planters", "pergolaRibs", "unitPartitions", "unitStuds", "unitFixtures", "kitchen", "kitchenStools"],
   "softChanges": ["OC-3", "OC-4"],
   "_soft": "אלמנטים שנשארים בצבע שלהם, בלי צביעה ובלי קווים אדומים – רק תגית (אביחי 24.12.2026)",
   "_doc": "סימון הצעות בעלים שמבטלות אלמנט (OC-2)",

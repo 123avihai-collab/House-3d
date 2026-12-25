@@ -76,12 +76,13 @@ export class PlansHub {
   head(k, P) { const w = P.win, x = P.box.querySelector('.ep-head .ep-x'), box = P.box; x.before(this.bigBtn(k, () => box, () => { P.view = null; P.draw(); this.fitWin(P); })); P.box.querySelector('[data-ep=center]')?.remove(); this.frame(k, P); this.fitWin(P); }
   fitWin(P) { P.putWin?.(); P.fit(); }
   async structure(sheet, key) {
-    const V = this.app.ui.plans, { h } = this, small = this.small(); await V.open(sheet, key); if (small) { V.el.classList.remove('win'); for (const k of ['left', 'top', 'right', 'width', 'height', 'z-index']) V.el.style.removeProperty(k); return this.away(); }   // a window from the wide screen fills the narrow one
+    const V = this.app.ui.plans, { h } = this, small = this.small(); await V.open(sheet, key); if (small) { V.el.classList.remove('win'); V.el.style.cssText = ''; return this.away(); }   // folded from the wide screen: the window's size goes too
     if (!V.el.dataset.hubWin) {
       const w = this.place('structure'), put0 = (V.el.prepend(h('div', { class: 'fw-h' }, h('b', {}, 'תוכניות קונסטרוקציה'), this.bigBtn('structure', () => V.el, () => put()), h('button', { class: 'fw-x', title: 'סגירה', 'aria-label': 'סגירה', onclick: () => V.close() }, '✕'))), V.el.append(h('i', { class: 'fw-grip' })), floating(V.el, w, { head: '.fw-h', grip: '.fw-grip', min: [340, 320], on: () => !this.small() && !w.full, done: () => this.keep() })), put = () => put0();
       this.putPlans = put; this.frame('structure', V); addEventListener('resize', () => { if (V.on && V.el.classList.contains('win')) put(); });
     }
-    V.el.classList.add('win'); this.putPlans(); if (!this.seen) { this.seen = true; requestAnimationFrame(() => (V.root.clientWidth <= this.K.narrow) && V.root.dataset.card === 'open' && V.root.querySelector('.pm-tog')?.click()); }   // a small window: first the drawing, the card is one press away if (!this.place('structure').full) this.front(V.el); V.app.viewer.invalidate();
+    V.el.classList.add('win'); this.putPlans(); if (!this.seen) { this.seen = true; requestAnimationFrame(() => (V.root.clientWidth <= this.K.narrow) && V.root.dataset.card === 'open' && V.root.querySelector('.pm-tog')?.click()); }   // a small window: first the drawing, the card is one press away
+    if (!this.place('structure').full) this.front(V.el); V.app.viewer.invalidate();
   }
   // the tile plans are a whole screen of their own (js/ui/tilePlans.js)
   tiles(id = 'central') { this.close(); this.app.ui.openTiles(id); }

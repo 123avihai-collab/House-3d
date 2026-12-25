@@ -1,5 +1,5 @@
 {
- "electricPlan": {"_doc": "תוכנית החשמל במבט על (js/ui/electricPlan.js): גדלי סימנים ומרחקים להצגה, לא מידות של הבית", "r_m": 0.13, "siteScale": 1.7, "off_m": 0.17, "gap_m": 0.34, "wire_m": 0.035, "cove_m": 0.045, "bend": 0.12, "name_m": 0.3, "margin_m": 0.5, "arch_m": 0.012, "size_m": 0.17},
+ "electricPlan": {"_doc": "תוכנית החשמל במבט על (js/ui/electricPlan.js): גדלי סימנים ומרחקים להצגה, לא מידות של הבית", "r_m": 0.13, "siteScale": 1.7, "off_m": 0.17, "gap_m": 0.34, "wire_m": 0.035, "line_m": 0.07, "cove_m": 0.045, "bend": 0.12, "name_m": 0.3, "margin_m": 0.5, "arch_m": 0.012, "size_m": 0.17},
  "seeThrough": { "opacity": 0.35, "source": "תצוגה בלבד" },
  "_doc": "Display-only constants (not model dimensions). Changing these never changes geometry positions.",
  "terrain": {

@@ -1018,12 +1018,13 @@ export class UI {
 
         h('button', { class: 'small', onclick: () => this.copy(PT.points.map(p => [p.id, p.zone, p.typeName, p.label, p.mount, p.heightAboveFloor ?? '', p.H].join('\t')).join('\n'), 'רשימת הנקודות הועתקה') }, '📋 העתק רשימת נקודות'))) : null;
     const more = (t, x) => x && h('details', { class: 'elmore' }, h('summary', {}, t), x);
-    return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
+    return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), h('button', { class: 'elopen', 'data-act': 'lines', onclick: () => this.openLine() }, 'קו אחר קו: איפה כל קו עובר'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
   get plans() { return this.plansView ||= new PlansView(this.app, h); }
   panel_plans() { return this.plans.panel(); }
-  openPlan(floor) { (this.ePlan ||= new ElectricPlan(this.app, h)).open(floor); }
+  openPlan(floor) { const P = this.ePlan ||= new ElectricPlan(this.app, h); P.mode = 'points'; P.open(floor); }
+  openLine(id) { (this.ePlan ||= new ElectricPlan(this.app, h)).openLine(id); }
 
   panel_settings() {
     const { app } = this; const s = app.store.get();

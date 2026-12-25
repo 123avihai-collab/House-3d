@@ -65,6 +65,6 @@ export class DrivePad {
       this.pad(),
       walk ? h('div', { class: 'dp-row' }, this.stick(), h('div', { class: 'dp-speed' }, h('b', {}, 'מהירות'), C.walkSpeeds_mps.map((_, i) => h('button', { class: i === sp ? 'on' : '', onclick: () => { app.nav.setSpeed(i); this.draw(); } }, C.walkSpeedLabels[i]))))
         : h('div', { class: 'dp-zoom' }, h('button', { 'data-dz': 'in', onclick: () => this.zoom(1 / this.C.zoomStep) }, 'קרוב יותר'), h('button', { 'data-dz': 'out', onclick: () => this.zoom(this.C.zoomStep) }, 'רחוק יותר')),
-      h('button', { class: 'small dp-here', onclick: () => this.link.lookHere() }, 'לראות את הבית גם בטלפון'));
+      h('button', { class: 'small dp-here', onclick: () => this.link.lookHere() }, 'לראות את הבית גם במסך הזה'));
   }
 }

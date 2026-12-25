@@ -3,6 +3,7 @@
 // "תוכנית חשמל" (Avihai 24.12.2026: "תיקח את התוכנית מבט על של הבית … אל תרשום קודים, תסמן לי אם זה מתג להדלקת אור, ואיך הוא שייך אליו"):
 // the floor from above with a sign for every electrical point, and a line from every light switch to the lamps it lights. Plain names, no codes.
 // Data: data/electrical/points.json; the walls: the plans of the small map (js/tools/navigation.js); sizes of the signs: data/config/display.json (electricPlan).
+import { LinePlan } from './linePlan.js';
 const NS = 'http://www.w3.org/2000/svg', el = (t, a = {}, ...kids) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) if (v != null) e.setAttribute(k, v); for (const c of kids.flat()) if (c != null) e.append(c); return e; };
 const KINDS = [['light', 'תאורה ומפסקים'], ['socket', 'שקעים'], ['power', 'מכשירים'], ['shutter', 'תריסים'], ['comm', 'תקשורת']];
 const SHAPE = { מ: 'light', switch: 'light', ש: 'socket', כ: 'power', ת: 'power', ר: 'shutter', נ: 'comm' };
@@ -15,7 +16,7 @@ export class ElectricPlan {
     this.app = app; this.h = h; this.K = app.data.display.electricPlan; const P = app.data.electricalPoints; this.P = P; this.C = app.data.electricalDisplay.points.colors; this.off = new Set(); this.ask = null;
     const dev = app.data.electricalCircuits.boards.flatMap(b => [...(b.groups || []).flatMap(g => g.circuits), ...(b.circuits || [])]); this.clock = new Set(app.data.electricalCircuits.lines.filter(l => /^שעון/.test(dev.find(d => d.id === l.id)?.extra?.name || '')).flatMap(l => l.points));
     const o = P.frame.origin; this.loc = ([E, N]) => [(E - o[0]) * P.frame.v[0] + (N - o[1]) * P.frame.v[1], -((E - o[0]) * P.frame.u[0] + (N - o[1]) * P.frame.u[1])];   // to the right along the house, up the page = away from the street
-    this.tabs = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['site', 'חוץ'], ['roof', 'גג']].filter(([f]) => P.points.some(p => p.floor === f)); this.floor = 'ground';
+    this.tabs = [['ground', 'קומת קרקע'], ['first', "קומה א'"], ['unit', 'יחידות הדיור'], ['site', 'חוץ'], ['roof', 'גג']].filter(([f]) => P.points.some(p => p.floor === f)); this.floor = 'ground'; this.mode = 'points'; this.L = new LinePlan(this);
   }
   lamps(p) {   // what a switch lights: the lamps of its place, on every floor (the stairs)
     if (p.type !== 'switch' || !['switch', 'bedSwitch'].includes(p.role)) return []; return this.P.points.filter(q => q.zone === p.zone && (q.type === 'מ' || q.role === 'fan') && q.role !== 'coveFeed');
@@ -56,18 +57,21 @@ export class ElectricPlan {
     for (const b of plan.blocks) { const [A, B] = b.axisITM.map(loc), L = Math.hypot(B[0] - A[0], B[1] - A[1]); if (!L) continue; const at = (t) => [A[0] + (B[0] - A[0]) * t / L, A[1] + (B[1] - A[1]) * t / L], cut = (b.openings || []).map(o => [Math.max(0, o.s0), Math.min(L, o.s1), o]).sort((p, q) => p[0] - q[0]); let s0 = 0; const run = (a, c, col, w) => { if (c - a > 0.005) bg.append(el('path', { d: `M${at(a)}L${at(c)}`, stroke: col, 'stroke-width': w })); }; for (const [a, c, o] of cut) { run(s0, a, '#9aa4b0', b.thickness_m); if (o.z0 > b.bottomRel + 0.15 || o.kind !== 'door') run(a, c, '#a9d4f0', b.thickness_m * 0.45); s0 = Math.max(s0, c); } run(s0, L, '#9aa4b0', b.thickness_m); }
     for (const w of [...plan.walls, ...plan.cols]) bg.append(el('path', { d: path(w.ring) + (w.holes || []).map(path).join(''), fill: '#4b5663', 'fill-rule': 'evenodd' }));
     this.drawArch(bg, fl, path);
-    const Z = P.zones.filter(z => z.floor === fl), pts = P.points.filter(p => p.floor === fl && p.role !== 'coveFeed'), S = this.place(pts.filter(p => !this.off.has(kindOf(p)))), by = new Map(S.map(s => [s.p.id, s])), on = this.on && P.points.find(p => p.id === this.on), rel = on && new Set([on.id, ...(this.lamps(on).length ? this.lamps(on) : P.points.filter(q => q.zone === on.zone && this.lamps(q).includes(on))).map(q => q.id)]);
-    if (!this.off.has('light')) {
+    const lines = this.mode === 'lines', X = lines && this.L.cur, mine = X && new Set(X.l?.points || []);
+    const Z = P.zones.filter(z => z.floor === fl), pts = P.points.filter(p => p.floor === fl && p.role !== 'coveFeed'), S = this.place(pts.filter(p => lines || !this.off.has(kindOf(p)))), by = new Map(S.map(s => [s.p.id, s])), on = !lines && this.on && P.points.find(p => p.id === this.on), rel = on && new Set([on.id, ...(this.lamps(on).length ? this.lamps(on) : P.points.filter(q => q.zone === on.zone && this.lamps(q).includes(on))).map(q => q.id)]);
+    if (lines) this.L.draw(el, wires);
+    else if (!this.off.has('light')) {
       for (const z of Z) if (z.cove) for (const l of z.cove.lines) wires.append(el('path', { d: 'M' + l.map(q => loc(q).join(' ')).join('L'), class: 'ep-cove' + (on && !(on.zone === z.id && this.lamps(on).length) ? ' dim' : ''), 'stroke-width': K.cove_m }));
       for (const s of S) { const L = this.lamps(s.p).map(q => by.get(q.id)).filter(Boolean); for (const t of L) { const dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx, dy), b = d * K.bend; wires.append(el('path', { d: `M${s.x} ${s.y}Q${(s.x + t.x) / 2 - dy / d * b} ${(s.y + t.y) / 2 + dx / d * b} ${t.x} ${t.y}`, class: 'ep-wire' + (on ? (rel.has(s.p.id) && rel.has(t.p.id) ? ' on' : ' dim') : ''), 'stroke-width': K.wire_m })); } }
     }
-    for (const s of S) { const g = this.sign(s); if (on) g.classList.add(rel.has(s.p.id) ? 'on' : 'dim'); signs.append(g); }
+    for (const s of S) { const g = this.sign(s); if (on) g.classList.add(rel.has(s.p.id) ? 'on' : 'dim'); if (X) g.classList.add(mine.has(s.p.id) ? 'on' : 'dim'); signs.append(g); }
     if (fl !== 'site') for (const z of Z) { if (!z.polyITM) continue; const q = z.polyITM.map(loc), a = q.reduce((o, v) => [Math.min(o[0], v[0]), Math.max(o[1], v[0]), Math.min(o[2], v[1]), Math.max(o[3], v[1])], [9e9, -9e9, 9e9, -9e9]); const nm = z.name.replace(/\s*\(.*/, '').split(/[–/]/)[0].trim(), cx = (a[0] + a[1]) / 2, w = a[1] - a[0]; let cy = (a[2] + a[3]) / 2, best = -1; for (let i = 1; i < 12; i++) { const y = a[2] + (a[3] - a[2]) * i / 12, m = Math.min(9, ...S.map(s => Math.hypot((s.x - cx) * 0.6, s.y - y)), y - a[2], a[3] - y); if (m > best) { best = m; cy = y; } } const fs = Math.min(K.name_m, w / Math.max(4, nm.length) * 1.7); names.append(el('text', { x: cx, y: cy, 'font-size': fs, class: 'ep-room' }, nm)); if (!this.off.has('size')) { let A = 0; q.forEach((v, i) => { const u = q[(i + 1) % q.length]; A += v[0] * u[1] - u[0] * v[1]; }); names.append(el('text', { x: cx, y: cy + fs, 'font-size': fs * 0.72, class: 'ep-room' }, `${(Math.abs(A) / 2).toFixed(1)} מ"ר`)); } }
-    if (!this.off.has('size')) this.drawSizes(names, fl);
+    if (!lines && !this.off.has('size')) this.drawSizes(names, fl);
     this.svg.replaceChildren(bg, names, wires, signs);
     if (!this.view || this.view.fl !== fl) { const wb = plan.walls.length || fl === 'roof' ? this.wallBox(plan, S, fl) : null, b = wb || this.svg.getBBox(), m = K.margin_m; this.view = { fl, x: b.x - m, y: b.y - m, w: b.width + 2 * m, h: b.height + 2 * m }; } this.fit();
+    this.box.classList.toggle('lines', lines); this.box.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === this.mode));
     const T = on ? this.tell(on) : ['לחיצה על מפסק מראה מה הוא מדליק', 'לחיצה על מנורה מראה מאיפה מדליקים אותה. גלגלת או שתי אצבעות: הגדלה'];
-    this.note.replaceChildren(this.h('b', {}, T[0]), this.h('small', {}, T[1]));
+    this.note.replaceChildren(...(lines ? this.L.card() : [this.h('b', {}, T[0]), this.h('small', {}, T[1])]));
     this.box.querySelectorAll('[data-fl]').forEach(b => b.classList.toggle('on', b.dataset.fl === fl)); this.box.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', !this.off.has(b.dataset.kind)));
   }
   // the architect's own lines: doors with their swing, stairs, sanitary ware and furniture. The first floor sheet shows the furniture of the living room through the void: only what stands in a room of the floor itself
@@ -84,13 +88,15 @@ export class ElectricPlan {
   // the house itself fills the page, not the paving around it
   wallBox(plan, S, fl) { const q = [...(fl === 'site' ? this.app.data.plot.ring : [...plan.walls, ...plan.cols].flatMap(w => w.ring)).map(this.loc), ...S.map(s => [s.x, s.y])], X = q.map(v => v[0]), Y = q.map(v => v[1]), x = Math.min(...X), y = Math.min(...Y); return { x, y, width: Math.max(...X) - x, height: Math.max(...Y) - y }; }
   fit() { const v = this.view; this.svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`); }
-  pick(p) { this.on = p && this.on !== p.id ? p.id : null; this.draw(); }
+  // a point in the line view opens the line that feeds it
+  pick(p) { if (this.mode === 'lines') { if (p && this.L.byPoint.has(p.id)) { this.L.at = this.L.byPoint.get(p.id); this.draw(); } return; } this.on = p && this.on !== p.id ? p.id : null; this.draw(); }
   zoom(k, cx, cy) { const v = this.view, r = this.svg.getBoundingClientRect(), s = Math.max(v.w / r.width, v.h / r.height), X = v.x + v.w / 2 + (cx - r.left - r.width / 2) * s, Y = v.y + v.h / 2 + (cy - r.top - r.height / 2) * s; if (v.w * k < 2 || v.w * k > 80) return; v.x = X - (X - v.x) * k; v.y = Y - (Y - v.y) * k; v.w *= k; v.h *= k; this.fit(); }
+  openLine(id) { this.mode = 'lines'; this.on = null; if (!this.box) this.open(); if (id) this.L.goId(id); else this.draw(); }
   open(floor) {
-    if (floor) this.floor = floor; if (this.box) { this.draw(); return; } const { h } = this, close = () => { this.box.remove(); this.box = null; this.on = null; removeEventListener('keydown', key); }, key = (e) => { if (e.key === 'Escape') close(); }; addEventListener('keydown', key); this.close = close;
+    if (floor) this.floor = floor; if (this.box) { this.draw(); return; } const { h } = this, close = () => { this.box.remove(); this.box = null; this.on = null; removeEventListener('keydown', key); }, key = (e) => { if (e.key === 'Escape') close(); else if (this.mode === 'lines' && /^Arrow(Left|Right)$/.test(e.key) && !/INPUT|SELECT/.test(e.target.tagName)) this.L.go(this.L.at + (e.key === 'ArrowLeft' ? 1 : -1)); }; addEventListener('keydown', key); this.close = close;
     this.svg = el('svg', { class: 'ep-svg', preserveAspectRatio: 'xMidYMid meet' }); this.note = h('div', { class: 'ep-note' });
     const mini = (k) => { const type = { light: 'מ', socket: 'ש', power: 'כ', shutter: 'ר', comm: 'נ' }[k]; return h('i', { style: `background:${this.C[type]}` }); };
-    this.box = h('div', { class: 'ep', dir: 'rtl' }, h('div', { class: 'ep-head' }, h('b', {}, 'תוכנית הבית'), h('span', { class: 'ep-tabs' }, this.tabs.map(([f, t]) => h('button', { 'data-fl': f, onclick: () => { this.floor = f; this.on = null; this.draw(); } }, t))), h('button', { class: 'ep-x', title: 'סגירה', onclick: close }, '✕')),
+    this.box = h('div', { class: 'ep', dir: 'rtl' }, h('div', { class: 'ep-head' }, h('b', {}, 'תוכנית הבית'), h('span', { class: 'ep-mode' }, [['points', 'מה מדליק מה'], ['lines', 'קו אחר קו']].map(([m, t]) => h('button', { 'data-mode': m, onclick: () => { this.mode = m; this.on = null; this.draw(); } }, t))), h('span', { class: 'ep-tabs' }, this.tabs.map(([f, t]) => h('button', { 'data-fl': f, onclick: () => { this.floor = f; this.on = null; this.draw(); } }, t))), h('button', { class: 'ep-x', title: 'סגירה', onclick: close }, '✕')),
       h('div', { class: 'ep-body' }, this.svg), h('div', { class: 'ep-foot' }, this.note, h('div', { class: 'ep-kinds' }, KINDS.map(([k, t]) => h('button', { 'data-kind': k, onclick: () => { this.off.has(k) ? this.off.delete(k) : this.off.add(k); this.draw(); } }, mini(k), t)), [['furn', 'ריהוט'], ['size', 'מידות']].map(([k, t]) => h('button', { 'data-kind': k, onclick: () => { this.off.has(k) ? this.off.delete(k) : this.off.add(k); this.draw(); } }, t))), h('small', { class: 'muted' }, 'קירות, דלתות וריהוט: תוכנית האדריכל. חשמל: הצעה, אין תוכנית מאושרת. קו מקווקו: מהמפסק למנורות שלו. מידות בס"מ.')));
     document.body.append(this.box); this.view = null; this.draw();
     const T = new Map(), g = this.svg; let far = 0, drag = false; g.addEventListener('wheel', (e) => { e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });

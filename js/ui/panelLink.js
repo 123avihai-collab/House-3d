@@ -172,13 +172,13 @@ export class PanelLink {
     if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'חשמל'], ['operate', 'שליטה'], ['mine', 'שמורות'], ['control', 'תצוגה'], ['move', 'תנועה']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
     if (house) { this.wasOpen = ui.panelOpen(); if (this.pv.shown) this.pv.close(); this.app.tools.inspect?.clear(); ui.setPanel(false, undefined, false); } else ui.setPanel(this.remote || (this.wasOpen ?? ui.panelOpen()), undefined, false); this.rest();
   }
-  // a phone that is only a remote does not draw the house behind the buttons
-  rest() { const b = document.body.classList, v = this.app.viewer, p = b.contains('remote') && !b.contains('r-look') && this.app.ui.isMobile(); if (v.paused && !p) v.invalidate(); v.paused = p; }
+  // a screen that is only a remote does not show the house, on a computer too (Avihai 25.12.2026: "אני לא רוצה לראות את האיש שלי הולך"): it moves on the other screen
+  rest() { const b = document.body.classList, v = this.app.viewer, p = b.contains('remote') && !b.contains('r-look'); if (v.paused && !p) v.invalidate(); v.paused = p; }
   go(k) {
     const { pv } = this, ui = this.app.ui; document.body.classList.remove('r-look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); ui.quick(k === 'mine'); this.rest(); if (k !== 'move') this.drive.close();
     if (k === 'board') return pv.open(); if (pv.shown) pv.close(); if (k === 'move') { ui.setPanel(false, undefined, false); return this.drive.open(); } if (k === 'mine') return ui.setPanel(false, undefined, false); ui.openTab(k); ui.setPanel(true, undefined, false);
   }
-  // the phone shows the house too, to move it with the fingers; the tab brings the page back
+  // this screen shows the house too, to move it by hand; the tab brings the page back
   lookHere() { this.drive.close(); document.body.classList.add('r-look'); this.rest(); this.app.ui.toast('לחזרה: תנועה'); }
   status() { return !this.ready ? (this.ready === null ? 'מתחבר' : 'אין חיבור בין מסכים כאן') : this.houses.length || this.remotes.length ? 'מחובר לבית' : 'מחכה: פותחים את המודל גם במסך השני'; }
   paint() {

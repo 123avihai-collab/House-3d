@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadTexture } from '../../js/core/texload.js';
 import { layoutCoping, cutList } from './coping.js';
 
 // Pool tiling + coping ("סדנת ריצוף ← בריכה"): one tile for the pool (floor / walls / steps + platform, each its own colour),
@@ -156,7 +157,7 @@ export class PoolFinish {
     const m = new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: cm.roughness ?? 0.7, metalness: 0, side: THREE.DoubleSide,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     if (cm.texture) {
-      const ld = (f) => { const tx = new THREE.TextureLoader().load(`${cm.texture}/${f}`, () => this.F.ctx.viewer?.invalidate()); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / cm.texSize_m, 1 / cm.texSize_m); return tx; };
+      const ld = (f) => { const tx = loadTexture(`${cm.texture}/${f}`, { kind: f.startsWith('normal') ? 'normal' : 'data', onLoad: () => this.F.ctx.viewer?.invalidate() }); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1 / cm.texSize_m, 1 / cm.texSize_m); return tx; };
       m.normalMap = ld('normal.jpg'); m.normalScale.set(0.5, 0.5); m.roughnessMap = ld('roughness.webp');
     }
     return (this.mats[k] = m);

@@ -5,6 +5,7 @@ import { Viewer } from './core/viewer.js';
 import { Registry } from './core/registry.js';
 import { StateStore } from './core/state.js';
 import { MaterialLibrary } from './core/materials.js';
+import { textureState, retryTextures } from './core/texload.js';
 import { buildTerrain } from './geometry/terrain.js';
 import { buildSite, centroid } from './geometry/site.js';
 import { buildFrontStreet } from './geometry/frontStreet.js';
@@ -145,6 +146,12 @@ async function main() {
   app.tools.shutter = new ShutterView(app);
   app.compacted = tm('compact', () => compactRegistry(registry, viewer.scene));   // same picture, far fewer objects / draw calls (Avihai 08.11 – after every module built its parts)
   MaterialLibrary.onTexture = () => viewer.invalidate();
+  textureState.onChange = () => {   // images that still did not come after every try: say so, with a button (they are also asked for again by themselves)
+    const n = textureState.failed.size; let el = document.getElementById('texNote');
+    if (!n) return el?.remove(); if (el) return;
+    el = document.createElement('button'); el.id = 'texNote'; el.textContent = 'חלק מהטקסטורות לא נטענו. לחץ לטעינה חוזרת'; el.onclick = retryTextures; document.body.append(el);
+  };
+  textureState.onChange();
   registry.compactor = (fresh) => { compactRegistry(registry, viewer.scene, fresh); viewer.invalidate(); };   // layers built later (registry.defer) – compacted the same way
   app.frame = new HouseFrame(app);   // X / Y / Z of the house (origin: data/site/house-axes.json)
   app.tools.section = new SectionTool(app);   // before the UI: the stage bar's "גובה קיר" row reads its floors / fill colours

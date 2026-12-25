@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 88,
+ "model": 89,
  "date": "25.12.2026",
- "time": "19:10",
- "note": "המטבח נכנס לבית (עיצוב ראשון), וכפתור עריכה שפותח כל מערכת ב-3D Builds מעל המודל",
+ "time": "20:19",
+ "note": "הצבעים והטקסטורות: תמונה שלא נטענה נטענת שוב לבד, עד אז רואים את הצבע הנכון ולא לבן, וכפתור לטעינה חוזרת",
  "history": [
+  {
+   "model": 89,
+   "date": "25.12.2026",
+   "time": "20:19",
+   "note": "הצבעים והטקסטורות: תמונה שלא נטענה נטענת שוב לבד, עד אז רואים את הצבע הנכון ולא לבן, וכפתור לטעינה חוזרת"
+  },
   {
    "model": 88,
    "date": "25.12.2026",

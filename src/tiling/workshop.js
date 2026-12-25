@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadTexture } from '../../js/core/texload.js';
 import { layoutZone, optimize, optimizeMulti, quantities, frameOf, area, clipRect, fallAt } from './layout.js';
 import { cutList } from './coping.js';
 
@@ -176,10 +177,10 @@ export class TilingWorkshop {
     const m = new THREE.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: fin.roughness ?? 0.5, metalness: 0, side: THREE.DoubleSide,
       envMapIntensity: this.D.envMapIntensity ?? 0.9, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
     if (fin.faceTexture) {   // a real product: an atlas of whole tile faces (one face per tile – catalog look.faces)
-      const tx = new THREE.TextureLoader().load(fin.faceTexture, () => this.F.ctx.viewer?.invalidate());
+      const tx = loadTexture(fin.faceTexture, { onLoad: () => this.F.ctx.viewer?.invalidate() });
       tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; m.map = tx;
     } else if (fin.texture) {
-      const ld = (f, srgb) => { const tx = new THREE.TextureLoader().load(`${fin.texture}/${f}`, () => this.F.ctx.viewer?.invalidate());
+      const ld = (f, srgb) => { const tx = loadTexture(`${fin.texture}/${f}`, { kind: srgb ? 'color' : f.startsWith('normal') ? 'normal' : 'data', set: fin.texture, onLoad: () => this.F.ctx.viewer?.invalidate() });
         tx.wrapS = tx.wrapT = THREE.RepeatWrapping; if (srgb) tx.colorSpace = THREE.SRGBColorSpace; tx.repeat.set(1 / fin.texSize_m, 1 / fin.texSize_m); return tx; };
       m.map = ld('color.webp', true);
       if (fin.pbr) { m.normalMap = ld('normal.jpg', false); m.roughnessMap = ld('roughness.webp', false); m.normalScale.set(0.6, 0.6); }

@@ -74,7 +74,7 @@ export function buildMamad(ctx) {
       const m = box(f, l.closedU, l.v, l.zRel, leafM, true); g.add(m);
       parts.push({ object: m, shift: f.U.clone().multiplyScalar(l.openU[0] - l.closedU[0]) });
     }
-    const G = W.glass, st = G.stile_m, wing = new THREE.Group(); wing.userData.keep = true;   // inner glass wing: stiles, rails, pane
+    const gap = W.glass.open.gap_m, G = { ...W.glass, u: [W.glass.u[0] + gap, W.glass.u[1] - gap], zRel: [W.glass.zRel[0] + gap, W.glass.zRel[1] - gap] }, st = G.stile_m, wing = new THREE.Group(); wing.userData.keep = true;   // inner glass wing: stiles, rails, pane
     wing.add(box(f, [G.u[0], G.u[0] + st], G.v, G.zRel, frameM, true), box(f, [G.u[1] - st, G.u[1]], G.v, G.zRel, frameM, true));
     wing.add(box(f, [G.u[0] + st, G.u[1] - st], G.v, [G.zRel[0], G.zRel[0] + st], frameM, true), box(f, [G.u[0] + st, G.u[1] - st], G.v, [G.zRel[1] - st, G.zRel[1]], frameM, true));
     const pane = box(f, [G.u[0] + st, G.u[1] - st], G.paneV, [G.zRel[0] + st, G.zRel[1] - st], glassM, true); pane.castShadow = false; wing.add(pane);

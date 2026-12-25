@@ -59,7 +59,7 @@ export function buildBlocks(ctx) {
   // electrical preparation on; before it the wall is whole. Two sets of blocks per wall, one shown at a time
   const EC = data.electricalCircuits, carve = {}, sets = [];   // and the niches of the concealed toilet frames (data/plumbing/fixtures.json)
   for (const c of [...(EC?.chases || []), ...(EC?.boxes || []).filter(b => b.host === 'block'), ...(data.fixtures?.niches || [])]) (carve[c.wall] ||= []).push([...c.s, ...c.z, ...(c.side > 0 ? [c.thickness_m / 2 - c.depth_m, c.thickness_m / 2 + 0.01] : [-c.thickness_m / 2 - 0.01, -c.thickness_m / 2 + c.depth_m])]);
-  for (const w0 of [...B.walls, ...(data.unitLayout?.walls || [])]) {   // the partitions of the units: from the owner's sketch, in a layer of their own and out of the quantities
+  for (const w0 of B.walls) {   // the partitions of the units are gypsum: js/geometry/unitLayout.js
     const rb = w0.removedBy || removedBy[w0.id];   // blocks.json removedBy (resolved by a point in tools/extract_blocks.py) or an id in the change
     const w = rb && !w0.variant ? { ...w0, ownerChange: rb, variant: { change: rb, show: 'original' } } : w0;
     const [[E0, N0], [E1, N1]] = w.axisITM, L = w.length_m, t = w.thickness_m;

@@ -18,7 +18,7 @@
   {"id": "bath", "name": "חדרי רחצה", "state": "open", "what": "מקלחונים, כיורים, חיפוי פורצלן 300×120 וניקוז צר.", "doc": "docs/verification/wall-slabs.md, #349, #350", "system": "bath", "layers": ["showers", "basins", "toilets", "wetTile"], "lock": ["data/plumbing/fixtures.json"]},
   {"id": "tiling", "name": "ריצוף", "state": "open", "what": "פריסה לכל אזור, בפנים ובחוץ.", "doc": "docs/verification/tiling.md", "layers": ["floorTile", "extTile"]},
   {"id": "wall", "name": "חיפוי החומה לרחוב", "state": "open", "what": "אבן עד 65 ס\"מ וטיח מעליה, או אבן לכל הגובה.", "doc": "docs/verification/stone-cladding.md", "layers": ["claddingStone"]},
-  {"id": "units", "name": "חלוקת יחידות הדיור", "state": "open", "what": "לפי הסקיצה שלך.", "open": "דלת וחלון לא מסתדרים עם השלד.", "doc": "docs/verification/unit-layout.md, #337", "layers": ["unitPartitions", "unitFurniture"], "lock": ["data/architecture/unit-layout.json"]},
+  {"id": "units", "name": "חלוקת יחידות הדיור", "state": "open", "what": "לפי הסקיצה שלך.", "open": "דלת וחלון לא מסתדרים עם השלד.", "doc": "docs/verification/unit-layout.md, #337", "layers": ["unitPartitions", "unitStuds", "unitFixtures", "unitFurniture"], "lock": ["data/architecture/unit-layout.json"]},
   {"id": "tvwall", "name": "קיר טלוויזיה", "state": "open", "what": "בעיצוב, עוד לא בבית.", "doc": "docs/verification/tv-wall.md", "system": "tvwall"},
   {"id": "carport", "name": "פרגולה לחניה", "state": "open", "what": "בעיצוב, עוד לא בבית.", "doc": "#360", "system": "carport"},
   {"id": "aluminium", "name": "חיפוי אלומיניום דמוי עץ", "state": "open", "what": "בעיצוב, עוד לא בבית.", "system": "cladding"}

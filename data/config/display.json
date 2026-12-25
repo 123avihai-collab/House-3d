@@ -263,7 +263,7 @@
   "color": "#d39e00"
  },
  "proposals": {
-  "softLayers": ["wcFrames", "wcClosure", "showerFalls", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "planters", "pergolaRibs", "unitPartitions", "kitchen", "kitchenStools"],
+  "softLayers": ["wcFrames", "wcClosure", "showerFalls", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "planters", "pergolaRibs", "unitPartitions", "unitStuds", "unitFixtures", "kitchen", "kitchenStools"],
   "softChanges": ["OC-3", "OC-4"],
   "_soft": "אלמנטים שנשארים בצבע שלהם, בלי צביעה ובלי קווים אדומים – רק תגית (אביחי 24.12.2026)",
   "_doc": "סימון הצעות בעלים שמבטלות אלמנט (OC-2)",
@@ -455,7 +455,7 @@
    }
   },
  "kitchen": { "_doc": "js/geometry/kitchen.js: מראה החומרים. תצוגה בלבד", "oak": "vanityOak", "look": { "paint": { "roughness": 0.55 }, "stone": { "roughness": 0.25, "clearcoat": 0.4, "clearcoatRoughness": 0.3 }, "metal": { "roughness": 0.35, "metalness": 0.75 }, "dark": { "roughness": 0.18, "clearcoat": 0.8 } } },
- "unitLayout": { "_doc": "js/geometry/unitLayout.js: גוונים להמחשה בלבד", "edge": "#6b7280", "colors": { "counter": "#d9d4c7", "tall": "#c9b79c", "bed": "#b9c7d6", "sofa": "#9fb0a0", "table": "#a98d6d", "chair": "#a98d6d", "tv": "#22262b", "wc": "#f4f4f2", "basin": "#f4f4f2", "shower": "#cfe3ea", "door": "#cdb48f", "other": "#cccccc" } },
+ "unitLayout": { "_doc": "js/geometry/unitLayout.js: גוונים להמחשה בלבד", "edge": "#6b7280", "steel": "#b9bec4", "board": "#ecebe6", "boardWet": "#bfd3bd", "boardEdge": "#b5b2aa", "vanityFrom_m": 0.7, "showerDrop_m": 0.045, "low": [1.25, 2.65, 2.18], "_low": "ראש הגשם נמשך מהתקרה, והיחידה נמוכה: החלק שמעל 1.25 מוקטן עד התקרה (2.18 מהריצוף)", "colors": { "counter": "#d9d4c7", "tall": "#c9b79c", "bed": "#b9c7d6", "sofa": "#9fb0a0", "table": "#a98d6d", "chair": "#a98d6d", "tv": "#22262b", "wc": "#f4f4f2", "basin": "#f4f4f2", "shower": "#cfe3ea", "door": "#cdb48f", "other": "#cccccc" } },
  "windows": {
   "_doc": "js/geometry/windows.js: חלונות ותריסים – קבועי תצוגה בלבד. coverOpacity – הדופן הפנימית של ארגז התריס שקופה כדי לראות את המנגנון; slatFill – המרווח שרואים בין השלבים; speedUp – פי כמה מהר מהמנוע האמיתי; card – חתך הארגז בכרטיס המידע",
   "leafSeconds": 1.4, "track": { "groove_m": 0.012, "lip_m": 0.004, "sink_m": 0.008 },

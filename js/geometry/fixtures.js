@@ -6,32 +6,40 @@ import { fallAt } from '../../src/tiling/layout.js';
 // the block wall, the toilet, the basins, the showers, the bath as an alternative in the long showers, and the pipes from them to the lines that exist. The niche is
 // cut by js/geometry/blocks.js. The bodies: data/plumbing/fixture-bodies.json, made in 3D Builds. No dimensions here.
 const bytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
-export function buildFixtures({ data, coords, registry, scene, display, materials }) {
-  const X = data.fixtures, W = data.fixtureBodies; if (!X || !W) return;
-  const D = display.fixtures, P = X.product, cm = (m) => `${+(m * 100).toFixed(1)} ס"מ`, up = new THREE.Vector3(0, 1, 0);
+// the bodies of 3D Builds as meshes at a place (also for the housing units, js/geometry/unitLayout.js): setOf({ group, originITM, alongDir, intoDir, finishRel, mirror, fit, low }, keep)
+export function fixtureKit({ data, coords, display, materials }) {
+  const W = data.fixtureBodies, D = display.fixtures, up = new THREE.Vector3(0, 1, 0);
   // vanities: x beyond the basin moves with the end of the counter, y at the front with its depth (display.json vanityFit: from where; the design is 2 × halfW long, depth deep)
   const stretch = (A, f, p) => { const F = D.vanityFit; if (!F.parts.includes(p.id.slice(3))) return; for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i); if (Math.abs(x) > F.fromX_m) A.setX(i, x + (x < 0 ? f.x[0] + F.halfW_m : f.x[1] - F.halfW_m)); if (y < -F.fromY_m) A.setY(i, y - (f.depth_m - F.depth_m)); } };
   const boxUV = (g) => { const P = g.attributes.position, N = g.attributes.normal, uv = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { const n = [Math.abs(N.getX(i)), Math.abs(N.getY(i)), Math.abs(N.getZ(i))], q = n[0] > n[1] && n[0] > n[2] ? [P.getZ(i), P.getY(i)] : n[2] > n[1] ? [P.getY(i), P.getX(i)] : [P.getZ(i), P.getX(i)]; uv.set(q, i * 2); } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); };
+  // a low room: what stands above low[0] is drawn in, so that its top meets the ceiling low[2] over the floor (made for low[1])
+  const lower = (A, [from, top, ceil]) => { for (let i = 0; i < A.count; i++) { const z = A.getZ(i); if (z > from) A.setZ(i, from + (z - from) * (ceil - from) / (top - from)); } };
   // a body, also as its mirror image (turned faces, and hot / cold change sides with it)
   const made = new Map(), mats = new Map();
-  const body3 = (p, mir, fit) => {   // fit: a vanity made as long and as deep as the counter of the architect – its ends and its front move, the basin and the tap stay
-    const k = p.id + mir + (fit ? JSON.stringify(fit) : ''); if (made.has(k)) return made.get(k);
+  const body3 = (p, mir, fit, low) => {   // fit: a vanity made as long and as deep as the counter of the architect – its ends and its front move, the basin and the tap stay
+    const k = p.id + mir + (low || '') + (fit ? JSON.stringify(fit) : ''); if (made.has(k)) return made.get(k);
     const g = new THREE.BufferGeometry(), s = (i, v) => (mir && i % 3 === 0 ? -v : v), idx = new Uint16Array(bytes(p.idx)); if (mir) for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]];
-    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.pos)), (v, i) => s(i, v * W.unit_m)), 3)); if (fit) stretch(g.attributes.position, fit, p); g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(p.nrm)), (v, i) => s(i, v / 127)), 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.pos)), (v, i) => s(i, v * W.unit_m)), 3)); if (fit) stretch(g.attributes.position, fit, p); if (low) lower(g.attributes.position, low); g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(p.nrm)), (v, i) => s(i, v / 127)), 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
     const LK = D.look, ceramic = D.gloss.includes(p.id.replace(/^(vv|vi|gv|gi)_/, 'v_')), kind = p.glass ? 'glass' : p.metal ? 'metal' : p.id.endsWith('_mirror') ? 'mirror' : p.id.endsWith('_glow') ? 'glow' : /_(cab|front)$/.test(p.id) ? 'wood' : ceramic ? 'ceramic' : 'plain';
     if (kind === 'wood') boxUV(g); const mk = kind + p.color;
     if (!mats.has(mk)) mats.set(mk, kind === 'wood' ? indoor(materials.get('vanityOak'), LK.light) : kind === 'glow' ? new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: LK.glow })
       : indoor(new THREE.MeshPhysicalMaterial({ color: LK[kind].color || p.color, ...LK[kind].m, ...(p.glass ? { transparent: true, depthWrite: false, side: THREE.DoubleSide } : {}) }), LK.light));
     const out = [g, mats.get(mk), p]; made.set(k, out); return out;
   };
-  const put = (o, floor, layer, meta) => { scene.add(o); registry.add(o, { floor, system: 'plumbing', stage: 'finishes', step: 'electricalRough', layer }, { status: X.status, ...meta }); };
   const dir = ([E, N]) => new THREE.Vector3(E, 0, -N).normalize();
   const glassEdge = new THREE.LineBasicMaterial({ color: D.look.glassEdge, transparent: true, opacity: D.look.glassEdgeOpacity });
   const setOf = (s, keep) => {
-    const g = new THREE.Group(); for (const p of W.parts) { if (p.group !== s.group || !keep(p.id)) continue; const [geo, mat] = body3(p, s.mirror, s.fit), m = new THREE.Mesh(geo, mat); m.castShadow = !p.glass; m.receiveShadow = true; g.add(m); if (p.glass) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 40), glassEdge); e.userData.keep = true; m.add(e); } }
+    const g = new THREE.Group(); for (const p of W.parts) { if (p.group !== s.group || !keep(p.id)) continue; const [geo, mat] = body3(p, s.mirror, s.fit, p.id.endsWith('_fittings') && s.low), m = new THREE.Mesh(geo, mat); m.castShadow = !p.glass; m.receiveShadow = true; g.add(m); if (p.glass) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 40), glassEdge); e.userData.keep = true; m.add(e); } }
     const x = dir(s.alongDir); if (s.mirror) x.negate();
     g.applyMatrix4(new THREE.Matrix4().makeBasis(x, dir(s.intoDir), up).setPosition(coords.toLocal(...s.originITM, coords.H0 + s.finishRel))); g.updateMatrixWorld(true); return g;
   };
+  return { setOf, dir };
+}
+export function buildFixtures({ data, coords, registry, scene, display, materials }) {
+  const X = data.fixtures, W = data.fixtureBodies; if (!X || !W) return;
+  const D = display.fixtures, P = X.product, cm = (m) => `${+(m * 100).toFixed(1)} ס"מ`, up = new THREE.Vector3(0, 1, 0);
+  const { setOf, dir } = fixtureKit({ data, coords, display, materials });
+  const put = (o, floor, layer, meta) => { scene.add(o); registry.add(o, { floor, system: 'plumbing', stage: 'finishes', step: 'electricalRough', layer }, { status: X.status, ...meta }); };
   const sets = (id, group) => X.sets.find(s => s.id === id && s.group === group), PAN = D.pan, IN_WALL = D.inWall;
   const lines = (pairs, mat) => new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pairs), mat), arrowMat = new THREE.LineBasicMaterial({ color: D.slopeArrow }), closureMat = new THREE.MeshStandardMaterial({ color: D.closure, roughness: 0.95, side: THREE.DoubleSide });
   for (const w of X.wc) {

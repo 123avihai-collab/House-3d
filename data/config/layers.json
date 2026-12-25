@@ -1,7 +1,11 @@
 {
  "_doc": "Layer tree for the layers/infrastructure panel. 'implemented': false = placeholder (shown as 'בקרוב'). Each layer id is referenced by geometry builders through component tags.",
  "_docSubjects": "מרכז התצוגה: נושא = מתג אחד, שורה = כמה שכבות יחד (rows[].layers). colorOf = השורה במקרא הצבעים (display.json framing.kindColors.legend). כל שכבה מופיעה בשורה אחת בלבד; שכבה שלא רשומה כאן מוצגת לבד תחת 'להשוואה ומדידות' (אביחי 22.12.2026)",
- "subjects": [
+ "unitView": { "_doc": "מתג התצוגה של יחידות הדיור (js/ui/ui.js unitBox)", "layers": ["unitPartitions", "unitStuds", "unitFixtures", "unitFurniture"], "doorChange": "OC-1", "changes": ["OC-1", "OC-20"],
+   "states": [ { "id": "plan", "label": "לטופס 4", "title": "לפי התוכניות: חלל אחד, בלי חלוקה ובלי דלת ליחידה 2" }, { "id": "after", "label": "אחרי טופס 4", "title": "עם החלוקה ודלת הכניסה ליחידה 2. פיצול ופתיחת דלת דורשים היתר, לבדוק עם האדריכל" } ],
+   "parts": [["unitPartitions", "לוחות"], ["unitStuds", "ניצבים"], ["unitFixtures", "שירותים"], ["unitFurniture", "ריהוט"]] },
+  "stairView": { "label": "מדרגות לקומה א'", "change": "OC-3", "layers": ["stairsProposal", "stairsLight"] },
+  "subjects": [
     { "id": "earth", "label": "אדמה וחפירה", "rows": [
       {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},
       {"label": "דיפון זמני", "layers": ["shoring"]},
@@ -34,7 +38,9 @@
     { "id": "walls", "label": "קירות בלוקים", "rows": [
       {"label": "קירות ומחיצות", "layers": ["blockWalls"]},
       {"label": "קורות משקוף מעל הפתחים", "layers": ["lintels"]},
-      {"label": "יחידות הדיור: מחיצות (סקיצה)", "layers": ["unitPartitions"]},
+      {"label": "יחידות הדיור: לוחות גבס (סקיצה)", "layers": ["unitPartitions"]},
+      {"label": "יחידות הדיור: ניצבי הגבס", "layers": ["unitStuds"]},
+      {"label": "יחידות הדיור: אסלות, כיורים ומקלחות", "layers": ["unitFixtures"]},
       {"label": "יחידות הדיור: מטבחים, ריהוט ודלתות (סקיצה)", "layers": ["unitFurniture"]} ] },
     { "id": "windows", "label": "חלונות", "rows": [
       {"label": "אדנים (קופינג)", "layers": ["windowCopings"]},
@@ -583,7 +589,17 @@
     },
     {
      "id": "unitPartitions",
-     "label": "מחיצות יחידות הדיור (סקיצת החלוקה)",
+     "label": "מחיצות גבס ביחידות הדיור (סקיצת החלוקה)",
+     "visible": true
+    },
+    {
+     "id": "unitStuds",
+     "label": "ניצבי הגבס ביחידות הדיור",
+     "visible": true
+    },
+    {
+     "id": "unitFixtures",
+     "label": "אסלות, כיורים ומקלחות ביחידות הדיור",
      "visible": true
     },
     {

@@ -1,7 +1,7 @@
 {
  "_doc": "מה נכנס מכל עיצוב ב-3D Builds למודל הבית, ואיך הוא מחולק. נקרא ע\"י tools/design/pack_design.py",
  "pergola": {
-  "out": "data/architecture/pool-pergola.json", "src": "tools/design/pergola-3d", "layer": "poolPergola", "system": "structure", "stage": "finishes", "step": "cladding", "kind": "poolPergola",
+  "out": "data/architecture/pool-pergola.json", "src": "tools/design/pergola-3d", "layer": "poolPergola", "system": "structure", "stage": "finishes", "step": "cladding", "kind": "poolPergola", "over": ["PG", "PL"],
   "title": "פרגולת אלומיניום בתוך מסגרת הבטון, מ-3D Builds", "source": "העיצוב \"פרגולת אלומיניום בתוך מסגרת הבטון\" ב-3D Builds (tools/design/pergola-3d/). המקום: פני הקורות B-28, B-29, B-30 במודל, והצלעות של האדריכל",
   "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
   "skip": ["^b\\d+$", "^wall60$", "^bal_", "_anchor", "_spacer", "_screws", "_m\\d+$", "_rail_(low|high)$", "_beam_(low|high)$", "^splice", "bolt", "screw", "clip", "safety_cable", "spot_bracket"],

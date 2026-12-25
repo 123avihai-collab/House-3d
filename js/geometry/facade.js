@@ -53,7 +53,4 @@ export function buildDesigns(ctx) {
         rows: [...q.rows, ['תחתית', coords.fmtRel(q.bottomRel)], ...check(K, q.id)], note: K.note });
     }
   }
-  // the aluminium ribs that the architect drew stand where the slats of the design are: one of the two is shown
-  const ribs = registry.items.filter(i => ['RIB-PG', 'RIB-PL'].includes(i.meta.id)), slats = registry.items.filter(i => i.tags.layer === 'poolPergola' && i.meta.id !== 'PP-FANS');
-  if (slats.length) registry.onChange(() => { for (const r of ribs) if (slats.some(x => x.object.visible)) r.object.visible = false; });
 }

@@ -64,7 +64,7 @@ if __name__ == '__main__':
     if sys.argv[1] == '--check':
         bad = [n for n, f in PLACE.items() for d in [load(IN[n]['out'])] for p, F in [f()] if d['places'] != json.loads(json.dumps(p)) or d['findings'] != F]; print('designs', 'ok' if not bad else f'CHANGED: {bad}, run pack_design.py again'); sys.exit(bool(bad))
     name = sys.argv[1]; K = IN[name]; places, F = PLACE[name](); shapes, G = build(name, json.load(open(sys.argv[2])))
-    json.dump({'_doc': K['title'] + '. נוצר ע"י tools/design/pack_design.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'note': K['note'], 'unit_m': .0001, **{k: K[k] for k in ('layer', 'system', 'stage', 'step', 'kind')},
+    json.dump({'_doc': K['title'] + '. נוצר ע"י tools/design/pack_design.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'note': K['note'], 'unit_m': .0001, **{k: K[k] for k in ('layer', 'system', 'stage', 'step', 'kind', 'over') if k in K},
                'places': places, 'findings': F, 'groups': G, 'shapes': shapes}, open(os.path.join(R, K['out']), 'w'), ensure_ascii=False, separators=(',', ':'))
     tri = sum(len(p['places']) * len(base64.b64decode(shapes[p['shape']]['idx'])) // 6 for g in G for p in g['sets'])
     print(name, len(shapes), 'shapes', tri, 'triangles', os.path.getsize(os.path.join(R, K['out'])) // 1024, 'KB', places); [print(g['id'], g['size_m'], g['bottomRel'], g['topRel'], g['rows']) for g in G]; [print('-', f['text']) for f in F]

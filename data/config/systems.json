@@ -10,10 +10,11 @@
    "link": "https://claude.ai/artifact/NwesSCUGwGkshZZLYhTwjD",
    "slug": "b1b169d3-9886-4f49-b64d-a577a43dc6d8",
    "state": "in",
-   "inModel": "הגרסה החדשה: ארונות, אי, מכשירים, פינת קפה, מקרר יין ו-4 כיסאות.",
+   "inModel": "המטבח המלא: ארונות, אי מנותק מהקיר, מקרר שחור, ארון קפה, מקרר יין, כיור אבן ופס LED. לא מאומת.",
    "layers": [
     "kitchen",
-    "kitchenStools"
+    "kitchenStools",
+    "kitchenLed"
    ],
    "first": "KT-ISLAND",
    "view": {
@@ -48,7 +49,7 @@
    },
    "area": "in",
    "work": "build",
-   "missing": "להזיז נקודות חשמל לפי המטבח, ולמדוד אחרי טיח",
+   "missing": "לבחור גוון אלון ואבן ודגמי מכשירים, אדריכל: האי המנותק (OC-23), והזזת נקודות החשמל (#359)",
    "chat": {
     "label": "מטבח 3D לפי התוכניות",
     "link": "https://claude.ai/code/session_012mX9ny7BfzncfP9CuYUxCM"

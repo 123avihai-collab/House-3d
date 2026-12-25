@@ -15,6 +15,7 @@ export function buildPergola({ data, coords, registry, scene, materials }) {
     }
     scene.add(grp);
     registry.add(grp, { floor: s.floor, system: 'structure', stage: 'finishes', step: s.step, layer: 'pergolaRibs' }, {
+      ...(data.poolPergola?.over.includes(s.id) ? { yieldsTo: 'poolPergola' } : {}),   // the slats of the design stand in the same place
       id: 'RIB-' + s.id, name: s.name, status: 'provisional',
       rows: [['צלעות', `${s.ribs.length}`], ['חתך', `${s.section_mm.join('×')} מ"מ`], ['חומר', s.material], ['תחתית', coords.fmtRel(s.bottomRel)], ['לא סגור', s.ask], ['לשאול את', s.whom]],
       source: s.source });

@@ -1,0 +1,20 @@
+partdown 3
+part "מזגן הורים ופתח שירות" {
+  material "ABS"
+  bought
+  color "#c9d0d3"
+
+  // גוף היחידה הנסתרת, מעל הגבס
+  sketch unit_plan on xy(2920 mm) { o = rect(750 mm, 620 mm, center: [-537 mm, 5750 mm]) }
+  unit = extrude(unit_plan, 200 mm)
+  // פתח החזרה והשירות: מתחתיו חייב להישאר מקום לסולם
+  sketch grille_plan on xy(2850 mm) {
+    a = rect(950 mm, 940 mm, center: [-537 mm, 5750 mm])
+    s = repeat(rect(890 mm, 40 mm, center: [-537 mm, 5340 mm]), at: row(from: [0, 0], to: [0, 820 mm], count: 9))
+    o = a - s
+  }
+  grille = extrude(grille_plan, 20 mm)
+  color grille "#7fb4c9"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

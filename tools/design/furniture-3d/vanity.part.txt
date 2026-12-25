@@ -1,0 +1,25 @@
+partdown 3
+part "שולחן איפור" {
+  material "Oak" (density: 700 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#c89f6c"
+
+  sketch top_plan on xy(600 mm) { o = rect(1000 mm, 450 mm, center: [0 mm, 0 mm], corner: 8 mm) }
+  top = extrude(top_plan, 150 mm)
+  top_soft = fillet(edges(top.top, top.sides), 4 mm)
+  sketch dl_plan on xy(612 mm) { o = rect(489 mm, 17 mm, center: [-247.5 mm, -231.5 mm], corner: 3 mm) }
+  dl = extrude(dl_plan, 126 mm)
+  sketch dr_plan on xy(612 mm) { o = rect(489 mm, 17 mm, center: [247.5 mm, -231.5 mm], corner: 3 mm) }
+  dr = extrude(dr_plan, 126 mm)
+  sketch leg0_plan on xy(0 mm) { o = circle(d: 36 mm, center: [-460 mm, -185 mm]) }
+  leg0 = extrude(leg0_plan, 602 mm)
+  sketch leg1_plan on xy(0 mm) { o = circle(d: 36 mm, center: [460 mm, -185 mm]) }
+  leg1 = extrude(leg1_plan, 602 mm)
+  sketch leg2_plan on xy(0 mm) { o = circle(d: 36 mm, center: [-460 mm, 185 mm]) }
+  leg2 = extrude(leg2_plan, 602 mm)
+  sketch leg3_plan on xy(0 mm) { o = circle(d: 36 mm, center: [460 mm, 185 mm]) }
+  leg3 = extrude(leg3_plan, 602 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

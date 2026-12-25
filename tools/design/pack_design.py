@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A 3D Builds design into the house model, on the walls and beams of the model of today (tools/design/inputs.json: what comes in and how it is grouped).
-  python3 tools/design/pack_design.py <pergola | tvwall> <built.json>   (export of the design; its text sources: tools/design/<name>-3d/)
+  python3 tools/design/pack_design.py <pergola | tvwall | poolcover | gratings | furniture | closets> <built.json>   (export of the design; its text sources: tools/design/<name>-3d/)
   python3 tools/design/pack_design.py --check                           the places and the findings again
 Design axes in mm. Every group has its own place: origin, x and y directions in ITM, and the level of the design's z = 0. One shape is kept once, with a list of places."""
 import base64, json, math, os, re, struct, sys
@@ -38,22 +38,60 @@ def tvwall():
          {'id': 'pipes', 'text': 'צינורות אנכיים בקיר, 3.55, 3.74 ו-4.68 מ\' מהפינה. לא קודחים שם (#366).', 'only': 'TV-PANELS'}]
     if out: F.append({'id': 'electric', 'text': f'{len(out)} נקודות חשמל על הקיר מתחת לחיפוי ({", ".join(out)}). צריך להוציא אותן קדימה או להזיז אותן.', 'only': 'TV-PANELS'})
     return {'wall': {'originITM': itm(vw, un), 'z0Rel': 0.0, 'xDir': [-U[0], -U[1]], 'yDir': V}}, F
-PLACE = {'pergola': pergola, 'tvwall': tvwall}
+
+def box(ring): c = [loc(p) for p in ring]; return min(p[0] for p in c), max(p[0] for p in c), min(p[1] for p in c), max(p[1] for p in c)
+room = lambda k: next(r for r in load('data/architecture/rooms.json')['rooms'] if r['key'] == k)['ringITM']
+at = lambda v, u, z, turn=1: {'originITM': itm(v, u), 'z0Rel': round(z, 3), 'xDir': [turn * i for i in V], 'yDir': [turn * i for i in U]}
+opening = lambda i: next((loc(o['centerITM']) + (o['width_m'], o['sillRel'])) for o in load('data/architecture/openings.json')['openings'] if o['id'] == i)
+
+def poolcover():
+    P = load('data/structure/pool.json'); a, b, c, d = box(P['pool']['outerITM']); p, q, r, s = box(P['channel']['innerITM']); v, u, C = (a + b) / 2, (c + d) / 2, P['channel']
+    near(4.650, p - v, 'near side of the pit'); near(5.098, q - v, 'far side of the pit'); near(-2.769, r - u, 'south end of the pit'); near(2.094, s - u, 'north end of the pit'); near(8.4, b - a, 'the pool'); near(3.692, d - c, 'the pool')
+    X = next(c for c in load('data/changes/owner-changes.json')['changes'] if c['id'] == 'OC-18')['poolChannel']; deep = X['lidThickness_m'] + X['clearUnderLid_m']; near(.460, deep, 'depth of the pit, OC-18', .001)
+    return {'pool': at(v, u, C['top'] - H0)}, [{'id': 'pit', 'text': f'המנגנון מתאים רק לפיר העמוק של OC-18 ({deep * 100:.0f} ס"מ מהסיפון). בפיר שבתוכניות ({(C["top"] - C["floor"]) * 100:.0f} ס"מ) הוא נכנס {(deep - C["top"] + C["floor"]) * 100:.0f} ס"מ לתוך הרצפה. לאישור אדריכל וקונסטרוקטור.', 'only': 'PC-DRIVE'},
+        {'id': 'rails', 'text': 'בצד הצפוני הפיר נגמר בקו התעלה, ולכן המסילות על קירות הבריכה והקופינג נשאר כ-16 ס"מ. לאישור הספק (#382).', 'only': 'PC-RAILS'},
+        {'id': 'power', 'text': 'יחידת הכוח קרובה לבריכה, והשרוול והניקוז עוברים בבור האיזון. לאישור חשמלאי בריכות וקונסטרוקטור (#382).', 'only': 'PC-POWER'},
+        {'id': 'supplier', 'text': 'עיצוב, לא דגם של ספק. התקן, המידות ומי נושא את המשקל: לפי הספק.'}]
+
+def gratings():
+    y = room('unit@179591.00,576245.00'); a, _, c, d = box(y); b = max(p[0] for p in map(loc, y) if p[1] < c + .5); e, f, g, h = box(room('unit@179591.50,576247.50')); near(1.499, b - a, 'yard B'); near(3.359, d - c, 'yard B'); near(.632, f - e, 'yard A'); near(3.579, g - c, 'yard A'); near(6.115, h - c, 'yard A')
+    p, q, r, s = box(room('unit@179594.75,576235.50')); near(1.776, q - p, 'yard C'); near(.836, s - r, 'yard C'); w = opening('U02')[0]; near(4.2955, w - (q - 4.776), 'window U02')
+    return {'ab': at(a, c, -.15), 'c': at(q - 4.776, s - 1.935, -.15)}, [{'id': 'load', 'text': 'עיצוב, לא תוכנית קונסטרוקטור. העומס, הזוויתנים והעיגון לבטון: לאישור קונסטרוקטור.'},
+        {'id': 'escape', 'text': 'פתח המילוט והסולם: לאישור אדריכל ויועץ בטיחות.', 'not': 'GR-A'},
+        {'id': 'sill', 'text': 'בחזית קיר המרתף נגמר נמוך, ולכן נוסף סף בטון מזוין. הסף לא מופיע בתוכניות.', 'only': 'GR-SILL'}]
+
+def furniture():
+    a, b, c, d = box(room('ground@179596.50,576247.50')); v, u = b - 1.100, c - 4.820; e = box(room('ground@179593.50,576237.50')); m = box(room('ground@179593.25,576243.50')); f = box(room('first@179596.50,576244.25')); g = box(room('first@179595.25,576241.00'))
+    for x, y, w in ((-1.220 + v, e[0], 'bedroom'), (2.320 + v, e[1], 'bedroom'), (-3.910 + u, e[2], 'bedroom'), (-.390 + v, m[1], 'mamad'), (4.619 + u, m[3], 'mamad'), (3.040 + v, f[1], 'office'), (6.740 + u, f[3], 'office'), (3.040 + v, g[1], 'front room'), (3.100 + u, g[3], 'front room')): near(x, y, w)
+    z = opening('F07')[3]; near(z, opening('F08')[3], 'the first floor')
+    return {'ground': at(v, u, 0), 'first': at(v - 5.5, u, z)}, [{'id': 'final', 'text': 'גרסה ראשונה, לא נבחרה סופית. מודדים אחרי טיח וריצוף, לפני הזמנה.'},
+        {'id': 'desk', 'text': 'חסר שקע לשולחן ולמקרר של פינת הקפה (#379).', 'only': 'FU-OFFICE'}, {'id': 'air', 'text': 'יציאת האוויר של המזגן מעל המיטה (#380).', 'only': 'FU-PARENTS'}, {'id': 'socket', 'text': 'הארון מכסה את השקע G-MAMAD-01 (#379).', 'only': 'FU-MAMAD'}]
+
+def closets():
+    p = [loc(q) for q in room('ground@179596.50,576247.50')]; v, u = min(q[0] for q in p), min(q[1] for q in p if q[0] < -1); G5 = opening('G05'); near(.980, G5[0] - v, 'G05'); near(2.348, min(q[0] for q in p if q[1] > 14 and q[0] > -1) + .023 - v, 'the closet of the parents', .03)
+    r, f = [loc(q) for q in room('first@179596.50,576244.25')], [loc(q) for q in room('first@179595.25,576241.00')]; rv, ru, fv, fu = min(q[0] for q in r), min(q[1] for q in r if q[0] < 0), .052, max(q[1] for q in f if q[0] < 0)
+    near(2.073, max(q[1] for q in r) - ru, 'rear closet'); near(2.149, fu - min(q[1] for q in f), 'front closet'); near(2.000, fv - min(q[0] for q in f), 'front closet'); near(1.381, opening('F05')[0] - rv, 'F05'); z = opening('F05')[3]; near(z, opening('F06')[3], 'the first floor')
+    w = next(w for w in load('data/structure/floor-ground.json')['walls'] if w['id'] == 'GW12'); over = box(w['footprintITM'])[3] - u
+    k = lambda vv, uu, x, turn=1: at(vv - turn * x, uu, z, turn)
+    return {'parents': at(v, u, 0), 'rear': k(rv, ru, 3.4), 'front': k(fv, fu, 6.4, -1)}, [{'id': 'wall', 'text': f'קיר הבטון GW12 בולט {over * 100:.1f} ס"מ לתוך חדר הארונות, מאחורי שני ארונות. בעיצוב הם עמוקים מדי, צריך לקצר אותם לפני הזמנה.', 'only': 'CL-PARENTS'},
+        {'id': 'feed', 'text': 'אין הזנת חשמל ללדים בחדר הזה (#381).', 'not': 'CL-PARENTS'}, {'id': 'socket', 'text': 'השקע נמצא מאחורי הארון (#381).', 'only': 'CL-PARENTS'}, {'id': 'final', 'text': 'גרסה ראשונה, לא נבחרה סופית. סוג העוגן תלוי בקיר, בטון או איטונג. מודדים אחרי טיח, לפני הזמנה.'}]
+PLACE = {'pergola': pergola, 'tvwall': tvwall, 'poolcover': poolcover, 'gratings': gratings, 'furniture': furniture, 'closets': closets}
 
 def build(name, src):
-    K, places, shapes, used, groups = IN[name], PLACE[name]()[0], [], {}, {}; b64 = lambda f, a: base64.b64encode(struct.pack(f'<{len(a)}{f}', *a)).decode()
+    K, places, shapes, used, groups = IN[name], PLACE[name]()[0], [], {}, {}; per = K.get('perMm', 10); b64 = lambda f, a: base64.b64encode(struct.pack(f'<{len(a)}{f}', *a)).decode()
     for b in src['bodies']:
         pid = re.sub(r'\[\d+\]', '', b['id'].split('#')[1])
         if any(re.search(x, pid) for x in K['skip']): continue
         g = next((q for q in K['groups'] if any(re.search(x, pid) for x in q['parts'])), None) or sys.exit(f'no group for {pid}')
         s, m = src['shapes'][b['shape']], b['matrix']; un = lambda k, f: struct.unpack(f'<{len(base64.b64decode(s[k])) // 4}{f}', base64.b64decode(s[k]))
         if b['shape'] not in used:
-            P, N, I = [round(v * 10) for v in un('positions', 'f')], [round(max(-1, min(1, v)) * 127) for v in un('normals', 'f')], un('indices', 'I')
+            P, N, I = [round(v * per) for v in un('positions', 'f')], [round(max(-1, min(1, v)) * 127) for v in un('normals', 'f')], un('indices', 'I')
             off = [min(P[i::3]) for i in range(3)]; P = [v - off[i % 3] for i, v in enumerate(P)]; assert max(P) < 65536 and len(P) // 3 < 65536
             used[b['shape']] = len(shapes); shapes.append({'at': off, 'size': [max(P[i::3]) for i in range(3)], 'pos': b64('H', P), 'nrm': b64('b', N), 'idx': b64('H', I)})
-        k = used[b['shape']]; sh = shapes[k]; pts = [[sum(m[c * 4 + r] * (sh['at'][c] + (sh['size'][c] if i >> c & 1 else 0)) / 10 for c in range(3)) + m[12 + r] for r in range(3)] for i in range(8)]
+        k = used[b['shape']]; sh = shapes[k]; pts = [[sum(m[c * 4 + r] * (sh['at'][c] + (sh['size'][c] if i >> c & 1 else 0)) / per for c in range(3)) + m[12 + r] for r in range(3)] for i in range(8)]
         G = groups.setdefault(g['id'], {'id': g['id'], 'floor': g['floor'], 'name': g['name'], 'place': g['at'], 'n': 0, 'p': [], 'sets': {}}); G['p'] += pts; G['n'] += bool(g.get('count') and re.search(g['count'], pid))
-        G['sets'].setdefault((k, K['look'][b['color']], b['color']), []).append([round(m[c * 4 + r], 5) for c in range(3) for r in range(3)] + [round(m[12 + r], 1) for r in range(3)])
+        look = next(((l, c) for x, l, c in K.get('lookOf', []) if re.search(x, pid)), None) or (K['look'].get(b['color']) or sys.exit(f'no look for {pid} {b["color"]}'), b['color'])
+        G['sets'].setdefault((k, *look), []).append([round(m[c * 4 + r], 5) for c in range(3) for r in range(3)] + [round(m[12 + r], 1) for r in range(3)])
     for g in K['groups']:
         G = groups[g['id']]; p = G.pop('p'); n = G.pop('n'); lo, hi = [min(q[i] for q in p) for i in range(3)], [max(q[i] for q in p) for i in range(3)]; z = places[g['at']]['z0Rel']
         G['size_m'] = [round((hi[i] - lo[i]) / 1000, 3) for i in range(3)]; G['bottomRel'], G['topRel'] = round(z + lo[2] / 1000, 3), round(z + hi[2] / 1000, 3); G['rows'] = [[a, t.replace('{n}', str(n))] for a, t in g['rows']]
@@ -64,7 +102,7 @@ if __name__ == '__main__':
     if sys.argv[1] == '--check':
         bad = [n for n, f in PLACE.items() for d in [load(IN[n]['out'])] for p, F in [f()] if d['places'] != json.loads(json.dumps(p)) or d['findings'] != F]; print('designs', 'ok' if not bad else f'CHANGED: {bad}, run pack_design.py again'); sys.exit(bool(bad))
     name = sys.argv[1]; K = IN[name]; places, F = PLACE[name](); shapes, G = build(name, json.load(open(sys.argv[2])))
-    json.dump({'_doc': K['title'] + '. נוצר ע"י tools/design/pack_design.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'note': K['note'], 'unit_m': .0001, **{k: K[k] for k in ('layer', 'system', 'stage', 'step', 'kind', 'over') if k in K},
+    json.dump({'_doc': K['title'] + '. נוצר ע"י tools/design/pack_design.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'note': K['note'], 'unit_m': .001 / K.get('perMm', 10), **{k: K[k] for k in ('layer', 'system', 'stage', 'step', 'kind', 'over', 'motion') if k in K},
                'places': places, 'findings': F, 'groups': G, 'shapes': shapes}, open(os.path.join(R, K['out']), 'w'), ensure_ascii=False, separators=(',', ':'))
     tri = sum(len(p['places']) * len(base64.b64decode(shapes[p['shape']]['idx'])) // 6 for g in G for p in g['sets'])
     print(name, len(shapes), 'shapes', tri, 'triangles', os.path.getsize(os.path.join(R, K['out'])) // 1024, 'KB', places); [print(g['id'], g['size_m'], g['bottomRel'], g['topRel'], g['rows']) for g in G]; [print('-', f['text']) for f in F]

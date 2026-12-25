@@ -1,0 +1,18 @@
+partdown 3
+part "מכסה מרוצף לחדר המכונות" {
+  material "Tile-filled steel tray" (density: 1100 kg/m3)
+  color "#cdc4b3"
+  bought
+  designation "Recessed access cover 999 x 1067 (by supplier)"
+  sketch plan on xy(-76 mm) { outline = rect(995 mm, 1063 mm) }
+  tray = extrude(plan, 76 mm)
+  sketch rim_plan on tray.top {
+    edge = rect(985 mm, 1053 mm) - rect(979 mm, 1047 mm)
+    a = rect(4 mm, 1050 mm, center: [100 mm, 0])
+    b = rect(982 mm, 4 mm, center: [0, 50 mm])
+    outline = edge + a + b
+  }
+  rim = cut(rim_plan, depth: 2 mm)
+  color tray.sides "#cfd4d6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "גב רשת, משענת ראש וידיות" {
+  material "ABS"
+  bought
+  color "#e4e2dc"
+
+  sketch mech_plan on xy(420 mm) { o = rect(180 mm, 240 mm, center: [0 mm, 10 mm], corner: 20 mm) }
+  mech = extrude(mech_plan, 39 mm)
+  // גב רשת קעור, תומך בגב התחתון
+  sketch back_plan on xy(560 mm) { o = stroke([-250 mm, 150 mm], arc([250 mm, 150 mm], through: [0, 270 mm]), width: 22 mm) }
+  back = extrude(back_plan, 600 mm)
+  sketch back_view on xz { o = rect(500 mm, 600 mm, center: [0, 860 mm], corner: 110 mm) }
+  back_shape = cut(back_view, outside: true)
+  sketch mesh_view on xz { o = repeat(slot(from: [-165 mm, 0], to: [165 mm, 0], width: 14 mm), at: row(from: [0, 640 mm], to: [0, 1080 mm], count: 16)) }
+  mesh = cut(mesh_view)
+  // משענת ראש
+  sketch head_plan on xy(1190 mm) { o = stroke([-140 mm, 190 mm], arc([140 mm, 190 mm], through: [0, 235 mm]), width: 45 mm) }
+  head = extrude(head_plan, 130 mm)
+  head_soft = fillet(edges(head.top + head.bottom, head.sides), 14 mm)
+  spine = tube(along: [[0, 110 mm, 438 mm], [0, 310 mm, 438 mm], [0, 300 mm, 900 mm], [0, 262 mm, 1255 mm]], d: 34 mm, bend: 60 mm)
+  stay = tube(along: [[0, 300 mm, 860 mm], [0, 262 mm, 860 mm]], d: 60 mm)
+  arm_l = tube(along: [[-60 mm, 40 mm, 439 mm], [-300 mm, 40 mm, 439 mm], [-300 mm, 30 mm, 690 mm]], d: 32 mm, bend: 45 mm)
+  sketch pad_l_plan on xy(690 mm) { o = rect(90 mm, 270 mm, center: [-300 mm, -15 mm], corner: 40 mm) }
+  pad_l = extrude(pad_l_plan, 32 mm)
+  pad_l_soft = fillet(edges(pad_l.top, pad_l.sides), 10 mm)
+  arm_r = tube(along: [[60 mm, 40 mm, 439 mm], [300 mm, 40 mm, 439 mm], [300 mm, 30 mm, 690 mm]], d: 32 mm, bend: 45 mm)
+  sketch pad_r_plan on xy(690 mm) { o = rect(90 mm, 270 mm, center: [300 mm, -15 mm], corner: 40 mm) }
+  pad_r = extrude(pad_r_plan, 32 mm)
+  pad_r_soft = fillet(edges(pad_r.top, pad_r.sides), 10 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

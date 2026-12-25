@@ -1,0 +1,47 @@
+partdown 3
+part "בטון קיים, חצרות א ו־ב" {
+  // why: outline and levels come from the structure drawings. Only surroundings, not made with this design.
+  material "Concrete" (density: 2400 kg/m3)
+  bought
+  designation ""
+  color "#c9c6bf"
+  sketch plan on xy {
+    outside = polygon([[-250 mm, -200 mm], [1700 mm, -200 mm], [1700 mm, 3469 mm], [900 mm, 3469 mm], [900 mm, 6315 mm], [-250 mm, 6315 mm]])
+    pit_b = rect(1499 mm, 3359 mm, center: [749.5 mm, 1679.5 mm])
+    pit_a = rect(632 mm, 2536 mm, center: [316 mm, 4847 mm])
+    outline = outside - pit_a - pit_b
+  }
+  body = extrude(plan, 1350 mm, down: true)
+  sketch window_b on yz(1750 mm) { outline = rect(995 mm, 800 mm, center: [1447.5 mm, -750 mm]) }
+  window_b_open = cut(window_b, depth: 300 mm)
+  sketch windows_a on yz(950 mm) { outline = rect(601 mm, 800 mm, center: [4769.5 mm, -750 mm]) + rect(600 mm, 800 mm, center: [5740 mm, -750 mm]) }
+  windows_a_open = cut(windows_a, depth: 350 mm)
+  frame bore_ab1 = place(origin: [0 mm, 68.01055279093 mm, -57.4737782357 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch bore_ab1_plan on bore_ab1 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [309.58594455492 mm, -2.95007356514 mm], [619.17188910983 mm, -5.90014713027 mm], [928.75783366475 mm, -8.85022069541 mm], [1238.34377821967 mm, -11.80029426054 mm], [1547.92972277459 mm, -14.75036782568 mm]]) }
+  bore_ab1_holes = cut(bore_ab1_plan, depth: 70 mm)
+  frame bore_ab2 = place(origin: [1499 mm, 1615.17798265463 mm, -135.01595733582 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch bore_ab2_plan on bore_ab2 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [309.58594455492 mm, 2.95007356513 mm], [619.17188910983 mm, 5.90014713027 mm], [928.75783366475 mm, 8.85022069541 mm], [1238.34377821967 mm, 11.80029426054 mm], [1547.92972277459 mm, 14.75036782568 mm]]) }
+  bore_ab2_holes = cut(bore_ab2_plan, depth: 70 mm)
+  frame bore_ab3 = place(origin: [0 mm, 1740.01055279093 mm, -73.40642339501 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch bore_ab3_plan on bore_ab3 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [309.58594455492 mm, -2.95007356514 mm], [619.17188910983 mm, -5.90014713027 mm], [928.75783366475 mm, -8.85022069541 mm], [1238.34377821967 mm, -11.80029426054 mm], [1547.92972277459 mm, -14.75036782568 mm]]) }
+  bore_ab3_holes = cut(bore_ab3_plan, depth: 70 mm)
+  frame bore_ab4 = place(origin: [1499 mm, 3287.17798265463 mm, -150.94860249513 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch bore_ab4_plan on bore_ab4 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [309.58594455492 mm, 2.95007356514 mm], [619.17188910983 mm, 5.90014713027 mm], [928.75783366475 mm, 8.85022069541 mm], [1238.34377821967 mm, 11.80029426054 mm], [1547.92972277459 mm, 14.75036782568 mm]]) }
+  bore_ab4_holes = cut(bore_ab4_plan, depth: 70 mm)
+  frame bore_ab5 = place(origin: [1498.99921050791 mm, 61.25320851982 mm, -548.41763047399 mm], z: [-0.99999999314, 0.00011715809, -0.00000111624], x: [-0.00011715809, -0.99999999314, 0])
+  sketch bore_ab5_plan on bore_ab5 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [0.9908309429 mm, -103.9952799604 mm]]) }
+  bore_ab5_holes = cut(bore_ab5_plan, depth: 70 mm)
+  frame bore_ab6 = place(origin: [1498.99921880422 mm, 841.28860934936 mm, -548.41830509357 mm], z: [-0.99999999314, 0.00011715809, -0.00000111624], x: [-0.00011715809, -0.99999999314, 0])
+  sketch bore_ab6_plan on bore_ab6 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [0.9908309429 mm, -103.9952799604 mm]]) }
+  bore_ab6_holes = cut(bore_ab6_plan, depth: 70 mm)
+  frame bore_ab7 = place(origin: [0 mm, 688 mm, -160.47953829447 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch bore_ab7_plan on bore_ab7 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [-460 mm, 0 mm], [0 mm, -980 mm], [-460 mm, -980 mm]]) }
+  bore_ab7_holes = cut(bore_ab7_plan, depth: 70 mm)
+  frame bore_ab8 = place(origin: [0 mm, 3646.72076904846 mm, -85.17158546876 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch bore_ab8_plan on bore_ab8 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [399.28781252936 mm, -6.02941760299 mm], [798.57562505872 mm, -12.05883520597 mm], [1197.86343758808 mm, -18.08825280896 mm], [1597.15125011743 mm, -24.11767041195 mm], [1996.43906264679 mm, -30.14708801494 mm], [2395.72687517615 mm, -36.17650561792 mm]]) }
+  bore_ab8_holes = cut(bore_ab8_plan, depth: 70 mm)
+  frame bore_ab9 = place(origin: [632 mm, 6042.44764422461 mm, -111.33259103928 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch bore_ab9_plan on bore_ab9 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [399.28781252936 mm, 6.02941760299 mm], [798.57562505872 mm, 12.05883520597 mm], [1197.86343758807 mm, 18.08825280896 mm], [1597.15125011743 mm, 24.11767041195 mm], [1996.43906264679 mm, 30.14708801494 mm], [2395.72687517615 mm, 36.17650561792 mm]]) }
+  bore_ab9_holes = cut(bore_ab9_plan, depth: 70 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

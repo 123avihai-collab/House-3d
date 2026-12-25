@@ -1,0 +1,18 @@
+partdown 3
+part "קירות ורצפת הבריכה" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#b9bcb8"
+  made by cast
+  param inner_l = 8000 mm in 6000..10000 mm "אורך המים"
+  param inner_w = 3292 mm in 2500..4500 mm "רוחב המים"
+  param wall = 200 mm in 150..300 mm "עובי הקיר"
+  param depth = 1180 mm in 900..1600 mm "עומק מהסיפון לרצפה"
+  // K-21: outer shell of the pool, up to the bed of the coping
+  sketch plan on xy(-1650 mm) { outline = rect(inner_l + 2 * wall, inner_w + 2 * wall) }
+  shell_block = extrude(plan, 1605 mm)
+  // The water basin, floor finish at 279.30
+  sketch basin_plan on shell_block.top { basin = rect(inner_l, inner_w) }
+  basin = cut(basin_plan, depth: depth - 45 mm)
+  color basin.walls + basin.floor "#a9d6e3"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

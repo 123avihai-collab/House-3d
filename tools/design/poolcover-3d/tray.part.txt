@@ -1,0 +1,29 @@
+partdown 3
+part "מגש מכסה" {
+  material "5083-O aluminium" (density: 2660 kg/m3, modulus: 70 GPa, yield: 125 MPa)
+  color "#c2c9cc"
+  made by laser then bend then weld
+  or made by mill
+  param length = 604 mm in 400..800 mm "אורך מגש"
+  param width = 386 mm in 300..600 mm "רוחב מגש"
+  param height = 58 mm in 40..80 mm "גובה מגש"
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  sketch plan on xy { outline = rect(width, length) }
+  block = extrude(plan, height)
+  sketch pocket_plan on block.top { pocket = rect(width - 10 mm, length - 10 mm) }
+  hollow = cut(pocket_plan, depth: height - 4 mm)
+  // Ribs under the tile
+  sketch rib_plan on hollow.floor { ribs = repeat(rect(width - 6 mm, 6 mm), at: row(from: [0, -200 mm], to: [0, 200 mm], count: 5)) }
+  ribs = extrude(rib_plan, 31 mm)
+  // Bosses: two for lifting eyes at the middle, two for the locks
+  sketch lift_plan on hollow.floor { lift = repeat(circle(d: 26 mm), at: [[0, 250 mm], [0, -250 mm]]) }
+  lift = extrude(lift_plan, 53 mm)
+  lifting_eyes = hole(lift.end, at: [[0, 250 mm], [0, -250 mm]], thread: "M12", depth: 30 mm)
+  sketch lock_plan on hollow.floor { lock_boss = repeat(circle(d: 30 mm), at: [[-110 mm, 245 mm], [-110 mm, -245 mm]]) }
+  lock_boss = extrude(lock_plan, 44 mm)
+  lock_holes = hole(lock_boss.end, at: [[-110 mm, 245 mm], [-110 mm, -245 mm]], d: 21 mm)
+  // Holes over the pins of the arms, so that the tray cannot creep
+  pin_holes = hole(block.bottom, at: [[100 mm, 283.75 mm], [100 mm, -283.75 mm]], d: 10 mm, depth: 10 mm)
+  drains = hole(block.bottom, at: mirrored([[150 mm, 250 mm]], across: both), d: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

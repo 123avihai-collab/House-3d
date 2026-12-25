@@ -1,0 +1,12 @@
+partdown 3
+part "כרית" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  bought
+  color "#f3eee4"
+
+  sketch pillow_plan on xy(0 mm) { o = rect(640 mm, 420 mm, center: [0 mm, 0 mm], corner: 90 mm) }
+  pillow = extrude(pillow_plan, 130 mm)
+  pillow_soft = fillet(edges(pillow.top + pillow.bottom, pillow.sides), 50 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

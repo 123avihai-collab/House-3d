@@ -1,0 +1,55 @@
+partdown 3
+part "ארון קפה 130 ס״מ" {
+  material "Oak" (density: 700 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#c89f6c"
+
+  // why: פתחי אוויר למקרר. נכנס למטה דרך הבסיס, עולה מאחורי המקרר ויוצא בסבכה שמעליו
+  sketch plinth_plan on xy { o = rect(1260 mm, 460 mm, center: [0, 50 mm]) - rect(1224 mm, 424 mm, center: [0, 50 mm]) }
+  plinth = extrude(plinth_plan, 82 mm)
+  sketch intake_view on plinth.front { o = repeat(rect(30 mm, 60 mm), at: row(from: [194 mm, 42 mm], to: [606 mm, 42 mm], count: 12)) }
+  intake = cut(intake_view, depth: 20 mm)
+  sketch floor_plan on xy(80 mm) { o = rect(1300 mm, 490 mm, center: [0, 40 mm]) - rect(450 mm, 62 mm, center: [401 mm, 248 mm]) }
+  floor_b = extrude(floor_plan, 20 mm)
+  sketch side_l_plan on xy(80 mm) { o = rect(18 mm, 490 mm, center: [-641 mm, 40 mm]) }
+  side_l = extrude(side_l_plan, 800 mm)
+  sketch side_r_plan on xy(80 mm) { o = rect(18 mm, 490 mm, center: [641 mm, 40 mm]) }
+  side_r = extrude(side_r_plan, 800 mm)
+  sketch mid_plan on xy(80 mm) { o = rect(18 mm, 490 mm, center: [161 mm, 40 mm]) }
+  mid = extrude(mid_plan, 800 mm)
+  sketch lid_plan on xy(862 mm) { o = rect(1300 mm, 490 mm, center: [0 mm, 40 mm]) }
+  lid = extrude(lid_plan, 18 mm)
+  sketch over_plan on xy(680 mm) { o = rect(480 mm, 18 mm, center: [400 mm, -196 mm]) }
+  over = extrude(over_plan, 190 mm)
+  sketch back_l_plan on xy(90 mm) { o = rect(800 mm, 10 mm, center: [-240 mm, 280 mm]) }
+  back_l = extrude(back_l_plan, 780 mm)
+  sketch exhaust_view on xz(210 mm) { o = repeat(rect(440 mm, 12 mm), at: row(from: [401 mm, 712 mm], to: [401 mm, 837 mm], count: 6)) }
+  exhaust = cut(exhaust_view, depth: 40 mm)
+  sketch mullion_plan on xy(690 mm) { o = rect(10 mm, 10 mm, center: [401 mm, -193 mm]) }
+  mullion = extrude(mullion_plan, 170 mm)
+  // why: השקע בתא השמאלי, מגיעים לתקע כשפותחים דלת, בלי להזיז את המקרר
+  sketch cable_view on yz(145 mm) { o = circle(d: 60 mm, center: [240 mm, 560 mm]) }
+  cable_hole = cut(cable_view, depth: 40 mm, both: true)
+  sketch socket_plan on xy(520 mm) { o = rect(85 mm, 14 mm, center: [-377.5 mm, 269 mm], corner: 4 mm) }
+  socket = extrude(socket_plan, 85 mm)
+  color socket "#f4f4f0"
+  sketch front0_plan on xy(104 mm) { o = rect(387 mm, 18 mm, center: [-435.5 mm, -216 mm], corner: 2 mm) }
+  front0 = extrude(front0_plan, 754 mm)
+  sketch bridge0_plan on xy(778 mm) { o = rect(347 mm, 18 mm, center: [-435.5 mm, -199 mm]) }
+  bridge0 = extrude(bridge0_plan, 30 mm)
+  sketch front1_plan on xy(104 mm) { o = rect(387 mm, 18 mm, center: [-44.5 mm, -216 mm], corner: 2 mm) }
+  front1 = extrude(front1_plan, 296 mm)
+  sketch bridge1_plan on xy(320 mm) { o = rect(347 mm, 18 mm, center: [-44.5 mm, -199 mm]) }
+  bridge1 = extrude(bridge1_plan, 30 mm)
+  sketch front2_plan on xy(404 mm) { o = rect(387 mm, 18 mm, center: [-44.5 mm, -216 mm], corner: 2 mm) }
+  front2 = extrude(front2_plan, 224 mm)
+  sketch bridge2_plan on xy(548 mm) { o = rect(347 mm, 18 mm, center: [-44.5 mm, -199 mm]) }
+  bridge2 = extrude(bridge2_plan, 30 mm)
+  sketch front3_plan on xy(632 mm) { o = rect(387 mm, 18 mm, center: [-44.5 mm, -216 mm], corner: 2 mm) }
+  front3 = extrude(front3_plan, 226 mm)
+  sketch bridge3_plan on xy(778 mm) { o = rect(347 mm, 18 mm, center: [-44.5 mm, -199 mm]) }
+  bridge3 = extrude(bridge3_plan, 30 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "מזנון טלוויזיה על רגליים שקועות" {
+  material "Walnut" (density: 640 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#8a6044"
+
+  sketch body_plan on xy(250 mm) { o = rect(1800 mm, 290 mm, center: [0 mm, 0 mm], corner: 6 mm) }
+  body = extrude(body_plan, 310 mm)
+  sketch cells on body.front { o = repeat(rect(425 mm, 274 mm), at: row(from: [-672 mm, 405 mm], to: [672 mm, 405 mm], count: 4)) }
+  cells_cut = cut(cells, depth: 270 mm)
+  // why: ארבעה עוגנים דרך הגב, נגד התהפכות. המשקל על הרגליים ולא על הקיר
+  wall_holes = hole(body.back, at: [[-740 mm, 520 mm], [-340 mm, 520 mm], [60 mm, 520 mm], [680 mm, 520 mm]], d: 8.4 mm, depth: 21 mm)
+  sketch f0_plan on xy(254 mm) { o = rect(445 mm, 17 mm, center: [-674.5 mm, -151.5 mm], corner: 3 mm) }
+  f0 = extrude(f0_plan, 302 mm)
+  sketch f1_plan on xy(254 mm) { o = rect(445 mm, 17 mm, center: [-225.5 mm, -151.5 mm], corner: 3 mm) }
+  f1 = extrude(f1_plan, 302 mm)
+  sketch f2_plan on xy(254 mm) { o = rect(445 mm, 17 mm, center: [223.5 mm, -151.5 mm], corner: 3 mm) }
+  f2 = extrude(f2_plan, 302 mm)
+  sketch f3_plan on xy(254 mm) { o = rect(445 mm, 17 mm, center: [672.5 mm, -151.5 mm], corner: 3 mm) }
+  f3 = extrude(f3_plan, 302 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

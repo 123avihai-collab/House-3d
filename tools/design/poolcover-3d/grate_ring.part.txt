@@ -1,0 +1,17 @@
+partdown 3
+part "מסגרת נשיאה לסבכות" {
+  material "Polypropylene" (density: 910 kg/m3)
+  color "#dfe3e2"
+  bought
+  designation "Grating support angle"
+  // Two ledges round the channel, open where the rails cross it
+  sketch plan on xy(-60 mm) {
+    outer = rect(8900 mm, 4190 mm) - rect(8870 mm, 4160 mm)
+    inner = rect(8430 mm, 3722 mm) - rect(8400 mm, 3692 mm)
+    gap_a = rect(400 mm, 62 mm, center: [4400 mm, 1816 mm])
+    gap_b = rect(400 mm, 62 mm, center: [4400 mm, -1816 mm])
+    outline = outer + inner - gap_a - gap_b
+  }
+  ledges = extrude(plan, 33 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

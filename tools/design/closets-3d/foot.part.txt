@@ -1,0 +1,14 @@
+partdown 3
+part "רגלית מתכווננת" {
+  material "Steel"
+  color "#4b4b4b"
+  bought
+  designation "Levelling foot 80 mm, adjustable, rated 100 kg"
+  sketch base on xy { pad = circle(d: 50 mm) }
+  pad = extrude(base, 8 mm)
+  sketch stem_plan on xy(7 mm) { stem = circle(d: 24 mm) }
+  stem = extrude(stem_plan, 70 mm)
+  sketch top_plan on xy(74 mm) { plate = circle(d: 56 mm) }
+  plate = extrude(top_plan, 5.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

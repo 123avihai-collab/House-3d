@@ -1,0 +1,17 @@
+partdown 3
+part "תושבת צד לבוכנה" {
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#6f8f7a"
+  bought
+  designation "תושבת צד מגולוונת לבוכנת גז, שני עוגנים"
+  param out = 38 mm in 20..80 mm "מרחק מרכז הבוכנה מהקיר"
+  // Y = 0 is the wall. The stud points away from it, along the hinge axis of the hatch.
+  sketch plate_plan on xz { outline = rect(50 mm, 150 mm) }
+  plate = extrude(plate_plan, 6 mm, down: true)
+  sketch stud_plan on xz { outline = circle(d: 12 mm) }
+  stud = extrude(stud_plan, out - 4 mm, down: true)
+  holes = hole(plate.back, at: [[0, 52 mm], [0, -52 mm]], d: 12 mm)
+  frame seats = axis(holes, at: plate.back)
+  frame eye = place(origin: [0, out, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

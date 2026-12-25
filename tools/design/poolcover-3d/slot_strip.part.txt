@@ -1,0 +1,15 @@
+partdown 3
+part "פס סגירה לחריץ" {
+  material "304 stainless"
+  color "#b7bec1"
+  made by laser then bend then drill
+  or made by saw then drill
+  param length = 870 mm in 100..1100 mm "אורך הפס"
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  // Closes the slot beyond the ends of the sheet, so that no foot or hand gets in
+  sketch section on xz(-length / 2) { outline = polygon([[0, 0], [58 mm, 0], [58 mm, -5 mm], [5 mm, -5 mm], [5 mm, -110 mm], [0, -110 mm]]) }
+  strip = extrude(section, length)
+  frame wall_face = place(origin: [5 mm, 0, -75 mm], z: [1, 0, 0], x: [0, 1, 0])
+  anchors = hole(wall_face, at: mirrored([[length / 2 - 40 mm, 0]], across: x) , d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

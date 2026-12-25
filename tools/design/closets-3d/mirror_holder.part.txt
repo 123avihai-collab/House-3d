@@ -1,0 +1,15 @@
+partdown 3
+part "תפס מראה" {
+  material "6061-T6"
+  color "#5a4a3e"
+  bought
+  designation "Mirror channel or clip, two anchors for aerated concrete"
+  param l = 740 mm in 30..1200 mm "אורך"
+  // Channel along the bottom, short clips on top
+  sketch side_view on yz(-l / 2) { hook = polygon([[0, 28 mm], [0, 0.2 mm], [-18.5 mm, 0.2 mm], [-18.5 mm, -9 mm], [-20.5 mm, -9 mm], [-20.5 mm, 2.2 mm], [-2 mm, 2.2 mm], [-2 mm, 28 mm]]) }
+  hook = extrude(side_view, l)
+  sketch screw_view on xz { holes = repeat(circle(d: 6 mm), at: [[-l / 4, 16 mm], [l / 4, 16 mm]]) }
+  screws = cut(screw_view)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

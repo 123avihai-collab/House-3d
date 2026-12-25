@@ -1,0 +1,14 @@
+partdown 3
+part "סבכת ניקוז" {
+  material "304 stainless"
+  color "#c9ced0"
+  bought
+  designation "Floor drain grate d110"
+  sketch plan on xy {
+    disc = circle(d: 110 mm)
+    holes = repeat(circle(d: 9 mm), at: spread(circle(d: 100 mm), step: 14 mm, margin: 6 mm, stagger: true))
+    outline = disc - holes
+  }
+  plate = extrude(plan, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

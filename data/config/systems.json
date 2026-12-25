@@ -123,14 +123,20 @@
    "design": "ריהוט החדרים והמשרד, רקפות 5187",
    "link": "https://claude.ai/artifact/TKWGidjN3LRN2hMg4xnwWX",
    "slug": "d523082b-69d8-494d-ba8b-6fa94d2a4060",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "roomFurniture"
+   ],
+   "tool": "tools/design/pack_design.py furniture",
+   "synced": {
+    "version": "1798236628-f233",
+    "main": "f5bbaa98f48197acc0ac0d5e451e339f9e5d8aa3c977886c3082348a1ffe5bf4",
+    "date": "25.12.2026"
+   },
    "area": "in",
    "work": "build",
-   "missing": "גרסה ראשונה מוכנה. אישור שלך, ושקעים לשולחן המשרד ולמקרר",
-   "inModel": "עוד לא במודל.",
+   "missing": "בחירה סופית שלך, ושקעים לשולחן המשרד ולמקרר",
+   "inModel": "חדר הורים, ממ\"ד, חדר שינה, חדר קדמי ומשרד. גרסה ראשונה.",
    "chat": {
     "label": "עיצובים בית 3D - מצב עדכני",
     "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
@@ -143,14 +149,20 @@
    "design": "חדרי ארונות עם לדים ודלתות זכוכית, רקפות 5187",
    "link": "https://claude.ai/artifact/UUpsG9VJMtKdzVXn3xqFdV",
    "slug": "de89530e-01a0-40b7-87af-3ca92ae38bac",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "roomClosets"
+   ],
+   "tool": "tools/design/pack_design.py closets",
+   "synced": {
+    "version": "1798236628-37e3",
+    "main": "cbf28c491705b0f73db2f9b4422ef4cbf3d460ee6595a8d971d11cae5c72a5d2",
+    "date": "25.12.2026"
+   },
    "area": "in",
    "work": "build",
-   "missing": "גרסה ראשונה מוכנה. אישור שלך, והזנת חשמל ללדים בכל חדר",
-   "inModel": "עוד לא במודל.",
+   "missing": "בחירה סופית שלך, הזנת חשמל ללדים, ושני ארונות אצל ההורים לקצר ב-10.5 ס\"מ בגלל קיר הבטון",
+   "inModel": "שלושת חדרי הארונות, בלי הפרזול הקטן. גרסה ראשונה.",
    "chat": {
     "label": "עיצובים בית 3D - מצב עדכני",
     "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
@@ -364,14 +376,20 @@
    "design": "כיסוי הבריכה ומנגנון הפיר, רקפות 5187",
    "link": "https://claude.ai/artifact/7CXBUXNzjvQRgwWmFoo3Ug",
    "slug": "32329ce5-e40e-452d-8339-a3162c32d2dd",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "poolCover"
+   ],
+   "tool": "tools/design/pack_design.py poolcover",
+   "synced": {
+    "version": "1798236627-d263",
+    "main": "c853b31bcc9927b4fb36284bda6443440c59ce0db45848db477cca693e13d5f3",
+    "date": "25.12.2026"
+   },
    "area": "out",
    "work": "build",
-   "missing": "גרסה ראשונה מוכנה. אדריכל וקונסטרוקטור: עומק הפיר. חשמלאי בריכות. ספק",
-   "inModel": "הפיר במודל, הכיסוי והמנגנון עוד לא.",
+   "missing": "אדריכל וקונסטרוקטור: עומק הפיר. חשמלאי בריכות. ספק",
+   "inModel": "הכיסוי, המסילות, המכסה והמנוע. לחיצה על היריעה פותחת וסוגרת. לא מאומת, מתאים רק לפיר העמוק (OC-18).",
    "chat": {
     "label": "עיצובים בית 3D - מצב עדכני",
     "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
@@ -390,14 +408,20 @@
    "design": "סבכות מדרך לחצרות האנגליות",
    "link": "https://claude.ai/artifact/C1F2tdBUnJVfte72WVJmi1",
    "slug": "591d2c53-7fbe-4fa3-b16d-3d3bd7c04942",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "yardGratings"
+   ],
+   "tool": "tools/design/pack_design.py gratings",
+   "synced": {
+    "version": "1798236627-9c11",
+    "main": "1e256f8dd6ff93ef2a48cd265e2aca8b39c4600b6ff0e5740ef27278c35912f4",
+    "date": "25.12.2026"
+   },
    "area": "out",
    "work": "build",
-   "missing": "קונסטרוקטור, פתחי מילוט, הכנסה לבית",
-   "inModel": "עוד לא במודל."
+   "missing": "קונסטרוקטור: עומס, עיגון וסף הבטון בחזית. פתחי המילוט אצל אדריכל",
+   "inModel": "הסבכות, פתחי המילוט והסולמות בשלוש החצרות. לא מאומת."
   }
  ],
  "date": "25.12.2026",

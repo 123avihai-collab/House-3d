@@ -1,0 +1,21 @@
+partdown 3
+part "מקלדת, עכבר ומשטח" {
+  material "ABS"
+  bought
+  color "#c3c7c8"
+
+  sketch mat_plan on xy(0 mm) { o = rect(900 mm, 380 mm, center: [0 mm, 0 mm], corner: 20 mm) }
+  mat = extrude(mat_plan, 3 mm)
+  color mat "#a9682f"
+  sketch kb_plan on xy(3 mm) { o = rect(440 mm, 130 mm, center: [0 mm, -25 mm], corner: 10 mm) }
+  kb = extrude(kb_plan, 17 mm)
+  // שורות המקשים
+  sketch keys_plan on xy(19 mm) { o = repeat(rect(24 mm, 20 mm, corner: 3 mm), at: grid(center: [0, -25 mm], count: [15, 4], step: [28 mm, 26 mm])) }
+  keys = extrude(keys_plan, 6 mm)
+  color keys "#f4f1ea"
+  sketch mouse_plan on xy(3 mm) { o = rect(62 mm, 110 mm, center: [321 mm, -35 mm], corner: 28 mm) }
+  mouse = extrude(mouse_plan, 33 mm)
+  mouse_soft = fillet(edges(mouse.top, mouse.sides), 12 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

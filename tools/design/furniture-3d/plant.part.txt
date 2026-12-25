@@ -1,0 +1,35 @@
+partdown 3
+part "צמח גבוה בעציץ" {
+  material "Ceramic" (density: 2300 kg/m3)
+  bought
+  color "#d6cbb8"
+
+  sketch pot_prof on xz { half = polygon([[0, 0], [130 mm, 0], [170 mm, 330 mm], [150 mm, 330 mm], [146 mm, 300 mm], [0, 300 mm]]) }
+  pot = revolve(pot_prof, axis: y)
+  sketch leaf0_view on place(origin: [20 mm, 0 mm, 290 mm], z: [0.3420, 0.9397, 0], x: [-0.9397, 0.3420, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 405 mm], [0, 900 mm]]), spline([[-38 mm, 405 mm], [-22 mm, 0]])) }
+  leaf0 = extrude(leaf0_view, 7 mm, both: true)
+  color leaf0 "#4f7a4c"
+  sketch leaf1_view on place(origin: [38.3 mm, 32.14 mm, 290 mm], z: [-0.3420, 0.9397, 0], x: [-0.9397, -0.3420, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 342 mm], [0, 760 mm]]), spline([[-38 mm, 342 mm], [-22 mm, 0]])) }
+  leaf1 = extrude(leaf1_view, 7 mm, both: true)
+  color leaf1 "#6b9460"
+  sketch leaf2_view on place(origin: [5.23 mm, 59.77 mm, 290 mm], z: [-0.9063, 0.4226, 0], x: [-0.4226, -0.9063, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 369 mm], [0, 820 mm]]), spline([[-38 mm, 369 mm], [-22 mm, 0]])) }
+  leaf2 = extrude(leaf2_view, 7 mm, both: true)
+  color leaf2 "#5d8755"
+  sketch leaf3_view on place(origin: [-35.35 mm, 42.13 mm, 290 mm], z: [-0.9397, -0.3420, 0], x: [0.3420, -0.9397, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 315 mm], [0, 700 mm]]), spline([[-38 mm, 315 mm], [-22 mm, 0]])) }
+  leaf3 = extrude(leaf3_view, 7 mm, both: true)
+  color leaf3 "#4f7a4c"
+  sketch leaf4_view on place(origin: [-59.77 mm, 5.23 mm, 290 mm], z: [-0.4226, -0.9063, 0], x: [0.9063, -0.4226, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 387 mm], [0, 860 mm]]), spline([[-38 mm, 387 mm], [-22 mm, 0]])) }
+  leaf4 = extrude(leaf4_view, 7 mm, both: true)
+  color leaf4 "#6b9460"
+  sketch leaf5_view on place(origin: [-38.3 mm, -32.14 mm, 290 mm], z: [0.3420, -0.9397, 0], x: [0.9397, 0.3420, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 333 mm], [0, 740 mm]]), spline([[-38 mm, 333 mm], [-22 mm, 0]])) }
+  leaf5 = extrude(leaf5_view, 7 mm, both: true)
+  color leaf5 "#5d8755"
+  sketch leaf6_view on place(origin: [-5.67 mm, -64.75 mm, 290 mm], z: [0.9063, -0.4226, 0], x: [0.4226, 0.9063, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 360 mm], [0, 800 mm]]), spline([[-38 mm, 360 mm], [-22 mm, 0]])) }
+  leaf6 = extrude(leaf6_view, 7 mm, both: true)
+  color leaf6 "#4f7a4c"
+  sketch leaf7_view on place(origin: [38.57 mm, -45.96 mm, 290 mm], z: [0.9397, 0.3420, 0], x: [-0.3420, 0.9397, 0]) { o = path([-22 mm, 0], line([22 mm, 0]), spline([[38 mm, 310.5 mm], [0, 690 mm]]), spline([[-38 mm, 310.5 mm], [-22 mm, 0]])) }
+  leaf7 = extrude(leaf7_view, 7 mm, both: true)
+  color leaf7 "#6b9460"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "מראה מוארת" {
+  material "Mirror glass" (density: 2500 kg/m3)
+  color "#ffe7ba"
+  bought
+  designation "Mirror 6 mm with safety backing film, edge light 24 V 4.8 W/m in an aluminium frame"
+  param w = 700 mm in 300..1200 mm "רוחב"
+  param h = 2000 mm in 800..2300 mm "גובה"
+  // Slim lit edge around the glass
+  sketch back_view on xz { outer = rect(w, h, center: [0, h / 2], corner: 12 mm) }
+  glow = extrude(back_view, 12 mm)
+  sketch glass_view on xz(12 mm) { pane = rect(w - 24 mm, h - 24 mm, center: [0, h / 2], corner: 8 mm) }
+  pane = extrude(glass_view, 6 mm)
+  color pane.sides + pane.end "#c6d3d8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

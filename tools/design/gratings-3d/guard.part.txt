@@ -1,0 +1,21 @@
+partdown 3
+part "מעקה קצר במשטח הכניסה" {
+  // why: the entrance landing is 16 cm above the grating here, so this closes the edge. Gaps stay under 10 cm.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#6f8f7a"
+  bought
+  designation "מעקה פלדה מגולוון, אורך {length:mm}, גובה 105 ס״מ מעל הריצוף"
+  param length = 345 mm in 200..1500 mm "אורך"
+  param height = 1058 mm in 900..1400 mm "גובה מעל הריצוף ועוד 8 מ״מ פלטה"
+  sketch plate_plan on xy { outline = rect(100 mm, length) }
+  plate = extrude(plate_plan, 8 mm)
+  sketch post_plan on xy { outline = rect(40 mm, 40 mm, center: [0, length / 2 - 20 mm]) + rect(40 mm, 40 mm, center: [0, 20 mm - length / 2]) + rect(12 mm, 12 mm, center: [0, 45 mm]) + rect(12 mm, 12 mm, center: [0, -45 mm]) }
+  posts = extrude(post_plan, height)
+  sketch top_plan on xy(height - 40 mm) { outline = rect(40 mm, length) }
+  top_rail = extrude(top_plan, 40 mm)
+  sketch low_plan on xy(100 mm) { outline = rect(20 mm, length) }
+  low_rail = extrude(low_plan, 12 mm)
+  holes = hole(plate.top, at: [[35 mm, 60 mm], [-35 mm, 60 mm], [35 mm, -60 mm], [-35 mm, -60 mm]], d: 12 mm)
+  frame seats = axis(holes, at: plate.top)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

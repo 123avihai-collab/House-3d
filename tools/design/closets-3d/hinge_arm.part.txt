@@ -1,0 +1,12 @@
+partdown 3
+part "ציר למסגרת אלומיניום" {
+  material "Steel"
+  color "#8f959b"
+  bought
+  designation "Soft-close hinge for a narrow aluminium frame, opening stop 85 deg, rated for its share of a 14 kg leaf"
+  param side: count = 1 in -1..1 "צד"
+  // Mounting plate and arm on the cabinet side
+  sketch plan on xy(-24 mm) { plate = polygon([[0, 7 mm], [side * 8 mm, 7 mm], [side * 8 mm, 20 mm], [side * 14 mm, 24 mm], [side * 14 mm, 46 mm], [0, 50 mm]]) }
+  plate = extrude(plan, 48 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

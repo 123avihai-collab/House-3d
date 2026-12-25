@@ -1,0 +1,17 @@
+partdown 3
+part "מוט תלייה" {
+  material "360 brass"
+  color "#c9a55e"
+  bought
+  designation "Wardrobe rail 25 mm"
+  param w = 890 mm in 250..1200 mm "אורך"
+  // Oval would turn less, round is easy to buy
+  sketch section on yz(0 - w / 2) { rod = circle(d: 25 mm) }
+  rod = extrude(section, w)
+  // End cups
+  sketch cup on yz(0 - w / 2) { cup = circle(d: 40 mm) }
+  cup_left = extrude(cup, 6 mm)
+  sketch cup2 on yz(w / 2 - 6 mm) { cup = circle(d: 40 mm) }
+  cup_right = extrude(cup2, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

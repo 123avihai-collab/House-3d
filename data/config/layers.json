@@ -59,7 +59,9 @@
       {"label": "חיפוי החומה: אבן לכל הגובה (חלופה)", "layers": ["claddingStoneFull"]},
       {"label": "חיפוי החומה: עוגנים", "layers": ["claddingAnchors"]},
       {"label": "חיפוי החומה: פירוק שכבות", "layers": ["claddingDetail"]},
-      {"label": "אדנית בנויה", "layers": ["planters"]} ] },
+      {"label": "אדנית בנויה", "layers": ["planters"]},
+      {"label": "כיסוי הבריכה", "layers": ["poolCover"]},
+      {"label": "סבכות לחצרות האנגליות", "layers": ["yardGratings"]} ] },
     { "id": "pipes", "seeThrough": true, "label": "אינסטלציה וביוב", "rows": [
       {"label": "ביוב ושוחות", "layers": ["plSewage", "plPumped", "plChambers"]},
       {"label": "מים קרים", "layers": ["plCold"]},
@@ -79,11 +81,13 @@
       {"label": "כיור שקוע בשידה (חלופה)", "layers": ["basinsInset"]},
       {"label": "חיפוי פורצלן ותקרה", "layers": ["wetTile"]},
       {"label": "צנרת לכלים", "layers": ["fixturePipes"]} ] },
-    { "id": "kitchen", "label": "מטבח וקיר טלוויזיה", "rows": [
+    { "id": "kitchen", "label": "מטבח, ריהוט וארונות", "rows": [
       {"label": "ארונות, אי ומכשירים", "layers": ["kitchen"]},
       {"label": "כיסאות בר", "layers": ["kitchenStools"]},
       {"label": "פס LED מעל האי", "layers": ["kitchenLed"]},
-      {"label": "קיר טלוויזיה", "layers": ["tvWall"]} ] },
+      {"label": "קיר טלוויזיה", "layers": ["tvWall"]},
+      {"label": "ריהוט חדרים ומשרד", "layers": ["roomFurniture"]},
+      {"label": "חדרי ארונות", "layers": ["roomClosets"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
       {"label": "תאורה", "layers": ["lighting", "elCove"]},
@@ -564,6 +568,8 @@
      "visible": true
     },
     { "id": "poolPergola", "label": "פרגולת אלומיניום: בריכה ומרפסת (עיצוב)", "visible": true, "onAtOpen": true },
+    { "id": "poolCover", "label": "כיסוי הבריכה ומנגנון (עיצוב)", "visible": true, "onAtOpen": true },
+    { "id": "yardGratings", "label": "סבכות לחצרות האנגליות (עיצוב)", "visible": true, "onAtOpen": true },
     {
      "id": "props",
      "label": "תמיכות תקרת הגג (המחשה – פירוק באישור בכתב, K-43)",
@@ -821,6 +827,8 @@
     { "id": "kitchen", "label": "מטבח: ארונות, אי ומכשירים", "visible": true },
     { "id": "kitchenStools", "label": "מטבח: כיסאות בר", "visible": true },
     { "id": "tvWall", "label": "קיר טלוויזיה", "visible": true, "onAtOpen": true },
+    { "id": "roomFurniture", "label": "ריהוט חדרים ומשרד (עיצוב)", "visible": true, "onAtOpen": true },
+    { "id": "roomClosets", "label": "חדרי ארונות (עיצוב)", "visible": true, "onAtOpen": true },
     { "id": "kitchenLed", "label": "מטבח: פס LED בהנמכה מעל האי", "visible": true }
    ]
   },

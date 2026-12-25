@@ -1,0 +1,13 @@
+partdown 3
+part "סגירה עד הגבס" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#c9a47c"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param w = 900 mm in 20..3000 mm "רוחב"
+  param h = 54 mm in 20..900 mm "גובה"
+  // Closes the gap up to the dropped ceiling, with a thin shadow line above
+  sketch front_view on xz { board = rect(w, h, center: [0, h / 2]) }
+  board = extrude(front_view, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

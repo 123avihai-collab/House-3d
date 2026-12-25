@@ -1,0 +1,13 @@
+partdown 3
+part "הנמכה וגריל מזגן" {
+  material "Plasterboard" (density: 800 kg/m3)
+  color "#f7f6f3"
+  bought
+  // Strip of the dropped ceiling beside the hidden air conditioner
+  sketch plan on xy { board = rect(1858 mm, 905 mm, center: [929 mm, 452 mm]) - rect(890 mm, 760 mm, center: [1333 mm, 452 mm]) }
+  board = extrude(plan, 13 mm)
+  // Return air blades, which must stay clear
+  sketch blades on xy(1 mm) { slats = repeat(rect(900 mm, 14 mm), at: row(from: [1333 mm, 100 mm], to: [1333 mm, 804 mm], count: 18)) }
+  slats = extrude(blades, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

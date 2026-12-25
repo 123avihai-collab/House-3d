@@ -1,0 +1,10 @@
+partdown 3
+part "מתג דלת" {
+  material "Polycarbonate"
+  color "#3a3733"
+  bought
+  designation "24 V door sensor switch for LED"
+  sketch plan on xy(-10 mm) { box = rect(32 mm, 14 mm, corner: 2 mm) }
+  box = extrude(plan, 9.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

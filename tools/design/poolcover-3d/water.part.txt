@@ -1,0 +1,9 @@
+partdown 3
+part "מים" {
+  material "Water" (density: 1000 kg/m3)
+  color "#3f9fc4"
+  // Only the surface of the water, level with the rim
+  sketch plan on xy(-14 mm) { outline = rect(7955 mm, 3246 mm) }
+  surface = extrude(plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

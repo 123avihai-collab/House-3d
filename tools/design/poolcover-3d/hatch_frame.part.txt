@@ -1,0 +1,12 @@
+partdown 3
+part "מסגרת פתח" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#cfd4d6"
+  bought
+  designation "Recessed access cover 999 x 1067 (by supplier)"
+  sketch plan on xy(-130 mm) { outline = rect(1007 mm, 1075 mm) - rect(999 mm, 1067 mm) }
+  frame_body = extrude(plan, 130 mm)
+  sketch ledge_plan on xy(-83 mm) { ledge = rect(1003 mm, 1071 mm) - rect(949 mm, 1017 mm) }
+  ledge = extrude(ledge_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

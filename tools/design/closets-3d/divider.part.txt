@@ -1,0 +1,13 @@
+partdown 3
+part "דופן נשיאה למגירות" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#c9a47c"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param d = 480 mm in 200..620 mm "עומק"
+  param h = 420 mm in 100..900 mm "גובה"
+  // Carries the runner on the hinge side and leaves room for the hinges
+  sketch plan on xy { board = rect(18 mm, d, center: [0, -d / 2]) }
+  board = extrude(plan, h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

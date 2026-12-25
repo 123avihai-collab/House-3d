@@ -1,0 +1,28 @@
+partdown 3
+part "מכונת קפה" {
+  material "ABS"
+  mass 9 kg
+  bought
+  color "#d7d2c6"
+
+  sketch base_plan on xy(0 mm) { o = rect(260 mm, 360 mm, center: [0 mm, -10 mm], corner: 24 mm) }
+  base = extrude(base_plan, 60 mm)
+  sketch col_plan on xy(50 mm) { o = rect(260 mm, 150 mm, center: [0 mm, 95 mm], corner: 24 mm) }
+  col = extrude(col_plan, 250 mm)
+  sketch headb_plan on xy(230 mm) { o = rect(260 mm, 340 mm, center: [0 mm, 0 mm], corner: 24 mm) }
+  headb = extrude(headb_plan, 110 mm)
+  headb_soft = fillet(edges(headb.top, headb.sides), 14 mm)
+  sketch spout_plan on xy(190 mm) { o = circle(d: 60 mm, center: [0 mm, -90 mm]) }
+  spout = extrude(spout_plan, 42 mm)
+  sketch hop_plan on xy(338 mm) { o = circle(d: 150 mm, center: [0 mm, 70 mm]) }
+  hop = extrude(hop_plan, 72 mm)
+  hop_soft = fillet(edges(hop.top, hop.sides), 12 mm)
+  sketch grate_plan on xy(59 mm) { o = rect(180 mm, 165 mm, center: [0 mm, -92.5 mm], corner: 6 mm) }
+  grate = extrude(grate_plan, 5 mm)
+  color grate "#8b9093"
+  color spout "#8b9093"
+  handle = tube(along: [[0, -90 mm, 205 mm], [0, -230 mm, 200 mm]], d: 26 mm)
+  color handle "#7b5338"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+assembly "חדרי ארונות" {
+  // why: three rooms side by side only for viewing. In the house each stands in its own place.
+  use parents = assembly("parents.asm")
+  use rear_closet = assembly("rear_closet.asm")
+  use front_closet = assembly("front_closet.asm")
+  frame rear_place = place(origin: [3400 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front_place = place(origin: [6400 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint rear_stand = fixed(rear_place, rear_closet.floor_tile_1.seat, same_way: true, offset_a: place(origin: [-60 mm, -60 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  joint front_stand = fixed(front_place, front_closet.floor_tile_1.seat, same_way: true, offset_a: place(origin: [-60 mm, -60 mm, 0], z: [0, 0, 1], x: [1, 0, 0]))
+}

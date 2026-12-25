@@ -1,0 +1,25 @@
+partdown 3
+part "מגירה" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#a9845f"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param w = 890 mm in 200..1200 mm "רוחב"
+  param h = 200 mm in 120..350 mm "גובה חזית"
+  param d = 460 mm in 250..560 mm "עומק"
+  // Front with a finger groove along its top
+  sketch front_view on xz { face = rect(w, h, center: [0, h / 2]) }
+  face = extrude(front_view, 18 mm)
+  sketch groove_view on face.top { groove = rect(w, 9 mm, center: [0, -14 mm]) }
+  groove = cut(groove_view, depth: 22 mm)
+  // Box behind the front, open on top
+  sketch box_plan on xy(12 mm) {
+    outer = rect(w - 26 mm, d - 18 mm, center: [0, (d - 18 mm) / 2])
+    inner = rect(w - 50 mm, d - 42 mm, center: [0, (d - 18 mm) / 2])
+    wall = outer - inner
+  }
+  box_walls = extrude(box_plan, h - 60 mm)
+  sketch floor_plan on xy(12 mm) { sheet = rect(w - 27 mm, d - 19 mm, center: [0, (d - 18 mm) / 2]) }
+  box_floor = extrude(floor_plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

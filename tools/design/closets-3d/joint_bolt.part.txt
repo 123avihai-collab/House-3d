@@ -1,0 +1,15 @@
+partdown 3
+part "בורג חיבור ארגזים" {
+  material "Steel"
+  color "#aab0b5"
+  bought
+  designation "Cabinet connecting bolt M6 with sleeve nut"
+  param grip = 37 mm in 30..60 mm "עובי נקשר"
+  sketch shank_view on yz(-grip / 2 - 1 mm) { shank = circle(d: 6 mm) }
+  shank = extrude(shank_view, grip + 2 mm)
+  sketch head_a on yz(0.05 mm + grip / 2) { head = circle(d: 14 mm) }
+  head_right = extrude(head_a, 3 mm)
+  sketch head_b on yz(-0.05 mm - grip / 2) { head = circle(d: 14 mm) }
+  head_left = extrude(head_b, 3 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

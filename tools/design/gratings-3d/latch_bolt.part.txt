@@ -1,0 +1,12 @@
+partdown 3
+part "לשון הבריח" {
+  // why: it slides back when the handle below is turned. Only then can the panel rise.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#d8c27a"
+  bought
+  designation ""
+  param step = 13 mm in 5..16 mm "עובי הזוויתן והמרווח"
+  sketch tongue_plan on xy(-step) { outline = rect(40 mm, 50 mm, center: [0, 0]) }
+  tongue = extrude(tongue_plan, 10 mm, down: true)
+  frame way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

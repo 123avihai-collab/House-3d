@@ -1,0 +1,16 @@
+partdown 3
+part "בסיס פלדה לשולחן הקפה" {
+  material "1018 steel"
+  made by saw then weld then coat
+  or made by laser then weld
+  color "#3c4043"
+
+  // בסיס פלדה רחב וכבד נגד התהפכות
+  sketch base_plan on xy(0 mm) { o = circle(d: 420 mm, center: [0 mm, 0 mm]) }
+  base = extrude(base_plan, 12 mm)
+  base_soft = fillet(edges(base.top, base.sides), 2 mm)
+  sketch stem_plan on xy(10 mm) { o = circle(d: 46 mm, center: [0 mm, 0 mm]) }
+  stem = extrude(stem_plan, 390 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

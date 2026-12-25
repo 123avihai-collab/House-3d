@@ -1,0 +1,35 @@
+partdown 3
+part "בטון קיים, חצר ג" {
+  // why: outline and levels come from the structure drawings. In front, the basement wall BW1 stops at -0.40.
+  material "Concrete" (density: 2400 kg/m3)
+  bought
+  designation ""
+  color "#c9c6bf"
+  sketch low_plan on xy(-250 mm) {
+    outside = rect(2176 mm, 1236 mm, center: [3888 mm, 1517 mm])
+    pit = polygon([[3000 mm, 1100 mm], [4776 mm, 1100 mm], [4776 mm, 1935 mm], [3000 mm, 1935 mm]])
+    outline = outside - pit
+  }
+  low = extrude(low_plan, 1100 mm, down: true)
+  sketch top_plan on xy(-250 mm) { outline = polygon([[2800 mm, 899 mm], [3000 mm, 899 mm], [3000 mm, 1334 mm], [4015 mm, 1334 mm], [4015 mm, 1935 mm], [4776 mm, 1935 mm], [4776 mm, 1253 mm], [4976 mm, 1253 mm], [4976 mm, 2135 mm], [2800 mm, 2135 mm]]) }
+  slab = extrude(top_plan, 250 mm)
+  sketch landing_plan on xy(-260 mm) { outline = polygon([[4776 mm, 699 mm], [5200 mm, 699 mm], [5200 mm, 1300 mm], [4976 mm, 1300 mm], [4976 mm, 899 mm], [4776 mm, 899 mm]]) }
+  landing = extrude(landing_plan, 260 mm)
+  sketch path_plan on xy(-410 mm) { outline = polygon([[2800 mm, 699 mm], [4776 mm, 699 mm], [4776 mm, 899 mm], [2800 mm, 899 mm]]) }
+  path = extrude(path_plan, 250 mm)
+  sketch window_plan on xz(-1885 mm) { outline = rect(601 mm, 800 mm, center: [4295.5 mm, -750 mm]) }
+  window = cut(window_plan, depth: 300 mm)
+  frame bore_c1 = place(origin: [3070 mm, 1334 mm, -103 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch bore_c1_plan on bore_c1 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [291.66666666667 mm, 0 mm], [583.33333333333 mm, 0 mm], [875 mm, 0 mm]]) }
+  bore_c1_holes = cut(bore_c1_plan, depth: 70 mm)
+  frame bore_c2 = place(origin: [4085 mm, 1935 mm, -125 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch bore_c2_plan on bore_c2 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [310.5 mm, 0 mm], [621 mm, 0 mm]]) }
+  bore_c2_holes = cut(bore_c2_plan, depth: 70 mm)
+  frame bore_c3 = place(origin: [4776 mm, 1810 mm, -573 mm], z: [-1, 0, 0], x: [0, -1, 0])
+  sketch bore_c3_plan on bore_c3 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [0 mm, -104 mm]]) }
+  bore_c3_holes = cut(bore_c3_plan, depth: 70 mm)
+  frame bore_c4 = place(origin: [4163 mm, 1100 mm, -325 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch bore_c4_plan on bore_c4 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [-460 mm, 0 mm], [0 mm, -980 mm], [-460 mm, -980 mm]]) }
+  bore_c4_holes = cut(bore_c4_plan, depth: 70 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

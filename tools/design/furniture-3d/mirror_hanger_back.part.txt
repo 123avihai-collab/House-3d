@@ -1,0 +1,23 @@
+partdown 3
+part "שני מתלי Z, חצי למראה" {
+  material "1018 steel"
+  bought
+  color "#a9adb0"
+
+  sketch b0l_plan on xy(150 mm) { o = rect(60 mm, 3 mm, center: [-180 mm, -10.5 mm]) }
+  b0l = extrude(b0l_plan, 50 mm)
+  sketch b1l_plan on xy(162 mm) { o = rect(60 mm, 8.8 mm, center: [-180 mm, -7.6 mm]) }
+  b1l = extrude(b1l_plan, 3 mm)
+  sketch b2l_plan on xy(149 mm) { o = rect(60 mm, 2.4 mm, center: [-180 mm, -4.4 mm]) }
+  b2l = extrude(b2l_plan, 16 mm)
+  sketch b0r_plan on xy(150 mm) { o = rect(60 mm, 3 mm, center: [180 mm, -10.5 mm]) }
+  b0r = extrude(b0r_plan, 50 mm)
+  sketch b1r_plan on xy(162 mm) { o = rect(60 mm, 8.8 mm, center: [180 mm, -7.6 mm]) }
+  b1r = extrude(b1r_plan, 3 mm)
+  sketch b2r_plan on xy(149 mm) { o = rect(60 mm, 2.4 mm, center: [180 mm, -4.4 mm]) }
+  b2r = extrude(b2r_plan, 16 mm)
+  holes_l = hole(b0l.back, at: [[165 mm, 185 mm], [195 mm, 185 mm]], d: 3.4 mm)
+  holes_r = hole(b0r.back, at: [[-195 mm, 185 mm], [-165 mm, 185 mm]], d: 3.4 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

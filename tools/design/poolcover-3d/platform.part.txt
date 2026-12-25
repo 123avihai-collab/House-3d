@@ -1,0 +1,10 @@
+partdown 3
+part "משטח רביצה" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#b7dfe9"
+  made by cast
+  // Lounging platform at 279.97
+  sketch p on xy(-1180 mm) { r = rect(1698 mm, 2106 mm, center: [-3151 mm, 593 mm]) }
+  platform = extrude(p, 670 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

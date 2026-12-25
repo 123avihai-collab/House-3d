@@ -1,0 +1,85 @@
+partdown 3
+assembly "חדר הילד השני" {
+  use floor = part("bedroom_floor.part")
+
+  use frames = part("bedroom_frame.part")
+  frame frames_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint frames_place = fixed(frames_at, frames.o, same_way: true)
+
+  use bed = part("child_bed.part", rail_side: 1)
+  frame bed_at = place(origin: [1825 mm, -3900 mm, 0 mm], z: [0, 0, 1], x: [-1.0, 0.0, 0])
+  joint bed_place = fixed(bed_at, bed.o, same_way: true)
+
+  use bedding = part("bedding.part", w: 890 mm, l: 1990 mm, thick: 130 mm, over: 0 mm)
+  frame bedding_at = place(origin: [1825 mm, -3875 mm, 121 mm], z: [0, 0, 1], x: [-1.0, 0.0, 0])
+  joint bedding_place = fixed(bedding_at, bedding.o, same_way: true)
+
+  use pillow = part("pillow.part")
+  frame pillow_at = place(origin: [1825 mm, -3630 mm, 255 mm], z: [0, 0, 1], x: [-1.0, 0.0, 0])
+  joint pillow_place = fixed(pillow_at, pillow.o, same_way: true)
+
+  use wardrobe = part("child_wardrobe.part", fix_a: -140 mm, fix_b: 560 mm, w: 1430 mm, h: 2300 mm)
+  frame wardrobe_at = place(origin: [1480 mm, -643 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint wardrobe_place = fixed(wardrobe_at, wardrobe.o, same_way: true)
+
+  use door0 = part("child_door.part", w: 1430 mm, h: 2300 mm)
+  joint door0_place = revolute(wardrobe.hinge0, door0.o, same_way: true, limit: -90..0 deg, at: 0 deg)
+
+  use door1 = part("child_door.part", w: 1430 mm, h: 2300 mm)
+  joint door1_place = revolute(wardrobe.hinge1, door1.o, same_way: true, limit: -90..0 deg, at: 0 deg)
+
+  use door2 = part("child_door.part", w: 1430 mm, h: 2300 mm)
+  joint door2_place = revolute(wardrobe.hinge2, door2.o, same_way: true, limit: -90..0 deg, at: 0 deg)
+
+  use bracket0 = part("wall_bracket.part")
+  frame bracket0_at = place(origin: [1340 mm, -353 mm, 2300 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint bracket0_place = fixed(bracket0_at, bracket0.o, same_way: true)
+
+  use top_screws0 = part("screw_wood.part", d: 4.4 mm, len: 20 mm, head_d: 9 mm)
+  frame top_screws0_at = place(origin: [1340 mm, -388 mm, 2304 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint top_screws0_place = fixed(top_screws0_at, top_screws0.o, same_way: true)
+
+  use wall_fix0 = part("anchor_concrete.part", len: 64 mm)
+  frame wall_fix0_at = place(origin: [1340 mm, -357 mm, 2350 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint wall_fix0_place = fixed(wall_fix0_at, wall_fix0.o, same_way: true)
+
+  use bracket1 = part("wall_bracket.part")
+  frame bracket1_at = place(origin: [2040 mm, -353 mm, 2300 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint bracket1_place = fixed(bracket1_at, bracket1.o, same_way: true)
+
+  use top_screws1 = part("screw_wood.part", d: 4.4 mm, len: 20 mm, head_d: 9 mm)
+  frame top_screws1_at = place(origin: [2040 mm, -388 mm, 2304 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint top_screws1_place = fixed(top_screws1_at, top_screws1.o, same_way: true)
+
+  use wall_fix1 = part("anchor_concrete.part", len: 64 mm)
+  frame wall_fix1_at = place(origin: [2040 mm, -357 mm, 2350 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint wall_fix1_place = fixed(wall_fix1_at, wall_fix1.o, same_way: true)
+
+  use filler = part("wardrobe_filler.part")
+  frame filler_at = place(origin: [776 mm, -316 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint filler_place = fixed(filler_at, filler.o, same_way: true)
+
+  use toys = part("toy_storage.part")
+  frame toys_at = place(origin: [-1025 mm, -2300 mm, 0 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint toys_place = fixed(toys_at, toys.o, same_way: true)
+
+  use rug = part("rug.part", w: 1400 mm, d: 1400 mm, corner: 690 mm)
+  frame rug_at = place(origin: [250 mm, -2350 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint rug_place = fixed(rug_at, rug.o, same_way: true)
+
+  use table = part("play_table.part")
+  frame table_at = place(origin: [250 mm, -2350 mm, 13.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint table_place = fixed(table_at, table.o, same_way: true)
+
+  use stool_a = part("play_stool.part")
+  frame stool_a_at = place(origin: [715 mm, -2118 mm, 13.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint stool_a_place = fixed(stool_a_at, stool_a.o, same_way: true)
+
+  use stool_b = part("play_stool.part")
+  frame stool_b_at = place(origin: [-215 mm, -2582 mm, 13.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint stool_b_place = fixed(stool_b_at, stool_b.o, same_way: true)
+
+  use ac = part("ac_bedroom.part")
+  frame ac_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint ac_place = fixed(ac_at, ac.o, same_way: true)
+}

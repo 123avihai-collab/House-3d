@@ -1,0 +1,12 @@
+partdown 3
+part "מוט נעילת מגירות" {
+  material "Steel"
+  color "#aab0b5"
+  bought
+  designation "Anti-tilt drawer interlock rod, one catch per drawer"
+  param h = 660 mm in 150..1200 mm "גובה"
+  // Lets only one drawer of the stack open at a time
+  sketch plan on xy { rod = rect(12 mm, 12 mm, center: [0, -6 mm]) }
+  rod = extrude(plan, h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

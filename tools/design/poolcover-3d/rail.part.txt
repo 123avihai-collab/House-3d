@@ -1,0 +1,23 @@
+partdown 3
+part "מסילה שקועה" {
+  material "6063-T6" (density: 2700 kg/m3)
+  color "#aab3b7"
+  made by "extrude" then coat
+  or made by mill then coat
+  param length = 8748 mm in 6000..11000 mm "אורך המסילה"
+  // why: narrower than the bead and the T-foot, so that neither lifts out
+  param slot_w = 5 mm in 4..8 mm "רוחב החריץ"
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  // Flush with the coping. Upper channel holds the cover's edge, lower one the rope on its way back
+  sketch profile on yz {
+    body = rect(60 mm, 45 mm, center: [0, -22.5 mm], corner: 1.5 mm)
+    slot = rect(slot_w, 14 mm, center: [0, -5 mm])
+    edge = circle(d: 18 mm, center: [0, -16 mm])
+    back = circle(d: 10 mm, center: [0, -35 mm])
+    left = rect(14 mm, 30 mm, center: [-20 mm, -24 mm], corner: 2 mm)
+    right = rect(14 mm, 30 mm, center: [20 mm, -24 mm], corner: 2 mm)
+    outline = body - slot - edge - back - left - right
+  }
+  bar = extrude(profile, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

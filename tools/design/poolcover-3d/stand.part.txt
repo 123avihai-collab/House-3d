@@ -1,0 +1,24 @@
+partdown 3
+part "מעמד מיסב" {
+  material "304 stainless"
+  color "#a9b1b4"
+  made by laser then bend then drill
+  or made by mill
+  param axle = 225 mm in 150..320 mm "גובה הציר מהרצפה"
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  // Plate with the bearing seat, on a foot bolted to the pit floor
+  sketch plate_plan on xz(-5 mm) {
+    body = polygon([[-130 mm, 0], [130 mm, 0], [60 mm, axle + 55 mm], [-60 mm, axle + 55 mm]], corner: [0, 0, 40 mm, 40 mm])
+    window = polygon([[-70 mm, 45 mm], [70 mm, 45 mm], [38 mm, 130 mm], [-38 mm, 130 mm]], corner: 12 mm)
+    outline = body - window
+  }
+  plate = extrude(plate_plan, 10 mm)
+  sketch foot_plan on xy { foot = rect(260 mm, 90 mm, corner: 6 mm) }
+  foot = extrude(foot_plan, 8 mm)
+  anchors = hole(foot.top, at: grid(center: [0, 0], count: [2, 2], step: [200 mm, 62 mm]), d: 11 mm)
+  // Bearing housing on both faces
+  sketch housing_plan on xz(-16 mm) { housing = circle(d: 84 mm, center: [0, axle]) }
+  housing = extrude(housing_plan, 32 mm)
+  bore = cut(along: [[0, -40 mm, axle], [0, 40 mm, axle]], d: 35.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

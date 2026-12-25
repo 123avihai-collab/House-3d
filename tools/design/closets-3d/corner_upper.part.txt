@@ -1,0 +1,40 @@
+partdown 3
+part "פינה פתוחה, עליונה" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#c9a47c"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param dw = 536 mm in 300..650 mm "עומק בקיר הארוך"
+  param db = 498 mm in 300..650 mm "עומק בקיר האחורי"
+  param leg = 300 mm in 200..450 mm "רוחב הפתח לכל צד"
+  param h = 2180 mm in 250..2400 mm "גובה"
+  param n: count = 6 in 1..9 "מספר תאים"
+  param t = 18 mm in 16..25 mm "עובי לוח"
+  let zs = (h - t) / n
+  // Back and side panels of the L
+  sketch plan on xy {
+    ell = polygon([[0, 0], [dw + leg, 0], [dw + leg, -db], [dw, -db], [dw, -db - leg], [0, -db - leg]])
+    hollow = polygon([[8 mm, -8 mm], [dw + leg - t, -8 mm], [dw + leg - t, -db - 1 mm], [dw + 1 mm, -db - 1 mm], [dw + 1 mm, -db - leg + t], [8 mm, -db - leg + t]])
+    outline = ell - hollow
+  }
+  walls = extrude(plan, h)
+  // One shelf runs around the corner, repeated upward
+  sketch shelf_plan on xy { ell = polygon([[0, 0], [dw + leg, 0], [dw + leg, -db], [dw, -db], [dw, -db - leg], [0, -db - leg]], corner: [0, 0, 0, 40 mm, 0, 0]) }
+  shelf = extrude(shelf_plan, t)
+  shelves = repeat(shelf, count: n + 1, by: [0, 0, zs])
+  // Solid rail on both walls for the anchors
+  sketch rail_plan on xy(h - t - 100 mm) { ell = polygon([[7 mm, -7 mm], [dw + leg - 1 mm, -7 mm], [dw + leg - 1 mm, -26 mm], [26 mm, -26 mm], [26 mm, 1 mm - db - leg], [7 mm, 1 mm - db - leg]]) }
+  rail = extrude(rail_plan, 101 mm)
+  sketch anchor_back on xz { holes = repeat(circle(d: 9 mm), at: [[200 mm, h - t - 50 mm], [dw + leg - 90 mm, h - t - 50 mm]]) }
+  anchors_back = cut(anchor_back, depth: 60 mm, both: true)
+  sketch anchor_side on yz { holes = repeat(circle(d: 9 mm), at: [[-200 mm, h - t - 50 mm], [90 mm - db - leg, h - t - 50 mm]]) }
+  anchors_side = cut(anchor_side, depth: 60 mm, both: true)
+  // Bolts to the neighbours
+  sketch joint_a on xz(db + leg) { holes = repeat(circle(d: 6.4 mm), at: [[100 mm, h / 2], [dw - 110 mm, h / 2]]) }
+  bolts_a = cut(joint_a, depth: 50 mm, both: true)
+  sketch joint_b on yz(dw + leg) { holes = repeat(circle(d: 6.4 mm), at: [[-100 mm, h / 2], [110 mm - db, h / 2]]) }
+  bolts_b = cut(joint_b, depth: 50 mm, both: true)
+  sketch stack_view on xy(t + 5 mm) { holes = repeat(circle(d: 6.4 mm), at: [[150 mm, 100 mm - db - leg], [dw + leg - 100 mm, -150 mm]]) }
+  stack_bolts = cut(stack_view, depth: 30 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

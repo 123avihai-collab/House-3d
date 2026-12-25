@@ -1,0 +1,14 @@
+partdown 3
+part "שפה גמישה למכסה" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#23282b"
+  bought
+  designation "Soft rubber lip, cut to size"
+  param length = 606.5 mm in 200..620 mm "אורך השפה"
+  // Origin: on the tray's front face at deck level. Follows the round of the sheet with about 1 mm between them, and is meant to touch it when fitted
+  sketch section on xz(-length / 2) {
+    outline = polygon([[0, -3 mm], [-27 mm, -3 mm], [-26 mm, -4.5 mm], [-23.9 mm, -8 mm], [-22.2 mm, -12 mm], [-20.6 mm, -16 mm], [-19.1 mm, -20 mm], [0, -24 mm]])
+  }
+  lip = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

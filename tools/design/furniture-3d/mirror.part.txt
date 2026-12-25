@@ -1,0 +1,13 @@
+partdown 3
+part "מראה עגולה עם פילם בטיחות" {
+  material "Glass" (density: 2500 kg/m3)
+  bought
+  color "#b8954f"
+
+  // why: זכוכית 5 מ״מ עם פילם בטיחות מאחור, שמחזיק את השברים
+  sketch view on xz(22 mm) { o = circle(d: 700 mm) }
+  glass = extrude(view, 5 mm)
+  color glass.front "#cfdde2"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

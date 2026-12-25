@@ -1,0 +1,20 @@
+partdown 3
+part "פיר הכיסוי" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#a4a8a5"
+  made by cast
+  // why: 460 below the deck is the deepened pit (OC-18). The drawings show 380
+  param depth = 460 mm in 380..600 mm "עומק הפיר מהסיפון"
+  param inner_w = 448 mm in 400..700 mm "רוחב פנים"
+  param inner_l = 4863 mm in 4400..5600 mm "אורך פנים"
+  sketch plan on xy(-depth - 200 mm) { outline = rect(850 mm, 5267 mm, center: [4875 mm, -338 mm]) }
+  body = extrude(plan, depth + 70 mm)
+  sketch hollow_plan on body.top { hollow = rect(inner_w, inner_l, center: [4874 mm, -337.5 mm]) }
+  hollow = cut(hollow_plan, depth: depth - 130 mm)
+  // rough: the place of the drain and its fall to the balance tank are schematic
+  drain_seat = hole(hollow.floor, at: [4874 mm, -2620 mm], d: 124 mm, depth: 40 mm)
+  drain_way = cut(along: [[4874 mm, -2620 mm, -depth + 10 mm], [4874 mm, -2620 mm, -depth - 110 mm], [4300 mm, -2868 mm, -depth - 120 mm]], d: 50.4 mm, bend: 60 mm)
+  frame sleeve_at = place(origin: [4650 mm, -2480 mm, -200 mm], z: [1, 0, 0])
+  sleeve_hole = hole(sleeve_at, at: [0, 0], d: 75.6 mm, depth: 260 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

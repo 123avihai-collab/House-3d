@@ -1,0 +1,20 @@
+partdown 3
+part "עוגן לבטון מזוין" {
+  material "1018 steel"
+  bought
+  color "#7d8f9c"
+
+  param n: count = 2 in 2..12 "כמה בשורה"
+  param pitch = 30 mm in 10..900 mm "מרווח"
+  param d = 8 mm in 3..12 mm "קוטר"
+  param len = 60 mm in 6..120 mm "אורך מתחת לראש"
+  param head_d = 14 mm in 6..20 mm "קוטר הראש"
+
+  // rough: רק עוגן שהיצרן מאשר לבטון, למשל בורג בטון. בממ״ד קודחים לפי הנחיות פיקוד העורף ובלי לפגוע בברזל. לא חושב כאן
+  sketch shank_plan on xy(-len) { o = repeat(circle(d: d), at: row(from: [-pitch * (n - 1) / 2, 0], to: [pitch * (n - 1) / 2, 0], count: n)) }
+  shank = extrude(shank_plan, len)
+  sketch head_plan on xy { o = repeat(circle(d: head_d), at: row(from: [-pitch * (n - 1) / 2, 0], to: [pitch * (n - 1) / 2, 0], count: n)) }
+  heads = extrude(head_plan, 3 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

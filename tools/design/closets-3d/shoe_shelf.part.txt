@@ -1,0 +1,15 @@
+partdown 3
+part "מדף נעליים משופע" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#b98f65"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param w = 425 mm in 250..1200 mm "רוחב"
+  param d = 340 mm in 250..400 mm "עומק"
+  sketch plan on xy { board = rect(w, d, center: [0, -d / 2]) }
+  board = extrude(plan, 16 mm)
+  // Stops the shoes from sliding off the slope
+  sketch lip_plan on xy(16 mm) { lip = rect(w, 6 mm, center: [0, 4 mm - d]) }
+  stop_lip = extrude(lip_plan, 16 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

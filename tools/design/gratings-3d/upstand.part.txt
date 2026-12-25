@@ -1,0 +1,21 @@
+partdown 3
+part "סף בטון מזוין על BW1, לאישור קונסטרוקטור" {
+  // why: the ground plan hints at this upstand, but its level isn't certain, and without it the front angle has no concrete to hold. Bars, dowels and size are the engineer's.
+  material "Concrete" (density: 2400 kg/m3)
+  color "#d9694a"
+  bought
+  designation "סף בטון ב־30 מזוין, 20 ס״מ רוחב, זיון וקוצים לפי הקונסטרוקטור"
+  sketch front_plan on xy(-250 mm) { outline = polygon([[3000 mm, 899 mm], [4776 mm, 899 mm], [4776 mm, 1100 mm], [3000 mm, 1100 mm]]) }
+  front = extrude(front_plan, 215 mm)
+  sketch side_plan on xy(-250 mm) { outline = polygon([[4776 mm, 899 mm], [4976 mm, 899 mm], [4976 mm, 1253 mm], [4776 mm, 1253 mm]]) }
+  side = extrude(side_plan, 250 mm)
+  sketch plinth_plan on xy(-100 mm) { outline = polygon([[4776 mm, 899 mm], [4896 mm, 899 mm], [4896 mm, 1253 mm], [4776 mm, 1253 mm]]) }
+  plinth = extrude(plinth_plan, 222 mm)
+  frame bore_up1 = place(origin: [4706 mm, 1100 mm, -103 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch bore_up1_plan on bore_up1 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [327.2 mm, 0 mm], [654.4 mm, 0 mm], [981.6 mm, 0 mm], [1308.8 mm, 0 mm], [1636 mm, 0 mm]]) }
+  bore_up1_holes = cut(bore_up1_plan, depth: 70 mm)
+  frame bore_up2 = place(origin: [4871 mm, 1136 mm, 122 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch bore_up2_plan on bore_up2 { outline = repeat(circle(d: 10 mm), at: [[0 mm, 0 mm], [0 mm, -120 mm], [-70 mm, 0 mm], [-70 mm, -120 mm]]) }
+  bore_up2_holes = cut(bore_up2_plan, depth: 70 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

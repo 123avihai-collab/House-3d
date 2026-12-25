@@ -1,0 +1,17 @@
+partdown 3
+part "ספל קפה" {
+  material "Ceramic" (density: 2300 kg/m3)
+  bought
+  color "#f2eee6"
+
+  sketch prof on xz { half = polygon([[0, 0], [24 mm, 0], [38 mm, 60 mm], [34 mm, 60 mm], [21 mm, 5 mm], [0, 5 mm]]) }
+  cup = revolve(prof, axis: y)
+  sketch saucer_plan on xy(-4 mm) { o = circle(d: 120 mm) }
+  saucer = extrude(saucer_plan, 5 mm)
+  sketch coffee_plan on xy(5 mm) { o = circle(d: 48 mm) }
+  coffee = extrude(coffee_plan, 36 mm)
+  color coffee "#5a3520"
+  frame foot = place(origin: [0, 0, -4 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

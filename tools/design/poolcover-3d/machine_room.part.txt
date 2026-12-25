@@ -1,0 +1,26 @@
+partdown 3
+part "חדר מכונות ובור איזון" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#a9ada9"
+  made by cast
+  param pit_depth = 460 mm in 460..600 mm "עומק הפיר מהסיפון"
+  // Walls from K-21, levels from section A: floor 278.33, roof 280.13 to 280.35. West room machines, east room balance tank
+  sketch low_plan on xy(-2350 mm) { low = rect(3043 mm, 2133 mm, center: [2678.5 mm, -3161.5 mm]) }
+  low = extrude(low_plan, 1920 mm)
+  sketch top_plan on xy(-440 mm) { top = rect(3043 mm, 1932 mm, center: [2678.5 mm, -3262 mm]) }
+  roof = extrude(top_plan, 310 mm)
+  sketch rooms_plan on xy(-350 mm) {
+    machines = rect(1222 mm, 1732 mm, center: [1968 mm, -3162 mm])
+    tank = rect(1221 mm, 1732 mm, center: [3389.5 mm, -3162 mm])
+  }
+  rooms = cut(rooms_plan, depth: 1800 mm)
+  sketch openings_plan on roof.top {
+    a = rect(999 mm, 1067 mm, center: [2073.5 mm, -2829.5 mm])
+    b = rect(999 mm, 1067 mm, center: [3284.5 mm, -2829.5 mm])
+  }
+  openings = cut(openings_plan, depth: 230 mm)
+  // rough: the way of the sleeve and of the drain is a proposal
+  sleeve_way = cut(along: [[4260 mm, -2480 mm, -420 mm], [2520 mm, -2480 mm, -420 mm]], d: 75.6 mm)
+  drain_way = cut(along: [[4300 mm, -2868 mm, -119.7 mm - pit_depth], [3985 mm, -3004.2 mm, -125.1 mm - pit_depth]], d: 52 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

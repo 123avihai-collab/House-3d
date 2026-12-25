@@ -1,0 +1,14 @@
+partdown 3
+part "ריצוף סביב חצר ב" {
+  // why: its slope follows the paving levels of the development plan, within 2 mm along the edge.
+  material "Porcelain paving" (density: 2200 kg/m3)
+  bought
+  designation ""
+  color "#e4ddd0"
+  sketch plan on xy { outline = polygon([[-250 mm, -200 mm], [1499 mm, -200 mm], [1499 mm, 0 mm], [0 mm, 0 mm], [0 mm, 3359 mm], [600 mm, 3359 mm], [600 mm, 3469 mm], [-250 mm, 3469 mm]]) }
+  body = extrude(plan, 220 mm)
+  frame finish = place(origin: [0 mm, 1679.5 mm, 127.7774514759 mm], z: [0.01229626528, -0.009527941, -0.99987900278], x: [0.99992439121, 0, 0.01229682345])
+  sketch trim on finish { outline = rect(20 m, 20 m) }
+  trimmed = cut(trim, depth: 300 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

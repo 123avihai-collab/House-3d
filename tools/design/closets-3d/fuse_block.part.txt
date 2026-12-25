@@ -1,0 +1,10 @@
+partdown 3
+part "נתיכים" {
+  material "Polycarbonate"
+  color "#3c4a58"
+  bought
+  designation "Six-way fuse block, one 2 A fuse per LED branch"
+  sketch plan on xy { box = rect(90 mm, 46 mm, corner: 3 mm) }
+  box = extrude(plan, 32 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

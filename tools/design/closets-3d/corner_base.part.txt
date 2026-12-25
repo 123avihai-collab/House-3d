@@ -1,0 +1,20 @@
+partdown 3
+part "מסגרת צוקל לפינה" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#c9a47c"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param dw = 536 mm in 300..650 mm "עומק בקיר הארוך"
+  param db = 498 mm in 300..650 mm "עומק בקיר האחורי"
+  param leg = 300 mm in 200..450 mm "רוחב הפתח לכל צד"
+  param h = 79.8 mm in 40..150 mm "גובה"
+  param t = 18 mm in 16..25 mm "עובי לוח"
+  // Full frame, so the back of the corner unit stands on the floor too
+  sketch plan on xy {
+    outer = polygon([[0, 0], [dw + leg, 0], [dw + leg, 50 mm - db], [dw - 50 mm, 50 mm - db], [dw - 50 mm, -db - leg], [0, -db - leg]])
+    inner = polygon([[t, -t], [dw + leg - t, -t], [dw + leg - t, 50 mm + t - db], [dw - 50 mm - t, 50 mm + t - db], [dw - 50 mm - t, t - db - leg], [t, t - db - leg]])
+    outline = outer - inner
+  }
+  frame_boards = extrude(plan, h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

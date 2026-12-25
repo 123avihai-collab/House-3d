@@ -1,0 +1,11 @@
+partdown 3
+part "נעלי ספורט" {
+  material "Leather" (density: 300 kg/m3)
+  color "#efece6"
+  bought
+  sketch profile on yz(5 mm) { side = path([0, 0], line([-282 mm, 0]), arc([-290 mm, 30 mm], radius: 40 mm, way: cw), spline([[-255 mm, 62 mm], [-190 mm, 78 mm], [-120 mm, 108 mm]]), line([-15 mm, 118 mm]), arc([0, 0], radius: 220 mm, way: cw)) }
+  upper = extrude(profile, 84 mm)
+  sketch sole on xy { foot = path([20 mm, 0], line([74 mm, 0]), spline([[80 mm, -80 mm], [88 mm, -190 mm], [66 mm, -272 mm], [40 mm, -290 mm], [14 mm, -262 mm], [6 mm, -190 mm], [16 mm, -80 mm], [20 mm, 0]])) }
+  trim = cut(sole, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

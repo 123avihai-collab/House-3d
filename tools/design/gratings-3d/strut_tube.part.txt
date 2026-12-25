@@ -1,0 +1,19 @@
+partdown 3
+part "בוכנת גז, צינור" {
+  // rough: a bought gas spring with a hold open lock. The hatch maker sets the force.
+  material "Steel" (density: 7850 kg/m3)
+  color "#3f4549"
+  bought
+  designation "בוכנת גז עם נעילה במצב פתוח, כ־{force} ניוטון, מהלך {stroke:mm} מ״מ, אורך סגור {closed:mm}"
+  param closed = 682 mm in 200..900 mm "אורך סגור"
+  param stroke = 307 mm in 50..400 mm "מהלך"
+  param force: count = 400 in 50..800 "כוח"
+  sketch tube_plan on xy(8 mm) { outline = circle(d: 22 mm) }
+  tube = extrude(tube_plan, closed - 46 mm)
+  sketch bore_plan on tube.top { outline = circle(d: 10 mm) }
+  bore = cut(bore_plan, depth: closed - 62 mm)
+  sketch eye_plan on yz { outline = circle(d: 24 mm) }
+  eye = extrude(eye_plan, 8 mm, both: true)
+  frame low = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

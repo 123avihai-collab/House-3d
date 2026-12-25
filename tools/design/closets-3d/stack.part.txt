@@ -1,0 +1,19 @@
+partdown 3
+part "בגדים מקופלים" {
+  material "Cotton" (density: 60 kg/m3)
+  color "#c7ab86"
+  bought
+  param w = 270 mm in 200..400 mm "רוחב"
+  sketch plan on xy { fold = rect(w, 330 mm, center: [0, -175 mm], corner: 26 mm) }
+  one = extrude(plan, 44 mm)
+  sketch plan_two on one.top { fold = rect(w - 14 mm, 318 mm, center: [4 mm, -173 mm], corner: 26 mm) }
+  two = extrude(plan_two, 38 mm)
+  sketch plan_three on two.top { fold = rect(w - 4 mm, 326 mm, center: [-3 mm, -175 mm], corner: 26 mm) }
+  three = extrude(plan_three, 46 mm)
+  sketch plan_four on three.top { fold = rect(w - 22 mm, 312 mm, center: [2 mm, -174 mm], corner: 26 mm) }
+  four = extrude(plan_four, 40 mm)
+  color two.sides "#8fa0b2"
+  color three.sides "#e8e1d4"
+  color four.sides + four.end "#5b6b80"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

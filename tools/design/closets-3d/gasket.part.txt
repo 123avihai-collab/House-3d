@@ -1,0 +1,15 @@
+partdown 3
+part "אטם זכוכית" {
+  material "EPDM" (density: 1150 kg/m3)
+  color "#2b2926"
+  bought
+  designation "U gasket for 4 mm glass in a 7 mm groove"
+  param w = 423 mm in 180..600 mm "רוחב"
+  param h = 2136 mm in 200..2750 mm "גובה"
+  // U gasket that holds the glass in the groove
+  sketch front_view on xz { ring = rect(w + 2.6 mm, h + 2.6 mm) - rect(w - 18 mm, h - 18 mm) }
+  ring = extrude(front_view, 6.8 mm, both: true)
+  sketch slot_view on xz { slot = rect(w + 0.2 mm, h + 0.2 mm) }
+  slot = cut(slot_view, depth: 4.1 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

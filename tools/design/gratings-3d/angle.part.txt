@@ -1,0 +1,22 @@
+partdown 3
+part "זוויתן תמיכה" {
+  // why: the long leg hangs on the pit side of the concrete, so the grating can sit level with the paving. A 300 mm leg isn't a rolled size, so that one is bent or welded from 10 mm plate. Proposal.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#8f999f"
+  bought
+  designation "זוויתן L {down:mm}×{seat:mm}×{thick:mm}, אורך {length:mm}, {anchors} חורים 12 מ״מ, גלוון חם אחרי הקידוח"
+
+  param length = 1668 mm in 200..3500 mm "אורך"
+  param down = 200 mm in 50..320 mm "שוק אנכית"
+  param seat = 100 mm in 40..100 mm "שוק אופקית (מושב)"
+  param thick = 10 mm in 5..12 mm "עובי"
+  param drop = 160 mm in 25..280 mm "עומק קו העוגנים"
+  param anchors: count = 6 in 2..14 "מספר עוגנים"
+  param end = 60 mm in 40..120 mm "מרחק עוגן מהקצה"
+
+  sketch section on yz { outline = polygon([[0, 0], [seat, 0], [seat, -thick], [thick, -thick], [thick, -down], [0, -down]]) }
+  body = extrude(section, length, both: true)
+  holes = hole(body.side(outline.edge[3]), at: row(from: [length / 2 - end, -drop], to: [end - length / 2, -drop], count: anchors), d: 12 mm)
+  frame seats = axis(holes, at: body.side(outline.edge[3]))
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

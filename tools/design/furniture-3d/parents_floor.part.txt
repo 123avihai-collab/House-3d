@@ -1,0 +1,24 @@
+partdown 3
+part "חדר ההורים" {
+  material "Porcelain" (density: 2300 kg/m3)
+  bought
+  color "#d9cfc0"
+
+  // הרצפה לפי קווי הקירות שבמודל הבית
+  sketch floor_plan on xy { o = polygon([[-2200 mm, 4820 mm], [1100 mm, 4820 mm], [1100 mm, 10060 mm], [-2200 mm, 10060 mm]]) }
+  slab = extrude(floor_plan, 40 mm, down: true)
+  // הקירות חתוכים נמוך כדי לראות את הריהוט. הרווחים הם דלתות, מעברים וויטרינות
+  sketch wall_plan on xy(-40 mm) {
+    inner = polygon([[-2200 mm, 4820 mm], [1100 mm, 4820 mm], [1100 mm, 10060 mm], [-2200 mm, 10060 mm]])
+    outer = offset(inner, 49 mm)
+    g0 = rect(900 mm, 110 mm, center: [480 mm, 4775 mm])
+    g1 = rect(110 mm, 830 mm, center: [-2245 mm, 9125 mm])
+    g2 = rect(2400 mm, 110 mm, center: [0 mm, 10105 mm])
+    g3 = rect(110 mm, 1100 mm, center: [1145 mm, 9610 mm])
+    o = outer - inner - g0 - g1 - g2 - g3
+  }
+  walls = extrude(wall_plan, 190 mm)
+  color walls "#f3efe8"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

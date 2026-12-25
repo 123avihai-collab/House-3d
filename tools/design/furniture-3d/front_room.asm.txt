@@ -1,0 +1,54 @@
+partdown 3
+assembly "חדר קדמי למעלה" {
+  use floor = part("front_floor.part")
+
+  use frames = part("front_frame.part")
+  frame frames_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint frames_place = fixed(frames_at, frames.o, same_way: true)
+
+  use rug = part("rug.part", w: 2000 mm, d: 1700 mm)
+  frame rug_at = place(origin: [900 mm, 1000 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint rug_place = fixed(rug_at, rug.o, same_way: true)
+
+  use bed = part("bed_base.part", w: 1200 mm, head_w: 1400 mm, head_h: 1000 mm)
+  frame bed_at = place(origin: [2945 mm, 400 mm, 13.5 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint bed_place = fixed(bed_at, bed.o, same_way: true)
+
+  use bedding = part("bedding.part", w: 1200 mm)
+  frame bedding_at = place(origin: [2935 mm, 400 mm, 333.5 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint bedding_place = fixed(bedding_at, bedding.o, same_way: true)
+
+  use pillow = part("pillow.part")
+  frame pillow_at = place(origin: [2670 mm, 400 mm, 575 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint pillow_place = fixed(pillow_at, pillow.o, same_way: true)
+
+  use stand = part("nightstand.part")
+  frame stand_at = place(origin: [2830 mm, 1330 mm, 0 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint stand_place = fixed(stand_at, stand.o, same_way: true)
+
+  use lamp = part("table_lamp.part")
+  frame lamp_at = place(origin: [2850 mm, 1330 mm, 500 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint lamp_place = fixed(lamp_at, lamp.o, same_way: true)
+
+  use desk = part("study_desk.part")
+  frame desk_at = place(origin: [-600 mm, 2790 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint desk_place = fixed(desk_at, desk.o, same_way: true)
+
+  use chair_foot = part("chair_base.part")
+  frame chair_foot_at = place(origin: [-450 mm, 2050 mm, 0 mm], z: [0, 0, 1], x: [-1.0, 0.0, 0])
+  joint chair_foot_place = fixed(chair_foot_at, chair_foot.o, same_way: true)
+
+  use chair_mesh = part("chair_back.part")
+  joint chair_mesh_place = revolute(chair_foot.o, chair_mesh.o, same_way: true, limit: -180..180 deg, at: 0 deg)
+
+  use chair_sit = part("chair_seat.part")
+  joint chair_sit_place = fixed(chair_mesh.o, chair_sit.o, same_way: true)
+
+  use pouf = part("pouf.part")
+  frame pouf_at = place(origin: [300 mm, 1200 mm, 13.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint pouf_place = fixed(pouf_at, pouf.o, same_way: true)
+
+  use plant = part("plant.part")
+  frame plant_at = place(origin: [-1430 mm, 1200 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint plant_place = fixed(plant_at, plant.o, same_way: true)
+}

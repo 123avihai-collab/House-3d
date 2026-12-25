@@ -1,0 +1,206 @@
+partdown 3
+assembly "המשרד" {
+  use floor = part("office_floor.part")
+
+  use frames = part("office_frame.part")
+  frame frames_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint frames_place = fixed(frames_at, frames.o, same_way: true)
+
+  use slats0 = part("slat_wall.part")
+  frame slats0_at = place(origin: [899 mm, 6740 mm, 790 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint slats0_place = fixed(slats0_at, slats0.o, same_way: true)
+
+  use slats1 = part("slat_wall.part")
+  frame slats1_at = place(origin: [1730 mm, 6740 mm, 790 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint slats1_place = fixed(slats1_at, slats1.o, same_way: true)
+
+  use slats2 = part("slat_wall.part")
+  frame slats2_at = place(origin: [2561 mm, 6740 mm, 790 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint slats2_place = fixed(slats2_at, slats2.o, same_way: true)
+
+  use cleat0 = part("wall_cleat.part")
+  frame cleat0_at = place(origin: [1730 mm, 6740 mm, 890 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cleat0_place = fixed(cleat0_at, cleat0.o, same_way: true)
+
+  use cleat1 = part("wall_cleat.part")
+  frame cleat1_at = place(origin: [1730 mm, 6740 mm, 1540 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cleat1_place = fixed(cleat1_at, cleat1.o, same_way: true)
+
+  use cleat2 = part("wall_cleat.part")
+  frame cleat2_at = place(origin: [1730 mm, 6740 mm, 2190 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cleat2_place = fixed(cleat2_at, cleat2.o, same_way: true)
+
+  use cleat_fix0 = part("anchor_block.part", n: 7, pitch: 380 mm, len: 80 mm)
+  frame cleat_fix0_at = place(origin: [1730 mm, 6725 mm, 918 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint cleat_fix0_place = fixed(cleat_fix0_at, cleat_fix0.o, same_way: true)
+
+  use cleat_fix1 = part("anchor_block.part", n: 7, pitch: 380 mm, len: 80 mm)
+  frame cleat_fix1_at = place(origin: [1730 mm, 6725 mm, 1568 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint cleat_fix1_place = fixed(cleat_fix1_at, cleat_fix1.o, same_way: true)
+
+  use cleat_fix2 = part("anchor_block.part", n: 7, pitch: 380 mm, len: 80 mm)
+  frame cleat_fix2_at = place(origin: [1730 mm, 6725 mm, 2218 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint cleat_fix2_place = fixed(cleat_fix2_at, cleat_fix2.o, same_way: true)
+
+  use lock0 = part("screw_wood.part", pitch: 138 mm, d: 4 mm, len: 22 mm, head_d: 10 mm)
+  frame lock0_at = place(origin: [899 mm, 6710 mm, 902 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint lock0_place = fixed(lock0_at, lock0.o, same_way: true)
+
+  use lock1 = part("screw_wood.part", pitch: 138 mm, d: 4 mm, len: 22 mm, head_d: 10 mm)
+  frame lock1_at = place(origin: [1730 mm, 6710 mm, 902 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint lock1_place = fixed(lock1_at, lock1.o, same_way: true)
+
+  use lock2 = part("screw_wood.part", pitch: 138 mm, d: 4 mm, len: 22 mm, head_d: 10 mm)
+  frame lock2_at = place(origin: [2561 mm, 6710 mm, 902 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint lock2_place = fixed(lock2_at, lock2.o, same_way: true)
+
+  use led_top = part("led_channel.part")
+  frame led_top_at = place(origin: [1730 mm, 6740 mm, 2420 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint led_top_place = fixed(led_top_at, led_top.o, same_way: true)
+
+  use led_low = part("led_channel.part")
+  frame led_low_at = place(origin: [1730 mm, 6740 mm, 765 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint led_low_place = fixed(led_low_at, led_low.o, same_way: true)
+
+  use led_fix0 = part("anchor_block.part", n: 5, pitch: 550 mm, d: 5 mm, len: 45 mm, head_d: 9 mm)
+  frame led_fix0_at = place(origin: [1730 mm, 6737 mm, 2427.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint led_fix0_place = fixed(led_fix0_at, led_fix0.o, same_way: true)
+
+  use led_fix1 = part("anchor_block.part", n: 5, pitch: 550 mm, d: 5 mm, len: 45 mm, head_d: 9 mm)
+  frame led_fix1_at = place(origin: [1730 mm, 6737 mm, 772.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  joint led_fix1_place = fixed(led_fix1_at, led_fix1.o, same_way: true)
+
+  use led_driver = part("led_driver.part")
+  frame led_driver_at = place(origin: [2230 mm, 6505 mm, 570 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint led_driver_place = fixed(led_driver_at, led_driver.o, same_way: true)
+
+  use desk = part("desk_top.part")
+  frame desk_at = place(origin: [1730 mm, 6140 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint desk_place = fixed(desk_at, desk.o, same_way: true)
+
+  use desk_legs = part("desk_frame.part")
+  frame desk_legs_at = place(origin: [1730 mm, 6140 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint desk_legs_place = fixed(desk_legs_at, desk_legs.o, same_way: true)
+
+  use drawers = part("pedestal.part")
+  frame drawers_at = place(origin: [960 mm, 6130 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint drawers_place = fixed(drawers_at, drawers.o, same_way: true)
+
+  use pc = part("computer.part")
+  frame pc_at = place(origin: [2590 mm, 6190 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint pc_place = fixed(pc_at, pc.o, same_way: true)
+
+  use keys = part("keyboard.part")
+  frame keys_at = place(origin: [1730 mm, 5900 mm, 740 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint keys_place = fixed(keys_at, keys.o, same_way: true)
+
+  use chair_foot = part("chair_base.part")
+  frame chair_foot_at = place(origin: [1730 mm, 5210 mm, 0 mm], z: [0, 0, 1], x: [-1.0, 0.0, 0])
+  joint chair_foot_place = fixed(chair_foot_at, chair_foot.o, same_way: true)
+
+  use chair_mesh = part("chair_back.part")
+  joint chair_mesh_place = revolute(chair_foot.o, chair_mesh.o, same_way: true, limit: -180..180 deg, at: 0 deg)
+
+  use chair_sit = part("chair_seat.part")
+  joint chair_sit_place = fixed(chair_mesh.o, chair_sit.o, same_way: true)
+
+  use rug = part("rug.part", w: 2700 mm, d: 1500 mm)
+  frame rug_at = place(origin: [500 mm, 3960 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint rug_place = fixed(rug_at, rug.o, same_way: true)
+
+  use coffee_base = part("coffee_base.part")
+  frame coffee_base_at = place(origin: [500 mm, 3880 mm, 13.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint coffee_base_place = fixed(coffee_base_at, coffee_base.o, same_way: true)
+
+  use coffee_table = part("coffee_table.part")
+  frame coffee_table_at = place(origin: [500 mm, 3880 mm, 13.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint coffee_table_place = fixed(coffee_table_at, coffee_table.o, same_way: true)
+
+  use cup_a = part("cup.part")
+  frame cup_a_at = place(origin: [420 mm, 3800 mm, 441.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cup_a_place = fixed(cup_a_at, cup_a.o, same_way: true)
+
+  use cup_b = part("cup.part")
+  frame cup_b_at = place(origin: [610 mm, 3940 mm, 441.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cup_b_place = fixed(cup_b_at, cup_b.o, same_way: true)
+
+  use cabinet = part("coffee_cabinet.part")
+  frame cabinet_at = place(origin: [-1398 mm, 3870 mm, 0 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint cabinet_place = fixed(cabinet_at, cabinet.o, same_way: true)
+
+  use counter = part("coffee_top.part")
+  frame counter_at = place(origin: [-1398 mm, 3870 mm, 0 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint counter_place = fixed(counter_at, counter.o, same_way: true)
+
+  use espresso = part("coffee_machine.part")
+  frame espresso_at = place(origin: [-1403 mm, 3560 mm, 900 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint espresso_place = fixed(espresso_at, espresso.o, same_way: true)
+
+  use cup_c = part("cup.part")
+  frame cup_c_at = place(origin: [-1363 mm, 3830 mm, 904 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cup_c_place = fixed(cup_c_at, cup_c.o, same_way: true)
+
+  use cup_d = part("cup.part")
+  frame cup_d_at = place(origin: [-1363 mm, 3970 mm, 904 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint cup_d_place = fixed(cup_d_at, cup_d.o, same_way: true)
+
+  use fridge = part("fridge_body.part")
+  frame fridge_at = place(origin: [-1398 mm, 4271 mm, -4 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint fridge_place = fixed(fridge_at, fridge.o, same_way: true)
+
+  use fridge_front = part("fridge_door.part")
+  joint fridge_front_place = revolute(fridge.hinge, fridge_front.o, same_way: true, limit: 0..100 deg, at: 0 deg)
+
+  use lamp = part("floor_lamp.part")
+  frame lamp_at = place(origin: [2020 mm, 3400 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint lamp_place = fixed(lamp_at, lamp.o, same_way: true)
+
+  use plant = part("plant.part")
+  frame plant_at = place(origin: [-1440 mm, 6480 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint plant_place = fixed(plant_at, plant.o, same_way: true)
+
+  use arm_l = part("monitor_arm.part", reach: 423 mm, turn: 25 deg, side: -120 mm)
+  frame arm_l_at = place(origin: [1186 mm, 6580 mm, 740 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint arm_l_place = fixed(arm_l_at, arm_l.o, same_way: true)
+
+  use screen_l = part("monitor.part")
+  joint screen_l_place = fixed(arm_l.head, screen_l.o, same_way: true)
+
+  use arm_c = part("monitor_arm.part", reach: 305 mm, turn: 0 deg, side: 120 mm)
+  frame arm_c_at = place(origin: [1730 mm, 6580 mm, 740 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint arm_c_place = fixed(arm_c_at, arm_c.o, same_way: true)
+
+  use screen_c = part("monitor.part")
+  joint screen_c_place = fixed(arm_c.head, screen_c.o, same_way: true)
+
+  use arm_r = part("monitor_arm.part", reach: 423 mm, turn: -25 deg, side: 120 mm)
+  frame arm_r_at = place(origin: [2274 mm, 6580 mm, 740 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint arm_r_place = fixed(arm_r_at, arm_r.o, same_way: true)
+
+  use screen_r = part("monitor.part")
+  joint screen_r_place = fixed(arm_r.head, screen_r.o, same_way: true)
+
+  use seat_a = part("armchair_shell.part")
+  frame seat_a_at = place(origin: [-240 mm, 3800 mm, 13.5 mm], z: [0, 0, 1], x: [-0.95106, 0.30902, 0])
+  joint seat_a_place = fixed(seat_a_at, seat_a.o, same_way: true)
+
+  use seat_a_soft = part("armchair_cushion.part")
+  frame seat_a_soft_at = place(origin: [-240 mm, 3800 mm, 13.5 mm], z: [0, 0, 1], x: [-0.95106, 0.30902, 0])
+  joint seat_a_soft_place = fixed(seat_a_soft_at, seat_a_soft.o, same_way: true)
+
+  use seat_a_legs = part("armchair_legs.part")
+  frame seat_a_legs_at = place(origin: [-240 mm, 3800 mm, 13.5 mm], z: [0, 0, 1], x: [-0.95106, 0.30902, 0])
+  joint seat_a_legs_place = fixed(seat_a_legs_at, seat_a_legs.o, same_way: true)
+
+  use seat_b = part("armchair_shell.part")
+  frame seat_b_at = place(origin: [1240 mm, 3800 mm, 13.5 mm], z: [0, 0, 1], x: [-0.95106, -0.30902, 0])
+  joint seat_b_place = fixed(seat_b_at, seat_b.o, same_way: true)
+
+  use seat_b_soft = part("armchair_cushion.part")
+  frame seat_b_soft_at = place(origin: [1240 mm, 3800 mm, 13.5 mm], z: [0, 0, 1], x: [-0.95106, -0.30902, 0])
+  joint seat_b_soft_place = fixed(seat_b_soft_at, seat_b_soft.o, same_way: true)
+
+  use seat_b_legs = part("armchair_legs.part")
+  frame seat_b_legs_at = place(origin: [1240 mm, 3800 mm, 13.5 mm], z: [0, 0, 1], x: [-0.95106, -0.30902, 0])
+  joint seat_b_legs_place = fixed(seat_b_legs_at, seat_b_legs.o, same_way: true)
+}

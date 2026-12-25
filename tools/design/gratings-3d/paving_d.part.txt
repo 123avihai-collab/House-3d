@@ -1,0 +1,11 @@
+partdown 3
+part "ריצוף משטח הכניסה" {
+  // why: level of the entrance landing, -0.02.
+  material "Porcelain paving" (density: 2200 kg/m3)
+  bought
+  designation ""
+  color "#e4ddd0"
+  sketch land_plan on xy { outline = polygon([[4776 mm, 699 mm], [5200 mm, 699 mm], [5200 mm, 1300 mm], [4976 mm, 1300 mm], [4976 mm, 1253 mm], [4896 mm, 1253 mm], [4896 mm, 899 mm], [4776 mm, 899 mm]]) }
+  land = extrude(land_plan, 130 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "ספק 24V ללד, נגיש במגש השולחן" {
+  material "ABS"
+  bought
+  color "#f0f0ec"
+
+  // why: על מגש הכבלים ולא מאחורי הפאנל, כדי להגיע אליו ולא לחמם את העץ
+  sketch case_plan on xy(0 mm) { o = rect(180 mm, 44 mm, center: [0 mm, 0 mm], corner: 4 mm) }
+  case = extrude(case_plan, 35 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

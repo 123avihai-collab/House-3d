@@ -1,0 +1,10 @@
+partdown 3
+part "ספק כוח ללדים" {
+  material "Polycarbonate"
+  color "#f0f0ee"
+  bought
+  designation "LED supply 24 V DC SELV, 60 W, certified, overload and short-circuit protected, furniture rated"
+  sketch plan on xy { box = rect(170 mm, 46 mm, corner: 3 mm) }
+  box = extrude(plan, 32 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "קופינג" {
+  material "Limestone" (density: 2500 kg/m3)
+  color "#eee7d8"
+  made by saw then grind
+  or made by waterjet
+  // rough: stone, 30 thick, 20 over the water. Not chosen yet
+  sketch plan on xy(-30 mm) {
+    east = rect(220 mm, 3568 mm, center: [4090 mm, 0])
+    west = rect(220 mm, 3568 mm, center: [-4090 mm, 0])
+    north = rect(7960 mm, 158 mm, center: [0, 1705 mm])
+    south = rect(7960 mm, 158 mm, center: [0, -1705 mm])
+    outline = east + west + north + south
+  }
+  stone = extrude(plan, 30 mm)
+  sketch joints_plan on stone.top {
+    a = repeat(rect(3 mm, 400 mm, center: [0, 1705 mm]), at: row(from: [-3600 mm, 0], to: [3600 mm, 0], count: 13))
+    b = repeat(rect(3 mm, 400 mm, center: [0, -1705 mm]), at: row(from: [-3600 mm, 0], to: [3600 mm, 0], count: 13))
+    c = repeat(rect(300 mm, 3 mm, center: [4090 mm, 0]), at: row(from: [0, -1338 mm], to: [0, 1338 mm], count: 7))
+    d = repeat(rect(300 mm, 3 mm, center: [-4090 mm, 0]), at: row(from: [0, -1338 mm], to: [0, 1338 mm], count: 7))
+  }
+  joints = cut(joints_plan, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

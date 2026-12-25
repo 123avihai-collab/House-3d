@@ -1,0 +1,108 @@
+partdown 3
+assembly "חדר ההורים" {
+  use floor = part("parents_floor.part")
+
+  use frames = part("parents_frame.part")
+  frame frames_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint frames_place = fixed(frames_at, frames.o, same_way: true)
+
+  use rug = part("rug.part", w: 2300 mm, d: 2700 mm)
+  frame rug_at = place(origin: [-800 mm, 7300 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint rug_place = fixed(rug_at, rug.o, same_way: true)
+
+  use bed = part("bed_base.part")
+  frame bed_at = place(origin: [-2105 mm, 7300 mm, 13.5 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint bed_place = fixed(bed_at, bed.o, same_way: true)
+
+  use bedding = part("bedding.part")
+  frame bedding_at = place(origin: [-2095 mm, 7300 mm, 333.5 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint bedding_place = fixed(bedding_at, bedding.o, same_way: true)
+
+  use pillow_a = part("pillow.part")
+  frame pillow_a_at = place(origin: [-1830 mm, 6870 mm, 575 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint pillow_a_place = fixed(pillow_a_at, pillow_a.o, same_way: true)
+
+  use pillow_b = part("pillow.part")
+  frame pillow_b_at = place(origin: [-1830 mm, 7730 mm, 575 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint pillow_b_place = fixed(pillow_b_at, pillow_b.o, same_way: true)
+
+  use stand_a = part("nightstand.part")
+  frame stand_a_at = place(origin: [-1905 mm, 6110 mm, 13.5 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint stand_a_place = fixed(stand_a_at, stand_a.o, same_way: true)
+
+  use stand_b = part("nightstand.part")
+  frame stand_b_at = place(origin: [-1905 mm, 8480 mm, 13.5 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint stand_b_place = fixed(stand_b_at, stand_b.o, same_way: true)
+
+  use lamp_a = part("table_lamp.part")
+  frame lamp_a_at = place(origin: [-1930 mm, 6110 mm, 513.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint lamp_a_place = fixed(lamp_a_at, lamp_a.o, same_way: true)
+
+  use lamp_b = part("table_lamp.part")
+  frame lamp_b_at = place(origin: [-1930 mm, 8480 mm, 513.5 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint lamp_b_place = fixed(lamp_b_at, lamp_b.o, same_way: true)
+
+  use console = part("tv_console.part")
+  frame console_at = place(origin: [953 mm, 7300 mm, 0 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint console_place = fixed(console_at, console.o, same_way: true)
+
+  use console_legs = part("tv_legs.part")
+  frame console_legs_at = place(origin: [953 mm, 7300 mm, 0 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint console_legs_place = fixed(console_legs_at, console_legs.o, same_way: true)
+
+  use fix_concrete = part("anchor_concrete.part", pitch: 400 mm, len: 75 mm)
+  frame fix_concrete_at = place(origin: [1078 mm, 6760 mm, 520 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint fix_concrete_place = fixed(fix_concrete_at, fix_concrete.o, same_way: true)
+
+  use fix_block = part("anchor_block.part", pitch: 620 mm, len: 80 mm)
+  frame fix_block_at = place(origin: [1078 mm, 7670 mm, 520 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint fix_block_place = fixed(fix_block_at, fix_block.o, same_way: true)
+
+  use tv = part("tv.part")
+  frame tv_at = place(origin: [1070 mm, 7300 mm, 850 mm], z: [0, 0, 1], x: [0.0, -1.0, 0])
+  joint tv_place = fixed(tv_at, tv.o, same_way: true)
+
+  use vanity = part("vanity.part")
+  frame vanity_at = place(origin: [-1970 mm, 5360 mm, 0 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint vanity_place = fixed(vanity_at, vanity.o, same_way: true)
+
+  use mirror = part("mirror.part")
+  frame mirror_at = place(origin: [-2200 mm, 5360 mm, 1350 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint mirror_place = fixed(mirror_at, mirror.o, same_way: true)
+
+  use mirror_back = part("mirror_back.part")
+  frame mirror_back_at = place(origin: [-2200 mm, 5360 mm, 1350 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint mirror_back_place = fixed(mirror_back_at, mirror_back.o, same_way: true)
+
+  use hang_wall = part("mirror_hanger_wall.part")
+  frame hang_wall_at = place(origin: [-2200 mm, 5360 mm, 1350 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint hang_wall_place = fixed(hang_wall_at, hang_wall.o, same_way: true)
+
+  use hang_back = part("mirror_hanger_back.part")
+  frame hang_back_at = place(origin: [-2200 mm, 5360 mm, 1350 mm], z: [0, 0, 1], x: [0.0, 1.0, 0])
+  joint hang_back_place = fixed(hang_back_at, hang_back.o, same_way: true)
+
+  use mir_anchor0 = part("anchor_block.part", d: 5 mm, len: 55 mm, head_d: 9 mm)
+  frame mir_anchor0_at = place(origin: [-2197 mm, 5180 mm, 1468 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint mir_anchor0_place = fixed(mir_anchor0_at, mir_anchor0.o, same_way: true)
+
+  use mir_screw0 = part("screw_wood.part", d: 3.2 mm, len: 11 mm, head_d: 6 mm)
+  frame mir_screw0_at = place(origin: [-2191 mm, 5180 mm, 1535 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint mir_screw0_place = fixed(mir_screw0_at, mir_screw0.o, same_way: true)
+
+  use mir_anchor1 = part("anchor_block.part", d: 5 mm, len: 55 mm, head_d: 9 mm)
+  frame mir_anchor1_at = place(origin: [-2197 mm, 5540 mm, 1468 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint mir_anchor1_place = fixed(mir_anchor1_at, mir_anchor1.o, same_way: true)
+
+  use mir_screw1 = part("screw_wood.part", d: 3.2 mm, len: 11 mm, head_d: 6 mm)
+  frame mir_screw1_at = place(origin: [-2191 mm, 5540 mm, 1535 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  joint mir_screw1_place = fixed(mir_screw1_at, mir_screw1.o, same_way: true)
+
+  use pouf = part("pouf.part")
+  frame pouf_at = place(origin: [-1480 mm, 5360 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint pouf_place = fixed(pouf_at, pouf.o, same_way: true)
+
+  use ac = part("ac_parents.part")
+  frame ac_at = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, 1], x: [1.0, 0.0, 0])
+  joint ac_place = fixed(ac_at, ac.o, same_way: true)
+}

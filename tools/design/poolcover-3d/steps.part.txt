@@ -1,0 +1,20 @@
+partdown 3
+part "מדרגות כניסה" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#b7dfe9"
+  made by cast
+  // Six treads, levels 280.26 to 279.42 (section B)
+  sketch s1 on xy(-1180 mm) { r = rect(273 mm, 1185 mm, center: [-3863.5 mm, -1053.5 mm]) }
+  step_1 = extrude(s1, 960 mm)
+  sketch s2 on xy(-1180 mm) { r = rect(284 mm, 1185 mm, center: [-3585 mm, -1053.5 mm]) }
+  step_2 = extrude(s2, 792 mm)
+  sketch s3 on xy(-1180 mm) { r = rect(282 mm, 1185 mm, center: [-3302 mm, -1053.5 mm]) }
+  step_3 = extrude(s3, 623 mm)
+  sketch s4 on xy(-1180 mm) { r = rect(282 mm, 1185 mm, center: [-3020 mm, -1053.5 mm]) }
+  step_4 = extrude(s4, 455 mm)
+  sketch s5 on xy(-1180 mm) { r = rect(283 mm, 1185 mm, center: [-2737.5 mm, -1053.5 mm]) }
+  step_5 = extrude(s5, 286 mm)
+  sketch s6 on xy(-1180 mm) { r = rect(294 mm, 1185 mm, center: [-2449 mm, -1053.5 mm]) }
+  step_6 = extrude(s6, 116 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

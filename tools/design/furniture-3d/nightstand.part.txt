@@ -1,0 +1,23 @@
+partdown 3
+part "שידת לילה" {
+  material "Walnut" (density: 640 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#8a6044"
+
+  // שידת לילה, גובה המזרן
+  sketch body_plan on xy(60 mm) { o = rect(400 mm, 370 mm, center: [0 mm, 5 mm], corner: 10 mm) }
+  body = extrude(body_plan, 440 mm)
+  sketch leg_plan on xy(0 mm) { o = rect(340 mm, 320 mm, center: [0 mm, 10 mm]) }
+  leg = extrude(leg_plan, 62 mm)
+  sketch d1_plan on xy(72 mm) { o = rect(384 mm, 18 mm, center: [0 mm, -187 mm], corner: 4 mm) }
+  d1 = extrude(d1_plan, 203 mm)
+  sketch d2_plan on xy(281 mm) { o = rect(384 mm, 18 mm, center: [0 mm, -187 mm], corner: 4 mm) }
+  d2 = extrude(d2_plan, 207 mm)
+  sketch g1_plan on xy(240 mm) { o = rect(100 mm, 12 mm, center: [0 mm, -200 mm]) }
+  g1 = extrude(g1_plan, 10 mm)
+  sketch g2_plan on xy(455 mm) { o = rect(100 mm, 12 mm, center: [0 mm, -200 mm]) }
+  g2 = extrude(g2_plan, 10 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

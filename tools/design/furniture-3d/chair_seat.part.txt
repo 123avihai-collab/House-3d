@@ -1,0 +1,13 @@
+partdown 3
+part "מושב הכיסא" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  bought
+  color "#a8622f"
+
+  // מושב רחב עם שפה מעוגלת מתחת לברכיים
+  sketch seat_plan on xy(460 mm) { o = rect(510 mm, 490 mm, center: [0 mm, -15 mm], corner: 90 mm) }
+  seat = extrude(seat_plan, 75 mm)
+  seat_soft = fillet(edges(seat.top + seat.bottom, seat.sides), 28 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

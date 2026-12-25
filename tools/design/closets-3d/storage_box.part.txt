@@ -1,0 +1,13 @@
+partdown 3
+part "קופסת אחסון" {
+  material "Linen board" (density: 300 kg/m3)
+  color "#ded3c1"
+  bought
+  param w = 380 mm in 200..500 mm "רוחב"
+  sketch plan on xy { box = rect(w, 380 mm, center: [0, -200 mm], corner: 12 mm) }
+  box = extrude(plan, 230 mm)
+  sketch lid on box.top { lid = rect(w + 8 mm, 388 mm, center: [0, -200 mm], corner: 14 mm) }
+  cover = extrude(lid, 45 mm)
+  color cover.sides + cover.end "#cdbfa8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

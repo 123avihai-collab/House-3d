@@ -1,0 +1,11 @@
+partdown 3
+part "רצפה" {
+  material "Porcelain" (density: 2300 kg/m3)
+  color "#d6cfc4"
+  bought
+  param x = 2000 mm in 500..9000 mm "אורך"
+  param y = 2000 mm in 500..9000 mm "רוחב"
+  sketch plan on xy { outline = rect(x, y, center: [x / 2, y / 2]) }
+  slab = extrude(plan, 20 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

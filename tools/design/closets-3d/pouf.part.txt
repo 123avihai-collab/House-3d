@@ -1,0 +1,11 @@
+partdown 3
+part "הדום" {
+  material "Leather" (density: 300 kg/m3)
+  color "#b0704a"
+  bought
+  param d = 420 mm in 300..700 mm "קוטר"
+  param h = 430 mm in 350..500 mm "גובה"
+  sketch half on xz { side = polygon([[0, 0], [d / 2 - 12 mm, 0], [d / 2 - 12 mm, 30 mm], [d / 2, 45 mm], [d / 2, h - 5 mm], [d / 2 - 25 mm, h], [0, h]], corner: [0, 0, 0, 8 mm, 20 mm, 20 mm, 0]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

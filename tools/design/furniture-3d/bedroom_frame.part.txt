@@ -1,0 +1,23 @@
+partdown 3
+part "חלון ודלת" {
+  material "6061-T6"
+  made by saw then coat
+  color "#4a4e50"
+
+  sketch f0_0_plan on xy(800 mm) { o = rect(50 mm, 60 mm, center: [-950 mm, -3955 mm]) }
+  f0_0 = extrude(f0_0_plan, 2450 mm)
+  sketch f0_1_plan on xy(800 mm) { o = rect(50 mm, 60 mm, center: [250 mm, -3955 mm]) }
+  f0_1 = extrude(f0_1_plan, 2450 mm)
+  sketch f0_2_plan on xy(3200 mm) { o = rect(1250 mm, 60 mm, center: [-350 mm, -3955 mm]) }
+  f0_2 = extrude(f0_2_plan, 50 mm)
+  sketch f0_3_plan on xy(800 mm) { o = rect(1250 mm, 60 mm, center: [-350 mm, -3955 mm]) }
+  f0_3 = extrude(f0_3_plan, 50 mm)
+  sketch f1_0_plan on xy(0 mm) { o = rect(50 mm, 60 mm, center: [-1025 mm, -235 mm]) }
+  f1_0 = extrude(f1_0_plan, 2100 mm)
+  sketch f1_1_plan on xy(0 mm) { o = rect(50 mm, 60 mm, center: [-175 mm, -235 mm]) }
+  f1_1 = extrude(f1_1_plan, 2100 mm)
+  sketch f1_2_plan on xy(2050 mm) { o = rect(900 mm, 60 mm, center: [-600 mm, -235 mm]) }
+  f1_2 = extrude(f1_2_plan, 50 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

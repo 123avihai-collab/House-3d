@@ -1,0 +1,18 @@
+partdown 3
+part "זווית קצה למכסה" {
+  material "304 stainless"
+  color "#b7bec1"
+  made by laser then bend then drill
+  or made by saw then drill
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  // Holds the outer edge of the last tray, on the end wall of the pit
+  sketch section on yz {
+    outline = polygon([[0, 0], [45 mm, 0], [45 mm, -6 mm], [6 mm, -6 mm], [6 mm, -190 mm], [0, -190 mm]])
+  }
+  angle_bar = extrude(section, 360 mm)
+  param pin_x = 277 mm in 40..320 mm "מקום הפין"
+  sketch pin_plan on xy(-3 mm) { pin = circle(d: 8 mm, center: [pin_x, 21.5 mm]) }
+  pin = extrude(pin_plan, 11 mm)
+  anchors = hole(angle_bar.back, at: [[-50 mm, -160 mm], [-180 mm, -160 mm], [-310 mm, -160 mm]], d: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "ריצוף ליד חצר ג" {
+  // why: the path in front is at -0.185 and the entrance landing at -0.02.
+  material "Porcelain paving" (density: 2200 kg/m3)
+  bought
+  designation ""
+  color "#e4ddd0"
+  sketch path_plan on xy(-160 mm) { outline = polygon([[2800 mm, 699 mm], [4776 mm, 699 mm], [4776 mm, 899 mm], [2800 mm, 899 mm]]) }
+  path = extrude(path_plan, 125 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

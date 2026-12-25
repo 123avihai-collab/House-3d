@@ -1,0 +1,15 @@
+partdown 3
+part "סרגל תלייה לקיר" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#d8c19a"
+
+  // why: סרגל תלייה משופע שמקובע לקיר, הפאנל נתלה עליו
+  sketch prof on yz { o = polygon([[0, 0], [-21 mm, 0], [-21 mm, 70 mm], [0, 49 mm]]) }
+  cleat = extrude(prof, 2480 mm, both: true)
+  anchor_holes = hole(cleat.front, at: row(from: [-1140 mm, 28 mm], to: [1140 mm, 28 mm], count: 7), d: 8.4 mm, counterbore_d: 16 mm, counterbore_depth: 6 mm)
+  lock_pilots = hole(cleat.front, at: [[-900 mm, 12 mm], [-762 mm, 12 mm], [-69 mm, 12 mm], [69 mm, 12 mm], [762 mm, 12 mm], [900 mm, 12 mm]], d: 4.5 mm, depth: 14 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

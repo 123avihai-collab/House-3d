@@ -1,0 +1,12 @@
+partdown 3
+part "משטח קוורץ" {
+  material "Quartz" (density: 2400 kg/m3)
+  made by saw then grind
+  color "#e9e6df"
+
+  sketch stone_plan on xy(880 mm) { o = rect(1310 mm, 520 mm, center: [0 mm, 25 mm], corner: 4 mm) }
+  stone = extrude(stone_plan, 20 mm)
+  stone_soft = fillet(edges(stone.top, stone.sides), 2 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

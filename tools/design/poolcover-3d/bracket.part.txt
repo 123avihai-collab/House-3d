@@ -1,0 +1,24 @@
+partdown 3
+part "זרוע נושאת למכסה" {
+  material "304 stainless"
+  color "#b7bec1"
+  made by laser then bend then weld
+  or made by mill
+  param web_t = 12 mm in 5..16 mm "עובי הזרוע"
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  // Origin: on the pit wall, at the underside of the lid. The arm reaches toward the pool, over the roll
+  sketch web_plan on xz(-web_t / 2) {
+    arm = polygon([[-372 mm, 0], [-372 mm, -28 mm], [-160 mm, -58 mm], [-50 mm, -180 mm], [-8 mm, -320 mm], [0, -320 mm], [0, 0]], corner: [0, 4 mm, 20 mm, 40 mm, 0, 0, 0])
+  }
+  web = extrude(web_plan, web_t)
+  sketch flange_plan on xy(-6 mm) { flange = rect(372 mm, 70 mm, center: [-186 mm, 0]) }
+  flange = extrude(flange_plan, 6 mm)
+  // Pins that hold the two trays in place
+  sketch pin_plan on xy(-3 mm) { pins = repeat(circle(d: 8 mm), at: [[-95 mm, 20 mm], [-95 mm, -20 mm]]) }
+  pins = extrude(pin_plan, 11 mm)
+  // Plate on the concrete. The anchors sit well below the top of the wall
+  sketch back_plan on yz(-10 mm) { plate = rect(130 mm, 320 mm, center: [0, -160 mm], corner: 5 mm) }
+  back = extrude(back_plan, 10 mm)
+  anchors = hole(back.left, at: mirrored([[45 mm, -160 mm], [45 mm, -290 mm]], across: y), d: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

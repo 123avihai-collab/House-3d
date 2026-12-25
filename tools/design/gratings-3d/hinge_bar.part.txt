@@ -1,0 +1,16 @@
+partdown 3
+part "קורת ציר לפתח המילוט" {
+  // why: it carries the hinges and closes the strip behind the hatch, so nothing is left open.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#6f8f7a"
+  bought
+  designation "פרופיל 40×{high:mm}×3, אורך {width:mm}, מרותך לזוויתן, עם שני כנפי ציר"
+  param width = 900 mm in 300..1100 mm "אורך"
+  param high = 40 mm in 20..50 mm "גובה"
+  // Y starts at the hinge axis. The box stands on the angle.
+  sketch box_plan on yz { outline = rect(40 mm, high, center: [25.5 mm, high / 2]) - rect(34 mm, high - 6 mm, center: [25.5 mm, high / 2]) }
+  box = extrude(box_plan, width, both: true)
+  sketch leaf_plan on xy(high) { outline = repeat(rect(25 mm, 30 mm, center: [0, 23 mm]), at: [[width / 2 - 100 mm, 0], [100 mm - width / 2, 0]]) }
+  leaves = extrude(leaf_plan, 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

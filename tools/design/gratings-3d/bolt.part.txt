@@ -1,0 +1,16 @@
+partdown 3
+part "בורג M8 עם אום" {
+  material "A2 stainless" (density: 7900 kg/m3)
+  color "#5d666b"
+  bought
+  designation "בורג M8 × {length:mm} עם אום נגד השתחררות"
+  param length = 60 mm in 40..80 mm "אורך"
+  param grip = 48 mm in 20..75 mm "מהראש עד האום"
+  sketch head_plan on xy { outline = ngon(6, across: 13 mm) }
+  head = extrude(head_plan, 5.3 mm)
+  sketch rod_plan on xy { outline = circle(d: 8 mm) }
+  rod = extrude(rod_plan, length, down: true)
+  sketch nut_plan on xy(-grip) { outline = ngon(6, across: 13 mm) }
+  nut = extrude(nut_plan, 6.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

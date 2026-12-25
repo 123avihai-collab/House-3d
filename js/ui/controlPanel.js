@@ -42,7 +42,7 @@ export function controlPanel(app, h, o = {}) {
   }
   if (mem.tab === 'doors') {
     const items = [], it = (id) => app.registry.items.find(i => i.meta.id === id), look = (o) => app.tools.search.show(o);
-    for (const [id, t] of [['G09-leaves', 'חלון הממ"ד: כנפי הפלדה'], ['G09-glass', 'חלון הממ"ד: הזכוכית'], ['G21-leaf', 'דלת הממ"ד']]) { const o = it(id); if (o) items.push([id, t, () => o.meta.toggleState() ? 'פתוח' : 'סגור', () => o.meta.onClick(), () => look(o)]); }
+    for (const [id, t] of [['G09-leaves', 'חלון הממ"ד: כנפי הפלדה'], ['G09-glass', 'חלון הממ"ד: הזכוכית'], ['G21-leaf', 'דלת הממ"ד'], ['PC-SHEET', 'כיסוי הבריכה']]) { const o = it(id); if (o) items.push([id, t, () => o.meta.toggleState() ? 'פתוח' : 'סגור', () => o.meta.onClick(), () => look(o)]); }
     const N = it('G09-leaves')?.meta.niches; if (N) root.append(h('label', { class: 'row lrow' }, h('span', {}, 'לראות דרך קיר הממ"ד לאן הכנפיים נכנסות'), h('input', { type: 'checkbox', checked: N(), 'data-act': 'niches', onchange: (e) => N(e.target.checked) })));
     const H = app.modules.finishes?.hatches || app.modules.finishes?.F?.hatches; if (H) for (const id of Object.keys(H.lids)) items.push([id, `מכסה חדר המכונות ${id}`, () => H.lids[id].t > 0.5 ? 'פתוח' : 'סגור', () => H.toggle(id), null]);
     const p = it('MC'); if (p) items.push(['MC', 'ארון החשמל בפילר', () => 'פותח וסוגר', () => p.meta.onClick(), () => look(p)]);

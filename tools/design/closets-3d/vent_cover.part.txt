@@ -1,0 +1,15 @@
+partdown 3
+part "מכסה מאוורר" {
+  material "6061-T6"
+  color "#5a4a3e"
+  bought
+  // Slotted cover over the supplies, lifts off by hand from the open corner
+  sketch plan on xy { box = rect(420 mm, 230 mm, corner: 6 mm) }
+  box = extrude(plan, 80 mm)
+  hollow = shell(open: box.bottom, wall: 1.5 mm)
+  sketch slots_view on box.top { slots = repeat(rect(8 mm, 170 mm, corner: 3 mm), at: row(from: [-180 mm, 0], to: [180 mm, 0], count: 16)) }
+  slots = cut(slots_view, depth: 3 mm)
+  sketch front_slots on xz { slots = repeat(rect(8 mm, 45 mm, corner: 3 mm), at: row(from: [-180 mm, 36 mm], to: [180 mm, 36 mm], count: 16)) }
+  front_vents = cut(front_slots)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

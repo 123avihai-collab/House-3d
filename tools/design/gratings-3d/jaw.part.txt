@@ -1,0 +1,15 @@
+partdown 3
+part "לשון תחתונה" {
+  // rough: it hooks under the free edge of the angle, so the angle needs no extra hole.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#d97757"
+  bought
+  designation "לשון תחתונה מגולוונת לתפס, עומק מדרגה {step:mm} מ״מ"
+  param step = 13 mm in 5..16 mm "עובי הזוויתן והמרווח"
+  param reach = 30 mm in 20..60 mm "מהבורג אל תוך הזוויתן"
+  // The step at the outer end bears on the bars, the long end grips the angle.
+  sketch shape on yz { outline = polygon([[-reach, -step - 5 mm], [16 mm, -step - 5 mm], [16 mm, 0], [10 mm, 0], [10 mm, -step], [-reach, -step]]) }
+  body = extrude(shape, 40 mm, both: true)
+  bore = hole(body.bottom, at: [0, 0], d: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

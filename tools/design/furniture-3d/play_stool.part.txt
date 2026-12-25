@@ -1,0 +1,19 @@
+partdown 3
+part "שרפרף ילדים" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#c77f5e"
+
+  sketch seat_plan on xy(235 mm) { o = circle(d: 280 mm, center: [0 mm, 0 mm]) }
+  seat = extrude(seat_plan, 30 mm)
+  seat_soft = fillet(edges(seat.top, seat.sides), 8 mm)
+  // why: ארבע רגליים שנפתחות עד 160 מ״מ מהמרכז, רחוק משפת המושב
+  leg0 = tube(along: [[117.56 mm, 117.56 mm, -20 mm], [58.97 mm, 58.97 mm, 245 mm]], d: 32 mm)
+  leg1 = tube(along: [[-117.56 mm, 117.56 mm, -20 mm], [-58.97 mm, 58.97 mm, 245 mm]], d: 32 mm)
+  leg2 = tube(along: [[-117.56 mm, -117.56 mm, -20 mm], [-58.97 mm, -58.97 mm, 245 mm]], d: 32 mm)
+  leg3 = tube(along: [[117.56 mm, -117.56 mm, -20 mm], [58.97 mm, -58.97 mm, 245 mm]], d: 32 mm)
+  flat_feet = cut(below: xy)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

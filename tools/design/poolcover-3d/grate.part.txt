@@ -1,0 +1,17 @@
+partdown 3
+part "סבכת גלישה" {
+  material "Polypropylene" (density: 910 kg/m3)
+  color "#f3f5f4"
+  bought
+  designation "Overflow grating 245 x 25"
+  param length = 890 mm in 400..1200 mm "אורך יחידה"
+  let pitch = length / 20
+  sketch plan on xy(-27 mm) {
+    slats = repeat(rect(pitch - 8 mm, 243 mm, corner: 2 mm), at: row(from: [-length / 2 + pitch / 2, 0], to: [length / 2 - pitch / 2, 0], count: 20))
+    rib_a = rect(length - 6 mm, 14 mm, center: [0, 80 mm])
+    rib_b = rect(length - 6 mm, 14 mm, center: [0, -80 mm])
+    outline = slats + rib_a + rib_b
+  }
+  grid = extrude(plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

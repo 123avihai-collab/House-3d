@@ -1,0 +1,19 @@
+partdown 3
+part "שטיח" {
+  material "Wool" (density: 250 kg/m3)
+  bought
+  color "#d9cdb8"
+
+  param w = 2600 mm in 800..3200 mm "רוחב"
+  param d = 1700 mm in 800..3000 mm "עומק"
+  param corner = 60 mm in 10..700 mm "עיגול הפינות"
+
+  sketch plan on xy { o = rect(w, d, corner: corner) }
+  pile = extrude(plan, 12 mm)
+  // פס בשוליים
+  sketch line_plan on pile.top { o = rect(w - 120 mm, d - 120 mm, corner: corner * 0.85) - rect(w - 160 mm, d - 160 mm, corner: corner * 0.85) }
+  line = extrude(line_plan, 1.5 mm)
+  color line "#a9896a"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "מסגרת דלת זכוכית" {
+  material "6061-T6"
+  color "#5a4a3e"
+  made by saw then coat
+  param w = 461 mm in 250..620 mm "רוחב דלת"
+  param h = 2162 mm in 300..2750 mm "גובה דלת"
+  param side: count = 1 in -1..1 "צד ציר"
+  param rim = 28 mm in 26..45 mm "רוחב מסגרת"
+  param groove = 10.5 mm in 9..12 mm "עומק חריץ לזכוכית"
+  param thick = 20 mm in 18..25 mm "עובי"
+  param hinges: count = 5 in 2..7 "מספר צירים"
+  param hinge_in = 100 mm in 50..200 mm "מרחק ציר מהקצה"
+  param pull = 420 mm in 80..900 mm "אורך ידית"
+  param pull_z = 1000 mm in 60..1600 mm "גובה ידית"
+  // Hollow profile with a gasketed groove on all four sides. Four mitred lengths close around the glass
+  sketch front_view on xz {
+    ring = rect(w, h, center: [side * w / 2, h / 2], corner: 2 mm) - rect(w - 2 * rim, h - 2 * rim, center: [side * w / 2, h / 2])
+  }
+  ring = extrude(front_view, thick, down: true)
+  sketch groove_view on xz(-thick / 2) { slot = rect(w - 2 * rim + 2 * groove, h - 2 * rim + 2 * groove, center: [side * w / 2, h / 2]) - rect(w - 2 * rim - 4 mm, h - 2 * rim - 4 mm, center: [side * w / 2, h / 2]) }
+  glass_groove = cut(groove_view, depth: 7 mm, both: true)
+  sketch chamber_view on xz(-thick / 2) { slot = rect(w - 3.2 mm, h - 3.2 mm, center: [side * w / 2, h / 2]) - rect(w - 2 * rim + 2 * groove + 3.2 mm, h - 2 * rim + 2 * groove + 3.2 mm, center: [side * w / 2, h / 2]) }
+  chamber = cut(chamber_view, depth: thick - 3.2 mm, both: true)
+  // Screw into the corner key, which also opens the chamber
+  sketch key_view on xy { hole = circle(d: 3 mm, center: [side * w / 2, thick / 2]) }
+  key_screw = cut(key_view, depth: 5 mm, both: true)
+  // Hinge bodies on the back of the frame
+  sketch hinge_view on xz(0.1 mm - thick) { cups = repeat(rect(9 mm, 48 mm), at: row(from: [side * 23 mm, hinge_in], to: [side * 23 mm, h - hinge_in], count: hinges)) }
+  hinge_bodies = extrude(hinge_view, 10 mm, down: true)
+  // Full grip edge, no sharp knob
+  sketch pull_view on xz { bar = rect(12 mm, pull, center: [side * (w - 8 mm), pull_z], corner: 4 mm) }
+  pull_bar = extrude(pull_view, 22 mm)
+  color hinge_bodies "#8f959b"
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pane = place(origin: [side * w / 2, thick / 2, h / 2], z: [0, 0, 1], x: [1, 0, 0])
+}

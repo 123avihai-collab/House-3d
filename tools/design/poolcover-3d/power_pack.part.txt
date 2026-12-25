@@ -1,0 +1,20 @@
+partdown 3
+part "יחידת כוח הידראולית" {
+  material "Steel unit" (density: 1600 kg/m3)
+  color "#2f6b8f"
+  bought
+  designation "Hydraulic power pack (by supplier)"
+  // rough: outer sizes only. Proposal for the pool electrician and the supplier. Stands in the machine room on a raised foot, out of splashing
+  param foot_h = 200 mm in 100..400 mm "גובה מהרצפה"
+  sketch foot_plan on xy { feet = repeat(rect(40 mm, 40 mm), at: grid(center: [0, 0], count: [2, 2], step: [380 mm, 240 mm])) }
+  feet = extrude(foot_plan, foot_h + 5 mm)
+  sketch tank_plan on xy(foot_h) { tank = rect(460 mm, 320 mm, corner: 15 mm) }
+  tank = extrude(tank_plan, 240 mm)
+  sketch motor_plan on xy(foot_h + 235 mm) { motor = circle(d: 150 mm, center: [-100 mm, 0]) }
+  motor = extrude(motor_plan, 230 mm)
+  sketch valve_plan on xy(foot_h + 235 mm) { valve = rect(140 mm, 120 mm, center: [120 mm, 0], corner: 6 mm) }
+  valve = extrude(valve_plan, 110 mm)
+  color motor "#3f474b"
+  color valve + feet "#a9b1b4"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

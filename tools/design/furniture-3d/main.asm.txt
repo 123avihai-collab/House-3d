@@ -1,0 +1,25 @@
+partdown 3
+assembly "ריהוט החדרים והמשרד" {
+  // קומת הקרקע במקומה, וקומה א' מונחת לידה במרחק shift
+  param shift = 5500 mm in 5000..8000 mm "מרחק בין הקומות בתצוגה"
+
+  use office = assembly("office.asm")
+  frame office_at = place(origin: [shift, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint office_place = fixed(office_at, office.floor.o, same_way: true)
+
+  use front_room = assembly("front_room.asm")
+  frame front_room_at = place(origin: [shift, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint front_room_place = fixed(front_room_at, front_room.floor.o, same_way: true)
+
+  use parents = assembly("parents.asm")
+  frame parents_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint parents_place = fixed(parents_at, parents.floor.o, same_way: true)
+
+  use mamad = assembly("mamad.asm")
+  frame mamad_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint mamad_place = fixed(mamad_at, mamad.floor.o, same_way: true)
+
+  use bedroom = assembly("bedroom.asm")
+  frame bedroom_at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint bedroom_place = fixed(bedroom_at, bedroom.floor.o, same_way: true)
+}

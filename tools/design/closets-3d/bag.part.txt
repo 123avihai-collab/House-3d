@@ -1,0 +1,11 @@
+partdown 3
+part "תיק" {
+  material "Leather" (density: 300 kg/m3)
+  color "#8f5a3c"
+  bought
+  sketch side on xz { body = polygon([[-150 mm, 0], [150 mm, 0], [125 mm, 200 mm], [-125 mm, 200 mm]], corner: 22 mm) }
+  body = extrude(side, 110 mm, both: true)
+  soft = fillet(edges(body.start + body.end, body.sides), 10 mm)
+  handle = tube(along: [[-65 mm, 0, 190 mm], [-65 mm, 0, 290 mm], [65 mm, 0, 290 mm], [65 mm, 0, 190 mm]], d: 11 mm, bend: 45 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

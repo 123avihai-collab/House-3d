@@ -1,0 +1,33 @@
+partdown 3
+part "ארון בגדים לילד, גוף" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#e2c79c"
+
+  param w = 1340 mm in 800..1800 mm "רוחב"
+  param h = 2100 mm in 1800..2400 mm "גובה"
+  param doors: count = 3 in 3..3 "מספר דלתות"
+  param fix_a = -450 mm in -850..850 mm "מקום זווית א"
+  param fix_b = 450 mm in -850..850 mm "מקום זווית ב"
+
+  let cell_w = (w - 36 mm - 18 mm * (doors - 1)) / doors
+  let first_x = -w / 2 + 18 mm + cell_w / 2
+  sketch base_plan on xy { o = rect(w - 20 mm, 520 mm, center: [0, 30 mm]) - rect(w - 56 mm, 484 mm, center: [0, 30 mm]) }
+  base = extrude(base_plan, 62 mm)
+  sketch body_plan on xy(60 mm) { o = rect(w, 561 mm, center: [0, 9.5 mm]) }
+  body = extrude(body_plan, h - 60 mm)
+  // הארון חלול, גב 12 מ״מ
+  sketch cell_view on body.front { o = repeat(rect(cell_w, h - 96 mm), at: row(from: [first_x, h / 2 + 30 mm], to: [-first_x, h / 2 + 30 mm], count: doors)) }
+  cells = cut(cell_view, depth: 549 mm)
+  sketch shelf_plan on xy(h - 420 mm) { o = rect(w - 20 mm, 520 mm, center: [0, 25 mm]) }
+  shelf = extrude(shelf_plan, 18 mm)
+  rail = tube(along: [[-w / 2 + 9 mm, 10 mm, h - 480 mm], [w / 2 - 9 mm, 10 mm, h - 480 mm]], d: 25 mm)
+  // הגב צמוד לקיר. כל זווית עם שני ברגים ללוח העליון ושני עוגנים לקיר
+  pilots = hole(body.top, at: [[fix_a - 15 mm, 255 mm], [fix_a + 15 mm, 255 mm], [fix_b - 15 mm, 255 mm], [fix_b + 15 mm, 255 mm]], d: 4.5 mm, depth: 17 mm)
+  frame hinge0 = place(origin: [-w / 2 + 2 mm, -291 mm, 60 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge1 = place(origin: [-w / 2 + 2 mm + w / doors, -291 mm, 60 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge2 = place(origin: [-w / 2 + 2 mm + 2 * w / doors, -291 mm, 60 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

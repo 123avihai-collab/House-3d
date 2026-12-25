@@ -1,0 +1,23 @@
+partdown 3
+part "יריעת הכיסוי" {
+  material "Reinforced PVC" (density: 1150 kg/m3)
+  color "#5f7f8d"
+  bought
+  designation "Vinyl pool cover (by supplier)"
+  param reach = 5200 mm in 700..8720 mm "אורך פרוש"
+  param width = 3630 mm in 3000..4400 mm "רוחב היריעה"
+  // Origin: over the guide pipe. The sheet lies flat along the pool from there
+  // rough: drawn 2 mm thick so that it shows. The real sheet is about 0.8 mm
+  sketch plan on xy(0.2 mm) { sheet = rect(reach, width, center: [-reach / 2, 0]) }
+  sheet = extrude(plan, 2 mm)
+  // Hem with an 8 mm bead, captive under the 5 mm slot of each rail
+  sketch hem on yz(45 mm - reach) {
+    web_a = rect(2 mm, 12 mm, center: [1815 mm, -4.5 mm])
+    bead_a = circle(d: 8 mm, center: [1815 mm, -13 mm])
+    web_b = rect(2 mm, 12 mm, center: [-1815 mm, -4.5 mm])
+    bead_b = circle(d: 8 mm, center: [-1815 mm, -13 mm])
+    outline = web_a + bead_a + web_b + bead_b
+  }
+  hems = extrude(hem, reach - 75 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

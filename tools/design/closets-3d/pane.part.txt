@@ -1,0 +1,13 @@
+partdown 3
+part "זכוכית בטיחות" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#b9aea2"
+  bought
+  designation "Toughened safety glass 4 mm, smoked, stamped with its safety mark, safety film on the back"
+  param w = 423 mm in 180..600 mm "רוחב"
+  param h = 2136 mm in 200..2750 mm "גובה"
+  // why: 9 mm of the glass sits inside the groove on every side
+  sketch plan on xz { sheet = rect(w, h) }
+  sheet = extrude(plan, 4 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

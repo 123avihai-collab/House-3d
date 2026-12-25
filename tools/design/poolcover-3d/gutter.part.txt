@@ -1,0 +1,21 @@
+partdown 3
+part "תעלת גלישה" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#aeb2ae"
+  made by cast
+  // The ring round the pool. On the east its outer lip is the wall of the cover pit
+  sketch plan on xy(-430 mm) {
+    all = rect(9100 mm, 4590 mm, center: [-100 mm, 0])
+    pool = rect(8400 mm, 3692 mm)
+    outline = all - pool
+  }
+  ring_block = extrude(plan, 300 mm)
+  // Channel 25 cm wide, floor at 280.25
+  sketch channel_plan on ring_block.top {
+    big = rect(8900 mm, 4190 mm)
+    pool = rect(8400 mm, 3692 mm)
+    channel = big - pool
+  }
+  channel = cut(channel_plan, depth: 100 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

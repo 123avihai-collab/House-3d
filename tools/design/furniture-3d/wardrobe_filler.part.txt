@@ -1,0 +1,12 @@
+partdown 3
+part "לוח סגירה בצד הארון" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#e2c79c"
+
+  sketch strip_plan on xy(0 mm) { o = rect(18 mm, 72 mm, center: [0 mm, 0 mm]) }
+  strip = extrude(strip_plan, 2300 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

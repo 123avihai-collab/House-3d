@@ -1,0 +1,32 @@
+partdown 3
+part "ארגז עליון" {
+  material "Oak veneered MDF" (density: 720 kg/m3)
+  color "#c9a47c"
+  made by saw then glue
+  or made by cnc_router, material "Oak veneered MDF" (density: 720 kg/m3)
+  param w = 463 mm in 250..1200 mm "רוחב"
+  param d = 536 mm in 300..650 mm "עומק גוף"
+  param h = 2180 mm in 250..2400 mm "גובה"
+  param t = 18 mm in 16..25 mm "עובי לוח"
+  // why: two stacked boxes, because one full-height box cannot be tilted upright under the ceiling
+  sketch front_view on xz {
+    outer = rect(w, h, center: [0, h / 2])
+    inner = rect(w - 2 * t, h - 2 * t, center: [0, h / 2])
+    outline = outer - inner
+  }
+  body = extrude(front_view, d)
+  sketch back_view on xz { panel = rect(w, h, center: [0, h / 2]) }
+  back = extrude(back_view, 8 mm)
+  // Solid rail that takes the wall anchors, reached from inside the box
+  sketch rail_view on xz(7 mm) { board = rect(w - 2 * t + 1 mm, 100 mm, center: [0, h - t - 50 mm]) }
+  rail = extrude(rail_view, 19 mm)
+  sketch anchor_view on xz { holes = repeat(circle(d: 9 mm), at: [[70 mm - w / 2, h - t - 50 mm], [w / 2 - 70 mm, h - t - 50 mm]]) }
+  anchor_holes = cut(anchor_view)
+  sketch low_view on yz(20 mm - w / 2) { holes = repeat(circle(d: 6.4 mm), at: [[-100 mm, h / 2], [110 mm - d, h / 2]]) }
+  low_bolts = cut(low_view, depth: 30 mm)
+  sketch high_view on yz(w / 2 + 10 mm) { holes = repeat(circle(d: 6.4 mm), at: [[-100 mm, h / 2], [110 mm - d, h / 2]]) }
+  high_bolts = cut(high_view, depth: 30 mm)
+  sketch stack_view on xy(t + 5 mm) { holes = repeat(circle(d: 6.4 mm), at: [[-w / 4, 45 mm - d], [w / 4, 45 mm - d]]) }
+  stack_bolts = cut(stack_view, depth: 30 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

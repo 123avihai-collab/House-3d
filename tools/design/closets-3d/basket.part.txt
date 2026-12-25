@@ -1,0 +1,14 @@
+partdown 3
+part "סל קלוע" {
+  material "Rattan" (density: 500 kg/m3)
+  color "#b8894f"
+  bought
+  param w = 360 mm in 240..460 mm "רוחב"
+  sketch low on xy { base = rect(w - 40 mm, 260 mm, corner: 40 mm) }
+  sketch high on xy(210 mm) { rim = rect(w, 300 mm, corner: 45 mm) }
+  bowl = loft([low, high])
+  hollow = shell(open: bowl.top, wall: 12 mm)
+  sketch rib_plan on xy(202 mm) { ring = rect(w + 10 mm, 310 mm, corner: 50 mm) - rect(w - 22 mm, 278 mm, corner: 36 mm) }
+  rim_roll = extrude(rib_plan, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

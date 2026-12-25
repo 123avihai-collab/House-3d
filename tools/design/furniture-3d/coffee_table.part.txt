@@ -1,0 +1,13 @@
+partdown 3
+part "שולחן קפה עגול" {
+  material "Walnut" (density: 640 kg/m3)
+  made by turn then glue
+  or bought
+  color "#7b5338"
+
+  sketch top_plan on xy(400 mm) { o = circle(d: 560 mm, center: [0 mm, 0 mm]) }
+  top = extrude(top_plan, 24 mm)
+  top_soft = fillet(edges(top.top, top.sides), 6 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

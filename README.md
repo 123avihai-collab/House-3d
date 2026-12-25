@@ -77,7 +77,7 @@ js/
     blocks.js              שלב 4א: קירות בלוקים איטונג 60×25 בנדבכים + ארגזי תריס + משקופים (דלתות וחלונות) מבלוק משקוף (data/architecture/blocks.json ← tools/extract_blocks.py; כמויות: python3 tools/extract_blocks.py --xlsx → docs/quantities/blocks-quantities.xlsx) · בדיקת מגע: python3 tools/verify_blocks.py → docs/verification/blocks-check.md
     unitLayout.js          יחידות הדיור מבפנים לפי סקיצת החלוקה: מחיצות גבס וניצבים, חדרי רחצה, דלתות, מטבחים, ריהוט (tools/build_unit_layout.py → data/architecture/unit-layout.json)
     kitchen.js             המטבח מהעיצוב ב-3D Builds (tools/kitchen/pack_kitchen.py → data/architecture/kitchen.json)
-    facade.js              חיפוי דמוי עץ (tools/facade/), פרגולת האלומיניום וקיר הטלוויזיה (tools/design/pack_design.py)
+    facade.js              חיפוי דמוי עץ (tools/facade/), פרגולת האלומיניום, קיר הטלוויזיה, כיסוי הבריכה, סבכות, ריהוט וחדרי ארונות (tools/design/pack_design.py)
     fixtures.js            מתקני אסלה סמויה, אסלות, כיורים על שידה (מונח / שקוע), מקלחונים, אמבטיה כחלופה והצנרת שלהם, במקום של האדריכל (tools/plumbing/build_fixtures.py → data/plumbing/fixtures.json; הגופים מ-3D Builds: tools/plumbing/fixtures-3d/ → pack_fixtures.py → fixture-bodies.json)
 src/tiling/walls.js         לוחות פורצלן גדולים על קירות חדרי הרחצה (טהור): פריסה וספירה, data/finishes/wall-tiling.json · node tests/walls.mjs (גם השיפועים במקלחונים) · docs/verification/wall-slabs.md
 tools/plumbing/pexgol-3d/   ספריית אביזרי מים פקסגול מ-3D Builds · docs/plumbing/pexgol-library.md

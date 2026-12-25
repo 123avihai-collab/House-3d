@@ -1,0 +1,17 @@
+partdown 3
+part "מכנסיים" {
+  material "Cotton" (density: 60 kg/m3)
+  color "#4c5160"
+  bought
+  param n: count = 4 in 2..12 "כמות"
+  // Hanger hook over the rail
+  sketch hook_view on yz(7 mm) { hook = stroke([[0, -85 mm], [0, -30 mm], [19 mm, -14 mm], [19 mm, 7 mm], [0, 19 mm], [-17 mm, 7 mm]], width: 4 mm) }
+  hook = extrude(hook_view, 4 mm)
+  sketch side_view on yz { cloth = polygon([[-60 mm, -70 mm], [60 mm, -70 mm], [190 mm, -105 mm], [190 mm, -720 mm], [-190 mm, -720 mm], [-190 mm, -105 mm]], corner: 22 mm) }
+  cloth = extrude(side_view, 18 mm)
+  more = repeat(hook + cloth, count: n, by: [34 mm, 0, 0])
+  // Keeps the set of hangers as one piece in the model
+  sketch tie_view on yz { tie = circle(d: 5 mm, center: [0, -82 mm]) }
+  tie = extrude(tie_view, (n - 1) * 34 mm + 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

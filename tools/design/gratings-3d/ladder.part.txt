@@ -1,0 +1,25 @@
+partdown 3
+part "סולם מילוט" {
+  // why: fixed rungs lead up under the hinged panel. Every rung is at least 30 cm wide and at most 30 cm above the last one.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#6f8f7a"
+  bought
+  designation "סולם קבוע מגולוון ברוחב 40 ס״מ, {rungs} שלבים מחורצים, זרועות לקיר"
+  param rungs: count = 4 in 2..10 "מספר שלבים"
+  let pitch = 300 mm
+  let tall = (rungs - 1) * pitch + 160 mm
+  // Y = 0 is the face of the wall, Z = 0 the height of the top rung.
+  sketch rail_plan on xy(80 mm) { outline = rect(10 mm, 50 mm, center: [-195 mm, 150 mm]) + rect(10 mm, 50 mm, center: [195 mm, 150 mm]) }
+  rails = extrude(rail_plan, tall, down: true)
+  sketch rung_plan on yz { outline = repeat(circle(d: 25 mm), at: row(from: [150 mm, 0], to: [150 mm, -(rungs - 1) * pitch], count: rungs)) }
+  rungs_all = extrude(rung_plan, 385 mm, both: true)
+  sketch arm_plan on yz(190 mm) { outline = repeat(rect(130 mm, 40 mm, center: [65 mm, 0]), at: [[0, 40 mm], [0, -(rungs - 1) * pitch - 40 mm]]) }
+  right_arms = extrude(arm_plan, 10 mm)
+  sketch arm_plan_2 on yz(-200 mm) { outline = repeat(rect(130 mm, 40 mm, center: [65 mm, 0]), at: [[0, 40 mm], [0, -(rungs - 1) * pitch - 40 mm]]) }
+  left_arms = extrude(arm_plan_2, 10 mm)
+  sketch foot_plan on xz { outline = repeat(rect(60 mm, 60 mm), at: [[225 mm, 40 mm], [-225 mm, 40 mm], [225 mm, -(rungs - 1) * pitch - 40 mm], [-225 mm, -(rungs - 1) * pitch - 40 mm]]) }
+  feet = extrude(foot_plan, 8 mm, down: true)
+  holes = hole(feet.back, at: [[-230 mm, 40 mm], [230 mm, 40 mm], [-230 mm, -(rungs - 1) * pitch - 40 mm], [230 mm, -(rungs - 1) * pitch - 40 mm]], d: 12 mm)
+  frame seats = axis(holes, at: feet.back)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

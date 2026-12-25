@@ -25,7 +25,7 @@ function drawer({ coords, display, materials }, K) {
     for (const s of q.sets) {
       const im = new THREE.InstancedMesh(geo(s.shape, s.look === 'wood'), mat(s), s.places.length);
       s.places.forEach((p, i) => { M.set(p[0], p[3], p[6], p[9] / 1000, p[1], p[4], p[7], p[10] / 1000, p[2], p[5], p[8], p[11] / 1000, 0, 0, 0, 1); im.setMatrixAt(i, M.premultiply(place)); });
-      im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.castShadow = im.receiveShadow = true; g.add(im);
+      im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.castShadow = im.receiveShadow = !im.material.transparent; g.add(im);
     }
     return g;
   };
@@ -42,15 +42,27 @@ export function buildFacade(ctx) {
       note: 'עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים, הקליפסים והעוגנים נמצאים בעיצוב.' });
   }
 }
-// the other designs of 3D Builds that stand in the house: the pool pergola and the TV wall (data/architecture/*.json, tools/design/pack_design.py)
+// the sheet of the pool cover: a click pulls it over the water or rolls it back. Lengths: motion in data/architecture/pool-cover.json
+function cover({ viewer, coords }, K, items) {
+  const m = K.motion, at = K.places.pool, X = new THREE.Vector3(at.xDir[0], 0, -at.xDir[1]).normalize(), base = new THREE.Matrix4().makeBasis(X, new THREE.Vector3(at.yDir[0], 0, -at.yDir[1]).normalize(), new THREE.Vector3(0, 1, 0)).setPosition(coords.toLocal(...at.originITM, 0));
+  const back = base.clone().invert(), A = new THREE.Matrix4(), s = { t: 0, target: 0 }, set = () => {
+    const k = s.t * s.t * (3 - 2 * s.t), r = m.open_mm + (m.closed_mm - m.open_mm) * k, f = r / m.drawn_mm, sheet = items[m.sheet].object, bar = items[m.bar].object;
+    for (const [o, M] of [[sheet, A.clone().makeScale(f, 1, 1).setPosition(m.from_mm / 1000 * (1 - f), 0, 0)], [bar, A.clone().makeTranslation((m.drawn_mm - r) / 1000, 0, 0)]]) { o.matrixAutoUpdate = false; o.matrix.copy(base).multiply(M).multiply(back); o.matrixWorldNeedsUpdate = true; }
+  };
+  s.toggle = () => { s.target = s.target ? 0 : 1; viewer.invalidate(); return s.target; }; set();
+  viewer.updaters.push((dt) => { if (s.t === s.target) return false; const d = dt / m.seconds; s.t = s.target > s.t ? Math.min(s.target, s.t + d) : Math.max(s.target, s.t - d); set(); return true; });
+  for (const id of [m.sheet, m.bar]) Object.assign(items[id].meta, { onClick: s.toggle, toggleState: () => s.target, toggleSettled: () => s.t === s.target });
+}
+// the other designs of 3D Builds that stand in the house: pool pergola, TV wall, pool cover, gratings, furniture, closets (data/architecture/*.json, tools/design/pack_design.py)
 export function buildDesigns(ctx) {
   const { data, registry, scene, coords } = ctx;
-  for (const K of [data.poolPergola, data.tvWall]) {
-    if (!K) continue; const draw = drawer(ctx, K);
+  for (const K of [data.poolPergola, data.tvWall, data.poolCover, data.yardGratings, data.roomFurniture, data.roomClosets]) {
+    if (!K) continue; const draw = drawer(ctx, K), items = {};
     for (const q of K.groups) {
       const g = draw(q, K.places[q.place]); scene.add(g);
-      registry.add(g, { floor: q.floor, system: K.system, stage: K.stage, layer: K.layer, ...(K.step ? { step: K.step } : {}) }, { status: K.status, id: q.id, name: q.name, kind: K.kind, frameBox: true, source: K.source, size: size(q.size_m),
+      items[q.id] = registry.add(g, { floor: q.floor, system: K.system, stage: K.stage, layer: K.layer, ...(K.step ? { step: K.step } : {}) }, { status: K.status, id: q.id, name: q.name, kind: K.kind, frameBox: true, source: K.source, size: size(q.size_m),
         rows: [...q.rows, ['תחתית', coords.fmtRel(q.bottomRel)], ...check(K, q.id)], note: K.note });
     }
+    if (K.motion) cover(ctx, K, items);
   }
 }

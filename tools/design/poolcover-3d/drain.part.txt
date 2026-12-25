@@ -1,0 +1,14 @@
+partdown 3
+part "ניקוז הפיר לבור האיזון" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#d9793b"
+  bought
+  designation "PVC d50"
+  param depth = 460 mm in 380..600 mm "עומק הפיר מהסיפון"
+  line = tube(along: [[4874 mm, -2620 mm, -depth - 38 mm], [4874 mm, -2620 mm, -depth - 110 mm], [3990 mm, -3002 mm, -depth - 125 mm]], d: 50 mm, bend: 60 mm, wall: 3 mm)
+  sketch cup_plan on xy(-depth - 40 mm) { ring = circle(d: 122 mm, center: [4874 mm, -2620 mm]) - circle(d: 44 mm, center: [4874 mm, -2620 mm]) }
+  cup = extrude(cup_plan, 6 mm)
+  sketch rim_plan on xy(-depth - 36 mm) { ring = circle(d: 122 mm, center: [4874 mm, -2620 mm]) - circle(d: 112 mm, center: [4874 mm, -2620 mm]) }
+  rim = extrude(rim_plan, 36 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,28 +1,748 @@
 {
  "_doc": "מה נכנס מכל עיצוב ב-3D Builds למודל הבית, ואיך הוא מחולק. נקרא ע\"י tools/design/pack_design.py",
  "pergola": {
-  "out": "data/architecture/pool-pergola.json", "src": "tools/design/pergola-3d", "layer": "poolPergola", "system": "structure", "stage": "finishes", "step": "cladding", "kind": "poolPergola", "over": ["PG", "PL"],
-  "title": "פרגולת אלומיניום בתוך מסגרת הבטון, מ-3D Builds", "source": "העיצוב \"פרגולת אלומיניום בתוך מסגרת הבטון\" ב-3D Builds (tools/design/pergola-3d/). המקום: פני הקורות B-28, B-29, B-30 במודל, והצלעות של האדריכל",
+  "out": "data/architecture/pool-pergola.json",
+  "src": "tools/design/pergola-3d",
+  "layer": "poolPergola",
+  "system": "structure",
+  "stage": "finishes",
+  "step": "cladding",
+  "kind": "poolPergola",
+  "over": [
+   "PG",
+   "PL"
+  ],
+  "title": "פרגולת אלומיניום בתוך מסגרת הבטון, מ-3D Builds",
+  "source": "העיצוב \"פרגולת אלומיניום בתוך מסגרת הבטון\" ב-3D Builds (tools/design/pergola-3d/). המקום: פני הקורות B-28, B-29, B-30 במודל, והצלעות של האדריכל",
   "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
-  "skip": ["^b\\d+$", "^wall60$", "^bal_", "_anchor", "_spacer", "_screws", "_m\\d+$", "_rail_(low|high)$", "_beam_(low|high)$", "^splice", "bolt", "screw", "clip", "safety_cable", "spot_bracket"],
-  "look": { "#5d646a": "carrier", "#c3c7cb": "steel", "#3b3f43": "carrier", "#fff3d6": "led" },
+  "skip": [
+   "^b\\d+$",
+   "^wall60$",
+   "^bal_",
+   "_anchor",
+   "_spacer",
+   "_screws",
+   "_m\\d+$",
+   "_rail_(low|high)$",
+   "_beam_(low|high)$",
+   "^splice",
+   "bolt",
+   "screw",
+   "clip",
+   "safety_cable",
+   "spot_bracket"
+  ],
+  "look": {
+   "#5d646a": "carrier",
+   "#c3c7cb": "steel",
+   "#3b3f43": "carrier",
+   "#fff3d6": "led"
+  },
   "groups": [
-   { "id": "PP-POOL", "floor": "ground", "name": "פרגולה ליד הבריכה", "at": "pool", "parts": ["^pool_"], "count": "^pool_slats", "rows": [["שלבים", "{n}, פרופיל 40×60 מ\"מ, אלומיניום"], ["מסגרת", "פרופיל 100×50, בתוך מסגרת הבטון"]] },
-   { "id": "PP-FANS", "floor": "ground", "name": "מאווררים ותאורה בפרגולה", "at": "pool", "parts": ["^fan_", "^plate_", "^spot_", "^led_"], "count": "^fan_\\d+$", "rows": [["מאווררים", "{n}"], ["ספוטים", "4, ושני פסי לד לאורך המסגרת"]] },
-   { "id": "PP-BALCONY", "floor": "roof", "name": "פרגולה מעל המרפסת", "at": "balcony", "parts": ["^balcony_"], "count": "^balcony_slats", "rows": [["שלבים", "{n}, פרופיל 40×60 מ\"מ, אלומיניום"]] }
+   {
+    "id": "PP-POOL",
+    "floor": "ground",
+    "name": "פרגולה ליד הבריכה",
+    "at": "pool",
+    "parts": [
+     "^pool_"
+    ],
+    "count": "^pool_slats",
+    "rows": [
+     [
+      "שלבים",
+      "{n}, פרופיל 40×60 מ\"מ, אלומיניום"
+     ],
+     [
+      "מסגרת",
+      "פרופיל 100×50, בתוך מסגרת הבטון"
+     ]
+    ]
+   },
+   {
+    "id": "PP-FANS",
+    "floor": "ground",
+    "name": "מאווררים ותאורה בפרגולה",
+    "at": "pool",
+    "parts": [
+     "^fan_",
+     "^plate_",
+     "^spot_",
+     "^led_"
+    ],
+    "count": "^fan_\\d+$",
+    "rows": [
+     [
+      "מאווררים",
+      "{n}"
+     ],
+     [
+      "ספוטים",
+      "4, ושני פסי לד לאורך המסגרת"
+     ]
+    ]
+   },
+   {
+    "id": "PP-BALCONY",
+    "floor": "roof",
+    "name": "פרגולה מעל המרפסת",
+    "at": "balcony",
+    "parts": [
+     "^balcony_"
+    ],
+    "count": "^balcony_slats",
+    "rows": [
+     [
+      "שלבים",
+      "{n}, פרופיל 40×60 מ\"מ, אלומיניום"
+     ]
+    ]
+   }
   ]
  },
  "tvwall": {
-  "out": "data/architecture/tv-wall.json", "src": "tools/design/tvwall-3d", "layer": "tvWall", "system": "finishes", "stage": "furniture", "step": null, "kind": "tvWall",
-  "title": "קיר טלוויזיה, מ-3D Builds", "source": "העיצוב \"קיר טלוויזיה, רקפות 5187\" ב-3D Builds (tools/design/tvwall-3d/). המקום: הקיר והחלונות G20, F09 במודל",
+  "out": "data/architecture/tv-wall.json",
+  "src": "tools/design/tvwall-3d",
+  "layer": "tvWall",
+  "system": "finishes",
+  "stage": "furniture",
+  "step": null,
+  "kind": "tvWall",
+  "title": "קיר טלוויזיה, מ-3D Builds",
+  "source": "העיצוב \"קיר טלוויזיה, רקפות 5187\" ב-3D Builds (tools/design/tvwall-3d/). המקום: הקיר והחלונות G20, F09 במודל",
   "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הסרגלים ופסי התלייה שמאחורי הלוחות נמצאים בעיצוב.",
-  "skip": ["^room_", "^batten", "^cleat", "^tv_post", "^mid", "^back"],
-  "look": { "#b1895c": "wood", "#1c1c1e": "dark", "#17171a": "dark", "#141416": "dark", "#19191b": "dark", "#2a2b2e": "carrier", "#ffd28a": "led", "#0c0c0f": "screen", "#dcd9d3": "carrier" },
+  "skip": [
+   "^room_",
+   "^batten",
+   "^cleat",
+   "^tv_post",
+   "^mid",
+   "^back"
+  ],
+  "look": {
+   "#b1895c": "wood",
+   "#1c1c1e": "dark",
+   "#17171a": "dark",
+   "#141416": "dark",
+   "#19191b": "dark",
+   "#2a2b2e": "carrier",
+   "#ffd28a": "led",
+   "#0c0c0f": "screen",
+   "#dcd9d3": "carrier"
+  },
   "groups": [
-   { "id": "TV-PANELS", "floor": "ground", "name": "חיפוי אלון ושחור", "at": "wall", "parts": ["^oak\\d", "^band", "^trim_", "^led_[vh]"], "count": "^oak\\d", "rows": [["לוחות", "{n} לוחות דקור אלון 18 מ\"מ, ופס שחור מט"]] },
-   { "id": "TV-SCREEN", "floor": "ground", "name": "טלוויזיה 100 אינץ'", "at": "wall", "parts": ["^tv$", "^tv_rails"], "rows": [["מסך", "לפי Hisense 100E7N. הדגם לא נבחר"], ["תלייה", "על הבטון GW2, לא על החיפוי"]] },
-   { "id": "TV-SHELVES", "floor": "ground", "name": "מדפים", "at": "wall", "parts": ["^shelf", "^led_shelf"], "rows": [["מדפים", "2, פלדה שחורה"]] },
-   { "id": "TV-CONSOLE", "floor": "ground", "name": "מזנון", "at": "wall", "parts": ["^console", "^side_", "^bottom", "^lid", "^front", "^top_", "^led_low"], "count": "^front", "rows": [["חזיתות", "{n}, נפתחות למטה"]] }
+   {
+    "id": "TV-PANELS",
+    "floor": "ground",
+    "name": "חיפוי אלון ושחור",
+    "at": "wall",
+    "parts": [
+     "^oak\\d",
+     "^band",
+     "^trim_",
+     "^led_[vh]"
+    ],
+    "count": "^oak\\d",
+    "rows": [
+     [
+      "לוחות",
+      "{n} לוחות דקור אלון 18 מ\"מ, ופס שחור מט"
+     ]
+    ]
+   },
+   {
+    "id": "TV-SCREEN",
+    "floor": "ground",
+    "name": "טלוויזיה 100 אינץ'",
+    "at": "wall",
+    "parts": [
+     "^tv$",
+     "^tv_rails"
+    ],
+    "rows": [
+     [
+      "מסך",
+      "לפי Hisense 100E7N. הדגם לא נבחר"
+     ],
+     [
+      "תלייה",
+      "על הבטון GW2, לא על החיפוי"
+     ]
+    ]
+   },
+   {
+    "id": "TV-SHELVES",
+    "floor": "ground",
+    "name": "מדפים",
+    "at": "wall",
+    "parts": [
+     "^shelf",
+     "^led_shelf"
+    ],
+    "rows": [
+     [
+      "מדפים",
+      "2, פלדה שחורה"
+     ]
+    ]
+   },
+   {
+    "id": "TV-CONSOLE",
+    "floor": "ground",
+    "name": "מזנון",
+    "at": "wall",
+    "parts": [
+     "^console",
+     "^side_",
+     "^bottom",
+     "^lid",
+     "^front",
+     "^top_",
+     "^led_low"
+    ],
+    "count": "^front",
+    "rows": [
+     [
+      "חזיתות",
+      "{n}, נפתחות למטה"
+     ]
+    ]
+   }
+  ]
+ },
+ "poolcover": {
+  "out": "data/architecture/pool-cover.json",
+  "src": "tools/design/poolcover-3d",
+  "layer": "poolCover",
+  "system": "finishes",
+  "stage": "finishes",
+  "step": null,
+  "kind": "poolCover",
+  "perMm": 5,
+  "motion": {
+   "_doc": "תנועת היריעה: אורך פרוש לפי לשונית \"Try it\" של העיצוב (מ\"מ, לאורך הבריכה מפתח הפיר)",
+   "sheet": "PC-SHEET",
+   "bar": "PC-BAR",
+   "from_mm": 4669,
+   "drawn_mm": 5200,
+   "open_mm": 700,
+   "closed_mm": 8720,
+   "seconds": 5
+  },
+  "title": "כיסוי הבריכה ומנגנון הפיר, מ-3D Builds",
+  "source": "העיצוב \"כיסוי הבריכה ומנגנון הפיר, רקפות 5187\" ב-3D Builds (tools/design/poolcover-3d/). המקום: הבריכה והפיר ב-data/structure/pool.json",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
+  "skip": [
+   "^(pool|steps|platform|gutter|coping|deck|paving|water|machine_room|pit)$",
+   "^grate",
+   "^hatch_",
+   "^cover_pump",
+   "^locks",
+   "^interlocks",
+   "^magnets"
+  ],
+  "look": {
+   "#7f898d": "steel",
+   "#a9b1b4": "steel",
+   "#aab3b7": "flush",
+   "#b7bec1": "steel",
+   "#c2c9cc": "steel",
+   "#c6cdd0": "steel",
+   "#d3d8da": "steel",
+   "#c9ced0": "steel",
+   "#8d979b": "steel",
+   "#dde2e3": "steel",
+   "#5f7f8d": "sheet",
+   "#54707d": "sheet",
+   "#23282b": "dark",
+   "#2f6b8f": "satin",
+   "#d9793b": "satin",
+   "#e2a33a": "satin",
+   "#cdc4b3": "tile"
+  },
+  "groups": [
+   {
+    "id": "PC-SHEET",
+    "floor": "ground",
+    "name": "כיסוי הבריכה: היריעה",
+    "at": "pool",
+    "parts": [
+     "^cover_flat"
+    ],
+    "rows": [
+     [
+      "יריעה",
+      "ויניל מחוזק, רוחב 3.63 מ'. מצוירת 2 מ\"מ, בפועל כ-0.8"
+     ],
+     [
+      "פתיחה",
+      "לחיצה פותחת וסוגרת"
+     ]
+    ]
+   },
+   {
+    "id": "PC-BAR",
+    "floor": "ground",
+    "name": "כיסוי הבריכה: מוט מוביל",
+    "at": "pool",
+    "parts": [
+     "^lead_bar"
+    ],
+    "rows": [
+     [
+      "מוט",
+      "אלומיניום, 3.70 מ'"
+     ]
+    ]
+   },
+   {
+    "id": "PC-RAILS",
+    "floor": "ground",
+    "name": "כיסוי הבריכה: מסילות",
+    "at": "pool",
+    "parts": [
+     "^rails",
+     "^pulleys",
+     "^strip_"
+    ],
+    "rows": [
+     [
+      "מסילות",
+      "{n}, שקועות בקופינג, 60×45 מ\"מ"
+     ]
+    ],
+    "count": "^rails"
+   },
+   {
+    "id": "PC-LID",
+    "floor": "ground",
+    "name": "כיסוי הבריכה: מכסה הפיר",
+    "at": "pool",
+    "parts": [
+     "^trays",
+     "^lid_tiles",
+     "^ledge",
+     "^brackets",
+     "^lip"
+    ],
+    "rows": [
+     [
+      "מגשים",
+      "{n}, אלומיניום עם אריח החוץ"
+     ]
+    ],
+    "count": "^trays"
+   },
+   {
+    "id": "PC-DRIVE",
+    "floor": "unit",
+    "name": "כיסוי הבריכה: גליל ומנוע בפיר",
+    "at": "pool",
+    "parts": [
+     "^tube",
+     "^roll",
+     "^cover_drop",
+     "^stands",
+     "^drive",
+     "^guide"
+    ],
+    "rows": [
+     [
+      "גליל",
+      "צינור 140 מ\"מ"
+     ],
+     [
+      "מנוע",
+      "הידראולי. הדגם לפי הספק"
+     ]
+    ]
+   },
+   {
+    "id": "PC-POWER",
+    "floor": "unit",
+    "name": "כיסוי הבריכה: יחידת כוח, שרוול וניקוז",
+    "at": "pool",
+    "parts": [
+     "^power_pack",
+     "^sleeve",
+     "^seals",
+     "^switch",
+     "^drain"
+    ],
+    "rows": [
+     [
+      "יחידת כוח",
+      "בחדר המכונות"
+     ],
+     [
+      "מתג",
+      "על הסיפון, ליד הבריכה"
+     ]
+    ]
+   }
+  ]
+ },
+ "gratings": {
+  "out": "data/architecture/gratings.json",
+  "src": "tools/design/gratings-3d",
+  "layer": "yardGratings",
+  "system": "finishes",
+  "stage": "finishes",
+  "step": null,
+  "kind": "yardGratings",
+  "title": "סבכות מדרך לחצרות האנגליות, מ-3D Builds",
+  "source": "העיצוב \"סבכות מדרך לחצרות האנגליות\" ב-3D Builds (tools/design/gratings-3d/). המקום: דפנות החצרות במודל",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
+  "skip": [
+   "^rim_",
+   "^paving_",
+   "^house$",
+   "_bolts",
+   "^bolts",
+   "^saddles",
+   "^jaws",
+   "_bolt$"
+  ],
+  "look": {
+   "#2f8f5b": "steel",
+   "#6f8f7a": "steel",
+   "#8f999f": "steel",
+   "#aeb6bb": "steel",
+   "#c9ced1": "steel",
+   "#3f4549": "dark",
+   "#d9694a": "concrete"
+  },
+  "groups": [
+   {
+    "id": "GR-A",
+    "floor": "ground",
+    "name": "סבכה: חצר א' (צפונית)",
+    "at": "ab",
+    "parts": [
+     "^rail_a",
+     "^grate_a"
+    ],
+    "rows": [
+     [
+      "סבכות",
+      "{n}, פלדה מגולוונת 30 מ\"מ"
+     ]
+    ],
+    "count": "^grate_a"
+   },
+   {
+    "id": "GR-B",
+    "floor": "ground",
+    "name": "סבכה: חצר ב' (מערבית)",
+    "at": "ab",
+    "parts": [
+     "^rail_b",
+     "^grate_b",
+     "^escape_b"
+    ],
+    "rows": [
+     [
+      "סבכות",
+      "{n}, ועוד פתח מילוט עם סולם"
+     ]
+    ],
+    "count": "^grate_b"
+   },
+   {
+    "id": "GR-C",
+    "floor": "ground",
+    "name": "סבכה: חצר ג' (בחזית)",
+    "at": "c",
+    "parts": [
+     "^rail_c",
+     "^grate_c",
+     "^escape_c",
+     "^guard_c"
+    ],
+    "rows": [
+     [
+      "סבכות",
+      "{n}, ועוד פתח מילוט עם סולם"
+     ]
+    ],
+    "count": "^grate_c"
+   },
+   {
+    "id": "GR-SILL",
+    "floor": "ground",
+    "name": "סף בטון לסבכה בחזית",
+    "at": "c",
+    "parts": [
+     "^upstand"
+    ],
+    "rows": [
+     [
+      "סף",
+      "20 ס\"מ רוחב. לא בתוכניות"
+     ]
+    ]
+   }
+  ],
+  "lookOf": [
+   [
+    "^upstand",
+    "concrete",
+    "#b9b6af"
+   ],
+   [
+    "_tube_",
+    "dark",
+    "#3f4549"
+   ],
+   [
+    ".",
+    "steel",
+    "#a9b0b4"
+   ]
+  ]
+ },
+ "furniture": {
+  "out": "data/architecture/furniture.json",
+  "src": "tools/design/furniture-3d",
+  "layer": "roomFurniture",
+  "system": "finishes",
+  "stage": "furniture",
+  "step": null,
+  "kind": "roomFurniture",
+  "lookOf": [
+   [
+    "^parents\\.mirror$",
+    "mirror",
+    "#cdd5d8"
+   ]
+  ],
+  "title": "ריהוט החדרים והמשרד, מ-3D Builds",
+  "source": "העיצוב \"ריהוט החדרים והמשרד, רקפות 5187\" ב-3D Builds (tools/design/furniture-3d/). המקום: קירות החדרים במודל",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
+  "skip": [
+   "\\.(floor|frames|ac)$",
+   "\\.(cleat|lock|led_fix|bracket|top_screws|wall_fix|fix_|hang_|mir_)",
+   "\\.led_driver"
+  ],
+  "look": {
+   "#7b5338": "wood",
+   "#8a6044": "wood",
+   "#c89f6c": "wood",
+   "#9fb09a": "satin",
+   "#d8c19a": "satin",
+   "#d8d9d6": "satin",
+   "#d7d2c6": "satin",
+   "#e2c79c": "satin",
+   "#efe0c4": "satin",
+   "#4b4f52": "satin",
+   "#5a5f62": "satin",
+   "#c3c7c8": "satin",
+   "#e4e2dc": "satin",
+   "#c77f5e": "satin",
+   "#d6cbb8": "gloss",
+   "#e9e6df": "gloss",
+   "#f2eee6": "gloss",
+   "#a8622f": "fabric",
+   "#b06d3a": "fabric",
+   "#b9c3b4": "fabric",
+   "#cfc3b0": "fabric",
+   "#d9cdb8": "fabric",
+   "#ebe2d2": "fabric",
+   "#f3eee4": "fabric",
+   "#b8954f": "steel",
+   "#c6c9ca": "steel",
+   "#c9cccd": "steel",
+   "#2f3335": "carrier",
+   "#3c4043": "carrier",
+   "#24282b": "screen",
+   "#33383b": "screen"
+  },
+  "groups": [
+   {
+    "id": "FU-OFFICE",
+    "floor": "first",
+    "name": "ריהוט: חדר משרד",
+    "at": "first",
+    "parts": [
+     "^office\\."
+    ],
+    "rows": [
+     [
+      "שולחן",
+      "2.50 מ', 3 מסכים, כורסאות ופינת קפה"
+     ]
+    ]
+   },
+   {
+    "id": "FU-FRONT",
+    "floor": "first",
+    "name": "ריהוט: חדר קדמי",
+    "at": "first",
+    "parts": [
+     "^front_room\\."
+    ],
+    "rows": [
+     [
+      "מיטה",
+      "יחיד רחב, שולחן לימודים"
+     ]
+    ]
+   },
+   {
+    "id": "FU-PARENTS",
+    "floor": "ground",
+    "name": "ריהוט: חדר הורים",
+    "at": "ground",
+    "parts": [
+     "^parents\\."
+    ],
+    "rows": [
+     [
+      "מיטה",
+      "זוגית, שידות, טואלטה וטלוויזיה"
+     ]
+    ]
+   },
+   {
+    "id": "FU-MAMAD",
+    "floor": "ground",
+    "name": "ריהוט: ממ\"ד",
+    "at": "ground",
+    "parts": [
+     "^mamad\\."
+    ],
+    "rows": [
+     [
+      "מיטה",
+      "ילד, ארון, שולחן משחק"
+     ]
+    ]
+   },
+   {
+    "id": "FU-BEDROOM",
+    "floor": "ground",
+    "name": "ריהוט: חדר שינה",
+    "at": "ground",
+    "parts": [
+     "^bedroom\\."
+    ],
+    "rows": [
+     [
+      "מיטה",
+      "ילד, ארון, שולחן משחק"
+     ]
+    ]
+   }
+  ]
+ },
+ "closets": {
+  "out": "data/architecture/closets.json",
+  "src": "tools/design/closets-3d",
+  "layer": "roomClosets",
+  "system": "finishes",
+  "stage": "furniture",
+  "step": null,
+  "kind": "roomClosets",
+  "lookOf": [
+   [
+    "\\.mirror_\\d",
+    "mirror",
+    "#cdd5d8"
+   ]
+  ],
+  "title": "חדרי ארונות עם לדים ודלתות זכוכית, מ-3D Builds",
+  "source": "העיצוב \"חדרי ארונות עם לדים ודלתות זכוכית, רקפות 5187\" ב-3D Builds (tools/design/closets-3d/). המקום: קירות חדרי הארונות במודל",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
+  "skip": [
+   "\\.(foot|wall_anchor|joint_bolt|hinge_arm|gasket|shelf_lock|door_switch|runner|interlock|driver|fuse_block|vent_cover|panel|floor_tile|grille|mirror_holder|led)_"
+  ],
+  "look": {
+   "#c9a47c": "wood",
+   "#a9845f": "wood",
+   "#b98f65": "wood",
+   "#5a4a3e": "carrier",
+   "#b9aea2": "glass",
+   "#ffe7ba": "led",
+   "#c9a55e": "steel",
+   "#33425a": "fabric",
+   "#4c5160": "fabric",
+   "#4f7f80": "fabric",
+   "#6f8aa8": "fabric",
+   "#7c8a6a": "fabric",
+   "#8f5a3c": "fabric",
+   "#9c4a44": "fabric",
+   "#b0704a": "fabric",
+   "#b69b78": "fabric",
+   "#b8894f": "fabric",
+   "#b98a57": "fabric",
+   "#c7ab86": "fabric",
+   "#d9c3a0": "fabric",
+   "#ded3c1": "fabric",
+   "#e9dcc6": "fabric",
+   "#efece6": "fabric",
+   "#f1eee8": "fabric"
+  },
+  "groups": [
+   {
+    "id": "CL-PARENTS",
+    "floor": "ground",
+    "name": "חדר ארונות: הורים",
+    "at": "parents",
+    "parts": [
+     "^parents\\."
+    ],
+    "rows": [
+     [
+      "דלתות",
+      "{n}, זכוכית במסגרת אלומיניום"
+     ],
+     [
+      "תאורה",
+      "פסי לד. אין הזנה בתוכניות"
+     ]
+    ],
+    "count": "door_"
+   },
+   {
+    "id": "CL-REAR",
+    "floor": "first",
+    "name": "חדר ארונות: קומה א', צד הבריכה",
+    "at": "rear",
+    "parts": [
+     "^rear_closet\\."
+    ],
+    "rows": [
+     [
+      "דלתות",
+      "{n}, זכוכית במסגרת אלומיניום"
+     ],
+     [
+      "תאורה",
+      "פסי לד. אין הזנה בתוכניות"
+     ]
+    ],
+    "count": "door_"
+   },
+   {
+    "id": "CL-FRONT",
+    "floor": "first",
+    "name": "חדר ארונות: קומה א', צד הרחוב",
+    "at": "front",
+    "parts": [
+     "^front_closet\\."
+    ],
+    "rows": [
+     [
+      "דלתות",
+      "{n}, זכוכית במסגרת אלומיניום"
+     ],
+     [
+      "תאורה",
+      "פסי לד. אין הזנה בתוכניות"
+     ]
+    ],
+    "count": "door_"
+   }
   ]
  }
 }

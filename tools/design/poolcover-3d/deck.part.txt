@@ -1,0 +1,20 @@
+partdown 3
+part "מצע הריצוף" {
+  material "Concrete" (density: 2200 kg/m3)
+  color "#8f918c"
+  made by cast
+  // From the slab at 280.35 up to the tile
+  sketch plan on xy(-130 mm) {
+    all = rect(10350 mm, 7850 mm, center: [125 mm, -1225 mm])
+    pool = rect(8900 mm, 4190 mm)
+    pit = rect(448 mm, 4863 mm, center: [4874 mm, -337.5 mm])
+    hatch_1 = rect(1011 mm, 1079 mm, center: [2073.5 mm, -2827.5 mm])
+    hatch_2 = rect(1011 mm, 1079 mm, center: [3284.5 mm, -2827.5 mm])
+    outline = all - pool - pit - hatch_1 - hatch_2
+  }
+  bed = extrude(plan, 110 mm)
+  // Two grooves where the rails run on to the pit
+  sketch rail_plan on bed.top { rail_way = rect(300 mm, 3692 mm, center: [4550 mm, 0]) - rect(400 mm, 3572 mm, center: [4550 mm, 0]) }
+  rail_way = cut(rail_plan, depth: 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "לוח שולחן 250×100, אגוז" {
+  material "Walnut" (density: 640 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#7b5338"
+
+  param length = 2500 mm in 1800..2700 mm "אורך"
+  param depth = 1000 mm in 700..1100 mm "עומק"
+  param height = 740 mm in 680..780 mm "גובה"
+  param thick = 40 mm in 25..50 mm "עובי הלוח"
+
+  // קשת קלה בחזית: הזרועות נחות על השולחן והמסכים קרובים יותר
+  sketch top_plan on xy(height - thick) {
+    slab = rect(length, depth, corner: 45 mm)
+    bay = ellipse(1300 mm, 150 mm, center: [0, -depth / 2])
+    o = slab - bay
+  }
+  top = extrude(top_plan, thick)
+  top_soft = fillet(edges(top.top, top.sides), 5 mm)
+  // פתחי כבלים מאחור, ליד כל זרוע
+  cable_ports = hole(top.top, at: row(from: [-900 mm, depth / 2 - 90 mm], to: [900 mm, depth / 2 - 90 mm], count: 2), d: 70 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

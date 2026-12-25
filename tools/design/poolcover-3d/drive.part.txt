@@ -1,0 +1,37 @@
+partdown 3
+part "מנוע הידראולי וגלילי חבל" {
+  material "Steel unit" (density: 5000 kg/m3)
+  color "#2f6b8f"
+  bought
+  designation "Hydraulic motor with reducer and two rope reels (by supplier)"
+  // rough: outer sizes only. No electricity in this unit: the power pack stands in the machine room
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  param axle = 225 mm in 150..320 mm "גובה הציר מהרצפה"
+  // Origin: roll axis on the pit floor, at the south end of the tube. The unit runs toward -Y
+  sketch base_plan on xy { plate = rect(230 mm, 420 mm, center: [0, -290 mm], corner: 8 mm) }
+  base = extrude(base_plan, 10 mm)
+  anchors = hole(base.top, at: [[-95 mm, -110 mm], [95 mm, -110 mm], [-95 mm, -470 mm], [95 mm, -470 mm]], d: 13 mm)
+  sketch cradle_plan on xz(200 mm) { cradle = polygon([[-90 mm, 5 mm], [90 mm, 5 mm], [70 mm, axle], [-70 mm, axle]]) }
+  cradle = extrude(cradle_plan, 20 mm)
+  // Planetary reducer, then the hydraulic motor with its two hose ports
+  sketch gear_plan on xz(190 mm) { gear = circle(d: 140 mm, center: [0, axle]) }
+  gear = extrude(gear_plan, 130 mm)
+  sketch motor_plan on xz(310 mm) { motor = circle(d: 104 mm, center: [0, axle]) }
+  motor = extrude(motor_plan, 130 mm)
+  sketch block_plan on xz(385 mm) { block = rect(76 mm, 60 mm, center: [-50 mm, axle], corner: 5 mm) }
+  block = extrude(block_plan, 50 mm)
+  sketch port_plan on yz(-110 mm) { ports = circle(d: 24 mm, center: [-410 mm, axle + 15 mm]) + circle(d: 24 mm, center: [-410 mm, axle - 15 mm]) }
+  ports = extrude(port_plan, 30 mm)
+  // Two rope reels on the output shaft
+  sketch shaft_plan on xz(60 mm) { shaft = circle(d: 50 mm, center: [0, axle]) - circle(d: 35.4 mm, center: [0, axle]) }
+  shaft = extrude(shaft_plan, 135 mm)
+  sketch flange_plan on xz(72 mm) { flange = circle(d: 140 mm, center: [0, axle]) - circle(d: 36 mm, center: [0, axle]) }
+  flange_1 = extrude(flange_plan, 4 mm)
+  flanges = repeat(flange_1, count: 3, by: [0, -34 mm, 0])
+  sketch drum_plan on xz(72 mm) { drum = circle(d: 100 mm, center: [0, axle]) - circle(d: 36 mm, center: [0, axle]) }
+  drum = extrude(drum_plan, 72 mm)
+  color flanges + flange_1 + drum + shaft "#c9ced0"
+  color base + cradle "#a9b1b4"
+  color block + ports "#3f474b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

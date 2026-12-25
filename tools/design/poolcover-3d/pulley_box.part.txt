@@ -1,0 +1,14 @@
+partdown 3
+part "גלגלת קצה במסילה" {
+  material "304 stainless"
+  color "#7f898d"
+  bought
+  designation "Track end pulley (by supplier)"
+  // rough: outer shape only
+  sketch plan on xy(-45 mm) { outline = rect(100 mm, 60 mm, center: [50 mm, 0], corner: 2 mm) }
+  body = extrude(plan, 43 mm)
+  sketch top_plan on body.top { cover = rect(92 mm, 52 mm, center: [50 mm, 0], corner: 4 mm) }
+  cover = extrude(top_plan, 1.5 mm)
+  screws = hole(cover.top, at: mirrored([[12 mm, 20 mm]], across: x) , d: 5 mm, countersink_d: 9 mm, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

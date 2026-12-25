@@ -1,0 +1,23 @@
+partdown 3
+part "מנורת עמידה" {
+  material "6061-T6"
+  bought
+  color "#b8954f"
+
+  sketch base_plan on xy(0 mm) { o = circle(d: 300 mm, center: [0 mm, 0 mm]) }
+  base = extrude(base_plan, 20 mm)
+  base_soft = fillet(edges(base.top, base.sides), 5 mm)
+  sketch pole_plan on xy(15 mm) { o = circle(d: 22 mm, center: [0 mm, 0 mm]) }
+  pole = extrude(pole_plan, 1485 mm)
+  sketch shade_prof on xz { half = polygon([[90 mm, 1700 mm], [180 mm, 1420 mm], [174 mm, 1420 mm], [84 mm, 1700 mm]]) }
+  shade = revolve(shade_prof, axis: y)
+  color shade "#f6e6c8"
+  sketch cap_plan on xy(1490 mm) { o = circle(d: 60 mm, center: [0 mm, 0 mm]) }
+  cap = extrude(cap_plan, 20 mm)
+  sketch bar_plan on xy(1530 mm) { o = rect(284 mm, 10 mm, center: [0 mm, 0 mm]) }
+  bar = extrude(bar_plan, 10 mm)
+  sketch tip_plan on xy(1505 mm) { o = circle(d: 20 mm, center: [0 mm, 0 mm]) }
+  tip = extrude(tip_plan, 40 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

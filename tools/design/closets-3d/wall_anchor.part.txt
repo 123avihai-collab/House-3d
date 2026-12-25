@@ -1,0 +1,15 @@
+partdown 3
+part "עוגן קיר לאיטונג" {
+  material "Steel"
+  color "#aab0b5"
+  bought
+  designation "Frame fixing 8 x 100 with washer, approved for aerated concrete, or for concrete where the wall is concrete"
+  // rough: only the head and the length inside the cabinet are drawn. The rest goes into the wall
+  sketch hole_view on xz { shank = circle(d: 8 mm) }
+  shank = extrude(hole_view, 27 mm)
+  sketch washer_view on xz(26.1 mm) { washer = circle(d: 26 mm) }
+  washer = extrude(washer_view, 3 mm)
+  sketch head_view on xz(29 mm) { head = circle(d: 13 mm) }
+  head = extrude(head_view, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

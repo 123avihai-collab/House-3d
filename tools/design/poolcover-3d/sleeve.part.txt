@@ -1,0 +1,10 @@
+partdown 3
+part "שרוול לצינורות הידראוליים ולכבל 12V" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#e2a33a"
+  bought
+  designation "PVC sleeve d75"
+  // rough: opening raised to 222 mm above the pit floor, then down and across the balance tank to the machine room. Hoses are not drawn
+  line = tube(along: [[4655 mm, -2480 mm, -200 mm], [4325 mm, -2480 mm, -200 mm], [4325 mm, -2480 mm, -420 mm], [2560 mm, -2480 mm, -420 mm]], d: 75 mm, bend: 90 mm, wall: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

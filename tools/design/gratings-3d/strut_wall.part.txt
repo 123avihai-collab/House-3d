@@ -1,0 +1,17 @@
+partdown 3
+part "תושבת בוכנה לקיר" {
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#6f8f7a"
+  bought
+  designation "תושבת מגולוונת לבוכנת גז, שני עוגנים"
+  param out = 21 mm in 15..200 mm "מרחק העין מהקיר"
+  // Y = 0 is the wall and the eye is at Y = out.
+  sketch plate_plan on xz { outline = rect(50 mm, 150 mm) }
+  plate = extrude(plate_plan, 6 mm, down: true)
+  sketch ear_plan on yz(12.5 mm) { outline = rect(out + 8 mm, 24 mm, center: [out / 2 + 4 mm, 0]) }
+  ear = extrude(ear_plan, 8 mm)
+  holes = hole(plate.back, at: [[0, 52 mm], [0, -52 mm]], d: 12 mm)
+  frame seats = axis(holes, at: plate.back)
+  frame eye = place(origin: [0, out, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

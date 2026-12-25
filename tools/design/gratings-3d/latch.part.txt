@@ -1,0 +1,22 @@
+partdown 3
+part "בריח פתיחה מבפנים" {
+  // why: the handle is only below, 12 cm under the bars, and a plate closes the mesh above it so small fingers can't reach it from above. From above it opens with a key only.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#2f8f5b"
+  bought
+  designation "בריח עם ידית יד מלמטה, בלי כלי ובלי מפתח, ומפתח משולש מלמעלה"
+  param step = 13 mm in 5..16 mm "עובי הזוויתן והמרווח"
+  // Y = 0 is the free edge of the angle under the hatch.
+  sketch shield_plan on xy { outline = rect(220 mm, 150 mm, center: [0, 85 mm]) }
+  shield = extrude(shield_plan, 3 mm, down: true)
+  sketch case_plan on xy(-2 mm) { outline = rect(60 mm, 60 mm, center: [0, 45 mm]) }
+  case = extrude(case_plan, 40 mm, down: true)
+  sketch slot_plan on xz { outline = rect(41 mm, 11 mm, center: [0, -step - 5 mm]) }
+  slot = cut(slot_plan)
+  sketch stem_plan on xy(-30 mm) { outline = circle(d: 14 mm, center: [0, 45 mm]) }
+  stem = extrude(stem_plan, 100 mm, down: true)
+  sketch grip_plan on yz { outline = circle(d: 18 mm, center: [45 mm, -125 mm]) }
+  grip = extrude(grip_plan, 130 mm, both: true)
+  frame way = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

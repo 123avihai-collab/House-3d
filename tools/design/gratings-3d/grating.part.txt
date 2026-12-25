@@ -1,0 +1,46 @@
+partdown 3
+part "סבכת מדרך" {
+  // why: hot dip galvanized welded bar grating, sold by bar size and mesh. No plan gives the type, so this is a proposal.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#aeb6bb"
+  bought
+  designation "סבכה מגולוונת {bar_h:mm}/{bar_t:mm} עין 34/38, פנל {width:mm} × {span:mm} עם מסגרת"
+
+  param width = 831 mm in 200..1100 mm "רוחב הפנל"
+  param span = 1483 mm in 150..1700 mm "אורך הפסים (המפתח)"
+  param bar_h = 40 mm in 25..50 mm "גובה הפס"
+  param bar_t = 3 mm in 2..5 mm "עובי הפס"
+  let mesh = 34.3 mm
+  let cross_mesh = 38.1 mm
+  let bars = 2 * floor((width - 30 mm) / mesh / 2) + 1
+  let rods = floor((span - 16 mm) / cross_mesh)
+  let bar_from = -(bars - 1) / 2 * mesh
+  let rod_from = (span - (rods - 1) * cross_mesh) / 2
+
+  // The bearing bars run along Y, between the two supports, inside a welded frame of the same bar.
+  sketch bar_plan on xy {
+    outside = rect(width, span, center: [0, span / 2])
+    inside = rect(width - 2 * bar_t, span - 2 * bar_t, center: [0, span / 2])
+    bar = rect(bar_t, span - bar_t, center: [0, span / 2])
+    all_bars = repeat(bar, at: row(from: [bar_from, 0], to: [-bar_from, 0], count: bars))
+    outline = outside - inside + all_bars
+  }
+  body = extrude(bar_plan, bar_h)
+
+  // rough: the twisted cross rods, drawn as square 5 mm rods level with the top.
+  sketch rod_plan on xy(bar_h - 5 mm) {
+    rod = rect(width - bar_t, 5 mm, center: [0, 0])
+    outline = repeat(rod, at: row(from: [0, rod_from], to: [0, span - rod_from], count: rods))
+  }
+  rods_up = extrude(rod_plan, 5 mm)
+
+  // Only for the hinged escape panel: the hinge axis, and the eyes of its two gas springs.
+  param eye_side = 390 mm in 100..500 mm "מרחק הבוכנה מהאמצע"
+  param eye_back = 440 mm in 100..700 mm "מרחק עין הבוכנה מהציר"
+  let pin_y = span + 5.5 mm
+  let pin_z = bar_h + 5 mm
+  frame pin = place(origin: [0, pin_y, pin_z], z: [-1, 0, 0], x: [0, 0, 1])
+  frame eye_1 = place(origin: [eye_side, pin_y - eye_back, -14 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame eye_2 = place(origin: [-eye_side, pin_y - eye_back, -14 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

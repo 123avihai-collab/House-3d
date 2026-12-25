@@ -1,0 +1,16 @@
+partdown 3
+part "עוגן התרחבות M10" {
+  // rough: a plain rod, washer and nut stand for a bolt type expansion anchor. The maker and its approval are still to be chosen.
+  material "A4 stainless" (density: 7950 kg/m3)
+  color "#d8c27a"
+  bought
+  designation "עוגן התרחבות M10, עומק 60 מ״מ, לזוויתן {plate:mm} מ״מ, נירוסטה A4 או גלוון חם"
+  param plate = 10 mm in 5..14 mm "עובי הזוויתן"
+  sketch rod_plan on xy(-plate - 65 mm) { outline = circle(d: 10 mm) }
+  rod = extrude(rod_plan, plate + 65 mm + 14 mm)
+  sketch washer_plan on xy { outline = circle(d: 20 mm) }
+  washer = extrude(washer_plan, 2 mm)
+  sketch nut_plan on xy(2 mm) { outline = ngon(6, across: 17 mm) }
+  nut = extrude(nut_plan, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "כריות הכורסה, גוון קוניאק" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  made by saw then sew then glue
+  or bought
+  color "#b06d3a"
+
+  sketch cushion_plan on xy(311 mm) { o = rect(500 mm, 525 mm, center: [0 mm, -112.5 mm], corner: 70 mm) }
+  cushion = extrude(cushion_plan, 139 mm)
+  cushion_soft = fillet(edges(cushion.top + cushion.bottom, cushion.sides), 35 mm)
+  sketch back_pad_plan on xy(440 mm) { o = rect(400 mm, 140 mm, center: [0 mm, 130 mm], corner: 60 mm) }
+  back_pad = extrude(back_pad_plan, 300 mm)
+  back_pad_soft = fillet(edges(back_pad.top + back_pad.bottom, back_pad.sides), 35 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

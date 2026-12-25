@@ -1,0 +1,47 @@
+partdown 3
+part "מיני מקרר, גוף" {
+  material "ABS"
+  bought
+  color "#4b4f52"
+
+  sketch body_view on xy(105 mm) { o = rect(420 mm, 370 mm, center: [0, 25 mm], corner: 8 mm) }
+  body = extrude(body_view, 560 mm)
+  sketch hollow_view on body.front { o = rect(350 mm, 490 mm, center: [0, 385 mm], corner: 12 mm) }
+  hollow = cut(hollow_view, depth: 310 mm)
+  color hollow "#eef4f6"
+  sketch shelf1_plan on xy(250 mm) { o = rect(352 mm, 260 mm, center: [0 mm, 10 mm]) }
+  shelf1 = extrude(shelf1_plan, 6 mm)
+  sketch shelf2_plan on xy(430 mm) { o = rect(352 mm, 260 mm, center: [0 mm, 10 mm]) }
+  shelf2 = extrude(shelf2_plan, 6 mm)
+  sketch can0_plan on xy(255 mm) { o = circle(d: 62 mm, center: [-120 mm, -40 mm]) }
+  can0 = extrude(can0_plan, 117 mm)
+  can0_soft = fillet(edges(can0.top, can0.sides), 4 mm)
+  color can0 "#c7413a"
+  sketch can1_plan on xy(255 mm) { o = circle(d: 62 mm, center: [-40 mm, -40 mm]) }
+  can1 = extrude(can1_plan, 117 mm)
+  can1_soft = fillet(edges(can1.top, can1.sides), 4 mm)
+  color can1 "#c7413a"
+  sketch can2_plan on xy(255 mm) { o = circle(d: 62 mm, center: [40 mm, -40 mm]) }
+  can2 = extrude(can2_plan, 117 mm)
+  can2_soft = fillet(edges(can2.top, can2.sides), 4 mm)
+  color can2 "#3f7f56"
+  sketch can3_plan on xy(255 mm) { o = circle(d: 62 mm, center: [120 mm, -40 mm]) }
+  can3 = extrude(can3_plan, 117 mm)
+  can3_soft = fillet(edges(can3.top, can3.sides), 4 mm)
+  color can3 "#3f7f56"
+  sketch can4_plan on xy(435 mm) { o = circle(d: 62 mm, center: [-120 mm, -40 mm]) }
+  can4 = extrude(can4_plan, 117 mm)
+  can4_soft = fillet(edges(can4.top, can4.sides), 4 mm)
+  color can4 "#3a6ea5"
+  sketch can5_plan on xy(435 mm) { o = circle(d: 62 mm, center: [-40 mm, -40 mm]) }
+  can5 = extrude(can5_plan, 117 mm)
+  can5_soft = fillet(edges(can5.top, can5.sides), 4 mm)
+  color can5 "#3a6ea5"
+  sketch bottle_plan on xy(435 mm) { o = circle(d: 66 mm, center: [90 mm, -20 mm]) }
+  bottle = extrude(bottle_plan, 165 mm)
+  bottle_soft = fillet(edges(bottle.top, bottle.sides), 20 mm)
+  color bottle "#7fb0c4"
+  frame hinge = place(origin: [208 mm, -201 mm, 105 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

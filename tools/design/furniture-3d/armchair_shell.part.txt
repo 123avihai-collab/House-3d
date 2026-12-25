@@ -1,0 +1,23 @@
+partdown 3
+part "כורסה, מעטפת בוקלה" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  made by saw then sew then glue
+  or bought
+  color "#ebe2d2"
+
+  // מעטפת עגולה שמחבקת את היושב
+  sketch hug_plan on xy(150 mm) {
+    outer = rect(800 mm, 780 mm, corner: 260 mm)
+    inner = rect(530 mm, 800 mm, center: [0, -170 mm], corner: 170 mm)
+    o = outer - inner
+  }
+  hug = extrude(hug_plan, 560 mm)
+  hug_soft = fillet(edges(hug.top, hug.sides), 45 mm)
+  sketch seat_base_plan on xy(150 mm) { o = rect(536 mm, 630 mm, center: [0 mm, -15 mm], corner: 60 mm) }
+  seat_base = extrude(seat_base_plan, 160 mm)
+  // כיסים לשלד העץ
+  sketch pocket_plan on xy(575 mm) { o = repeat(rect(28 mm, 42 mm), at: [[-332 mm, -120 mm], [332 mm, -120 mm], [-332 mm, 120 mm], [332 mm, 120 mm]]) + repeat(rect(42 mm, 28 mm), at: [[-150 mm, 312 mm], [150 mm, 312 mm]]) }
+  pockets = cut(pocket_plan, depth: 426 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

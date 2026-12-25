@@ -1,0 +1,12 @@
+partdown 3
+part "קיר, רצפה או גבס" {
+  material "Plasterboard" (density: 800 kg/m3)
+  color "#ece8e1"
+  bought
+  param x = 1000 mm in 5..9000 mm "אורך"
+  param y = 60 mm in 5..9000 mm "רוחב"
+  param z = 2850 mm in 5..3000 mm "גובה"
+  sketch plan on xy { outline = rect(x, y, center: [x / 2, y / 2]) }
+  slab = extrude(plan, z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

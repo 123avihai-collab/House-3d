@@ -1,0 +1,17 @@
+partdown 3
+part "מנעול מגש" {
+  material "304 stainless"
+  color "#d9b45a"
+  made by turn then weld
+  or made by mill
+  // Quarter turn with a triangular key. The tongue goes under the flange of the arm. Origin: on its axis, at the underside of the tray
+  sketch shaft_plan on xy(-15 mm) { shaft = circle(d: 20 mm) }
+  shaft = extrude(shaft_plan, 66 mm)
+  sketch head_plan on xy(48.5 mm) { head = circle(d: 28 mm) }
+  head = extrude(head_plan, 9 mm)
+  sketch key_plan on head.end { key = ngon(3, d: 11 mm) }
+  key = cut(key_plan, depth: 7 mm)
+  sketch tongue_plan on xy(-15 mm) { tongue = rect(16 mm, 58 mm, center: [0, 20 mm]) }
+  tongue = extrude(tongue_plan, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

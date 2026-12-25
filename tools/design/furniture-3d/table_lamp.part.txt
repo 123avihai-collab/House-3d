@@ -1,0 +1,17 @@
+partdown 3
+part "מנורת לילה" {
+  material "360 brass"
+  bought
+  color "#b8954f"
+
+  sketch base_plan on xy(0 mm) { o = circle(d: 130 mm, center: [0 mm, 0 mm]) }
+  base = extrude(base_plan, 16 mm)
+  base_soft = fillet(edges(base.top, base.sides), 4 mm)
+  sketch pole_plan on xy(12 mm) { o = circle(d: 14 mm, center: [0 mm, 0 mm]) }
+  pole = extrude(pole_plan, 228 mm)
+  sketch globe on xz { half = path([0, 220 mm], arc([0, 380 mm], radius: 80 mm, way: ccw)) }
+  bulb = revolve(globe, axis: y)
+  color bulb "#ffe9c4"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

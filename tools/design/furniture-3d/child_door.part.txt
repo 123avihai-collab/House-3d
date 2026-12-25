@@ -1,0 +1,19 @@
+partdown 3
+part "דלת ארון ילד בלי תפס" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#9fb09a"
+
+  param w = 1340 mm in 800..1800 mm "רוחב הארון"
+  param h = 2100 mm in 1800..2400 mm "גובה הארון"
+
+  // why: דלת בלי תפס, נעילה או מגנט, נפתחת בדחיפה גם מבפנים
+  sketch leaf_view on xz(-18 mm) { o = rect(w / 3 - 4 mm, h - 72 mm, center: [w / 6 - 2 mm, (h - 72 mm) / 2 + 8 mm], corner: 6 mm) }
+  leaf = extrude(leaf_view, 18 mm)
+  // חור במקום ידית: אצבעות ואוויר, בלי בליטה
+  sketch grip_view on xz(5 mm) { o = circle(d: 45 mm, center: [w / 3 - 60 mm, 840 mm]) }
+  grip = cut(grip_view, depth: 40 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

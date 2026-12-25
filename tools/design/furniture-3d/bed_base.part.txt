@@ -1,0 +1,28 @@
+partdown 3
+part "מיטה מרופדת" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  made by saw then sew then glue
+  or bought
+  color "#cfc3b0"
+
+  param w = 1800 mm in 800..2000 mm "רוחב המזרן"
+  param l = 2000 mm in 1900..2100 mm "אורך המזרן"
+  param head_w = 2800 mm in 900..3000 mm "רוחב ראש המיטה"
+  param head_h = 1150 mm in 500..1400 mm "גובה ראש המיטה"
+
+  // ראש המיטה נצמד לקיר, הרגליים שקועות כדי לא להיתקל בהן
+  sketch plinth_plan on xy { o = rect(w - 200 mm, l - 200 mm, center: [0, -l / 2]) }
+  plinth = extrude(plinth_plan, 105 mm)
+  sketch base_plan on xy(100 mm) { o = rect(w + 100 mm, l + 60 mm, center: [0, -l / 2 - 25 mm], corner: 60 mm) }
+  base = extrude(base_plan, 220 mm)
+  base_soft = fillet(edges(base.top, base.sides), 25 mm)
+  sketch head_plan on xy {
+    o = rect(head_w, 85 mm, center: [0, 47.5 mm], corner: 8 mm)
+    grooves = repeat(circle(d: 14 mm), at: row(from: [-head_w / 2 + head_w / 14, 5 mm], to: [head_w / 2 - head_w / 14, 5 mm], count: 13))
+    all = o - grooves
+  }
+  head = extrude(head_plan, head_h)
+  head_soft = fillet(edges(head.top, head.side(o.top)), 20 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

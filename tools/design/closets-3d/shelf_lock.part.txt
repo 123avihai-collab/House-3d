@@ -1,0 +1,10 @@
+partdown 3
+part "תומך מדף ננעל" {
+  material "Steel"
+  color "#aab0b5"
+  bought
+  designation "Metal shelf support, screwed to the side and locked to the shelf"
+  sketch plan on xy(-10 mm) { block = rect(9 mm, 14 mm, corner: 2 mm) }
+  block = extrude(plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

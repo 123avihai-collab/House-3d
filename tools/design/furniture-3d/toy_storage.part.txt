@@ -1,0 +1,34 @@
+partdown 3
+part "אחסון צעצועים נמוך" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#e2c79c"
+
+  sketch body_plan on xy { o = rect(1200 mm, 380 mm, corner: 25 mm) }
+  body = extrude(body_plan, 560 mm)
+  body_soft = fillet(edges(body.top, body.sides), 8 mm)
+  // שישה תאים פתוחים לקופסאות
+  sketch cells on body.front { o = repeat(rect(368 mm, 235 mm, corner: 20 mm), at: grid(center: [0, 285 mm], count: [3, 2], step: [385 mm, 252 mm])) }
+  cells_cut = cut(cells, depth: 340 mm)
+  sketch bin0_plan on xy(41 mm) { o = rect(330 mm, 310 mm, center: [-385 mm, -25 mm], corner: 15 mm) }
+  bin0 = extrude(bin0_plan, 178 mm)
+  color bin0 "#c77f5e"
+  sketch bin1_plan on xy(41 mm) { o = rect(330 mm, 310 mm, center: [0 mm, -25 mm], corner: 15 mm) }
+  bin1 = extrude(bin1_plan, 178 mm)
+  color bin1 "#e0b45c"
+  sketch bin2_plan on xy(41 mm) { o = rect(330 mm, 310 mm, center: [385 mm, -25 mm], corner: 15 mm) }
+  bin2 = extrude(bin2_plan, 178 mm)
+  color bin2 "#8fa9b5"
+  sketch bin3_plan on xy(293 mm) { o = rect(330 mm, 310 mm, center: [-385 mm, -25 mm], corner: 15 mm) }
+  bin3 = extrude(bin3_plan, 178 mm)
+  color bin3 "#9fb09a"
+  sketch bin4_plan on xy(293 mm) { o = rect(330 mm, 310 mm, center: [0 mm, -25 mm], corner: 15 mm) }
+  bin4 = extrude(bin4_plan, 178 mm)
+  color bin4 "#d9a7a0"
+  sketch bin5_plan on xy(293 mm) { o = rect(330 mm, 310 mm, center: [385 mm, -25 mm], corner: 15 mm) }
+  bin5 = extrude(bin5_plan, 178 mm)
+  color bin5 "#e0b45c"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "מתג נעילה למכסה" {
+  material "ABS" (density: 1200 kg/m3)
+  color "#c8372d"
+  bought
+  designation "Coded magnetic switch 12 V, IP68"
+  // One for each tray, all in series: with any tray off, the drive is meant to stop and stay stopped
+  sketch plan on yz(-20 mm) { body = rect(18 mm, 22 mm, center: [15 mm, -17.2 mm], corner: 2 mm) }
+  body = extrude(plan, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

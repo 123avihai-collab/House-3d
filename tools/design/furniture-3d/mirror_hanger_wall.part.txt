@@ -1,0 +1,24 @@
+partdown 3
+part "שני מתלי Z, חצי לקיר" {
+  material "1018 steel"
+  bought
+  color "#8f959a"
+
+  // why: שני מתלים, כדי שהמראה לא תסתובב ולא תיפול מנקודה אחת
+  sketch w0l_plan on xy(100 mm) { o = rect(60 mm, 3 mm, center: [-180 mm, -1.5 mm]) }
+  w0l = extrude(w0l_plan, 50 mm)
+  sketch w1l_plan on xy(144 mm) { o = rect(60 mm, 6.5 mm, center: [-180 mm, -5.25 mm]) }
+  w1l = extrude(w1l_plan, 3 mm)
+  sketch w2l_plan on xy(144 mm) { o = rect(60 mm, 2.5 mm, center: [-180 mm, -7.25 mm]) }
+  w2l = extrude(w2l_plan, 16 mm)
+  sketch w0r_plan on xy(100 mm) { o = rect(60 mm, 3 mm, center: [180 mm, -1.5 mm]) }
+  w0r = extrude(w0r_plan, 50 mm)
+  sketch w1r_plan on xy(144 mm) { o = rect(60 mm, 6.5 mm, center: [180 mm, -5.25 mm]) }
+  w1r = extrude(w1r_plan, 3 mm)
+  sketch w2r_plan on xy(144 mm) { o = rect(60 mm, 2.5 mm, center: [180 mm, -7.25 mm]) }
+  w2r = extrude(w2r_plan, 16 mm)
+  holes_l = hole(w0l.front, at: [[-195 mm, 118 mm], [-165 mm, 118 mm]], d: 5.4 mm, depth: 3.5 mm)
+  holes_r = hole(w0r.front, at: [[165 mm, 118 mm], [195 mm, 118 mm]], d: 5.4 mm, depth: 3.5 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

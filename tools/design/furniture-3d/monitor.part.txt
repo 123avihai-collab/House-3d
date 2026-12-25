@@ -1,0 +1,26 @@
+partdown 3
+part "מסך 24 אינץ'" {
+  material "ABS"
+  bought
+  color "#24282b"
+
+  // מסך 24 אינץ', יחס 16:9
+  sketch panel_plan on xy(-160 mm) { o = rect(540 mm, 17 mm, center: [0 mm, -36.5 mm], corner: 3 mm) }
+  panel = extrude(panel_plan, 320 mm)
+  sketch screen_plan on xy(-145 mm) { o = rect(531.4 mm, 2.5 mm, center: [0 mm, -45.25 mm]) }
+  screen = extrude(screen_plan, 299 mm)
+  color screen "#17222c"
+  sketch tile_a_plan on xy(20 mm) { o = rect(230 mm, 1.5 mm, center: [-135 mm, -46.75 mm]) }
+  tile_a = extrude(tile_a_plan, 120 mm)
+  sketch tile_b_plan on xy(20 mm) { o = rect(245 mm, 1.5 mm, center: [127.5 mm, -46.75 mm]) }
+  tile_b = extrude(tile_b_plan, 120 mm)
+  sketch tile_c_plan on xy(-130 mm) { o = rect(500 mm, 1.5 mm, center: [0 mm, -46.75 mm]) }
+  tile_c = extrude(tile_c_plan, 130 mm)
+  color tile_a "#2f6f8f"
+  color tile_b "#d59a55"
+  color tile_c "#25485c"
+  sketch back_plan on xy(-90 mm) { o = rect(260 mm, 30 mm, center: [0 mm, -15 mm], corner: 12 mm) }
+  back = extrude(back_plan, 180 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

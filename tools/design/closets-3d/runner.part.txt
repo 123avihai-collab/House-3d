@@ -1,0 +1,11 @@
+partdown 3
+part "מסילת מגירה" {
+  material "Steel"
+  color "#aab0b5"
+  bought
+  designation "Full-extension ball runner with end stop, 30 kg per pair, works with an interlock"
+  param l = 450 mm in 250..550 mm "אורך"
+  sketch plan on xy { bar = rect(6 mm, l, center: [0, -l / 2]) }
+  bar = extrude(plan, 45 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

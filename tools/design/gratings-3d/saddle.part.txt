@@ -1,0 +1,12 @@
+partdown 3
+part "תפס עליון" {
+  // rough: the common saddle clip, with its bolt head sunk between two bars so nobody trips on it.
+  material "S235 galvanized" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#d97757"
+  bought
+  designation "תפס אוכף מגולוון לסבכה, עין 34 מ״מ"
+  sketch shape on xz { outline = polygon([[-22 mm, 0], [-12 mm, 0], [-12 mm, -14 mm], [12 mm, -14 mm], [12 mm, 0], [22 mm, 0], [22 mm, 2.5 mm], [9.5 mm, 2.5 mm], [9.5 mm, -11.5 mm], [-9.5 mm, -11.5 mm], [-9.5 mm, 2.5 mm], [-22 mm, 2.5 mm]]) }
+  body = extrude(shape, 26 mm, both: true)
+  bore = hole(body.bottom, at: [0, 0], d: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

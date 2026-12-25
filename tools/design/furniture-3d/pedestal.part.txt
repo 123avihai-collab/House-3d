@@ -1,0 +1,33 @@
+partdown 3
+part "מגירות ניידות" {
+  material "Walnut" (density: 640 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#8a6044"
+
+  // מגירות על גלגלים, נכנסות מתחת ללוח
+  sketch base_plan on xy(60 mm) { o = rect(440 mm, 500 mm, center: [0 mm, 0 mm], corner: 12 mm) }
+  base = extrude(base_plan, 500 mm)
+  sketch d0_plan on xy(70 mm) { o = rect(428 mm, 20 mm, center: [0 mm, -258 mm], corner: 4 mm) }
+  d0 = extrude(d0_plan, 230 mm)
+  sketch h0_plan on xy(270 mm) { o = rect(120 mm, 14 mm, center: [0 mm, -273 mm]) }
+  h0 = extrude(h0_plan, 10 mm)
+  sketch d1_plan on xy(310 mm) { o = rect(428 mm, 20 mm, center: [0 mm, -258 mm], corner: 4 mm) }
+  d1 = extrude(d1_plan, 120 mm)
+  sketch h1_plan on xy(400 mm) { o = rect(120 mm, 14 mm, center: [0 mm, -273 mm]) }
+  h1 = extrude(h1_plan, 10 mm)
+  sketch d2_plan on xy(440 mm) { o = rect(428 mm, 20 mm, center: [0 mm, -258 mm], corner: 4 mm) }
+  d2 = extrude(d2_plan, 110 mm)
+  sketch h2_plan on xy(520 mm) { o = rect(120 mm, 14 mm, center: [0 mm, -273 mm]) }
+  h2 = extrude(h2_plan, 10 mm)
+  sketch w0_plan on xy(0 mm) { o = circle(d: 45 mm, center: [-170 mm, -200 mm]) }
+  w0 = extrude(w0_plan, 62 mm)
+  sketch w1_plan on xy(0 mm) { o = circle(d: 45 mm, center: [170 mm, -200 mm]) }
+  w1 = extrude(w1_plan, 62 mm)
+  sketch w2_plan on xy(0 mm) { o = circle(d: 45 mm, center: [-170 mm, 200 mm]) }
+  w2 = extrude(w2_plan, 62 mm)
+  sketch w3_plan on xy(0 mm) { o = circle(d: 45 mm, center: [170 mm, 200 mm]) }
+  w3 = extrude(w3_plan, 62 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

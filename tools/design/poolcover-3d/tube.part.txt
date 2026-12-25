@@ -1,0 +1,22 @@
+partdown 3
+part "צינור גלילה" {
+  material "6061-T6"
+  color "#c6cdd0"
+  made by saw then turn
+  or made by saw then weld
+  param tube_d = 140 mm in 90..200 mm "קוטר הצינור"
+  param length = 3700 mm in 3000..4600 mm "אורך הצינור"
+  sketch ring on xz(-length / 2) { outline = circle(d: tube_d) - circle(d: tube_d - 10 mm) }
+  tube_body = extrude(ring, length)
+  sketch cap_plan on xz(-length / 2) { outline = circle(d: tube_d - 9 mm) }
+  cap = extrude(cap_plan, 15 mm)
+  sketch cap2_plan on xz(length / 2 - 15 mm) { outline = circle(d: tube_d - 9 mm) }
+  cap_2 = extrude(cap2_plan, 15 mm)
+  // Shaft ends into the two bearings
+  sketch shaft_plan on xz(-length / 2 - 45 mm) { outline = circle(d: 35 mm) }
+  shaft_north = extrude(shaft_plan, 50 mm)
+  sketch shaft2_plan on xz(length / 2 - 5 mm) { outline = circle(d: 35 mm) }
+  shaft_south = extrude(shaft2_plan, 100 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

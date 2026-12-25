@@ -1,0 +1,27 @@
+partdown 3
+part "שולחן כתיבה 140" {
+  material "Oak" (density: 700 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#c89f6c"
+
+  sketch top_plan on xy(710 mm) { o = rect(1400 mm, 600 mm, center: [0 mm, 0 mm], corner: 20 mm) }
+  top = extrude(top_plan, 30 mm)
+  top_soft = fillet(edges(top.top, top.sides), 5 mm)
+  sketch dr_plan on xy(610 mm) { o = rect(460 mm, 565 mm, center: [-460 mm, -2.5 mm]) }
+  dr = extrude(dr_plan, 102 mm)
+  sketch drf_plan on xy(612 mm) { o = rect(468 mm, 19 mm, center: [-460 mm, -292.5 mm], corner: 3 mm) }
+  drf = extrude(drf_plan, 94 mm)
+  sketch leg0_plan on xy(0 mm) { o = rect(44 mm, 44 mm, center: [-660 mm, -250 mm], corner: 6 mm) }
+  leg0 = extrude(leg0_plan, 712 mm)
+  sketch leg1_plan on xy(0 mm) { o = rect(44 mm, 44 mm, center: [660 mm, -250 mm], corner: 6 mm) }
+  leg1 = extrude(leg1_plan, 712 mm)
+  sketch leg2_plan on xy(0 mm) { o = rect(44 mm, 44 mm, center: [-660 mm, 250 mm], corner: 6 mm) }
+  leg2 = extrude(leg2_plan, 712 mm)
+  sketch leg3_plan on xy(0 mm) { o = rect(44 mm, 44 mm, center: [660 mm, 250 mm], corner: 6 mm) }
+  leg3 = extrude(leg3_plan, 712 mm)
+  sketch back_plan on xy(400 mm) { o = rect(1300 mm, 18 mm, center: [0 mm, 271 mm]) }
+  back = extrude(back_plan, 312 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "מתג מפתח קפיצי, לחיצה רצופה, קו ראייה" {
+  material "304 stainless"
+  color "#8d979b"
+  bought
+  designation "Spring-return key switch post 12 V, hold to run, line of sight"
+  // rough: the place is a guess. The operator stands behind the key and looks over it at the whole pool. Letting go stops the drive
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  sketch foot_plan on xy { foot = rect(160 mm, 160 mm, corner: 8 mm) }
+  foot = extrude(foot_plan, 8 mm)
+  sketch post_plan on foot.top { post = rect(90 mm, 90 mm, corner: 12 mm) }
+  post = extrude(post_plan, 1050 mm)
+  post_rim = fillet(edges(post.top, post.sides), 6 mm)
+  frame face = place(origin: [0, 45 mm, 960 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch plate_plan on face { plate = rect(66 mm, 110 mm, corner: 5 mm) }
+  plate = extrude(plate_plan, 3 mm)
+  frame key_seat = place(origin: [0, 48 mm, 960 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch key_plan on key_seat { key = circle(d: 26 mm) }
+  key = extrude(key_plan, 8 mm)
+  color plate "#20262a"
+  color key "#e0b23c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "טלוויזיה 65 אינץ'" {
+  material "ABS"
+  bought
+  color "#33383b"
+
+  sketch body_plan on xy(0 mm) { o = rect(1448 mm, 25 mm, center: [0 mm, -32.5 mm], corner: 6 mm) }
+  body = extrude(body_plan, 830 mm)
+  sketch glass_plan on xy(8 mm) { o = rect(1436 mm, 3 mm, center: [0 mm, -45.5 mm]) }
+  glass = extrude(glass_plan, 816 mm)
+  color glass "#1b2228"
+  // rough: מתקן תלייה קנוי, מדורג ל-65 אינץ׳. הקיר כאן בלוק איטונג, ומתחת ל-7.06 מ׳ בטון. העוגנים לא מצוירים
+  sketch mount_plan on xy(250 mm) { o = rect(500 mm, 42 mm, center: [0 mm, -1 mm]) }
+  mount = extrude(mount_plan, 350 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

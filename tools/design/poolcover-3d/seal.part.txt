@@ -1,0 +1,11 @@
+partdown 3
+part "אטם לשרוול" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#23282b"
+  bought
+  designation "Split sleeve seal for d69, two hoses and one cable"
+  // One at each end of the sleeve. It is meant to keep water and pit air out of the machine room
+  sketch plan on yz { outline = circle(d: 69 mm) - circle(d: 17 mm, center: [-15 mm, 0]) - circle(d: 17 mm, center: [15 mm, 0]) - circle(d: 8 mm, center: [0, 22 mm]) }
+  seal = extrude(plan, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

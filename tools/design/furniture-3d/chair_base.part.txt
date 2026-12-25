@@ -1,0 +1,19 @@
+partdown 3
+part "בסיס כיסא מסתובב" {
+  material "6061-T6"
+  bought
+  color "#c6c9ca"
+
+  sketch hub_plan on xy(60 mm) { o = circle(d: 80 mm, center: [0 mm, 0 mm]) }
+  hub = extrude(hub_plan, 60 mm)
+  sketch gas_plan on xy(100 mm) { o = circle(d: 50 mm, center: [0 mm, 0 mm]) }
+  gas = extrude(gas_plan, 320 mm)
+  // כוכב של 5 רגליים, רחב נגד התהפכות
+  sketch leg_plan on xy(54 mm) { o = spin(slot(from: [0, 0], to: [310 mm, 0], width: 48 mm, end_width: 34 mm), count: 5) }
+  legs = extrude(leg_plan, 38 mm)
+  sketch wheel_plan on xz { w = circle(d: 62 mm, center: [312 mm, 31 mm]) }
+  wheel = extrude(wheel_plan, 50 mm, both: true)
+  wheels = spin(wheel, count: 5, about: z)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

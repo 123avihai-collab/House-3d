@@ -1,0 +1,17 @@
+partdown 3
+part "זווית פלדה לעיגון הארון" {
+  material "1018 steel"
+  made by laser then bend
+  or bought
+  color "#8f959a"
+
+  // why: רגל אחת על הארון ורגל אחת שטוחה על הקיר, נגד התהפכות
+  sketch top_leg_plan on xy(0 mm) { o = rect(60 mm, 60 mm, center: [0 mm, -30 mm]) }
+  top_leg = extrude(top_leg_plan, 4 mm)
+  sketch wall_leg_plan on xy(0 mm) { o = rect(60 mm, 4 mm, center: [0 mm, -2 mm]) }
+  wall_leg = extrude(wall_leg_plan, 75 mm)
+  top_holes = hole(top_leg.top.near([0, -35 mm, 4 mm]), at: [[-15 mm, -35 mm], [15 mm, -35 mm]], d: 5 mm)
+  wall_holes = hole(wall_leg.front.near([0, -4 mm, 50 mm]), at: [[-15 mm, 50 mm], [15 mm, 50 mm]], d: 8.4 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

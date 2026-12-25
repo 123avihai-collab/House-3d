@@ -1,0 +1,15 @@
+partdown 3
+part "צינור הכוונה בחריץ" {
+  material "304 stainless"
+  color "#d3d8da"
+  made by laser then bend then weld
+  or made by saw then weld
+  // Bonding: join this part to the equipotential bonding of the pool. A pool electrician decides how
+  // Rounds the edge of the pit, so the sheet does not rub on concrete
+  sketch ring on xz(-1826 mm) { outline = circle(d: 30 mm, center: [4669 mm, -16 mm]) - circle(d: 25 mm, center: [4669 mm, -16 mm]) }
+  pipe = extrude(ring, 3652 mm)
+  sketch tab_plan on xz(-1804 mm) { outline = polygon([[4650 mm, -240 mm], [4655 mm, -240 mm], [4655 mm, -24 mm], [4660 mm, -21 mm], [4657 mm, -14 mm], [4650 mm, -20 mm]]) }
+  tab = extrude(tab_plan, 50 mm)
+  tabs = repeat(tab, count: 7, by: [0, -593 mm, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

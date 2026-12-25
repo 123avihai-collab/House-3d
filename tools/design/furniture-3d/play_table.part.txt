@@ -1,0 +1,16 @@
+partdown 3
+part "שולחן ילדים עגול" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#efe0c4"
+
+  sketch top_plan on xy(440 mm) { o = circle(d: 620 mm, center: [0 mm, 0 mm]) }
+  top = extrude(top_plan, 25 mm)
+  top_soft = fillet(edges(top.top, top.sides), 8 mm)
+  // why: ארבע רגליים ליד השפה, נגד התהפכות כשנשענים
+  sketch legs_plan on xy { o = spin(circle(d: 50 mm, center: [201.5 mm, 201.5 mm]), count: 4) }
+  legs = extrude(legs_plan, 442 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

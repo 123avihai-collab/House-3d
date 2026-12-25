@@ -1,0 +1,29 @@
+partdown 3
+part "מיטת ילד נמוכה עם מעקה" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by cnc_router then grind then coat
+  or made by saw then drill then glue
+  color "#e2c79c"
+
+  param rail_side: count = -1 in -1..1 "צד המעקה"
+
+  // מיטה נמוכה: נפילה קצרה, פינות עגולות
+  sketch frame_plan on xy { o = rect(970 mm, 2050 mm, center: [0, -1025 mm], corner: 40 mm) }
+  frame_box = extrude(frame_plan, 180 mm)
+  sketch well_plan on frame_box.top { o = rect(904 mm, 2004 mm, center: [0, -1025 mm], corner: 20 mm) }
+  well = cut(well_plan, depth: 60 mm)
+  // ראש מיטה בצורת ענן
+  sketch cloud_view on xz {
+    low = rect(970 mm, 420 mm, center: [0, 210 mm])
+    a = circle(r: 235 mm, center: [-250 mm, 460 mm])
+    b = circle(r: 290 mm, center: [60 mm, 520 mm])
+    c = circle(r: 180 mm, center: [305 mm, 440 mm])
+    all = low + a + b + c
+  }
+  cloud = extrude(cloud_view, 24 mm)
+  // מעקה מלא בלי רווחים בצד הפתוח, מחצית האורך ליד הראש
+  sketch rail_view on yz(rail_side * 473 mm) { o = rect(1050 mm, 430 mm, center: [-525 mm, 225 mm], corner: 60 mm) }
+  rail = extrude(rail_view, 24 mm, both: true)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

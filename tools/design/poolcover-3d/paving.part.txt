@@ -1,0 +1,26 @@
+partdown 3
+part "ריצוף חוץ" {
+  material "Porcelain" (density: 2350 kg/m3)
+  color "#cdc4b3"
+  bought
+  designation "Porcelain paver 600 x 600 x 20"
+  // rough: tile and grid are placeholders. The edge of the paving is not the real one
+  sketch plan on xy(-20 mm) {
+    all = rect(10350 mm, 7850 mm, center: [125 mm, -1225 mm])
+    pool = rect(8900 mm, 4190 mm)
+    pit = rect(448 mm, 4863 mm, center: [4874 mm, -337.5 mm])
+    hatch_1 = rect(1011 mm, 1079 mm, center: [2073.5 mm, -2827.5 mm])
+    hatch_2 = rect(1011 mm, 1079 mm, center: [3284.5 mm, -2827.5 mm])
+    rails = rect(400 mm, 3692 mm, center: [4500 mm, 0]) - rect(500 mm, 3572 mm, center: [4500 mm, 0])
+    outline = all - pool - pit - hatch_1 - hatch_2 - rails
+  }
+  tiles = extrude(plan, 20 mm)
+  sketch joint_plan on tiles.top {
+    a = repeat(rect(4 mm, 9000 mm, center: [0, -1225 mm]), at: row(from: [-4650 mm, 0], to: [4950 mm, 0], count: 17))
+    b2 = repeat(rect(11000 mm, 4 mm, center: [125 mm, 0]), at: row(from: [0, -4577 mm], to: [0, -3977 mm], count: 2))
+    b = repeat(rect(11000 mm, 4 mm, center: [125 mm, 0]), at: row(from: [0, -3377 mm], to: [0, 2623 mm], count: 11))
+    outline = a + b + b2
+  }
+  joints = cut(joint_plan, depth: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "בוכנת גז, מוט" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ced1"
+  bought
+  designation ""
+  param closed = 682 mm in 200..900 mm "אורך סגור"
+  param stroke = 307 mm in 50..400 mm "מהלך"
+  // Z = 0 is the eye on the hatch.
+  sketch rod_plan on xy { outline = circle(d: 10 mm) }
+  rod = extrude(rod_plan, stroke + 80 mm, down: true)
+  sketch eye_plan on yz { outline = circle(d: 24 mm) }
+  eye = extrude(eye_plan, 8 mm, both: true)
+  frame top_eye = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame way = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

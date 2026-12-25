@@ -1,0 +1,37 @@
+partdown 3
+part "זרוע למסך" {
+  material "6061-T6"
+  bought
+  color "#c9cccd"
+
+  param reach = 305 mm in 200..520 mm "מרחק מהקיר"
+  param rise = 420 mm in 250..550 mm "גובה מעל השולחן"
+  param turn = 0 deg in -40..40 deg "סיבוב המסך"
+  param side = 120 mm in -200..200 mm "כיוון המרפק"
+
+  let bx = -sin(turn)
+  let by = cos(turn)
+  // תפס לשפת השולחן
+  sketch foot_plan on xy(0 mm) { o = circle(d: 95 mm, center: [0 mm, 0 mm]) }
+  foot = extrude(foot_plan, 14 mm)
+  foot_soft = fillet(edges(foot.top, foot.sides), 3 mm)
+  sketch clamp_t_plan on xy(0 mm) { o = rect(70 mm, 76 mm, center: [0 mm, 38 mm]) }
+  clamp_t = extrude(clamp_t_plan, 12 mm)
+  sketch clamp_plan on xy(-62 mm) { o = rect(70 mm, 14 mm, center: [0 mm, 69 mm]) }
+  clamp = extrude(clamp_plan, 74 mm)
+  sketch clamp_b_plan on xy(-62 mm) { o = rect(70 mm, 66 mm, center: [0 mm, 43 mm]) }
+  clamp_b = extrude(clamp_b_plan, 12 mm)
+  sketch post_plan on xy(10 mm) { o = circle(d: 34 mm, center: [0 mm, 0 mm]) }
+  post = extrude(post_plan, 180 mm)
+  // שני פרקים: המסך נע לצדדים, קדימה ולגובה
+  sketch lower_plan on xy(130 mm) { o = slot(from: [0, 0], to: [side, -reach * 0.45], width: 46 mm) }
+  lower = extrude(lower_plan, 30 mm)
+  sketch elbow_plan on xy(125 mm) { o = circle(d: 48 mm, center: [side, -reach * 0.45]) }
+  elbow = extrude(elbow_plan, 90 mm)
+  upper = tube(along: [[side, -reach * 0.45, 195 mm], [bx * 30 mm, -reach + by * 30 mm, rise]], d: 34 mm)
+  sketch vesa_plan on xy(rise - 50 mm) { o = rect(100 mm, 34 mm, center: [bx * 18 mm, -reach + by * 18 mm], turn: turn) }
+  vesa = extrude(vesa_plan, 100 mm)
+  frame head = place(origin: [0, -reach, rise], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

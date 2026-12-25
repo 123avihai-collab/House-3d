@@ -1,0 +1,13 @@
+partdown 3
+part "לוח גב למראה, מודבק לכל השטח" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#d8c19a"
+
+  sketch view on xz(12 mm) { o = circle(d: 690 mm) }
+  back = extrude(view, 10 mm)
+  pilots = hole(back.start, at: [[-195 mm, 185 mm], [-165 mm, 185 mm], [165 mm, 185 mm], [195 mm, 185 mm]], d: 3.4 mm, depth: 9 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

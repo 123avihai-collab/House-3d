@@ -1,0 +1,10 @@
+partdown 3
+part "מגנט מתג הנעילה" {
+  material "NdFeB" (density: 7500 kg/m3)
+  color "#c8372d"
+  bought
+  designation "Coded magnet of the interlock switch"
+  sketch plan on xy { disc = circle(d: 14 mm) }
+  disc = extrude(plan, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

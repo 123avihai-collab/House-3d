@@ -1,0 +1,16 @@
+partdown 3
+part "תעלת אלומיניום ללד 24V" {
+  material "6061-T6"
+  bought
+  color "#c9cccd"
+
+  // why: הלד יושב בתעלת אלומיניום ולא על העץ, כדי לפזר חום
+  sketch prof on yz { o = rect(18 mm, 15 mm, center: [-9 mm, 7.5 mm]) - rect(15 mm, 12 mm, center: [-10.5 mm, 7.5 mm]) }
+  channel = extrude(prof, 2490 mm, both: true)
+  screw_holes = hole(channel.back, at: row(from: [-1100 mm, 7.5 mm], to: [1100 mm, 7.5 mm], count: 5), d: 5.2 mm, depth: 3 mm)
+  sketch lens_prof on yz { o = rect(2 mm, 12.4 mm, center: [-17 mm, 7.5 mm]) }
+  lens = extrude(lens_prof, 2490 mm, both: true)
+  color lens "#ffe3b0"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

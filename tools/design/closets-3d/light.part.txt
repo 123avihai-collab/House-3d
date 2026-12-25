@@ -1,0 +1,11 @@
+partdown 3
+part "פס לד עם מפזר" {
+  material "Opal polycarbonate" (density: 1200 kg/m3)
+  color "#ffe7ba"
+  bought
+  designation "LED strip 24 V, 3000 K, 4.8 W/m, CRI 90, under an opal diffuser"
+  param h = 2100 mm in 100..2700 mm "אורך"
+  sketch plan on xy { tri = polygon([[1.7 mm, 1.7 mm], [14 mm, 1.7 mm], [1.7 mm, 14 mm]]) }
+  strip = extrude(plan, h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

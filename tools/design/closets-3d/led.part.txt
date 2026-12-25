@@ -1,0 +1,12 @@
+partdown 3
+part "תעלת לד" {
+  material "6061-T6"
+  color "#d9d6d0"
+  bought
+  designation "Aluminium corner LED channel 16 mm"
+  param h = 2100 mm in 100..2700 mm "אורך"
+  // Aluminium corner channel that carries the heat away
+  sketch plan on xy { tri = polygon([[0, 0], [16 mm, 0], [14.5 mm, 1.5 mm], [1.5 mm, 1.5 mm], [1.5 mm, 14.5 mm], [0, 16 mm]]) }
+  channel = extrude(plan, h)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

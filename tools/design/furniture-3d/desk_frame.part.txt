@@ -1,0 +1,43 @@
+partdown 3
+part "מסגרת פלדה לשולחן" {
+  material "1018 steel"
+  mass 46 kg
+  made by saw then weld then coat
+  or made by laser then weld
+  color "#3c4043"
+
+  // רגל מסגרת, ברוחב כל השולחן
+  sketch foot_l_plan on xy(0 mm) { o = rect(80 mm, 840 mm, center: [-1060 mm, 0 mm], corner: 12 mm) }
+  foot_l = extrude(foot_l_plan, 30 mm)
+  sketch leg_fl_plan on xy(20 mm) { o = rect(60 mm, 60 mm, center: [-1060 mm, -300 mm]) }
+  leg_fl = extrude(leg_fl_plan, 660 mm)
+  sketch leg_bl_plan on xy(20 mm) { o = rect(60 mm, 60 mm, center: [-1060 mm, 300 mm]) }
+  leg_bl = extrude(leg_bl_plan, 660 mm)
+  sketch head_l_plan on xy(660 mm) { o = rect(60 mm, 840 mm, center: [-1060 mm, 0 mm]) }
+  head_l = extrude(head_l_plan, 40 mm)
+  // רגל מסגרת, ברוחב כל השולחן
+  sketch foot_r_plan on xy(0 mm) { o = rect(80 mm, 840 mm, center: [1060 mm, 0 mm], corner: 12 mm) }
+  foot_r = extrude(foot_r_plan, 30 mm)
+  sketch leg_fr_plan on xy(20 mm) { o = rect(60 mm, 60 mm, center: [1060 mm, -300 mm]) }
+  leg_fr = extrude(leg_fr_plan, 660 mm)
+  sketch leg_br_plan on xy(20 mm) { o = rect(60 mm, 60 mm, center: [1060 mm, 300 mm]) }
+  leg_br = extrude(leg_br_plan, 660 mm)
+  sketch head_r_plan on xy(660 mm) { o = rect(60 mm, 840 mm, center: [1060 mm, 0 mm]) }
+  head_r = extrude(head_r_plan, 40 mm)
+  // שתי קורות לאורך: מונעות שקיעה באמצע 2.5 מטר
+  sketch beam_f_plan on xy(655 mm) { o = rect(2120 mm, 60 mm, center: [0 mm, -270 mm]) }
+  beam_f = extrude(beam_f_plan, 44 mm)
+  sketch beam_b_plan on xy(655 mm) { o = rect(2120 mm, 60 mm, center: [0 mm, 270 mm]) }
+  beam_b = extrude(beam_b_plan, 44 mm)
+  // מגש כבלים מתחת ללוח
+  sketch tray_plan on xy(560 mm) { o = rect(1600 mm, 110 mm, center: [0 mm, 365 mm]) }
+  tray = extrude(tray_plan, 10 mm)
+  sketch tray_w_plan on xy(560 mm) { o = rect(1600 mm, 10 mm, center: [0 mm, 415 mm]) }
+  tray_w = extrude(tray_w_plan, 80 mm)
+  sketch tray_h1_plan on xy(560 mm) { o = rect(20 mm, 130 mm, center: [-790 mm, 355 mm]) }
+  tray_h1 = extrude(tray_h1_plan, 139 mm)
+  sketch tray_h2_plan on xy(560 mm) { o = rect(20 mm, 130 mm, center: [790 mm, 355 mm]) }
+  tray_h2 = extrude(tray_h2_plan, 139 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "מחשב" {
+  material "6061-T6"
+  mass 12 kg
+  bought
+  color "#d8d9d6"
+
+  sketch case_plan on xy(30 mm) { o = rect(230 mm, 460 mm, center: [0 mm, 0 mm], corner: 14 mm) }
+  case = extrude(case_plan, 450 mm)
+  sketch ft1_plan on xy(0 mm) { o = rect(30 mm, 400 mm, center: [-85 mm, 0 mm]) }
+  ft1 = extrude(ft1_plan, 32 mm)
+  sketch ft2_plan on xy(0 mm) { o = rect(30 mm, 400 mm, center: [85 mm, 0 mm]) }
+  ft2 = extrude(ft2_plan, 32 mm)
+  sketch light_plan on xy(60 mm) { o = rect(6 mm, 4 mm, center: [-57 mm, -231 mm]) }
+  light = extrude(light_plan, 390 mm)
+  color light "#e7b25f"
+  sketch glass_plan on xy(60 mm) { o = rect(42 mm, 2 mm, center: [-87 mm, -230 mm]) }
+  glass = extrude(glass_plan, 390 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

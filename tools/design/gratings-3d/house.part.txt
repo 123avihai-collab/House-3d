@@ -1,0 +1,11 @@
+partdown 3
+part "קירות הבית" {
+  // why: only the foot of the walls beside the yards, cut low so the gratings stay in view.
+  material "Plaster" (density: 1600 kg/m3)
+  bought
+  designation ""
+  color "#f1eee6"
+  sketch plan on xy { outline = polygon([[1499 mm, -200 mm], [1700 mm, -200 mm], [1700 mm, 3469 mm], [900 mm, 3469 mm], [900 mm, 6315 mm], [632 mm, 6315 mm], [632 mm, 3579 mm], [600 mm, 3579 mm], [600 mm, 3359 mm], [1499 mm, 3359 mm]]) }
+  body = extrude(plan, 420 mm)
+  frame origin_mark = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

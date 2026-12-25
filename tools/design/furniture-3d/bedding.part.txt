@@ -1,0 +1,25 @@
+partdown 3
+part "מזרן ושמיכה" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  bought
+  color "#b9c3b4"
+
+  param w = 1800 mm in 800..2000 mm "רוחב המזרן"
+  param l = 2000 mm in 1900..2100 mm "אורך המזרן"
+  param thick = 240 mm in 100..300 mm "עובי המזרן"
+  param over = 50 mm in 0..100 mm "גלישת השמיכה"
+
+  sketch mat_plan on xy { o = rect(w, l, center: [0, -l / 2], corner: 60 mm) }
+  mattress = extrude(mat_plan, thick)
+  mattress_soft = fillet(edges(mattress.top, mattress.sides), 35 mm)
+  color mattress "#f7f4ee"
+  // שמיכה מקופלת לאחור, משאירה מקום לכריות
+  sketch duvet_plan on xy(thick * 0.55) { o = rect(w + over, l * 0.68, center: [0, -l * 0.67], corner: 70 mm) }
+  duvet = extrude(duvet_plan, thick * 0.45 + 50 mm)
+  duvet_soft = fillet(edges(duvet.top, duvet.sides), 40 mm)
+  sketch fold_plan on xy(thick + 30 mm) { o = rect(w + over * 0.8, l * 0.13, center: [0, -l * 0.395], corner: 30 mm) }
+  fold = extrude(fold_plan, 45 mm)
+  color fold "#faf7f1"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

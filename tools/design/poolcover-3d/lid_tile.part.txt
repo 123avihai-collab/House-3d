@@ -1,0 +1,15 @@
+partdown 3
+part "אריח על המכסה" {
+  material "Porcelain" (density: 2350 kg/m3)
+  color "#cdc4b3"
+  bought
+  designation "Porcelain paver 20 mm, cut to size"
+  param length = 604 mm in 400..800 mm "אורך מגש"
+  param width = 386 mm in 300..600 mm "רוחב מגש"
+  sketch plan on xy(-22 mm) { outline = rect(width - 14 mm, length - 14 mm) }
+  tile = extrude(plan, 22 mm)
+  // why: no lifting holes in the tile. It is glued into the tray, and only the tray is lifted, by its own two threaded bosses
+  boss_holes = hole(tile.top, at: [[0, 250 mm], [0, -250 mm]], d: 29 mm)
+  lock_holes = hole(tile.top, at: [[-110 mm, 245 mm], [-110 mm, -245 mm]], d: 32 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

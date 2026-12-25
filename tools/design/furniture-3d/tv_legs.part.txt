@@ -1,0 +1,27 @@
+partdown 3
+part "רגליים שקועות למזנון" {
+  material "1018 steel"
+  made by saw then weld then coat
+  or made by laser then weld
+  color "#2f3335"
+
+  // why: רגליים שקועות 7 ס״מ מהחזית, המזנון נראה מרחף אבל עומד על הרצפה
+  sketch foot_l_plan on xy(0 mm) { o = rect(50 mm, 215 mm, center: [-650 mm, 32.5 mm]) }
+  foot_l = extrude(foot_l_plan, 12 mm)
+  sketch pf_l_plan on xy(10 mm) { o = rect(40 mm, 40 mm, center: [-650 mm, -50 mm]) }
+  pf_l = extrude(pf_l_plan, 232 mm)
+  sketch pb_l_plan on xy(10 mm) { o = rect(40 mm, 40 mm, center: [-650 mm, 115 mm]) }
+  pb_l = extrude(pb_l_plan, 232 mm)
+  sketch head_l_plan on xy(240 mm) { o = rect(50 mm, 215 mm, center: [-650 mm, 32.5 mm]) }
+  head_l = extrude(head_l_plan, 10 mm)
+  sketch foot_r_plan on xy(0 mm) { o = rect(50 mm, 215 mm, center: [650 mm, 32.5 mm]) }
+  foot_r = extrude(foot_r_plan, 12 mm)
+  sketch pf_r_plan on xy(10 mm) { o = rect(40 mm, 40 mm, center: [650 mm, -50 mm]) }
+  pf_r = extrude(pf_r_plan, 232 mm)
+  sketch pb_r_plan on xy(10 mm) { o = rect(40 mm, 40 mm, center: [650 mm, 115 mm]) }
+  pb_r = extrude(pb_r_plan, 232 mm)
+  sketch head_r_plan on xy(240 mm) { o = rect(50 mm, 215 mm, center: [650 mm, 32.5 mm]) }
+  head_r = extrude(head_r_plan, 10 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

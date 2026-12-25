@@ -1,0 +1,17 @@
+partdown 3
+part "דלת המקרר" {
+  material "ABS"
+  bought
+  color "#5a5f62"
+
+  sketch door_plan on xy(0 mm) { o = rect(420 mm, 36 mm, center: [-208 mm, 20 mm], corner: 6 mm) }
+  door = extrude(door_plan, 560 mm)
+  sketch pane_plan on xy(18 mm) { o = rect(382 mm, 3 mm, center: [-209 mm, 1.5 mm]) }
+  pane = extrude(pane_plan, 524 mm)
+  color pane "#8fb0ba"
+  sketch grip_plan on xy(200 mm) { o = rect(12 mm, 16 mm, center: [-408 mm, -4 mm], corner: 3 mm) }
+  grip = extrude(grip_plan, 180 mm)
+  color grip "#c9ccce"
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

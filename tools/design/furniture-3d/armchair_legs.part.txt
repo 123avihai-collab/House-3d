@@ -1,0 +1,18 @@
+partdown 3
+part "שלד עץ ורגליים לכורסה" {
+  material "Birch plywood" (density: 680 kg/m3)
+  made by saw then drill then glue
+  or made by cnc_router
+  color "#7b5338"
+
+  // why: שלד עץ שנושא את היושב, הריפוד רק עוטף אותו
+  sketch ring_plan on xy(126 mm) { o = rect(780 mm, 760 mm, corner: 250 mm) - rect(270 mm, 540 mm, center: [-155 mm, 0], corner: 60 mm) - rect(270 mm, 540 mm, center: [155 mm, 0], corner: 60 mm) }
+  ring_base = extrude(ring_plan, 24 mm)
+  sketch post_plan on xy(140 mm) { o = repeat(rect(26 mm, 40 mm), at: [[-332 mm, -120 mm], [332 mm, -120 mm], [-332 mm, 120 mm], [332 mm, 120 mm]]) + repeat(rect(40 mm, 26 mm), at: [[-150 mm, 312 mm], [150 mm, 312 mm]]) }
+  posts = extrude(post_plan, 430 mm)
+  // why: רגליים קרוב לפינות, נגד התהפכות כשיושבים על הידית
+  sketch leg_plan on xy { o = repeat(circle(d: 38 mm), at: grid(center: [0, 0], count: [2, 2], step: [590 mm, 580 mm])) }
+  legs = extrude(leg_plan, 127 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

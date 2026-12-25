@@ -1,0 +1,20 @@
+partdown 3
+part "הדום" {
+  material "Upholstery foam" (density: 60 kg/m3)
+  // rough: בסיס דיקט, הליבה ספוג
+  mass 7 kg
+  bought
+  color "#c77f5e"
+
+  // בסיס רחב מהמושב, נגד התהפכות כשיושבים על השפה
+  sketch base_plan on xy(0 mm) { o = circle(d: 420 mm, center: [0 mm, 0 mm]) }
+  base = extrude(base_plan, 30 mm)
+  base_soft = fillet(edges(base.top, base.sides), 4 mm)
+  sketch leg_plan on xy(20 mm) { o = circle(d: 350 mm, center: [0 mm, 0 mm]) }
+  leg = extrude(leg_plan, 310 mm)
+  sketch seat_plan on xy(320 mm) { o = circle(d: 400 mm, center: [0 mm, 0 mm]) }
+  seat = extrude(seat_plan, 130 mm)
+  seat_soft = fillet(edges(seat.top, seat.sides), 40 mm)
+
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

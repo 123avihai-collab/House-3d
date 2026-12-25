@@ -1,0 +1,20 @@
+partdown 3
+part "משאבה אוטומטית למי גשם" {
+  material "ABS" (density: 900 kg/m3)
+  color "#e6872e"
+  bought
+  designation "Automatic cover pump 12 V, starts by itself in shallow water"
+  // Stands at the low middle of the closed sheet. Take it off before opening. Its hose goes to the overflow gutter and is not drawn
+  // rough: size and flow wait for the supplier
+  sketch plan on xy { foot = rect(240 mm, 200 mm, corner: 40 mm) }
+  foot = extrude(plan, 28 mm)
+  sketch body_plan on foot.top { body = circle(d: 150 mm) }
+  body = extrude(body_plan, 95 mm)
+  rim = fillet(edges(body.end), 14 mm)
+  // Strainer slots round the foot
+  sketch slots_plan on foot.bottom { slots = repeat(rect(6 mm, 220 mm), at: row(from: [-80 mm, 0], to: [80 mm, 0], count: 9)) }
+  slots = cut(slots_plan, depth: 8 mm)
+  sketch spout_plan on yz(60 mm) { spout = circle(d: 26 mm, center: [0, 70 mm]) }
+  spout = extrude(spout_plan, 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

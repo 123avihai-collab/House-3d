@@ -1067,6 +1067,12 @@ TRIM_RES = TRIM.trim(globals(), SKIN.model_prisms(globals()) + SKIN.hidden_prism
 TRIM_AFTER = TRIM_AREA()
 _K = {c['key'].split('/')[0] for c in CEILS}
 SEALED = [dict(key=c['key'], floor=c['floor'], z=c['z'], ringITM=c['ringITM']) for c in CEIL_ALL if c['key'] not in _K]   # over a closed void: no plaster, but the slab is there (the electrical lines read it)
+# no plaster on the concrete over a gypsum ceiling (25.12.2026, Avihai: "take it off the ceilings, leave it on the heads of the walls"): the areas are those of
+# data/finishes/dropped-ceiling.json; the record stays (type 'none'), the gypsum and the electrical lines read the slab from it
+for c in CEILS:
+    A_ = next((A for A in J('data/finishes/dropped-ceiling.json')['floors'].values() if not A.get('rect') and not A.get('only') and A['floor'] == c['floor'] and c['roomType'] not in A.get('excludeRoomTypes', [])
+               and A.get('aboveRel', -9) < c['z'] < A.get('belowRel', 99)), None)
+    if A_ and not c['overridden']: c['type'] = 'none'; c['typeReason'] = f"תקרת בטון מעל הנמכת הגבס ({A_['name']}): בלי טיח, החלטת אביחי 25.12.2026"
 # what the cuts left open (strips of a cm or two at their edges)
 CLOSE = SKIN.make_patches(*SKIN.analyse(globals(), patches=PATCHES, grid=CFG.get('skinGrid_m', 0.02)), globals())
 keyed(CLOSE, lambda p_: f"{p_['floor']}|close|{p_['owner'] or 'x'}|{p_['part']}"); PATCHES += CLOSE

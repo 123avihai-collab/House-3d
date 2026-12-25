@@ -49,10 +49,10 @@
       {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
       {"label": "כניסת החניה", "layers": ["gateApron"]},
       {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]},
-      {"label": "אדנית בנויה", "layers": ["planters"]},
       {"label": "חיפוי החומה: אבן לכל הגובה (חלופה)", "layers": ["claddingStoneFull"]},
       {"label": "חיפוי החומה: עוגנים", "layers": ["claddingAnchors"]},
-      {"label": "חיפוי החומה: פירוק שכבות", "layers": ["claddingDetail"]} ] },
+      {"label": "חיפוי החומה: פירוק שכבות", "layers": ["claddingDetail"]},
+      {"label": "אדנית בנויה", "layers": ["planters"]} ] },
     { "id": "pipes", "seeThrough": true, "label": "אינסטלציה וביוב", "rows": [
       {"label": "ביוב ושוחות", "layers": ["plSewage", "plPumped", "plChambers"]},
       {"label": "מים קרים", "layers": ["plCold"]},

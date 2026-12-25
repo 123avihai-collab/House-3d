@@ -30,7 +30,7 @@ SRC = 'sources/architecture/קומה קרקע- פיתוח היקפי - מבט ע
 out = {'_doc': 'אדניות בנויות. נוצר ע"י tools/extract_planter.py, לא לערוך ידנית.', 'planters': [{
   'id': 'PLT-E', 'name': 'אדנית בנויה ליד פרגולת החניה', 'status': 'provisional', 'kerbITM': ring(kerb), 'bedITM': ring(bed), 'topRel': top, 'bottomRel': bot, 'soilTopRel': round(top - SOIL_BELOW, 3),
   'kerbWidth_m': [round(xi - xo, 2), round(no - ni, 2)], 'length_m': round(no - so, 2), 'bedArea_m2': round(bed.area, 2), 'writtenArea_m2': 4, 'kerbMat': 'concreteWall', 'soilMat': 'soilFillLocal',
-  'open': 'חומר הדופן, גובה האדמה (הנחה: 5 ס"מ מתחת לראש), ניקוז ואיטום', 'whom': 'אדריכל', 'issue': '#372',
+  'open': 'חומר הדופן, גובה האדמה (הנחה: 5 ס"מ מתחת לראש), ניקוז ואיטום', 'whom': 'אדריכל', 'issue': '#376',
   'source': SRC + '; מתאר: קווי התוכנית (data/plumbing/plan-background.json) עד פני PW5; תחתית: פני הבטון של GS3 (sources/structure/k-21.dxf)'}]}
 p = os.path.join(R, 'data/site/planters.json'); txt = json.dumps(out, ensure_ascii=False, indent=1) + '\n'
 if '--check' in sys.argv:

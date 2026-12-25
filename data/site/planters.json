@@ -71,7 +71,7 @@
    "soilMat": "soilFillLocal",
    "open": "חומר הדופן, גובה האדמה (הנחה: 5 ס\"מ מתחת לראש), ניקוז ואיטום",
    "whom": "אדריכל",
-   "issue": "#372",
+   "issue": "#376",
    "source": "sources/architecture/קומה קרקע- פיתוח היקפי - מבט על קנמ 1-10.pdf: \"אדנית בנויה 280.38\"; חומה מזרחית + מערבית: \"אדנית בנויה 280.38\"; מתאר: קווי התוכנית (data/plumbing/plan-background.json) עד פני PW5; תחתית: פני הבטון של GS3 (sources/structure/k-21.dxf)"
   }
  ]

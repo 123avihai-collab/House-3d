@@ -20,7 +20,9 @@ export class HvacPlan extends ElectricPlan {
   // ---- small shapes: positions come from the data, only the look is here
   rect(s, a) { const [x, y] = this.loc(s.c), w = s.s[0], d = s.s[2]; return el('rect', { x: x - w / 2, y: y - d / 2, width: w, height: d, ...a }); }
   line(pts, a) { let p = null, d = ''; for (const q of pts) { const b = this.loc(q).map(v => v.toFixed(3)).join(' '); if (b !== p) d += (d ? 'L' : 'M') + b; p = b; } return d.includes('L') ? el('path', { d, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', ...a }) : null; }
-  chip(x, y, t, c, id, size = 1) { const f = this.D.chip_m * size, w = [...t].length * f * 0.56 + f * 0.9, g = el('g', { class: 'hp-chip', transform: `translate(${x} ${y})` }, el('rect', { x: -w / 2, y: -f * 0.8, width: w, height: f * 1.6, rx: f * 0.45, fill: '#fff', stroke: c, 'stroke-width': f * 0.13 }), el('text', { 'font-size': f, fill: '#1c2430' }, t)); if (id) this.tap(g, id); return g; }
+  chip(x, y, t, c, id, size = 1) { const z = this.zoomed(), f = this.D.chip_m * size * z, w = [...t].length * f * 0.56 + f * 0.9, g = el('g', { class: 'hp-chip', transform: `translate(${x} ${y})` }, el('rect', { x: -w / 2, y: -f * 0.8, width: w, height: f * 1.6, rx: f * 0.45, fill: '#fff', stroke: c, 'stroke-width': f * 0.13 }), el('text', { 'font-size': f, fill: '#1c2430' }, t)); if (id) this.tap(g, id); return g; }
+  // on a narrow screen the labels are larger, so that they can be read before zooming in
+  zoomed() { const w = this.box.querySelector('.ep-body').clientWidth; return w < 500 ? this.D.chipPhone : 1; }
   tap(g, id) { g.dataset.unit = id; g.classList.add('hp-hit'); g.addEventListener('click', (e) => { e.stopPropagation(); this.unit = this.unit === id ? null : id; this.draw(); }); return g; }
   put(to, unit, ...kids) { const g = el('g', { class: 'hp-g' + (this.unit && unit && unit !== this.unit ? ' dim' : '') }, kids); if (unit) this.tap(g, unit); to.append(g); return g; }
   arrow(x, y, dx, dy, n, c, w) { const k = Math.hypot(dx, dy) || 1, a = dx / k, b = dy / k, hx = x + a * n, hy = y + b * n, s = w * 2.6; return el('g', {}, el('path', { d: `M${x} ${y}L${hx - a * s} ${hy - b * s}`, stroke: c, 'stroke-width': w, fill: 'none' }), el('path', { d: `M${hx} ${hy}L${hx - a * s * 1.5 - b * s} ${hy - b * s * 1.5 + a * s}L${hx - a * s * 1.5 + b * s} ${hy - b * s * 1.5 - a * s}Z`, fill: c })); }
@@ -28,10 +30,17 @@ export class HvacPlan extends ElectricPlan {
   draw() {
     if (!this.box) return; const m = this.mode; this.box.dataset.mode = m; this.scene?.show(m === 'three'); this.box.querySelectorAll('[data-hm]').forEach(b => { b.classList.toggle('on', b.dataset.hm === m); b.setAttribute('aria-pressed', String(b.dataset.hm === m)); });
     if (m === 'three') { this.three(); this.marks(); return; }
-    this.on = null; super.draw(); const fl = this.floor, to = el('g', { class: 'hp' }), top = el('g', { class: 'hp hp-top' }); this.svg.append(to, top);
+    this.on = null; super.draw(); const fl = this.floor, V = this.view; if (this.zoomed() > 1 && !V.wide) { const m = this.D.phoneSide_m; Object.assign(V, { wide: true, x: V.x - m, w: V.w + 2 * m }); this.fit(); } const to = el('g', { class: 'hp' }), top = el('g', { class: 'hp hp-top' }); this.svg.append(to, top);
     if (m === 'calc') this.drawCalc(to, top, fl); else { this.drawPlan(to, top, fl); if (m === 'ideas') { to.classList.add('hp-old'); top.classList.add('hp-old'); this.drawIdea(this.svg, fl); } }
-    this.marks(); this.note.replaceChildren(...(m === 'calc' ? calcCard(this, this.h, el) : m === 'ideas' ? ideasCard(this, this.h) : this.card()));
+    this.clear(top); this.marks(); this.note.replaceChildren(...(m === 'calc' ? calcCard(this, this.h, el) : m === 'ideas' ? ideasCard(this, this.h) : this.card()));
   }
+  // a room's name moves aside from the labels and the units, and is left out where there is no room for it
+  clear(top) {
+    const box = (e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; }, B = [...this.svg.querySelectorAll('.hp-chip, .hp-g rect')].map(box), k = this.svg.getScreenCTM().a, names = [...this.svg.children].slice(0, -1).flatMap(g => g.classList.contains('hp') ? [] : [...g.querySelectorAll('text')]);
+    for (const t of names) { const b = box(t), hit = (dx, dy) => B.some(q => b[0] + dx * k < q[1] + 2 && b[1] + dx * k > q[0] - 2 && b[2] + dy * k < q[3] + 2 && b[3] + dy * k > q[2] - 2); const o = [[0, 0], ...[0.35, 0.7, 1].flatMap(d => [[0, d], [0, -d]]), [-0.8, 0.5], [0.8, 0.5]].find(q => !hit(...q)); if (!o) t.remove(); else if (o[0] || o[1]) { t.setAttribute('x', +t.getAttribute('x') + o[0]); t.setAttribute('y', +t.getAttribute('y') + o[1]); B.push(box(t)); } }
+  }
+  // is the chosen unit on this floor; if not, moving to the floor shows all of it
+  stands(id, f) { return (this.V.units.find(u => u.id === id)?.floor || 'unit') === f; }
   marks() { this.box.querySelectorAll('[data-fl]').forEach(b => b.classList.toggle('on', b.dataset.fl === this.floor)); this.box.querySelectorAll('[data-hl]').forEach(b => b.classList.toggle('on', !this.hide.has(b.dataset.hl))); }
 
   // ---- the plan
@@ -60,18 +69,20 @@ export class HvacPlan extends ElectricPlan {
   }
   // the electrical feed of every unit: its line from the board (the route of data/electrical), the breaker, the point
   feed(pt) { const E = this.app.data.electricalCircuits, l = E.lines.find(q => q.points.includes(pt)), d = l && E.boards.flatMap(b => (b.groups || []).flatMap(g => g.circuits.map(c => ({ ...c, board: b.name })))).find(c => c.id === l.id); return l ? { l, d, p: this.full.points.find(p => p.id === pt) } : { p: this.full.points.find(p => p.id === pt) }; }
+  // the pieces of a line on one floor joined, so that the dashes run on
+  runs(l, fl) { const R = []; for (const s of l.segs) if (s.floor === fl) { const r = R.at(-1), a = r?.at(-1), b = s.pts[0]; if (a && Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.01) r.push(...s.pts); else R.push([...s.pts]); } return R; }
   power(to, top, fl, C, K) {
-    const U = [...this.V.units.map(u => [u.id, u.point]), ...this.calc.spaces.filter(s => !s.unit).map(s => [s.id, s.point])];
-    for (const [id, pt] of U) { const { l, d, p } = this.feed(pt), g = this.put(to, id); if (l) { for (const s of l.segs) if (s.floor === fl) { const q = this.line(s.pts, { stroke: C.power, 'stroke-width': K.pipe_m * 0.8, 'stroke-dasharray': '.14 .08', 'stroke-linecap': 'butt' }); if (q) g.append(q); } const a = l.segs[0]; if (a.floor === fl) { const [x, y] = this.loc(a.pts[0]); top.append(this.chip(x, y, 'לוח', C.power)); } }
+    const U = [...this.V.units.map(u => [u.id, u.point]), ...this.calc.spaces.filter(s => !s.unit).map(s => [s.id, s.point])], B = [];
+    for (const [id, pt] of U) { const { l, d, p } = this.feed(pt), g = this.put(to, id); if (l) { for (const pts of this.runs(l, fl)) { const q = this.line(pts, { stroke: C.power, 'stroke-width': K.pipe_m * 0.8, 'stroke-dasharray': '.14 .08', 'stroke-linecap': 'butt' }); if (q) g.append(q); } const a = l.segs[0]; if (a.floor === fl) { const [x, y] = this.loc(a.pts[0]); if (!B.some(b => Math.hypot(b[0] - x, b[1] - y) < 1)) { B.push([x, y]); if (!this.hide.has('name')) top.append(this.chip(x, y, 'לוח החשמל', C.power)); } } }
       if (p && p.floor === fl) { const [x, y] = this.loc(p.ITM), r = 0.13; g.append(el('circle', { cx: x, cy: y, r, fill: C.power, stroke: '#fff', 'stroke-width': K.thin_m * 1.5 }), el('path', { d: `M${x + r * 0.15} ${y - r * 0.7}L${x - r * 0.4} ${y + r * 0.1}H${x}L${x - r * 0.15} ${y + r * 0.7}L${x + r * 0.4} ${y - r * 0.1}H${x}Z`, fill: '#fff' }));
         if (id.startsWith('U-')) { const n = p.normalLoc || [1, 0], nx = n[0], ny = -n[1], W = Math.abs(nx) > 0.5 ? [0.25, 0.85] : [0.85, 0.25], cx = x + nx * 0.14, cy = y + ny * 0.14; g.prepend(el('rect', { x: cx - W[0] / 2, y: cy - W[1] / 2, width: W[0], height: W[1], rx: 0.04, fill: C.unit, stroke: '#1c2430', 'stroke-width': K.thin_m * 1.6 }), this.arrow(cx, cy, nx, ny, 0.6, C.supplyEdge, K.thin_m * 2)); } } }
   }
   names(top, fl, C) {
-    const add = (x, y, t, c, id, z) => { const g = this.chip(x, y, t, c, id, z); if (this.unit && id && id !== this.unit) g.classList.add('dim'); top.append(g); }, S = this.calc.spaces;
-    for (const u of this.V.units) { const e = this.V.equipment[u.eq], hp = e.name.match(/([\d.]+) כ"ס/)[1]; if (u.floor === fl) { const [x, y] = this.loc(this.at(u.id).shapes[0].c); add(x, y + (this.D.nameUp?.[u.id] ?? 0.62), `${u.name.split(',')[0]} ${hp} כ"ס`, C.unitEdge, u.id); } if (fl === 'roof') { const [x, y] = this.loc(this.at('C-' + u.id).shapes[0].c), left = this.dir(this.at('C-' + u.id).shapes[1].dir)[0] < 0; add(x + (left ? -1.45 : 1.45), y, u.name.replace(", קומה א'", ''), C.gas, u.id); } }
+    const add = (x, y, t, c, id, z) => { const g = this.chip(x, y, t, c, id, z); if (this.unit && id && id !== this.unit) g.classList.add('dim'); top.append(g); }, S = this.calc.spaces, R = [];
+    for (const u of this.V.units) { const e = this.V.equipment[u.eq], hp = e.name.match(/([\d.]+) כ"ס/)[1]; if (u.floor === fl) { const [x, y] = this.loc(this.at(u.id).shapes[0].c); add(x, y + (this.D.nameUp?.[u.id] ?? 0.62), this.zoomed() > 1 ? u.name.split(',')[0].replace('החלל המרכזי', 'סלון') : `${u.name.split(',')[0]} ${hp} כ"ס`, C.unitEdge, u.id); } if (fl === 'roof') { const [x, y] = this.loc(this.at('C-' + u.id).shapes[0].c), left = this.dir(this.at('C-' + u.id).shapes[1].dir)[0] < 0; add(x + (left ? -1.45 : 1.45), y, u.name.replace(", קומה א'", ''), C.gas, u.id); } }
     if (fl === 'unit') for (const s of S) if (!s.unit) { const p = this.full.points.find(q => q.id === s.point), [x, y] = this.loc(p.ITM), n = p.normalLoc || [1, 0]; add(x + n[0] * 1.2, y - n[1] * 0.75, `עילי ${s.wall_W / 1000} קילוואט`, C.unitEdge, s.id); }
     if (!this.hide.has('gas') && (fl === 'first' || fl === 'ground')) { const q = this.at('SH-AC').shapes[0], [x, y] = this.loc(q.c); add(x - 0.75, y - 0.45, fl === 'first' ? 'פיר לגג' : 'עולה לפיר', C.gas); }
-    if (!this.hide.has('drain')) for (const i of this.V.items) if (i.layer === 'hvacDrains' && i.floor === fl) { const r = i.shapes.find(s => s.t === 'ring'), [x, y] = this.loc(r.c); if (!top.querySelector(`[data-ring="${x.toFixed(1)},${y.toFixed(1)}"]`)) { add(x - 0.1, y + 0.38, 'מחסום ברצפה', C.drain); top.lastChild.dataset.ring = `${x.toFixed(1)},${y.toFixed(1)}`; } }
+    if (!this.hide.has('drain')) for (const i of this.V.items) if (i.layer === 'hvacDrains' && i.floor === fl) { const r = i.shapes.find(s => s.t === 'ring'), [x, y] = this.loc(r.c); if (!R.some(q => Math.hypot(q[0] - x, q[1] - y) < 1)) { R.push([x, y]); add(x - 0.9, y, 'ניקוז', C.drain); } }
   }
   // where the air goes, to scale: the width of every jet is that of the throw calculation
   airOf(fl) {
@@ -88,7 +99,7 @@ export class HvacPlan extends ElectricPlan {
   // ---- an idea on the plan: where the units would go, over the present ones (faded)
   drawIdea(svg, fl) {
     const o = this.calc.ideas.options.find(q => q.id === this.idea), C = this.D.colors, g = el('g', { class: 'hp hp-new' }), ring = (r) => 'M' + r.map(q => this.loc(q).join(' ')).join('L') + 'Z', K = this.D; svg.append(g);
-    for (const b of o.boxes) { if (b.floor !== fl) continue; if (b.kind === 'duct') { g.append(this.line(b.pts, { stroke: C.supplyEdge, 'stroke-width': b.d }), this.line(b.pts, { stroke: C.supply, 'stroke-width': b.d - K.thin_m * 2 })); continue; }
+    for (const b of o.boxes) { if (b.floor !== fl) continue; if (b.kind === 'stay') { const s = this.at(b.unit).shapes[0], [x, y] = this.loc(s.c); g.append(this.rect(s, { fill: C.good, stroke: '#1c2430', 'stroke-width': K.thin_m * 1.6 }), this.chip(x, y + 0.62, b.label, C.good)); continue; } if (b.kind === 'duct') { g.append(this.line(b.pts, { stroke: C.supplyEdge, 'stroke-width': b.d }), this.line(b.pts, { stroke: C.supply, 'stroke-width': b.d - K.thin_m * 2 })); continue; }
       const q = b.ring.map(this.loc), cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2; g.append(el('path', { d: ring(b.ring), fill: b.kind === 'slot' ? C.supplyEdge : b.kind === 'center' ? C.gas : C.good, stroke: '#1c2430', 'stroke-width': K.thin_m * 1.6 }));
       if (b.kind === 'slot') { const d = { '-u': [0, 1], '+u': [0, -1], '+v': [1, 0], '-v': [-1, 0] }[b.dir]; g.append(this.arrow(cx, cy, ...d, K.jetArrow_m * 1.4, C.supplyEdge, K.thin_m * 2.6)); } else g.append(this.chip(cx, cy - 0.62, b.label, b.kind === 'center' ? C.gas : C.good)); }
   }
@@ -109,7 +120,7 @@ export class HvacPlan extends ElectricPlan {
   open(floor) {
     const h = this.h; if (floor) this.floor = floor; if (this.box) { this.draw(); return; } const draw = this.draw; this.draw = () => {}; super.open(); this.draw = draw;
     const B = this.box, head = B.querySelector('.ep-head'), foot = B.querySelector('.ep-foot'), off = this.close; B.classList.add('hv'); this.close = () => { this.scene?.stop(); this.scene = null; off(); }; B.setAttribute('role', 'dialog'); B.setAttribute('aria-label', 'תוכנית מיזוג');
-    head.replaceChildren(h('b', {}, 'תוכנית מיזוג'), h('span', { class: 'ep-mode' }, MODES.map(([m, t]) => h('button', { 'data-hm': m, onclick: () => { this.mode = m; if (m === 'calc') this.floor = this.calc.spaces.find(s => s.id === this.space).floor; this.draw(); } }, t))), h('span', { class: 'ep-tabs' }, TABS.map(([f, t]) => h('button', { 'data-fl': f, onclick: () => { this.floor = f; this.draw(); } }, t))), h('button', { class: 'ep-x', title: 'סגירה', onclick: () => this.close() }, '✕'));
+    head.replaceChildren(h('b', {}, 'תוכנית מיזוג'), h('span', { class: 'ep-mode' }, MODES.map(([m, t]) => h('button', { 'data-hm': m, onclick: () => { this.mode = m; if (m === 'calc') this.floor = this.calc.spaces.find(s => s.id === this.space).floor; this.draw(); } }, t))), h('span', { class: 'ep-tabs' }, TABS.map(([f, t]) => h('button', { 'data-fl': f, onclick: () => { this.floor = f; if (f !== 'roof' && !this.stands(this.unit, f)) this.unit = null; this.draw(); } }, t))), h('button', { class: 'ep-x', title: 'סגירה', onclick: () => this.close() }, '✕'));
     const L = this.layers; foot.replaceChildren(this.note, h('div', { class: 'ep-kinds' }, Object.entries(L).map(([k, [t, c]]) => h('button', { 'data-hl': k, onclick: () => { this.hide.has(k) ? this.hide.delete(k) : this.hide.add(k); this.draw(); } }, c ? h('i', { style: `background:${this.D.colors[c]}` }) : '', t))), h('small', { class: 'muted hv-src' }, 'קירות, דלתות וריהוט: תוכנית האדריכל. המיזוג: הצעה, אין תוכנית יועץ.'));
     this.view = null; this.draw();
   }

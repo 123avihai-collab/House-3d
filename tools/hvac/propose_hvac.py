@@ -179,3 +179,6 @@ for c in checks:
     if not c['ok']: print('  FAILED', c['ref'], c['text'])
 if '-v' in sys.argv: print(json.dumps(load, ensure_ascii=False, indent=1)); print(json.dumps(opts, ensure_ascii=False, indent=1)); print(rooms); print(doc['units'])
 if doc['failed']: sys.exit(1)
+# the calculation of every space stands on this proposal (calc_hvac.py): kept up to date with it
+if '--check' in sys.argv:
+    import subprocess; sys.exit(subprocess.call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calc_hvac.py'), '--check']))

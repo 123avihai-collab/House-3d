@@ -3,16 +3,9 @@ import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { HvacPlan } from '../../js/ui/hvacPlan.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-// Air conditioning – a proposal (Avihai 24.12.2026): a concealed unit in every room, a strong one for the central space, ducts, jets, diffusers,
-// return grilles that open for service, hangers, refrigerant lines, drains, condensers on the roof.
-// Data: data/hvac/hvac.json (tools/hvac/propose_hvac.py), display constants: data/hvac/display.json. No dimensions here.
-export function buildHvac(ctx) {
-  const { data, coords, registry, scene } = ctx, V = data.hvac, D = data.hvacDisplay; if (!V || !D) return null;
-  const L = (p) => coords.toLocal(p[0], p[1], p[2]), UP = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), one = new THREE.Vector3(1, 1, 1);
-  const ax = new THREE.Vector3(V.frame.v[0], 0, -V.frame.v[1]).normalize(), qv = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), ax);
-  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 16; const cx = cv.getContext('2d'), gr = cx.createLinearGradient(0, 0, 0, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(0.5, '#fff'); gr.addColorStop(0.8, '#777'); gr.addColorStop(1, '#fff'); cx.fillStyle = gr; cx.fillRect(0, 0, 4, 16);
-  const ribs = new THREE.CanvasTexture(cv); ribs.wrapS = ribs.wrapT = THREE.RepeatWrapping; ribs.colorSpace = THREE.SRGBColorSpace;
-  const mats = {}, mat = (m) => mats[m] ||= (() => { const { ribs: r, opacity, ...c } = D.materials[m]; return new THREE.MeshStandardMaterial({ ...c, map: r ? ribs : null, emissive: new THREE.Color(D.tint), emissiveIntensity: D.glow, side: r ? THREE.DoubleSide : THREE.FrontSide, ...(opacity ? { transparent: true, opacity, depthWrite: false } : {}) }); })();
+// the geometry of every kind of part, also used by the coloured view of the plan (js/ui/hvacScene.js)
+export function hvacShapes(L, qv, D) {
+  const UP = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), one = new THREE.Vector3(1, 1, 1);
   const put = (geo, pos, q) => geo.applyMatrix4(new THREE.Matrix4().compose(pos, q, one));
   const make = {
     box: (s) => [put(new THREE.BoxGeometry(...s.s), L(s.c), qv)],
@@ -34,6 +27,20 @@ export function buildHvac(ctx) {
       for (let i = 0; i < D.fanBlades; i++) o.push(new THREE.BoxGeometry(r * 2, r * 0.05, r * 0.03).rotateZ(i * Math.PI / D.fanBlades)); return o.map(g => put(g, L(s.c), q));
     },
   };
+  return make;
+}
+
+// Air conditioning – a proposal (Avihai 24.12.2026): a concealed unit in every room, a strong one for the central space, ducts, jets, diffusers,
+// return grilles that open for service, hangers, refrigerant lines, drains, condensers on the roof.
+// Data: data/hvac/hvac.json (tools/hvac/propose_hvac.py), display constants: data/hvac/display.json. No dimensions here.
+export function buildHvac(ctx) {
+  const { data, coords, registry, scene } = ctx, V = data.hvac, D = data.hvacDisplay; if (!V || !D) return null;
+  const L = (p) => coords.toLocal(p[0], p[1], p[2]);
+  const ax = new THREE.Vector3(V.frame.v[0], 0, -V.frame.v[1]).normalize(), qv = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), ax);
+  const cv = document.createElement('canvas'); cv.width = 4; cv.height = 16; const cx = cv.getContext('2d'), gr = cx.createLinearGradient(0, 0, 0, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(0.5, '#fff'); gr.addColorStop(0.8, '#777'); gr.addColorStop(1, '#fff'); cx.fillStyle = gr; cx.fillRect(0, 0, 4, 16);
+  const ribs = new THREE.CanvasTexture(cv); ribs.wrapS = ribs.wrapT = THREE.RepeatWrapping; ribs.colorSpace = THREE.SRGBColorSpace;
+  const mats = {}, mat = (m) => mats[m] ||= (() => { const { ribs: r, opacity, ...c } = D.materials[m]; return new THREE.MeshStandardMaterial({ ...c, map: r ? ribs : null, emissive: new THREE.Color(D.tint), emissiveIntensity: D.glow, side: r ? THREE.DoubleSide : THREE.FrontSide, ...(opacity ? { transparent: true, opacity, depthWrite: false } : {}) }); })();
+  const make = hvacShapes(L, qv, D);
   const items = [], nameOf = Object.fromEntries(V.units.map(u => [u.id, u]));
   for (const it of V.items) {
     const g = new THREE.Group(), by = new Map(); for (const s of it.shapes) by.set(s.m, [...(by.get(s.m) || []), ...make[s.t](s).map(x => x.index ? x.toNonIndexed() : x)]);

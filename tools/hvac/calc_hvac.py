@@ -165,7 +165,7 @@ def main():
     for k in ID['options']:
         for b in k['boxes']:
             if 'rect' in b: v0, v1, u0, u1 = b['rect']; b['ring'] = [itm(p) for p in ((v0, u0), (v1, u0), (v1, u1), (v0, u1))]
-            else: b['pts'] = [itm(p) for p in b['path']]
+            elif 'path' in b: b['pts'] = [itm(p) for p in b['path']]
     ID['returns'] = [dict(unit=s['unit'], flow_m3h=s['equip']['flow_m3h'], len_m=l, width_cm=math.ceil(s['equip']['flow_m3h'] / 3600 / ID['returnFace_ms'] / ID['returnFree'] / l * 100)) for s in out if s.get('equip') for l in [3.0 if s['id'] == 'HALL' else 1.0]]
     doc = dict(_doc='חישוב הנדסי של הצעת המיזוג. נוצר על ידי tools/hvac/calc_hvac.py מתוך tools/hvac/calc-inputs.json ומהמודל, לא לערוך ידנית', status='provisional', source='שטחים, קירות ופתחים: המודל (תוכניות האדריכל והקונסטרוקטור). מקדמים ותנאי תכנון: הנחות, tools/hvac/calc-inputs.json', const=dict(cp=r(CP, 3), rho=r(RHO, 3), dT=dT, safety=C['safety'], derate=C['derate'], inC=D['in_C'], shgc=C['shgc'], U=C['U'], ach=hall['ach'], person_W=C['person_W'], inWinter=D['inWinter_C'], outWinter=D['outWinter_C'], dTdoc=C['supplyDTdoc'], monthPeak={k: v[1] for k, v in D['months'].items()}), spaces=out, ducts=dict(rows=ducts, worst_Pa=r(top, 0), return_Pa=C['duct']['returnAndFilter_Pa'], need_Pa=r(esp, 0), max_Pa=big['esp_Pa'], doc=C['duct']['doc']), jets=J_, diffusers=dist, catalog=C['catalog'], findings=find, ideas=ID)
     txt = json.dumps(doc, ensure_ascii=False, indent=1) + '\n'; p = os.path.join(ROOT, 'data/hvac/calc.json')

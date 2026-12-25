@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 65,
+ "model": 66,
  "date": "25.12.2026",
- "time": "00:18",
- "note": "תוכניות הקונסטרוקציה בתוך המודל, לשונית תוכניות עם בדיקת שלד, ניקוז נפרד לכל מזגן",
+ "time": "05:39",
+ "note": "כיבוי הגבס מהסרגל המהיר, בכפתור \"מוצג\"",
  "history": [
+  {
+   "model": 66,
+   "date": "25.12.2026",
+   "time": "05:39",
+   "note": "כיבוי הגבס מהסרגל המהיר, בכפתור \"מוצג\""
+  },
   {
    "model": 65,
    "date": "25.12.2026",

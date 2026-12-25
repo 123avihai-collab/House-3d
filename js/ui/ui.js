@@ -392,6 +392,13 @@ export class UI {
     return h('div', { class: 'see' }, h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, 'שקיפות'), h('input', { type: 'checkbox', checked: on, 'data-see': '1', onchange: (e) => e.target.checked ? A[0].set(true) : this.opaque() })),
       on ? h('div', { class: 'btns' }, A.map(a => h('button', { class: 'small' + (a.on ? ' on' : ''), 'data-area': a.id, 'aria-pressed': String(a.on), onclick: () => a.set(!a.on) }, a.label))) : '');
   }
+  // the gypsum from the quick list (Avihai 25.12.2026: "אין לי אפשרות לכיבוי הגבס" – the switch was only in the settings)
+  gypsumBox() {
+    const S = this.app.store, L = S.get().layers, ids = ['droppedCeiling', 'droppedFrame'], on = ids.some(i => L[i] !== false);
+    const set = (o) => { const s = S.get(), turnOn = ids.filter(i => o[i]); S.set({ layers: { ...s.layers, ...o }, ...(turnOn.length ? this.unblock(turnOn, s) : {}) }, { label: 'drop' }); };
+    return h('div', { class: 'see' }, h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, 'גבס (הנמכות תקרה)'), h('input', { type: 'checkbox', checked: on, 'data-gyp': 'all', onchange: (e) => set(Object.fromEntries(ids.map(i => [i, e.target.checked]))) })),
+      on ? h('div', { class: 'btns' }, [['droppedCeiling', 'לוחות'], ['droppedFrame', 'ניצבים']].map(([i, t]) => h('button', { class: 'small' + (L[i] !== false ? ' on' : ''), 'data-gyp': i, 'aria-pressed': String(L[i] !== false), onclick: () => set({ [i]: L[i] === false }) }, t))) : '');
+  }
   // a whole subject on or off (the words of js/tools/voice.js and the quick list). an id that is no subject = one layer
   subjectIds(id) { const D = this.app.data.layers, x = D.subjects.find(q => q.id === id); return x ? x.rows.flatMap(r => r.layers) : [id]; }
   subject(id, on) {
@@ -417,7 +424,7 @@ export class UI {
       ...vs.map(v => h('div', { class: 'q-view' + (v.id === P.current ? ' on' : '') }, h('button', { class: 'q-row', 'data-view': v.id, onclick: () => { P.use(v.id); this.toast(v.name); this.drawQuick(); } }, v.name),
         h('button', { class: 'small', title: `לשמור ב"${v.name}" את מה שמוצג עכשיו`, onclick: async () => { if (await askConfirm(`להחליף את "${v.name}" במה שמוצג עכשיו?`, { ok: 'החלף' })) { P.update(v.id); P.current = v.id; this.toast(`"${v.name}" עודכנה`); this.drawQuick(); } } }, 'עדכן'),
         h('button', { class: 'small x', title: `מחיקת "${v.name}"`, 'aria-label': `מחיקת "${v.name}"`, onclick: async () => { if (await askConfirm(`למחוק את "${v.name}"?`, { ok: 'מחק', danger: true })) { P.remove(v.id); this.drawQuick(); } } }, '✕'))),
-      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.seeBox());
+      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.gypsumBox(), this.seeBox());
   }
   // nothing turns see-through by itself (Avihai 24.12.2026: "רק אם אני בוחר"): only the sliders and the switch under "שקיפות". One press puts all back to 100%
   opaque() {

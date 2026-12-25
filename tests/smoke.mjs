@@ -449,7 +449,12 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const a = window.__app, B = a.data.droppedBuild.areas, P = a.data.electricalPoints.points.filter(p => p.inDrop && p.mount === 'ceiling' && p.role !== 'coveFeed'), I = a.registry.items.filter(i => i.meta.kind === 'droppedCeiling'), keep = a.store.get();
       const holes = Object.values(B).flatMap(x => x.boards.flatMap(b => b.holesITM.map(h => ({ h: b.h, c: [0, 1].map(k => h.reduce((s, q) => s + q[k], 0) / h.length) })))), bad = P.filter(p => !holes.some(o => Math.abs(o.h - p.ceilingRel) < 0.005 && Math.hypot(o.c[0] - p.ITM[0], o.c[1] - p.ITM[1]) < 0.01)).map(p => p.id);
       if (I.length !== 2 * Object.keys(B).length) return `${I.length} parts`; if (bad.length) return 'no opening for ' + bad; const el = a.ui.panel_settings().querySelector('[data-drop="droppedCeiling,droppedFrame"]'); if (!el) return 'no switch'; el.checked = false; el.onchange?.({ target: el }); el.dispatchEvent(new Event('change'));
-      const off = I.every(i => !i.object.visible); a.store.set(keep, { record: false }); return off ? 'ok' : 'does not switch off';
+      const off = I.every(i => !i.object.visible); a.store.set(keep, { record: false }); if (!off) return 'does not switch off';
+      // and from the toolbar: "מוצג" -> gypsum, all of it or only the boards
+      a.ui.quick(true); const g = (k) => document.querySelector(`#quick [data-gyp="${k}"]`), seen = (l) => I.filter(i => i.tags.layer === l && i.object.visible).length;
+      if (!g('all')) return 'no switch in the quick list'; if (!g('all').checked) g('all').click(); if (!seen('droppedCeiling')) return 'quick: does not switch on';
+      g('droppedCeiling').click(); if (seen('droppedCeiling') || !seen('droppedFrame')) return 'quick: boards only'; g('all').click(); if (I.some(i => i.object.visible)) return 'quick: does not switch off';
+      a.ui.quick(false); a.store.set(keep, { record: false }); return 'ok';
     });
     if (info.gypsum !== 'ok') errors.push('gypsum: ' + info.gypsum);
     // the electrical plan: a sign for every point, a switch marks exactly the lamps of its room

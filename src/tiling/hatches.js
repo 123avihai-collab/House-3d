@@ -76,7 +76,7 @@ export class Hatches {
         name: `${h.label} – מכסה מרוצף נפתח (זמני)`, kind: 'hatch', zone: 'pool', id: 'hatch-' + id, pickable: true, status: 'provisional',
         rows: [['מוצר', P.label], ['פתח נקי', `${Math.round(h.clear_m[0] * 100)} × ${Math.round(h.clear_m[1] * 100)} ס"מ (נמדד בתוכנית האדריכל, 1:100)`],
           ['מסגרת / מגש', `${P.frameMaterial} · עומק ${Math.round(P.frameDepth_m * 1000)} מ"מ · פס נראה ${Math.round(P.frameTop_m * 1000)} מ"מ`],
-          ['פתיחה', `ציר בצד ${h.hinge === 'pool' ? 'הבריכה' : 'הנגדי'} · ${P.openAngle_deg}° · ${P.struts} בוכנות`], ['ריצוף', 'באותה רשת פוגות של הריצוף מסביב (סדנת ריצוף, אזור ' + L.r.roomName + ')'],
+          ['פתיחה', `ציר בצד ${h.hinge === 'pool' ? 'הבריכה' : 'הנגדי'} · ${P.openAngle_deg}° · ${P.struts} בוכנות`], ['ריצוף', 'באותה רשת פוגות של הריצוף מסביב (תוכניות ריצוף, אזור ' + L.r.roomName + ')'],
           ['עומס', P.load], ['לחיצה', 'פתיחה / סגירה']],
         source: h.source, note: 'סוג מוצר, מידות מסגרת ובוכנות – זמניים (open-issues #216)', onClick: () => this.toggle(id) });
       F.ctx.scene.add(grp); this.items.push(it);

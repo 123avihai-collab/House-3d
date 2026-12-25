@@ -177,7 +177,7 @@ export class TilingDesign extends TilePlan {
     const on = { floorTile: true, extTile: true, poolTile: true, poolCoping: true, poolHatches: true, ...(wall || s.walls ? { wetTile: true } : {}) }, stage = app.data.tags.sequence.length - 1, F = app.ui.unblock ? app.ui.unblock(Object.keys(on), st) : {};
     let fl, c, R, top;
     if (z) { const f = frameOf(this.bigPart(z), {}, null, null); fl = z.floor; c = [f.cx, f.cy]; R = Math.max(...f.size) * (this.D.viewDistance ?? 1.1) + 2; top = z.zTop(...c); }
-    else { const p = this.stairs(id).list[0].pieces.find(q => q.kind === 'tread' && q.n === 4), r = p.ringITM || p.ring; fl = 'unit'; c = r[0]; R = 4; top = p.z; }
+    else { const p = this.stairs(id).list[0].pieces.find(q => q.kind === 'tread' && q.n === 4), r = p.ringITM || p.ring; fl = 'unit'; c = [0, 1].map(i => r.reduce((m, q) => m + q[i], 0) / r.length); R = 7; top = p.z; }
     const floors = Object.fromEntries(Object.entries(st.floors).map(([k, v]) => [k, { ...v, visible: z ? k === fl || (z.r.outdoor && /site|unit/.test(k)) : k !== 'roof' }]));
     app.store.set({ ...F, floors, systemFilter: null, layers: { ...st.layers, ...on }, stageIndex: stage, section: { ...st.section, hOn: true, hideBeams: true, hLevel: +(top + this.F.D.interiorCutAbove_m).toFixed(2) } }, { label: 'tiles' });
     const t = new THREE.Vector3(...this.F.V(c[0], c[1], top)); app.viewer.flyTo(t, t.clone().add(new THREE.Vector3(R * 0.25, R, R * 0.35)));

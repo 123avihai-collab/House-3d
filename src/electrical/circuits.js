@@ -9,7 +9,7 @@ export const WAY = { panel: 'ירידה מהלוח לרצפה', floor: 'ברצפ
   riser: "בעלייה לקומה א'", sleeve: 'שרוול דרך התקרה', roof: 'על הגג', island: 'עלייה באי המטבח', floorBox: 'קופסת רצפה', open: 'צמוד לקיר', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', garden: 'באדמה, בגינה', padCast: 'בתוך יציקת רצפת החניה', beam: 'בתוך יציקת הקורה', crossBeam: 'בתוך הקורה הדקה של המאווררים', underGutter: 'מתחת לתעלת הגלישה', poolWall: 'בתוך קיר הבריכה, הונח לפני היציקה' };
 // the same in two or three words, for the signs on the line
 const SHORT = { floor: 'מתחת לריצוף', chase: 'בתוך הקיר, בחציבה', cast: 'בתוך קיר הבטון', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון', riser: "עולה לקומה א'", roof: 'על הגג', island: 'עולה באי', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', garden: 'באדמה', padCast: 'ביציקת רצפת החניה', beam: 'בתוך הקורה', poolWall: 'בתוך קיר הבריכה', open: 'צמוד לקיר' };
-export const roomName = (z) => { const t = z.name.replace(/^(חלל מרכזי|יחידת דיור) – /, '').replace(/ \((?!חדר )[^)]*\)/g, '').split(' – ')[0]; return z.floor === 'unit' ? `יחידת דיור: ${t}` : t; };
+export const roomName = (z) => { const t = z.name.replace(/ \((?!חדר )[^)]*\)/g, ''); return z.floor === 'unit' ? t.replace(' – ', ': ') : t.split(' – ')[0]; };
 
 // the room the camera stands in, or null from outside
 export function roomInside(app) {

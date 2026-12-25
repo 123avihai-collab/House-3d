@@ -428,7 +428,7 @@ def run_zone(z):
             for k, nm in enumerate(z['appliances']):
                 if cnt.get('כ', 0) - placed['כ'] <= 0: break
                 t = min(1, (0.3 + 0.6 * k) / L)
-                wall_pt('כ', 'appliance', nm + ' (מטבחון)', a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, sg[2], 'socket' if nm != 'מקרר' else 'fridge')
+                wall_pt('כ', 'appliance', nm + ' (מקום זמני, המטבח עוד לא צויר)', a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, sg[2], 'socket' if nm != 'מקרר' else 'fridge')
 
     # comm left (non-bed rooms)
     while cnt.get('נ', 0) - placed['נ'] > 0:
@@ -584,7 +584,7 @@ def outdoor_zone(z):
         p = add_point(z, a['t'], a['role'], a['label'], *at, 0 if fan else a.get('h', 0), a.get('mount', 'wall'), tuple(a['n']) if a.get('n') else None, a.get('floor', 'site'), a.get('base', 0.0))
         if fan: p['H'] = r3(H0 + a['hang']); p['hangH'] = r3(H0 + RIBS['bottomRel']); p['hangFrom'] = [[r3(x) for x in to_itm(at[0], w)] for w in (13.17, 16.275)]
         if a.get('mount') == 'ceiling': p.update(H=r3(H0 + a['rel']), ceilingRel=a['rel'], ceiling=a['what'], slab='', inDrop=bool(a.get('inDrop')), soffitRel=a.get('soffit', a['rel']))
-        for k in ('ask', 'wall', 'beam', 'pool', 'outlets', 'rcdNearWater'):
+        for k in ('ask', 'wall', 'beam', 'pool', 'outlets', 'rcdNearWater', 'alsoZones', 'beside'):
             if a.get(k): p[k] = a[k]
         if a['t'] != 'switch': placed[a['t']] += 1
     T = ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')
@@ -628,6 +628,9 @@ for z in INP['zones']:
     ps = [p for p in points if p['zone'] == z['id']]; lamps = [p for p in ps if (p['type'] == 'מ' or p['role'] == 'fan')]; own = [p['id'] for p in lamps if p.get('chandelier')]
     for p in ps:
         if p['type'] == 'switch' and p['role'] in ('switch', 'bedSwitch'): p['lights'] = own if p.pop('lightsChandelier', None) else [q['id'] for q in lamps if q['id'] not in own or not any(x.get('lightsChandelier') or x.get('lights') == own for x in ps)]
+
+for p in points:   # one switch for places with boards of their own (the whole boundary wall)
+    if p.get('alsoZones'): p['lights'] += [q['id'] for q in points if q['zone'] in p['alsoZones'] and q['type'] == 'מ']; del p['alsoZones']
 
 # ---------------------------------------------------------------- the panel of every point
 zmap = {z['id']: z for z in INP['zones']}

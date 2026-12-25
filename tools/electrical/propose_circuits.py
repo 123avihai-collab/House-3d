@@ -629,8 +629,9 @@ for PASS in (0, 1):
             for k_ in dict.fromkeys(own2(t) for t in targets):   # what lies on the other side of the board leaves the same breaker in a conduit of its own, so it does not cross the rest
                 mine = [t for t in targets if own2(t) == k_]; near = k_ != cid and len(mine) == 1 and math.dist(mine[0][:2], P['at']) < RT['nearBoard_m']; rt = mine[0][:2] if near else panelFoot(c['panel'], k_, P, al) if k_ != cid else root   # right under the board: straight down
                 if k_ != cid and near and c['panel'] in RT['footU'] and math.dist(rt, P['at']) > P['width'] / 2:   # beside the board: along the wall at the foot of the board, without going down to the floor and back
-                    al_ = [(rt[i] - P['at'][i]) * al[i] for i in (0, 1)]; e_ = math.copysign(P['width'] / 2 - 0.05, sum(al_)); v_ = [rt[i] if P['n'][i] else P['at'][i] + al[i] * e_ for i in (0, 1)]; zt = P['bottom'] - RT['footStraight_m'] / 2
-                    seg('panel', [(*v_, P['bottom']), (*v_, zt), (*rt, zt)], fl); topOf[(cid, r3(rt[0]), r3(rt[1]))] = zt
+                    al_ = [(rt[i] - P['at'][i]) * al[i] for i in (0, 1)]; e_ = math.copysign(P['width'] / 2 - 0.05, sum(al_)); round_ = abs(sum((rt[i] - P['at'][i]) * P['n'][i] for i in (0, 1))) > 2 * RT['reach_m']; v_ = [(P['at'] if round_ else rt)[i] if P['n'][i] else P['at'][i] + al[i] * e_ for i in (0, 1)]; zt = P['bottom'] - RT['footStraight_m'] / 2
+                    cr_ = [P['at'][i] if P['n'][i] else rt[i] for i in (0, 1)]   # a point round the corner: along both walls
+                    seg('panel', [(*v_, P['bottom']), (*v_, zt), *([(*cr_, zt)] if round_ else []), (*rt, zt)], fl); topOf[(cid, r3(rt[0]), r3(rt[1]))] = zt
                 elif k_ != cid: seg('panel', dropTo(P, rt if near else panelSlot(c['panel'], k_, P, al), rt, z), fl)
                 for t, dst, pieces in T.lay(k_, rt, targets, z, D, RT['layerStep_m'] * (-1 if kind in ('plenum', 'slab') else 1), {i for i, t in enumerate(targets) if own2(t) == k_}):
                     for q in pieces: seg(kind, q, fl)
@@ -888,6 +889,11 @@ for w in J('data/architecture/blocks.json')['walls']:   # the same walls with a 
         if c.get('wall') == w['id'].split('~')[0] and c.get('s'):
             for o in w['openings']:
                 if o['s0'] - 0.02 < c['s'][1] and o['s1'] + 0.02 > c['s'][0] and o['z0'] < c['z'][1] - 0.02 and o['z1'] > c['z'][0] + 0.02: warnings.append(f"{c.get('point')}: נופל בתוך הפתח {o['id']} אם {w['variant']['change']} מאושר")
+for p in PT['points']:   # no switch or socket on a board or on the gypsum box around it
+    for k_, P in PANEL.items():
+        if p['mount'] != 'wall' or 'at' not in P or P['fl'] != p['floor'] or tuple(round(x) for x in p['normalLoc']) != tuple(P['n']): continue
+        d_ = [p['loc'][i] - P['at'][i] for i in (0, 1)]; al_ = abs(d_[0] * P['n'][1]) + abs(d_[1] * P['n'][0]); off_ = abs(d_[0] * P['n'][0] + d_[1] * P['n'][1]); h_ = p['H'] - H0
+        if off_ < 0.3 and al_ < 1 and p['type'] == 'switch': chk(f"{p['id']}/{k_}/clear", al_ > P['width'] / 2 + 0.05, f"{p['id']}: {al_ - P['width'] / 2:.2f} מ' מקצה הלוח {k_}")
 for p in PT['points']: chk(p['id'] + '/circuit', p['id'] in taken, f"{p['id']} שייך למעגל")
 
 # ---------------------------------------------------------------- the boards: pillar -> house / unit 1 / unit 2, house -> pool (Avihai 24.12.2026)

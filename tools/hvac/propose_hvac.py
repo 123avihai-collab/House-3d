@@ -12,6 +12,7 @@ def loc(p): a, b = p[0] - F['origin'][0], p[1] - F['origin'][1]; return a * F['v
 def itm(v, u): return [r3(F['origin'][k] + v * F['v'][k] + u * F['u'][k]) for k in (0, 1)]
 out3 = lambda q: [*itm(q[0], q[1]), r3(H0 + q[2])]
 ZP = {z['id']: Polygon([loc(p) for p in z['polyITM']]).buffer(0) for z in PT['zones'] if z.get('polyITM')}
+CLOSET = {'G-MASTER': 'G-CLOSET', 'F-R1': 'F-CL1', 'F-R2': 'F-CL2'}   # the open wardrobe room of a bedroom, cooled with it
 checks = []; chk = lambda ref, ok, text: checks.append(dict(ref=ref, ok=bool(ok), text=text))
 DR = J('data/finishes/dropped-ceiling.json')['floors']['ground']['height_rel']   # the gypsum of the ground floor
 U = {u['id']: u for u in I['units']}; EQ = I['equipment']
@@ -37,7 +38,7 @@ load = {'status': L['status'], 'note': L['note'], 'area_m2': r3(hall.area), 'dou
 chk('load/big', 14000 >= peak, f'עומס שיא {peak} ואט מול 14,000'); chk('flow/big', EQ['big']['flow_m3h'] >= flow * 0.9, f'ספיקה נדרשת {round(flow)} מול {EQ["big"]["flow_m3h"]} מ"ק לשעה')
 rooms = []
 for u in I['units'][1:]:
-    A = ZP[u['zone']].area; A += ZP['G-CLOSET'].area if u['zone'] == 'G-MASTER' else 0; W = A * L['rooms_Wm2'][u['floor']]; cap = {'s': 2500, 'm': 3500}[u['eq']]
+    A = ZP[u['zone']].area; A += ZP[CLOSET[u['zone']]].area if u['zone'] in CLOSET else 0; W = A * L['rooms_Wm2'][u['floor']]; cap = {'s': 2500, 'm': 3500}[u['eq']]
     rooms.append({'unit': u['id'], 'area_m2': round(A, 1), 'load_W': round(W), 'unit_W': cap}); chk('load/' + u['id'], cap >= W * 0.98, f"{u['name']}: עומס {round(W)} ואט, יחידה {cap}")
 
 # ---------------- the jets of the three options: entrainment + buoyancy
@@ -74,7 +75,7 @@ for u in I['units']:
             rods += [Tb([(a, c, z[0] + .04), (a, c, sf)], hg['rod_m'], 'steel'), B([a - hg['foot_m'] / 2, a + hg['foot_m'] / 2], [c - hg['foot_m'] / 2, c + hg['foot_m'] / 2], [z[1] - .06, z[1] - .03], 'rubber')]
     item('H-' + u['id'], f"תלייה של {u['id']}", 'hvacUnits', u['floor'], rods, [['פירוט', hg['note']]], u['id'])
     chk('hang/' + u['id'], 0.02 <= sf - z[1] and z[0] >= u['drop'] + .02, f"{u['id']}: {(sf - z[1]) * 100:.0f} ס\"מ מעל, {(z[0] - u['drop']) * 100:.0f} ס\"מ מתחת")
-    zone = ZP[u['zone']] if u['id'] != 'AC-1' else hall; zone = zone.union(ZP['G-CLOSET']) if u['zone'] == 'G-MASTER' else zone
+    zone = ZP[u['zone']] if u['id'] != 'AC-1' else hall; zone = zone.union(ZP[CLOSET[u['zone']]].buffer(0.02)) if u['zone'] in CLOSET else zone
     chk('room/' + u['id'], zone.buffer(.06).contains(box(V[0], Uu[0], V[1], Uu[1])), f"{u['id']}: כל היחידה בתוך החדר")
     s = I['service']; m, back = s['margin_m'], s['back_m']; q = [[V[0] - m, V[1] + m], [Uu[0] - m, Uu[1] + m]]; ax = 0 if bx else 1; q[ax] = [q[ax][0] - back + m, q[ax][1] - m] if dr[ax] > 0 else [q[ax][0] + m, q[ax][1] + back - m]
     zz = zone.bounds; q = [[max(q[0][0], zz[0] + .03), min(q[0][1], zz[2] - .03)], [max(q[1][0], zz[1] + .03), min(q[1][1], zz[3] - .03)]]

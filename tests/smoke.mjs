@@ -360,7 +360,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       });
       if (prep.sleeves !== prep.want || !prep.want) return `sleeves ${prep.sleeves} / ${prep.want}`;
       const pos = () => page.evaluate(() => { const a = window.__app, f = (id) => a.registry.items.find(i => i.meta.id === id);
-        const w = f('G09-leaves').object.children.filter(o => o.userData.keep).map(o => o.position.toArray()), d = f('G21-leaf').object.children[0].position.toArray(), wing = f('G09-glass').object.children[0], far = wing.children.map(c => c.getWorldPosition(c.position.clone())).sort((p, q) => q.distanceTo(wing.position) - p.distanceTo(wing.position))[0].toArray();
+        const w = f('G09-leaves').object.children.filter(o => o.userData.keep).map(o => o.position.toArray()), d = f('G21-leaf').object.children[0].position.toArray(), wing = f('G09-glass').object.children[0], flat = (p) => Math.hypot(p.x - wing.position.x, p.z - wing.position.z), far = wing.children.map(c => c.getWorldPosition(c.position.clone())).sort((p, q) => flat(q) - flat(p))[0].toArray();   // the free stile: furthest from the hinge on plan
         return { w, d, far, turn: wing.rotation.y, st: [f('G09-leaves').meta.toggleState(), f('G21-leaf').meta.toggleState()] }; });
       const p0 = await pos();
       await page.waitForTimeout(600); await page.mouse.click(prep.px[0], prep.px[1]);

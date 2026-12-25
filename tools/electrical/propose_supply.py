@@ -42,7 +42,7 @@ def path_gap(path, ring):
     return min(seg_seg(path[i], path[i+1], c, d) for i in range(len(path)-1) for c, d in edges(ring))
 
 mc = I['minClear']; rC = max(c['D_mm'] for c in I['conduits'])/2000
-halfB = rC+I['conduitSpacing_m']/2*(len(I['conduits'])-1)
+SPC = I['conduits'][0]['D_mm']/1000+I['lanes']['gap_m']; halfB = rC+SPC/2*(len(I['conduits'])-1)
 zc = H0+I['feederCentreRel']; top = zc+rC
 slabs = [s['footprintITM'] for s in floor['slab']]
 pillarRings = stairs['pillar']['wallsITM']
@@ -71,7 +71,10 @@ door = next(o for o in openings if o['id'] == 'G01')['centerITM']
 nrm = (-u[1], u[0])
 if (door[0]-mid[0])*nrm[0]+(door[1]-mid[1])*nrm[1] < 0: nrm = (u[1], -u[0])
 face = (mid[0]+nrm[0]*wall['thickness_m']/2, mid[1]+nrm[1]*wall['thickness_m']/2)
-R = (face[0]+nrm[0]*I['riserOffsetFromWall_m'], face[1]+nrm[1]*I['riserOffsetFromWall_m'])
+O_, U_, V_ = (179590, 576235), (0.374379, 0.927276), (0.927276, -0.374379)   # the house axes, as in points.json
+loc = lambda p: ((p[0]-O_[0])*V_[0]+(p[1]-O_[1])*V_[1], (p[0]-O_[0])*U_[0]+(p[1]-O_[1])*U_[1])
+itm = lambda v, u: (O_[0]+v*V_[0]+u*U_[0], O_[1]+v*V_[1]+u*U_[1])
+RL = (loc(face)[0]-I['riserOffsetFromWall_m'], loc(face)[1]+I['riserAlongPanel_m']); R = itm(*RL)   # at the south end of the board: the lines of the house leave beside it, not through it
 
 # ---- facade direction (B-45 = south facade beam)
 b45 = next(g for g in beams if g['id'] == 'B-45')['axisITM']
@@ -81,12 +84,13 @@ sw = min(bo, key=lambda p: p[0])
 
 # ---- meter cabinet: conduit enters through the back wall (pile 115 under the cabinet)
 cab = stairs['pillar']['cabinet']; cr = cab['ringITM']; ce = I['cabinetEntry']
-cc = (sum(p[0] for p in cr)/4, sum(p[1] for p in cr)/4)
-long_ = max(edges(cr), key=lambda e: math.dist(*e)); lu = unit(*long_); lu = lu if lu[0] > 0 else (-lu[0], -lu[1])
-wt = stairs['pillar']['wallThickness_m'][0]
-back = max((e for e in edges(cr) if math.dist(*e) > 0.8*math.dist(*long_)), key=lambda e: e[0][1]+e[1][1])
-bm = ((back[0][0]+back[1][0])/2, (back[0][1]+back[1][1])/2); nb = (-lu[1], lu[0]); nb = nb if nb[1] > 0 else (-nb[0], -nb[1])
-cabR = (bm[0]+lu[0]*ce['alongBack_m']+nb[0]*(wt+ce['behindBackWall_m']), bm[1]+lu[1]*ce['alongBack_m']+nb[1]*(wt+ce['behindBackWall_m']))
+long_ = max(edges(cr), key=lambda e: math.dist(*e))
+back = max((e for e in edges(cr) if math.dist(*e) > 0.8*math.dist(*long_)), key=lambda e: loc(e[0])[1]+loc(e[1])[1])
+# the four conduits, each in a lane of its own from the cabinet to its board: 0 spare, 1 house, 2 unit 1, 3 unit 2 (from the south to the north)
+LN = I['lanes']; DU = L('tools/electrical/units-inputs.json')['feeder']['conduitD_mm']/1000; DL = [c['D_mm']/1000 for c in I['conduits']][::-1]+[DU, DU]
+laneU = [LN['first_u']]
+for i in range(1, 4): laneU.append(laneU[-1]+DL[i-1]/2+DL[i]/2+LN['gap_m'])
+back_u = lambda v: loc(back[0])[1]+(loc(back[1])[1]-loc(back[0])[1])*(v-loc(back[0])[0])/(loc(back[1])[0]-loc(back[0])[0])
 zin = H0+cab['bottomRel']+ce['entryAboveCabinetBottom_m']
 
 # ---- generic horizontal clearance of a conduit path (plan) – returns (min margin, list of (kind, ref, clear, need))
@@ -103,7 +107,7 @@ def path_checks(path, skipPillar=False):
     return out
 margin = lambda cs: min(c[2]-c[3] for c in cs)
 
-# ---- 1. pull pit: search the open ground near the pillar
+# ---- 1. pull pit: on the straight line of the conduits, in the trash room. They come in from the west; the house goes on straight, the units turn north inside it
 PP = I['pullPit']; Cl = PP['clear']; ho = PP['outer_m']/2
 def square(c):
     return [(c[0]+fu[0]*x+fs[0]*y, c[1]+fu[1]*x+fs[1]*y) for x, y in ((-ho, -ho), (ho, -ho), (ho, ho), (-ho, ho))]
@@ -122,22 +126,12 @@ def pit_checks(c):
         ax = g['axisITM']; out.append(('beam', g['id'], min(seg_seg(ax[i], ax[i+1], e0, e1) for i in range(len(ax)-1) for e0, e1 in edges(sq))-g['width_m']/2, Cl['beam_m']))
     out.append(('plot', 'גבול המגרש', min(ring_dist(q, plot['ring']) for q in sq) if all(inside(q, plot['ring']) for q in sq) else -1, Cl['plot_m']))
     return out
-S = PP['search']; best = None
-nE = int(round((S['E'][1]-S['E'][0])/S['step_m'])); nN = int(round((S['N'][1]-S['N'][0])/S['step_m']))
-for i in range(nE+1):
-    for j in range(nN+1):
-        c = (S['E'][0]+i*S['step_m'], S['N'][0]+j*S['step_m'])
-        if not inside(c, plot['ring']): continue
-        cs = pit_checks(c)
-        if any(x[0] == 'slab' and x[2] <= 0 for x in cs): continue
-        cs = [x for x in cs if x[0] != 'slab']
-        m = margin(cs)
-        if m < 0: continue
-        cs2 = path_checks([cabR, c])
-        m2 = margin(cs2)
-        if m2 < 0: continue
-        score = min(m, m2)-0.05*math.dist(c, cabR)
-        if not best or score > best[0]: best = (score, c, cs, cs2)
+def laneTop(i):   # from the cabinet, straight through its back wall, to above the lane, and down
+    v = LN['cabinet_v'][{0: 0, 1: 1, 2: 1, 3: 0}[i]]; z = zin+(LN['rowStep_m'] if i > 1 else 0); return [(v, back_u(v)-LN['mouthInside_m'], z), (v, laneU[i], z), (v, laneU[i], zc)]
+cU = (laneU[0]+laneU[1])/2; best = None
+for i in range(int(round((LN['pit_v'][1]-LN['pit_v'][0])/PP['step_m']))+1):
+    c = itm(LN['pit_v'][0]+i*PP['step_m'], LN['pit_u']); cs = [x for x in pit_checks(c) if x[0] != 'slab']; cs2 = path_checks([itm(LN['cabinet_v'][0], cU), itm(loc(c)[0], cU)]); m = min(margin(cs), margin(cs2))
+    if m >= 0 and (not best or m > best[0]+1e-9): best = (m, c, cs, cs2)
 if not best: raise SystemExit('no feasible pull-pit location')
 _, pit, pitCs, legCs = best
 
@@ -147,23 +141,12 @@ def turn(a, b, c):
     v1 = (b[0]-a[0], b[1]-a[1]); v2 = (c[0]-b[0], c[1]-b[1]); n1 = math.hypot(*v1); n2 = math.hypot(*v2)
     if n1 < 1e-6 or n2 < 1e-6: return 0.0
     return math.degrees(math.acos(max(-1, min(1, (v1[0]*v2[0]+v1[1]*v2[1])/n1/n2))))
-sR = (R[0]-pit[0])*fu[0]+(R[1]-pit[1])*fu[1]
 for k in range(int(round((A_['search_m'][1]-A_['search_m'][0])/A_['step_m']))+1):
-    ds = A_['search_m'][0]+k*A_['step_m']
-    for off10 in range(int(A_['corridorOffset_m'][0]*10), int(A_['corridorOffset_m'][1]*10)+1):
-        off = off10/10
-        # corridor line: offset 'off' south of the basement SW corner line
-        base = (sw[0]+fs[0]*off, sw[1]+fs[1]*off)
-        tPit = (pit[0]-base[0])*fs[0]+(pit[1]-base[1])*fs[1]   # pit distance from corridor line
-        J = (pit[0]-fs[0]*tPit, pit[1]-fs[1]*tPit)              # pit projected on the corridor
-        A = (J[0]+fu[0]*(sR+ds), J[1]+fu[1]*(sR+ds))
-        path = [pit, J, A, R] if math.dist(pit, J) > PP['inner_m']/2 else [pit, A, R]   # corridor through the pit: leave it straight
-        cs = path_checks(path)
-        m = margin(cs)
-        if m < 0: continue
-        bends = sum(turn(path[i-1], path[i], path[i+1]) for i in range(1, len(path)-1))+90
-        cost = bends+5*sum(math.dist(path[i], path[i+1]) for i in range(len(path)-1))-20*min(m, 0.3)
-        if not bestA or cost < bestA[0]: bestA = (cost, path, cs, bends)
+    path = [itm(loc(pit)[0], cU), itm(RL[0]+A_['search_m'][0]+k*A_['step_m'], cU), R]   # straight along the facade, one turn, straight to the riser
+    cs = path_checks(path); m = margin(cs)
+    if m < 0: continue
+    bends = turn(*path)+90; cost = bends+5*sum(math.dist(path[i], path[i+1]) for i in range(len(path)-1))-20*min(m, 0.3)
+    if not bestA or cost < bestA[0]: bestA = (cost, path, cs, bends)
 if not bestA: raise SystemExit('no feasible approach')
 _, path2, pathCs, bends2 = bestA
 
@@ -177,8 +160,11 @@ else:
     pitTopSource = f"data/site/development-heights.json – הנקודה הקרובה ({math.dist((devZ['E'], devZ['N']), pit):.2f} מ'), {devZ['z']:.2f}"
 pitBottom = zc-rC-PP['sumpBelowConduit_m']
 panelBottom = H0+mp['bottomRel']
-pts3d = [[r3(cc[0]), r3(cc[1]), r3(zin)], [r3(cabR[0]), r3(cabR[1]), r3(zin)], [r3(cabR[0]), r3(cabR[1]), r3(zc)]] + \
-        [[r3(p[0]), r3(p[1]), r3(zc)] for p in path2] + [[r3(R[0]), r3(R[1]), r3(panelBottom)]]
+P2 = [loc(q) for q in path2]; d1 = (P2[2][0]-P2[1][0], P2[2][1]-P2[1][1]); s1 = d1[1]/d1[0]; h1 = math.hypot(1, s1)
+def feederLane(i):   # the pair keeps the same distance on both legs: the turn and the riser move with the lane
+    o = laneU[i]-cU; line = lambda v: P2[1][1]+(v-P2[1][0])*s1+o*h1; vt = P2[1][0]+(o-o*h1)/s1
+    q = laneTop(i)+[(P2[0][0], laneU[i], zc), (vt, laneU[i], zc), (RL[0], line(RL[0]), zc), (RL[0], line(RL[0]), panelBottom)]; return [[*(r3(x) for x in itm(a_, b_)), r3(z_)] for a_, b_, z_ in q]
+lanes3d = [feederLane(1), feederLane(0)]; pts3d = lanes3d[0]   # the house, the spare
 pitIndex = 3
 def turn3(a, b, c):
     v1 = [b[i]-a[i] for i in range(3)]; v2 = [c[i]-b[i] for i in range(3)]
@@ -261,7 +247,7 @@ out = {
   'pullPit': {'id': 'EP-1', 'name': PP['name'], 'centreITM': [r3(pit[0]), r3(pit[1])], 'alongITM': [r3(fu[0]), r3(fu[1])], 'outer_m': PP['outer_m'], 'inner_m': PP['inner_m'],
               'topAbs': r3(pitTop), 'bottomAbs': r3(pitBottom), 'depth_m': r3(pitTop-pitBottom), 'topSource': pitTopSource,
               'coverClass': PP['coverClass'], 'mode': PIT_MODE, 'location': 'רצפת חדר האשפה בפילר' if PIT_MODE == 'trashRoom' else 'שטח פתוח ליד הפילר', 'material': PP['material'], 'status': 'provisional', 'note': PP['note']},
-  'feeder': {'id': 'FD-MAIN', 'name': 'קו הזנה ראשי: ארון מונה → תא משיכה → לוח ראשי', 'cable': I['cable'], 'conduits': I['conduits'], 'conduitSpacing_m': I['conduitSpacing_m'], 'pullWire': I['pullWire'],
+  'feeder': {'id': 'FD-MAIN', 'name': 'קו הזנה ראשי: ארון מונה → תא משיכה → לוח ראשי', 'cable': I['cable'], 'conduits': I['conduits'], 'conduitSpacing_m': r3(SPC), 'lanes3d': lanes3d, 'pullWire': I['pullWire'],
              'pts3d': pts3d, 'pitIndex': pitIndex, 'centreRel': I['feederCentreRel'], 'levelRule': I['feederLevelRule'], 'length_m': r3(length), 'cableLength_m': r3(length+mp['height_m']+1.5+1.0),
              'cableLengthNote': 'אורך התוואי + גובה הלוח + 1.5 מ\' קצוות בארון + 1 מ\' לולאה בתא המשיכה', 'pulls': pulls, 'throughSlab': slab and slab['id'], 'status': 'provisional',
              'pillarEnd': {'points': [0, 1, 2], 'status': 'provisional', 'note': ce['note']},
@@ -270,8 +256,8 @@ out = {
   'sleeves': [
     {'id': 'ES-1', 'through': f"רצפת הקרקע {slab['id'] if slab else '?'} (תלויה) – עלייה ללוח הראשי", 'at': [r3(R[0]), r3(R[1]), r3(H0+(slab['topRel'] if slab else 0))], 'axis': 'v',
      'count': len(I['conduits']), 'sleeveD_mm': 110, 'note': 'שרוול לכל צינור, לפני יציקת הרצפה; צמוד לדופן קורה B-49 – לאישור הקונסטרוקטור. רפיון בצינור בגובה ארגזי ההפרדה', 'status': 'provisional', 'step': 'groundSlab'},
-    {'id': 'ES-2', 'through': 'הקיר האחורי של ארון המונה בפילר (מחדר האשפה)', 'at': [r3((cc[0]+cabR[0])/2), r3((cc[1]+cabR[1])/2), r3(zin)], 'axis': 'h',
-     'count': len(I['conduits']), 'sleeveD_mm': 110, 'note': ce['note'], 'status': 'provisional', 'step': 'perimeterWalls'}],
+    {'id': 'ES-2', 'through': 'הקיר האחורי של ארון המונה בפילר (מחדר האשפה)', 'at': [*(r3(x) for x in itm(sum(LN['cabinet_v'])/2, back_u(LN['cabinet_v'][0])+0.06)), r3(zin+LN['rowStep_m']/2)], 'axis': 'h',
+     'count': 4, 'sleeveD_mm': 110, 'note': ce['note'], 'status': 'provisional', 'step': 'perimeterWalls'}],
   'steps': I['steps'], 'approval': I.get('approval'),
   'checks': checks, 'summary': {'length_m': r3(length), 'checks': len(checks), 'failed': sum(1 for c in checks if not c['ok']), 'bendsTotal_deg': round(sum(p_['bends_deg'] for p_ in pulls), 1)},
 }

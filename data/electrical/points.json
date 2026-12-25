@@ -3390,70 +3390,6 @@
    "polyITM": null
   },
   {
-   "id": "X-BAR",
-   "excelRow": 26,
-   "name": "בר ליד הבריכה",
-   "floor": "site",
-   "panel": "MDB",
-   "counts": {
-    "מ": 0,
-    "ש": 0,
-    "כ": 0,
-    "ת": 1,
-    "ר": 0,
-    "נ": 0
-   },
-   "extra": {
-    "מ": 1,
-    "ש": 2,
-    "כ": 2,
-    "ת": 0,
-    "ר": 0,
-    "נ": 0
-   },
-   "placed": {
-    "מ": 1,
-    "ש": 2,
-    "כ": 2,
-    "ת": 1,
-    "ר": 0,
-    "נ": 0
-   },
-   "switches": 0,
-   "cove": null,
-   "note": "הבר לא מופיע בתוכניות. המקום הנחה: צמוד לחומה המזרחית, רחוק מהמים",
-   "look": [
-    [
-     179607.891,
-     576243.522,
-     282.1
-    ],
-    [
-     179609.122,
-     576239.358,
-     281.2
-    ]
-   ],
-   "polyITM": [
-    [
-     179607.699,
-     576238.638
-    ],
-    [
-     179608.673,
-     576238.245
-    ],
-    [
-     179609.527,
-     576241.028
-    ],
-    [
-     179608.553,
-     576241.421
-    ]
-   ]
-  },
-  {
    "id": "X-POOL",
    "excelRow": "תוספת",
    "name": "בריכה: תאורה בתוך המים, 12V",
@@ -12078,210 +12014,6 @@
    "panel": "MDB"
   },
   {
-   "id": "X-BAR-01",
-   "zone": "X-BAR",
-   "floor": "site",
-   "type": "ת",
-   "typeName": "תלת פאזי",
-   "role": "board",
-   "label": "ארון חשמל לבר, תלת פאזי",
-   "ITM": [
-    179608.764,
-    576238.424
-   ],
-   "loc": [
-    16.117,
-    10.2
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -1,
-    0
-   ],
-   "floorRel": -0.08,
-   "heightAboveFloor": 1.2,
-   "H": 281.62,
-   "layer": "elPower",
-   "status": "proposal",
-   "heightKey": "charger",
-   "wall": "PW4",
-   "panel": "MDB"
-  },
-  {
-   "id": "X-BAR-02",
-   "zone": "X-BAR",
-   "floor": "site",
-   "type": "כ",
-   "typeName": "כוח",
-   "role": "fridge",
-   "label": "מקרר בר",
-   "ITM": [
-    179608.97,
-    576239.096
-   ],
-   "loc": [
-    16.057,
-    10.9
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -1,
-    0
-   ],
-   "floorRel": -0.08,
-   "heightAboveFloor": 0.4,
-   "H": 280.82,
-   "layer": "elPower",
-   "status": "proposal",
-   "heightKey": "outdoorSocket",
-   "wall": "PW4",
-   "panel": "DB-B"
-  },
-  {
-   "id": "X-BAR-03",
-   "zone": "X-BAR",
-   "floor": "site",
-   "type": "כ",
-   "typeName": "כוח",
-   "role": "fryer",
-   "label": "צ'יפסר, קו נפרד",
-   "ITM": [
-    179609.147,
-    576239.671
-   ],
-   "loc": [
-    16.006,
-    11.5
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -1,
-    0
-   ],
-   "floorRel": -0.08,
-   "heightAboveFloor": 1.1,
-   "H": 281.52,
-   "layer": "elPower",
-   "status": "proposal",
-   "heightKey": "counterOut",
-   "wall": "PW4",
-   "panel": "DB-B"
-  },
-  {
-   "id": "X-BAR-04",
-   "zone": "X-BAR",
-   "floor": "site",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע כפול מעל המשטח (IP65)",
-   "ITM": [
-    179609.295,
-    576240.151
-   ],
-   "loc": [
-    15.963,
-    12.0
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -1,
-    0
-   ],
-   "floorRel": -0.08,
-   "heightAboveFloor": 1.1,
-   "H": 281.52,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "counterOut",
-   "wall": "PW4",
-   "panel": "DB-B"
-  },
-  {
-   "id": "X-BAR-05",
-   "zone": "X-BAR",
-   "floor": "site",
-   "type": "ש",
-   "typeName": "שקע",
-   "role": "socket",
-   "label": "שקע כפול מעל המשטח (IP65)",
-   "ITM": [
-    179609.412,
-    576240.535
-   ],
-   "loc": [
-    15.929,
-    12.4
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -1,
-    0
-   ],
-   "floorRel": -0.08,
-   "heightAboveFloor": 1.1,
-   "H": 281.52,
-   "layer": "sockets",
-   "status": "proposal",
-   "heightKey": "counterOut",
-   "wall": "PW4",
-   "panel": "DB-B"
-  },
-  {
-   "id": "X-BAR-06",
-   "zone": "X-BAR",
-   "floor": "site",
-   "type": "מ",
-   "typeName": "תאורה",
-   "role": "wallLight",
-   "label": "גוף תאורה מעל הבר (IP65)",
-   "ITM": [
-    179609.059,
-    576239.384
-   ],
-   "loc": [
-    16.032,
-    11.2
-   ],
-   "mount": "wall",
-   "normalITM": [
-    -0.927,
-    0.374
-   ],
-   "normalLoc": [
-    -1,
-    0
-   ],
-   "floorRel": -0.08,
-   "heightAboveFloor": 2.0,
-   "H": 282.42,
-   "layer": "lighting",
-   "status": "proposal",
-   "heightKey": "barLight",
-   "wall": "PW4",
-   "panel": "DB-B"
-  },
-  {
    "id": "X-POOL-01",
    "zone": "X-POOL",
    "floor": "site",
@@ -13490,36 +13222,6 @@
    "text": "שקעים בחצר: תקשורת – אקסל 0, תוספת 1, במודל 1"
   },
   {
-   "ref": "X-BAR/מ",
-   "ok": true,
-   "text": "בר ליד הבריכה: תאורה – אקסל 0, תוספת 1, במודל 1"
-  },
-  {
-   "ref": "X-BAR/ש",
-   "ok": true,
-   "text": "בר ליד הבריכה: שקע – אקסל 0, תוספת 2, במודל 2"
-  },
-  {
-   "ref": "X-BAR/כ",
-   "ok": true,
-   "text": "בר ליד הבריכה: כוח – אקסל 0, תוספת 2, במודל 2"
-  },
-  {
-   "ref": "X-BAR/ת",
-   "ok": true,
-   "text": "בר ליד הבריכה: תלת פאזי – אקסל 1, תוספת 0, במודל 1"
-  },
-  {
-   "ref": "X-BAR/ר",
-   "ok": true,
-   "text": "בר ליד הבריכה: תריס – אקסל 0, תוספת 0, במודל 0"
-  },
-  {
-   "ref": "X-BAR/נ",
-   "ok": true,
-   "text": "בר ליד הבריכה: תקשורת – אקסל 0, תוספת 0, במודל 0"
-  },
-  {
    "ref": "X-POOL/מ",
    "ok": true,
    "text": "בריכה: תאורה בתוך המים, 12V: תאורה – אקסל 0, תוספת 3, במודל 3"
@@ -14555,36 +14257,6 @@
    "text": "X-YARD-05: גובה 0.4 לפי הטבלה (outdoorSocket)"
   },
   {
-   "ref": "X-BAR-01/h",
-   "ok": true,
-   "text": "X-BAR-01: גובה 1.2 לפי הטבלה (charger)"
-  },
-  {
-   "ref": "X-BAR-02/h",
-   "ok": true,
-   "text": "X-BAR-02: גובה 0.4 לפי הטבלה (outdoorSocket)"
-  },
-  {
-   "ref": "X-BAR-03/h",
-   "ok": true,
-   "text": "X-BAR-03: גובה 1.1 לפי הטבלה (counterOut)"
-  },
-  {
-   "ref": "X-BAR-04/h",
-   "ok": true,
-   "text": "X-BAR-04: גובה 1.1 לפי הטבלה (counterOut)"
-  },
-  {
-   "ref": "X-BAR-05/h",
-   "ok": true,
-   "text": "X-BAR-05: גובה 1.1 לפי הטבלה (counterOut)"
-  },
-  {
-   "ref": "X-BAR-06/h",
-   "ok": true,
-   "text": "X-BAR-06: גובה 2.0 לפי הטבלה (barLight)"
-  },
-  {
    "ref": "X-POOL-01/h",
    "ok": true,
    "text": "X-POOL-01: גובה -0.6 לפי הטבלה (poolLight)"
@@ -14739,19 +14411,19 @@
    "מ": 91,
    "ש": 80,
    "כ": 25,
-   "ת": 3,
+   "ת": 2,
    "ר": 8,
    "נ": 10
   },
   "placed": {
-   "מ": 117,
-   "ש": 71,
-   "כ": 31,
-   "ת": 3,
+   "מ": 116,
+   "ש": 69,
+   "כ": 29,
+   "ת": 2,
    "ר": 8,
    "נ": 14
   },
-  "points": 272,
+  "points": 266,
   "switchStations": 31,
   "coves_m": 54.594,
   "checksFailed": 0

@@ -50,7 +50,8 @@ export function buildSite(ctx) {
     const pin = new THREE.Mesh(new THREE.CylinderGeometry(display.labels.pointMarkerRadius_m * 0.4, display.labels.pointMarkerRadius_m * 0.4, 1, 12), pinMat);
     pin.position.copy(coords.toLocal(p.E, p.N, h + 0.5));
     pin.castShadow = true;
-    g1.add(pin);
+    const box = data.electricalSupply?.meterCabinet?.ringITM, cab = box && Math.hypot(p.E - box.reduce((s, q) => s + q[0], 0) / box.length, p.N - box.reduce((s, q) => s + q[1], 0) / box.length) < Math.max(...box.map(q => Math.hypot(q[0] - box[0][0], q[1] - box[0][1]))) / 2;
+    if (!cab) g1.add(pin);   // a corner of the plot stands in the meter cabinet: the pin would go through the board, its name stays
     g1.add(label(`${name}`, 'pt', coords.toLocal(p.E, p.N, h + 1.15), `נקודת גבול ${name}\nE ${p.E.toFixed(3)}\nN ${p.N.toFixed(3)}`));
   }
   // edge lengths (computed from the source coordinates; arc edge uses R)

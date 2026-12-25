@@ -40,7 +40,21 @@
  "unitConduitColor": "#c62828",
  "unitPanelColor": "#e3e5e8",
  "surfaceConduitColor": "#9e9e9e",
- "points": {"fan": {"_doc": "מאוורר: מידות תצוגה בלבד", "rod_m": 0.014, "color": "#3b3f43", "hubR_m": 0.1, "lampR_m": 0.09, "hubH_m": 0.14, "blades": 4, "blade_m": 0.58, "bladeW_m": 0.13, "bladeT_m": 0.012, "pitch": 0.22, "speed": 9},
+ "points": {
+  "fan": {
+   "_doc": "מאוורר: מידות תצוגה בלבד",
+   "rod_m": 0.014,
+   "color": "#3b3f43",
+   "hubR_m": 0.1,
+   "lampR_m": 0.09,
+   "hubH_m": 0.14,
+   "blades": 4,
+   "blade_m": 0.58,
+   "bladeW_m": 0.13,
+   "bladeT_m": 0.012,
+   "pitch": 0.22,
+   "speed": 9
+  },
   "_doc": "ח4 – קבועי תצוגה לנקודות (לא מידות של הבית)",
   "statusLabel": "הצעה לאישור (ח4)",
   "tint": "#ffb74d",
@@ -54,7 +68,10 @@
    "switch": "#eceff1"
   },
   "rockerColor": "#455a64",
-  "stub_m": [0.12, 0.1],
+  "stub_m": [
+   0.12,
+   0.1
+  ],
   "plate_m": 0.085,
   "plateDepth_m": 0.014,
   "outletR_m": 0.024,
@@ -62,9 +79,21 @@
   "wallGap_m": 0.012,
   "ceilingR_m": 0.06,
   "ceilingH_m": 0.025,
-  "downlight": {"_doc": "גוף שקוע בגבס (תצוגה)", "rim_m": 0.014, "proud_m": 0.002, "deep_m": 0.012, "body_m": 0.07, "rimColor": "#fbfbf9", "bodyColor": "#8b9196"},
+  "downlight": {
+   "_doc": "גוף שקוע בגבס (תצוגה)",
+   "rim_m": 0.014,
+   "proud_m": 0.002,
+   "deep_m": 0.012,
+   "body_m": 0.07,
+   "rimColor": "#fbfbf9",
+   "bodyColor": "#8b9196"
+  },
   "floorBox_m": 0.12,
-  "acBox_m": [0.16, 0.12, 0.08],
+  "acBox_m": [
+   0.16,
+   0.12,
+   0.08
+  ],
   "plenumBox_m": [
    1.0,
    0.25,
@@ -102,7 +131,15 @@
    "room_m": 3.2,
    "near_m": 0.6,
    "_room": "בתוך חדר: מה שייך לקיר שלו (edge), כמה לפני הפנים מציירים (out), צעד החיתוך, מילוי הרצפה, מסגרת סביב מתג או שקע",
-   "edge_m": 0.06, "out_m": 0.022, "step_m": 0.05, "fill_m": 0.35, "over_m": 0.05, "lift_m": 0.01, "frame_m": 0.115, "frameDeep_m": 0.016, "every_s": 0.25,
+   "edge_m": 0.06,
+   "out_m": 0.022,
+   "step_m": 0.05,
+   "fill_m": 0.35,
+   "over_m": 0.05,
+   "lift_m": 0.01,
+   "frame_m": 0.115,
+   "frameDeep_m": 0.016,
+   "every_s": 0.25,
    "roomOpacity": 0.38,
    "signMin_m": 0.4,
    "spot_m": 0.09,
@@ -129,7 +166,7 @@
    "lever": "#1d2329",
    "leverH_m": 0.018,
    "stripeH_m": 0.012,
-   "doorOpacity": 0.22,
+   "doorOpacity": 0.06,
    "recess_m": 0.05,
    "back": "#c9ced3"
   }
@@ -175,5 +212,48 @@
   "ledOn": "#27d07a",
   "ledOff": "#8d949a",
   "ledTrip": "#ff7a00"
+ },
+ "conduit": {
+  "_doc": "מראה הצינור השרשורי: צלעות, כיפופים, מופה בקצה, שלט שם. תצוגה בלבד, הקוטר מהנתונים",
+  "pitch_m": 0.012,
+  "rib_m": 0.0035,
+  "ribNormal": 0.9,
+  "ribDark": 0.32,
+  "ribbed_m": 1.1,
+  "bendR_D": 2.2,
+  "gland": "#2b3035",
+  "nut": "#3d444a",
+  "seal": "#16191c",
+  "cap": "#f5c542",
+  "tag_m": [
+   0.11,
+   0.034
+  ],
+  "inCabinet_m": [
+   0.17,
+   0.06
+  ],
+  "cabinetEndBelow_m": [0.3, 0.12],
+  "cores": [
+   "#8a4b22",
+   "#23262a",
+   "#8b9096",
+   "#3f8fd6",
+   "#7dbb3c"
+  ],
+  "unit1Color": "#b3261e",
+  "unit2Color": "#8e2a6b"
+ },
+ "boardFront": {
+  "_doc": "חזית הלוח במודל: התמונה מהשלט על גוף תלת ממדי. המאזים מוצגים גדולים מהמציאות כדי שיהיה קל לזהות. תצוגה",
+  "device_m": 0.034,
+  "pillarDepth": 0.7,
+  "mainLever": "#1f6fb8",
+  "margin": 0.94,
+  "px": 2,
+  "pxPhone": 1.4,
+  "redraw_ms": 250,
+  "rim": "#c4cacf",
+  "rim_m": 0.016
  }
 }

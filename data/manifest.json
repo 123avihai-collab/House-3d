@@ -96,6 +96,7 @@
   "frontStreet": "data/site/front-street.json",
   "pileBearing": "data/structure/pile-bearing.json",
   "claddingStone": "data/finishes/cladding/stone.json",
+  "planters": "data/site/planters.json",
   "gateApron": "data/site/gate-apron.json",
   "version": "data/config/version.json",
   "slabDisplay": "data/structure/slab-display.json",

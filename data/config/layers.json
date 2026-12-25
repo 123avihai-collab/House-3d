@@ -49,6 +49,7 @@
       {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
       {"label": "כניסת החניה", "layers": ["gateApron"]},
       {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]},
+      {"label": "אדנית בנויה", "layers": ["planters"]},
       {"label": "חיפוי החומה: אבן לכל הגובה (חלופה)", "layers": ["claddingStoneFull"]},
       {"label": "חיפוי החומה: עוגנים", "layers": ["claddingAnchors"]},
       {"label": "חיפוי החומה: פירוק שכבות", "layers": ["claddingDetail"]} ] },
@@ -223,6 +224,12 @@
    "system": "site",
    "implemented": true,
    "layers": [
+    {
+     "id": "planters",
+     "label": "אדנית בנויה ליד פרגולת החניה",
+     "visible": true,
+     "onAtOpen": true
+    },
     {
      "id": "gardenTurf",
      "label": "דשא סינטטי 3 ס\"מ – גינה צפונית + גינה בחזית",

@@ -35,7 +35,7 @@ export class PlansView {
   }
   // the element's own place on its sheet: { sheet, key } or null
   static where(comp) {
-    const t = comp?.tags, id = comp?.meta.parts?.[0] || String(comp?.meta.id || '').split(/[·→~]/)[0].replace(/^(BS\d).*/, '$1'); if (!id || comp.meta.kind === 'ghost' || comp.meta.noPlan) return null;
+    const t = comp?.tags, id = comp?.meta.parts?.[0] || String(comp?.meta.id || '').split(/[·→~]/)[0].replace(/^(BS\d).*/, '$1'); if (!id || comp.meta.kind === 'ghost') return null;
     const kind = Object.keys(LAYER).find(k => LAYER[k].test(t.layer) && (t.layer !== 'groundMamad' || /^G[WS]\d/.test(id) && (k === 'wall') === id.startsWith('GW'))); if (!kind) return null;
     const sheet = /^(piles|pileCaps|perimeterFootings)$/.test(t.layer) ? 'K-400' : /^(basementWalls|slabs|groundBeams)$/.test(t.layer) ? 'K-11' : /^(groundCeiling|groundCeilingBeams|firstWalls|firstColumns)$/.test(t.layer) ? 'K-31' : /^(firstCeiling|roofCeilingBeams|roofWalls)$/.test(t.layer) ? 'K-41' : 'K-21';
     return { sheet, key: `${kind}:${kind === 'column' && sheet !== 'K-400' ? id.split('@')[0] : id}` };

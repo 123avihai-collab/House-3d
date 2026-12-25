@@ -408,7 +408,7 @@ class Tree:
             row = [x for e in r['ends'] if e in self.up and self.chain[e][-1] == r['i'] for x in ((RS['v'] if r['ax'] else (RS['face_u'], RS['face_u'] + RS['boxDepth_m'])) if self.fl == 'ground' and math.dist(self.ends[e][1:], RC) < 0.4 else (self.ends[e][2 - r['ax']],))]; lo, hi = ext(r); last = r['cells'][-1]; goal = {round(self.ends[e][2 - r['ax']], 3) for e in r['ends'] if self.ends[e][0] == last and len(r['ends']) == 1}; c0 = r['c']; best = None
             cand = [c0 + s * RT['laneTry_m'] * i for i in range(0, int(RT['laneShift_m'] / RT['laneTry_m']) + 1) for s in ((1, -1) if i else (1,))] + [g for g in goal if abs(g - c0) < 0.2]
             F_ = next((RT['footU'][n_] for n_, P_ in PANEL.items() if n_ in RT['footU'] and self.fl == P_['fl'] and 'at' in P_ and math.dist(self.root, P_['at']) < 1), None)
-            if self.fl == ('first', 'high') and r['ax'] == 0 and all(e[0] in RF['into'] for e in r['ends']) and last[0] * G < RF['at'][0] + 0.3: cand = [RF['at'][1]]   # the bundle arrives right over the board of the first floor
+            if self.fl == ('first', 'high') and r['ax'] == 0 and any(e[0] in RF['into'] for e in r['ends']) and last[0] * G < RF['at'][0] + 0.3: cand = [RF['at'][1]]   # the bundle arrives right over the board of the first floor
             if self.fl == ('first', 'high') and r['ax'] == 0 and r['up'] is None and math.dist(self.root, PANEL['DB-F']['at']) < 0.3: cand = [PANEL['DB-F']['at'][1] + DF['topShift_m']]   # and what leaves that board stands beside it
             if F_ and r['up'] is None and r['ax'] == self.normAx and r['w'] > 0.5: cand = [F_[0] + r['w'] / 2]   # the bank starts at the foot of the board, so its lines leave straight
             for c in cand:
@@ -492,6 +492,10 @@ def straightV(cid, at):
 
 
 CONC2 = {fl: concAt(slabTop[fl] + 0.05).buffer(-0.03).union(void if fl == 'ground' else Polygon()) for fl in slabTop}
+ACBOX = defaultdict(list)   # the concealed air conditioners (tools/hvac): the conduits go around them
+for u_ in J('data/hvac/hvac.json')['units']:   # the unit with its plenum and its short duct
+    q_ = [box(c_[0] - s_['s'][0] / 2, c_[1] - s_['s'][2] / 2, c_[0] + s_['s'][0] / 2, c_[1] + s_['s'][2] / 2) for it_ in J('data/hvac/hvac.json')['items'] if it_['id'] in (u_['id'], 'D-' + u_['id']) for s_ in it_['shapes'] if s_['t'] == 'box' for c_ in [loc(s_['c'])]]
+    ACBOX[u_['floor']].append(box(*unary_union(q_).bounds).buffer(0.03, join_style=2))
 topAt = {}; backOf = {}; slotF = {}; topOf = {}; TREES = {}; DIA = {}; slotOf = {}; riserOf = {}; fanTo = {}; exitsOf = {}; PASS = 0; RC = (sum(RS['v']) / 2, RS['face_u'] - 0.25)   # in front of the riser
 def slotAt(cid):
     """the place of a line in the riser"""
@@ -565,6 +569,7 @@ for PASS in (0, 1):
             for e, ch in T.chain.items():
                 if ch: al[e[0]] = T.lane(ch[0], e[0])
                 if ch and e[0] in RF['order'] and T.runs[ch[-1]]['ax'] == 0: slotF[e[0]] = r3(T.lane(ch[-1], e[0]))   # the sleeve stands where the lane arrives
+            for c_ in [e[0] for e, ch in T.chain.items() if pn == 'DB-F' and ch and T.runs[ch[0]]['ax'] == 1]: al[c_] = r3(max(x for k_, x in al.items() if k_ != c_) + RF['pitch_m'])   # goes along the wall itself: the last one in the row
             for i, c_ in enumerate(sorted(al, key=al.get)): topAt[c_] = (i, len(al), al[c_])
             if pn == 'MDB': topAt[RF['toRoof']] = (len(al), len(al))   # straight on to the roof, beside the others
         for pn, P in PANEL.items():
@@ -707,7 +712,7 @@ for PASS in (0, 1):
         chains = c['_chains'] = []
         def chain(cn, at, zc, L, us, kindC, fl, sw, drop):
             """the lamps of one switch on one conduit, lamp to lamp (Avihai 25.12.2026: "הם אמורים לרוץ על אותו קו"): the shortest order, in straight rows"""
-            zz = zc + (-RT['chainBelow_m'] if kindC == 'plenum' else RT['chainBelow_m'] / 2); E = []
+            zz = zc + (-RT['chainBelowAt'].get(us[0]['zone'], RT['chainBelow_m']) if kindC == 'plenum' else RT['chainBelow_m'] / 2); E = []
             for p in us:
                 if p['mount'] == 'ceiling': E.append((p, tuple(p['loc']), None))
                 else: face, q, kd = climb(cid, p, *p['loc'], p['normalLoc'], p['H'] - H0, zz, D); E.append((p, q, kd))
@@ -726,6 +731,9 @@ for PASS in (0, 1):
             for i in seq[::-1]:
                 p, b, kd = E[i]; ways = [[a, b]] if min(abs(a[0] - b[0]), abs(a[1] - b[1])) < 2e-3 else [[a, (b[0], a[1]), b], [a, (a[0], b[1]), b]]
                 q = min(ways, key=lambda q: (round((LineString(q).intersection(hard).length if kindC == 'plenum' else 0) + (LineString(q).length - LineString(q).intersection(cn.area).length), 2), prev is not None and abs(q[1][prev] - a[prev]) > 1e-3))
+                hit = [k_ for k_ in ACBOX.get(fl, []) if LineString(q).intersects(k_)] if kindC == 'plenum' else []
+                if hit:   # an air conditioner in the way: around the back of it, beside the wall
+                    j_ = 0 if abs(a[0] - b[0]) < abs(a[1] - b[1]) else 1; x_ = min((hit[0].bounds[j_] - 0.05, hit[0].bounds[j_ + 2] + 0.05), key=lambda x: abs(x - a[j_]) + abs(x - b[j_])); q = [a, (x_, a[1]) if j_ == 0 else (a[0], x_), (x_, b[1]) if j_ == 0 else (b[0], x_), b]
                 L += seg(kindC, [(*x, zz) for x in q], fl); way += q[1:]; prev = 0 if abs(q[-1][0] - q[-2][0]) < 1e-3 else 1; a = b
                 reach(L + (seg(kindC, [(*b, zz), (*b, p['H'] - H0)], fl, lead=drop) if kd is None else seg(kd, [(*b, zz), *into(p, b, p['H'] - H0, zz)], fl)), p)
             for s_ in segs[i0:]: s_['sw'] = sw['id']   # after the switch: dead when it is off

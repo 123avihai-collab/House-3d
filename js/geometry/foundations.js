@@ -89,12 +89,6 @@ export function buildFoundations(ctx) {
       rows: [['רוחב × גובה', `${Math.round(w * 100)} × ${Math.round((O.headRel - O.finishRel) * 100)} ס"מ`], ['מעל הדלת', `קורה ${O.under}, תחתית ${coords.fmtRel(O.headRel)}. לא נשאר גובה לדלת רגילה`], ['סטטוס', '⚠ לא בתוכניות. צריך אישור אדריכל וקונסטרוקטור']], note: g.source, source: g.source });
     scene.add(q);
   }
-  // what K-11 leaves open round the window of the yard: closed while the plan is shown
-  if (DW?.close) {
-    for (const [list, id, variant] of [[DW.close.pieces, '', { change: doorCh.id, show: 'original' }], [DW.close.head, '-H', null]]) {   // under the window: cast by the change itself (fill) when it is shown. Over it: in both
-    const g = new THREE.Group(); for (const p of list) { const m = prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), concWall); g.add(m, edges(m, D.provisionalEdgeColor)); }
-    registry.add(g, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'basementWalls' }, { id: `CLOSE-${doorCh.doorway.closeWindow}${id}`, noPlan: true, name: DW.close.name, status: 'provisional', ...(variant ? { variant } : {}), note: DW.close.note, source: 'אביחי 25.12.2026. אין תוכנית' }); scene.add(g); }
-  }
   // the cancelled beams (red ghosts) and what is cast in their place
   if (doorCh) {
     const on = { change: doorCh.id, show: 'changed' }, tags = { floor: 'unit', system: 'structure', stage: 'walls' };

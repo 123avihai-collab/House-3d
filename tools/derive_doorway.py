@@ -63,21 +63,6 @@ def beams_of(o):
         for v in o: yield from beams_of(v)
 
 
-def plan_closure(c, d, fr, ops, beams, rect, solid, z0):
-    """the plan as it is, without the change: under the beam at the side of the yard, and over the window in it, K-11 shows no wall. Closed by us (Avihai 25.12.2026: piles were seen through it)"""
-    b, k = beams[d['closeUnderBeam']], d['closeUnderBeam']; w = ops[d['closeWindow']]; gap = rect[k].difference(solid.buffer(0.002))
-    low, top = pieces(gap, z0, b['bottomRel']), pieces(LineString([[w['centerITM'][i] + q * w['axisITM'][i] * w['width_m'] / 2 for i in (0, 1)] for q in (-1, 1)]).buffer(beams[k]['width_m'] / 2 + 0.05, cap_style=2).intersection(rect[k]), w['headRel'], d['ceilingRel'])
-    # its plaster: inside from the floor and over the window, outside over the window only (below it is the ground)
-    (ex, ey), (ux, uy), hw, t = w['centerITM'], w['axisITM'], w['width_m'] / 2, beams[k]['width_m'] / 2; n = (-uy, ux); cen = b['axisITM'][0]; add = []
-    ex, ey = [ex + ((cen[0] - ex) * n[0] + (cen[1] - ey) * n[1]) * n[0], ey + ((cen[0] - ex) * n[0] + (cen[1] - ey) * n[1]) * n[1]]
-    mid = P(ops[d['window']]['cutITM']).centroid; out_ = 1 if (mid.x - ex) * n[0] + (mid.y - ey) * n[1] > 0 else -1     # the yard is on the side of the other window
-    for sg, ty, zs in ((-out_, 'interior', [(z0, b['bottomRel']), (w['headRel'], d['ceilingRel'])]), (out_, 'exterior', [(w['headRel'], d['ceilingRel'])])):
-        at = lambda q: [round(ex + q * ux + sg * n[0] * t, 3), round(ey + q * uy + sg * n[1] * t, 3)]
-        for lo, hi in zs: add.append(dict(kind='wall', key=f"unit|close|{d['closeWindow']}|{ty}|{lo}", floor='unit', side='in', owner=f"close-{d['closeWindow']}", a=at(-hw), b=at(hw), normal=[round(sg * n[0], 3), round(sg * n[1], 3)], z0=lo, z1=hi, openings=[], net=round(2 * hw * (hi - lo), 3),
-                                          type=ty, defaultType=ty, overridden=False, status='provisional', typeReason=d['closeName']))
-    return dict(name=d['closeName'], pieces=low, head=top, note=d['closeNote']), add
-
-
 def main():
     fr, jd = J('data/structure/framing.json'), J('data/structure/joint-display.json')
     ops = {o['id']: o for o in J('data/architecture/openings.json')['openings']}
@@ -117,9 +102,8 @@ def main():
             fill += pieces(rect[k].intersection(solid).difference(done), b['bottomRel'], b['topRel'])
             if k == d['closeUnderBeam']: fill += pieces(rect[k].difference(solid.buffer(0.002)).difference(done), z0, z1)
             done = done.union(rect[k].buffer(0.001))
-        close, add = plan_closure(c, d, fr, ops, beams, rect, solid, z0)
         if not walls: raise SystemExit(f"{c['id']}: no wall under {d['window']}")
-        out['changes'][c['id']] = dict(walls=walls, fill=fill, close=close, plaster=dict(replaces=[], add=add), door=dict(centerITM=[round(x, 4) for x in cen], width_m=round(W, 3), axisITM=o['axisITM'], headRel=o['headRel']), beams={k: dict(ringITM=r3(rect[k].exterior), bottomRel=b['bottomRel'], topRel=b['topRel']) for k, b in beams.items()}, source=d['source'])
+        out['changes'][c['id']] = dict(walls=walls, fill=fill, door=dict(centerITM=[round(x, 4) for x in cen], width_m=round(W, 3), axisITM=o['axisITM'], headRel=o['headRel']), beams={k: dict(ringITM=r3(rect[k].exterior), bottomRel=b['bottomRel'], topRel=b['topRel']) for k, b in beams.items()}, source=d['source'])
         print(c['id'], {k: v['removed_m3'] for k, v in walls.items()}, 'fill', len(fill), [(round(P(f['ringITM']).area, 3), f['bottomRel'], f['topRel']) for f in fill])
     s = json.dumps(out, ensure_ascii=False, indent=1); path = os.path.join(ROOT, OUT)
     if '--check' in sys.argv:

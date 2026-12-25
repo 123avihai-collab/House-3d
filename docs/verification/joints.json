@@ -19,7 +19,7 @@
   ],
   "under-beam": [
    37,
-   2.491
+   2.56
   ],
   "yard": [
    15,
@@ -1256,7 +1256,7 @@
    "b": "basement:BW1",
    "owner": "found:B-34",
    "rule": "under-beam",
-   "volume_m3": 0.0549,
+   "volume_m3": 0.0889,
    "height_m": 0.45
   },
   {
@@ -1272,7 +1272,7 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:B-34",
    "rule": "under-beam",
-   "volume_m3": 0.0549,
+   "volume_m3": 0.0889,
    "height_m": 0.45
   },
   {

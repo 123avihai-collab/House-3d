@@ -1,0 +1,29 @@
+partdown 3
+part "מפצל T תבריג פנימי ½" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 42250511"
+  // rough: measured from the maker's photo, no drawing published
+  sketch run_1_half on xz { o = polygon([[-23 mm, 0 mm], [-23 mm, 11.8 mm], [23 mm, 11.8 mm], [23 mm, 0 mm]]) }
+  run_1 = revolve(run_1_half, axis: x)
+  sketch lip_2_half on xz { o = polygon([[18 mm, 0 mm], [18 mm, 11.8 mm], [18.6 mm, 12.7 mm], [23.6 mm, 12.7 mm], [24 mm, 12.3 mm], [24 mm, 0 mm]]) }
+  lip_2 = revolve(lip_2_half, axis: x)
+  sketch lip_3_half on xz { o = polygon([[-18 mm, 0 mm], [-18 mm, 11.8 mm], [-18.6 mm, 12.7 mm], [-23.6 mm, 12.7 mm], [-24 mm, 12.3 mm], [-24 mm, 0 mm]]) }
+  lip_3 = revolve(lip_3_half, axis: x)
+  sketch branch_4_half on xz { o = polygon([[0 mm, 0 mm], [11.8 mm, 0 mm], [11.8 mm, 23 mm], [0 mm, 23 mm]]) }
+  branch_4 = revolve(branch_4_half, axis: y)
+  sketch lip_5_half on xz { o = polygon([[0 mm, 18.5 mm], [11.8 mm, 18.5 mm], [12.7 mm, 19.1 mm], [12.7 mm, 24.1 mm], [12.3 mm, 24.5 mm], [0 mm, 24.5 mm]]) }
+  lip_5 = revolve(lip_5_half, axis: y)
+  sketch bore_6_half on xz { o = polygon([[-20 mm, 0 mm], [-20 mm, 8.7 mm], [20 mm, 8.7 mm], [20 mm, 0 mm]]) }
+  bore_6 = cut(bore_6_half, axis: x)
+  sketch bore_7_half on xz { o = polygon([[0 mm, 0 mm], [8.7 mm, 0 mm], [8.7 mm, 20 mm], [0 mm, 20 mm]]) }
+  bore_7 = cut(bore_7_half, axis: y)
+  sketch inner_thread_8_half on xz { o = polygon([[24.5 mm, 0 mm], [24.5 mm, 10.927 mm], [24 mm, 10.877 mm], [22.6 mm, 9.316 mm], [21.693 mm, 10.477 mm], [20.786 mm, 9.316 mm], [19.879 mm, 10.477 mm], [18.972 mm, 9.316 mm], [18.065 mm, 10.477 mm], [17.158 mm, 9.316 mm], [16.251 mm, 10.477 mm], [15.344 mm, 9.316 mm], [14.437 mm, 10.477 mm], [13.53 mm, 9.316 mm], [12.623 mm, 10.477 mm], [11.716 mm, 9.316 mm], [10.99 mm, 9.316 mm], [10.99 mm, 0 mm]]) }
+  inner_thread_8 = cut(inner_thread_8_half, axis: x)
+  sketch inner_thread_9_half on xz { o = polygon([[-24.5 mm, 0 mm], [-24.5 mm, 10.927 mm], [-24 mm, 10.877 mm], [-22.6 mm, 9.316 mm], [-21.693 mm, 10.477 mm], [-20.786 mm, 9.316 mm], [-19.879 mm, 10.477 mm], [-18.972 mm, 9.316 mm], [-18.065 mm, 10.477 mm], [-17.158 mm, 9.316 mm], [-16.251 mm, 10.477 mm], [-15.344 mm, 9.316 mm], [-14.437 mm, 10.477 mm], [-13.53 mm, 9.316 mm], [-12.623 mm, 10.477 mm], [-11.716 mm, 9.316 mm], [-10.99 mm, 9.316 mm], [-10.99 mm, 0 mm]]) }
+  inner_thread_9 = cut(inner_thread_9_half, axis: x)
+  sketch inner_thread_10_half on xz { o = polygon([[0 mm, 25 mm], [10.927 mm, 25 mm], [10.877 mm, 24.5 mm], [9.316 mm, 23.1 mm], [10.477 mm, 22.193 mm], [9.316 mm, 21.286 mm], [10.477 mm, 20.379 mm], [9.316 mm, 19.472 mm], [10.477 mm, 18.565 mm], [9.316 mm, 17.658 mm], [10.477 mm, 16.751 mm], [9.316 mm, 15.844 mm], [10.477 mm, 14.937 mm], [9.316 mm, 14.03 mm], [10.477 mm, 13.123 mm], [9.316 mm, 12.216 mm], [9.316 mm, 11.49 mm], [0 mm, 11.49 mm]]) }
+  inner_thread_10 = cut(inner_thread_10_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

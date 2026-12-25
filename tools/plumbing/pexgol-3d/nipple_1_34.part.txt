@@ -1,0 +1,23 @@
+partdown 3
+part "ניפל מעבר 1×¾" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 27420710"
+  // rough: measured from the maker's photo, no drawing published
+  sketch hex_1_plan on yz(10.5 mm) { o = ngon(6, across: 32 mm) }
+  hex_1 = extrude(hex_1_plan, 7 mm)
+  sketch bevel_2_half on xz { o = polygon([[10 mm, 16 mm], [10 mm, 19.475 mm], [12.411 mm, 19.475 mm], [10.5 mm, 16 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[18 mm, 16 mm], [18 mm, 19.475 mm], [15.589 mm, 19.475 mm], [17.5 mm, 16 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch thread_4_half on xz { o = polygon([[11 mm, 0 mm], [11 mm, 15.146 mm], [10.436 mm, 15.146 mm], [9.281 mm, 16.625 mm], [8.127 mm, 15.146 mm], [6.973 mm, 16.625 mm], [5.818 mm, 15.146 mm], [4.663 mm, 16.625 mm], [3.509 mm, 15.146 mm], [2.354 mm, 16.625 mm], [1.2 mm, 15.146 mm], [0 mm, 14.846 mm], [0 mm, 0 mm]]) }
+  thread_4 = revolve(thread_4_half, axis: x)
+  sketch thread_5_half on xz { o = polygon([[17 mm, 0 mm], [17 mm, 12.058 mm], [17.73 mm, 12.058 mm], [18.637 mm, 13.22 mm], [19.544 mm, 12.058 mm], [20.451 mm, 13.22 mm], [21.358 mm, 12.058 mm], [22.265 mm, 13.22 mm], [23.172 mm, 12.058 mm], [24.079 mm, 13.22 mm], [24.986 mm, 12.058 mm], [25.893 mm, 13.22 mm], [26.8 mm, 12.058 mm], [28 mm, 11.758 mm], [28 mm, 0 mm]]) }
+  thread_5 = revolve(thread_5_half, axis: x)
+  sketch bore_6_half on xz { o = polygon([[-1 mm, 0 mm], [-1 mm, 12.6 mm], [13 mm, 12.6 mm], [13 mm, 0 mm]]) }
+  bore_6 = cut(bore_6_half, axis: x)
+  sketch bore_7_half on xz { o = polygon([[0 mm, 0 mm], [0 mm, 9.8 mm], [29 mm, 9.8 mm], [29 mm, 0 mm]]) }
+  bore_7 = cut(bore_7_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

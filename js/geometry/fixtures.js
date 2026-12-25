@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { indoor } from '../core/materials.js';
+import { fallAt } from '../../src/tiling/layout.js';
 
 // The sanitary fixtures at the architect's places – data/plumbing/fixtures.json (tools/plumbing/build_fixtures.py): the concealed toilet frame in its niche in
 // the block wall, the toilet, the basins, the showers, the bath as an alternative in the long showers, and the pipes from them to the lines that exist. The niche is
@@ -32,25 +33,38 @@ export function buildFixtures({ data, coords, registry, scene, display, material
     g.applyMatrix4(new THREE.Matrix4().makeBasis(x, dir(s.intoDir), up).setPosition(coords.toLocal(...s.originITM, coords.H0 + s.finishRel))); g.updateMatrixWorld(true); return g;
   };
   const sets = (id, group) => X.sets.find(s => s.id === id && s.group === group), PAN = D.pan, IN_WALL = D.inWall;
+  const lines = (pairs, mat) => new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pairs), mat), arrowMat = new THREE.LineBasicMaterial({ color: D.slopeArrow }), closureMat = new THREE.MeshStandardMaterial({ color: D.closure, roughness: 0.95, side: THREE.DoubleSide });
   for (const w of X.wc) {
-    const S0 = sets(w.id, 'wc'), g = setOf(S0, id => !PAN.includes(id)), pan = setOf(S0, id => PAN.includes(id));
+    const S0 = sets(w.id, 'wc'), CL = X.closure, g = setOf(S0, id => !PAN.includes(id)), pan = setOf(S0, id => PAN.includes(id));
     const T = P.typical, C = X.clashes.filter(c => c.fixture === w.id);
     put(g, w.floor, 'wcFrames', { id: `FR-${w.id}`, name: `מתקן אסלה סמויה: ${w.label}`, kind: 'wcFrame', source: `${w.source} · ${P.name}`,
       rows: [['מתקן', P.name], ['רוחב × גובה × עומק', `${P.width_m * 100} × ${P.height_m * 100} × ${cm(P.depth_m)}`], ['קיר', `${w.wall}, מתחת לחלון ${w.window}`], ['נשאר מאחור', `${cm(w.behind_m)} בלוק`], ['עד אדן החלון', cm(w.underSill_m)],
         ['יציאה לביוב', `${cm(T.drainCentre_m)} מהריצוף (מקובל)`], ['ברגים לאסלה', `${cm(T.bolts_m)} מהריצוף, מרווח ${cm(T.boltSpacing_m)} (מקובל)`], ['צינור הדחה', `${cm(T.flushPipe_m)} מהריצוף (מקובל)`], ...C.map(c => ['התנגשות', `קורה ${c.beam}, ${cm(c.z[1] - c.z[0])} מהריצוף`])],
       note: `המיקום לפי האדריכל. ${P.typicalNote}.` });
+    // how the niche is closed before the slabs: plaster on a mesh, over the frame and onto the blocks, open where the parts of the frame come out
+    { const n = X.niches.find(c => c.id === `NI-${w.id}`), h = (n.s[1] - n.s[0]) / 2 + CL.overlap_m, sh = new THREE.Shape([[-h, 0], [h, 0], [h, P.height_m + CL.overlap_m], [-h, P.height_m + CL.overlap_m]].map(p => new THREE.Vector2(...p)));
+      for (const o of CL.holes) sh.holes.push(new THREE.Path([[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([a, b]) => new THREE.Vector2(o.x + a * o.w / 2, o.z + b * o.h / 2))));
+      const e = new THREE.ExtrudeGeometry(sh, { depth: CL.thickness_m, bevelEnabled: false }), m = new THREE.Mesh(e, closureMat), c = new THREE.Group(); m.castShadow = m.receiveShadow = true; const net = []; for (let u = -h; u <= h + 1e-6; u += D.meshStep_m) net.push(new THREE.Vector3(u, 0, 0), new THREE.Vector3(u, P.height_m + CL.overlap_m, 0)); for (let v = 0; v <= P.height_m + CL.overlap_m; v += D.meshStep_m) net.push(new THREE.Vector3(-h, v, 0), new THREE.Vector3(h, v, 0));
+      const nl = lines(net, new THREE.LineBasicMaterial({ color: D.meshColor, transparent: true, opacity: D.meshOpacity })); nl.position.z = CL.thickness_m + D.lift_m; c.add(m, nl); const x = dir(S0.alongDir); if (S0.mirror) x.negate(); const out = dir(S0.intoDir).negate();
+      c.applyMatrix4(new THREE.Matrix4().makeBasis(x, up, out).setPosition(coords.toLocal(...S0.originITM, coords.H0 + S0.finishRel)));
+      put(c, w.floor, 'wcClosure', { id: `CV-${w.id}`, name: `סגירת הגומחה לפני החיפוי: ${w.label}`, kind: 'wcClosure', source: CL.source, rows: [['איך סוגרים', CL.text], ['עובי הטיח', `${cm(CL.thickness_m)} (הנחה)`], ['חפיפה על הבלוקים', `${cm(CL.overlap_m)} (הנחה)`]], note: 'לאשר מול הוראות ההתקנה של Geberit.' }); }
     put(pan, w.floor, 'toilets', { id: `WC-${w.id}`, name: `אסלה תלויה: ${w.label}`, kind: 'toilet', source: w.source, rows: [['רוחב × בליטה מהקיר', `${cm(D.panCard[0])} × ${cm(D.panCard[1])}`], ['גובה המושב', `${cm(D.panCard[2])} מהריצוף (מקובל)`]], note: 'המתאר (36×56) לפי האדריכל. הדגם עוד לא נבחר, הצורה להמחשה.' });
   }
   const shape = (ring, hole) => { const pts = (r) => r.map(([E, N]) => { const [x, z] = coords.xz(E, N); return new THREE.Vector2(x, -z); }), s = new THREE.Shape(pts(ring)); if (hole) s.holes.push(new THREE.Path(pts(hole))); return s; };
   const body = (s, z0, z1) => { const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, z0, 0); return g; };
   const line = new THREE.LineBasicMaterial({ color: D.edge }), white = new THREE.MeshStandardMaterial({ color: D.basin, roughness: 0.25 }), water = new THREE.MeshStandardMaterial({ color: D.shower, roughness: 0.6, transparent: true, opacity: D.showerOpacity, depthWrite: false }), steel = new THREE.MeshStandardMaterial({ color: D.drain, roughness: 0.4, metalness: 0.5 });
   for (const s of X.showers) {
-    const g = new THREE.Group(), geo = body(shape(s.ringITM), s.z[0], s.z[1] + D.lift_m), at = ([E, N]) => { const [x, z] = coords.xz(E, N); return new THREE.Vector3(x, s.z[1] + 2 * D.lift_m, z); };
-    g.add(new THREE.Mesh(geo, water), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), line), new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(s.innerITM.map(at)), line));
-    if (s.drainITM) { const d = new THREE.Mesh(new THREE.CylinderGeometry(D.drainRadius_m, D.drainRadius_m, D.lift_m, 24), steel); d.position.copy(at(s.drainITM)); g.add(d); }
+    const g = new THREE.Group(), geo = body(shape(s.ringITM, s.fall.holeITM), s.z[0], s.z[1] + D.lift_m), F = s.fall, low = (E, N) => fallAt(F, E, N), at = ([E, N], up = 2) => { const [x, z] = coords.xz(E, N); return new THREE.Vector3(x, s.z[1] + low(E, N) + up * D.lift_m, z); };
+    { const A = geo.attributes.position, [x0, z0] = coords.xz(0, 0); for (let i = 0; i < A.count; i++) if (A.getY(i) > s.z[1]) A.setY(i, A.getY(i) + low(A.getX(i) - x0, z0 - A.getZ(i))); geo.computeVertexNormals(); }   // the top follows the fall to the drain
+    g.add(new THREE.Mesh(geo, water), new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), line));
+    // the edge of the floor under the glass, where the shower lies lower than the room: a steel trim
+    for (const [p, q] of F.edgesITM) { const top = [p, q].map(([E, N]) => { const [x, z] = coords.xz(E, N); return new THREE.Vector3(x, s.z[1], z); }), bot = [p, q].map(v => at(v, 0)), t = new THREE.BufferGeometry().setFromPoints([top[0], bot[0], bot[1], top[0], bot[1], top[1]]); t.computeVertexNormals(); g.add(new THREE.Mesh(t, new THREE.MeshStandardMaterial({ color: D.drain, roughness: 0.4, metalness: 0.5, side: THREE.DoubleSide }))); }
+    const arrows = new THREE.Group(), H = D.slopeHead_m; for (const [p, q] of F.arrowsITM) { const L = Math.hypot(q[0] - p[0], q[1] - p[1]), d = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], w = (k) => at([q[0] - d[0] * H - d[1] * H * k, q[1] - d[1] * H + d[0] * H * k], 4); arrows.add(lines([at(p, 4), at(q, 4), at(q, 4), w(0.5), at(q, 4), w(-0.5)], arrowMat)); }
+    const slope = [['שיפוע', `${+(F.slope * 100).toFixed(1)}% לתעלה, ${cm(F.drop_m)} על ${cm(F.run_m)} (הנחה)`], ['תעלה', `צרה, 4.3 ס"מ, אורך ${cm(F.length_m)}`]];
+    put(arrows, s.floor, 'showerFalls', { ...(sets(s.id, 'bath') ? { yieldsTo: 'baths' } : {}), id: `SF-${s.id}`, name: `שיפוע הריצוף במקלחת: ${s.label}`, kind: 'showerFall', source: 'אביחי 25.12.2026. אין בתוכניות', rows: [...slope, ['נשאר למילוי בנקודה הנמוכה', cm(F.fillLeft_m)]], note: F.note });
     const kind = X.sets.find(q => q.id === s.id && q.group !== 'bath'), glass = setOf(kind, id => !IN_WALL.includes(id) && (kind.end || !id.startsWith('end_')));
     for (const c of [...glass.children]) g.attach(c);
-    put(g, s.floor, 'showers', { ...(sets(s.id, 'bath') ? { yieldsTo: 'baths' } : {}), id: `FX-${s.id}`, name: `מקלחת: ${s.label}`, kind: 'shower', source: s.source, rows: [['מידות', `${Math.round(s.size_m[0] * 100)} × ${Math.round(s.size_m[1] * 100)} ס"מ`], ['זכוכית', kind.group === 'shower_long' ? 'קבועה 120 ס"מ וכניסה פתוחה, גובה 200' : 'פינתי, שתי דלתות הזזה, גובה 200'], ...D.mixerCard[kind.group], ['ניקוז', s.drain ? `${s.drain}, לפי יועץ האינסטלציה` : 'אין']], note: s.note });
+    put(g, s.floor, 'showers', { ...(sets(s.id, 'bath') ? { yieldsTo: 'baths' } : {}), id: `FX-${s.id}`, name: `מקלחת: ${s.label}`, kind: 'shower', source: s.source, rows: [['מידות', `${Math.round(s.size_m[0] * 100)} × ${Math.round(s.size_m[1] * 100)} ס"מ`], ['זכוכית', kind.group === 'shower_long' ? 'קבועה 120 ס"מ וכניסה פתוחה, גובה 200' : 'פינתי, שתי דלתות הזזה, גובה 200'], ...D.mixerCard[kind.group], ...slope, ['נקודת הביוב', s.drain ? `${s.drain}, לפי יועץ האינסטלציה` : 'אין']], note: s.note });
   }
   for (const s of X.sets.filter(q => q.group === 'bath')) put(setOf(s, id => !IN_WALL.includes(id)), s.floor, 'baths', { id: `BT-${s.id}`, name: `אמבטיה (חלופה למקלחון): ${s.label}`, kind: 'bath', source: '3D Builds', rows: [['מידות', D.bathCard], ['גובה השפה', `${cm(D.bathRim_m)} מהריצוף`], ...D.mixerCard.bath], note: X.bathNote });
   // a basin on a cabinet, two ways in the same place: standing on the counter ("basins") or set into it ("basinsInset", an alternative)

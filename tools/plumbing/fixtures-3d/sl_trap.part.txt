@@ -1,13 +1,14 @@
 partdown 3
-part "מחסום תעלה" {
+part "מחסום לתעלה" {
   material "HDPE" (density: 950 kg/m3)
   color "#2b2e31"
   bought
   param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
-  // rough: גוף מחסום בלבד, החלק הפנימי לא מוצג
-  sketch body_1_plan on xy(-45 mm) { o = polygon([[129 mm, -72 mm - fw], [721 mm, -72 mm - fw], [721 mm, -10 mm - fw], [129 mm, -10 mm - fw]]) }
-  body_1 = extrude(body_1_plan, 40 mm)
-  sketch sump_2_plan on xy(-110 mm) { o = polygon([[365 mm, -76 mm - fw], [485 mm, -76 mm - fw], [485 mm, -6 mm - fw], [365 mm, -6 mm - fw]], corner: 12 mm) }
-  sump_2 = extrude(sump_2_plan, 70 mm)
+  // rough: מחסום נמוך בלבד, סט ההתקנה של היצרן לא נמדד
+  sketch body_1_plan on xy(-128 mm) { o = polygon([[783 mm - fw, -325 mm - fw], [863 mm - fw, -325 mm - fw], [863 mm - fw, -215 mm - fw], [783 mm - fw, -215 mm - fw]], corner: 10 mm) }
+  body_1 = extrude(body_1_plan, 104.5 mm)
+  sketch well_2_plan on xy(-22.5 mm) { o = polygon([[811 mm - fw, -315 mm - fw], [836 mm - fw, -315 mm - fw], [836 mm - fw, -225 mm - fw], [811 mm - fw, -225 mm - fw]]) }
+  well_2 = cut(well_2_plan, depth: 41 mm)
+  pipe_3 = tube(along: [[793 mm - fw, -270 mm - fw, -100 mm], [743 mm - fw, -270 mm - fw, -100 mm]], d: 50 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

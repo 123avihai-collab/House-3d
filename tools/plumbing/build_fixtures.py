@@ -134,6 +134,22 @@ for sh in out['showers']:
             else: pts = [e0, at(s, lx, c4, ez), at(s, lx, c4, z), at(s, m['at'] + (-hb if lx < m['at'] else hb), c4, z)]
             pipe(s, y_, PP['waterD'], pts, nm)
         dx, dy = PP['drain'][group]; nx, ny = local(s, *fd); pipe(s, 'sewage', PP['wasteD'], [at(s, dx, dy, PP['drainZ_m']), at(s, nx, ny, PP['drainZ_m']), [*fd, ILS[sh['drain']] + PP['wasteD'] / 2]], 'ניקוז המקלחת' if group != 'bath' else 'ניקוז האמבטיה')
+# the floor of every shower: one plane that falls to the slim channel at the wall, cut out of the floor of its room
+out['closure'] = I['closure']; out['wetFloors'] = {}; polys = lambda g: [q for q in (g.geoms if hasattr(g, 'geoms') else [g]) if q.geom_type == 'Polygon' and q.area > 2e-3]; part = lambda q, **k: {'ringITM': ring(q), 'holesITM': [[[r3(x), r3(y)] for x, y in list(h.coords)[:-1]] for h in q.interiors], **k}
+for sh in out['showers']:
+    s = next(x for x in out['sets'] if x['id'] == sh['id'] and x['group'] != 'bath'); K = I['shower']['channel'][s['group']]; p2 = lambda x, y: at(s, x, y, 0)[:2]; X, Y = K['floor']['x'], K['floor']['y']; HX, HY = K['hole']['x'], K['hole']['y']
+    box = lambda x, y: Polygon([p2(x[0], y[0]), p2(x[1], y[0]), p2(x[1], y[1]), p2(x[0], y[1])]); c = Polygon(sh['ringITM']).centroid
+    rm = min((r for r in TR if r['floor'] == sh['floor'] and r['parts'] and Polygon(r['parts'][0]['ringITM']).contains(c)), key=lambda r: r['area']); whole = Polygon(rm['parts'][0]['ringITM'], rm['parts'][0].get('holesITM') or [])
+    # to the wall itself where the shower stands at a wall
+    wall = .06; grow = box((X[0] - (wall if s['group'] == 'shower_corner' else 0), X[1] + (wall if s['group'] == 'shower_long' else 0)), (Y[0] - (wall if s['group'] == 'shower_long' and not s.get('end') else 0), Y[1] + wall))
+    inside = whole.intersection(grow); hole = box(HX, HY); o = p2(*K['from']); t = p2(K['from'][0] + K['to'][0], K['from'][1] + K['to'][1]); d = [t[k] - o[k] for k in (0, 1)]; S = I['shower']['slope']; run = abs((HX[0] if K['to'][0] > 0 else HX[1]) - K['from'][0]); full = abs(X[1] - X[0])
+    fall = {'fromITM': [r3(v) for v in o], 'dir': [round(v, 6) for v in d], 'slope': S}
+    out['wetFloors'][rm['room']] = [part(q) for q in polys(whole.difference(grow))] + [part(q, fall=fall, shower=sh['id']) for q in polys(inside.difference(hole))]
+    sh['fall'] = {**fall, 'drop_m': r3(run * S), 'run_m': r3(run), 'length_m': K['length_m'], 'room': rm['room'], 'note': I['shower']['slopeNote'], 'holeITM': ring(hole), 'arrowsITM': [[[r3(v) for v in p2(K['from'][0] + K['to'][0] * a, y)] for a in (.18, run - .1)] for y in (HY[0] + .15, (HY[0] + HY[1]) / 2, HY[1] - .15)],
+                  'edgesITM': [[[r3(v) for v in p2(*q)] for q in e] for e in K['open'] if s['group'] == 'shower_corner' or s.get('end')]}
+    sh['fall']['concrete'] = sorted({o_['id'] for o_, g in SOLID if o_.get('id') and o_['topRel'] > I['slabTop'][sh['floor']] + .005 and o_['bottomRel'] < s['finishRel'] - .02 and g.intersection(hole).area > 1e-4})   # a beam or wall that stands where the channel lies
+    # the lowest concrete-side point of the fall and the layers over the fill (screed, adhesive, tile): what is left for the fill
+    sh['fall']['fillLeft_m'] = r3(-.055 - full * S + .15)
 # what is behind each set: the block wall and what is on its other side at the same place
 def behind(s):
     x, y = (0, .05) if s['group'] in ('basin', 'wc') else (-.05, PP['mixer'][s['group']]['at']) if s['group'] == 'shower_corner' else (PP['mixer'][s['group']]['at'], .05); p = Point(at(s, x, y, 0)[:2]); FF = s['finishRel']

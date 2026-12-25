@@ -1,0 +1,33 @@
+partdown 3
+part "זווית תבריג חיצוני 20×¾" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 36432007LFA"
+  // rough: measured from the maker's photo, no drawing published, about 4 mm
+  sketch corner_1_half on xz { o = path([-11 mm, 0], arc([11 mm, 0], through: [0, 11 mm])) }
+  corner_1 = revolve(corner_1_half, axis: x)
+  sketch leg_2_half on xz { o = polygon([[0 mm, 0 mm], [11 mm, 0 mm], [11 mm, -26 mm], [0 mm, -26 mm]]) }
+  leg_2 = revolve(leg_2_half, axis: y)
+  sketch arm_3_half on xz { o = polygon([[0 mm, 0 mm], [0 mm, 11 mm], [14 mm, 11 mm], [14 mm, 0 mm]]) }
+  arm_3 = revolve(arm_3_half, axis: x)
+  sketch collar_4_half on xz { o = polygon([[10 mm, 0 mm], [10 mm, 14.8 mm], [14 mm, 14.8 mm], [14 mm, 0 mm]]) }
+  collar_4 = revolve(collar_4_half, axis: x)
+  sketch thread_5_half on xz { o = polygon([[13.5 mm, 0 mm], [13.5 mm, 12.058 mm], [13.916 mm, 12.058 mm], [14.823 mm, 13.22 mm], [15.73 mm, 12.058 mm], [16.637 mm, 13.22 mm], [17.544 mm, 12.058 mm], [18.451 mm, 13.22 mm], [19.358 mm, 12.058 mm], [20.265 mm, 13.22 mm], [21.172 mm, 12.058 mm], [22.079 mm, 13.22 mm], [22.986 mm, 12.058 mm], [23.893 mm, 13.22 mm], [24.8 mm, 12.058 mm], [26 mm, 11.758 mm], [26 mm, 0 mm]]) }
+  thread_5 = revolve(thread_5_half, axis: x)
+  sketch nut_6_plan on xy(-43 mm) { o = ngon(6, across: 27 mm) }
+  nut_6 = extrude(nut_6_plan, 18 mm)
+  sketch bevel_7_half on xz { o = polygon([[13.5 mm, -24.5 mm], [16.588 mm, -24.5 mm], [16.588 mm, -26.699 mm], [13.5 mm, -25 mm]]) }
+  bevel_7 = cut(bevel_7_half, axis: y)
+  sketch bevel_8_half on xz { o = polygon([[13.5 mm, -43.5 mm], [16.588 mm, -43.5 mm], [16.588 mm, -41.301 mm], [13.5 mm, -43 mm]]) }
+  bevel_8 = cut(bevel_8_half, axis: y)
+  sketch bore_9_half on xz { o = polygon([[0 mm, 6 mm], [6.2 mm, 6 mm], [6.2 mm, -44 mm], [0 mm, -44 mm]]) }
+  bore_9 = cut(bore_9_half, axis: y)
+  sketch bore_10_half on xz { o = polygon([[0 mm, 0 mm], [0 mm, 8.5 mm], [27 mm, 8.5 mm], [27 mm, 0 mm]]) }
+  bore_10 = cut(bore_10_half, axis: x)
+  sketch pipe_seat_11_half on xz { o = polygon([[7.1 mm, -43.5 mm], [11.6 mm, -43.5 mm], [11.2 mm, -43 mm], [10.2 mm, -42 mm], [10.2 mm, -30 mm], [7.1 mm, -30 mm]]) }
+  pipe_seat_11 = cut(pipe_seat_11_half, axis: y)
+  sketch insert_end_12_half on xz { o = polygon([[0 mm, -43.5 mm], [7.15 mm, -43.5 mm], [7.15 mm, -41.5 mm], [0 mm, -41.5 mm]]) }
+  insert_end_12 = cut(insert_end_12_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

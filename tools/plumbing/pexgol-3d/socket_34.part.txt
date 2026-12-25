@@ -1,0 +1,21 @@
+partdown 3
+part "מופה ¾" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 57220711"
+  // rough: measured from the maker's photo, no drawing published
+  sketch body_1_half on xz { o = polygon([[-13 mm, 0 mm], [-13 mm, 15 mm], [13 mm, 15 mm], [13 mm, 0 mm]]) }
+  body_1 = revolve(body_1_half, axis: x)
+  sketch rim_2_half on xz { o = polygon([[9 mm, 0 mm], [9 mm, 16 mm], [13.4 mm, 16 mm], [14 mm, 15.4 mm], [14 mm, 0 mm]]) }
+  rim_2 = revolve(rim_2_half, axis: x)
+  sketch rim_3_half on xz { o = polygon([[-9 mm, 0 mm], [-9 mm, 16 mm], [-13.4 mm, 16 mm], [-14 mm, 15.4 mm], [-14 mm, 0 mm]]) }
+  rim_3 = revolve(rim_3_half, axis: x)
+  sketch bore_4_half on xz { o = polygon([[-14 mm, 0 mm], [-14 mm, 12 mm], [14 mm, 12 mm], [14 mm, 0 mm]]) }
+  bore_4 = cut(bore_4_half, axis: x)
+  sketch inner_thread_5_half on xz { o = polygon([[14.5 mm, 0 mm], [14.5 mm, 13.67 mm], [14 mm, 13.62 mm], [12.6 mm, 12.058 mm], [11.693 mm, 13.22 mm], [10.786 mm, 12.058 mm], [9.879 mm, 13.22 mm], [8.972 mm, 12.058 mm], [8.065 mm, 13.22 mm], [7.158 mm, 12.058 mm], [6.251 mm, 13.22 mm], [5.344 mm, 12.058 mm], [4.437 mm, 13.22 mm], [3.53 mm, 12.058 mm], [2.623 mm, 13.22 mm], [1.716 mm, 12.058 mm], [-0.01 mm, 12.058 mm], [-0.01 mm, 0 mm]]) }
+  inner_thread_5 = cut(inner_thread_5_half, axis: x)
+  sketch inner_thread_6_half on xz { o = polygon([[-14.5 mm, 0 mm], [-14.5 mm, 13.67 mm], [-14 mm, 13.62 mm], [-12.6 mm, 12.058 mm], [-11.693 mm, 13.22 mm], [-10.786 mm, 12.058 mm], [-9.879 mm, 13.22 mm], [-8.972 mm, 12.058 mm], [-8.065 mm, 13.22 mm], [-7.158 mm, 12.058 mm], [-6.251 mm, 13.22 mm], [-5.344 mm, 12.058 mm], [-4.437 mm, 13.22 mm], [-3.53 mm, 12.058 mm], [-2.623 mm, 13.22 mm], [-1.716 mm, 12.058 mm], [0.01 mm, 12.058 mm], [0.01 mm, 0 mm]]) }
+  inner_thread_6 = cut(inner_thread_6_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

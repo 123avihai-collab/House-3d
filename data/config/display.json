@@ -262,7 +262,7 @@
   "color": "#d39e00"
  },
  "proposals": {
-  "softLayers": ["wcFrames", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions"],
+  "softLayers": ["wcFrames", "wcClosure", "showerFalls", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions"],
   "softChanges": ["OC-3", "OC-4"],
   "_soft": "אלמנטים שנשארים בצבע שלהם, בלי צביעה ובלי קווים אדומים – רק תגית (אביחי 24.12.2026)",
   "_doc": "סימון הצעות בעלים שמבטלות אלמנט (OC-2)",
@@ -292,6 +292,7 @@
    "edge": "#33596b",
    "drain": "#8d949a",
    "drainRadius_m": 0.05,
+   "slopeArrow": "#1565c0", "slopeHead_m": 0.07, "closure": "#b9b4aa", "meshStep_m": 0.05, "meshColor": "#6d747a", "meshOpacity": 0.45,
    "lift_m": 0.004,
    "viewUp_m": 0.35,
    "clashPad_m": 0.008,
@@ -409,7 +410,7 @@
      }
     }
    },
-   "roomView": { "_doc": "מבט לחדר רחצה במראה גמור: מה מוצג, גובה העין והזווית", "eye_m": 1.6, "target_m": 1.0, "fov": 75, "layers": { "wetTile": true, "floorTile": true, "toilets": true, "showers": true, "basins": true, "wetProofing": false, "roomLabels": false } },
+   "roomView": { "_doc": "מבט לחדר רחצה במראה גמור: מה מוצג, גובה העין והזווית", "eye_m": 1.6, "target_m": 1.0, "fov": 75, "layers": { "wetTile": true, "floorTile": true, "toilets": true, "showers": true, "basins": true, "showerFalls": false, "wcClosure": false, "fixturePipes": false, "plProposal": false, "plCold": false, "plHot": false, "plSewage": false, "plFindings": false, "hvacDrains": false, "wetProofing": false, "roomLabels": false } },
    "vanityFit": {
     "_doc": "מהיכן מותחים את השידה אל קו המשטח של האדריכל, ומידות השידה בדגם",
     "parts": [
@@ -508,8 +509,10 @@
  },
  "finishes": {
   "_doc": "תצוגת שכבות הגמר (src/finishes) – קבועי תצוגה בלבד, לא מידות בנייה.",
+  "plasterShade": { "k": 0.85, "gain": 1.6, "sky": 0.55 },
+  "_plasterShade": "האור בצל על הטיח: k – כמה מהגוון הכחול של השמיים יורד, gain – הגברה, sky – חלק האור שמגיע מהשמיים לכל קיר, גם בצל. בלי זה אותו טיח נראה שחור בצל ובהיר בשמש (אביחי 25.12.2026)",
   "offset_m": 0.006,
-  "wetTile": { "_doc": "קירות ותקרה בגמר בחדרי הרחצה: להמחשה בלבד, אריח לא נבחר", "w_m": 0.6, "h_m": 1.2, "joint_m": 0.002, "build_m": 0.03, "over_m": 0.0, "ceilingLift_m": 0.006, "px": 512, "colors": ["#dcd6cb", "#d8d1c5"], "vein": "#a3988a", "veins": 9, "grout": "#bdb6aa", "roughness": 0.32, "env": 0.9, "ceiling": "#f6f5f2", "ceilingGlow": 0.25, "label": "120×60, דמוי אבן בהירה (להמחשה)", "note": "כך זה ייראה בערך. האריח לא נבחר, ואין כאן כמויות" },
+  "wetTile": { "_doc": "מראה הלוחות והתקרה בחדרי הרחצה (תצוגה). המידות: data/finishes/wall-tiling.json", "ceilingLift_m": 0.006, "jointLift_m": 0.0005, "px": 1024, "seed": 11, "colors": ["#d9d1c4", "#c4b8a6", "#e8e2d8", "#b9ac99"], "clouds": 90, "vein": ["#9c8c76", "#efe9df", "#a8926f"], "veinDir": 1.05, "veinTurn": 0.24, "veinCoats": [[40, 0.035], [14, 0.045], [2, 0.11]], "veins": 12, "grout": "#8f887c", "groutOpacity": 0.55, "roughness": 0.28, "env": 0.9, "ceiling": "#f6f5f2", "ceilingGlow": 0.25 },
     "seamOverlap_m": 0.002,
   "waterproofOffset_m": 0.014,
   "waterproofGlow": 0.35,

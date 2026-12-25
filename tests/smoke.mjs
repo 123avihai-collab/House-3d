@@ -173,7 +173,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     if (Object.values(info.elCabinet).some(v => !v)) errors.push('electric cabinet: ' + JSON.stringify(info.elCabinet));
     info.exportOk = await page.evaluate(() => JSON.parse(window.__app.store.exportJson()).app === 'house3d-5187');
     // the red marks are on when the model opens, and every "not verified" row finds its element (Avihai 23.12.2026)
-    const un = await page.evaluate(() => { const P = window.__app.proposals; return { on: window.__app.store.get().proposals, lost: P.unsure.filter(u => u.marks.some(k => !window.__app.registry.items.some(i => String(i.meta.id) === k.id && i.tags.layer === k.layer))).map(u => u.id) }; });
+    const un = await page.evaluate(() => { const P = window.__app.proposals; return { on: window.__app.store.get().proposals, lost: P.unsure.filter(u => u.marks.some(k => !(window.__app.registry.pending || []).some(d => d.layers.includes(k.layer)) && !window.__app.registry.items.some(i => String(i.meta.id) === k.id && i.tags.layer === k.layer))).map(u => u.id) }; });
     if (!un.on || un.lost.length) errors.push('red marks: ' + JSON.stringify(un));
     // proposals layer (js/tools/proposals.js): plan mode = no waiting change and no red mark; proposals mode = the red ones;
     // approved = joins the plan (shown in plan mode, not red); rejected = never shown

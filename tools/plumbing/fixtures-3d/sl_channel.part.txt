@@ -1,29 +1,25 @@
 partdown 3
-part "תעלת ניקוז קווית, סבכה" {
+part "תעלת ניקוז צרה" {
   material "304 stainless"
   color "#c4cacf"
   bought
   param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
-  // rough: תעלה גנרית 60 ס"מ, אין דגם
-  sketch grate_1_plan on xy(-5 mm) { o = polygon([[125 mm, -76 mm - fw], [725 mm, -76 mm - fw], [725 mm, -6 mm - fw], [125 mm, -6 mm - fw]]) }
-  grate_1 = extrude(grate_1_plan, 5 mm)
-  sketch slot_2_plan on xy(1 mm) { o = polygon([[142 mm, -46 mm - fw], [194 mm, -46 mm - fw], [194 mm, -36 mm - fw], [142 mm, -36 mm - fw]]) }
-  slot_2 = cut(slot_2_plan, depth: 7 mm)
-  sketch slot_3_plan on xy(1 mm) { o = polygon([[206 mm, -46 mm - fw], [258 mm, -46 mm - fw], [258 mm, -36 mm - fw], [206 mm, -36 mm - fw]]) }
-  slot_3 = cut(slot_3_plan, depth: 7 mm)
-  sketch slot_4_plan on xy(1 mm) { o = polygon([[270 mm, -46 mm - fw], [322 mm, -46 mm - fw], [322 mm, -36 mm - fw], [270 mm, -36 mm - fw]]) }
-  slot_4 = cut(slot_4_plan, depth: 7 mm)
-  sketch slot_5_plan on xy(1 mm) { o = polygon([[334 mm, -46 mm - fw], [386 mm, -46 mm - fw], [386 mm, -36 mm - fw], [334 mm, -36 mm - fw]]) }
-  slot_5 = cut(slot_5_plan, depth: 7 mm)
-  sketch slot_6_plan on xy(1 mm) { o = polygon([[398 mm, -46 mm - fw], [450 mm, -46 mm - fw], [450 mm, -36 mm - fw], [398 mm, -36 mm - fw]]) }
-  slot_6 = cut(slot_6_plan, depth: 7 mm)
-  sketch slot_7_plan on xy(1 mm) { o = polygon([[462 mm, -46 mm - fw], [514 mm, -46 mm - fw], [514 mm, -36 mm - fw], [462 mm, -36 mm - fw]]) }
-  slot_7 = cut(slot_7_plan, depth: 7 mm)
-  sketch slot_8_plan on xy(1 mm) { o = polygon([[526 mm, -46 mm - fw], [578 mm, -46 mm - fw], [578 mm, -36 mm - fw], [526 mm, -36 mm - fw]]) }
-  slot_8 = cut(slot_8_plan, depth: 7 mm)
-  sketch slot_9_plan on xy(1 mm) { o = polygon([[590 mm, -46 mm - fw], [642 mm, -46 mm - fw], [642 mm, -36 mm - fw], [590 mm, -36 mm - fw]]) }
-  slot_9 = cut(slot_9_plan, depth: 7 mm)
-  sketch slot_10_plan on xy(1 mm) { o = polygon([[654 mm, -46 mm - fw], [706 mm, -46 mm - fw], [706 mm, -36 mm - fw], [654 mm, -36 mm - fw]]) }
-  slot_10 = cut(slot_10_plan, depth: 7 mm)
+  // Geberit CleanLine20: פרופיל 43 × 8 מ"מ, נחתך לאורך. פנים המגש והמכסה בערך
+  sketch profile_1_plan on xy(-23.5 mm) { o = polygon([[802 mm - fw, -1330 mm - fw], [845 mm - fw, -1330 mm - fw], [845 mm - fw, -30 mm - fw], [802 mm - fw, -30 mm - fw]]) }
+  profile_1 = extrude(profile_1_plan, 8 mm)
+  sketch tray_2_plan on xy(-14.5 mm) { o = polygon([[805 mm - fw, -1327 mm - fw], [842 mm - fw, -1327 mm - fw], [842 mm - fw, -33 mm - fw], [805 mm - fw, -33 mm - fw]]) }
+  tray_2 = cut(tray_2_plan, depth: 4 mm)
+  sketch outlet_3_plan on xy(-17.5 mm) { o = polygon([[811 mm - fw, -315 mm - fw], [836 mm - fw, -315 mm - fw], [836 mm - fw, -225 mm - fw], [811 mm - fw, -225 mm - fw]]) }
+  outlet_3 = cut(outlet_3_plan, depth: 7 mm)
+  sketch foot_4_plan on xy(-18.7 mm) { o = polygon([[807 mm - fw, -350 mm - fw], [812 mm - fw, -350 mm - fw], [812 mm - fw, -340 mm - fw], [807 mm - fw, -340 mm - fw]]) }
+  foot_4 = extrude(foot_4_plan, 2 mm)
+  sketch foot_5_plan on xy(-18.7 mm) { o = polygon([[807 mm - fw, -200 mm - fw], [812 mm - fw, -200 mm - fw], [812 mm - fw, -190 mm - fw], [807 mm - fw, -190 mm - fw]]) }
+  foot_5 = extrude(foot_5_plan, 2 mm)
+  sketch foot_6_plan on xy(-18.7 mm) { o = polygon([[835 mm - fw, -350 mm - fw], [840 mm - fw, -350 mm - fw], [840 mm - fw, -340 mm - fw], [835 mm - fw, -340 mm - fw]]) }
+  foot_6 = extrude(foot_6_plan, 2 mm)
+  sketch foot_7_plan on xy(-18.7 mm) { o = polygon([[835 mm - fw, -200 mm - fw], [840 mm - fw, -200 mm - fw], [840 mm - fw, -190 mm - fw], [835 mm - fw, -190 mm - fw]]) }
+  foot_7 = extrude(foot_7_plan, 2 mm)
+  sketch cover_8_plan on xy(-17 mm) { o = polygon([[806.5 mm - fw, -350 mm - fw], [840.5 mm - fw, -350 mm - fw], [840.5 mm - fw, -190 mm - fw], [806.5 mm - fw, -190 mm - fw]]) }
+  cover_8 = extrude(cover_8_plan, 1.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

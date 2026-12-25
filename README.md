@@ -77,6 +77,8 @@ js/
     blocks.js              שלב 4א: קירות בלוקים איטונג 60×25 בנדבכים + ארגזי תריס + משקופים (דלתות וחלונות) מבלוק משקוף (data/architecture/blocks.json ← tools/extract_blocks.py; כמויות: python3 tools/extract_blocks.py --xlsx → docs/quantities/blocks-quantities.xlsx) · בדיקת מגע: python3 tools/verify_blocks.py → docs/verification/blocks-check.md
     unitLayout.js          יחידות הדיור מבפנים לפי סקיצת החלוקה: דלתות, מטבחים, ריהוט (tools/build_unit_layout.py → data/architecture/unit-layout.json)
     fixtures.js            מתקני אסלה סמויה, אסלות, כיורים על שידה (מונח / שקוע), מקלחונים, אמבטיה כחלופה והצנרת שלהם, במקום של האדריכל (tools/plumbing/build_fixtures.py → data/plumbing/fixtures.json; הגופים מ-3D Builds: tools/plumbing/fixtures-3d/ → pack_fixtures.py → fixture-bodies.json)
+src/tiling/walls.js         לוחות פורצלן גדולים על קירות חדרי הרחצה (טהור): פריסה וספירה, data/finishes/wall-tiling.json · node tests/walls.mjs (גם השיפועים במקלחונים) · docs/verification/wall-slabs.md
+tools/plumbing/pexgol-3d/   ספריית אביזרי מים פקסגול מ-3D Builds · docs/plumbing/pexgol-library.md
 src/tiling/coping.js       מנוע פריסת קופינג (טהור): מיטר / ישר, סימטריה מהמרכז, כללי מינימום, תפרי התפשטות, רשימת חיתוכים, מלאי ושילוב פינות · node tests/coping.mjs
 src/tiling/pool.js         בריכה – ריצוף וקופינג (פרק בסדנת הריצוף; תוכנית ורצועות קופינג עם מידות): אריח (פסיפס / פורצלן), צבע לרצפה / קירות / מדרגות, פס בשפת המדרגות, קופינג (חומר, אורך, עובי, בליטה, שפה), כמויות; שכבות poolTile / poolCoping · נתונים: python3 tools/finishes/derive_pool_finish.py → data/finishes/pool/surfaces.json, catalog.json, layout.json · [אימות](docs/verification/pool-tiling.md)
 src/tiling/                (רצועות בפתחי דלתות: python3 tools/finishes/door_strips.py → data/finishes/tiling/door-strips.json – הרצפה בעובי הקיר, שייכת לאזור הגדול הצמוד)
@@ -84,6 +86,7 @@ src/tiling/                סדנת ריצוף: layout.js (מנוע פריסה �
 src/finishes/stone.js      חיפוי אבן באר שבע אפור בצד הרחוב של החומה הקדמית: 65 ס"מ וטיח לפי פרט השכונה או לכל הגובה (חלופה), עוגנים ופירוק שכבות; פריסה ב-stoneLayout.js (data/finishes/cladding/stone.json, docs/verification/stone-cladding.md)
 src/finishes/index.js      שלב 5א: טיח לפי סוג (7 סוגים, צבע לכל סוג), איטום חדרים רטובים, הכנה לריצוף, שמות חדרים – שכבות "טיח, איטום וריצוף", לשונית "טיח וריצוף" (מקרא, כמויות, מחירון, ייצוא xlsx, מבט פנימי), לחיצה על משטח → שינוי סוג (נשמר ב-db של הארטיפקט, collection "plaster")
                            נתונים: python3 tools/finishes/derive_finishes.py → data/architecture/rooms.json, data/finishes/plaster/surfaces.json, data/finishes/tiling/surfaces.json, docs/quantities/plaster-quantities.xlsx
+                           חוץ בחוץ, פנים בפנים, עד הבטון: tools/finishes/sides.py;
                            שכבה אחת: tools/finishes/trim.py (בלי כפול, קבור או מוסתר); טקסטורה: tools/finishes/build_plaster_textures.py (docs/verification/plaster-review.md)
                            סדר הרצה: derive_exterior.py לפני derive_finishes.py – מול ריצוף חוץ הטיח מתחיל בפני הריצוף (tools/finishes/paving.py, ק68–ק76)
                            ריצוף חוץ: python3 tools/finishes/derive_exterior.py → data/finishes/tiling/exterior.json (אזור לכל רצפת בטון חיצונית, פני ריצוף בשיפוע מגבהי הפיתוח בהיתר, שכבות לפי data/finishes/floors/exterior-buildup.json)

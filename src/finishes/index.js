@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import { indoor } from '../../js/core/materials.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { TilingWorkshop } from '../tiling/workshop.js';
-import { surfaceZ, gridPieces } from '../tiling/layout.js';
+import { surfaceZ, gridPieces, fallAt } from '../tiling/layout.js';
+import { wallRuns, countSlabs } from '../tiling/walls.js';
 import { Hatches } from '../tiling/hatches.js';
 import { PoolFinish } from '../tiling/pool.js';
 import { DroppedCeilings } from './dropped.js';
@@ -107,7 +108,7 @@ class Finishes {
   // the plaster itself: a photographed plaster in world metres (data/materials/materials.json), in the shade of its type
   plasterMat(t) {
     const lib = this.ctx.materials; if (!t.material || !lib) return this.mat(t.color);
-    return this.mats['pl:' + t.id] ||= Object.assign(lib.paint(lib.get(t.material).clone(), t.color, 1), { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 });
+    return this.mats['pl:' + t.id] ||= Object.assign(indoor(lib.paint(lib.get(t.material).clone(), t.color, 1), this.D.plasterShade), { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 });
   }
   // texture coordinates in metres on the plane of each triangle: along the wall and up, or the plan – neighbours continue each other
   uvs(pts) {
@@ -140,11 +141,11 @@ class Finishes {
     const [nx, ny] = s.normal; off += s.shift || 0;
     // + a hair of overlap at every edge (display.json seamOverlap_m): neighbouring sheets do not share vertices – without it
     // the joint rasterises with pin-holes (a dotted dark line)
-    const ov = this.D.seamOverlap_m || 0, ea = Math.max(ov, s.ext?.[0] || 0), eb = Math.max(ov, s.ext?.[1] || 0);
+    const ov = this.D.seamOverlap_m || 0, sm = (z0 === s.z0 && z1 === s.z1 && s.seam) || [0, 0, 0, 0], ea = Math.max(ov, s.ext?.[0] || 0, sm[0]), eb = Math.max(ov, s.ext?.[1] || 0, sm[1]), lo = Math.max(ov, sm[2]), hi = Math.max(ov, sm[3]);   // seam: tools/finishes/sides.py close_seams
     // grid of cells cut by the openings (robust where an opening reaches the face edge – doors)
-    const us = [-ea, L + eb], vs = [z0 - ov, z1 + ov];
+    const us = [-ea, L + eb], vs = [z0 - lo, z1 + hi];
     const hs = [...(holes || []), ...(wc ? this.wcHoles(s, L, ux, uy) : [])].filter(o => o.z1 > z0 && o.z0 < z1);
-    for (const o of hs) { us.push(Math.max(-ea, o.s0), Math.min(L + eb, o.s1)); vs.push(Math.max(z0 - ov, o.z0), Math.min(z1 + ov, o.z1)); }
+    for (const o of hs) { us.push(Math.max(-ea, o.s0), Math.min(L + eb, o.s1)); vs.push(Math.max(z0 - lo, o.z0), Math.min(z1 + hi, o.z1)); }
     const U = [...new Set(us.map(v => +v.toFixed(4)))].sort((a, b) => a - b), Z = [...new Set(vs.map(v => +v.toFixed(4)))].sort((a, b) => a - b);
     const out = [];
     const pt = (u, v) => this.V(ax + ux * u + nx * off, ay + uy * u + ny * off, v);
@@ -362,42 +363,62 @@ class Finishes {
       this.wpItems.push(it);
     }
   }
-  // how the bathrooms look when they are done: large tiles on the walls and a painted ceiling. A picture only – no tile was chosen, no quantities
+  // how the bathrooms look when they are done: large porcelain slabs from floor to ceiling (src/tiling/walls.js, data/finishes/wall-tiling.json) and a painted ceiling
   buildWetTile() {
-    const T = this.D.wetTile, DC = this.ctx.data.droppedCeiling?.floors, rooms = new Set((this.ctx.data.fixtures?.rooms || []).map(r => this.wetRoomKey(r)));
-    const c = document.createElement('canvas'), P = T.px, x = c.getContext('2d'); c.width = P * 2; c.height = P * 2 * T.h_m / T.w_m; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, H = c.height / 2;
-    for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {   // four tiles, each its own veins
-      x.save(); x.beginPath(); x.rect(i * P, j * H, P, H); x.clip(); x.fillStyle = T.colors[(i + j) % T.colors.length]; x.fillRect(i * P, j * H, P, H);
-      for (let n = 0; n < T.veins; n++) { x.strokeStyle = T.vein; x.globalAlpha = 0.05 + rnd() * 0.13; x.lineWidth = 1 + rnd() * 7; x.beginPath(); let u = i * P + rnd() * P, v = j * H - 20; x.moveTo(u, v); while (v < (j + 1) * H + 20) { u += (rnd() - 0.42) * P * 0.22; v += H * 0.09; x.lineTo(u, v); } x.stroke(); }
-      x.restore(); x.globalAlpha = 1;
+    const T = this.D.wetTile, W = this.ctx.data.wallTiling, DC = this.ctx.data.droppedCeiling?.floors; if (!W) return;
+    const L = this.ctx.display.fixtures.look.light, tile = indoor(new THREE.MeshStandardMaterial({ map: this.slabTexture(T, W), roughness: T.roughness, envMapIntensity: T.env, side: THREE.DoubleSide }), L), grout = new THREE.LineBasicMaterial({ color: T.grout, transparent: true, opacity: T.groutOpacity });
+    const paint = indoor(new THREE.MeshStandardMaterial({ color: T.ceiling, emissive: T.ceiling, emissiveIntensity: T.ceilingGlow, roughness: 1, side: THREE.DoubleSide }), L);
+    for (const room of this.ctx.data.fixtures?.rooms || []) {
+      const fl = room.floor, key = this.wetRoomKey(room), z0 = room.finishRel, z1 = DC?.[fl]?.height_rel; if (key == null || z1 == null) continue;
+      const grp = new THREE.Group(), top = [], runs = wallRuns(this.surf.filter(s => s.cat === 'wall' && s.floor === fl && s.side === 'in' && s.room === key), z0, z1, W), pos = [], uv = [], jnt = []; let k = 0;
+      for (const r of runs) {
+        const P = (u, z, off) => this.V(r.a[0] + r.d[0] * u + r.n[0] * off, r.a[1] + r.d[1] * u + r.n[1] * off, z), hole = (u, z) => r.holes.some(h => u > h.u0 && u < h.u1 && z > h.z0 && z < h.z1);
+        const cells = (u0, u1, put) => { const clip = (v, lo, hi) => Math.min(hi, Math.max(lo, v)), U = [...new Set([u0, u1, ...r.holes.flatMap(h => [clip(h.u0, u0, u1), clip(h.u1, u0, u1)])])].sort((a, b) => a - b), Z = [...new Set([z0, z1, ...r.holes.flatMap(h => [h.z0, h.z1])])].sort((a, b) => a - b); for (let i = 1; i < U.length; i++) for (let j = 1; j < Z.length; j++) if (!hole((U[i] + U[i - 1]) / 2, (Z[j] + Z[j - 1]) / 2)) put(U[i - 1], U[i], Z[j - 1], Z[j]); };
+        for (const s of r.slabs) {   // book-matched: every second slab is the mirror image of the one before
+          const w = W.slab.w_m, m = k++ % 2, base = s.u0 - (s.whole || s !== r.slabs[0] ? 0 : w - (s.u1 - s.u0)), at = (u, z) => { const q = (u - base) / w; return [m ? 1 - q : q, (z - z0) / W.slab.h_m]; };
+          cells(s.u0, s.u1, (a, b, c, d) => { for (const [u, z] of [[a, c], [b, c], [b, d], [a, c], [b, d], [a, d]]) { pos.push(...P(u, z, W.build_m)); uv.push(...at(u, z)); } });
+        }
+        r.slabs.slice(1).forEach((s, i) => cells(r.slabs[i].u1, s.u0, (a, b, c, d) => jnt.push(P((a + b) / 2, c, W.build_m + T.jointLift_m), P((a + b) / 2, d, W.build_m + T.jointLift_m))));   // a joint of 2 mm is thinner than a pixel: a line
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, tile); m.receiveShadow = m.castShadow = true; m.userData.keep = true; grp.add(m); if (jnt.length) { const o = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(jnt.flat(), 3)), grout); o.userData.keep = true; grp.add(o); }
+      for (const s of this.surf) if (s.cat === 'ceiling' && s.floor === fl && s.room === key) top.push(...this.ringTris(s.ringITM, s.holesITM, z1 - T.ceilingLift_m));
+      if (top.length) grp.add(this.mesh(top, null, paint));
+      const q = countSlabs(runs, z1 - z0, W), S = W.slab, mm = (v) => `${Math.round(v * 1000)} מ"מ`;
+      this.add(grp, { floor: fl, step: 'finishes', layer: 'wetTile' }, { name: `חיפוי קירות בלוחות פורצלן: ${room.label}`, kind: 'wetTile', id: 'WT-' + room.id, status: 'provisional',
+        rows: [['לוח', `${S.label} ס"מ, ${mm(S.thick_m)} (הנחה)`], ['גובה החיפוי', `${f2(z1 - z0)} מ', בלי פוגה אופקית`], ['לוחות', `${q.whole} ברוחב מלא, ${q.cut} חתוכים לרוחב`], ['להזמנה', `${q.order} לוחות, בלי רזרבה`], ['שטח', `${f2(q.area)} מ"ר, בלי פתחים`], ['החתיכה הצרה', `${Math.round(q.narrow * 100)} ס"מ`], ['פוגה', mm(W.joint_m)], ['מהבלוק עד פני הלוח', W.layers.map(([n, t]) => `${n} ${Math.round(t * 1000)}`).join(' + ') + ' מ"מ'], ['משקל לוח', `כ-${Math.round(S.w_m * S.h_m * S.thick_m * S.kg_m3)} ק"ג`]],
+        source: W.source, note: W.note });
     }
-    x.fillStyle = T.grout; const g = Math.max(1, P * T.joint_m / T.w_m); for (const k of [0, 1]) { x.fillRect(k * P, 0, g, c.height); x.fillRect(0, k * H, c.width, g); }
-    const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.repeat.set(1 / (2 * T.w_m), 1 / (2 * T.h_m));
-    const L = this.ctx.display.fixtures.look.light, tile = indoor(new THREE.MeshStandardMaterial({ map: tex, roughness: T.roughness, envMapIntensity: T.env, side: THREE.DoubleSide }), L), paint = indoor(new THREE.MeshStandardMaterial({ color: T.ceiling, emissive: T.ceiling, emissiveIntensity: T.ceilingGlow, roughness: 1, side: THREE.DoubleSide }), L);
-    for (const fl of ['ground', 'first']) {
-      const grp = new THREE.Group(), z0 = this.ctx.data.fixtures.rooms.find(r => r.floor === fl)?.finishRel, z1 = DC?.[fl]?.height_rel; if (z0 == null || z1 == null) continue; const pts = [], top = [];
-      for (const s of this.surf) if (s.cat === 'wall' && s.floor === fl && s.side === 'in' && rooms.has(s.room)) pts.push(...this.wallTris(s, T.build_m - (s.shift || 0), z0, z1 + T.over_m, s.openings, false));
-      for (const s of this.surf) if (s.cat === 'ceiling' && s.floor === fl && rooms.has(s.room)) top.push(...this.ringTris(s.ringITM, s.holesITM, z1 - T.ceilingLift_m));
-      if (pts.length) grp.add(this.mesh(pts, null, tile)); if (top.length) grp.add(this.mesh(top, null, paint));
-      this.add(grp, { floor: fl, step: 'finishes', layer: 'wetTile' }, { name: `קירות ותקרה בגמר, חדרי רחצה: ${FLOOR_HE[fl]} (להמחשה)`, kind: 'wetTile', id: 'WT-' + fl, status: 'provisional', rows: [['אריח', T.label], ['עובי טיח וחיפוי', `${Math.round(T.build_m * 1000)} מ"מ (הנחה)`], ['תקרה', 'גבס צבוע, בגובה ההנמכה']], source: 'אין מקור: להמחשה בלבד', note: T.note });
-    }
+  }
+  // one porcelain slab: clouds and long veins, drawn once
+  slabTexture(T, W) {
+    const c = document.createElement('canvas'), x = c.getContext('2d'), P = T.px, H = Math.round(P * W.slab.h_m / W.slab.w_m); c.width = P; c.height = H; let seed = T.seed; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    x.fillStyle = T.colors[0]; x.fillRect(0, 0, P, H);
+    for (let i = 0; i < T.clouds; i++) { const r = P * (0.15 + rnd() * 0.45), u = rnd() * P, v = rnd() * H, g = x.createRadialGradient(u, v, 0, u, v, r); g.addColorStop(0, T.colors[1 + i % (T.colors.length - 1)]); g.addColorStop(1, 'rgba(255,255,255,0)'); x.globalAlpha = 0.1 + rnd() * 0.16; x.fillStyle = g; x.fillRect(u - r, v - r, 2 * r, 2 * r); }
+    const vein = (u, v, a, len, w, al) => { x.lineWidth = w; x.globalAlpha = al; x.beginPath(); x.moveTo(u, v); const step = P * 0.03; for (let s = 0; s < len; s += step) { a += (rnd() - 0.5) * T.veinTurn; a += (T.veinDir - a) * 0.06; u += Math.cos(a) * step; v += Math.sin(a) * step; x.lineTo(u, v); } x.stroke(); };
+    x.lineCap = x.lineJoin = 'round';
+    for (let i = 0; i < T.veins; i++) { x.strokeStyle = T.vein[i % T.vein.length]; const u = rnd() * P * 1.6 - P * 0.5, v = rnd() * H - H * 0.15, w = 0.8 + rnd() * rnd() * 5; const s0 = seed; for (const [k, al] of T.veinCoats) { seed = s0; vein(u, v, T.veinDir, H * (0.8 + 0.6 * (i % 3) / 2), w * k, al); } }
+    x.globalAlpha = 1; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }
   // the room (key of its surfaces) round a bathroom of data/plumbing/fixtures.json: the ceiling that its standing place is under
   wetRoomKey(r) {
     const [x, y] = r.eyeITM, inside = (R) => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) if ((R[i][1] > y) !== (R[j][1] > y) && x < (R[j][0] - R[i][0]) * (y - R[i][1]) / (R[j][1] - R[i][1]) + R[i][0]) c = !c; return c; };
     return this.surf.find(s => s.cat === 'ceiling' && s.floor === r.floor && inside(s.ringITM))?.room;
   }
+  // the floor parts of a room; a bathroom: the flat part and the falling floor of its shower (data/plumbing/fixtures.json wetFloors)
+  showerParts(r) { const W = this.ctx.data.fixtures?.wetFloors?.[r.room]; return W ? [...W, ...r.parts.filter(p => p.doorStrip)] : r.parts; }
   // the floor build-up over the slab: fill / screed / adhesive / tile placeholder – one layer each (no plaster on floors)
   buildFloors() {
     const byLayer = {}; const n0 = this.items.length;
     const step = this.ctx.data.display.tiling?.exteriorGrid_m ?? 0.5;
     // + the floor on an owner-change element (OC-13 walkway – surfaces.json proposalRooms): its own items, shown with the proposal
-    for (const r of [...this.TL.rooms, ...(this.EX?.rooms || []), ...(this.TL.proposalRooms || [])]) for (const l of r.layers || []) for (const p of r.parts) {
+    for (const r of [...this.TL.rooms, ...(this.EX?.rooms || []), ...(this.TL.proposalRooms || [])]) for (const l of r.layers || []) for (const p of this.showerParts(r)) {
       if (r.hatch) continue;   // a hatch lid: its tray is drawn by src/tiling/hatches.js, its tiles by the workshop
       if ((l.id === 'floorTile' || l.id === 'extTile') && this.tiling?.has(r.room)) continue;   // tiles chosen in the workshop – drawn by src/tiling instead of the placeholder
       const vk = '|' + r.room + (r.variant ? `|${r.variant.change}:${r.variant.show}` : '');   // one item per area, so one room can be shown alone
       const g = byLayer[l.id + '|' + r.floor + vk] ||= { l, fl: r.floor, zone: r.follow || r.room, name: this.ctx.data.layers.tileNames?.[r.room] || this.tiling?.zoneBy[r.room]?.name || r.zoneName || r.roomName || this.rooms?.[r.room]?.name, pts: [], map: [], rooms: new Set(), outdoor: !!r.outdoor, variant: r.variant };
-      const z0 = this.layerZ(r, l, 'z0'), z1 = this.layerZ(r, l, 'z1');
+      // the floor of a shower falls to its drain: everything above the fill goes down with it, the fill gets thinner
+      const fall = (z, on) => (p.fall && on ? (E, N) => z + fallAt(p.fall, E, N) : z), z0 = fall(this.layerZ(r, l, 'z0'), l.id !== 'floorFill'), z1 = fall(this.layerZ(r, l, 'z1'), true);
       const at = (z, E, N) => typeof z === 'function' ? z(E, N) : z;
       const tris = (z) => r.zAt ? this.slopedTris(p.ringITM, p.holesITM, z) : this.ringTris(p.ringITM, p.holesITM, z);
       const top = tris(z1), bot = tris(typeof z0 === 'function' ? (E, N) => z0(E, N) + 0.0005 : z0 + 0.0005);

@@ -4,7 +4,7 @@
  "textureShade": 0.62,
  "materials": {
   "plasterCement": {"_doc": "טיח פנים, מוחלק – הגוון ב-data/finishes/plaster/types.json", "texture": "assets/textures/plaster_001", "size_m": 1.6, "maps": ["normal", "roughness"], "textureMean": [0.6092, 0.6092, 0.6092], "normalScale": 0.7, "roughness": 1},
-  "plasterExterior": {"_doc": "טיח חוץ, גרגר גס – הגוון ב-types.json (אביחי 25.12.2026: להבדיל בין פנים לחוץ)", "texture": "assets/textures/plaster_003", "size_m": 1.6, "maps": ["normal", "roughness"], "textureMean": [0.5611, 0.5611, 0.5611], "normalScale": 1.0, "roughness": 1},
+  "plasterExterior": {"_doc": "טיח חוץ, גרגר גס – הגוון ב-types.json (אביחי 25.12.2026: להבדיל בין פנים לחוץ)", "texture": "assets/textures/plaster_003", "size_m": 0.9, "maps": ["normal", "roughness"], "textureMean": [0.5581, 0.5581, 0.5581], "normalScale": 0.55, "roughness": 1},
   "plasterSkim": {"_doc": "שפכטל – חלק מטיח", "texture": "assets/textures/plaster_001", "size_m": 1.6, "maps": ["normal", "roughness"], "textureMean": [0.6092, 0.6092, 0.6092], "normalScale": 0.25, "roughness": 1},
   "asphalt": {
    "texture": "assets/textures/asphalt_02",

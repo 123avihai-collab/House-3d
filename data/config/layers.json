@@ -104,6 +104,7 @@
     { "id": "fin", "label": "גמרים", "rows": [
       {"label": "הנמכות תקרה", "layers": ["droppedCeiling", "droppedFrame"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
+      {"label": "שפכטל", "layers": ["puttyWalls", "puttyGypsum"]},
       {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
       {"label": "חיפוי חוץ", "layers": ["claddingSchlicht", "claddingAluminium", "claddingOther"]} ] },
     { "id": "marks", "label": "סימונים וקווים", "rows": [
@@ -662,6 +663,26 @@
      "label": "שפכטל (תקרת ממ\"ד)",
      "visible": false,
      "buildStep": "plaster"
+    }
+   ]
+  },
+  {
+   "system": "finishes",
+   "implemented": true,
+   "id": "putty",
+   "label": "שפכטל (לפני צבע)",
+   "layers": [
+    {
+     "id": "puttyWalls",
+     "label": "שפכטל על טיח: קירות ותקרות (זמני)",
+     "visible": false,
+     "buildStep": "finishes"
+    },
+    {
+     "id": "puttyGypsum",
+     "label": "שפכטל על הנמכות הגבס, כולל החיבורים (זמני)",
+     "visible": false,
+     "buildStep": "finishes"
     }
    ]
   },

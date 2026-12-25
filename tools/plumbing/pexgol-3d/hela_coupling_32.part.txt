@@ -1,0 +1,39 @@
+partdown 3
+part "מחבר כפול הלה 32 דרג 24" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 910003244"
+  // rough: measured from the maker's photo, no drawing published
+  sketch insert_body_1_half on xz { o = polygon([[-27 mm, 0 mm], [-27 mm, 17 mm], [27 mm, 17 mm], [27 mm, 0 mm]]) }
+  insert_body_1 = revolve(insert_body_1_half, axis: x)
+  sketch clamp_2_half on xz { o = polygon([[2.5 mm, 0 mm], [2.5 mm, 18.5 mm], [25.8 mm, 18.5 mm], [27 mm, 17.6 mm], [27 mm, 0 mm]]) }
+  clamp_2 = revolve(clamp_2_half, axis: x)
+  sketch clamp_3_half on xz { o = polygon([[-2.5 mm, 0 mm], [-2.5 mm, 18.5 mm], [-25.8 mm, 18.5 mm], [-27 mm, 17.6 mm], [-27 mm, 0 mm]]) }
+  clamp_3 = revolve(clamp_3_half, axis: x)
+  sketch lug_0_plan on yz(7 mm) { o = rect(20 mm, 19 mm, center: [0, 21.5 mm], corner: 3 mm) }
+  lug_0 = extrude(lug_0_plan, 14 mm)
+  sketch lug_1_plan on yz(-21 mm) { o = rect(20 mm, 19 mm, center: [0, 21.5 mm], corner: 3 mm) }
+  lug_1 = extrude(lug_1_plan, 14 mm)
+  sketch bore_4_half on xz { o = polygon([[-28 mm, 0 mm], [-28 mm, 10.6 mm], [28 mm, 10.6 mm], [28 mm, 0 mm]]) }
+  bore_4 = cut(bore_4_half, axis: x)
+  sketch pipe_seat_5_half on xz { o = polygon([[28 mm, 11.5 mm], [28 mm, 16.2 mm], [4 mm, 16.2 mm], [4 mm, 11.5 mm]]) }
+  pipe_seat_5 = cut(pipe_seat_5_half, axis: x)
+  sketch insert_end_6_half on xz { o = polygon([[28 mm, 0 mm], [28 mm, 11.6 mm], [25 mm, 11.6 mm], [25 mm, 0 mm]]) }
+  insert_end_6 = cut(insert_end_6_half, axis: x)
+  sketch pipe_seat_7_half on xz { o = polygon([[-28 mm, 11.5 mm], [-28 mm, 16.2 mm], [-4 mm, 16.2 mm], [-4 mm, 11.5 mm]]) }
+  pipe_seat_7 = cut(pipe_seat_7_half, axis: x)
+  sketch insert_end_8_half on xz { o = polygon([[-28 mm, 0 mm], [-28 mm, 11.6 mm], [-25 mm, 11.6 mm], [-25 mm, 0 mm]]) }
+  insert_end_8 = cut(insert_end_8_half, axis: x)
+  sketch slit_0_plan on yz(29.0 mm) { o = rect(2.6 mm, 20 mm, center: [0, 25.5 mm]) }
+  slit_0 = cut(slit_0_plan, depth: 26.6 mm)
+  sketch bolt_0_plan on xz(15 mm) { o = circle(d: 8.4 mm, center: [14 mm, 24.5 mm]) }
+  bolt_0 = cut(bolt_0_plan, depth: 30 mm)
+  sketch slit_1_plan on yz(-2.3999999999999986 mm) { o = rect(2.6 mm, 20 mm, center: [0, 25.5 mm]) }
+  slit_1 = cut(slit_1_plan, depth: 26.6 mm)
+  sketch bolt_1_plan on xz(15 mm) { o = circle(d: 8.4 mm, center: [-14 mm, 24.5 mm]) }
+  bolt_1 = cut(bolt_1_plan, depth: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seats = place(origin: [14 mm, 0, 24.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_seat_b = place(origin: [-14 mm, 0, 24.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

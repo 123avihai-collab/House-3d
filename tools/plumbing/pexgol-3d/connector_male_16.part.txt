@@ -1,0 +1,31 @@
+partdown 3
+part "מקשר תבריג חיצוני 16×½" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 30441605LFA"
+  // rough: measured from the maker's photo, no drawing published
+  sketch nut_1_plan on yz(0 mm) { o = ngon(6, across: 24 mm) }
+  nut_1 = extrude(nut_1_plan, 17 mm)
+  sketch bevel_2_half on xz { o = polygon([[-0.5 mm, 12 mm], [-0.5 mm, 14.856 mm], [1.571 mm, 14.856 mm], [0 mm, 12 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[17.5 mm, 12 mm], [17.5 mm, 14.856 mm], [15.429 mm, 14.856 mm], [17 mm, 12 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch neck_4_half on xz { o = polygon([[16 mm, 0 mm], [16 mm, 10.2 mm], [21 mm, 10.2 mm], [21 mm, 0 mm]]) }
+  neck_4 = revolve(neck_4_half, axis: x)
+  sketch body_5_plan on yz(19.5 mm) { o = ngon(6, across: 20 mm) }
+  body_5 = extrude(body_5_plan, 8 mm)
+  sketch bevel_6_half on xz { o = polygon([[19 mm, 10 mm], [19 mm, 12.547 mm], [20.901 mm, 12.547 mm], [19.5 mm, 10 mm]]) }
+  bevel_6 = cut(bevel_6_half, axis: x)
+  sketch bevel_7_half on xz { o = polygon([[28 mm, 10 mm], [28 mm, 12.547 mm], [26.099 mm, 12.547 mm], [27.5 mm, 10 mm]]) }
+  bevel_7 = cut(bevel_7_half, axis: x)
+  sketch thread_8_half on xz { o = polygon([[27 mm, 0 mm], [27 mm, 9.316 mm], [27.73 mm, 9.316 mm], [28.637 mm, 10.477 mm], [29.544 mm, 9.316 mm], [30.451 mm, 10.477 mm], [31.358 mm, 9.316 mm], [32.265 mm, 10.477 mm], [33.172 mm, 9.316 mm], [34.079 mm, 10.477 mm], [34.986 mm, 9.316 mm], [35.893 mm, 10.477 mm], [36.8 mm, 9.316 mm], [38 mm, 9.015 mm], [38 mm, 0 mm]]) }
+  thread_8 = revolve(thread_8_half, axis: x)
+  sketch bore_9_half on xz { o = polygon([[-1 mm, 0 mm], [-1 mm, 4.6 mm], [39 mm, 4.6 mm], [39 mm, 0 mm]]) }
+  bore_9 = cut(bore_9_half, axis: x)
+  sketch pipe_seat_10_half on xz { o = polygon([[-0.5 mm, 5.7 mm], [-0.5 mm, 9.6 mm], [0 mm, 9.2 mm], [1 mm, 8.2 mm], [13 mm, 8.2 mm], [13 mm, 5.7 mm]]) }
+  pipe_seat_10 = cut(pipe_seat_10_half, axis: x)
+  sketch insert_end_11_half on xz { o = polygon([[-0.5 mm, 0 mm], [-0.5 mm, 5.75 mm], [1.5 mm, 5.75 mm], [1.5 mm, 0 mm]]) }
+  insert_end_11 = cut(insert_end_11_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

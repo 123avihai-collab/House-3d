@@ -60,11 +60,13 @@
     { "id": "sanitary", "label": "אסלות, מקלחות וכיורים", "rows": [
       {"label": "אסלות", "layers": ["toilets"]},
       {"label": "מתקני אסלה סמויה בקיר", "layers": ["wcFrames"]},
+      {"label": "סגירת הגומחה (רשת וטיח)", "layers": ["wcClosure"]},
       {"label": "מקלחונים", "layers": ["showers"]},
+      {"label": "שיפועים במקלחונים", "layers": ["showerFalls"]},
       {"label": "אמבטיה במקום המקלחון (חלופה, קרקע)", "layers": ["baths"]},
       {"label": "כיורים (מונחים על שידה)", "layers": ["basins"]},
       {"label": "כיור שקוע בשידה (חלופה)", "layers": ["basinsInset"]},
-      {"label": "קירות ותקרה בגמר (להמחשה)", "layers": ["wetTile"]},
+      {"label": "חיפוי פורצלן ותקרה", "layers": ["wetTile"]},
       {"label": "צנרת לכלים", "layers": ["fixturePipes"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
@@ -763,12 +765,14 @@
    "implemented": true,
    "layers": [
     { "id": "wcFrames", "label": "מתקני אסלה סמויה בקיר", "visible": true },
+    { "id": "wcClosure", "label": "סגירת הגומחה לפני החיפוי (רשת וטיח)", "visible": false },
     { "id": "toilets", "label": "אסלות", "visible": true },
     { "id": "showers", "label": "מקלחונים – השטח לפי האדריכל", "visible": true },
+    { "id": "showerFalls", "label": "שיפועי הריצוף במקלחונים (חצים)", "visible": true },
     { "id": "baths", "label": "אמבטיה במקום המקלחון (חלופה, קרקע)", "visible": false },
     { "id": "basins", "label": "כיורים מונחים על שידה", "visible": true },
     { "id": "basinsInset", "label": "כיור שקוע בשידה (חלופה)", "visible": false },
-    { "id": "wetTile", "label": "קירות ותקרה בגמר בחדרי הרחצה (להמחשה)", "visible": false },
+    { "id": "wetTile", "label": "חיפוי קירות בלוחות פורצלן ותקרה, חדרי רחצה", "visible": false },
     { "id": "fixturePipes", "label": "צנרת לכלים (בקיר ובמילוי)", "visible": true }
    ]
   },

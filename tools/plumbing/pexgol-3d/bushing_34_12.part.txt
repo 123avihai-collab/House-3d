@@ -1,0 +1,21 @@
+partdown 3
+part "מעבר בושינג ¾×½" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 53320507"
+  // rough: measured from the maker's photo, no drawing published
+  sketch hex_1_plan on yz(0 mm) { o = ngon(6, across: 27 mm) }
+  hex_1 = extrude(hex_1_plan, 5 mm)
+  sketch bevel_2_half on xz { o = polygon([[-0.5 mm, 13.5 mm], [-0.5 mm, 16.588 mm], [1.699 mm, 16.588 mm], [0 mm, 13.5 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[5.5 mm, 13.5 mm], [5.5 mm, 16.588 mm], [3.301 mm, 16.588 mm], [5 mm, 13.5 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch thread_4_half on xz { o = polygon([[4.5 mm, 0 mm], [4.5 mm, 12.058 mm], [4.73 mm, 12.058 mm], [5.637 mm, 13.22 mm], [6.544 mm, 12.058 mm], [7.451 mm, 13.22 mm], [8.358 mm, 12.058 mm], [9.265 mm, 13.22 mm], [10.172 mm, 12.058 mm], [11.079 mm, 13.22 mm], [11.986 mm, 12.058 mm], [12.893 mm, 13.22 mm], [13.8 mm, 12.058 mm], [15 mm, 11.758 mm], [15 mm, 0 mm]]) }
+  thread_4 = revolve(thread_4_half, axis: x)
+  sketch bore_5_half on xz { o = polygon([[-1 mm, 0 mm], [-1 mm, 9 mm], [16 mm, 9 mm], [16 mm, 0 mm]]) }
+  bore_5 = cut(bore_5_half, axis: x)
+  sketch inner_thread_6_half on xz { o = polygon([[-0.5 mm, 0 mm], [-0.5 mm, 10.927 mm], [0 mm, 10.877 mm], [1.4 mm, 9.316 mm], [2.307 mm, 10.477 mm], [3.214 mm, 9.316 mm], [4.121 mm, 10.477 mm], [5.028 mm, 9.316 mm], [5.935 mm, 10.477 mm], [6.842 mm, 9.316 mm], [7.749 mm, 10.477 mm], [8.656 mm, 9.316 mm], [9.563 mm, 10.477 mm], [10.47 mm, 9.316 mm], [11.377 mm, 10.477 mm], [12.284 mm, 9.316 mm], [13.01 mm, 9.316 mm], [13.01 mm, 0 mm]]) }
+  inner_thread_6 = cut(inner_thread_6_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

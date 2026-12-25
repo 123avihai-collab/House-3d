@@ -1,0 +1,17 @@
+partdown 3
+part "אום ידית" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#c3c6c8"
+  bought
+  designation ""
+  // rough: thin M10 nut, size read from the photo
+  sketch nut_1_plan on xy(0 mm) { o = ngon(6, across: 17 mm) }
+  nut_1 = extrude(nut_1_plan, 5 mm)
+  sketch bevel_2_half on xz { o = polygon([[8.5 mm, -0.5 mm], [10.815 mm, -0.5 mm], [10.815 mm, 1.273 mm], [8.5 mm, 0 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: y)
+  sketch bevel_3_half on xz { o = polygon([[8.5 mm, 5.5 mm], [10.815 mm, 5.5 mm], [10.815 mm, 3.727 mm], [8.5 mm, 5 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: y)
+  sketch bore_4_half on xz { o = polygon([[0 mm, -1 mm], [5 mm, -1 mm], [5 mm, 6 mm], [0 mm, 6 mm]]) }
+  bore_4 = cut(bore_4_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

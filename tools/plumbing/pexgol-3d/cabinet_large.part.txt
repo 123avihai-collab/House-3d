@@ -1,0 +1,28 @@
+partdown 3
+part "ארון מחלקים גדול, עד 16 נקודות" {
+  material "ABS"
+  color "#b9c4cc"
+  bought
+  designation "Golan 94202028"
+  // Width, height 650, depth 160 and the 250 base are from the drawing of the maker
+  // rough: wall, rim, ears and the foot opening are drawn after the photo
+  sketch outer on xy { o = rect(863 mm, 160 mm, center: [0, -80 mm], corner: 4 mm) }
+  box = extrude(outer, 650 mm)
+  sketch room on xz(160 mm) { o = rect(827 mm, 364 mm, center: [0, 450 mm], corner: 8 mm) }
+  front_opening = cut(room, depth: 12 mm)
+  sketch room_deep on xz(150 mm) { o = rect(855 mm, 386 mm, center: [0, 449 mm], corner: 4 mm) }
+  inside = cut(room_deep, depth: 146 mm)
+  sketch foot on xz(161 mm) { o = rect(753 mm, 246 mm, center: [0, 122 mm]) }
+  foot_opening = cut(foot, depth: 157 mm)
+  sketch foot_sides on xz(150 mm) { o = rect(855 mm, 246 mm, center: [0, 122 mm]) }
+  foot_room = cut(foot_sides, depth: 146 mm)
+  sketch pipe_gap on xy(260 mm) { o = rect(753 mm, 70 mm, center: [0, -95 mm], corner: 6 mm) }
+  pipe_pass = cut(pipe_gap, depth: 20 mm)
+  sketch ears on xz(150 mm) { o = repeat(rect(30 mm, 26 mm, corner: 6 mm), at: [[431.5 mm, 300 mm], [-431.5 mm, 300 mm], [431.5 mm, 610 mm], [-431.5 mm, 610 mm]]) - rect(859 mm, 700 mm, center: [0, 400 mm]) }
+  ear = extrude(ears, 6 mm)
+  sketch ear_holes on xz(170 mm) { o = repeat(circle(d: 6 mm), at: [[439.5 mm, 300 mm], [-439.5 mm, 300 mm], [439.5 mm, 610 mm], [-439.5 mm, 610 mm]]) }
+  ear_hole = cut(ear_holes, depth: 25 mm)
+  sketch lid_screws on xz(161 mm) { o = repeat(circle(d: 4 mm), at: [[421.5 mm, 276 mm], [-421.5 mm, 276 mm], [421.5 mm, 638 mm], [-421.5 mm, 638 mm]]) }
+  lid_screw = cut(lid_screws, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

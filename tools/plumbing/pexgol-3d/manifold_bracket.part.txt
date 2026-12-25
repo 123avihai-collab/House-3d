@@ -1,0 +1,15 @@
+partdown 3
+part "מחזיק מחלק ¾ (שלה)" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#c9b98a"
+  bought
+  designation "Golan 23222222 / 23111111"
+  param reach = 45 mm in 35..120 mm "מרחק ציר המחלק מהקיר"
+  // rough: width, thickness and reach are a guess after the photo. The low one is 23222222, the high one 23111111
+  let back = reach - 1 mm
+  sketch strap_side on yz { o = stroke([back, 34 mm], line([back, 14.2 mm]), line([0, 14.2 mm]), arc([0, -14.2 mm], through: [-14.2 mm, 0]), line([back, -14.2 mm]), line([back, -34 mm]), width: 2 mm) }
+  strap = extrude(strap_side, 15 mm, both: true)
+  sketch screw_plan on xz(6 mm - reach) { o = repeat(circle(d: 5.5 mm), at: [[0, 25 mm], [0, -25 mm]]) }
+  screw_holes = cut(screw_plan, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

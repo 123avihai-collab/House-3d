@@ -1,0 +1,48 @@
+partdown 3
+part "מחלק ¾ עם יציאות 16" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 2302160{outlets}LFA"
+  param outlets: count = 4 in 2..4 "מספר יציאות"
+  param pitch = 35 mm in 30..50 mm "מרחק בין יציאות"
+  let last = pitch * (outlets - 1)
+  // rough: measured from the maker's photo, no drawing published
+  sketch body_1_half on xz { o = polygon([[-28 mm, 0 mm], [-28 mm, 13 mm], [last + 22 mm, 13 mm], [last + 22 mm, 0 mm]]) }
+  body_1 = revolve(body_1_half, axis: x)
+  sketch inlet_2_plan on yz(-30 mm) { o = ngon(6, across: 32 mm) }
+  inlet_2 = extrude(inlet_2_plan, 16 mm)
+  sketch bevel_3_half on xz { o = polygon([[-13.5 mm, 16 mm], [-13.5 mm, 19.475 mm], [-15.911 mm, 19.475 mm], [-14 mm, 16 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch bevel_4_half on xz { o = polygon([[-30.5 mm, 16 mm], [-30.5 mm, 19.475 mm], [-28.089 mm, 19.475 mm], [-30 mm, 16 mm]]) }
+  bevel_4 = cut(bevel_4_half, axis: x)
+  sketch end_plan on yz(last + 13 mm) { o = ngon(6, across: 28 mm) }
+  end_hex = extrude(end_plan, 9 mm)
+  sketch thread_5_half on xz { o = polygon([[last + 21 mm, 0 mm], [last + 21 mm, 12.058 mm], [last + 22.916 mm, 12.058 mm], [last + 23.823 mm, 13.22 mm], [last + 24.730 mm, 12.058 mm], [last + 25.637 mm, 13.22 mm], [last + 26.544 mm, 12.058 mm], [last + 27.451 mm, 13.22 mm], [last + 28.358 mm, 12.058 mm], [last + 29.265 mm, 13.22 mm], [last + 30.172 mm, 12.058 mm], [last + 31.079 mm, 13.22 mm], [last + 31.986 mm, 12.058 mm], [last + 32.893 mm, 13.22 mm], [last + 33.800 mm, 12.058 mm], [last + 35 mm, 11.758 mm], [last + 35 mm, 0 mm]]) }
+  thread_5 = revolve(thread_5_half, axis: x)
+  sketch stub_6_half on xz { o = polygon([[0 mm, 0 mm], [8.6 mm, 0 mm], [8.6 mm, -24 mm], [0 mm, -24 mm]]) }
+  stub_6 = revolve(stub_6_half, axis: y)
+  sketch outlet_rings_7_half on xz { o = polygon([[0 mm, -17 mm], [8.6 mm, -17 mm], [9.4 mm, -17.3 mm], [10.5 mm, -18.1 mm], [9.4 mm, -18.9 mm], [10.5 mm, -19.7 mm], [9.4 mm, -20.5 mm], [10.5 mm, -21.3 mm], [9.4 mm, -22.1 mm], [10.5 mm, -22.9 mm], [9.4 mm, -24 mm], [0 mm, -24 mm]]) }
+  outlet_rings_7 = revolve(outlet_rings_7_half, axis: y)
+  sketch nut_8_plan on xy(-40 mm) { o = ngon(6, across: 24 mm) }
+  nut_8 = extrude(nut_8_plan, 16.3 mm)
+  sketch bevel_9_half on xz { o = polygon([[12 mm, -23.2 mm], [14.856 mm, -23.2 mm], [14.856 mm, -25.271 mm], [12 mm, -23.7 mm]]) }
+  bevel_9 = cut(bevel_9_half, axis: y)
+  sketch bevel_10_half on xz { o = polygon([[12 mm, -40.5 mm], [14.856 mm, -40.5 mm], [14.856 mm, -38.429 mm], [12 mm, -40 mm]]) }
+  bevel_10 = cut(bevel_10_half, axis: y)
+  outlets_row = repeat(stub_6 + outlet_rings_7 + nut_8 + bevel_9 + bevel_10, count: outlets, by: [pitch, 0, 0])
+  sketch bore_11_half on xz { o = polygon([[-29 mm, 0 mm], [-29 mm, 9.5 mm], [last + 36 mm, 9.5 mm], [last + 36 mm, 0 mm]]) }
+  bore_11 = cut(bore_11_half, axis: x)
+  sketch inner_thread_12_half on xz { o = polygon([[-30.5 mm, 0 mm], [-30.5 mm, 13.67 mm], [-30 mm, 13.62 mm], [-28.6 mm, 12.058 mm], [-27.693 mm, 13.22 mm], [-26.786 mm, 12.058 mm], [-25.879 mm, 13.22 mm], [-24.972 mm, 12.058 mm], [-24.065 mm, 13.22 mm], [-23.158 mm, 12.058 mm], [-22.251 mm, 13.22 mm], [-21.344 mm, 12.058 mm], [-20.437 mm, 13.22 mm], [-19.53 mm, 12.058 mm], [-18.623 mm, 13.22 mm], [-17.716 mm, 12.058 mm], [-15.99 mm, 12.058 mm], [-15.99 mm, 0 mm]]) }
+  inner_thread_12 = cut(inner_thread_12_half, axis: x)
+  sketch bore_13_half on xz { o = polygon([[0 mm, 0 mm], [4.6 mm, 0 mm], [4.6 mm, -41 mm], [0 mm, -41 mm]]) }
+  bore_13 = cut(bore_13_half, axis: y)
+  sketch pipe_seat_14_half on xz { o = polygon([[5.7 mm, -40.5 mm], [9.6 mm, -40.5 mm], [9.2 mm, -40 mm], [8.2 mm, -39 mm], [8.2 mm, -27 mm], [5.7 mm, -27 mm]]) }
+  pipe_seat_14 = cut(pipe_seat_14_half, axis: y)
+  sketch insert_end_15_half on xz { o = polygon([[0 mm, -40.5 mm], [5.75 mm, -40.5 mm], [5.75 mm, -38.5 mm], [0 mm, -38.5 mm]]) }
+  insert_end_15 = cut(insert_end_15_half, axis: y)
+  seats_row = repeat(bore_13 + pipe_seat_14 + insert_end_15, count: outlets, by: [pitch, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame inlet_end = place(origin: [-30 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame thread_end = place(origin: [last + 22 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

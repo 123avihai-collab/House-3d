@@ -1,0 +1,15 @@
+partdown 3
+part "קושרת לצינורות, 16 מעברים" {
+  material "ABS"
+  color "#a9b5be"
+  bought
+  designation ""
+  // rough: drawn after the picture of the maker. One gap of 26 for each 25 mm sleeve
+  sketch bar on xz {
+    plate = rect(753 mm, 46 mm, center: [0, 0], corner: 3 mm)
+    gaps = repeat(slot(from: [0, 0], to: [0, 40 mm], width: 26 mm), at: row(from: [-338.91 mm, 4 mm], to: [338.91 mm, 4 mm], count: 16))
+    o = plate - gaps
+  }
+  comb = extrude(bar, 24 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

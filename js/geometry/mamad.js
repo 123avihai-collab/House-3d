@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Mamad (shelter) per the architect's plan – data/architecture/mamad.json (tools/extract_mamad.py):
-//   window  : two steel blast leaves that slide into their niches inside the walls + the inner glass wing
+//   window  : two steel blast leaves that slide into their niches inside the walls + the inner glass wing, on a hinge, opening into the room (its own click)
 //   door    : sliding blast leaf on the wall face, outside the room
 //   sleeves : pipes cast in the walls for the systems (ventilation 4", filter 8"), with their flanges
 // A click on the window / the door (inspect tool) opens and closes it. Every size and position comes from the data, in the
@@ -44,7 +44,7 @@ export function buildMamad(ctx) {
 
   // ---- sliding: every moving part goes from its closed to its open position along u ----
   const movers = [];
-  const slider = (parts) => {     // parts: [{ object, shift: Vector3 (closed -> open) }]
+  const slider = (parts) => {     // parts: [{ object, shift: Vector3 (closed -> open) } or { object, turn: angle about the vertical }]
     const s = { t: 0, target: 0, parts: parts.map(p => ({ ...p, home: p.object.position.clone() })) };
     s.toggle = () => { s.target = s.target ? 0 : 1; lookIn(look && movers.some(m => m.target)); viewer.invalidate(); return s.target; };
     movers.push(s); return s;
@@ -55,7 +55,7 @@ export function buildMamad(ctx) {
       if (s.t === s.target) continue;
       const d = dt / D.slideSeconds; s.t = s.target > s.t ? Math.min(s.target, s.t + d) : Math.max(s.target, s.t - d);
       const k = s.t * s.t * (3 - 2 * s.t);   // ease in / out
-      for (const p of s.parts) p.object.position.copy(p.home).addScaledVector(p.shift, k);
+      for (const p of s.parts) if (p.turn) p.object.rotation.y = p.turn * k; else p.object.position.copy(p.home).addScaledVector(p.shift, k);
       active = true;
     }
     return active;
@@ -74,10 +74,14 @@ export function buildMamad(ctx) {
       const m = box(f, l.closedU, l.v, l.zRel, leafM, true); g.add(m);
       parts.push({ object: m, shift: f.U.clone().multiplyScalar(l.openU[0] - l.closedU[0]) });
     }
-    const G = W.glass, st = G.stile_m;   // inner glass wing: stiles, rails, pane (closed)
-    g.add(box(f, [G.u[0], G.u[0] + st], G.v, G.zRel, frameM), box(f, [G.u[1] - st, G.u[1]], G.v, G.zRel, frameM));
-    g.add(box(f, [G.u[0] + st, G.u[1] - st], G.v, [G.zRel[0], G.zRel[0] + st], frameM), box(f, [G.u[0] + st, G.u[1] - st], G.v, [G.zRel[1] - st, G.zRel[1]], frameM));
-    const pane = box(f, [G.u[0] + st, G.u[1] - st], G.paneV, [G.zRel[0] + st, G.zRel[1] - st], glassM); pane.castShadow = false; g.add(pane);
+    const G = W.glass, st = G.stile_m, wing = new THREE.Group(); wing.userData.keep = true;   // inner glass wing: stiles, rails, pane
+    wing.add(box(f, [G.u[0], G.u[0] + st], G.v, G.zRel, frameM, true), box(f, [G.u[1] - st, G.u[1]], G.v, G.zRel, frameM, true));
+    wing.add(box(f, [G.u[0] + st, G.u[1] - st], G.v, [G.zRel[0], G.zRel[0] + st], frameM, true), box(f, [G.u[0] + st, G.u[1] - st], G.v, [G.zRel[1] - st, G.zRel[1]], frameM, true));
+    const pane = box(f, [G.u[0] + st, G.u[1] - st], G.paneV, [G.zRel[0] + st, G.zRel[1] - st], glassM, true); pane.castShadow = false; wing.add(pane);
+    // the hinge: on the inner face of the wing, at the end nearest a side wall; the free end swings into the room (-v)
+    const pin = f.at(G.u[G.open.side > 0 ? 1 : 0], G.v[0], 0); for (const m of wing.children) m.position.sub(pin); wing.position.copy(pin);
+    const run = f.U.clone().multiplyScalar(-G.open.side), into = f.V.clone().negate(), gg = new THREE.Group(); gg.add(wing);
+    const turn = Math.sign(run.z * into.x - run.x * into.z) * G.open.deg * Math.PI / 180;
     // the niches: inside the concrete – outlined (seen in a section / with a transparent floor)
     const nm = new THREE.LineBasicMaterial({ color: D.nicheColor, transparent: true, opacity: 0.85 });
     const insideM = new THREE.MeshStandardMaterial({ color: D.nicheInside, side: THREE.BackSide, roughness: 0.9 }), hideM = new THREE.MeshBasicMaterial({ visible: false });
@@ -90,14 +94,20 @@ export function buildMamad(ctx) {
     }
     const s = slider(parts), L = W.leaves[0], N = W.niches[0];
     const it = registry.add(g, { floor: 'ground', system: 'finishes', stage: 'finishes', layer: 'mamadLeaves' }, {
-      id: 'G09-leaves', name: `חלון ממ"ד ${W.id} – שתי כנפי פלדה נגררות לגומחות + כנף זכוכית`, status: 'approx',
+      id: 'G09-leaves', name: `חלון ממ"ד ${W.id} – שתי כנפי פלדה נגררות לגומחות`, status: 'approx',
       rows: [['משקוף (רוחב × גובה)', `${cmS(W.frame.u[1] - W.frame.u[0])} × ${cmS(W.headRel - W.sillRel)}`], ['פתח נקי', cmS(W.frame.clearU[1] - W.frame.clearU[0])],
         ['אדן / משקוף עליון', `${abs(W.sillRel)} / ${abs(W.headRel)}`], ['כנף פלדה (×2)', `${cmS(L.width_m)} × ${cmS(L.zRel[1] - L.zRel[0])}, עובי ${cmS(L.thickness_m)}`],
         ['מהלך כל כנף', cmS(L.travel_m)], ['גומחה בקיר (×2)', `${cmS(N.length_m)} × ${cmS(N.width_m)} – בקירות ${W.niches.map(n => n.inWall || '?').join(', ')}`],
         ['משפחת Revit', W.name]],
-      note: `${HINT} ${L.note} ${G.note}`, source: W.source,
+      note: `${HINT} ${L.note}`, source: W.source,
     });
     hook(W.id, s, [it]); scene.add(g); count++;
+    const git = registry.add(gg, { floor: 'ground', system: 'finishes', stage: 'finishes', layer: 'mamadLeaves' }, {
+      id: 'G09-glass', name: `חלון ממ"ד ${W.id} – כנף הזכוכית`, status: G.open.status,
+      rows: [['כנף (רוחב × גובה)', `${cmS(G.u[1] - G.u[0])} × ${cmS(G.zRel[1] - G.zRel[0])}`], ['עובי הכנף', cmS(G.v[1] - G.v[0])], ['פתיחה', `על ציר, פנימה, ${G.open.deg}° (הנחה)`]],
+      note: `לחיצה פותחת וסוגרת, בנפרד מכנפי הפלדה. ${G.note}`, source: `${W.source}. ${G.open.source}`,
+    });
+    hook(null, slider([{ object: wing, turn }]), [git]); scene.add(gg);
   }
 
   // ---------------- sliding door ----------------

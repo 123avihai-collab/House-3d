@@ -1,0 +1,13 @@
+partdown 3
+part "מחסום תעלה" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#2b2e31"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: גוף מחסום בלבד, החלק הפנימי לא מוצג
+  sketch body_1_plan on xy(-45 mm) { o = polygon([[10 mm + fw, -696 mm], [72 mm + fw, -696 mm], [72 mm + fw, -104 mm], [10 mm + fw, -104 mm]]) }
+  body_1 = extrude(body_1_plan, 40 mm)
+  sketch sump_2_plan on xy(-110 mm) { o = polygon([[6 mm + fw, -460 mm], [76 mm + fw, -460 mm], [76 mm + fw, -340 mm], [6 mm + fw, -340 mm]], corner: 12 mm) }
+  sump_2 = extrude(sump_2_plan, 70 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

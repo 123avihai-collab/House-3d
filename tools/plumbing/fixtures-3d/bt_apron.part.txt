@@ -1,0 +1,21 @@
+partdown 3
+part "חזית מחופה באריח" {
+  material "Ceramic tile" (density: 2300 kg/m3)
+  color "#cfc8bd"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: דופן מחופה, האריח עוד לא נבחר
+  sketch side_1_plan on xy(0 mm) { o = polygon([[110 mm - fw, -1690 mm - fw], [130 mm - fw, -1690 mm - fw], [130 mm - fw, -fw], [110 mm - fw, -fw]]) }
+  side_1 = extrude(side_1_plan, 535 mm)
+  sketch end_2_plan on xy(0 mm) { o = polygon([[110 mm - fw, -1690 mm - fw], [850 mm - fw, -1690 mm - fw], [850 mm - fw, -1670 mm - fw], [110 mm - fw, -1670 mm - fw]]) }
+  end_2 = extrude(end_2_plan, 535 mm)
+  sketch joint_3_plan on xy(535 mm) { o = polygon([[108 mm - fw, -343 mm - fw], [111.5 mm - fw, -343 mm - fw], [111.5 mm - fw, -340 mm - fw], [108 mm - fw, -340 mm - fw]]) }
+  joint_3 = cut(joint_3_plan, depth: 535 mm)
+  sketch joint_4_plan on xy(535 mm) { o = polygon([[108 mm - fw, -683 mm - fw], [111.5 mm - fw, -683 mm - fw], [111.5 mm - fw, -680 mm - fw], [108 mm - fw, -680 mm - fw]]) }
+  joint_4 = cut(joint_4_plan, depth: 535 mm)
+  sketch joint_5_plan on xy(535 mm) { o = polygon([[108 mm - fw, -1023 mm - fw], [111.5 mm - fw, -1023 mm - fw], [111.5 mm - fw, -1020 mm - fw], [108 mm - fw, -1020 mm - fw]]) }
+  joint_5 = cut(joint_5_plan, depth: 535 mm)
+  sketch joint_6_plan on xy(535 mm) { o = polygon([[108 mm - fw, -1363 mm - fw], [111.5 mm - fw, -1363 mm - fw], [111.5 mm - fw, -1360 mm - fw], [108 mm - fw, -1360 mm - fw]]) }
+  joint_6 = cut(joint_6_plan, depth: 535 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "מעבר 90 ל-110 וירידת ביוב" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#2b2e31"
+  bought
+  // rough: מתאם גנרי. הירידה עד פני הבטון, 15 ס"מ מתחת לריצוף
+  sketch half on xz(-70 mm) { o = polygon([[45.3 mm, -62 mm], [51 mm, -62 mm], [51 mm, -100 mm], [55 mm, -112 mm], [55 mm, -150 mm], [51 mm, -150 mm], [51 mm, -114 mm], [45.3 mm, -101 mm]]) }
+  sleeve = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

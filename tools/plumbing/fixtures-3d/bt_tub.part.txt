@@ -1,0 +1,21 @@
+partdown 3
+part "אמבטיה 170 על 75" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#f7f7f4"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: אמבטיה גנרית, הצורה להמחשה. השפה 57 ס"מ מהריצוף
+  sketch rim_plan on xy(535 mm) { o = polygon([[100 mm - fw, -1700 mm - fw], [850 mm - fw, -1700 mm - fw], [850 mm - fw, -fw], [100 mm - fw, -fw]], corner: 12 mm) }
+  rim = extrude(rim_plan, 35 mm)
+  sketch out_low on xy(150 mm) { o = polygon([[227 mm - fw, -1448 mm - fw], [723 mm - fw, -1448 mm - fw], [723 mm - fw, -162 mm - fw], [227 mm - fw, -162 mm - fw]], corner: 118 mm) }
+  sketch out_top on xy(536 mm) { o = polygon([[158 mm - fw, -1642 mm - fw], [792 mm - fw, -1642 mm - fw], [792 mm - fw, -81 mm - fw], [158 mm - fw, -81 mm - fw]], corner: 124 mm) }
+  shell_out = loft([out_low, out_top])
+  soft = fillet(edges(rim.top, rim.sides), 8 mm)
+  sketch in_top on xy(570 mm) { o = polygon([[162 mm - fw, -1638 mm - fw], [788 mm - fw, -1638 mm - fw], [788 mm - fw, -85 mm - fw], [162 mm - fw, -85 mm - fw]], corner: 120 mm) }
+  sketch in_low on xy(158 mm) { o = polygon([[235 mm - fw, -1440 mm - fw], [715 mm - fw, -1440 mm - fw], [715 mm - fw, -170 mm - fw], [235 mm - fw, -170 mm - fw]], corner: 110 mm) }
+  bowl = cut(loft: [in_top, in_low])
+  waste_1 = cut(along: [[445 mm, -250 mm - fw, 140 mm], [445 mm, -250 mm - fw, 170 mm]], d: 46 mm)
+  over_2 = cut(along: [[445 mm, -21 mm - fw, 480 mm], [445 mm, -161 mm - fw, 480 mm]], d: 40 mm)
+  over_face_3 = cut(along: [[445 mm, -106.5 mm - fw, 480 mm], [445 mm, -191 mm - fw, 480 mm]], d: 72 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

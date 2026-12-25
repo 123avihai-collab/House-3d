@@ -11,5 +11,13 @@
  "wc": {"WC1@ground": {"wall": "BK-G7", "window": "G11"}, "WC2@ground": {"wall": "BK-G42", "window": "G13"}, "WC3@ground": {"wall": "BK-G4", "window": "G12"}, "WC1@first": {"wall": "BK-F67", "window": "F02"}, "WC2@first": {"wall": "BK-F54", "window": "F01"}},
  "basin": {"rim_m": 0.85, "depth_m": 0.14, "note": "הקו והמקום לפי האדריכל. גובה השפה (85 ס\"מ מהריצוף) והעומק: מקובל, אין בתוכניות"},
  "shower": {"note": "השטח לפי האדריכל. מתחת: עד הבטון (מילוי, איטום וריצוף). שיפוע וניקוז קווי: אין בתוכניות"},
+ "omit": {"BS2@ground": "OC-21: בחדר הרחצה הגדול בקרקע כיור אחד במקום שניים (אביחי 25.12.2026). נשאר BS1, מתחת לתאורת המראה"},
+ "layout": {"_doc": "הצבה אוטומטית: הברזים והתעלה על הקיר שהמחסום של יועץ האינסטלציה צמוד אליו, הזכוכיות בצדדים הפתוחים. המידות: הסט ב-3D Builds (tools/plumbing/fixtures-3d)",
+  "showers": {"SH1@ground": "shower_long", "SH2@ground": "shower_long", "SH1@first": "shower_corner", "SH2@first": "shower_corner"}, "baths": ["SH1@ground", "SH2@ground"],
+  "long": {"width_m": 0.85, "length_m": 1.94, "opening_m": 0.74, "endGlassFrom_m": 0.3}, "corner": {"width_m": 0.79, "length_m": 0.81}, "bath": {"width_m": 0.75, "length_m": 1.7, "rim_m": 0.57},
+  "wallDepth": {"_doc": "כמה כל דבר נכנס לקיר מפני הבלוק", "basin": 0.075, "shower": 0.055, "bath": 0.055},
+  "bathNote": "חלופה: האדריכל שרטט כאן מקלחון. האמבטיה (170×75) נכנסת באותו שטח. בקומה א' השטח 80×80 והאמבטיה לא נכנסת"},
+ "pipes": {"_doc": "צנרת מהכלים עד הקווים של ההצעה (מים) ועד הנקודות של היועץ (ביוב)", "inWall_m": 0.04, "fillAxis_m": -0.1, "wcD": 0.09, "wasteD": 0.05, "waterD": 0.016, "wcAxisInWall_m": 0.07, "wcInlet": [0.11, 0.06, 1.046], "valveX_m": 0.08, "basinWaste": [0, 0.05, -0.1],
+  "mixer": {"shower_corner": {"at": -0.4, "z": [1.12, 1.07]}, "shower_long": {"at": 0.425, "z": [1.12, 1.07]}, "bath": {"at": 0.425, "z": [0.92, 0.87]}}, "boxHalf_m": 0.065, "drain": {"shower_corner": [0.07, -0.4], "shower_long": [0.425, -0.071], "bath": [0.445, -0.13]}, "drainZ_m": -0.1, "core_m": 0.16, "note": "הצעה: הקוטר והתוואי בתוך המילוי ובקיר להשלמה של יועץ האינסטלציה"},
  "slabTop": {"ground": -0.15, "first": 3.7}, "finish": {"ground": 0.0, "first": 3.85}
 }

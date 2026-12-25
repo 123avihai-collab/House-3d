@@ -52,7 +52,9 @@ export function buildProposal(h) {
     propTag(add(g, { floor: fl, system: TAG[r.system], stage: r.floor === 'site' ? 'finishes' : stageOf(r.floor), layer: 'plProposal' },
       { name: `הצעה · ${r.id} · ${SYSLBL[r.system]} ø${r.D_mm}`, kind: 'plPropRun', plFloor: r.floor, rows, source: 'tools/plumbing/propose.py – הצעת תכנון', note: 'הצעה בלבד – דורשת את אישורך ואת אישור היועץ' }));
   }
-  for (const r of P.runs) drawRun(r);
+  // a fixture that was dropped (data/plumbing/fixtures.json omitted) needs no water line and no point
+  const gone = Object.keys(data.fixtures?.omitted || {}), dropped = (id) => gone.some(k => id.endsWith(k));
+  for (const r of P.runs) if (!dropped(r.id)) drawRun(r);
   for (const r of P.site?.runs || []) drawRun(r);
 
   // ---- manifolds: cabinet, brass bars, ball valve per outlet, main valve at the inlet
@@ -92,6 +94,7 @@ export function buildProposal(h) {
 
   // ---- points: wall elbow + angle valve at the typical height
   for (const p of P.points) {
+    if (dropped(p.id)) continue;
     const g = new THREE.Group();
     const dir = p.face ? new THREE.Vector3(p.face[0], 0, -p.face[1]).normalize() : new THREE.Vector3(1, 0, 0);
     const along = p.wallDir ? new THREE.Vector3(p.wallDir[0], 0, -p.wallDir[1]).normalize() : new THREE.Vector3(0, 0, 1);

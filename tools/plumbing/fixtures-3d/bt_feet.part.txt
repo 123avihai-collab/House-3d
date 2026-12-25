@@ -1,0 +1,15 @@
+partdown 3
+part "רגלי אמבטיה" {
+  material "304 stainless"
+  color "#aab2b8"
+  bought
+  leg_1 = tube(along: [[270 mm, -480 mm, 0 mm], [270 mm, -480 mm, 149.8 mm]], d: 22 mm)
+  pad_2 = tube(along: [[270 mm, -480 mm, 0 mm], [270 mm, -480 mm, 6 mm]], d: 50 mm)
+  leg_3 = tube(along: [[270 mm, -1240 mm, 0 mm], [270 mm, -1240 mm, 149.8 mm]], d: 22 mm)
+  pad_4 = tube(along: [[270 mm, -1240 mm, 0 mm], [270 mm, -1240 mm, 6 mm]], d: 50 mm)
+  leg_5 = tube(along: [[620 mm, -480 mm, 0 mm], [620 mm, -480 mm, 149.8 mm]], d: 22 mm)
+  pad_6 = tube(along: [[620 mm, -480 mm, 0 mm], [620 mm, -480 mm, 6 mm]], d: 50 mm)
+  leg_7 = tube(along: [[620 mm, -1240 mm, 0 mm], [620 mm, -1240 mm, 149.8 mm]], d: 22 mm)
+  pad_8 = tube(along: [[620 mm, -1240 mm, 0 mm], [620 mm, -1240 mm, 6 mm]], d: 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

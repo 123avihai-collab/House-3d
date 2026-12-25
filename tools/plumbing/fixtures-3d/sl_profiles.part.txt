@@ -1,0 +1,16 @@
+partdown 3
+part "פרופילים ומוט ייצוב" {
+  material "304 stainless"
+  color "#d3d8dc"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch low_1_plan on xy(0 mm) { o = polygon([[0 mm, -1200 mm], [20 mm, -1200 mm], [20 mm, -fw], [0 mm, -fw]]) }
+  low_1 = extrude(low_1_plan, 10 mm)
+  sketch post_2_plan on xy(8 mm) { o = polygon([[0 mm, -16 mm - fw], [20 mm, -16 mm - fw], [20 mm, -fw], [0 mm, -fw]]) }
+  post_2 = extrude(post_2_plan, 1992 mm)
+  bar_3 = tube(along: [[-6 mm, -1130 mm, 1960 mm], [850 mm - fw, -1130 mm, 1960 mm]], d: 16 mm)
+  clamp_4 = tube(along: [[-10 mm, -1130 mm, 1960 mm], [5.8 mm, -1130 mm, 1960 mm]], d: 34 mm)
+  clamp_5 = tube(along: [[14.2 mm, -1130 mm, 1960 mm], [28 mm, -1130 mm, 1960 mm]], d: 34 mm)
+  rose_6 = tube(along: [[842 mm - fw, -1130 mm, 1960 mm], [850 mm - fw, -1130 mm, 1960 mm]], d: 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

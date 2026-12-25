@@ -24,8 +24,10 @@ for w in I['walls']:
 items, lines = [], {'fixtures': [], 'openings': []}
 for t in I['items']:
     for k, b in enumerate(t.get('boxes') or [t['box']]):
-        items.append({'id': t['id'] + (f'-{k + 1}' if t.get('boxes') else ''), 'unit': t['unit'], 'kind': t['kind'], 'name': t['name'], 'ringITM': [itm(p) for p in ((b[0], b[2]), (b[1], b[2]), (b[1], b[3]), (b[0], b[3]))],
-                      'bottomRel': r3(I['finishRel'] + t['z'][0]), 'topRel': r3(I['finishRel'] + t['z'][1]), **({'note': t['moved']} if t.get('moved') else {})})
+        ring = lambda b: [itm(p) for p in ((b[0], b[2]), (b[1], b[2]), (b[1], b[3]), (b[0], b[3]))]
+        items.append({'id': t['id'] + (f'-{k + 1}' if t.get('boxes') else ''), 'unit': t['unit'], 'kind': t['kind'], 'name': t['name'], 'ringITM': ring(b),
+                      'bottomRel': r3(I['finishRel'] + t['z'][0]), 'topRel': r3(I['finishRel'] + t['z'][1]), **({'note': t['moved']} if t.get('moved') else {}),
+                      **({'withChange': {'change': t['with']['change'], 'ringITM': ring(t['with']['box']), 'note': t['with']['note']}} if t.get('with') else {})})   # another place while an owner change is on
 if glob.glob(os.path.join(ROOT, 'sources/basement/*.pdf')):
     sys.path.insert(0, os.path.join(ROOT, 'tools/plumbing')); import georef_basement_sketch as S, pymupdf
     T, _ = S.fit(); thin = []

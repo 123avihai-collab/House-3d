@@ -1,0 +1,10 @@
+partdown 3
+part "זכוכית קבועה" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#bfe0e6"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch glass_1_plan on xy(10.2 mm) { o = polygon([[16.2 mm + fw, -806 mm], [420 mm, -806 mm], [420 mm, -798 mm], [16.2 mm + fw, -798 mm]]) }
+  glass_1 = extrude(glass_1_plan, 1959.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

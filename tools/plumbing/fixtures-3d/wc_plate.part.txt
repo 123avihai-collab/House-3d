@@ -1,0 +1,19 @@
+partdown 3
+part "לוחית הדחה כפולה" {
+  material "360 brass"
+  color "#d3d8dc"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: 246 על 164 מ"מ לפי Sigma01, הצורה להמחשה
+  param zc = 960 mm in 900..1010 mm "גובה מרכז הלוחית"
+  sketch plate_plan on xz(fw) { o = rect(246 mm, 164 mm, center: [0, zc], corner: 10 mm) }
+  plate = extrude(plate_plan, 12 mm)
+  soft = fillet(edges(plate.front, plate.sides), 2 mm)
+  sketch back_plan on plate.back { o = rect(222 mm, 146 mm, center: [0, zc]) }
+  back = cut(back_plan, depth: 6 mm)
+  sketch big_plan on plate.front { o = circle(d: 100 mm, center: [-45 mm, zc]) - circle(d: 95 mm, center: [-45 mm, zc]) }
+  big = cut(big_plan, depth: 2 mm)
+  sketch small_plan on plate.front { o = circle(d: 62 mm, center: [62 mm, zc]) - circle(d: 57 mm, center: [62 mm, zc]) }
+  small = cut(small_plan, depth: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

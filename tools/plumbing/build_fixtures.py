@@ -33,7 +33,7 @@ def room(fl, p):   # the name of the room: the smallest zone round the point (na
     return min(hit, key=lambda z: Polygon(z['polyITM']).area)['name'] if hit else None
 ring = lambda h: [[r3(x), r3(y)] for x, y in list(h.exterior.coords)[:-1]]
 out = {'_doc': 'מתקני אסלה סמויה, מקלחות וכיורים במקומות של האדריכל. נוצר ב-tools/plumbing/build_fixtures.py, לא לערוך ידנית. אסלות, מקלחונים, אמבטיות וצנרת: 25.12.2026.',
-       'source': BG['source'], 'status': 'provisional', 'bathNote': I['layout']['bathNote'], 'pipeNote': I['pipes']['note'], 'omitted': I['omit'], 'product': P, 'wc': [], 'showers': [], 'basins': [], 'niches': [], 'clashes': [], 'sets': [], 'pipes': [], 'wallChecks': []}
+       'source': BG['source'], 'status': 'provisional', 'bathNote': I['layout']['bathNote'], 'pipeNote': I['pipes']['note'], 'omitted': I['omit'], 'product': P, 'wc': [], 'showers': [], 'basins': [], 'niches': [], 'clashes': [], 'sets': [], 'pipes': [], 'wallChecks': [], 'rooms': []}
 for i, cfg in I['wc'].items():
     n, w = nodes[i], walls[cfg['wall']]; fl = n['floor']; FF = I['finish'][fl]; (a, b), t = w['axisITM'], w['thickness_m']; L = math.dist(a, b); d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; left = [-d[1], d[0]]
     # the node of the symbol is on its axis, at its back
@@ -107,6 +107,14 @@ for w in out['wc']:
 for b in out['basins']:
     n = nodes[b['id']]; p = [n['E'], n['N']]; a, Y, _ = min(edges(b['floor'], [b['ringITM'][0][0] * .5 + sum(q[0] for q in b['ringITM']) / len(b['ringITM']) * .5, b['ringITM'][0][1] * .5 + sum(q[1] for q in b['ringITM']) / len(b['ringITM']) * .5]), key=lambda e: e[2].distance(Point(p))); d = dot([p[0] - a[0], p[1] - a[1]], Y); o = [p[k] - Y[k] * d for k in (0, 1)]
     s = put(b['id'], 'basin', b['floor'], o, [Y[1], -Y[0]], Y); b['fromWall_m'] = r3(-d); V = PP['valveX_m']
+    # the counter that the architect draws in front of this wall (one line parallel to it); none: a small cabinet
+    ct = [[local(s, *q) for q in l] for l in BG['floors'][b['floor']]['groups']['details'] if len(l) == 2]; VA = I['vanity']
+    ct = [sorted(q) for q in ct if abs(q[0][1] - q[1][1]) < .005 and VA['front_m'][0] < -q[0][1] < VA['front_m'][1] and min(q)[0] < -.05 and max(q)[0] > .05]
+    if ct:
+        lo, hi, dp = ct[0][0][0], ct[0][1][0], -ct[0][0][1]; ends = []; E0 = edges(b['floor'], at(s, 0, -.2, 0)[:2])
+        for x in (lo, hi):   # an end on a wall of the room leaves the thickness of the wall finish
+            near = min(e[2].distance(Point(at(s, x, -.2, 0)[:2])) for e in E0) < .03; ends.append(r3(x + (VA['finish_m'] if x < 0 else -VA['finish_m']) * near))
+        b['counter'] = {'x': ends, 'depth_m': r3(dp), 'source': 'קו המשטח בתוכנית האדריכל (שכבת details ברקע)'}
     for y_, nm in (('cold', 'מים קרים לכיור'), ('hot', 'מים חמים לכיור')):
         e = water(b['id'], y_); lx, ly = local(s, e[0], e[1]); other = local(s, *water(b['id'], 'hot' if y_ == 'cold' else 'cold')[:2])[0]; x1 = V if lx > other else -V; c = PP['inWall_m']; pipe(s, y_, PP['waterD'], [[*e[:2], e[2] - H0], at(s, lx, c, e[2] - H0 - s['finishRel']), at(s, x1, c, e[2] - H0 - s['finishRel']), at(s, x1, 0, e[2] - H0 - s['finishRel'])], nm)
     wx, wy, wz = PP['basinWaste']; nx, ny = local(s, *p); pipe(s, 'sewage', PP['wasteD'], [at(s, wx, wy, wz), at(s, nx, min(ny, -.05), wz), [*at(s, nx, min(ny, -.05), 0)[:2], ILS[b['id']] + PP['wasteD'] / 2]], 'ניקוז הכיור')
@@ -137,6 +145,16 @@ for j, (s, p, w, conc) in enumerate(BH):
     if not w and not conc: s['openBehind'] = True
     for s2, p2, w2, _ in BH[j + 1:]:
         if w and w2 and w['id'] == w2['id'] and s['id'] != s2['id'] and p.distance(p2) < .3 and depth(s) + depth(s2) > w['thickness_m'] - .01: out['wallChecks'].append({'kind': 'backToBack', 'sets': [s['id'], s2['id']], 'group': s['group'], 'floor': s['floor'], 'wall': w['id'], 'thickness_m': w['thickness_m'], 'needs_m': r3(depth(s) + depth(s2))})
+# a place to stand in every bathroom: far from what stands in it, eyes towards the middle of it
+for z in sorted({(x['floor'], x['label']) for x in out['wc']}):
+    S_ = [x for x in out['wc'] + out['basins'] + out['showers'] if (x['floor'], x['label']) == z]; w = next(x for x in out['wc'] if (x['floor'], x['label']) == z)
+    C_ = [x['faceITM'] if 'faceITM' in x else [Polygon(x['ringITM']).centroid.x, Polygon(x['ringITM']).centroid.y] for x in S_]; q0 = [w['faceITM'][k] - w['intoDir'][k] * .4 for k in (0, 1)]
+    rg = min((r['ringITM'] for x in TR if x['floor'] == z[0] for r in [x] + x['parts'] if r.get('ringITM')), key=lambda r: (Polygon(r).distance(Point(q0)), Polygon(r).area)); fr = Polygon(rg).buffer(-I['view']['fromWall_m'])
+    for x in S_:
+        if 'ringITM' in x: fr = fr.difference(Polygon(x['ringITM']).buffer(.12))
+        if x.get('counter'): s = next(q for q in out['sets'] if q['id'] == x['id']); fr = fr.difference(Polygon([at(s, u, v, 0)[:2] for u, v in ((x['counter']['x'][0], .05), (x['counter']['x'][1], .05), (x['counter']['x'][1], -x['counter']['depth_m'] - .1), (x['counter']['x'][0], -x['counter']['depth_m'] - .1))]))
+    x0, y0, x1, y1 = fr.bounds; P_ = [(x0 + (x1 - x0) * i / 24, y0 + (y1 - y0) * j / 24) for i in range(25) for j in range(25)]; P_ = [p for p in P_ if fr.buffer(1e-6).contains(Point(p))]
+    eye = max(P_, key=lambda p: min(math.dist(p, c) for c in C_) + sum(math.dist(p, c) for c in C_) / len(C_)); out['rooms'].append({'id': w['id'], 'floor': z[0], 'label': z[1], 'eyeITM': [r3(v) for v in eye], 'targetITM': [r3(sum(c[k] for c in C_) / len(C_)) for k in (0, 1)], 'finishRel': I['finish'][z[0]]})
 txt = json.dumps(out, ensure_ascii=False, indent=1); f = os.path.join(R, 'data/plumbing/fixtures.json')
 bad = [w['id'] for w in out['wc'] if min(w['toWallEnds_m']) < 0 or w['underSill_m'] < 0 or w['chases'] or abs(w['symbolGap_m']) > 0.03]
 if '--check' in sys.argv:

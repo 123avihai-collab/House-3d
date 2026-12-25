@@ -1,7 +1,7 @@
 partdown 3
 part "ניקוז וגלישה" {
   material "360 brass"
-  color "#d3d8dc"
+  color "#c9cdd0"
   bought
   param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
   flange_1 = tube(along: [[445 mm, -250 mm - fw, 158 mm], [445 mm, -250 mm - fw, 162 mm]], d: 68 mm)

@@ -1,8 +1,0 @@
-partdown 3
-part "מים חמים לכיור, PEX 16" {
-  material "PEX" (density: 940 kg/m3)
-  color "#d0402f"
-  bought
-  pipe_1 = tube(along: [[-80 mm, 6 mm, 550 mm], [-80 mm, 40 mm, 550 mm], [-80 mm, 40 mm, -100 mm]], d: 16 mm, bend: 26 mm)
-  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-}

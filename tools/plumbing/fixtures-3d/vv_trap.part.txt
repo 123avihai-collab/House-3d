@@ -1,0 +1,15 @@
+partdown 3
+part "סיפון בקבוק" {
+  material "360 brass"
+  color "#c9cdd0"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: סיפון גנרי
+  tail_1 = tube(along: [[0 mm, -245 mm, 728 mm], [0 mm, -245 mm, 560 mm]], d: 32 mm)
+  nut_2 = tube(along: [[0 mm, -245 mm, 590 mm], [0 mm, -245 mm, 560 mm]], d: 46 mm)
+  cup_3 = tube(along: [[0 mm, -245 mm, 575 mm], [0 mm, -245 mm, 470 mm]], d: 64 mm)
+  knob_4 = tube(along: [[0 mm, -245 mm, 472 mm], [0 mm, -245 mm, 460 mm]], d: 50 mm)
+  out_5 = tube(along: [[0 mm, -245 mm, 530 mm], [0 mm, 20 mm, 530 mm]], d: 32 mm)
+  rose_6 = tube(along: [[0 mm, -8 mm - fw, 530 mm], [0 mm, -fw, 530 mm]], d: 70 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

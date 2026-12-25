@@ -1,7 +1,7 @@
 partdown 3
 part "לוחית הדחה כפולה" {
   material "360 brass"
-  color "#d3d8dc"
+  color "#c9cdd0"
   bought
   param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
   // rough: 246 על 164 מ"מ לפי Sigma01, הצורה להמחשה

@@ -1,0 +1,16 @@
+partdown 3
+part "ברזי ניל" {
+  material "360 brass"
+  color "#c9cdd0"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  rose_1 = tube(along: [[-80 mm, -6 mm - fw, 550 mm], [-80 mm, -fw, 550 mm]], d: 50 mm)
+  stem_2 = tube(along: [[-80 mm, 5 mm, 550 mm], [-80 mm, -52 mm - fw, 550 mm]], d: 20 mm)
+  body_3 = tube(along: [[-80 mm, -38 mm - fw, 535 mm], [-80 mm, -38 mm - fw, 585 mm]], d: 22 mm)
+  knob_4 = tube(along: [[-80 mm, -50 mm - fw, 550 mm], [-80 mm, -72 mm - fw, 550 mm]], d: 30 mm)
+  rose_5 = tube(along: [[80 mm, -6 mm - fw, 550 mm], [80 mm, -fw, 550 mm]], d: 50 mm)
+  stem_6 = tube(along: [[80 mm, 5 mm, 550 mm], [80 mm, -52 mm - fw, 550 mm]], d: 20 mm)
+  body_7 = tube(along: [[80 mm, -38 mm - fw, 535 mm], [80 mm, -38 mm - fw, 585 mm]], d: 22 mm)
+  knob_8 = tube(along: [[80 mm, -50 mm - fw, 550 mm], [80 mm, -72 mm - fw, 550 mm]], d: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 78,
+ "model": 79,
  "date": "25.12.2026",
- "time": "16:37",
- "note": "טיח חוץ גס וכהה יותר, טיח פנים חלק ובהיר. בלי טיח בחלל הסגור מעל הכניסה ומתחת לאדני האבן",
+ "time": "16:59",
+ "note": "חדרי הרחצה במראה גמור: ראש גשם מהתקרה, כיור על שידה (מונח או שקוע), זכוכית ואינטרפוץ, 5 מבטים",
  "history": [
+  {
+   "model": 79,
+   "date": "25.12.2026",
+   "time": "16:59",
+   "note": "חדרי הרחצה במראה גמור: ראש גשם מהתקרה, כיור על שידה (מונח או שקוע), זכוכית ואינטרפוץ, 5 מבטים"
+  },
   {
    "model": 78,
    "date": "25.12.2026",

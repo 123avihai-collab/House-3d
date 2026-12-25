@@ -1,7 +1,7 @@
 partdown 3
 part "פרופיל לזכוכית הקצה" {
   material "304 stainless"
-  color "#d3d8dc"
+  color "#c9cdd0"
   bought
   param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
   sketch low_1_plan on xy(0 mm) { o = polygon([[0 mm, -1940 mm], [850 mm - fw, -1940 mm], [850 mm - fw, -1920 mm], [0 mm, -1920 mm]]) }

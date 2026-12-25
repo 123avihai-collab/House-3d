@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { indoor } from '../core/materials.js';
 
 // The sanitary fixtures at the architect's places – data/plumbing/fixtures.json (tools/plumbing/build_fixtures.py): the concealed toilet frame in its niche in
 // the block wall, the toilet, the basins, the showers, the bath as an alternative in the long showers, and the pipes from them to the lines that exist. The niche is
@@ -7,19 +8,26 @@ const bytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
 export function buildFixtures({ data, coords, registry, scene, display, materials }) {
   const X = data.fixtures, W = data.fixtureBodies; if (!X || !W) return;
   const D = display.fixtures, P = X.product, cm = (m) => `${+(m * 100).toFixed(1)} ס"מ`, up = new THREE.Vector3(0, 1, 0);
+  // vanities: x beyond the basin moves with the end of the counter, y at the front with its depth (display.json vanityFit: from where; the design is 2 × halfW long, depth deep)
+  const stretch = (A, f, p) => { const F = D.vanityFit; if (!F.parts.includes(p.id.slice(3))) return; for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i); if (Math.abs(x) > F.fromX_m) A.setX(i, x + (x < 0 ? f.x[0] + F.halfW_m : f.x[1] - F.halfW_m)); if (y < -F.fromY_m) A.setY(i, y - (f.depth_m - F.depth_m)); } };
+  const boxUV = (g) => { const P = g.attributes.position, N = g.attributes.normal, uv = new Float32Array(P.count * 2); for (let i = 0; i < P.count; i++) { const n = [Math.abs(N.getX(i)), Math.abs(N.getY(i)), Math.abs(N.getZ(i))], q = n[0] > n[1] && n[0] > n[2] ? [P.getZ(i), P.getY(i)] : n[2] > n[1] ? [P.getY(i), P.getX(i)] : [P.getZ(i), P.getX(i)]; uv.set(q, i * 2); } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); };
   // a body, also as its mirror image (turned faces, and hot / cold change sides with it)
   const made = new Map(), mats = new Map();
-  const body3 = (p, mir) => {
-    const k = p.id + mir; if (made.has(k)) return made.get(k);
+  const body3 = (p, mir, fit) => {   // fit: a vanity made as long and as deep as the counter of the architect – its ends and its front move, the basin and the tap stay
+    const k = p.id + mir + (fit ? JSON.stringify(fit) : ''); if (made.has(k)) return made.get(k);
     const g = new THREE.BufferGeometry(), s = (i, v) => (mir && i % 3 === 0 ? -v : v), idx = new Uint16Array(bytes(p.idx)); if (mir) for (let i = 0; i < idx.length; i += 3) [idx[i], idx[i + 1]] = [idx[i + 1], idx[i]];
-    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.pos)), (v, i) => s(i, v * W.unit_m)), 3)); g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(p.nrm)), (v, i) => s(i, v / 127)), 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-    const mk = `${p.color}${p.metal}${p.glass}`; if (!mats.has(mk)) mats.set(mk, p.glass ? new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.05, transparent: true, opacity: D.glassOpacity, depthWrite: false, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ color: p.color, roughness: p.metal ? 0.3 : D.gloss.includes(p.id) ? 0.18 : 0.7, metalness: p.metal ? 0.6 : 0 }));
+    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(bytes(p.pos)), (v, i) => s(i, v * W.unit_m)), 3)); if (fit) stretch(g.attributes.position, fit, p); g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(new Int8Array(bytes(p.nrm)), (v, i) => s(i, v / 127)), 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+    const LK = D.look, ceramic = D.gloss.includes(p.id.replace(/^(vv|vi|gv|gi)_/, 'v_')), kind = p.glass ? 'glass' : p.metal ? 'metal' : p.id.endsWith('_mirror') ? 'mirror' : p.id.endsWith('_glow') ? 'glow' : /_(cab|front)$/.test(p.id) ? 'wood' : ceramic ? 'ceramic' : 'plain';
+    if (kind === 'wood') boxUV(g); const mk = kind + p.color;
+    if (!mats.has(mk)) mats.set(mk, kind === 'wood' ? indoor(materials.get('vanityOak'), LK.light) : kind === 'glow' ? new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: LK.glow })
+      : indoor(new THREE.MeshPhysicalMaterial({ color: LK[kind].color || p.color, ...LK[kind].m, ...(p.glass ? { transparent: true, depthWrite: false, side: THREE.DoubleSide } : {}) }), LK.light));
     const out = [g, mats.get(mk), p]; made.set(k, out); return out;
   };
   const put = (o, floor, layer, meta) => { scene.add(o); registry.add(o, { floor, system: 'plumbing', stage: 'finishes', step: 'electricalRough', layer }, { status: X.status, ...meta }); };
   const dir = ([E, N]) => new THREE.Vector3(E, 0, -N).normalize();
+  const glassEdge = new THREE.LineBasicMaterial({ color: D.look.glassEdge, transparent: true, opacity: D.look.glassEdgeOpacity });
   const setOf = (s, keep) => {
-    const g = new THREE.Group(); for (const p of W.parts) { if (p.group !== s.group || !keep(p.id)) continue; const [geo, mat] = body3(p, s.mirror), m = new THREE.Mesh(geo, mat); m.castShadow = !p.glass; m.receiveShadow = true; g.add(m); }
+    const g = new THREE.Group(); for (const p of W.parts) { if (p.group !== s.group || !keep(p.id)) continue; const [geo, mat] = body3(p, s.mirror, s.fit), m = new THREE.Mesh(geo, mat); m.castShadow = !p.glass; m.receiveShadow = true; g.add(m); if (p.glass) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 40), glassEdge); e.userData.keep = true; m.add(e); } }
     const x = dir(s.alongDir); if (s.mirror) x.negate();
     g.applyMatrix4(new THREE.Matrix4().makeBasis(x, dir(s.intoDir), up).setPosition(coords.toLocal(...s.originITM, coords.H0 + s.finishRel))); g.updateMatrixWorld(true); return g;
   };
@@ -45,13 +53,17 @@ export function buildFixtures({ data, coords, registry, scene, display, material
     put(g, s.floor, 'showers', { ...(sets(s.id, 'bath') ? { yieldsTo: 'baths' } : {}), id: `FX-${s.id}`, name: `מקלחת: ${s.label}`, kind: 'shower', source: s.source, rows: [['מידות', `${Math.round(s.size_m[0] * 100)} × ${Math.round(s.size_m[1] * 100)} ס"מ`], ['זכוכית', kind.group === 'shower_long' ? 'קבועה 120 ס"מ וכניסה פתוחה, גובה 200' : 'פינתי, שתי דלתות הזזה, גובה 200'], ...D.mixerCard[kind.group], ['ניקוז', s.drain ? `${s.drain}, לפי יועץ האינסטלציה` : 'אין']], note: s.note });
   }
   for (const s of X.sets.filter(q => q.group === 'bath')) put(setOf(s, id => !IN_WALL.includes(id)), s.floor, 'baths', { id: `BT-${s.id}`, name: `אמבטיה (חלופה למקלחון): ${s.label}`, kind: 'bath', source: '3D Builds', rows: [['מידות', D.bathCard], ['גובה השפה', `${cm(D.bathRim_m)} מהריצוף`], ...D.mixerCard.bath], note: X.bathNote });
-  for (const b of X.basins) {
-    put(setOf(sets(b.id, 'basin'), id => !IN_WALL.includes(id)), b.floor, 'basins', { id: `FX-${b.id}`, name: `כיור: ${b.label}`, kind: 'basin', source: b.source, rows: [['מידות', `${Math.round(b.size_m[1] * 100)} × ${Math.round(b.size_m[0] * 100)} ס"מ`], ['גובה השפה', `${cm(b.rim_m)} מהריצוף (מקובל)`], ['מים', '55 ס"מ מהריצוף, לפי הצעת המים']], note: b.note });
+  // a basin on a cabinet, two ways in the same place: standing on the counter ("basins") or set into it ("basinsInset", an alternative)
+  const vanity = (b, way) => ({ ...sets(b.id, 'basin'), group: `${b.counter ? 'vanity' : 'small'}_${way}`, fit: b.counter ? { x: b.counter.x, depth_m: b.counter.depth_m } : null });
+  for (const b of X.basins) for (const [way, layer] of [['vessel', 'basins'], ['inset', 'basinsInset']]) {
+    const V = D.vanityCard[way], c = b.counter, size = c ? [c.x[1] - c.x[0], c.depth_m] : D.vanityCard.small;
+    put(setOf(vanity(b, way), id => !IN_WALL.includes(id)), b.floor, layer, { ...(way === 'vessel' ? { yieldsTo: 'basinsInset' } : {}), id: `${way === 'vessel' ? 'FX' : 'FI'}-${b.id}`, name: `${V.name}: ${b.label}`, kind: 'basin', source: c ? `${b.source} · ${c.source}` : b.source,
+      rows: [['שידה (אורך × עומק)', `${cm(size[0])} × ${cm(size[1])}`], ['המידה לפי', c ? 'קו המשטח של האדריכל' : 'הנחה, האדריכל לא מצייר כאן שידה'], ...V.rows, ['מים', '55 ס"מ מהריצוף, לפי הצעת המים']], note: D.vanityCard.note });
   }
   // the pipes: what stands inside the wall and the floor, and the way to the lines of the water proposal and the points of the consultant
   const pipeMat = Object.fromEntries(Object.entries(D.pipe).map(([k, c]) => [k, new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 })]));
   for (const s of X.sets) {
-    const mine = X.pipes.filter(p => p.set === s.id && p.group === s.group), g = setOf(s, id => IN_WALL.includes(id)), bath = s.group === 'bath', w = X.wc.find(q => q.id === s.id), chk = X.wallChecks.filter(c => c.sets.includes(s.id) && c.group === s.group); g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    const mine = X.pipes.filter(p => p.set === s.id && p.group === s.group), g = setOf(s.group === 'basin' ? vanity(X.basins.find(b => b.id === s.id), 'vessel') : s, id => IN_WALL.includes(id)), bath = s.group === 'bath', w = X.wc.find(q => q.id === s.id), chk = X.wallChecks.filter(c => c.sets.includes(s.id) && c.group === s.group); g.traverse(o => { if (o.isMesh) o.castShadow = true; });
     for (const p of mine) { const Q = p.pts.map(([E, N, z]) => coords.toLocal(E, N, coords.H0 + z)); for (let i = 1; i < Q.length; i++) { const L = Q[i].distanceTo(Q[i - 1]), c = new THREE.Mesh(new THREE.CylinderGeometry(p.D_m / 2, p.D_m / 2, L, 20), pipeMat[p.system]); c.position.copy(Q[i]).add(Q[i - 1]).multiplyScalar(0.5); c.quaternion.setFromUnitVectors(up, Q[i].clone().sub(Q[i - 1]).normalize()); c.castShadow = true; g.attach(c); if (i < Q.length - 1) { const e = new THREE.Mesh(new THREE.SphereGeometry(p.D_m / 2 * D.elbow, 20, 14), pipeMat[p.system]); e.position.copy(Q[i]); g.attach(e); } } }
     const label = w?.label || s.label || X.basins.find(b => b.id === s.id)?.label, what = { wc: 'אסלה', basin: 'כיור', bath: 'אמבטיה' }[s.group] || 'מקלחת';
     put(g, s.floor, bath ? 'baths' : 'fixturePipes', { ...(!bath && sets(s.id, 'bath') ? { yieldsTo: 'baths' } : {}), id: `PI-${s.id}${bath ? '-bath' : ''}`, name: `צנרת ל${what}: ${label}`, kind: 'fixturePipe', source: '3D Builds · data/plumbing/proposal.json (מים) · יועץ האינסטלציה (נקודות הביוב)',

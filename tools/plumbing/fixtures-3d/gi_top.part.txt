@@ -1,0 +1,13 @@
+partdown 3
+part "משטח השידה" {
+  material "Quartz" (density: 2400 kg/m3)
+  color "#ece9e3"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch slab_1_plan on xy(830 mm) { o = polygon([[-210 mm, -330 mm], [210 mm, -330 mm], [210 mm, -fw], [-210 mm, -fw]]) }
+  slab_1 = extrude(slab_1_plan, 20 mm)
+  sketch open on xy(850 mm) { o = ellipse(334 mm, 194 mm, center: [0, -205 mm]) }
+  open_cut = cut(open, depth: 20 mm)
+  tap_2 = cut(along: [[0 mm, -60 mm, 855 mm], [0 mm, -60 mm, 825 mm]], d: 24 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

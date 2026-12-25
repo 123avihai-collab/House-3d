@@ -1,33 +1,33 @@
 partdown 3
 part "סט אמבטיה: סוללה, ראש גשם, פיה ומזלף" {
   material "360 brass"
-  color "#d3d8dc"
+  color "#c9cdd0"
   bought
   param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
   // rough: סוללה סמויה וגופים גנריים, אין דגם שנבחר
   plate_1 = tube(along: [[425 mm, -fw, 900 mm], [425 mm, -9 mm - fw, 900 mm]], d: 170 mm)
   hub_2 = tube(along: [[425 mm, -fw, 900 mm], [425 mm, -48 mm - fw, 900 mm]], d: 46 mm)
   lever_3 = tube(along: [[425 mm, -40 mm - fw, 900 mm], [425 mm, -44 mm - fw, 995 mm]], d: 13 mm)
-  bracket_4 = tube(along: [[655 mm, -fw, 1150 mm], [655 mm, -45 mm - fw, 1150 mm]], d: 18 mm)
-  foot_5 = tube(along: [[655 mm, -fw, 1150 mm], [655 mm, -6 mm - fw, 1150 mm]], d: 42 mm)
-  bracket_6 = tube(along: [[655 mm, -fw, 1740 mm], [655 mm, -45 mm - fw, 1740 mm]], d: 18 mm)
-  foot_7 = tube(along: [[655 mm, -fw, 1740 mm], [655 mm, -6 mm - fw, 1740 mm]], d: 42 mm)
-  rail_8 = tube(along: [[655 mm, -45 mm - fw, 1130 mm], [655 mm, -45 mm - fw, 1760 mm]], d: 18 mm)
-  holder_9 = tube(along: [[655 mm, -45 mm - fw, 1600 mm], [655 mm, -85 mm - fw, 1605 mm]], d: 26 mm)
-  handle_10 = tube(along: [[655 mm, -72 mm - fw, 1470 mm], [655 mm, -92 mm - fw, 1690 mm]], d: 24 mm)
-  spray_11 = tube(along: [[655 mm, -85 mm - fw, 1712 mm], [655 mm, -116 mm - fw, 1698 mm]], d: 108 mm)
-  outrose_12 = tube(along: [[575 mm, -fw, 900 mm], [575 mm, -7 mm - fw, 900 mm]], d: 52 mm)
-  outlet_13 = tube(along: [[575 mm, -fw, 900 mm], [575 mm, -32 mm - fw, 900 mm], [575 mm, -32 mm - fw, 870 mm]], d: 20 mm, bend: 12 mm)
-  hose_14 = tube(along: spline([[575 mm, -32 mm - fw, 874 mm], [579 mm, -40 mm - fw, 690 mm], [613 mm, -58 mm - fw, 620 mm], [649 mm, -72 mm - fw, 710 mm], [655 mm, -72 mm - fw, 1300 mm], [655 mm, -73 mm - fw, 1476 mm]]), d: 13 mm)
-  srose_15 = tube(along: [[425 mm, -fw, 720 mm], [425 mm, -8 mm - fw, 720 mm]], d: 62 mm)
-  spout_16 = tube(along: [[425 mm, -fw, 720 mm], [425 mm, -165 mm - fw, 720 mm], [425 mm, -165 mm - fw, 692 mm]], d: 32 mm, bend: 20 mm)
-  // בורר יציאות
-  selector = tube(along: [[425 mm, -fw, 846 mm], [425 mm, -34 mm - fw, 846 mm]], d: 34 mm)
-  pointer = tube(along: [[425 mm, -30 mm - fw, 846 mm], [451 mm, -30 mm - fw, 846 mm]], d: 8 mm)
-  // ראש גשם על זרוע מהקיר
-  rain_rose = tube(along: [[425 mm, -fw, 2250 mm], [425 mm, -8 mm - fw, 2250 mm]], d: 60 mm)
-  rain_arm = tube(along: [[425 mm, -fw, 2250 mm], [425 mm, -400 mm, 2250 mm], [425 mm, -400 mm, 2220 mm]], d: 22 mm, bend: 22 mm)
-  rain_neck = tube(along: [[425 mm, -400 mm, 2236 mm], [425 mm, -400 mm, 2220 mm]], d: 40 mm)
-  rain_head = tube(along: [[425 mm, -400 mm, 2224 mm], [425 mm, -400 mm, 2214 mm]], d: 250 mm)
+  selector_4 = tube(along: [[425 mm, -fw, 846 mm], [425 mm, -34 mm - fw, 846 mm]], d: 34 mm)
+  pointer_5 = tube(along: [[425 mm, -30 mm - fw, 846 mm], [451 mm, -30 mm - fw, 846 mm]], d: 8 mm)
+  // ראש הגשם יורד מהתקרה המונמכת
+  rose_6 = tube(along: [[425 mm, -550 mm, 2850 mm], [425 mm, -550 mm, 2840 mm]], d: 90 mm)
+  drop_7 = tube(along: [[425 mm, -550 mm, 2850 mm], [425 mm, -550 mm, 2200 mm]], d: 24 mm)
+  neck_8 = tube(along: [[425 mm, -550 mm, 2234 mm], [425 mm, -550 mm, 2200 mm]], d: 44 mm)
+  head_9 = tube(along: [[425 mm, -550 mm, 2204 mm], [425 mm, -550 mm, 2194 mm]], d: 300 mm)
+  face_10 = tube(along: [[425 mm, -550 mm, 2195 mm], [425 mm, -550 mm, 2191 mm]], d: 276 mm)
+  bracket_11 = tube(along: [[655 mm, -fw, 1150 mm], [655 mm, -45 mm - fw, 1150 mm]], d: 18 mm)
+  foot_12 = tube(along: [[655 mm, -fw, 1150 mm], [655 mm, -6 mm - fw, 1150 mm]], d: 42 mm)
+  bracket_13 = tube(along: [[655 mm, -fw, 1740 mm], [655 mm, -45 mm - fw, 1740 mm]], d: 18 mm)
+  foot_14 = tube(along: [[655 mm, -fw, 1740 mm], [655 mm, -6 mm - fw, 1740 mm]], d: 42 mm)
+  rail_15 = tube(along: [[655 mm, -45 mm - fw, 1130 mm], [655 mm, -45 mm - fw, 1760 mm]], d: 18 mm)
+  holder_16 = tube(along: [[655 mm, -45 mm - fw, 1600 mm], [655 mm, -85 mm - fw, 1605 mm]], d: 26 mm)
+  handle_17 = tube(along: [[655 mm, -72 mm - fw, 1470 mm], [655 mm, -92 mm - fw, 1690 mm]], d: 24 mm)
+  spray_18 = tube(along: [[655 mm, -85 mm - fw, 1712 mm], [655 mm, -116 mm - fw, 1698 mm]], d: 108 mm)
+  outrose_19 = tube(along: [[575 mm, -fw, 900 mm], [575 mm, -7 mm - fw, 900 mm]], d: 52 mm)
+  outlet_20 = tube(along: [[575 mm, -fw, 900 mm], [575 mm, -32 mm - fw, 900 mm], [575 mm, -32 mm - fw, 870 mm]], d: 20 mm, bend: 12 mm)
+  hose_21 = tube(along: spline([[575 mm, -32 mm - fw, 874 mm], [579 mm, -40 mm - fw, 690 mm], [613 mm, -58 mm - fw, 620 mm], [649 mm, -72 mm - fw, 710 mm], [655 mm, -72 mm - fw, 1300 mm], [655 mm, -73 mm - fw, 1476 mm]]), d: 13 mm)
+  srose_22 = tube(along: [[425 mm, -fw, 720 mm], [425 mm, -8 mm - fw, 720 mm]], d: 62 mm)
+  spout_23 = tube(along: [[425 mm, -fw, 720 mm], [425 mm, -165 mm - fw, 720 mm], [425 mm, -165 mm - fw, 692 mm]], d: 32 mm, bend: 20 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

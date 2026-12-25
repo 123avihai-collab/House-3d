@@ -262,7 +262,7 @@
   "color": "#d39e00"
  },
  "proposals": {
-  "softLayers": ["wcFrames", "toilets", "showers", "baths", "basins", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions"],
+  "softLayers": ["wcFrames", "toilets", "showers", "baths", "basins", "basinsInset", "wetTile", "fixturePipes", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions"],
   "softChanges": ["OC-3", "OC-4"],
   "_soft": "אלמנטים שנשארים בצבע שלהם, בלי צביעה ובלי קווים אדומים – רק תגית (אביחי 24.12.2026)",
   "_doc": "סימון הצעות בעלים שמבטלות אלמנט (OC-2)",
@@ -283,10 +283,175 @@
   "mortarInset": 0.985,
   "bedProud_m": 0.006
  },
- "fixtures": { "_doc": "js/geometry/fixtures.js: מתקני אסלה סמויה, מקלחות וכיורים – קבועי תצוגה בלבד", "basin": "#f4f4f2", "basinBase_m": 0.02, "shower": "#8fc3d8", "showerOpacity": 0.45, "edge": "#33596b", "drain": "#8d949a", "drainRadius_m": 0.05, "lift_m": 0.004, "viewUp_m": 0.35, "clashPad_m": 0.008,
-  "glassOpacity": 0.28, "elbow": 1.04, "pipe": { "cold": "#2f6fd0", "hot": "#d0402f", "sewage": "#6b7077" }, "gloss": ["wc_pan", "wc_seat", "bs_bowl", "bt_tub"], "pan": ["wc_pan", "wc_seat", "wc_plate"], "panCard": [0.36, 0.56, 0.435], "bathCard": "170 × 75 ס\"מ", "bathRim_m": 0.57,
-  "mixerCard": { "shower_long": [["אינטרפוץ", "2 יציאות עם בורר: ראש גשם ומזלף. 110 ס\"מ מהריצוף"], ["ראש גשם", "ø25, זרוע מהקיר, 207 ס\"מ מהריצוף"]], "shower_corner": [["אינטרפוץ", "2 יציאות עם בורר: ראש גשם ומזלף. 110 ס\"מ מהריצוף"], ["ראש גשם", "ø25, זרוע מהקיר, 207 ס\"מ מהריצוף"]], "bath": [["אינטרפוץ", "3 יציאות עם בורר: ראש גשם, מזלף נייד ופיה למילוי. 90 ס\"מ מהריצוף"], ["ראש גשם", "ø25, זרוע מהקיר, 221 ס\"מ מהריצוף"]] },
-  "inWall": ["bs_waste", "sc_box", "sc_mixed", "sc_trap", "sl_box", "sl_mixed", "sl_trap", "bt_box", "bt_mixed", "bt_trap"] },
+ "fixtures": {
+   "_doc": "js/geometry/fixtures.js: מתקני אסלה סמויה, מקלחות וכיורים – קבועי תצוגה בלבד",
+   "basin": "#f4f4f2",
+   "basinBase_m": 0.02,
+   "shower": "#8fc3d8",
+   "showerOpacity": 0.45,
+   "edge": "#33596b",
+   "drain": "#8d949a",
+   "drainRadius_m": 0.05,
+   "lift_m": 0.004,
+   "viewUp_m": 0.35,
+   "clashPad_m": 0.008,
+   "elbow": 1.04,
+   "pipe": {
+    "cold": "#2f6fd0",
+    "hot": "#d0402f",
+    "sewage": "#6b7077"
+   },
+   "gloss": [
+    "wc_pan",
+    "wc_seat",
+    "v_bowl",
+    "v_top",
+    "bt_tub"
+   ],
+   "pan": [
+    "wc_pan",
+    "wc_seat",
+    "wc_plate"
+   ],
+   "panCard": [
+    0.36,
+    0.56,
+    0.435
+   ],
+   "bathCard": "170 × 75 ס\"מ",
+   "bathRim_m": 0.57,
+   "mixerCard": {
+    "shower_long": [
+     [
+      "אינטרפוץ",
+      "2 יציאות עם בורר: ראש גשם ומזלף. 110 ס\"מ מהריצוף"
+     ],
+     [
+      "ראש גשם",
+      "מהתקרה, ø30, 219 ס\"מ מהריצוף"
+     ]
+    ],
+    "shower_corner": [
+     [
+      "אינטרפוץ",
+      "2 יציאות עם בורר: ראש גשם ומזלף. 110 ס\"מ מהריצוף"
+     ],
+     [
+      "ראש גשם",
+      "מהתקרה, ø25, 219 ס\"מ מהריצוף"
+     ]
+    ],
+    "bath": [
+     [
+      "אינטרפוץ",
+      "3 יציאות עם בורר: ראש גשם, מזלף נייד ופיה למילוי. 90 ס\"מ מהריצוף"
+     ],
+     [
+      "ראש גשם",
+      "מהתקרה, ø30, 219 ס\"מ מהריצוף"
+     ]
+    ]
+   },
+   "inWall": [
+    "sc_box",
+    "sc_mixed",
+    "sc_trap",
+    "sl_box",
+    "sl_mixed",
+    "sl_trap",
+    "bt_box",
+    "bt_mixed",
+    "bt_trap",
+    "vv_waste",
+    "vi_waste",
+    "gv_waste",
+    "gi_waste"
+   ],
+   "look": {
+    "_doc": "חומרים: זכוכית שקופה עם שוליים, כרום, קרמיקה מבריקה, מראה. תצוגה בלבד",
+    "light": { "k": 0.9, "gain": 1.25 },
+    "glassEdge": "#5f9c92",
+    "glassEdgeOpacity": 0.75,
+    "glow": 1.1,
+    "glass": {
+     "color": "#dff0ec",
+     "m": {
+      "roughness": 0.02,
+      "opacity": 0.09,
+      "envMapIntensity": 2.2
+     }
+    },
+    "metal": {
+     "m": {
+      "roughness": 0.12,
+      "metalness": 1,
+      "envMapIntensity": 1.5
+     }
+    },
+    "mirror": {
+     "m": {
+      "roughness": 0.03,
+      "metalness": 1,
+      "envMapIntensity": 1.3
+     }
+    },
+    "ceramic": {
+     "m": {
+      "roughness": 0.16,
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.05,
+      "envMapIntensity": 1.1
+     }
+    },
+    "plain": {
+     "m": {
+      "roughness": 0.6
+     }
+    }
+   },
+   "roomView": { "_doc": "מבט לחדר רחצה במראה גמור: מה מוצג, גובה העין והזווית", "eye_m": 1.6, "target_m": 1.0, "fov": 75, "layers": { "wetTile": true, "floorTile": true, "toilets": true, "showers": true, "basins": true, "wetProofing": false, "roomLabels": false } },
+   "vanityFit": {
+    "_doc": "מהיכן מותחים את השידה אל קו המשטח של האדריכל, ומידות השידה בדגם",
+    "parts": [
+     "cab",
+     "front",
+     "top"
+    ],
+    "fromX_m": 0.3,
+    "fromY_m": 0.405,
+    "halfW_m": 0.55,
+    "depth_m": 0.43
+   },
+   "vanityCard": {
+    "small": [
+     0.42,
+     0.33
+    ],
+    "note": "חלופה להמחשה: הדגם לא נבחר. המקום לפי האדריכל, הגבהים מקובלים",
+    "vessel": {
+     "name": "כיור מונח על שידה",
+     "rows": [
+      [
+       "משטח השידה",
+       "73 ס\"מ מהריצוף"
+      ],
+      [
+       "שפת הכיור",
+       "85.5 ס\"מ מהריצוף (מקובל)"
+      ]
+     ]
+    },
+    "inset": {
+     "name": "כיור שקוע בשידה",
+     "rows": [
+      [
+       "משטח השידה",
+       "85 ס\"מ מהריצוף (מקובל)"
+      ]
+     ]
+    }
+   }
+  },
  "unitLayout": { "_doc": "js/geometry/unitLayout.js: גוונים להמחשה בלבד", "edge": "#6b7280", "colors": { "counter": "#d9d4c7", "tall": "#c9b79c", "bed": "#b9c7d6", "sofa": "#9fb0a0", "table": "#a98d6d", "chair": "#a98d6d", "tv": "#22262b", "wc": "#f4f4f2", "basin": "#f4f4f2", "shower": "#cfe3ea", "door": "#cdb48f", "other": "#cccccc" } },
  "windows": {
   "_doc": "js/geometry/windows.js: חלונות ותריסים – קבועי תצוגה בלבד. coverOpacity – הדופן הפנימית של ארגז התריס שקופה כדי לראות את המנגנון; slatFill – המרווח שרואים בין השלבים; speedUp – פי כמה מהר מהמנוע האמיתי; card – חתך הארגז בכרטיס המידע",
@@ -344,7 +509,8 @@
  "finishes": {
   "_doc": "תצוגת שכבות הגמר (src/finishes) – קבועי תצוגה בלבד, לא מידות בנייה.",
   "offset_m": 0.006,
-  "seamOverlap_m": 0.002,
+  "wetTile": { "_doc": "קירות ותקרה בגמר בחדרי הרחצה: להמחשה בלבד, אריח לא נבחר", "w_m": 0.6, "h_m": 1.2, "joint_m": 0.002, "build_m": 0.03, "over_m": 0.0, "ceilingLift_m": 0.006, "px": 512, "colors": ["#dcd6cb", "#d8d1c5"], "vein": "#a3988a", "veins": 9, "grout": "#bdb6aa", "roughness": 0.32, "env": 0.9, "ceiling": "#f6f5f2", "ceilingGlow": 0.25, "label": "120×60, דמוי אבן בהירה (להמחשה)", "note": "כך זה ייראה בערך. האריח לא נבחר, ואין כאן כמויות" },
+    "seamOverlap_m": 0.002,
   "waterproofOffset_m": 0.014,
   "waterproofGlow": 0.35,
   "tilingOffset_m": 0.004,

@@ -1,5 +1,14 @@
 import * as THREE from 'three';
 
+// Inside a room the light is neutral: it comes back from the ceiling and the walls, not from the blue sky that lights the scene. k = how neutral, gain = how bright
+export const indoor = (m, { k, gain }) => {
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+    { vec3 W = vec3(0.2126, 0.7152, 0.0722), irr = reflectedLight.indirectDiffuse / max(diffuseColor.rgb, vec3(1e-3));
+      reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, vec3(dot(irr, W)) * diffuseColor.rgb, ${k.toFixed(3)}) * ${gain.toFixed(3)};
+      reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, vec3(dot(reflectedLight.indirectSpecular, W)), ${k.toFixed(3)}); }`); };
+  m.customProgramCacheKey = () => `indoor${k}|${gain}`; return m;
+};
+
 // Builds PBR materials from data/materials/materials.json. Texture tiles are mapped in world metres
 // (geometry UVs are in metres; each material's texture repeat = 1/size_m).
 export class MaterialLibrary {

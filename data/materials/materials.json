@@ -224,6 +224,11 @@
    "envMapIntensity": 0.9,
    "_note": "ראש המנוע הצינורי – צבע להמחשה"
   },
+  "vanityOak": {
+   "texture": "assets/textures/oak_veneer_01", "maps": ["color", "normal", "roughness"],
+   "size_m": 1.83, "tint": "#e0bd90", "textureMean": [0.359, 0.211, 0.097], "roughness": 0.7, "envMapIntensity": 1,
+   "_note": "שידת כיור – אלון, להמחשה (הדגם לא נבחר)"
+  },
   "doorLeaf": {
    "color": "#9a7b5c",
    "roughness": 0.6,

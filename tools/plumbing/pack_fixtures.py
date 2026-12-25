@@ -4,10 +4,10 @@ Input: the export of the 3D Builds design (its text sources: tools/plumbing/fixt
 Millimetres in, metres out (int16 of 0.1 mm). Axes of every group: x along the wall, y into the wall (0 = face of the blocks), z up (0 = finished floor)."""
 import base64, json, struct, sys, os
 R = os.path.join(os.path.dirname(__file__), '..', '..')
-OFFSET = {'wc': 0, 'basin': 1200, 'shower_corner': 2000, 'shower_long': 3600, 'bath': 5200}   # mm along x in the design, one group beside the other
-GROUP = {'bs': 'basin', 'sc': 'shower_corner', 'sl': 'shower_long', 'end': 'shower_long', 'bt': 'bath'}
+OFFSET = {'wc': 0, 'shower_corner': 2000, 'shower_long': 3600, 'bath': 5200, 'vanity_vessel': 7600, 'vanity_inset': 9100, 'small_vessel': 10400, 'small_inset': 11300}   # mm along x in the design, one group beside the other
+GROUP = {'vv': 'vanity_vessel', 'vi': 'vanity_inset', 'gv': 'small_vessel', 'gi': 'small_inset', 'sc': 'shower_corner', 'sl': 'shower_long', 'end': 'shower_long', 'bt': 'bath'}
 # left out: caps of the building time, and pipe ends that the model draws to the real points (data/plumbing/fixtures.json pipes)
-SKIP = {'drain_cap', 'flush_cap', 'wc_drain', 'bs_cold', 'bs_hot', 'sc_cold', 'sc_hot', 'sl_cold', 'sl_hot', 'bt_cold', 'bt_hot'}
+SKIP = {'drain_cap', 'flush_cap', 'wc_drain', 'sc_cold', 'sc_hot', 'sl_cold', 'sl_hot', 'bt_cold', 'bt_hot'}
 src = json.load(open(sys.argv[1])); parts = []
 for b in src['bodies']:
     pid = b['id'].split('#')[1]

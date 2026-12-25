@@ -1,0 +1,10 @@
+partdown 3
+part "מראה" {
+  material "Mirror glass" (density: 2500 kg/m3)
+  color "#dfe5e8"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch mirror_1_plan on xy(1120 mm) { o = polygon([[-400 mm, -28 mm - fw], [400 mm, -28 mm - fw], [400 mm, -22 mm - fw], [-400 mm, -22 mm - fw]]) }
+  mirror_1 = extrude(mirror_1_plan, 760 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

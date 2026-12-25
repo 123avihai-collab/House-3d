@@ -1,0 +1,10 @@
+partdown 3
+part "תאורה מאחורי המראה" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#fff1d6"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch strip_1_plan on xy(1138 mm) { o = polygon([[-192 mm, -21.5 mm - fw], [192 mm, -21.5 mm - fw], [192 mm, -4 mm - fw], [-192 mm, -4 mm - fw]]) }
+  strip_1 = extrude(strip_1_plan, 724 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

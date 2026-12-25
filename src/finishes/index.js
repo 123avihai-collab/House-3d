@@ -212,7 +212,7 @@ class Finishes {
     registry.defer([...this.BU.layers, ...this.EXL].map(l => l.id), () => this.buildFloors());
     if (this.hatches) registry.defer(['poolHatches', 'pool'], () => this.hatches.build());
     if (this.pool) registry.defer(['poolTile', 'poolCoping'], () => this.pool.build3D());
-    registry.defer((this.CL?.kinds || []).map(k => k.id), () => this.buildCladding());
+    registry.defer([...(this.CL?.kinds || []).map(k => k.id), 'claddingStoneFull', 'claddingAnchors', 'claddingDetail'], () => this.buildCladding());
     registry.defer(['roomLabels'], () => this.buildLabels());
     registry.defer(['wetTile'], () => this.buildWetTile());
     if (this.ctx.data.droppedBuild) registry.defer(['droppedCeiling', 'droppedFrame'], () => { this.dropped = new DroppedCeilings(this); this.dropped.build(); });
@@ -568,7 +568,7 @@ class Finishes {
     for (const k of this.CL?.kinds || []) {
       const it = this.CL.items.filter(x => x.kind === k.id); if (!it.length) continue;
       if (k.id === 'claddingStone' && this.ctx.data.claddingStone) {   // real stones (src/finishes/stone.js, data/finishes/cladding/stone.json)
-        for (const [m, meta] of buildStoneCladding(this, it)) this.add(m, { floor: 'site', step: 'cladding', layer: k.id }, meta);
+        for (const [m, meta, tags] of buildStoneCladding(this, it)) this.add(m, tags, meta);
         continue;
       }
       const pts = [], map = [];

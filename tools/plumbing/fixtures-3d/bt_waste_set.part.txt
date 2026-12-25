@@ -1,0 +1,12 @@
+partdown 3
+part "ניקוז וגלישה" {
+  material "360 brass"
+  color "#d3d8dc"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  flange_1 = tube(along: [[445 mm, -250 mm - fw, 158 mm], [445 mm, -250 mm - fw, 162 mm]], d: 68 mm)
+  tail_2 = tube(along: [[445 mm, -250 mm - fw, 160 mm], [445 mm, -250 mm - fw, 101 mm]], d: 40 mm)
+  cap_3 = tube(along: [[445 mm, -107 mm - fw, 480 mm], [445 mm, -117 mm - fw, 480 mm]], d: 66 mm)
+  over_4 = tube(along: [[445 mm, -109 mm - fw, 480 mm], [445 mm, -55 mm - fw, 480 mm], [445 mm, -55 mm - fw, 130 mm], [445 mm, -250 mm - fw, 130 mm]], d: 32 mm, bend: 26 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

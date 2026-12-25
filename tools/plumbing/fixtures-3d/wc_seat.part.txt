@@ -1,0 +1,16 @@
+partdown 3
+part "מושב ומכסה" {
+  material "Duroplast" (density: 1500 kg/m3)
+  color "#fbfaf7"
+  bought
+  sketch ring_plan on xy(397 mm) {
+    outer = path([-181 mm, -100 mm], line([-181 mm, -381 mm]), arc([181 mm, -381 mm], through: [0, -562 mm]), line([181 mm, -100 mm]))
+    inner = ellipse(226 mm, 330 mm, center: [0, -350 mm])
+    o = outer - inner
+  }
+  ring = extrude(ring_plan, 20 mm)
+  sketch lid_plan on xy(417 mm) { o = path([-182 mm, -92 mm], line([-182 mm, -381 mm]), arc([182 mm, -381 mm], through: [0, -563 mm]), line([182 mm, -92 mm])) }
+  lid = extrude(lid_plan, 18 mm)
+  soft = fillet(edges(lid.top, lid.sides), 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

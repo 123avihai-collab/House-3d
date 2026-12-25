@@ -58,9 +58,12 @@
       {"label": "ממצאים לבדיקה", "layers": ["plFindings"]},
       {"label": "ביוב – תצוגה קודמת", "layers": ["sewagePipes", "sewageManholes", "drainChambers"]} ] },
     { "id": "sanitary", "label": "אסלות, מקלחות וכיורים", "rows": [
+      {"label": "אסלות", "layers": ["toilets"]},
       {"label": "מתקני אסלה סמויה בקיר", "layers": ["wcFrames"]},
-      {"label": "מקלחות", "layers": ["showers"]},
-      {"label": "כיורים", "layers": ["basins"]} ] },
+      {"label": "מקלחונים", "layers": ["showers"]},
+      {"label": "אמבטיה במקום המקלחון (חלופה, קרקע)", "layers": ["baths"]},
+      {"label": "כיורים", "layers": ["basins"]},
+      {"label": "צנרת לכלים", "layers": ["fixturePipes"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
       {"label": "תאורה", "layers": ["lighting", "elCove"]},
@@ -757,9 +760,12 @@
    "system": "plumbing",
    "implemented": true,
    "layers": [
-    { "id": "wcFrames", "label": "מתקני אסלה סמויה בקיר (בלי האסלות)", "visible": true },
-    { "id": "showers", "label": "מקלחות – השטח לפי האדריכל", "visible": true },
-    { "id": "basins", "label": "כיורים", "visible": true }
+    { "id": "wcFrames", "label": "מתקני אסלה סמויה בקיר", "visible": true },
+    { "id": "toilets", "label": "אסלות", "visible": true },
+    { "id": "showers", "label": "מקלחונים – השטח לפי האדריכל", "visible": true },
+    { "id": "baths", "label": "אמבטיה במקום המקלחון (חלופה, קרקע)", "visible": false },
+    { "id": "basins", "label": "כיורים", "visible": true },
+    { "id": "fixturePipes", "label": "צנרת לכלים (בקיר ובמילוי)", "visible": true }
    ]
   },
   {

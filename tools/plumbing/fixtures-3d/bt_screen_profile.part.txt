@@ -1,0 +1,12 @@
+partdown 3
+part "פרופיל למחיצת האמבטיה" {
+  material "304 stainless"
+  color "#d3d8dc"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch low_1_plan on xy(570.2 mm) { o = polygon([[108 mm - fw, -800 mm - fw], [128 mm - fw, -800 mm - fw], [128 mm - fw, -fw], [108 mm - fw, -fw]]) }
+  low_1 = extrude(low_1_plan, 10.6 mm)
+  sketch post_2_plan on xy(570.2 mm) { o = polygon([[108 mm - fw, -16 mm - fw], [128 mm - fw, -16 mm - fw], [128 mm - fw, -fw], [108 mm - fw, -fw]]) }
+  post_2 = extrude(post_2_plan, 1399.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

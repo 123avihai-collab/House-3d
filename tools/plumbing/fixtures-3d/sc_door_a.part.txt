@@ -1,0 +1,9 @@
+partdown 3
+part "דלת הזזה" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#bfe0e6"
+  bought
+  sketch glass_1_plan on xy(10.2 mm) { o = polygon([[765 mm, -778 mm], [773 mm, -778 mm], [773 mm, -400 mm], [765 mm, -400 mm]]) }
+  glass_1 = extrude(glass_1_plan, 1959.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

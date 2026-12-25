@@ -149,7 +149,7 @@ def area_net(rs, z, minus=()):
 
 SOFFIT = min(p['soffitRel'] for p in PT['points'] if p.get('inDrop') and p.get('soffitRel') is not None and p['floor'] == 'ground')   # the conduits above the gypsum are clipped to the concrete, not hung in the air
 HIGHZ = min(p['soffitRel'] for p in PT['points'] if p.get('inDrop') and p.get('soffitRel') is not None and p['floor'] == 'first')
-HIGH = [Polygon([loc(q) for q in c_['ringITM']]).buffer(0) for c_ in J('data/finishes/plaster/surfaces.json')['ceilings'] if c_['z'] > 6 and c_['floor'] in ('ground', 'first')]
+HIGH = [Polygon([loc(q) for q in c_['ringITM']]).buffer(0) for c_ in (lambda d_: d_['ceilings'] + d_['sealedCeilings'])(J('data/finishes/plaster/surfaces.json')) if c_['z'] > 6 and c_['floor'] in ('ground', 'first')]
 NETS = {}; BUN = defaultdict(dict); USED = defaultdict(dict)   # what is already laid in every lane: the next line moves aside
 def floor_net(fl, mamad):
     k = (fl, mamad)

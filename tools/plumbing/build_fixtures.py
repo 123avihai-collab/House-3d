@@ -13,7 +13,7 @@ def concrete(o):   # every beam (axis + width), wall and column (footprint) of t
     if isinstance(o, dict):
         if o.get('topRel') is not None and o.get('bottomRel') is not None:
             if 'axisITM' in o and 'width_m' in o: yield o, LineString(o['axisITM']).buffer(o['width_m'] / 2, cap_style=2)
-            elif 'footprintITM' in o: yield o, Polygon(o['footprintITM']).buffer(0)
+            elif 'footprintITM' in o: yield o, Polygon(o['footprintITM'], o.get('holesITM') or []).buffer(0)
         for v in o.values(): yield from concrete(v)
     elif isinstance(o, list):
         for v in o: yield from concrete(v)
@@ -32,8 +32,8 @@ def room(fl, p):   # the name of the room: the smallest zone round the point (na
     hit = [z for z in ZONES if z['floor'] == fl and len(z.get('polyITM') or []) > 2 and Polygon(z['polyITM']).buffer(.05).contains(Point(p))]
     return min(hit, key=lambda z: Polygon(z['polyITM']).area)['name'] if hit else None
 ring = lambda h: [[r3(x), r3(y)] for x, y in list(h.exterior.coords)[:-1]]
-out = {'_doc': 'מתקני אסלה סמויה, מקלחות וכיורים במקומות של האדריכל. נוצר ב-tools/plumbing/build_fixtures.py, לא לערוך ידנית. האסלות עצמן לא מוצגות (אביחי 25.12.2026).',
-       'source': BG['source'], 'status': 'provisional', 'product': P, 'wc': [], 'showers': [], 'basins': [], 'niches': [], 'clashes': []}
+out = {'_doc': 'מתקני אסלה סמויה, מקלחות וכיורים במקומות של האדריכל. נוצר ב-tools/plumbing/build_fixtures.py, לא לערוך ידנית. אסלות, מקלחונים, אמבטיות וצנרת: 25.12.2026.',
+       'source': BG['source'], 'status': 'provisional', 'bathNote': I['layout']['bathNote'], 'pipeNote': I['pipes']['note'], 'omitted': I['omit'], 'product': P, 'wc': [], 'showers': [], 'basins': [], 'niches': [], 'clashes': [], 'sets': [], 'pipes': [], 'wallChecks': []}
 for i, cfg in I['wc'].items():
     n, w = nodes[i], walls[cfg['wall']]; fl = n['floor']; FF = I['finish'][fl]; (a, b), t = w['axisITM'], w['thickness_m']; L = math.dist(a, b); d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; left = [-d[1], d[0]]
     # the node of the symbol is on its axis, at its back
@@ -71,7 +71,72 @@ for n in N['nodes']:
     if n['kind'] == 'shower':
         near = [m for m in N['nodes'] if m['kind'] == 'floorDrain' and m['floor'] == n['floor'] and o.buffer(.1).contains(Point(m['E'], m['N']))]
         out['showers'].append({**e, 'z': [I['slabTop'][n['floor']], FF], 'drain': near[0]['id'] if near else None, 'drainITM': [near[0]['E'], near[0]['N']] if near else None, 'note': I['shower']['note']})
-    else: out['basins'].append({**e, 'z': [r3(FF + I['basin']['rim_m'] - I['basin']['depth_m']), r3(FF + I['basin']['rim_m'])], 'rim_m': I['basin']['rim_m'], 'note': I['basin']['note']})
+    elif e['id'] not in I['omit']: out['basins'].append({**e, 'z': [r3(FF + I['basin']['rim_m'] - I['basin']['depth_m']), r3(FF + I['basin']['rim_m'])], 'rim_m': I['basin']['rim_m'], 'note': I['basin']['note']})
+# ---- the bodies from 3D Builds: a frame for each (origin, x along the wall, y into the wall), and the pipes to the lines that already exist
+LY, PP = I['layout'], I['pipes']; H0 = J('data/site/origin.json')['H0']; TR = J('data/finishes/tiling/surfaces.json')['rooms']; RUNS = {r['id']: r for r in J('data/plumbing/proposal.json')['runs']}
+ILS = {}
+for r in N['runs']:
+    if r['system'] == 'sewage' and r.get('ILup') is not None: ILS.setdefault(r['from'], r['ILup'] - H0)
+def edges(fl, p):   # the sides of the room round the point: point on the line, outward normal
+    q = Point(p); R0 = [r['ringITM'] for x in TR if x['floor'] == fl for r in [x] + x['parts'] if r.get('ringITM')] or []; rg = min((r for r in R0), key=lambda r: (Polygon(r).distance(q), Polygon(r).area)); c = Polygon(rg); E = []
+    for a, b in zip(rg, rg[1:] + rg[:1]):
+        L = math.dist(a, b)
+        if L < .3: continue
+        n = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L]; m = [(a[k] + b[k]) / 2 for k in (0, 1)]
+        if c.contains(Point([m[k] + n[k] * .02 for k in (0, 1)])): n = [-n[0], -n[1]]
+        E.append((a, n, LineString([a, b])))
+    return E
+dot = lambda a, b: a[0] * b[0] + a[1] * b[1]
+def put(id, group, fl, o, X, Y, **k):
+    mir = X[0] * Y[1] - X[1] * Y[0] < 0; s = {'id': id, 'group': group, 'floor': fl, 'originITM': [r3(v) for v in o], 'alongDir': [round(v, 6) for v in X], 'intoDir': [round(v, 6) for v in Y], 'finishRel': I['finish'][fl], 'mirror': mir, **k}; out['sets'].append(s); return s
+at = lambda s, x, y, z: [s['originITM'][0] + s['alongDir'][0] * x + s['intoDir'][0] * y, s['originITM'][1] + s['alongDir'][1] * x + s['intoDir'][1] * y, s['finishRel'] + z]
+def local(s, E, N_): q = [E - s['originITM'][0], N_ - s['originITM'][1]]; return dot(q, s['alongDir']), dot(q, s['intoDir'])
+def pipe(s, sys_, D, pts, name, **k):
+    P3 = [[r3(v) for v in p] for p in pts]; P3 = [p for j, p in enumerate(P3) if j == 0 or math.dist(p, P3[j - 1]) > .004]
+    if len(P3) > 1: out['pipes'].append({'id': f"{ {'cold': 'C', 'hot': 'H', 'sewage': 'S'}[sys_]}-{s['id']}" + ('-bath' if s['group'] == 'bath' else ''), 'set': s['id'], 'group': s['group'], 'floor': s['floor'], 'system': sys_, 'D_m': D, 'pts': P3, 'name': name, **k})
+def water(id, sys_): r = RUNS.get(f"{'C' if sys_ == 'cold' else 'H'}-{id}"); return r and r['pts3d'][-1]
+def solid_at(p, r, z0, z1): return [o['id'] for o, g in SOLID if o.get('id') and o['bottomRel'] < z1 - .005 and o['topRel'] > z0 + .005 and not o['id'].startswith(('GS', 'FS')) and g.distance(Point(p)) < r]
+for w in out['wc']:
+    X = w['alongDir']; Y = w['intoDir']; s = put(w['id'], 'wc', w['floor'], w['faceITM'], X, Y); FF = w['finishRel']; a = PP['wcAxisInWall_m']; il = ILS.get(w['id']); ax, ay, az = PP['wcInlet']; e = water(w['id'], 'cold'); lx, ly = local(s, e[0], e[1]); pipe(s, 'cold', PP['waterD'], [[*e[:2], e[2] - H0], at(s, lx, ay, e[2] - H0 - FF), at(s, lx, ay, az), at(s, ax, ay, az)], 'מים קרים למיכל ההדחה')
+    below = solid_at(at(s, 0, a, 0)[:2], PP['core_m'] / 2, il, I['slabTop'][w['floor']]); up = solid_at(at(s, 0, a - .1, 0)[:2], PP['core_m'] / 2, I['slabTop'][w['floor']], FF + .02)
+    drop = next((y / 100 for y in range(0, 80) if not solid_at(at(s, 0, a - y / 100, 0)[:2], PP['core_m'] / 2, il, I['slabTop'][w['floor']])), None); z = PP['fillAxis_m']
+    w['drain'] = {'concreteBelow': below, 'beamInFill': up, 'turn_m': drop, 'dropITM': None if drop is None else [r3(v) for v in at(s, 0, a - drop, 0)[:2]]}
+    if drop is None: print(w['id'], [(y, solid_at(at(s, 0, a - y / 100, 0)[:2], .08, il, I['slabTop'][w['floor']])) for y in range(0, 80, 10)], il)
+    if up: pipe(s, 'sewage', PP['wcD'], [at(s, 0, a, -.06), at(s, 0, a, z)], 'ביוב האסלה: נעצר בקורה', blockedBy=up)
+    else: pipe(s, 'sewage', PP['wcD'], [at(s, 0, a, -.06), at(s, 0, a, z), at(s, 0, a - drop, z), [*at(s, 0, a - drop, 0)[:2], il + PP['wcD'] / 2]], 'ביוב האסלה')
+for b in out['basins']:
+    n = nodes[b['id']]; p = [n['E'], n['N']]; a, Y, _ = min(edges(b['floor'], [b['ringITM'][0][0] * .5 + sum(q[0] for q in b['ringITM']) / len(b['ringITM']) * .5, b['ringITM'][0][1] * .5 + sum(q[1] for q in b['ringITM']) / len(b['ringITM']) * .5]), key=lambda e: e[2].distance(Point(p))); d = dot([p[0] - a[0], p[1] - a[1]], Y); o = [p[k] - Y[k] * d for k in (0, 1)]
+    s = put(b['id'], 'basin', b['floor'], o, [Y[1], -Y[0]], Y); b['fromWall_m'] = r3(-d); V = PP['valveX_m']
+    for y_, nm in (('cold', 'מים קרים לכיור'), ('hot', 'מים חמים לכיור')):
+        e = water(b['id'], y_); lx, ly = local(s, e[0], e[1]); other = local(s, *water(b['id'], 'hot' if y_ == 'cold' else 'cold')[:2])[0]; x1 = V if lx > other else -V; c = PP['inWall_m']; pipe(s, y_, PP['waterD'], [[*e[:2], e[2] - H0], at(s, lx, c, e[2] - H0 - s['finishRel']), at(s, x1, c, e[2] - H0 - s['finishRel']), at(s, x1, 0, e[2] - H0 - s['finishRel'])], nm)
+    wx, wy, wz = PP['basinWaste']; nx, ny = local(s, *p); pipe(s, 'sewage', PP['wasteD'], [at(s, wx, wy, wz), at(s, nx, min(ny, -.05), wz), [*at(s, nx, min(ny, -.05), 0)[:2], ILS[b['id']] + PP['wasteD'] / 2]], 'ניקוז הכיור')
+for sh in out['showers']:
+    fd = sh['drainITM']; c = Polygon(sh['ringITM']).centroid; E = edges(sh['floor'], [c.x, c.y]); hd = min(E, key=lambda e: e[2].distance(Point(fd))); sd = min((e for e in E if abs(dot(e[1], hd[1])) < .2), key=lambda e: e[2].distance(c)); nh, ns = hd[1], sd[1]
+    k = dot([hd[0][j] - sd[0][j] for j in (0, 1)], nh); C0 = [sd[0][j] + nh[j] * k for j in (0, 1)]   # the corner of the head wall and the side wall
+    for group in [LY['showers'][sh['id']]] + (['bath'] if sh['id'] in LY['baths'] else []):
+        if group == 'shower_corner': s = put(sh['id'], group, sh['floor'], C0, [-v for v in nh], ns)
+        else:
+            g = LY['long']; o = [C0[j] - ns[j] * g['width_m'] for j in (0, 1)]; far = min((e for e in E if dot(e[1], nh) < -.9), key=lambda e: e[2].distance(c)); free = abs(dot([far[0][j] - C0[j] for j in (0, 1)], nh)) - g['length_m']
+            s = put(sh['id'], group, sh['floor'], o, ns, nh, end=free > g['endGlassFrom_m'], freeBeyond_m=r3(free))
+        s['label'] = sh['label']; m = PP['mixer'][group]; hb = PP['boxHalf_m']; c4 = PP['inWall_m']
+        for y_, z, nm in (('cold', m['z'][0], 'מים קרים לסוללה'), ('hot', m['z'][1], 'מים חמים לסוללה')):
+            e = water(sh['id'], y_); lx, ly = local(s, e[0], e[1]); e0 = [*e[:2], e[2] - H0]; ez = e[2] - H0 - s['finishRel']
+            if group == 'shower_corner':
+                pts = [e0, at(s, lx, c4, ez), at(s, lx, c4, z), at(s, -c4, c4, z), at(s, -c4, m['at'] + hb, z)] if lx > .2 else [e0, at(s, -c4, ly, ez), at(s, -c4, ly, z), at(s, -c4, m['at'] - hb if ly < m['at'] else m['at'] + hb, z)]
+            else: pts = [e0, at(s, lx, c4, ez), at(s, lx, c4, z), at(s, m['at'] + (-hb if lx < m['at'] else hb), c4, z)]
+            pipe(s, y_, PP['waterD'], pts, nm)
+        dx, dy = PP['drain'][group]; nx, ny = local(s, *fd); pipe(s, 'sewage', PP['wasteD'], [at(s, dx, dy, PP['drainZ_m']), at(s, nx, ny, PP['drainZ_m']), [*fd, ILS[sh['drain']] + PP['wasteD'] / 2]], 'ניקוז המקלחת' if group != 'bath' else 'ניקוז האמבטיה')
+# what is behind each set: the block wall and what is on its other side at the same place
+def behind(s):
+    x, y = (0, .05) if s['group'] in ('basin', 'wc') else (-.05, PP['mixer'][s['group']]['at']) if s['group'] == 'shower_corner' else (PP['mixer'][s['group']]['at'], .05); p = Point(at(s, x, y, 0)[:2]); FF = s['finishRel']
+    w = next((w for w in B['walls'] if w['floor'] == s['floor'] and LineString(w['axisITM']).buffer(w['thickness_m'] / 2 + .01, cap_style=2).contains(p)), None); return p, w, [] if w else [o['id'] for o, g in SOLID if o.get('id') and g.contains(p) and o['bottomRel'] < FF + .5 and o['topRel'] > FF + 1.1]
+BH = [(s, *behind(s)) for s in out['sets'] if s['group'] != 'wc']; depth = lambda s: LY['wallDepth'][{'basin': 'basin', 'bath': 'bath'}.get(s['group'], 'shower')]
+for j, (s, p, w, conc) in enumerate(BH):
+    s['wall'] = w['id'] if w else None; s['wallT_m'] = w['thickness_m'] if w else None
+    if conc: s['concrete'] = conc; out['wallChecks'].append({'kind': 'concrete', 'sets': [s['id']], 'group': s['group'], 'floor': s['floor'], 'wall': conc[0]})
+    if not w and not conc: s['openBehind'] = True
+    for s2, p2, w2, _ in BH[j + 1:]:
+        if w and w2 and w['id'] == w2['id'] and s['id'] != s2['id'] and p.distance(p2) < .3 and depth(s) + depth(s2) > w['thickness_m'] - .01: out['wallChecks'].append({'kind': 'backToBack', 'sets': [s['id'], s2['id']], 'group': s['group'], 'floor': s['floor'], 'wall': w['id'], 'thickness_m': w['thickness_m'], 'needs_m': r3(depth(s) + depth(s2))})
 txt = json.dumps(out, ensure_ascii=False, indent=1); f = os.path.join(R, 'data/plumbing/fixtures.json')
 bad = [w['id'] for w in out['wc'] if min(w['toWallEnds_m']) < 0 or w['underSill_m'] < 0 or w['chases'] or abs(w['symbolGap_m']) > 0.03]
 if '--check' in sys.argv:
@@ -83,4 +148,7 @@ else:
     for w in out['wc']: print({k: w[k] for k in ('id', 'label', 'wall', 's', 'side', 'underSill_m', 'offWindowAxis_m', 'toWallEnds_m', 'chases', 'beams', 'symbolGap_m', 'behind_m', 'eyeITM')})
     for x in out['showers'] + out['basins']: print(x['id'], x['label'], x['size_m'], x.get('drain'), len(x['ringITM']), x['z'])
     for x in out['clashes']: print(x['id'], x['beam'], x['z'], x['beamZ'], x['width_m'], x['intoRoom_m'])
+    for x in out['sets']: print({k: v for k, v in x.items() if k not in ('originITM', 'alongDir', 'intoDir')})
+    for x in out['wc']: print(x['id'], x['drain'])
+    for x in out['wallChecks']: print(x)
     print('bad', bad)

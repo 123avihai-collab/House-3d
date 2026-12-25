@@ -1,0 +1,11 @@
+partdown 3
+part "קו ביוב HDPE 110, שיפוע 2%" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#36393b"
+  bought
+  designation "HDPE 110 מ״מ"
+  param slope: ratio = 0.02 in 0.01..0.04 "שיפוע"
+  // why: falls east toward stack 6, and only its first part is shown
+  pipe = tube(along: [[2914 mm, -2985 mm, -106 mm], [4750 mm, -2985 mm, -106 mm - 1836 mm * slope]], d: 110 mm, wall: 4.2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

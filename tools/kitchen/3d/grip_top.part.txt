@@ -1,0 +1,12 @@
+partdown 3
+part "פרופיל אחיזה עליון" {
+  material "6061-T6"
+  color "#b39a72"
+  made by saw as "Cut to length from stock extrusion"
+  or made by machine
+  param length = 900 mm in 200..5200 mm "אורך"
+  // The recess that fingers pull from
+  sketch profile on yz { outline = stroke([[26 mm, 59 mm], [26 mm, 2 mm], [2 mm, 2 mm], [2 mm, 10 mm]], width: 1.6 mm) }
+  profile_bar = extrude(profile, length)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

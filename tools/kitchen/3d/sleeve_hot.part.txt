@@ -1,0 +1,10 @@
+partdown 3
+part "שרוול מגן 25, מים חמים" {
+  material "PE" (density: 940 kg/m3)
+  color "#c8402f"
+  bought
+  designation "שרוול שרשורי 25 מ״מ"
+  // why: the pipe can be drawn out and replaced without opening the floor
+  sleeve = tube(along: [[4750 mm, -3345 mm, -145 mm], [3125 mm, -3345 mm, -145 mm], [3125 mm, -3345 mm, 400 mm]], d: 25 mm, wall: 3 mm, bend: 110 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "לוח נשיאה מתחת לשיש, ימין" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e3d3b8"
+  made by saw then cnc_router
+  or made by saw then drill
+  // Carries the stone over the cabinets
+  sketch board_plan on xy(862 mm) { outline = rect(640 mm, 1800 mm, center: [320 mm, -2100 mm]) }
+  board = extrude(board_plan, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

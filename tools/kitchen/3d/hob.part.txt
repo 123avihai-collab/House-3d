@@ -1,0 +1,21 @@
+partdown 3
+part "כיריים אינדוקציה" {
+  mass 11 kg
+  color "#2b2d30"
+  bought
+  designation "כיריים אינדוקציה 590x520, פתח 560x490"
+  sketch glass_plan on xy(900 mm) { outline = rect(520 mm, 590 mm, center: [2830 mm, -1195 mm], corner: 6 mm) }
+  glass = extrude(glass_plan, 5 mm)
+  sketch body_plan on xy(850 mm) { outline = rect(476 mm, 546 mm, center: [2830 mm, -1195 mm]) }
+  body = extrude(body_plan, 51 mm)
+  // The cooking zones
+  sketch zone_plan on xy(905 mm) {
+    z0 = circle(d: 190 mm, center: [2720 mm, -1050 mm]) - circle(d: 184 mm, center: [2720 mm, -1050 mm])
+    z1 = circle(d: 150 mm, center: [2720 mm, -1340 mm]) - circle(d: 144 mm, center: [2720 mm, -1340 mm])
+    z2 = circle(d: 150 mm, center: [2945 mm, -1050 mm]) - circle(d: 144 mm, center: [2945 mm, -1050 mm])
+    z3 = circle(d: 210 mm, center: [2945 mm, -1340 mm]) - circle(d: 204 mm, center: [2945 mm, -1340 mm])
+  }
+  zones = cut(zone_plan, depth: 0.3 mm)
+  color zones.floor "#a9adb0"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

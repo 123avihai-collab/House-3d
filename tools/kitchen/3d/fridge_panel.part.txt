@@ -1,0 +1,11 @@
+partdown 3
+part "דופן צד למקרר" {
+  material "Oak veneered board" (density: 720 kg/m3)
+  color "#cbab80"
+  made by saw then cnc_router
+  or made by saw then drill
+  // Covers the side of the fridge
+  sketch board_plan on xz { outline = rect(677 mm, 2400 mm, center: [338.5 mm, 1200 mm]) }
+  board = extrude(board_plan, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

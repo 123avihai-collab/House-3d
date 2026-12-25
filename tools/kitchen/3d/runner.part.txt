@@ -1,0 +1,11 @@
+partdown 3
+part "מסילת מגירה" {
+  material "1018 steel"
+  color "#c3c7ca"
+  bought
+  designation "מסילה נסתרת עם טריקה שקטה 500 מ״מ"
+  // rough: the moving member and the brake are left out
+  sketch profile on xz(-540 mm) { outline = rect(26 mm, 12 mm, center: [13 mm, 6 mm]) }
+  rail = extrude(profile, 500 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

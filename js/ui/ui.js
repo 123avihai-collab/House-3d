@@ -10,6 +10,7 @@ import { electricBoard } from './electricBoard.js';
 import { ElectricPlan } from './electricPlan.js';
 import { tilePanel } from './tilePanel.js';
 import { PlansView } from './plansView.js';
+import { SystemsView } from './systems.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
 import { hvacPanel } from '../../src/hvac/index.js';
@@ -260,6 +261,8 @@ export class UI {
       { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
       // the live structural plans and the list of what does not add up in the skeleton (Avihai 24.12.2026)
       { id: 'plans', icon: 'plans', label: 'תוכניות', tabs: [['plans', 'תוכניות ובדיקת שלד']] },
+      // every system that has a 3D Builds design, to edit it from here (Avihai 25.12.2026)
+      { id: 'systems', icon: 'edit', label: 'עריכה', tabs: [['systems', 'עריכת מערכות']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
@@ -1024,6 +1027,8 @@ export class UI {
 
   get plans() { return this.plansView ||= new PlansView(this.app, h); }
   panel_plans() { return this.plans.panel(); }
+  get systems() { return this.systemsView ||= new SystemsView(this.app, h); }
+  panel_systems() { return this.systems.panel(); }
   get plan() { return this.ePlan ||= new ElectricPlan(this.app, h); }
   openPlan(floor) { this.plan.mode = 'points'; this.plan.open(floor); }
   openLine(id) { if (this.center?.on) this.center.toPlan(null, id || null); else this.plan.openLine(id); }
@@ -1167,6 +1172,7 @@ export class UI {
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
       /^DC-/.test(info.comp?.meta.id || '') ? h('div', { class: 'in' }, h('button', { class: 'primary', 'data-act': 'gypsum-off', onclick: () => { this.showInfo(null); const S = this.app.store; S.set({ layers: { ...S.get().layers, droppedCeiling: false, droppedFrame: false } }, { label: 'drop' }); this.toast('הגבס כבוי. להחזיר: תצוגה, "גבס (הנמכות תקרה)"'); } }, 'כבה גבס')) : '',
       (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.plans.open(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
+      (() => { const q = this.systems.of(info.comp); return q ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'edit-system', onclick: () => this.systems.open(q.id) }, `עריכה: ${q.name}`)) : ''; })(),   // its 3D Builds design
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)
         return how ? h('details', { class: 'more how' }, h('summary', {}, 'איך בונים את זה'), h('ol', {}, how.map(x => h('li', {}, x))), h('div', { class: 'muted' }, HB.disclaimer)) : ''; })(),
       (() => { const d = h('details', { class: 'more' }, h('summary', {}, info.note ? 'פרטים והערה' : 'פרטים'),
@@ -1218,6 +1224,8 @@ export class UI {
     const pan = this.panFor(dist, f.W / 2 - (d.right || 0) / 2, f.H / 2 - (d.bottom || 0) / 2, f.cx, f.cy, right, up), t = point.clone().add(pan);
     v.flyTo(t, t.clone().addScaledVector(dir, dist));
   }
+  // look from a point to a point of the data: { lookITM, lookRel, fromITM, fromRel }, in the free part of the screen
+  flyTo3(v) { const c = this.app.coords, a = c.toLocal(...v.lookITM, c.H0 + v.lookRel), d = c.toLocal(...v.fromITM, c.H0 + v.fromRel).sub(a), n = d.length(); this.flyCentred(a, d.divideScalar(n), n); }
   // the clicked point is under the card or the panel: slide the picture until it is in the free part
   keepVisible(point) {
     const { app } = this, v = app.viewer; if (app.nav.walking) return;

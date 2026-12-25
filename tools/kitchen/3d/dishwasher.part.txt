@@ -1,0 +1,16 @@
+partdown 3
+part "מדיח אינטגרלי" {
+  mass 38 kg
+  color "#c3c7ca"
+  bought
+  designation "מדיח אינטגרלי מלא 60 ס״מ"
+  sketch body_plan on xz(-560 mm) { outline = rect(596 mm, 755 mm, center: [300 mm, 377.5 mm]) - rect(556 mm, 640 mm, center: [300 mm, 415 mm]) }
+  body = extrude(body_plan, 558 mm)
+  sketch back_plan on xz(-560 mm) { outline = rect(570 mm, 700 mm, center: [300 mm, 400 mm]) }
+  back_wall = extrude(back_plan, 20 mm)
+  // rough: the racks are shown as plain trays
+  sketch rack_plan on xz(-545 mm) { low = rect(560 mm, 12 mm, center: [300 mm, 180 mm])
+    high = rect(560 mm, 12 mm, center: [300 mm, 450 mm]) }
+  racks = extrude(rack_plan, 480 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

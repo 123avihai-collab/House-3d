@@ -1,0 +1,22 @@
+partdown 3
+part "ברז מטבח" {
+  material "304 stainless"
+  color "#b39a72"
+  bought
+  designation "סוללת מטבח גבוהה, קדח 35 מ״מ"
+  sketch foot_plan on xy(900 mm) { outline = circle(d: 52 mm) }
+  foot = extrude(foot_plan, 8 mm)
+  sketch body_plan on xy(900 mm) { outline = circle(d: 40 mm) }
+  body = extrude(body_plan, 130 mm)
+  // The spout reaches over the middle of the bowl
+  spout = tube(along: [[0, 0, 1020 mm], [0, 0, 1290 mm], [-230 mm, 0, 1290 mm], [-230 mm, 0, 1150 mm]], d: 24 mm, bend: 110 mm)
+  sketch head_plan on xy(1105 mm) { outline = circle(d: 32 mm, center: [-230 mm, 0]) }
+  head = extrude(head_plan, 70 mm)
+  lever = tube(along: [[0, -10 mm, 985 mm], [0, -65 mm, 985 mm], [-40 mm, -75 mm, 1050 mm]], d: 12 mm, bend: 14 mm)
+  // The shank and the nut under the top
+  sketch shank_plan on xy(835 mm) { outline = circle(d: 33 mm) }
+  shank = extrude(shank_plan, 66 mm)
+  sketch nut_plan on xy(868 mm) { outline = circle(d: 56 mm) }
+  nut = extrude(nut_plan, 11.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

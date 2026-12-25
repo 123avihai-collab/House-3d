@@ -25,6 +25,7 @@ import { buildWallProposals } from './geometry/proposals.js';
 import { buildProps } from './geometry/props.js';
 import { buildBlocks } from './geometry/blocks.js';
 import { buildUnitLayout } from './geometry/unitLayout.js';
+import { buildKitchen } from './geometry/kitchen.js';
 import { buildFixtures } from './geometry/fixtures.js';
 import { buildOwnerElements } from './geometry/ownerElements.js';
 import { buildAttention } from './geometry/attention.js';
@@ -84,6 +85,7 @@ async function main() {
   const windows = tm('windows', () => buildWindows(ctx));   // windows, stone sills, door frames, roller shutters with their mechanism (Avihai 24.12.2026); after the blocks – the shutter boxes are theirs
   buildOwnerChangeZones(ctx);
   tm('unitLayout', () => buildUnitLayout(ctx));   // doors, kitchens and furniture of the housing units, from the owner's sketch (data/architecture/unit-layout.json)
+  tm('kitchen', () => buildKitchen(ctx));   // the kitchen from its 3D Builds design (data/architecture/kitchen.json)
   tm('fixtures', () => buildFixtures(ctx));   // concealed toilet frames, showers and basins at the architect's places (data/plumbing/fixtures.json)
   buildPergola(ctx);   // ribs of the pergolas per the architect (data/architecture/pergola.json)
   buildAttention(ctx);   // red marks where two sheets disagree (Avihai 11.12.2026)

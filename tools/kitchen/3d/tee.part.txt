@@ -1,0 +1,15 @@
+partdown 3
+part "הסתעפות למדיח" {
+  material "360 brass"
+  color "#c3c7ca"
+  bought
+  designation "מסעף חצי צול עם ניפלים"
+  // From the cold elbow to its valve, with a branch for the dishwasher
+  sketch run_plan on xz { outline = circle(d: 26 mm) }
+  run = extrude(run_plan, 45 mm)
+  sketch branch_plan on yz(-85 mm) { outline = circle(d: 22 mm, center: [-22 mm, 0]) }
+  branch = extrude(branch_plan, 85 mm)
+  sketch turn_plan on xz(10 mm) { outline = circle(d: 26 mm, center: [-85 mm, 0]) }
+  turned_end = extrude(turn_plan, 35 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

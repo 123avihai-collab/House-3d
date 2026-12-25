@@ -1,0 +1,22 @@
+partdown 3
+part "גוף ארון סגור" {
+  material "Melamine board" (density: 680 kg/m3)
+  color "#efeae1"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 600 mm in 200..1200 mm "רוחב"
+  param h = 2300 mm in 300..2500 mm "גובה"
+  param d = 656 mm in 250..700 mm "עומק"
+  param shelves: count = 4 in 1..7 "מספר מדפים"
+  let t = 18 mm
+  // Sides, floor and top
+  sketch ring_plan on xz(-d) { outline = rect(w, h, center: [w / 2, h / 2]) - rect(w - 2 * t, h - 2 * t, center: [w / 2, h / 2]) }
+  ring_body = extrude(ring_plan, d)
+  // The back closes and squares the case
+  sketch back_plan on xz(-d) { outline = rect(w - t, h - t, center: [w / 2, h / 2]) }
+  back = extrude(back_plan, 8 mm)
+  // Shelves, set back from the doors
+  sketch shelf_plan on xz(-d) { all = repeat(rect(w - t, t), at: grid(center: [w / 2, h / 2], count: [1, shelves], step: [w, h / (shelves + 1)])) }
+  shelf = extrude(shelf_plan, d - 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

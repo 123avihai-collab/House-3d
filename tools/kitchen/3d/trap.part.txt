@@ -1,0 +1,22 @@
+partdown 3
+part "סיפון בקבוק עם כניסה למדיח" {
+  material "PP" (density: 910 kg/m3)
+  color "#e9ebec"
+  bought
+  designation "סיפון בקבוק 50 מ״מ עם פיית מדיח"
+  // rough: the dip tube inside is left out
+  sketch bottle_plan on xy(440 mm) { outline = circle(d: 80 mm) }
+  bottle = extrude(bottle_plan, 115 mm)
+  sketch cap_plan on xy(425 mm) { outline = circle(d: 70 mm) }
+  cleanout_cap = extrude(cap_plan, 20 mm)
+  sketch neck_plan on xy(550 mm) { outline = circle(d: 48 mm) }
+  neck = extrude(neck_plan, 39.8 mm)
+  sketch nut_plan on xy(572 mm) { outline = ngon(8, across: 64 mm) }
+  nut = extrude(nut_plan, 17.8 mm)
+  // The outlet to the 50 pipe
+  outlet = tube(along: [[0, -30 mm, 527 mm], [0, -62 mm, 527 mm]], d: 58 mm)
+  socket = hole(outlet.end, at: [0, -62 mm, 527 mm], d: 51.4 mm, depth: 20 mm)
+  // The spigot for the dishwasher's drain hose
+  spigot = tube(along: [[-15 mm, 0, 560 mm], [-75 mm, 0, 575 mm]], d: 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

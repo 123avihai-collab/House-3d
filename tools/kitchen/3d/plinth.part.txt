@@ -1,0 +1,12 @@
+partdown 3
+part "סוקל" {
+  material "Lacquered MDF" (density: 750 kg/m3)
+  color "#b39a72"
+  made by saw then cnc_router
+  or made by saw then drill
+  param length = 1200 mm in 100..5200 mm "אורך"
+  param h = 97 mm in 60..150 mm "גובה"
+  sketch board_plan on xz { outline = rect(length, h, center: [length / 2, h / 2]) }
+  board = extrude(board_plan, 16 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

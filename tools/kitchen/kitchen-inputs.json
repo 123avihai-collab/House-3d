@@ -1,0 +1,24 @@
+{
+ "_doc": "מה נכנס מעיצוב המטבח (3D Builds) למודל הבית, ואיך הוא מחולק לכרטיסים. נקרא ע\"י tools/kitchen/pack_kitchen.py",
+ "room": "ground@179599.75,576240.00",
+ "source": "העיצוב \"מטבח רקפות 5187\" ב-3D Builds (tools/kitchen/3d/). המיקום: פינת הקירות של המטבח ב-data/architecture/rooms.json",
+ "design": { "_doc": "מה שהעיצוב מניח על החדר, במ\"מ. נבדק מול המודל", "length_mm": 5620, "window_mm": [861, 2459], "windowZ_mm": [1, 2499], "ceiling_mm": 2900 },
+ "skip": {
+  "_doc": "לא נכנס: מה שכבר קיים במודל (חדר, חלון, גבס, קווי מים וביוב), ומה שלא רואים (רגליות, מסילות, תיבות מגירה, צלעות, לוחות נשיאה)",
+  "room": ["floor_slab", "floor_fill", "floor_tiles", "walls", "end_wall", "window", "lowered_ceiling", "apron"],
+  "lines": ["drain_110", "floor_box", "waste_50", "pexgol_cold", "pexgol_hot", "sleeve_cold", "sleeve_hot", "elbow_cold", "elbow_hot", "tee", "valve_cold", "valve_hot", "valve_dw", "trap", "overflow", "basket_waste"],
+  "hidden": ["_foot", "_rail", "runner", "_box", "_anchor", "rib", "sub_", "island_sub"]
+ },
+ "groups": [
+  { "id": "KT-WALL", "name": "ארונות לאורך הקיר", "parts": ["wall_", "worktop_", "splash_", "tall_plinth"], "rows": [["ארון תחתון", "עומק 66 ס\"מ עם השיש, גובה 90"], ["ארון עליון", "עומק 37 ס\"מ, מגובה 150 עד 240"], ["חיפוי בין הארונות", "60 ס\"מ, אבן"]] },
+  { "id": "KT-TALL", "name": "מזווה ועמודת תנורים", "parts": ["pantry", "oven_case", "oven_drawer", "oven_door"], "rows": [["מזווה", "רוחב 60 ס\"מ, ליד החלון"], ["עמודת תנורים", "רוחב 60 ס\"מ"]] },
+  { "id": "KT-OVEN", "name": "תנור ומיקרוגל", "parts": ["oven", "microwave"], "exact": true },
+  { "id": "KT-FRIDGE", "name": "מקרר וארון מעליו", "parts": ["fridge"], "rows": [["מקום למקרר", "94 ס\"מ רוחב, 179 גובה המקרר"]] },
+  { "id": "KT-ISLAND", "name": "אי", "parts": ["island_", "sink_case", "sink_door", "bin_", "grip_", "fluted_panel", "top_north", "top_south", "gable_stone", "dishwasher"], "rows": [["משטח", "119 על 516 ס\"מ, גובה 90"], ["בליטה לישיבה", "30 ס\"מ"], ["מדיח", "באי, ליד הכיור"]] },
+  { "id": "KT-HOB", "name": "כיריים באי", "parts": ["hob"], "exact": true },
+  { "id": "KT-SINK", "name": "כיור וברז באי", "parts": ["sink", "mixer"], "exact": true },
+  { "id": "KT-STOOLS", "name": "כיסאות בר", "parts": ["stool"], "rows": [["כמה", "6"]] }
+ ],
+ "look": { "Oak veneered board": "oak", "Quartz stone": "stone", "304 stainless": "metal", "6061-T6": "metal" },
+ "partLook": { "hob": "dark", "oven": "dark", "microwave": "dark", "fridge": "metal", "dishwasher": "metal" }
+}

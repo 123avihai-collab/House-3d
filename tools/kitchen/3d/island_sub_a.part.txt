@@ -1,0 +1,11 @@
+partdown 3
+part "לוח נשיאה לאי, צפון" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e3d3b8"
+  made by saw then cnc_router
+  or made by saw then drill
+  // why: carries the stone, and the 300 overhang on the stool side
+  sketch board_plan on xy(862 mm) { outline = rect(1150 mm, 1645 mm, center: [3055 mm, -822.5 mm]) - rect(496 mm, 566 mm, center: [2830 mm, -1195 mm]) }
+  board = extrude(board_plan, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

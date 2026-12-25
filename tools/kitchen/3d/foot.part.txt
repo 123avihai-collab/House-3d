@@ -1,0 +1,12 @@
+partdown 3
+part "רגלית מתכווננת" {
+  material "ABS"
+  color "#8d8f90"
+  bought
+  designation "רגלית ארון מתכווננת 100 מ״מ"
+  sketch pad_plan on xy { outline = circle(d: 56 mm) }
+  pad = extrude(pad_plan, 8 mm)
+  sketch stem_plan on xy { outline = circle(d: 32 mm) }
+  stem = extrude(stem_plan, 100 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

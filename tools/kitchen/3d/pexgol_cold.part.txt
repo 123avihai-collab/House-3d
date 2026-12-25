@@ -1,0 +1,9 @@
+partdown 3
+part "צינור פקסגול 16, מים קרים" {
+  material "PEX-a" (density: 940 kg/m3)
+  color "#e8e2d2"
+  bought
+  designation "צינור פקסגול 16 מ״מ"
+  pipe = tube(along: [[4790 mm, -3265 mm, -145 mm], [3125 mm, -3265 mm, -145 mm], [3125 mm, -3265 mm, 452 mm]], d: 16 mm, wall: 2.2 mm, bend: 110 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "דופן אבן יורדת לאי" {
+  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  color "#f4f1ec"
+  made by saw then waterjet as "Stone fabrication"
+  or made by saw then cnc_router
+  // The end panel that carries on down to the floor
+  sketch board_plan on xy { outline = rect(1190 mm, 20 mm, center: [3055 mm, -5155 mm]) }
+  board = extrude(board_plan, 880 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

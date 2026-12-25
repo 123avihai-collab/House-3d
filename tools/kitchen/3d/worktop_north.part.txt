@@ -1,0 +1,14 @@
+partdown 3
+part "שיש עבודה, ימין" {
+  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  color "#f4f1ec"
+  made by saw then waterjet as "Stone fabrication"
+  or made by saw then cnc_router
+  // The slab
+  sketch slab_plan on xy(880 mm) { slab = rect(660 mm, 1800 mm, center: [330 mm, -2100 mm]) }
+  slab = extrude(slab_plan, 20 mm)
+  // Built-up front edge
+  sketch edge_plan on xy(862 mm) { front = rect(19.5 mm, 1800 mm, center: [650.25 mm, -2100 mm]) }
+  edge_down = extrude(edge_plan, 19 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

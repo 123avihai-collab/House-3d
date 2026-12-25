@@ -1,0 +1,10 @@
+partdown 3
+part "מילוי מתחת לריצוף" {
+  material "Sand fill" (density: 1600 kg/m3)
+  color "#cdb891"
+  made by "building"
+  // rough: 180 of fill is an estimate from the 40 cm floor in the section
+  sketch board_plan on xy(-200 mm) { outline = rect(4600 mm, 5900 mm, center: [2300 mm, -2950 mm]) - rect(1861 mm, 620 mm, center: [3670.5 mm, -3110 mm]) - rect(751 mm, 100 mm, center: [374.5 mm, -5670 mm]) }
+  board = extrude(board_plan, 180 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

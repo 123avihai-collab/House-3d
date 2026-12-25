@@ -1,0 +1,130 @@
+{
+ "_doc": "js/ui/systems.js: כל מערכת בבית שיש לה עיצוב ב-3D Builds. state: in / part / apart / trial / none. synced = הגרסה של העיצוב שממנה נבנה מה שבמודל (get_artifact version, ו-sha256 של project/main.asm.txt). tool = איך מעדכנים. הכלל: CLAUDE.md סעיף 8.",
+ "note": "שינוי בעיצוב לא נכנס לבית לבד. אחרי שמשנים, כותבים בצ'אט \"עדכן\" ואת שם המערכת.",
+ "later": "בריכה ומערכות נוספות יופיעו פה כשיהיה להן עיצוב.",
+ "systems": [
+  {
+   "id": "kitchen",
+   "name": "מטבח",
+   "word": "מטבח",
+   "design": "מטבח רקפות 5187",
+   "link": "https://claude.ai/artifact/NwesSCUGwGkshZZLYhTwjD",
+   "slug": "b1b169d3-9886-4f49-b64d-a577a43dc6d8",
+   "state": "in",
+   "inModel": "ארונות, אי, מכשירים וכיסאות. עיצוב ראשון, לא סופי.",
+   "layers": [
+    "kitchen",
+    "kitchenStools"
+   ],
+   "first": "KT-ISLAND",
+   "view": {
+    "lookITM": [
+     179598.009,
+     576242.551
+    ],
+    "lookRel": 1.0,
+    "fromITM": [
+     179602.899,
+     576238.635
+    ],
+    "fromRel": 2.3,
+    "phone": {
+     "lookITM": [
+      179597.899,
+      576242.811
+     ],
+     "lookRel": 0.9,
+     "fromITM": [
+      179602.3,
+      576237.152
+     ],
+     "fromRel": 2.4
+    }
+   },
+   "tool": "tools/kitchen/pack_kitchen.py",
+   "synced": {
+    "version": "1798217702-e7c6",
+    "main": "4199f2268d1705ff9adbaa147e5cd7ab0045304b44761919d43677da33b4f790",
+    "date": "25.12.2026"
+   }
+  },
+  {
+   "id": "hvac",
+   "name": "מיזוג",
+   "word": "מיזוג",
+   "design": "מזגני הבית: יחידות, תעלות, גז, חשמל וניקוז",
+   "link": "https://claude.ai/artifact/4YbXbFciJUJ1knJN99JoyA",
+   "slug": "1cb4c04a-1865-4d74-8a04-1bb0c3d91419",
+   "state": "apart",
+   "inModel": "בבית המזגנים מצוירים מתוכנית המיזוג והחישוב. העיצוב מראה איך היחידות בנויות.",
+   "layers": [
+    "hvacUnits",
+    "hvacDucts",
+    "hvacGrilles",
+    "hvacPipes",
+    "hvacDrains",
+    "hvacRoof"
+   ],
+   "tool": "tools/hvac/propose_hvac.py",
+   "synced": {
+    "version": "1798217891-a07b",
+    "main": "2c377a2c0ccfa73a70c0a725daf15ae5058e2b2441d8e55ec591d176daf2bb62",
+    "date": "25.12.2026"
+   }
+  },
+  {
+   "id": "bath",
+   "name": "חדרי רחצה",
+   "word": "חדרי רחצה",
+   "design": "חדר רחצה: אסלה, כיור, מקלחון ואמבטיה",
+   "link": "https://claude.ai/artifact/Hypcu9bHGfBs7L9TK2vEk4",
+   "slug": "89813745-4164-40ed-a02d-97d4a8924ead",
+   "state": "in",
+   "inModel": "אסלות, מתקנים בקיר, מקלחונים, כיורים ואמבטיה.",
+   "layers": [
+    "toilets",
+    "wcFrames",
+    "showers",
+    "basins",
+    "basinsInset",
+    "baths"
+   ],
+   "optional": [
+    "basinsInset",
+    "baths"
+   ],
+   "tool": "tools/plumbing/pack_fixtures.py",
+   "synced": {
+    "version": "1798217892-6227",
+    "main": "60d6f2d20f74b38c3d209e57924fd1f56da728261424adc0d4a18df6f0c823d0",
+    "date": "25.12.2026"
+   }
+  },
+  {
+   "id": "cladding",
+   "name": "חיפוי אלומיניום דמוי עץ",
+   "word": "חיפוי אלומיניום",
+   "design": "חיפוי אלומיניום דמוי עץ",
+   "link": "https://claude.ai/artifact/HhxGt2F32SLEKqf5WzJTeJ",
+   "slug": "874a0875-6c14-43b3-ae90-3871ca103e73",
+   "state": "trial",
+   "inModel": "עוד בניסוי בעיצוב. ייכנס לבית אחרי שתאשר איך הוא נראה.",
+   "layers": [],
+   "tool": null,
+   "synced": null
+  },
+  {
+   "id": "pexgol",
+   "name": "אביזרי מים פקסגול",
+   "word": "פקסגול",
+   "design": "ספריית אביזרי מים: פקסגול, מחלק וברזים",
+   "link": "https://claude.ai/artifact/RTzUfpZ2vv8EvD8NHuL1x3",
+   "slug": "c620165c-e065-4c0e-956e-c41220acd570",
+   "state": "none",
+   "inModel": "ספריית חלקים מוכנה: ברזים, מתאמים ומחלק. עוד לא הוצבו בבית.",
+   "layers": [],
+   "tool": null,
+   "synced": null
+  }
+ ]
+}

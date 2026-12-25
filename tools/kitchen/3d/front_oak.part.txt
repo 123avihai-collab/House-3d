@@ -1,0 +1,19 @@
+partdown 3
+part "חזית אלון" {
+  material "Oak veneered board" (density: 720 kg/m3)
+  color "#cbab80"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 447 mm in 150..1200 mm "רוחב"
+  param h = 730 mm in 100..2400 mm "גובה"
+  param t = 18 mm in 16..22 mm "עובי"
+  // The panel, with its outside toward the front
+  sketch face_plan on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
+  panel = extrude(face_plan, t)
+  // Softens the edges that hands touch
+  soft_edge = chamfer(edges(panel.front, panel.sides), 1.5 mm)
+  frame hinge_l = place(origin: [0, -t, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_r = place(origin: [w, -t, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_low = place(origin: [0, -t, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

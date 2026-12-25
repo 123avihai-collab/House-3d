@@ -1,0 +1,11 @@
+partdown 3
+part "צינור גלישה" {
+  material "PP" (density: 910 kg/m3)
+  color "#e9ebec"
+  bought
+  designation "צינור גלישה עם ראש, חלק מהוונטיל"
+  sketch head_plan on yz(2985.2 mm) { head = circle(d: 50 mm, center: [-2725 mm, 835 mm]) }
+  head = extrude(head_plan, 22 mm)
+  pipe = tube(along: [[3003 mm, -2725 mm, 835 mm], [3003 mm, -2725 mm, 646 mm], [2884.5 mm, -2725 mm, 646 mm]], d: 18 mm, bend: 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

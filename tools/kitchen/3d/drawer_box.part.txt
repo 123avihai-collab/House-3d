@@ -1,0 +1,18 @@
+partdown 3
+part "תיבת מגירה" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e3d3b8"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 838 mm in 150..1100 mm "רוחב"
+  param h = 160 mm in 80..450 mm "גובה"
+  param d = 500 mm in 300..550 mm "עומק"
+  // The four sides
+  sketch ring_plan on xy { outline = rect(w, d, center: [w / 2, d / 2]) - rect(w - 32 mm, d - 32 mm, center: [w / 2, d / 2]) }
+  sides_all = extrude(ring_plan, h)
+  // The bottom, let into the sides
+  sketch floor_plan on xy(6 mm) { outline = rect(w - 16 mm, d - 16 mm, center: [w / 2, d / 2]) }
+  bottom_board = extrude(floor_plan, 10 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

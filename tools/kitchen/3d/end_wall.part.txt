@@ -1,0 +1,10 @@
+partdown 3
+part "קיר בעומק המטבח" {
+  material "Plastered block" (density: 1400 kg/m3)
+  color "#f3eee4"
+  made by "building"
+  // why: on the plan, 75 by 10, beside the fridge and up to the slab
+  sketch end_plan on xy { outline = rect(750 mm, 100 mm, center: [375 mm, -5670 mm]) }
+  wall_body = extrude(end_plan, 3450 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

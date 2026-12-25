@@ -1,0 +1,19 @@
+partdown 3
+part "ברך קיר פקסגול 16 על חצי צול" {
+  material "360 brass"
+  color "#c9a646"
+  bought
+  designation "ברך קיר 16 מ״מ על חצי צול הברגה פנימית"
+  // Local: the cabinet's back is y = 0, and the room side is -Y
+  sketch flange_plan on xz(-5 mm) { outline = rect(62 mm, 50 mm, corner: 8 mm) }
+  flange_plate = extrude(flange_plan, 5 mm)
+  sketch barrel_plan on xz(-42 mm) { outline = circle(d: 32 mm) }
+  barrel = extrude(barrel_plan, 42 mm)
+  sketch nose_plan on xz(-2 mm) { outline = circle(d: 24 mm) }
+  nose = extrude(nose_plan, 13.8 mm)
+  sketch socket_plan on xy(-50 mm) { outline = circle(d: 24 mm, center: [0, 25 mm]) }
+  socket = extrude(socket_plan, 50 mm)
+  pipe_seat = hole(socket.bottom, at: [0, -25 mm], d: 16.2 mm, depth: 25 mm)
+  screws = hole(flange_plate.back, at: [[-23 mm, 17 mm], [23 mm, 17 mm], [-23 mm, -17 mm], [23 mm, -17 mm]], d: 4.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "קירות" {
+  material "Plastered block" (density: 1400 kg/m3)
+  color "#f3eee4"
+  made by "building"
+  // Up to the slab at 3450
+  sketch west_plan on xy(-200 mm) { west = rect(200 mm, 6020 mm, center: [-100 mm, -2710 mm])
+    north = rect(3991 mm, 300 mm, center: [1994.5 mm, 150 mm]) }
+  shell_walls = extrude(west_plan, 3650 mm)
+  // The kitchen window
+  sketch window_plan on xz { opening = rect(1600 mm, 2500 mm, center: [1660 mm, 1250 mm]) }
+  window_opening = cut(window_plan, depth: 320 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

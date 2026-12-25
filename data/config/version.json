@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 86,
+ "model": 87,
  "date": "25.12.2026",
- "time": "18:48",
- "note": "מיזוג: תוכנית במבט על, חישוב לכל חלל, רעיונות להסתרה ותלת ממד. הניקוז המרכזי יורד למקלחת ההורים",
+ "time": "19:05",
+ "note": "המטבח נכנס לבית (עיצוב ראשון), וכפתור עריכה שפותח כל מערכת ב-3D Builds מעל המודל",
  "history": [
+  {
+   "model": 87,
+   "date": "25.12.2026",
+   "time": "19:05",
+   "note": "המטבח נכנס לבית (עיצוב ראשון), וכפתור עריכה שפותח כל מערכת ב-3D Builds מעל המודל"
+  },
   {
    "model": 86,
    "date": "25.12.2026",

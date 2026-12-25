@@ -1,0 +1,11 @@
+partdown 3
+part "ונטיל סל 3.5 צול" {
+  material "304 stainless"
+  color "#c3c7ca"
+  bought
+  designation "ונטיל סל 3.5 צול עם פתח גלישה"
+  // The strainer cup, its flange and the nut under the bowl
+  sketch half_plan on xz { cup = polygon([[20 mm, 590 mm], [24 mm, 590 mm], [24 mm, 620 mm], [44 mm, 625 mm], [44 mm, 667 mm], [54 mm, 667 mm], [54 mm, 679.8 mm], [44 mm, 679.8 mm], [44 mm, 681.7 mm], [56 mm, 681.7 mm], [56 mm, 683.5 mm], [40 mm, 683.5 mm], [40 mm, 628 mm], [20 mm, 623 mm]]) }
+  cup = revolve(half_plan, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

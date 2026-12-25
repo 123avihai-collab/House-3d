@@ -66,6 +66,7 @@ export function hvacPanel(app, h) {
   return h('div', { class: 'hvac' },
     h('p', { class: 'muted' }, 'הצעה, לאישור יועץ מיזוג. לא מופיע בתוכניות.'),
     h('div', { class: 'btns' }, ...[['plan', 'תוכנית מיזוג'], ['calc', 'חישוב לכל חלל'], ['ideas', 'רעיונות להסתרה'], ['three', 'תלת ממד']].map(([m, t], i) => h('button', { class: i ? 'small' : '', 'data-hvplan': m, onclick: () => openHvacPlan(app, h, m) }, t))),
+    h('button', { class: 'small', 'data-act': 'edit-system', onclick: () => app.ui.systems.open('hvac') }, 'עריכת היחידות ב-3D Builds'),
     h('h4', {}, 'החלל המרכזי'), h('p', {}, `${Math.round(P.area_m2 + P.gallery_m2)} מ"ר כולל המסדרון למעלה, ${P.volume_m3} מ"ק. ${P.why}.`),
     h('h4', {}, 'איפה לשים אותו'),
     ...V.options.map(o => h('div', { class: 'ctl-row' + (o.recommended ? ' lit day' : '') }, h('div', { class: 'hv-o' }, h('b', {}, (o.recommended ? '✓ מומלץ: ' : '') + o.name), h('small', {}, `קירור: ${end(o.cool)}. חימום: ${end(o.heat)}.`), h('small', { class: 'muted' }, `בעד: ${o.pros}. נגד: ${o.cons}.`)))),

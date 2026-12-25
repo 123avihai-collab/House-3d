@@ -71,6 +71,9 @@
       {"label": "כיור שקוע בשידה (חלופה)", "layers": ["basinsInset"]},
       {"label": "חיפוי פורצלן ותקרה", "layers": ["wetTile"]},
       {"label": "צנרת לכלים", "layers": ["fixturePipes"]} ] },
+    { "id": "kitchen", "label": "מטבח", "rows": [
+      {"label": "ארונות, אי ומכשירים", "layers": ["kitchen"]},
+      {"label": "כיסאות בר", "layers": ["kitchenStools"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
       {"label": "תאורה", "layers": ["lighting", "elCove"]},
@@ -759,6 +762,16 @@
      "id": "hotWater",
      "label": "מים חמים"
     }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "label": "מטבח",
+   "system": "finishes",
+   "implemented": true,
+   "layers": [
+    { "id": "kitchen", "label": "מטבח: ארונות, אי ומכשירים", "visible": true },
+    { "id": "kitchenStools", "label": "מטבח: כיסאות בר", "visible": true }
    ]
   },
   {

@@ -1,0 +1,14 @@
+partdown 3
+part "חלון המטבח" {
+  material "6061-T6"
+  color "#8b8f92"
+  bought
+  designation "חלון הזזה 160 ס״מ"
+  // rough: a plain two-leaf slider, and its height is not on the ground floor plan
+  sketch frame_plan on xz(-190 mm) { frame_shape = rect(1598 mm, 2498 mm, center: [1660 mm, 1250 mm]) - rect(724 mm, 2398 mm, center: [1273 mm, 1250 mm]) - rect(724 mm, 2398 mm, center: [2047 mm, 1250 mm]) }
+  frame_bars = extrude(frame_plan, 70 mm)
+  sketch glass_plan on xz(-160 mm) { glass = rect(1520 mm, 2420 mm, center: [1660 mm, 1250 mm]) }
+  glass = extrude(glass_plan, 8 mm)
+  color glass "#cfe3ea"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

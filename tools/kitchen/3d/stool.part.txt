@@ -1,0 +1,27 @@
+partdown 3
+part "כיסא בר" {
+  material "1018 steel"
+  color "#b39a72"
+  bought
+  designation "כיסא בר, גובה מושב 65 ס״מ"
+  // The upholstered seat and the low back
+  sketch seat_plan on xy(615 mm) { outline = rect(380 mm, 390 mm, corner: 60 mm) }
+  seat = extrude(seat_plan, 40 mm)
+  soft_seat = fillet(edges(seat.top, seat.sides), 12 mm)
+  sketch rest_plan on xy(640 mm) { outline = path([110 mm, -185 mm], arc([110 mm, 185 mm], through: [188 mm, 0]), line([104 mm, 163 mm]), arc([104 mm, -163 mm], through: [166 mm, 0])) }
+  rest = extrude(rest_plan, 200 mm)
+  color seat "#d9cab2"
+  color rest "#d9cab2"
+  // Four legs that spread toward the floor
+  leg_a = tube(along: [[-205 mm, -200 mm, -5 mm], [-140 mm, -140 mm, 625 mm]], d: 22 mm)
+  leg_b = tube(along: [[205 mm, -200 mm, -5 mm], [140 mm, -140 mm, 625 mm]], d: 22 mm)
+  leg_c = tube(along: [[-205 mm, 200 mm, -5 mm], [-140 mm, 140 mm, 625 mm]], d: 22 mm)
+  leg_d = tube(along: [[205 mm, 200 mm, -5 mm], [140 mm, 140 mm, 625 mm]], d: 22 mm)
+  // The footrest
+  rest_a = tube(along: [[-178 mm, -175 mm, 260 mm], [178 mm, -175 mm, 260 mm]], d: 16 mm)
+  rest_b = tube(along: [[-178 mm, 175 mm, 260 mm], [178 mm, 175 mm, 260 mm]], d: 16 mm)
+  rest_c = tube(along: [[-178 mm, -175 mm, 260 mm], [-178 mm, 175 mm, 260 mm]], d: 16 mm)
+  // Flat feet
+  floor_cut = cut(below: xy)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

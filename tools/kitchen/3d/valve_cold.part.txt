@@ -1,0 +1,19 @@
+partdown 3
+part "ברז ניל מים קרים" {
+  material "360 brass"
+  color "#c3c7ca"
+  bought
+  designation "ברז ניל זוויתי חצי צול על 3/8"
+  sketch rosette_plan on xz { outline = circle(d: 48 mm) }
+  rosette = extrude(rosette_plan, 4 mm)
+  sketch body_plan on xz { outline = circle(d: 26 mm) }
+  body = extrude(body_plan, 42 mm)
+  // The threaded outlet for the flexible hose
+  sketch outlet_plan on xy { outline = circle(d: 14 mm, center: [0, -26 mm]) }
+  outlet = extrude(outlet_plan, 42 mm)
+  // The handle, colored by its line
+  sketch handle_plan on xz(42 mm) { outline = circle(d: 34 mm) + rect(46 mm, 12 mm, corner: 5 mm) }
+  handle = extrude(handle_plan, 16 mm)
+  color handle "#2f74c0"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -88,6 +88,7 @@ export class Proposals {
       if (o.isInstancedMesh) { m.instanceMatrix = o.instanceMatrix; m.count = o.count; m.frustumCulled = false; }
       m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; box.expandByObject(o); o.add(m); it._oc.basic.push(m);
     }
+    if (c.tagOn && c.tagOn !== String(it.meta.id)) return;   // one tag for a group of elements (the kitchen): each keeps the mark in its card
     const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = c.tag || `${c.id} · ${c.markLabel || 'לבדיקה'}`;
     const l = new CSS2DObject(d); box.getCenter(l.position); l.position.y = box.max.y + this.app.display.framing.labelLift_m; it.object.worldToLocal(l.position);
     it.object.add(l); it._oc.labels.push(l); it._labels = null;

@@ -1,0 +1,18 @@
+partdown 3
+part "משטח אבן לאי, חלק צפוני" {
+  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  color "#f4f1ec"
+  made by saw then waterjet as "Stone fabrication"
+  or made by saw then cnc_router
+  // The slab
+  sketch slab_plan on xy(880 mm) { slab = rect(1190 mm, 2090 mm, center: [3055 mm, -1045 mm]) }
+  slab = extrude(slab_plan, 20 mm)
+  // Built-up edges, so that the top looks 40 thick
+  sketch edge_plan on xy(860 mm) { west = rect(19.5 mm, 2090 mm, center: [2469.75 mm, -1045 mm])
+    east = rect(19.5 mm, 2090 mm, center: [3640.25 mm, -1045 mm]) }
+  edges_down = extrude(edge_plan, 21 mm)
+  // Cutout for the hob
+  sketch hob_plan on xy(900 mm) { opening = rect(490 mm, 560 mm, center: [2830 mm, -1195 mm], corner: 8 mm) }
+  hob_cutout = cut(hob_plan, depth: 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

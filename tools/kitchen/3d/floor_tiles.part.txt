@@ -1,0 +1,20 @@
+partdown 3
+part "ריצוף" {
+  material "Porcelain on bedding" (density: 2100 kg/m3)
+  color "#ddd8cf"
+  made by "tiling"
+  // rough: open at the east, over the pipes, only to show them
+  sketch floor_plan on xy(-20 mm) { outline = rect(4600 mm, 5900 mm, center: [2300 mm, -2950 mm]) - rect(601 mm, 620 mm, center: [4300.5 mm, -3110 mm]) - rect(751 mm, 100 mm, center: [374.5 mm, -5670 mm]) - circle(d: 172 mm, center: [2840 mm, -2985 mm]) - circle(d: 54 mm, center: [2840 mm, -2850 mm]) - circle(d: 28 mm, center: [3125 mm, -3265 mm]) - circle(d: 28 mm, center: [3125 mm, -3345 mm]) }
+  tiles = extrude(floor_plan, 20 mm)
+  // Joints of 120 by 120 tiles
+  sketch joint_plan on xy { a0 = rect(3 mm, 5900 mm, center: [1200 mm, -2950 mm])
+    a1 = rect(3 mm, 5900 mm, center: [2400 mm, -2950 mm])
+    a2 = rect(3 mm, 5900 mm, center: [3600 mm, -2950 mm])
+    b0 = rect(4600 mm, 3 mm, center: [2300 mm, -1200 mm])
+    b1 = rect(4600 mm, 3 mm, center: [2300 mm, -2400 mm])
+    b2 = rect(4600 mm, 3 mm, center: [2300 mm, -3600 mm])
+    b3 = rect(4600 mm, 3 mm, center: [2300 mm, -4800 mm]) }
+  joints = cut(joint_plan, depth: 1 mm)
+  color joints.floor "#a8a298"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

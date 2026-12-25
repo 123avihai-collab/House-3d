@@ -1,0 +1,10 @@
+partdown 3
+part "חיפוי אלון מחורץ לצד הסלון" {
+  material "Oak veneered board" (density: 720 kg/m3)
+  color "#cbab80"
+  made by saw then cnc_router
+  // Upright grooves along the side that faces the living room
+  sketch board_plan on xy(100 mm) { outline = rect(18 mm, 5145 mm, center: [3341 mm, -2572.5 mm]) - repeat(rect(12 mm, 14 mm), at: row(from: [3350 mm, -30 mm], to: [3350 mm, -5114 mm], count: 125)) }
+  board = extrude(board_plan, 762 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

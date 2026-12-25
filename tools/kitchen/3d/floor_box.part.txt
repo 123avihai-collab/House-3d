@@ -1,0 +1,20 @@
+partdown 3
+part "קופסת ביקורת נופלת (ק.ב.נ) 4/4" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#4a4d4f"
+  bought
+  designation "קופסת ביקורת נופלת 4 צול על 4 צול עם מכסה"
+  sketch box_plan on xy(-195 mm) { outline = circle(d: 160 mm) }
+  box = extrude(box_plan, 193 mm)
+  hollow = shell(open: box.top, wall: 5 mm)
+  // Inlet from the sink and outlet to the 110 pipe
+  sketch inlet_plan on xz { inlet = circle(d: 50.4 mm, center: [0, -71.5 mm]) }
+  inlet = cut(inlet_plan, depth: 90 mm)
+  sketch outlet_plan on yz(90 mm) { outlet = circle(d: 113 mm, center: [0, -106 mm]) }
+  outlet = cut(outlet_plan, depth: 90 mm)
+  // The lid opens from inside the sink cabinet
+  sketch lid_plan on xy(-2 mm) { lid = circle(d: 170 mm) }
+  lid = extrude(lid_plan, 5 mm)
+  color lid "#c3c7ca"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

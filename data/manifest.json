@@ -46,6 +46,8 @@
   "fixtureBodies": "data/plumbing/fixture-bodies.json",
   "openings": "data/architecture/openings.json",
   "unitLayout": "data/architecture/unit-layout.json",
+  "kitchen": "data/architecture/kitchen.json",
+  "systems": "data/config/systems.json",
   "windows": "data/architecture/windows.json",
   "windowsCfg": "data/config/windows.json",
   "mamad": "data/architecture/mamad.json",

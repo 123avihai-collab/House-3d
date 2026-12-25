@@ -127,8 +127,12 @@ export class Prefs {
   heal7(p) {
     if (p.healed7) return; p.healed7 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.pergolaRibs = true;
   }
+  // one-time (Avihai 25.12.2026: "מטבח … תכניס אותו"): the kitchen shows also in the views saved before it
+  heal8(p) {
+    if (p.healed8) return; p.healed8 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.kitchen = v.layers.kitchenStools = true;
+  }
   restore(p) {
-    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p);
+    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);

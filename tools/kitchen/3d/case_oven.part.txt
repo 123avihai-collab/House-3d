@@ -1,0 +1,21 @@
+partdown 3
+part "גוף עמודת תנורים" {
+  material "Melamine board" (density: 680 kg/m3)
+  color "#efeae1"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 600 mm in 596..604 mm "רוחב"
+  param h = 2300 mm in 2200..2400 mm "גובה"
+  param d = 656 mm in 600..700 mm "עומק"
+  let t = 18 mm
+  // Sides, floor and top
+  sketch ring_plan on xz(-d) { outline = rect(w, h, center: [w / 2, h / 2]) - rect(w - 2 * t, h - 2 * t, center: [w / 2, h / 2]) }
+  ring_body = extrude(ring_plan, d)
+  // Shelves under the oven, under the microwave and over it
+  sketch shelf_plan on xz(-d) { all = repeat(rect(w - t, t), at: [[w / 2, 609 mm], [w / 2, 1227 mm], [w / 2, 1704 mm]]) }
+  shelf = extrude(shelf_plan, d)
+  // why: open behind the ovens so that warm air can rise
+  sketch back_plan on xz(-d) { outline = rect(w - t, h - 1710 mm, center: [w / 2, (h + 1700 mm) / 2]) }
+  back = extrude(back_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

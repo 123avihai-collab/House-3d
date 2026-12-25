@@ -1,0 +1,21 @@
+partdown 3
+part "מקרר" {
+  mass 120 kg
+  color "#c3c7ca"
+  bought
+  designation "מקרר דלתות צרפתיות, רוחב 91 ס״מ"
+  param w = 910 mm in 700..910 mm "רוחב"
+  param h = 1790 mm in 1700..1830 mm "גובה"
+  // why: stands 50 off the wall for air, with its front level with the end wall so that the door can swing
+  param d = 700 mm in 650..700 mm "עומק ללא ידיות"
+  sketch body_plan on xy(20 mm) { outline = rect(w, d, center: [w / 2, d / 2]) }
+  body = extrude(body_plan, h - 20 mm)
+  // The gaps between the two doors and the freezer drawer
+  sketch gap_plan on body.front { upright = rect(5 mm, h - 700 mm, center: [w / 2, (h + 700 mm) / 2])
+    level = rect(w, 6 mm, center: [w / 2, 700 mm]) }
+  gaps = cut(gap_plan, depth: 40 mm)
+  handle_l = tube(along: [[w / 2 - 40 mm, 5 mm, 800 mm], [w / 2 - 40 mm, -30 mm, 800 mm], [w / 2 - 40 mm, -30 mm, 1500 mm], [w / 2 - 40 mm, 5 mm, 1500 mm]], d: 16 mm, bend: 9 mm)
+  handle_r = tube(along: [[w / 2 + 40 mm, 5 mm, 800 mm], [w / 2 + 40 mm, -30 mm, 800 mm], [w / 2 + 40 mm, -30 mm, 1500 mm], [w / 2 + 40 mm, 5 mm, 1500 mm]], d: 16 mm, bend: 9 mm)
+  handle_low = tube(along: [[120 mm, 5 mm, 640 mm], [120 mm, -30 mm, 640 mm], [w - 120 mm, -30 mm, 640 mm], [w - 120 mm, 5 mm, 640 mm]], d: 16 mm, bend: 9 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

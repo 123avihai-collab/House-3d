@@ -1,0 +1,36 @@
+partdown 3
+part "גוף ארון כיור" {
+  material "Melamine board" (density: 680 kg/m3)
+  color "#efeae1"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 900 mm in 300..1200 mm "רוחב"
+  param h = 762 mm in 700..800 mm "גובה"
+  param d = 600 mm in 500..650 mm "עומק"
+  let t = 18 mm
+  // Two sides and a floor
+  sketch u_plan on xz(-d) { outline = rect(w, h, center: [w / 2, h / 2]) - rect(w - 2 * t, h, center: [w / 2, h / 2 + t]) }
+  body = extrude(u_plan, d)
+  // The back
+  sketch back_plan on xz(-d) { outline = rect(w - t, h - 9 mm, center: [w / 2, h / 2 + 4.5 mm]) }
+  back = extrude(back_plan, 8 mm)
+  // Stretchers that keep the sides apart and carry the top
+  sketch front_rail_plan on yz(9 mm) { outline = rect(57 mm, t, center: [56.5 mm, h - 9 mm]) }
+  front_rail = extrude(front_rail_plan, w - t)
+  sketch back_rail_plan on yz(9 mm) { outline = rect(20 mm, 80 mm, center: [d - 16 mm, h - 40 mm]) }
+  back_rail = extrude(back_rail_plan, w - t)
+  // Room for the finger grip profiles
+  sketch grip_plan on yz { top_grip = rect(28 mm, 60 mm, center: [14 mm, h - 30 mm]) }
+  grip_notch = cut(grip_plan)
+  // why: access to the floor drain box, and room for the waste pipe
+  sketch floor_open on xy { opening = rect(280 mm, 200 mm, center: [410 mm, 340 mm], corner: 10 mm) }
+  floor_opening = cut(floor_open, depth: 40 mm, both: true)
+  // Hot and cold supply come through the back
+  sketch supply_plan on body.back { cold = circle(d: 26 mm, center: [-725 mm, 380 mm])
+    hot = circle(d: 26 mm, center: [-805 mm, 380 mm]) }
+  supply_holes = cut(supply_plan, depth: 20 mm)
+  // The dishwasher's hoses pass here
+  sketch hose_plan on body.right { hose = circle(d: 60 mm, center: [520 mm, 90 mm]) }
+  hose_hole = cut(hose_plan, depth: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "רצפת בטון" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#a5a6a4"
+  made by "casting"
+  // The slab under the fill
+  sketch board_plan on xy(-400 mm) { outline = rect(4800 mm, 6200 mm, center: [2200 mm, -2800 mm]) }
+  board = extrude(board_plan, 200 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

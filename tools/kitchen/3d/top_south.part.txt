@@ -1,0 +1,19 @@
+partdown 3
+part "משטח אבן לאי, חלק דרומי" {
+  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  color "#f4f1ec"
+  made by saw then waterjet as "Stone fabrication"
+  or made by saw then cnc_router
+  // The slab
+  sketch slab_plan on xy(880 mm) { slab = rect(1190 mm, 3075 mm, center: [3055 mm, -3627.5 mm]) }
+  slab = extrude(slab_plan, 20 mm)
+  // Built-up edges, so that the top looks 40 thick
+  sketch edge_plan on xy(860 mm) { west = rect(19.5 mm, 3055 mm, center: [2469.75 mm, -3617.5 mm])
+    east = rect(19.5 mm, 3055 mm, center: [3640.25 mm, -3617.5 mm]) }
+  edges_down = extrude(edge_plan, 21 mm)
+  // Undermount sink and mixer
+  sketch sink_plan on xy(900 mm) { bowl = rect(400 mm, 710 mm, center: [2785 mm, -2990 mm], corner: 15 mm)
+    mixer = circle(d: 35 mm, center: [3045 mm, -2990 mm]) }
+  sink_cutout = cut(sink_plan, depth: 60 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

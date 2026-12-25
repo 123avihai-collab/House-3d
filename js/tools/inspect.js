@@ -31,6 +31,10 @@ export class InspectTool {
     const lines = []; root.traverse((o) => { if (o.isLineSegments && o.visible && !o.userData.annotation && !o.material.isLineDashedMaterial) lines.push(o); });
     // thick frame around the element: where it starts and where it ends
     const frame = (pos, src) => { const g = new LineSegmentsGeometry(); g.setPositions(pos); const l = new LineSegments2(g, this.mats.edge); l.userData.own = true; put(l, src, 10); };
+    if (comp.meta.frameBox) {   // a thing of many small parts (kitchen): one frame around it, not the edges of every strip
+      const inv = root.matrixWorld.clone().invert(), bx = new THREE.Box3(), one = new THREE.Box3(); root.traverse((o) => { if (o.isMesh && !o.userData.sectionCap) { o.geometry.computeBoundingBox(); bx.union(one.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld.clone().premultiply(inv))); } });
+      const s = bx.getSize(new THREE.Vector3()), c = bx.getCenter(new THREE.Vector3()), q = new THREE.BoxGeometry(s.x, s.y, s.z).translate(c.x, c.y, c.z), e = new THREE.EdgesGeometry(q); frame(e.attributes.position.array, root); q.dispose(); e.dispose(); return;
+    }
     for (const l of lines) { const g = l.geometry.index ? l.geometry.toNonIndexed() : l.geometry; frame(g.attributes.position.array, l); if (g !== l.geometry) g.dispose(); }
     // a frame only. The full colour stays for the screen that is run from the remote, seen from far (Avihai 24.12.2026: "מסגרת בלבד, בלי הקיר השקוף הכתום")
     const full = document.body.matches('.house-only, .remote');

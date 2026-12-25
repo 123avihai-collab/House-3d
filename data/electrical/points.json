@@ -2450,7 +2450,7 @@
    "extra": {
     "מ": 0,
     "ש": 0,
-    "כ": 0,
+    "כ": 1,
     "ת": 0,
     "ר": 0,
     "נ": 0
@@ -2458,14 +2458,14 @@
    "placed": {
     "מ": 3,
     "ש": 2,
-    "כ": 0,
+    "כ": 1,
     "ת": 0,
     "ר": 0,
     "נ": 1
    },
    "switches": 1,
    "cove": null,
-   "note": "אביחי 25.12.2026: מפסק אחד צמוד למדרגה האחרונה, מדליק את כל המסדרון",
+   "note": "אביחי 25.12.2026: מפסק אחד צמוד למדרגה האחרונה, מדליק את כל המסדרון · יחידת מיזוג שנייה לחלל המרכזי, 2 כ\"ס (אביחי 25.12.2026)",
    "polyITM": [
     [
      179597.08,
@@ -9024,12 +9024,12 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.0,
+   "H": 286.81,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.5,
-   "ceiling": "הנמכת גבס ‎+6.50",
+   "ceilingRel": 6.31,
+   "ceiling": "הנמכת גבס ‎+6.31",
    "slab": "RS1",
    "inDrop": true,
    "soffitRel": 6.65,
@@ -9056,12 +9056,12 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.0,
+   "H": 286.81,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.5,
-   "ceiling": "הנמכת גבס ‎+6.50",
+   "ceilingRel": 6.31,
+   "ceiling": "הנמכת גבס ‎+6.31",
    "slab": "RS1",
    "inDrop": true,
    "soffitRel": 6.65,
@@ -9088,15 +9088,47 @@
    "normalLoc": null,
    "floorRel": 3.85,
    "heightAboveFloor": null,
-   "H": 287.0,
+   "H": 286.81,
    "layer": "lighting",
    "status": "proposal",
    "heightKey": null,
-   "ceilingRel": 6.5,
-   "ceiling": "הנמכת גבס ‎+6.50",
+   "ceilingRel": 6.31,
+   "ceiling": "הנמכת גבס ‎+6.31",
    "slab": "RS1",
    "inDrop": true,
    "soffitRel": 6.65,
+   "panel": "DB-F"
+  },
+  {
+   "id": "F-GAL-08",
+   "zone": "F-GAL",
+   "floor": "first",
+   "type": "כ",
+   "typeName": "כוח",
+   "role": "ac",
+   "label": "יחידת מיזוג נסתרת, השנייה לחלל המרכזי (הזנה, צנרת וניקוז: שכבת מיזוג)",
+   "ITM": [
+    179597.397,
+    576239.94
+   ],
+   "loc": [
+    5.01,
+    7.35
+   ],
+   "mount": "plenum",
+   "normalITM": null,
+   "normalLoc": null,
+   "floorRel": 3.85,
+   "heightAboveFloor": null,
+   "H": 287.0,
+   "layer": "elPower",
+   "status": "proposal",
+   "heightKey": null,
+   "inDrop": true,
+   "ceilingRel": 6.31,
+   "dropAt": 6.31,
+   "soffitRel": 6.65,
+   "plenum": "בין ההנמכה ‎+6.31 לתחתית התקרה ‎+6.65 – 34 ס\"מ",
    "panel": "DB-F"
   },
   {
@@ -13742,7 +13774,7 @@
   {
    "ref": "F-GAL/כ",
    "ok": true,
-   "text": "מסדרון קומה א': כוח – אקסל 0, תוספת 0, במודל 0"
+   "text": "מסדרון קומה א': כוח – אקסל 0, תוספת 1, במודל 1"
   },
   {
    "ref": "F-GAL/ת",
@@ -15413,6 +15445,11 @@
    "ref": "F-R2-07/plenum",
    "ok": true,
    "text": "F-R2-07: חלל ההנמכה 34 ס\"מ (מיני מרכזי דורש כ-30)"
+  },
+  {
+   "ref": "F-GAL-08/plenum",
+   "ok": true,
+   "text": "F-GAL-08: חלל ההנמכה 34 ס\"מ (מיני מרכזי דורש כ-30)"
   }
  ],
  "warnings": [
@@ -15431,12 +15468,12 @@
   "placed": {
    "מ": 108,
    "ש": 71,
-   "כ": 32,
+   "כ": 33,
    "ת": 2,
    "ר": 8,
    "נ": 14
   },
-  "points": 273,
+  "points": 274,
   "switchStations": 39,
   "coves_m": 51.477,
   "checksFailed": 0

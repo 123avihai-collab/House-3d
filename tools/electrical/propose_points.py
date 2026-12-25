@@ -427,11 +427,13 @@ def run_zone(z):
                 wall_pt('כ', 'bathHeater', 'תנור חימום לאמבטיה (הרחק מהמקלחת)', m[0], m[1], sg[2], 'bathHeater')
 
     # AC: longest free segment, exterior wall preferred, not the bed-head wall
-    if z.get('acAt') and cnt.get('כ', 0) - placed['כ'] > 0:   # a concealed unit in the ceiling (tools/hvac): fed from above, beside the unit
+    def ac_above():   # a concealed unit in the ceiling (tools/hvac): fed from above, beside the unit
         A = z['acAt']; v, u = A['at']; p = add_point(z, 'כ', 'ac', z['ac'] + ' (הזנה, צנרת וניקוז: שכבת מיזוג)', v, u, 0, 'plenum'); c = ceiling_at(z['floor'], v, u)
         p['H'] = r3(H0 + A['hRel']); p['inDrop'] = c[2]; p['ceilingRel'] = r3(c[3] if p['inDrop'] else c[0]); p['dropAt'] = A['drop'] = A['drop'] if not c[2] else c[3]; p['soffitRel'] = r3(c[0])
         p['plenum'] = f'בין ההנמכה ‎+{A["drop"]:.2f} לתחתית התקרה ‎+{c[0]:.2f} – {round((c[0] - A["drop"]) * 100)} ס"מ'; placed['כ'] += 1
-    if z.get('ac') and cnt.get('כ', 0) - placed['כ'] > 0:
+    if z.get('acAt') and not z['acAt'].get('late') and cnt.get('כ', 0) - placed['כ'] > 0: ac_above()
+    if z.get('acAt', {}).get('late'): placed['כ'] += 1   # its place is kept
+    if z.get('ac') and not z.get('acAt', {}).get('late') and cnt.get('כ', 0) - placed['כ'] > 0:
         fs = free_segments(edges, z['floor'], taken)
         bw = z.get('_bedWall')
         def score(sg):
@@ -569,6 +571,7 @@ def run_zone(z):
             t = (-n[1], n[0]); sg = 1 if (q[0] - c[0]) * t[0] + (q[1] - c[1]) * t[1] >= 0 else -1; q = (near['loc'][0] + sg * t[0] * RU['switchPitch_m'], near['loc'][1] + sg * t[1] * RU['switchPitch_m'])
         p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid}' + (' (חלון עליון)' if z['floor'] != o['floor'] else ''), q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
         if oid in z.get('preparedShutters', []): p['prepared'] = True
+    if z.get('acAt', {}).get('late'): placed['כ'] -= 1; ac_above()   # added later: the numbers of the other points stay
     for a in z.get('late', []): add_point(z, a['t'], a['role'], a['label'], *a['at'], a['h'], 'wall', tuple(a['n']), extra={k: a[k] for k in ('beside', 'lightsChandelier') if a.get(k)} or None)
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)

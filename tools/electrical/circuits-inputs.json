@@ -1,7 +1,7 @@
 {
  "maxCrossings": {
   "floor ground": 114,
-  "ceiling ground": 8,
+  "ceiling ground": 9,
   "floor first": 52,
   "ceiling first": 9,
   "ceiling roof": 0,
@@ -48,6 +48,9 @@
   "aboveRoof_m": 0.03,
   "maxVoltDrop_pct": 3.0,
   "chainBelow_m": 0.055,
+  "chainBelowAt": {
+   "F-GAL": 0.14
+  },
   "chainTurn_m": 0.35,
   "trunk": {
    "MDB": [
@@ -992,6 +995,21 @@
    "take": [
     [
      "F-R2",
+     "כ"
+    ]
+   ],
+   "climb": "top"
+  },
+  {
+   "id": "A7",
+   "panel": "DB-F",
+   "cls": "power",
+   "group": "F-RCD3",
+   "kW": 1.8,
+   "name": "מזגן: החלל המרכזי, מהמסדרון למעלה",
+   "take": [
+    [
+     "F-GAL",
      "כ"
     ]
    ],

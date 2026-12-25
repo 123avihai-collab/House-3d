@@ -1,0 +1,41 @@
+partdown 3
+part "ברז כדורי ¾ (שווה ערך, לא גולן)" {
+  material "360 brass"
+  color "#cfd2d3"
+  bought
+  designation "Giacomini R910 ¾ or equal"
+  // rough: equivalent product. Length 62, hex 32 and bore 21 are from its size table, whose letters were not checked on a drawing
+  sketch end_a_1_plan on yz(-31 mm) { o = ngon(6, across: 32 mm) }
+  end_a_1 = extrude(end_a_1_plan, 12 mm)
+  sketch bevel_2_half on xz { o = polygon([[-18.5 mm, 16 mm], [-18.5 mm, 19.475 mm], [-20.911 mm, 19.475 mm], [-19 mm, 16 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[-31.5 mm, 16 mm], [-31.5 mm, 19.475 mm], [-29.089 mm, 19.475 mm], [-31 mm, 16 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch end_b_4_plan on yz(19 mm) { o = ngon(6, across: 32 mm) }
+  end_b_4 = extrude(end_b_4_plan, 12 mm)
+  sketch bevel_5_half on xz { o = polygon([[18.5 mm, 16 mm], [18.5 mm, 19.475 mm], [20.911 mm, 19.475 mm], [19 mm, 16 mm]]) }
+  bevel_5 = cut(bevel_5_half, axis: x)
+  sketch bevel_6_half on xz { o = polygon([[31.5 mm, 16 mm], [31.5 mm, 19.475 mm], [29.089 mm, 19.475 mm], [31 mm, 16 mm]]) }
+  bevel_6 = cut(bevel_6_half, axis: x)
+  sketch belly_7_half on xz { o = path([-20 mm, 0], line([-20 mm, 15 mm]), arc([20 mm, 15 mm], through: [0, 20 mm]), line([20 mm, 0])) }
+  belly_7 = revolve(belly_7_half, axis: x)
+  sketch stem_boss_8_half on xz { o = polygon([[0 mm, 10 mm], [9 mm, 10 mm], [9 mm, 30 mm], [0 mm, 30 mm]]) }
+  stem_boss_8 = revolve(stem_boss_8_half, axis: y)
+  sketch gland_9_plan on xy(27 mm) { o = ngon(6, across: 17 mm) }
+  gland_9 = extrude(gland_9_plan, 6 mm)
+  sketch bevel_10_half on xz { o = polygon([[8.5 mm, 26.5 mm], [10.815 mm, 26.5 mm], [10.815 mm, 28.273 mm], [8.5 mm, 27 mm]]) }
+  bevel_10 = cut(bevel_10_half, axis: y)
+  sketch bevel_11_half on xz { o = polygon([[8.5 mm, 33.5 mm], [10.815 mm, 33.5 mm], [10.815 mm, 31.727 mm], [8.5 mm, 33 mm]]) }
+  bevel_11 = cut(bevel_11_half, axis: y)
+  sketch stem_12_half on xz { o = polygon([[0 mm, 30 mm], [4.9 mm, 30 mm], [4.9 mm, 45 mm], [0 mm, 45 mm]]) }
+  stem_12 = revolve(stem_12_half, axis: y)
+  sketch bore_13_half on xz { o = polygon([[-32 mm, 0 mm], [-32 mm, 10.5 mm], [32 mm, 10.5 mm], [32 mm, 0 mm]]) }
+  bore_13 = cut(bore_13_half, axis: x)
+  sketch inner_thread_14_half on xz { o = polygon([[31.5 mm, 0 mm], [31.5 mm, 13.67 mm], [31 mm, 13.62 mm], [29.6 mm, 12.058 mm], [28.693 mm, 13.22 mm], [27.786 mm, 12.058 mm], [26.879 mm, 13.22 mm], [25.972 mm, 12.058 mm], [25.065 mm, 13.22 mm], [24.158 mm, 12.058 mm], [23.251 mm, 13.22 mm], [22.344 mm, 12.058 mm], [21.437 mm, 13.22 mm], [20.53 mm, 12.058 mm], [19.623 mm, 13.22 mm], [18.716 mm, 12.058 mm], [16.99 mm, 12.058 mm], [16.99 mm, 0 mm]]) }
+  inner_thread_14 = cut(inner_thread_14_half, axis: x)
+  sketch inner_thread_15_half on xz { o = polygon([[-31.5 mm, 0 mm], [-31.5 mm, 13.67 mm], [-31 mm, 13.62 mm], [-29.6 mm, 12.058 mm], [-28.693 mm, 13.22 mm], [-27.786 mm, 12.058 mm], [-26.879 mm, 13.22 mm], [-25.972 mm, 12.058 mm], [-25.065 mm, 13.22 mm], [-24.158 mm, 12.058 mm], [-23.251 mm, 13.22 mm], [-22.344 mm, 12.058 mm], [-21.437 mm, 13.22 mm], [-20.53 mm, 12.058 mm], [-19.623 mm, 13.22 mm], [-18.716 mm, 12.058 mm], [-16.99 mm, 12.058 mm], [-16.99 mm, 0 mm]]) }
+  inner_thread_15 = cut(inner_thread_15_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stem = place(origin: [0, 0, 36 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame port = place(origin: [-31 mm, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

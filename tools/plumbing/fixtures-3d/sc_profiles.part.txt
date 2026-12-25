@@ -1,0 +1,17 @@
+partdown 3
+part "מסילות ופרופילים" {
+  material "304 stainless"
+  color "#c9cdd0"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // הרצפה בגובה הריצוף, הפס התחתון 1 ס"מ בלבד
+  sketch low_plan on xy { o = polygon([[762 mm, -fw], [790 mm, -fw], [790 mm, -810 mm], [fw, -810 mm], [fw, -782 mm], [762 mm, -782 mm]]) }
+  low = extrude(low_plan, 10 mm)
+  sketch high_plan on xy(1970 mm) { o = polygon([[762 mm, -fw], [790 mm, -fw], [790 mm, -810 mm], [fw, -810 mm], [fw, -782 mm], [762 mm, -782 mm]]) }
+  high = extrude(high_plan, 30 mm)
+  sketch post_1_plan on xy(8 mm) { o = polygon([[762 mm, -16 mm - fw], [790 mm, -16 mm - fw], [790 mm, -fw], [762 mm, -fw]]) }
+  post_1 = extrude(post_1_plan, 1964 mm)
+  sketch post_2_plan on xy(8 mm) { o = polygon([[fw, -810 mm], [16 mm + fw, -810 mm], [16 mm + fw, -782 mm], [fw, -782 mm]]) }
+  post_2 = extrude(post_2_plan, 1964 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "צווארון חיבור לתעלה (להמחשה)" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#a7aeb2"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  let mw = w - 150 mm
+  let mh = h - 80 mm
+  sketch flange_plan on xz { flange = rect(mw + 40 mm, mh + 36 mm, center: [0, h / 2 + 10 mm]) - rect(mw - 4 mm, mh - 4 mm, center: [0, h / 2 + 10 mm]) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch neck_plan on xz { neck = rect(mw, mh, center: [0, h / 2 + 10 mm]) - rect(mw - 4 mm, mh - 4 mm, center: [0, h / 2 + 10 mm]) }
+  neck = extrude(neck_plan, 40 mm)
+  screws = hole(flange.end, at: row(from: [-mw / 2 + 20 mm, h - 21 mm], to: [mw / 2 - 20 mm, h - 21 mm], count: 9), d: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

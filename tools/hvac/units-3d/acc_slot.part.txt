@@ -1,0 +1,10 @@
+partdown 3
+part "מפזר קווי 1000×120" {
+  material "Aluminum fin block" (density: 280 kg/m3)
+  color "#f0f0ec"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). מספר החריצים להמחשה
+  sketch plan on xy(-324 mm) { outline = rect(1000 mm, 120 mm, center: [0, -1290 mm]) - repeat(rect(960 mm, 18 mm, center: [0, -1290 mm]), at: row(from: [0, -32 mm], to: [0, 32 mm], count: 3)) }
+  face = extrude(plan, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

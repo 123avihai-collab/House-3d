@@ -1,0 +1,17 @@
+partdown 3
+part "כיור מונח" {
+  material "Vitreous china" (density: 2400 kg/m3)
+  color "#f4f3ef"
+  bought
+  // rough: הצורה להמחשה, הדגם עוד לא נבחר
+  sketch o0 on xy(730 mm) { o = ellipse(204.6 mm, 133.3 mm, center: [0, -198 mm]) }
+  sketch o1 on xy(785 mm) { o = ellipse(303.6 mm, 197.8 mm, center: [0, -198 mm]) }
+  sketch o2 on xy(855 mm) { o = ellipse(330 mm, 215 mm, center: [0, -198 mm]) }
+  body = loft([o0, o1, o2])
+  sketch i2 on xy(855 mm) { o = ellipse(318 mm, 203 mm, center: [0, -198 mm]) }
+  sketch i1 on xy(790 mm) { o = ellipse(285.6 mm, 179.8 mm, center: [0, -198 mm]) }
+  sketch i0 on xy(744 mm) { o = ellipse(148.5 mm, 96.75 mm, center: [0, -198 mm]) }
+  inside = cut(loft: [i2, i1, i0])
+  drain_1 = cut(along: [[0 mm, -198 mm, 750 mm], [0 mm, -198 mm, 725 mm]], d: 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

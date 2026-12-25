@@ -1,0 +1,30 @@
+partdown 3
+part "גלגלי מפוח, ציר ומנוע (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#3a4043"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  param bw = 220 mm "רוחב מפוח, להמחשה"
+  param pitch = 420 mm "מרחק בין מפוחים, להמחשה"
+  param n: count = 3 in 2..3 "מספר מפוחים, להמחשה"
+  let bs = h - 40 mm
+  let wd = bs * 0.7
+  // נבנה סביב ציר הסיבוב
+  let at_x = row(from: [-pitch * (n - 1) / 2, 0], to: [pitch * (n - 1) / 2, 0], count: n)
+  sketch shaft_plan on yz { shaft = circle(d: 14 mm) }
+  shaft = extrude(shaft_plan, pitch * (n - 1) + bw, both: true)
+  let x0 = -pitch * (n - 1) / 2
+  sketch disc_plan on yz(x0) { disc = circle(d: wd) }
+  disc = extrude(disc_plan, 5 mm, both: true)
+  sketch blade_plan on yz(x0) { blades = spin(turn(rect(wd * 0.12, 2.5 mm, center: [wd * 0.43, 0]), 0 deg), count: 36) }
+  blades = extrude(blade_plan, bw - 16 mm, both: true)
+  sketch rim_plan on yz(x0 - bw / 2 + 8 mm) { rim = circle(d: wd) - circle(d: wd * 0.8) }
+  rim_a = extrude(rim_plan, 5 mm)
+  sketch rim_plan_b on yz(x0 + bw / 2 - 13 mm) { rim = circle(d: wd) - circle(d: wd * 0.8) }
+  rim_b = extrude(rim_plan_b, 5 mm)
+  more = repeat(disc + blades + rim_a + rim_b, count: n, by: [pitch, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

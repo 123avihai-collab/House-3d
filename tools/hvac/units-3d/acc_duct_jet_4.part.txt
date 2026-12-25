@@ -1,0 +1,18 @@
+partdown 3
+part "תעלה לג׳ט 4, קוטר 200, בידוד 25" {
+  material "Aluminum foil duct" (density: 120 kg/m3)
+  color "#c9cfd2"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). הטבעות להמחשה
+  duct = tube(along: [[530 mm, -300 mm, 125 mm], [530 mm, -920 mm, 125 mm], [1500 mm, -920 mm, 125 mm], [1500 mm, -1850 mm, 125 mm]], d: 250 mm, wall: 25 mm, bend: 200 mm)
+  sketch rp0 on xz(680 mm) { g = circle(d: 256 mm, center: [530 mm, 125 mm]) - circle(d: 242 mm, center: [530 mm, 125 mm]) }
+  ra0 = extrude(rp0, 7 mm, down: true)
+  rs0 = repeat(ra0, count: 7, by: [0, 60 mm, 0])
+  sketch rp1 on yz(720 mm) { g = circle(d: 256 mm, center: [-920 mm, 125 mm]) - circle(d: 242 mm, center: [-920 mm, 125 mm]) }
+  ra1 = extrude(rp1, 7 mm)
+  rs1 = repeat(ra1, count: 10, by: [60 mm, 0, 0])
+  sketch rp2 on xz(1830 mm) { g = circle(d: 256 mm, center: [1500 mm, 125 mm]) - circle(d: 242 mm, center: [1500 mm, 125 mm]) }
+  ra2 = extrude(rp2, 7 mm, down: true)
+  rs2 = repeat(ra2, count: 13, by: [0, 60 mm, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

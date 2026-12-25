@@ -1,0 +1,16 @@
+partdown 3
+part "רגלי הרכבה (להמחשה)" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#9aa0a3"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  sketch plan on xy { rails = repeat(rect(62 mm, d, center: [0, d / 2], corner: 8 mm), at: [[-w / 2 + 190 mm, 0], [w / 2 - 190 mm, 0]]) }
+  rails = extrude(plan, 35 mm)
+  sketch under on rails.bottom { grooves = repeat(rect(50 mm, d - 60 mm, center: [0, -d / 2]), at: [[-w / 2 + 190 mm, 0], [w / 2 - 190 mm, 0]]) }
+  grooves = cut(under, depth: 30 mm)
+  anchors = hole(rails.top, at: [[-w / 2 + 190 mm, 15 mm], [w / 2 - 190 mm, 15 mm], [-w / 2 + 190 mm, d - 15 mm], [w / 2 - 190 mm, d - 15 mm]], d: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

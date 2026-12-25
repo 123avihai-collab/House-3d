@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { layoutZone, optimize, optimizeMulti, quantities, frameOf, area, clipRect } from './layout.js';
+import { layoutZone, optimize, optimizeMulti, quantities, frameOf, area, clipRect, fallAt } from './layout.js';
 import { cutList } from './coping.js';
 
 // Tiling workshop ("סדנת ריצוף", mode "ריצוף"): a tile per zone (room floor) – size, finish, pattern, direction, origin,
@@ -226,8 +226,8 @@ export class TilingWorkshop {
       const pos = [], col = [], uv = [], map = [], txy = [], tj = [], gc = [];
       const L = lay.tile.L, Wd = lay.tile.W, jh = lay.tile.j / 2, grain = !!fin.grainAlongLength, faces = fin.faceTexture ? (fin.faces || 1) : 0;
       const base = new THREE.Color(fin.color), tmp = new THREE.Color(), gr = this.groutOf(c, fin), grc = new THREE.Color(gr.color);
-      const W = (u, v) => { const [E, N] = lay.frame.toWorld([u, v]); return V(E, N, z.zTop(E, N)); };   // on the (sloped) finish surface
-      const partsLoc = z.parts.map(pt => pt.map(r => r.map(lay.frame.toLocal)));
+      let fall = null; const W = (u, v) => { const [E, N] = lay.frame.toWorld([u, v]); return V(E, N, z.zTop(E, N) + (fall ? fallAt(fall, E, N) : 0)); };   // on the (sloped) finish surface
+      const wet = F.ctx.data.fixtures?.wetFloors?.[z.key], partsLoc = (wet ? wet.map(p => [p.ringITM, ...(p.holesITM || [])]) : z.parts).map(pt => pt.map(r => r.map(lay.frame.toLocal)));   // a bathroom: the tiles are cut along the shower, its floor falls to the drain
       for (const p of lay.pieces) {
         const k = 1 + (rnd(p.i, p.j) - 0.5) * 2 * (fin.vary || 0);
         tmp.copy(base).multiplyScalar(k);
@@ -238,17 +238,17 @@ export class TilingWorkshop {
         // joint centre line – no real 2 mm gap (thinner than a pixel, it let the layer below show through as dots); the
         // joint itself is painted in the grout colour by the shader. Counts / areas stay on p.poly (the real tile).
         const polys = [];
-        for (const pl of partsLoc) {
+        for (const [pi, pl] of partsLoc.entries()) {
           const o = clipRect(pl[0], p.x0 - jh, p.y0 - jh, p.x0 + L + jh, p.y0 + Wd + jh);
           if (o.length < 3 || Math.abs(area(o)) < 1e-7) continue;
           const hs = pl.slice(1).map(hh => clipRect(hh, p.x0 - jh, p.y0 - jh, p.x0 + L + jh, p.y0 + Wd + jh)).filter(hh => hh.length >= 3 && Math.abs(area(hh)) > 1e-7);
-          polys.push([o, hs]);
+          polys.push([o, hs, wet?.[pi]?.fall]);
         }
         // top face: uv in metres (+ offset per tile; wood – grain along the tile length), tileXY = place inside the tile
         const push = (u, v) => { pos.push(...W(u, v)); col.push(tmp.r, tmp.g, tmp.b);
           const lu = u - p.x0, lv = v - p.y0; if (faces) uv.push((face + Math.min(1, Math.max(0, lu / L))) / faces, Math.min(1, Math.max(0, lv / Wd))); else uv.push(grain ? lv + ou : u + ou, grain ? lu + ov : v + ov);
           txy.push(lu, lv, L, Wd); tj.push(jh); gc.push(grc.r, grc.g, grc.b); };
-        for (const [o, hs] of polys) {
+        for (const [o, hs, fl] of polys) { fall = fl;
           const pts = o.filter((q, i, a) => { const n = a[(i + 1) % a.length]; return Math.hypot(n[0] - q[0], n[1] - q[1]) > 1e-6; });
           if (pts.length < 3) continue;
           const C2 = pts.map(([u, v]) => new THREE.Vector2(u, v)), Hs = hs.map(hh => hh.map(([u, v]) => new THREE.Vector2(u, v)));

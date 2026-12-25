@@ -1,0 +1,14 @@
+partdown 3
+part "ברז גבוה" {
+  material "360 brass"
+  color "#c9cdd0"
+  bought
+  base_1 = tube(along: [[0 mm, -58 mm, 730.2 mm], [0 mm, -58 mm, 736 mm]], d: 46 mm)
+  body_2 = tube(along: [[0 mm, -58 mm, 730.2 mm], [0 mm, -58 mm, 1020 mm]], d: 30 mm)
+  spout_3 = tube(along: [[0 mm, -58 mm, 994 mm], [0 mm, -178 mm, 994 mm], [0 mm, -178 mm, 976 mm]], d: 20 mm, bend: 14 mm)
+  neck_4 = tube(along: [[0 mm, -58 mm, 1020 mm], [0 mm, -58 mm, 1028 mm]], d: 22 mm)
+  lever_5 = tube(along: [[0 mm, -58 mm, 1028 mm], [0 mm, -58 mm, 1036 mm]], d: 32 mm)
+  handle_6 = tube(along: [[0 mm, -58 mm, 1032 mm], [0 mm, -128 mm, 1038 mm]], d: 9 mm)
+  pop_7 = tube(along: [[0 mm, -198 mm, 744.5 mm], [0 mm, -198 mm, 749 mm]], d: 58 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

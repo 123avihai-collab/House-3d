@@ -1040,7 +1040,10 @@ keyed(FACES, lambda f: f"{f['floor']}|{f['owner']}|{f['side']}|{(f['room'] or f.
 keyed(CEILS, lambda c: f"{c['floor']}|ceil|{c['slab']}|{c['room'].split('@')[-1]}")
 keyed(TOPS, lambda t: f"{t['floor']}|top|{t['owner']}")
 REVS = list(REV.values()); keyed(REVS, lambda r: f"{r['floor']}|rev|{r['opening']}")
-keyed(BEAMSURF, lambda b: f"{b['floor']}|beam|{b['beam']}")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sides as SIDES   # what is seen from outside gets exterior plaster, also on an element between a room and the outside
+print('beams split inside / outside:', SIDES.split_beams(globals()))
+keyed(BEAMSURF, lambda b: f"{b['floor']}|beam|{b['beam']}" + ('|out' if b.pop('outer', None) else ''))
 
 # ---------------------------------------------------------------- patches (plaster round 4): the exposed skin of the skeleton that no surface
 # above covers – sills, slab edges at level steps, niches, the ends of walls, soffits outside, ledges (tools/finishes/skin.py; check:
@@ -1057,8 +1060,31 @@ keyed(PATCHES, lambda p_: f"{p_['floor']}|patch|{p_['owner'] or 'x'}|{p_['part']
 import flatten as FLAT
 FLAT_RES = FLAT.flatten(globals(), CFG.get('flattenMax_m', 0.08), J('data/config/display.json')['finishes']['offset_m'])
 print('flatten:', {k: v for k, v in FLAT_RES.items() if k != 'report'})
+# ---------------------------------------------------------------- one layer, only where it shows (25.12.2026): nothing under the ground, behind another
+# element or twice on the same spot (tools/finishes/trim.py)
+import trim as TRIM
+TRIM_AREA = lambda: sum(f.get('net', f.get('area', 0)) for f in FACES + PATCHES + CEILS + TOPS + REVS + BEAMSURF if f['type'] not in ('membrane', 'cladding', 'none'))
+TRIM_BEFORE = TRIM_AREA()
+CEIL_ALL = list(CEILS)
+TRIM_RES = TRIM.trim(globals(), SKIN.model_prisms(globals()) + SKIN.hidden_prisms(globals()), SOIL_AT, PAVE.treads, CFG['trim'])
+TRIM_AFTER = TRIM_AREA()
+_K = {c['key'].split('/')[0] for c in CEILS}
+SEALED = [dict(key=c['key'], floor=c['floor'], z=c['z'], ringITM=c['ringITM']) for c in CEIL_ALL if c['key'] not in _K]   # over a closed void: no plaster, but the slab is there (the electrical lines read it)
+# no plaster on the concrete over a gypsum ceiling (25.12.2026, Avihai: "take it off the ceilings, leave it on the heads of the walls"): the areas are those of
+# data/finishes/dropped-ceiling.json; the record stays (type 'none'), the gypsum and the electrical lines read the slab from it
+for c in CEILS:
+    A_ = next((A for A in J('data/finishes/dropped-ceiling.json')['floors'].values() if not A.get('rect') and not A.get('only') and A['floor'] == c['floor'] and c['roomType'] not in A.get('excludeRoomTypes', [])
+               and A.get('aboveRel', -9) < c['z'] < A.get('belowRel', 99)), None)
+    if A_ and not c['overridden']: c['type'] = 'none'; c['typeReason'] = f"תקרת בטון מעל הנמכת הגבס ({A_['name']}): בלי טיח, החלטת אביחי 25.12.2026"
+# what the cuts left open (strips of a cm or two at their edges)
+CLOSE = SKIN.make_patches(*SKIN.analyse(globals(), patches=PATCHES, grid=CFG.get('skinGrid_m', 0.02)), globals())
+keyed(CLOSE, lambda p_: f"{p_['floor']}|close|{p_['owner'] or 'x'}|{p_['part']}"); PATCHES += CLOSE
+print('trim (m2 cut):', {k: v for k, v in TRIM_RES.items() if k != 'top'}, 'closed', len(CLOSE), r3(sum(p_['area'] for p_ in CLOSE)))
 DISP_F = J('data/config/display.json')['finishes']
 FILLERS = FLAT.fillers(globals(), DISP_F['offset_m'], DISP_F.get('seamOverlap_m', 0), CFG.get('flattenMax_m', 0.08))
+REV_SPLIT = SIDES.split_reveals(globals()); print('reveals split at the frame:', REV_SPLIT)
+BASE = SIDES.base_strips(globals(), SKIN, CFG.get('skinGrid_m', 0.02)); FILLERS += BASE; print('base strips down to the slab:', len(BASE), round(sum(f['length'] * (f['z1'] - f['z0']) for f in BASE), 2), 'm2 (display only)')
+print('sheets drawn over their seams:', SIDES.close_seams(globals(), SKIN, CFG['bare']['seam_m'], CFG['bare']['slit_m']))
 print('fillers:', len(FILLERS), round(sum(f['length'] * (f['z1'] - f['z0']) for f in FILLERS), 3), 'm2 (display only)')
 
 # ---------------------------------------------------------------- floors: area per room, skirting, the floor build-up layers (no plaster on floors)
@@ -1338,6 +1364,39 @@ for cid, g in OCG.items():
 print('proposal elements (OC-12 / OC-13):', [(x['element'], x['area'], len(x['sides']), [f['part'] for f in x['flats']]) for x in PROPOSAL_ELEMS],
       [(r['room'], r['area']) for r in PROPOSAL_ROOMS])
 
+# ---------------------------------------------------------------- the partitions of the housing units (25.12.2026): from the owner's sketch (data/architecture/unit-layout.json,
+# provisional) - cement plaster on both faces, the free ends and the door reveals; smoothed cement on the bathroom side. Drawn with the partitions, not in the quantities.
+PARTS_PL = []
+UL = J('data/architecture/unit-layout.json')
+UW = {w['id']: LineString(w['axisITM']).buffer(w['thickness_m'] / 2, cap_style=2) for w in UL['walls']}
+UROOM = max((r for r in ROOMS if r['floor'] == 'unit' and r['type'] == 'basement'), key=lambda r: r['area_m2']); UPOLY = poly(UROOM['ringITM'])
+CELLS = [q for q in getattr(UPOLY.difference(unary_union(list(UW.values())).buffer(0.03, join_style=2)), 'geoms', [])]
+WETS = [q for q in CELLS if any(i['kind'] in CFG['unitPartitions']['wetItems'] and q.contains(Polygon(i['ringITM']).centroid) for i in UL['items'])]
+for w in UL['walls']:
+    (x0, y0), (x1, y1) = w['axisITM']; L, t = w['length_m'], w['thickness_m'] / 2; ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    others = unary_union([g for k, g in UW.items() if k != w['id']]); at = lambda s_, o_: (x0 + ux * s_ - uy * o_, y0 + uy * s_ + ux * o_)
+    def side(a_, b_, n_, ops_, part_):
+        ln = LineString([(a_[0] + n_[0] * 0.02, a_[1] + n_[1] * 0.02), (b_[0] + n_[0] * 0.02, b_[1] + n_[1] * 0.02)]).intersection(UPOLY.difference(others))
+        for g in getattr(ln, 'geoms', [ln]):
+            if g.geom_type != 'LineString' or g.length < 0.03: continue
+            m_ = Point(g.centroid.x + n_[0] * 0.03, g.centroid.y + n_[1] * 0.03); wet = any(q.distance(m_) < 0.02 for q in WETS)
+            c0, c1 = sorted(math.dist(a_, (c[0] - n_[0] * 0.02, c[1] - n_[1] * 0.02)) for c in (g.coords[0], g.coords[-1])); LL = math.dist(a_, b_); d_ = ((b_[0] - a_[0]) / LL, (b_[1] - a_[1]) / LL)
+            op = [dict(o, s0=r3(max(0, o['s0'] - c0)), s1=r3(min(c1 - c0, o['s1'] - c0))) for o in ops_ if o['s1'] > c0 and o['s0'] < c1]
+            H_ = w['topRel'] - w['bottomRel']; net = (c1 - c0) * H_ - sum((o['s1'] - o['s0']) * (o['z1'] - o['z0']) for o in op)
+            PARTS_PL.append(dict(kind='wall', partition=w['id'], part=part_, floor='unit', side='in', room=UROOM['key'], roomType='wet' if wet else 'basement', owner=w['id'], a=[r3(a_[0] + d_[0] * c0), r3(a_[1] + d_[1] * c0)], b=[r3(a_[0] + d_[0] * c1), r3(a_[1] + d_[1] * c1)],
+                                 normal=[r3(n_[0]), r3(n_[1])], length=r3(c1 - c0), z0=w['bottomRel'], z1=w['topRel'], openings=op, net=r3(net), defaultType='wet' if wet else 'interior', type='wet' if wet else 'interior', overridden=False,
+                                 typeReason='מחיצה מסקיצת החלוקה' + (' – צד חדר הרחצה' if wet else ''), status='provisional', source=w['source']))
+    ops = [dict(id=o['id'], s0=o['s0'], s1=o['s1'], z0=o['z0'], z1=o['z1']) for o in w['openings']]
+    side(at(0, t), at(L, t), (-uy, ux), ops, 'face'); side(at(0, -t), at(L, -t), (uy, -ux), ops, 'face')
+    side(at(0, -t), at(0, t), (-ux, -uy), [], 'end'); side(at(L, -t), at(L, t), (ux, uy), [], 'end')
+    for o in ops:
+        P3 = lambda s_, o_, z_: [*map(r3, at(s_, o_)), z_]
+        qs = [dict(part='jamb', q=[P3(s_, -t, o['z0']), P3(s_, t, o['z0']), P3(s_, t, o['z1']), P3(s_, -t, o['z1'])]) for s_ in (o['s0'], o['s1'])] + [dict(part='head', q=[P3(o['s0'], -t, o['z1']), P3(o['s0'], t, o['z1']), P3(o['s1'], t, o['z1']), P3(o['s1'], -t, o['z1'])])]
+        A_ = r3(2 * t * (2 * (o['z1'] - o['z0']) + o['s1'] - o['s0']))
+        PARTS_PL.append(dict(kind='reveal', partition=w['id'], opening=o['id'], floor='unit', room=UROOM['key'], roomType='basement', quads=qs, area=A_, net=A_, defaultType='interior', type='interior', overridden=False, typeReason='מחיצה מסקיצת החלוקה – גליף הדלת', status='provisional', source=w['source']))
+keyed(PARTS_PL, lambda x: f"unit|{x['partition']}|{x['kind']}")
+print('unit partitions (sketch, not in the quantities):', len(PARTS_PL), r3(sum(x['net'] for x in PARTS_PL)), 'm2, wet', r3(sum(x['net'] for x in PARTS_PL if x['type'] == 'wet')))
+
 for r in ROOMS: r.pop('poly', None)
 meta = dict(source='tools/finishes/derive_finishes.py – נגזר מגיאומטריית המודל (ראו _doc)', generated='derived')
 dump('data/architecture/rooms.json', dict(_doc='חדרים – נגזרים מהחללים הסגורים בין פני הקירות בכל קומה (tools/finishes/derive_finishes.py). '
@@ -1346,8 +1405,8 @@ dump('data/architecture/rooms.json', dict(_doc='חדרים – נגזרים מה
 dump('data/finishes/plaster/surfaces.json', dict(_doc='משטחי טיח – נגזרים (לא לערוך ידנית). type = הדריסה של אביחי (overrides.json) או defaultType לפי הכללים. '
      'kind: wall (פני קיר: a→b ב-ITM, z0..z1 יחסי, normal = הצד שאליו הפנים פונים), ceiling (תחתית תקרה), top (ראש קיר / מעקה), reveal (גליפים: צדי הפתח והמשקוף), beam (קורה גלויה: דפנות, תחתית, ראש). '
      'patch (השלמה – פן חשוף של השלד שאף משטח אחר לא מכסה: אדן, שפת רצפה במדרגה, גומחה, קצה קיר, תחתית מבחוץ; vertical: a→b + z0..z1, אחרת ringITM ב-z, up = פונה למעלה). net = ברוטו פחות פתחים. '
-     'מישור אחד (tools/finishes/flatten.py): shift = הטיח מוקדם למישור המשטח (עובי משתנה, מ\'), ext = הארכה בפינה [בקצה a, בקצה b], hidden = פן מדרגה בתוך הטיח המעובה (בכמויות, לא מצויר); fillers – מילוי תצוגה של סדקי מ"מ (לא בכמויות). meshV_m / meshH_m – רשת במפגש בלוק-בטון (אנכי / לאורך ראש הקיר); beads_m – פינות בולטות.',
-     **meta, walls=FACES, ceilings=CEILS, tops=TOPS, reveals=REVS, beams=BEAMSURF, proposalBeams=PROPOSAL_BEAMS, proposalElements=PROPOSAL_ELEMS, patches=PATCHES, fillers=FILLERS, waterproofing=WPROOF, totals=TOT, scratchNote=TYPES['scratchNote']))
+     'מישור אחד (tools/finishes/flatten.py): shift = הטיח מוקדם למישור המשטח (עובי משתנה, מ\'), ext = הארכה בפינה [בקצה a, בקצה b], hidden = פן מדרגה בתוך הטיח המעובה (בכמויות, לא מצויר); cuts – מלבנים שלא מטויחים (מתחת לקרקע, מאחורי אלמנט, או כבר מכוסים במשטח אחר – tools/finishes/trim.py), partitions – מחיצות יחידות הדיור מהסקיצה (לא בכמויות); fillers – מילוי תצוגה של סדקי מ"מ (לא בכמויות). meshV_m / meshH_m – רשת במפגש בלוק-בטון (אנכי / לאורך ראש הקיר); beads_m – פינות בולטות.',
+     **meta, walls=FACES, ceilings=CEILS, tops=TOPS, reveals=REVS, beams=BEAMSURF, proposalBeams=PROPOSAL_BEAMS, proposalElements=PROPOSAL_ELEMS, patches=PATCHES, fillers=FILLERS, sealedCeilings=SEALED, partitions=PARTS_PL, waterproofing=WPROOF, totals=TOT, scratchNote=TYPES['scratchNote']))
 dump('data/finishes/tiling/surfaces.json', dict(_doc='רצפות – שטח לכל חדר (החלק שמעל רצפת הקומה), פני ריצוף, פנלים (היקף פחות דלתות), ושכבות הרצפה: סומסום / טיט-מדה / דבק / אריח '
      '(data/finishes/floors/buildup.json – חלוקת עובי זמנית). סוג אריח וגובה חיפוי קירות – טרם הוחלטו.', **meta, buildUp=BU, rooms=TILES, proposalRooms=PROPOSAL_ROOMS))
 dump('data/finishes/cladding/surfaces.json', dict(_doc='חיפויי חוץ – נגזר: משטחים ידועים (כרגע: צד הרחוב של החומה לרחוב – אבן). אזורי האדריכל – data/finishes/cladding/zones.json.',

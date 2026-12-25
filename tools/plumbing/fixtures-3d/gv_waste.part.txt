@@ -1,0 +1,8 @@
+partdown 3
+part "ניקוז כיור 50" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#8d949a"
+  bought
+  pipe_1 = tube(along: [[0 mm, -4 mm, 530 mm], [0 mm, 50 mm, 530 mm], [0 mm, 50 mm, -100 mm]], d: 50 mm, bend: 40 mm, wall: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

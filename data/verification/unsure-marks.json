@@ -355,12 +355,12 @@
    "id": "U-el-riser",
    "title": "העלייה לקומה א'",
    "whom": "מתכנן חשמל וחשמלאי מוסמך, קונסטרוקטור לשרוולים",
-   "what": "המקום, מספר הצינורות (22) וסגירת הגבס הם הצעה. אין תוכנית חשמל. את השרוולים בתקרה מניחים לפני היציקה, ולכן צריך אישור לפני יציקת תקרת הקרקע.",
+   "what": "מקום הלוח בקומה א', 7 השרוולים מעל הלוח הראשי וסגירת הגבס הם הצעה. אין תוכנית חשמל. את השרוולים מניחים לפני היציקה, ולכן צריך אישור לפני יציקת התקרה שמעל הכניסה.",
    "issue": "#297",
    "marks": [
     {
      "layer": "elLines",
-     "id": "RS-1"
+     "id": "RS-F"
     }
    ]
   },
@@ -454,8 +454,256 @@
     }
    ]
   },
-  {"id": "U-ribs", "title": "צלעות הפרגולות", "whom": "קונסטרוקטור, אדריכל", "what": "מצוירות אצל האדריכל וחסרות בתוכניות הקונסטרוקטור. ליד הבריכה: כל 29.5 ס\"מ בתוכנית קומה א' וכל 20 ס\"מ בתוכנית הקרקע. מעל מסתור הכביסה ובפרגולה העליונה אין מפלס, ובעליונה גם החומר לא ברור.", "issue": "#329", "marks": [{"layer": "pergolaRibs", "id": "RIB-PG"}, {"layer": "pergolaRibs", "id": "RIB-PL"}, {"layer": "pergolaRibs", "id": "RIB-PN"}]},
-  {"id": "U-BU2", "title": "קורה 25/60 בתוך חדר היחידה", "whom": "קונסטרוקטור", "what": "ב-K-21 כתוב 25/60, O.K -0.20, כלומר תחתית -0.80. נשארים 1.95 מ' מהבטון ו-1.80 מ' מהריצוף. בחתך א-א של האדריכל אין שם קורה והגובה 2.20.", "issue": "#330", "marks": [{"layer": "ceilingBeams", "id": "BU-2"}]},
-  {"id": "U-BU1", "title": "קורה 30/60 יורדת לתוך חלון U07", "whom": "קונסטרוקטור", "what": "ב-K-21 התחתית -0.80. ראש החלון אצל האדריכל -0.50. הקורה מכסה 30 ס\"מ מהחלון.", "issue": "#91", "marks": [{"layer": "ceilingBeams", "id": "BU-1"}]}
- ]
+  {
+   "id": "U-ribs",
+   "title": "צלעות הפרגולות",
+   "whom": "קונסטרוקטור, אדריכל",
+   "what": "מצוירות אצל האדריכל וחסרות בתוכניות הקונסטרוקטור. ליד הבריכה: כל 29.5 ס\"מ בתוכנית קומה א' וכל 20 ס\"מ בתוכנית הקרקע. מעל מסתור הכביסה ובפרגולה העליונה אין מפלס, ובעליונה גם החומר לא ברור.",
+   "issue": "#329",
+   "marks": [
+    {
+     "layer": "pergolaRibs",
+     "id": "RIB-PG"
+    },
+    {
+     "layer": "pergolaRibs",
+     "id": "RIB-PL"
+    },
+    {
+     "layer": "pergolaRibs",
+     "id": "RIB-PN"
+    }
+   ]
+  },
+  {
+   "id": "U-BU2",
+   "title": "קורה 25/60 בתוך חדר היחידה",
+   "whom": "קונסטרוקטור",
+   "what": "ב-K-21 כתוב 25/60, O.K -0.20, כלומר תחתית -0.80. נשארים 1.95 מ' מהבטון ו-1.80 מ' מהריצוף. בחתך א-א של האדריכל אין שם קורה והגובה 2.20.",
+   "issue": "#330",
+   "marks": [
+    {
+     "layer": "ceilingBeams",
+     "id": "BU-2"
+    }
+   ]
+  },
+  {
+   "id": "U-BU1",
+   "title": "קורה 30/60 יורדת לתוך חלון U07",
+   "whom": "קונסטרוקטור",
+   "what": "ב-K-21 התחתית -0.80. ראש החלון אצל האדריכל -0.50. הקורה מכסה 30 ס\"מ מהחלון.",
+   "issue": "#91",
+   "marks": [
+    {
+     "layer": "ceilingBeams",
+     "id": "BU-1"
+    }
+   ]
+  },
+  {
+   "id": "U-UNITS",
+   "title": "חלוקת יחידות הדיור",
+   "whom": "אדריכל",
+   "what": "המחיצות, המטבחים והדלתות לפי סקיצת החלוקה. בתוכניות היחידה היא חלל אחד. שלושה דברים בסקיצה לא מסתדרים עם השלד: דלת הכניסה ליחידה 2, חלון חדר השינה ומקום המקלחת ביחידה 1.",
+   "issue": "#155",
+   "marks": [
+    {
+     "layer": "unitPartitions",
+     "id": "UW-1"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-2"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-3"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-4"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-5"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-6"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-7"
+    },
+    {
+     "layer": "unitPartitions",
+     "id": "UW-8"
+    }
+   ]
+  },
+  {
+   "id": "U-WCFRAMES",
+   "title": "מתקני האסלות הסמויות",
+   "whom": "אדריכל, קונסטרוקטור",
+   "what": "המיקום לפי תוכנית האדריכל. הדגם (Geberit Kombifix, 42×108×12) אושר ע\"י אביחי 25.12.2026, אין דגם בתוכניות. גובה היציאה לביוב, הברגים וצינור ההדחה מקובלים, לא אומתו מול שרטוט היצרן. בשלושה מתקנים קורת בטון עולה מעל הריצוף ונופלת על החלק התחתון (מסומן באדום).",
+   "issue": "#339, #340",
+   "marks": [
+    {
+     "layer": "wcFrames",
+     "id": "FR-WC1@ground"
+    },
+    {
+     "layer": "wcFrames",
+     "id": "FR-WC2@ground"
+    },
+    {
+     "layer": "wcFrames",
+     "id": "FR-WC3@ground"
+    },
+    {
+     "layer": "wcFrames",
+     "id": "FR-WC1@first"
+    },
+    {
+     "layer": "wcFrames",
+     "id": "FR-WC2@first"
+    }
+   ]
+  },
+  {
+   "id": "U-BASINS",
+   "title": "אסלות, כיורים, מקלחונים ואמבטיה",
+   "whom": "אדריכל",
+   "what": "המקום והמידות לפי תוכנית האדריכל. גובה שפת הכיור (85 ס\"מ) מקובל, לא כתוב בתוכניות. השידות נבנו לפי קו המשטח של האדריכל, ובשירותי אורחים בלי מקור. האסלות, הזכוכיות, הברזים והאמבטיה הם הצעה שלנו, הדגמים לא נבחרו.",
+   "issue": "#341",
+   "marks": [
+    {
+     "layer": "basins",
+     "id": "FX-BS1@ground"
+    },
+    {
+     "layer": "basins",
+     "id": "FX-BS3@ground"
+    },
+    {
+     "layer": "basins",
+     "id": "FX-BS4@ground"
+    },
+    {
+     "layer": "basins",
+     "id": "FX-BS1@first"
+    },
+    {
+     "layer": "basins",
+     "id": "FX-BS2@first"
+    }, {"layer": "basinsInset", "id": "FI-BS1@ground"}, {"layer": "basinsInset", "id": "FI-BS3@ground"}, {"layer": "basinsInset", "id": "FI-BS4@ground"}, {"layer": "basinsInset", "id": "FI-BS1@first"}, {"layer": "basinsInset", "id": "FI-BS2@first"},
+    {
+     "layer": "showers",
+     "id": "FX-SH1@ground"
+    },
+    {
+     "layer": "showers",
+     "id": "FX-SH2@ground"
+    },
+    {
+     "layer": "showers",
+     "id": "FX-SH1@first"
+    },
+    {
+     "layer": "showers",
+     "id": "FX-SH2@first"
+    },
+    {
+     "layer": "toilets",
+     "id": "WC-WC1@ground"
+    },
+    {
+     "layer": "toilets",
+     "id": "WC-WC2@ground"
+    },
+    {
+     "layer": "toilets",
+     "id": "WC-WC3@ground"
+    },
+    {
+     "layer": "toilets",
+     "id": "WC-WC1@first"
+    },
+    {
+     "layer": "toilets",
+     "id": "WC-WC2@first"
+    }
+   ]
+  },
+  {
+   "id": "U-SANPIPES",
+   "title": "צנרת לכלים הסניטריים",
+   "whom": "יועץ אינסטלציה, קונסטרוקטור",
+   "what": "הצינורות מהכלים עד קווי המים ונקודות הביוב הם הצעה. בקומה א' הקיר המשותף (בלוק 10) דק מדי לשתי מערכות גב אל גב. ברחצה הורים ובשירותי אורחים הכלים על קיר בטון.",
+   "issue": "#342, #344",
+   "marks": [
+    {
+     "layer": "fixturePipes",
+     "id": "PI-WC1@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-WC2@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-WC3@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-WC1@first"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-WC2@first"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-BS1@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-BS3@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-BS4@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-BS1@first"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-BS2@first"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-SH1@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-SH2@ground"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-SH1@first"
+    },
+    {
+     "layer": "fixturePipes",
+     "id": "PI-SH2@first"
+    }
+   ]
+  },
+  {"id": "U-WALLSLABS", "title": "חיפוי פורצלן בחדרי הרחצה", "whom": "אביחי, ספק", "what": "סוג החיפוי לפי אביחי 25.12.2026. מידת הלוח (300×120), העובי והפוגה הם הנחה, אין בתוכניות.", "issue": "#349", "marks": [{"layer": "wetTile", "id": "WT-WC1@ground"}, {"layer": "wetTile", "id": "WT-WC2@ground"}, {"layer": "wetTile", "id": "WT-WC3@ground"}, {"layer": "wetTile", "id": "WT-WC1@first"}, {"layer": "wetTile", "id": "WT-WC2@first"}]},
+  {"id": "U-SHOWERFALL", "title": "שיפוע ותעלת ניקוז במקלחונים", "whom": "יועץ אינסטלציה", "what": "לפי בקשת אביחי 25.12.2026, אין בתוכניות. השיפוע (2%) וגובה המחסום הם הנחה.", "issue": "#350", "marks": [{"layer": "showerFalls", "id": "SF-SH1@ground"}, {"layer": "showerFalls", "id": "SF-SH2@ground"}, {"layer": "showerFalls", "id": "SF-SH1@first"}, {"layer": "showerFalls", "id": "SF-SH2@first"}]},
+  {"id": "U-WCCLOSURE", "title": "סגירת הגומחה של האסלה הסמויה", "whom": "Geberit, אדריכל", "what": "רשת וטיח לפני החיפוי. אין פרט בתוכניות, העוביים הם הנחה.", "issue": "#351", "marks": [{"layer": "wcClosure", "id": "CV-WC1@ground"}, {"layer": "wcClosure", "id": "CV-WC2@ground"}, {"layer": "wcClosure", "id": "CV-WC3@ground"}, {"layer": "wcClosure", "id": "CV-WC1@first"}, {"layer": "wcClosure", "id": "CV-WC2@first"}]},
+  {"id": "U-ENTRYREVEAL", "title": "גליף דלת הכניסה: גבול טיח חוץ ופנים", "whom": "אדריכל, ספק הדלת", "what": "מקום המשקוף בעובי הקיר לא כתוב. הגבול הונח באמצע הקיר.", "issue": "#352", "marks": [{"layer": "doorFrames", "id": "DF-G01"}]}
+]
 }

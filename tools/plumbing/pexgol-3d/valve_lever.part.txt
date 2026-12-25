@@ -1,0 +1,15 @@
+partdown 3
+part "ידית לברז כדורי ¾" {
+  material "1018 steel"
+  color "#c8202a"
+  bought
+  designation ""
+  // rough: length 95 from the size table of the equivalent valve, the bends are a guess
+  sketch side_view on xz { o = stroke([[-11 mm, 1.5 mm], [15 mm, 1.5 mm], [27 mm, 10 mm], [95 mm, 10 mm]], width: 3 mm) }
+  plate = extrude(side_view, 20 mm, both: true)
+  sketch plan on xy { o = rect(28 mm, 20 mm, center: [2 mm, 0], corner: 6 mm) + slot(from: [10 mm, 0], to: [86 mm, 0], width: 18 mm) }
+  trimmed = cut(plan, outside: true)
+  sketch stem_hole on xy(20 mm) { o = circle(d: 10.2 mm) }
+  stem_pass = cut(stem_hole, depth: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

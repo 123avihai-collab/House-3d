@@ -29,6 +29,14 @@ export class Navigation {
       { id: 'groundSkeleton', label: 'שלד קומת הקרקע', target: c.clone().add(new THREE.Vector3(1, 1, -1)), offset: new THREE.Vector3(-14, 14, 20), step: 'groundCeiling' },
       { id: 'pit', label: 'חפירה וכלונסאות', target: c.clone().add(new THREE.Vector3(0, -3, 0)), offset: new THREE.Vector3(-16, 13, 18), stage: 'piles' },
     ];
+    for (const w of data.fixtures?.wc || []) {   // in front of each concealed toilet frame, from inside the room
+      const mid = data.fixtures.product.height_m / 2, t = coords.toLocal(...w.faceITM, coords.H0 + w.finishRel + mid); if (!w.eyeITM) continue;
+      vps.push({ id: 'wc-' + w.id, label: `מתקן אסלה: ${w.label}`, target: t, offset: coords.toLocal(...w.eyeITM, coords.H0 + w.finishRel + mid + this.app.data.display.fixtures.viewUp_m).sub(t), ...(this.app.store.get().stageIndex < this.app.registry.stepById('electricalRough') ? { step: 'electricalRough' } : {}) });
+    }
+    for (const r of data.fixtures?.rooms || []) {   // a bathroom as it looks when it is done: finished walls and floor, from where one stands in it
+      const t = coords.toLocal(...r.targetITM, coords.H0 + r.finishRel + this.app.data.display.fixtures.roomView.target_m);
+      vps.push({ id: 'bath-' + r.id, label: `${r.label}: מראה גמור`, target: t, offset: coords.toLocal(...r.eyeITM, coords.H0 + r.finishRel + this.app.data.display.fixtures.roomView.eye_m).sub(t), room: r.floor });
+    }
     for (const [name, p] of Object.entries(data.plot.points)) {
       const t = coords.toLocal(p.E, p.N, ground.heightAt(p.E, p.N));
       vps.push({ id: 'pt' + name, label: `נקודת גבול ${name}`, target: t, offset: new THREE.Vector3(6, 6, 6) });
@@ -37,8 +45,17 @@ export class Navigation {
   }
   goTo(vp) {
     this.stopWalk(); this.planView(false);
+    if (vp.room) return this.enterRoom(vp);
     if (vp.stage || vp.step) { const i = vp.step ? this.app.registry.stepById(vp.step) : this.app.registry.stepIndex(vp.stage, 'unit'); if (i >= 0) this.app.store.set({ stageIndex: i }, { label: 'stage' }); }
     this.app.viewer.flyTo(vp.target.clone(), vp.target.clone().add(vp.offset));
+  }
+  // stand in a bathroom as it looks when it is done (display.json fixtures.roomView: the layers), eyes on its middle, ready to walk on
+  enterRoom(vp) {
+    const { store, viewer: v, registry } = this.app, s = store.get(); this.axesBack = s.quality.houseAxes; const V = this.app.data.display.fixtures.roomView;
+    store.set({ layers: { ...s.layers, ...V.layers }, floors: { ...s.floors, [vp.room]: { ...s.floors[vp.room], visible: true, opacity: 1 } }, stageIndex: registry.steps.length - 1, quality: { ...s.quality, houseAxes: false } }, { label: 'bathroom' });
+    v.flying = null; v.camera.position.copy(vp.target).add(vp.offset); const d = vp.target.clone().sub(v.camera.position).normalize();
+    this.walking = true; v.controls.enabled = false; this.vy = 0; this.yaw = Math.atan2(-d.x, -d.z); this.pitch = Math.asin(d.y); this.setFov(V.fov); this.app.ui.setWalkUI(true); v.invalidate();
+    this.app.ui.hint('כך החדר ייראה בערך בסוף. גרירה להסתכלות, Esc ליציאה');
   }
   // ----- walk -----
   // Walkable surfaces = every visible component (slabs, landings, stair treads, beams, terrain…) whose face under the walker
@@ -154,6 +171,7 @@ export class Navigation {
     if (!this.walking) return;
     const v = this.app.viewer;
     this.walking = false;
+    if (this.axesBack != null) { const q = this.app.store.get().quality; this.app.store.set({ quality: { ...q, houseAxes: this.axesBack } }, { record: false }); this.axesBack = null; }   // the axes were hidden in the bathroom view
     this.setFov(this.app.display.camera.fov);
     const dir = new THREE.Vector3(); v.camera.getWorldDirection(dir);
     v.controls.target.copy(v.camera.position).addScaledVector(dir, 10);
@@ -262,7 +280,7 @@ export class Minimap {
   buildPlans() {
     const d = this.app.data; const T = Object.fromEntries(d.tags.floors.map(f => [f.id, f]));
     const fp = (arr) => (arr || []).map(w => ({ ring: w.footprintITM || w.outlineITM || w.ringITM, holes: w.holesITM || [] })).filter(w => w.ring?.length > 2);
-    const blocks = (fl) => (d.blocks?.walls || []).filter(w => w.floor === fl);
+    const blocks = (fl) => [...(d.blocks?.walls || []), ...(d.unitLayout?.walls || [])].filter(w => w.floor === fl);
     const P = (id, slabs, walls, cols) => ({ id, label: T[id]?.label || id, level: T[id]?.level ?? 0, slabs: fp(slabs), walls: fp(walls), cols: fp(cols), blocks: blocks(id) });
     return [
       P('unit', d.framing?.slabs, d.framing?.basementWalls, []),

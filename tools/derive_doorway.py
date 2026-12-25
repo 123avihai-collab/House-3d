@@ -6,6 +6,7 @@ walls : the drawn pieces of every wall version that holds the window, without th
 fill  : what the cancelled beams leave - their grooves inside the walls, and the gap under the beam of the next window up to its sill
 """
 import json, os, sys
+from shapely import affinity
 from shapely.geometry import Polygon, LineString
 from shapely.ops import unary_union
 
@@ -28,16 +29,24 @@ def main():
     for c in J('data/changes/owner-changes.json')['changes']:
         d = c.get('doorway')
         if not d: continue
-        o = ops[d['window']]; door = P(o['cutITM']); wide = door.buffer(0.006, join_style=2); z0, z1 = d['floorRel'], o['sillRel']
+        o = ops[d['window']]; door = P(o['cutITM']); z0, z1 = d['floorRel'], o['sillRel']; (ux, uy), cen, W = o['axisITM'], o['centerITM'], o['width_m']
+        solid = unary_union([P(w['footprintITM'], w.get('holesITM')) for w in fr['basementWalls']]); extra = None
+        if d.get('widen'):   # wider than the window: by widen.m, along (1) or against (-1) the axis of the window (widen.side)
+            m = d['widen']['m']; move = lambda g, k: affinity.translate(g, ux * k, uy * k); side = d['widen']['side']
+            strip = door
+            for i in range(1, 19): strip = strip.union(move(door, side * m * i / 18))
+            strip = strip.convex_hull; extra = strip.difference(door.buffer(0.001)); door = strip; W += m; cen = [cen[0] + ux * side * m / 2, cen[1] + uy * side * m / 2]
+        wide = door.buffer(0.006, join_style=2)
         beams = {b['id']: b for b in fr['groundBeams'] if b['id'] in d['beams']}
         rect = {k: LineString(b['axisITM']).buffer(b['width_m'] / 2, cap_style=2) for k, b in beams.items()}
-        solid = unary_union([P(w['footprintITM'], w.get('holesITM')) for w in fr['basementWalls']])
         walls = {}
         for k, w in {**jd['elements'], **jd['bodies']}.items():
             if not k.startswith('basement:BW'): continue
             ps, cut = [], 0
             for p in w['pieces']:
                 g, b, t = P(p['ringITM'], p.get('holesITM')), p['bottomRel'], p['topRel']
+                if extra is not None and b >= z1 - 1e-6 and b < o['headRel'] - 1e-6 and g.intersection(extra).area > 0.5 * extra.area:   # beside the window, up to the head of the door
+                    hi = min(t, o['headRel']); cut += g.intersection(extra).area * (hi - b); ps += pieces(g.difference(wide), b, hi); ps += [dict(p, bottomRel=hi)] if t > hi else []; continue
                 if g.intersection(door).area < 0.5 * door.area or b >= z1 or t <= z0: ps.append(p); continue
                 lo, hi = max(b, z0), min(t, z1); cut += g.intersection(door).area * (hi - lo)
                 if b < lo: ps.append(dict(p, topRel=lo))
@@ -50,7 +59,7 @@ def main():
             if k == d['closeUnderBeam']: fill += pieces(rect[k].difference(solid.buffer(0.002)).difference(done), z0, z1)
             done = done.union(rect[k].buffer(0.001))
         if not walls: raise SystemExit(f"{c['id']}: no wall under {d['window']}")
-        out['changes'][c['id']] = dict(walls=walls, fill=fill, beams={k: dict(ringITM=r3(rect[k].exterior), bottomRel=b['bottomRel'], topRel=b['topRel']) for k, b in beams.items()}, source=d['source'])
+        out['changes'][c['id']] = dict(walls=walls, fill=fill, door=dict(centerITM=[round(x, 4) for x in cen], width_m=round(W, 3), axisITM=o['axisITM'], headRel=o['headRel']), beams={k: dict(ringITM=r3(rect[k].exterior), bottomRel=b['bottomRel'], topRel=b['topRel']) for k, b in beams.items()}, source=d['source'])
         print(c['id'], {k: v['removed_m3'] for k, v in walls.items()}, 'fill', len(fill), [(round(P(f['ringITM']).area, 3), f['bottomRel'], f['topRel']) for f in fill])
     s = json.dumps(out, ensure_ascii=False, indent=1); path = os.path.join(ROOT, OUT)
     if '--check' in sys.argv:

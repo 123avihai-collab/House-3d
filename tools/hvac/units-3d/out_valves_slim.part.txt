@@ -1,0 +1,22 @@
+partdown 3
+part "ברזי שירות (להמחשה)" {
+  material "360 brass"
+  color "#c79a4b"
+  bought
+  // rough: קוטרי הצינורות לפי הנתונים, ושם הם ערך מקובל שצריך לאמת. המקום והצורה להמחשה
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  param gas_d = 9.5 mm "צינור גז לפי הנתונים (ערך מקובל, לאמת)"
+  param liquid_d = 6.4 mm "צינור נוזל לפי הנתונים (ערך מקובל, לאמת)"
+  // לוח הברזים, שקוע בתוך התא בצד ימין
+  sketch plate_plan on yz(w / 2 - 62 mm) { plate = rect(124 mm, 164 mm, center: [d - 110 mm, 150 mm]) }
+  plate = extrude(plate_plan, 3 mm)
+  sketch body_plan on plate.end { bodies = rect(34 mm, 40 mm, center: [d - 110 mm, 190 mm], corner: 5 mm) + rect(34 mm, 40 mm, center: [d - 110 mm, 112 mm], corner: 5 mm) }
+  bodies = extrude(body_plan, 26 mm)
+  sketch nut_plan on bodies.end { nuts = move(ngon(6, across: gas_d + 9 mm), by: [d - 110 mm, 112 mm]) + move(ngon(6, across: liquid_d + 8 mm), by: [d - 110 mm, 190 mm]) }
+  nuts = extrude(nut_plan, 16 mm)
+  sketch pipe_plan on nuts.end { pipes = circle(d: gas_d, center: [d - 110 mm, 112 mm]) + circle(d: liquid_d, center: [d - 110 mm, 190 mm]) }
+  pipes = extrude(pipe_plan, 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

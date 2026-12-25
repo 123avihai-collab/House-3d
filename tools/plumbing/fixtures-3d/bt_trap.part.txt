@@ -1,0 +1,11 @@
+partdown 3
+part "סיפון אמבטיה וצינור 50" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#2b2e31"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: גוף סיפון נמוך, החלק הפנימי לא מוצג
+  body_1 = tube(along: [[445 mm, -250 mm - fw, 8 mm], [445 mm, -250 mm - fw, 100 mm]], d: 100 mm)
+  pipe_2 = tube(along: [[445 mm, -250 mm - fw, 45 mm], [445 mm, -100 mm - fw, 45 mm], [445 mm, -100 mm - fw, -110 mm]], d: 50 mm, bend: 38 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

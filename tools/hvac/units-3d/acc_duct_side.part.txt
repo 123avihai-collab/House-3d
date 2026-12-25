@@ -1,0 +1,10 @@
+partdown 3
+part "תעלת אספקה 700×160, אורך 170" {
+  material "Aluminum foil duct" (density: 120 kg/m3)
+  color "#c9cfd2"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). עובי הדופן להמחשה
+  sketch plan on xz(120 mm) { outline = rect(700 mm, 160 mm, center: [0, 100 mm]) - rect(680 mm, 140 mm, center: [0, 100 mm]) }
+  duct = extrude(plan, 170 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -81,6 +81,7 @@ export class UI {
     this.topMenu = h('div', { class: 'top-menu hidden' },
       h('button', { class: 'narrow-only', onclick: () => app.store.undo() }, 'ביטול הפעולה האחרונה'),
       h('button', { class: 'narrow-only', onclick: () => app.store.redo() }, 'חזרה על הפעולה'),
+      h('button', { 'data-act': 'center', onclick: () => this.center.open() }, 'מרכז בקרה: כמה חלונות יחד'),
       h('button', { onclick: () => this.panelView.asRemote(true) }, 'הפוך את המסך הזה לשלט'),
       h('button', { onclick: () => this.copy(app.viewLink(), 'הקישור הועתק') }, 'העתקת קישור לתצוגה'),
       h('button', { onclick: async () => save(`house3d-5187-${Date.now()}.png`, await (await fetch(app.viewer.screenshot())).blob()) }, 'צילום מסך'),
@@ -1023,8 +1024,9 @@ export class UI {
 
   get plans() { return this.plansView ||= new PlansView(this.app, h); }
   panel_plans() { return this.plans.panel(); }
-  openPlan(floor) { const P = this.ePlan ||= new ElectricPlan(this.app, h); P.mode = 'points'; P.open(floor); }
-  openLine(id) { (this.ePlan ||= new ElectricPlan(this.app, h)).openLine(id); }
+  get plan() { return this.ePlan ||= new ElectricPlan(this.app, h); }
+  openPlan(floor) { this.plan.mode = 'points'; this.plan.open(floor); }
+  openLine(id) { if (this.center?.on) this.center.toPlan(null, id || null); else this.plan.openLine(id); }
 
   panel_settings() {
     const { app } = this; const s = app.store.get();

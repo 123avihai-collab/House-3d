@@ -1,0 +1,9 @@
+partdown 3
+part "פקקי הגנה לזמן הבנייה" {
+  material "LDPE" (density: 920 kg/m3)
+  color "#e3b21f"
+  bought
+  sketch drain_plan on xz(40 mm) { drain = circle(d: 100 mm, center: [0, 220 mm]) }
+  drain_cap = extrude(drain_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

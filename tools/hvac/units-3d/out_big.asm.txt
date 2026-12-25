@@ -1,0 +1,22 @@
+partdown 3
+assembly "יחידת חוץ 6 כ״ס" {
+  use case = part("out_case.part", w: 1100 mm, d: 460 mm, h: 870 mm, m: 54.86 kg, fd: 600 mm, s: 270 mm)
+  use lid = part("out_lid.part", w: 1100 mm, d: 460 mm, h: 870 mm)
+  use feet = part("out_feet.part", w: 1100 mm, d: 460 mm, h: 870 mm)
+  use grille = part("out_grille.part", fd: 600 mm)
+  use fan = part("out_fan.part", fd: 600 mm)
+  use motor = part("out_motor.part", w: 1100 mm, d: 460 mm, h: 870 mm, s: 270 mm)
+  use coil = part("out_coil.part", w: 1100 mm, d: 460 mm, h: 870 mm, s: 270 mm)
+  use guard = part("out_guard.part", w: 1100 mm, d: 460 mm, h: 870 mm, s: 270 mm)
+  use compressor = part("out_compressor.part", w: 1100 mm, d: 460 mm, h: 870 mm, s: 270 mm)
+  use valves = part("out_valves_big.part", w: 1100 mm, d: 460 mm, h: 870 mm)
+  joint j_lid = fixed(case.o, lid.o, same_way: true)
+  joint j_feet = fixed(case.o, feet.o, same_way: true)
+  joint j_motor = fixed(case.o, motor.o, same_way: true)
+  joint j_coil = fixed(case.o, coil.o, same_way: true)
+  joint j_guard = fixed(case.o, guard.o, same_way: true)
+  joint j_compressor = fixed(case.o, compressor.o, same_way: true)
+  joint j_valves = fixed(case.o, valves.o, same_way: true)
+  joint j_grille = fixed(case.fan_center, grille.o, same_way: true)
+  joint fan_turn = revolute(case.fan_center, fan.o, at: 20 deg, same_way: true)
+}

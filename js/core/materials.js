@@ -1,5 +1,18 @@
 import * as THREE from 'three';
 
+// Inside a room the light is neutral: it comes back from the ceiling and the walls, not from the blue sky that lights the scene. k = how neutral, gain = how bright
+// sky: the share of light taken from the open sky whatever way the face looks (a facade in the shade is lit by the sky and the ground too, not only by the dark side of the picture)
+export const indoor = (m, { k, gain, sky = 0 }) => {
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+    { vec3 W = vec3(0.2126, 0.7152, 0.0722), irr = reflectedLight.indirectDiffuse / max(diffuseColor.rgb, vec3(1e-3));
+      ${sky ? `#if defined(USE_ENVMAP) && defined(ENVMAP_TYPE_CUBE_UV)
+        irr = mix(irr, getIBLIrradiance(normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz)) * RECIPROCAL_PI, ${sky.toFixed(3)}); reflectedLight.indirectDiffuse = irr * diffuseColor.rgb;
+      #endif` : ''}
+      reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, vec3(dot(irr, W)) * diffuseColor.rgb, ${k.toFixed(3)}) * ${gain.toFixed(3)};
+      reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, vec3(dot(reflectedLight.indirectSpecular, W)), ${k.toFixed(3)}); }`); };
+  m.customProgramCacheKey = () => `indoor${k}|${gain}|${sky}`; return m;
+};
+
 // Builds PBR materials from data/materials/materials.json. Texture tiles are mapped in world metres
 // (geometry UVs are in metres; each material's texture repeat = 1/size_m).
 export class MaterialLibrary {
@@ -12,9 +25,9 @@ export class MaterialLibrary {
   }
   // colour of a textured material: the tint divided by the texture's own mean (textureMean), so the surface reads as the tint and
   // the texture only adds the grain (Avihai 22.12.2026: the frame came out almost black)
-  paint(m, tint) {
+  paint(m, tint, k = this.shade) {
     m.color.set(tint || '#ffffff'); const t = this.def[m.name]?.textureMean;
-    const k = this.shade; if (t) m.color.setRGB(m.color.r * k / t[0], m.color.g * k / t[1], m.color.b * k / t[2]);
+    if (t) m.color.setRGB(m.color.r * k / t[0], m.color.g * k / t[1], m.color.b * k / t[2]);
     return m;
   }
   get(name) {
@@ -42,7 +55,7 @@ export class MaterialLibrary {
         return t;
       };
       m.map = tex('color', true);
-      m.normalMap = tex('normal', false);
+      m.normalMap = tex('normal', false); if (d.normalScale) m.normalScale.setScalar(d.normalScale);
       m.roughnessMap = tex('roughness', false);
       if (!d.maps || d.maps.includes('ao')) { m.aoMap = tex('ao', false); m.aoMapIntensity = 1; }
     }

@@ -1,0 +1,23 @@
+partdown 3
+part "בורג ואום M8 למחבר הלה" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#c3c6c8"
+  bought
+  designation ""
+  // rough: standard M8 hex bolt, size read from the photo
+  sketch head_1_plan on xy(-15.3 mm) { o = ngon(6, across: 13 mm) }
+  head_1 = extrude(head_1_plan, 5.3 mm)
+  sketch bevel_2_half on xz { o = polygon([[6.5 mm, -9.5 mm], [8.506 mm, -9.5 mm], [8.506 mm, -11.103 mm], [6.5 mm, -10 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: y)
+  sketch bevel_3_half on xz { o = polygon([[6.5 mm, -15.8 mm], [8.506 mm, -15.8 mm], [8.506 mm, -14.197 mm], [6.5 mm, -15.3 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: y)
+  sketch shank_4_half on xz { o = polygon([[0 mm, -11 mm], [4 mm, -11 mm], [4 mm, 20 mm], [0 mm, 20 mm]]) }
+  shank_4 = revolve(shank_4_half, axis: y)
+  sketch nut_5_plan on xy(10 mm) { o = ngon(6, across: 13 mm) }
+  nut_5 = extrude(nut_5_plan, 6.5 mm)
+  sketch bevel_6_half on xz { o = polygon([[6.5 mm, 9.5 mm], [8.506 mm, 9.5 mm], [8.506 mm, 11.103 mm], [6.5 mm, 10 mm]]) }
+  bevel_6 = cut(bevel_6_half, axis: y)
+  sketch bevel_7_half on xz { o = polygon([[6.5 mm, 17 mm], [8.506 mm, 17 mm], [8.506 mm, 15.397 mm], [6.5 mm, 16.5 mm]]) }
+  bevel_7 = cut(bevel_7_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "מים מעורבים לראש, למזלף ולפיה" {
+  material "PEX" (density: 940 kg/m3)
+  color "#8a5fc0"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  hand_1 = tube(along: [[491 mm, 30 mm, 900 mm], [575 mm, 30 mm, 900 mm], [575 mm, 1 mm - fw, 900 mm]], d: 16 mm, bend: 22 mm)
+  riser_2 = tube(along: [[425 mm, 30 mm, 966 mm], [425 mm, 30 mm, 2925 mm], [425 mm, -550 mm, 2925 mm], [425 mm, -550 mm, 2850.5 mm]], d: 20 mm, bend: 30 mm)
+  fill_3 = tube(along: [[425 mm, 30 mm, 834 mm], [425 mm, 30 mm, 720 mm], [425 mm, 1 mm - fw, 720 mm]], d: 16 mm, bend: 24 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

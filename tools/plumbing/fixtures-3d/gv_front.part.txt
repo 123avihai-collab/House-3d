@@ -1,0 +1,11 @@
+partdown 3
+part "שידה: שתי מגירות" {
+  material "Oak plywood" (density: 700 kg/m3)
+  color "#b58a5c"
+  bought
+  sketch front_1_plan on xy(350 mm) { o = polygon([[-210 mm, -330 mm], [210 mm, -330 mm], [210 mm, -310 mm], [-210 mm, -310 mm]]) }
+  front_1 = extrude(front_1_plan, 167 mm)
+  sketch front_2_plan on xy(529 mm) { o = polygon([[-210 mm, -330 mm], [210 mm, -330 mm], [210 mm, -310 mm], [-210 mm, -310 mm]]) }
+  front_2 = extrude(front_2_plan, 167 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

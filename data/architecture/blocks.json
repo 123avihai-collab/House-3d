@@ -3923,6 +3923,48 @@
    }
   },
   {
+   "id": "BK-F87",
+   "floor": "first",
+   "axisITM": [
+    [
+     179593.287,
+     576243.003
+    ],
+    [
+     179591.432,
+     576243.752
+    ]
+   ],
+   "length_m": 2.0,
+   "thickness_m": 0.1,
+   "bottomRel": 3.7,
+   "topRel": 6.65,
+   "openings": [],
+   "courses": 12,
+   "blocksFull": 28,
+   "blocksCut": 20,
+   "area_m2": 5.9,
+   "status": "source",
+   "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef, שכבת I-WALL: שני קווים במרחק 10 ס\"מ); מפלסים: כמו BK-F55",
+   "note": "הקיר בין שני חדרי הרחצה. נשמט בחילוץ, כי בתוכנית אין קו שסוגר את קצותיו. הוחזר אביחי 25.12.2026.",
+   "lintels": [],
+   "drawnThickness_m": 0.1,
+   "bond": {
+    "p0": 0,
+    "sign": 1,
+    "g": 0.0
+   },
+   "courseDatum": 3.7,
+   "voids": [],
+   "bonding": {
+    "firstCourse_m": 2.0,
+    "mortar_l": 4.0,
+    "bedJoints_m2": 2.2,
+    "headJoints_m2": 1.18,
+    "adhesive_l": 10.14
+   }
+  },
+  {
    "id": "BK-G25~OC-4",
    "floor": "ground",
    "axisITM": [
@@ -4510,9 +4552,9 @@
    "t30_m2": 30.55
   },
   "first": {
-   "t10_cut": 204,
-   "t10_full": 292,
-   "t10_m2": 60.97,
+   "t10_cut": 224,
+   "t10_full": 320,
+   "t10_m2": 66.87,
    "t22_cut": 159,
    "t22_full": 214,
    "t22_m2": 44.13,

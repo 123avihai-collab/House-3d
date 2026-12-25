@@ -1,0 +1,12 @@
+partdown 3
+part "מגן פתח שירות (מקום לוחית ההדחה)" {
+  material "ABS"
+  color "#d97a2b"
+  bought
+  // rough: מידות וגובה הפתח להמחשה. לוחית Sigma01 היא 246 על 164 מ"מ
+  param zc = 960 mm in 900..1010 mm "גובה מרכז הפתח"
+  sketch box_plan on xz(-12 mm) { outline = rect(214 mm, 138 mm, center: [0, zc], corner: 6 mm) }
+  box = extrude(box_plan, 47 mm)
+  hollow = shell(open: box.front, wall: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

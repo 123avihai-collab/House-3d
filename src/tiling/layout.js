@@ -231,3 +231,6 @@ export function gridPieces(ring, holes, step) {
   }
   return out;
 }
+
+// how much lower the floor of a shower is at a place (minus): straight down along dir
+export const fallAt = (f, E, N) => -f.slope * Math.max(0, (E - f.fromITM[0]) * f.dir[0] + (N - f.fromITM[1]) * f.dir[1]);

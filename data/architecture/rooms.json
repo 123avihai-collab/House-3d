@@ -2244,21 +2244,63 @@
    "ceilingUncovered_m2": 0.0
   },
   {
-   "key": "first@179592.25,576243.25",
+   "key": "first@179592.75,576244.25",
    "floor": "first",
    "name": "חדר רחצה (לפי כלים בתוכנית האינסטלציה)",
    "names": [],
    "type": "wet",
    "typeDefault": "wet",
-   "typeSource": "כלים סניטריים בתוכנית האינסטלציה: BS1@first basin, BS2@first basin, FD1@first floorDrain, FD2@first floorDrain, SH1@first shower, SH2@first shower, WC1@first wc, WC2@first wc",
+   "typeSource": "כלים סניטריים בתוכנית האינסטלציה: BS1@first basin, FD1@first floorDrain, SH1@first shower, WC2@first wc",
    "fixtures": [
     "FD1@first floorDrain",
-    "FD2@first floorDrain",
-    "WC1@first wc",
     "BS1@first basin",
     "SH1@first shower",
+    "WC2@first wc"
+   ],
+   "ringITM": [
+    [
+     179592.153,
+     576245.529
+    ],
+    [
+     179592.151,
+     576245.53
+    ],
+    [
+     179591.452,
+     576243.798
+    ],
+    [
+     179593.306,
+     576243.049
+    ],
+    [
+     179594.054,
+     576244.902
+    ],
+    [
+     179592.202,
+     576245.65
+    ]
+   ],
+   "area_m2": 3.996,
+   "perimeter_m": 7.996,
+   "showerFaces": [],
+   "ceilingUncovered_m2": 0.004
+  },
+  {
+   "key": "first@179592.00,576242.50",
+   "floor": "first",
+   "name": "חדר רחצה (לפי כלים בתוכנית האינסטלציה)",
+   "names": [],
+   "type": "wet",
+   "typeDefault": "wet",
+   "typeSource": "כלים סניטריים בתוכנית האינסטלציה: BS2@first basin, FD2@first floorDrain, SH1@first shower, SH2@first shower, WC1@first wc",
+   "fixtures": [
+    "FD2@first floorDrain",
+    "WC1@first wc",
+    "SH1@first shower",
     "SH2@first shower",
-    "WC2@first wc",
     "BS2@first basin"
    ],
    "ringITM": [
@@ -2275,28 +2317,8 @@
      576241.101
     ],
     [
-     179593.277,
-     576242.978
-    ],
-    [
-     179594.054,
-     576244.902
-    ],
-    [
-     179592.202,
-     576245.65
-    ],
-    [
-     179592.153,
-     576245.529
-    ],
-    [
-     179592.151,
-     576245.53
-    ],
-    [
-     179591.414,
-     576243.705
+     179593.269,
+     576242.957
     ],
     [
      179591.416,
@@ -2315,10 +2337,10 @@
      576242.361
     ]
    ],
-   "area_m2": 8.195,
-   "perimeter_m": 12.203,
+   "area_m2": 4.0,
+   "perimeter_m": 8.003,
    "showerFaces": [],
-   "ceilingUncovered_m2": 0.004
+   "ceilingUncovered_m2": 0.0
   },
   {
    "key": "roof@179594.00,576238.75",

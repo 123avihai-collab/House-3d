@@ -1,0 +1,14 @@
+partdown 3
+part "גריל אספקה 700×160" {
+  material "Aluminum fin block" (density: 280 kg/m3)
+  color "#f0f0ec"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). הלמלות להמחשה
+  sketch rim_plan on xz(290 mm) { rim = rect(700 mm, 160 mm, center: [0, 100 mm]) - rect(660 mm, 120 mm, center: [0, 100 mm]) }
+  rim = extrude(rim_plan, 20 mm)
+  sketch flat_plan on yz { flats = repeat(turn(rect(14 mm, 2 mm), 20 deg), at: row(from: [-301 mm, 55 mm], to: [-301 mm, 145 mm], count: 6)) }
+  flats = extrude(flat_plan, 664 mm, both: true)
+  sketch post_plan on xz(292 mm) { posts = repeat(rect(3 mm, 124 mm, center: [0, 100 mm]), at: row(from: [-220 mm, 0], to: [220 mm, 0], count: 3)) }
+  posts = extrude(post_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

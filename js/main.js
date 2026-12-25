@@ -24,6 +24,8 @@ import { buildStarters } from './geometry/starters.js';
 import { buildWallProposals } from './geometry/proposals.js';
 import { buildProps } from './geometry/props.js';
 import { buildBlocks } from './geometry/blocks.js';
+import { buildUnitLayout } from './geometry/unitLayout.js';
+import { buildFixtures } from './geometry/fixtures.js';
 import { buildOwnerElements } from './geometry/ownerElements.js';
 import { buildAttention } from './geometry/attention.js';
 import { buildPlumbing } from '../src/plumbing/index.js';
@@ -47,6 +49,7 @@ import { Proposals } from './tools/proposals.js';
 import { Navigation, Minimap } from './tools/navigation.js';
 import { UI, h } from './ui/ui.js';
 import { PanelView } from './ui/panelView.js';
+import { ControlCenter } from './ui/center.js';
 import { HouseControl } from './tools/control.js';
 import { Voice } from './tools/voice.js';
 import { HouseFrame } from './core/houseFrame.js';
@@ -80,6 +83,8 @@ async function main() {
     proposals: tm('proposals', () => buildWallProposals(ctx)), props: tm('props', () => buildProps(ctx)), blocks: tm('blocks', () => buildBlocks(ctx)) };
   const windows = tm('windows', () => buildWindows(ctx));   // windows, stone sills, door frames, roller shutters with their mechanism (Avihai 24.12.2026); after the blocks – the shutter boxes are theirs
   buildOwnerChangeZones(ctx);
+  tm('unitLayout', () => buildUnitLayout(ctx));   // doors, kitchens and furniture of the housing units, from the owner's sketch (data/architecture/unit-layout.json)
+  tm('fixtures', () => buildFixtures(ctx));   // concealed toilet frames, showers and basins at the architect's places (data/plumbing/fixtures.json)
   buildPergola(ctx);   // ribs of the pergolas per the architect (data/architecture/pergola.json)
   buildAttention(ctx);   // red marks where two sheets disagree (Avihai 11.12.2026)
   buildOwnerElements(ctx);   // OC-12 / OC-13 – elements from the architectural plans, red, for Avihai's check
@@ -141,7 +146,7 @@ async function main() {
   registry.compactor = (fresh) => { compactRegistry(registry, viewer.scene, fresh); viewer.invalidate(); };   // layers built later (registry.defer) – compacted the same way
   app.frame = new HouseFrame(app);   // X / Y / Z of the house (origin: data/site/house-axes.json)
   app.tools.section = new SectionTool(app);   // before the UI: the stage bar's "גובה קיר" row reads its floors / fill colours
-  app.ui = new UI(app); app.ui.panelView = new PanelView(app, h);   // the electric board, alive
+  app.ui = new UI(app); app.ui.panelView = new PanelView(app, h); app.ui.center = new ControlCenter(app, h);   // the electric board, alive
   app.tools.control = new HouseControl(app); app.tools.voice = new Voice(app, h);   // shutters and lamps from their switches
   app.nav = new Navigation(app);
   app.tools.inspect = new InspectTool(app);

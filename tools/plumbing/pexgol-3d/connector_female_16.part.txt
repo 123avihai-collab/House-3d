@@ -1,0 +1,33 @@
+partdown 3
+part "מקשר תבריג פנימי 16×½" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 30241605LFA"
+  // rough: measured from the maker's photo, no drawing published
+  sketch nut_1_plan on yz(0 mm) { o = ngon(6, across: 24 mm) }
+  nut_1 = extrude(nut_1_plan, 17 mm)
+  sketch bevel_2_half on xz { o = polygon([[-0.5 mm, 12 mm], [-0.5 mm, 14.856 mm], [1.571 mm, 14.856 mm], [0 mm, 12 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[17.5 mm, 12 mm], [17.5 mm, 14.856 mm], [15.429 mm, 14.856 mm], [17 mm, 12 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch neck_4_half on xz { o = polygon([[16 mm, 0 mm], [16 mm, 10.4 mm], [22 mm, 10.4 mm], [22 mm, 0 mm]]) }
+  neck_4 = revolve(neck_4_half, axis: x)
+  sketch body_5_plan on yz(21 mm) { o = ngon(6, across: 25 mm) }
+  body_5 = extrude(body_5_plan, 12 mm)
+  sketch bevel_6_half on xz { o = polygon([[20.5 mm, 12.5 mm], [20.5 mm, 15.434 mm], [22.614 mm, 15.434 mm], [21 mm, 12.5 mm]]) }
+  bevel_6 = cut(bevel_6_half, axis: x)
+  sketch bevel_7_half on xz { o = polygon([[33.5 mm, 12.5 mm], [33.5 mm, 15.434 mm], [31.386 mm, 15.434 mm], [33 mm, 12.5 mm]]) }
+  bevel_7 = cut(bevel_7_half, axis: x)
+  sketch lip_8_half on xz { o = polygon([[32 mm, 0 mm], [32 mm, 13.2 mm], [34.5 mm, 13.2 mm], [34.5 mm, 0 mm]]) }
+  lip_8 = revolve(lip_8_half, axis: x)
+  sketch bore_9_half on xz { o = polygon([[-1 mm, 0 mm], [-1 mm, 4.6 mm], [22 mm, 4.6 mm], [22 mm, 0 mm]]) }
+  bore_9 = cut(bore_9_half, axis: x)
+  sketch pipe_seat_10_half on xz { o = polygon([[-0.5 mm, 5.7 mm], [-0.5 mm, 9.6 mm], [0 mm, 9.2 mm], [1 mm, 8.2 mm], [13 mm, 8.2 mm], [13 mm, 5.7 mm]]) }
+  pipe_seat_10 = cut(pipe_seat_10_half, axis: x)
+  sketch insert_end_11_half on xz { o = polygon([[-0.5 mm, 0 mm], [-0.5 mm, 5.75 mm], [1.5 mm, 5.75 mm], [1.5 mm, 0 mm]]) }
+  insert_end_11 = cut(insert_end_11_half, axis: x)
+  sketch inner_thread_12_half on xz { o = polygon([[35 mm, 0 mm], [35 mm, 10.927 mm], [34.5 mm, 10.877 mm], [33.1 mm, 9.316 mm], [32.193 mm, 10.477 mm], [31.286 mm, 9.316 mm], [30.379 mm, 10.477 mm], [29.472 mm, 9.316 mm], [28.565 mm, 10.477 mm], [27.658 mm, 9.316 mm], [26.751 mm, 10.477 mm], [25.844 mm, 9.316 mm], [24.937 mm, 10.477 mm], [24.03 mm, 9.316 mm], [22.99 mm, 9.316 mm], [22.99 mm, 0 mm]]) }
+  inner_thread_12 = cut(inner_thread_12_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

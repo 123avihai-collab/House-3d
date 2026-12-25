@@ -1,0 +1,16 @@
+partdown 3
+part "מנתק שירות מוגן מים 120×180×80" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#d8dbdc"
+  bought
+  // rough: מידת הקופסה והמקום לפי הנתונים. הידית להמחשה
+  sketch plan on yz(2123 mm) { outline = rect(120 mm, 180 mm, center: [200.5 mm, -1363 mm], corner: 8 mm) }
+  box = extrude(plan, 80 mm)
+  sketch knob_plan on box.end { knob = circle(d: 56 mm, center: [200.5 mm, -1363 mm]) }
+  knob = extrude(knob_plan, 12 mm)
+  sketch grip_plan on knob.end { grip = rect(14 mm, 52 mm, center: [200.5 mm, -1363 mm], corner: 3 mm) }
+  grip = extrude(grip_plan, 12 mm)
+  color knob "#c8322b"
+  color grip "#c8322b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

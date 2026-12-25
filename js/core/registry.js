@@ -87,6 +87,8 @@ export class Registry {
       const varOn = !v || (v.all ? v.all.every(varOk) : varOk(v));
       let visible = layerOn && floor.visible && sysOn && varOn && si >= from && si <= to;
       if (visible && state.tileZones && it.meta.zone && ![it.meta.zone].flat().some(z => state.tileZones.includes(z))) visible = false;   // tiling of the chosen areas only (js/ui/tilePanel.js)
+      if (visible && it.meta.yieldsTo && state.layers[it.meta.yieldsTo] !== false) visible = false;   // an alternative stands in the same place while its layer is on (bath instead of shower, js/geometry/fixtures.js)
+      if (visible && it.meta.onlyWith && state.layers[it.meta.onlyWith] === false) visible = false;   // belongs to an alternative: shown only with it (src/finishes/stone.js)
       // "צנרת מוסתרת": pipes hidden by the pour (meta.concealed) are shown again from their own step on
       if (!visible && state.showHidden && it.meta.concealed && layerOn && floor.visible && sysOn && varOn && si >= from) visible = true;
       // horizontal floor section: the beams of the floor being cut (the ceiling beams under / on the slab you stand on) are hidden

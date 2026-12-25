@@ -41,7 +41,7 @@ export class StateStore {
   }
   canUndo() { return this.undoStack.length > 0; }
   canRedo() { return this.redoStack.length > 0; }
-  on(f) { this.listeners.push(f); }
+  on(f) { this.listeners.push(f); return () => { this.listeners = this.listeners.filter(x => x !== f); }; }
   emit() { this.save(); this.listeners.forEach(f => f(this.state)); }
   save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch (e) { /* private mode */ } }
   load() {

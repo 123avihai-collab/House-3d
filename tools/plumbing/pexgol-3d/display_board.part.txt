@@ -1,0 +1,11 @@
+partdown 3
+part "לוח תצוגה" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e6d9c0"
+  bought
+  designation ""
+  // Only a stand for the picture, not a product
+  sketch plan on xy { o = rect(860 mm, 330 mm, corner: 8 mm) }
+  board = extrude(plan, 18 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

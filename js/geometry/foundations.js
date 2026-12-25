@@ -89,11 +89,11 @@ export function buildFoundations(ctx) {
     // the door itself, closed: width and head of the window it replaces, from the finished floor
     const dd = doorCh.doorway, o = data.openings?.openings?.find(x => x.id === dd.window);
     if (o) {
-      const [ux, uy] = o.axisITM, [cx, cy] = o.centerITM, hw = o.width_m / 2, ht = display.openings.doorLeaf_m / 2;
+      const O = DW.door, [ux, uy] = O.axisITM, [cx, cy] = O.centerITM, hw = O.width_m / 2, ht = display.openings.doorLeaf_m / 2;
       const ringOf = [[-hw, -ht], [hw, -ht], [hw, ht], [-hw, ht]].map(([a, b]) => [cx + ux * a - uy * b, cy + uy * a + ux * b]);
       const q = new THREE.Group(), m = prism(ringOf, [], H(dd.finishRel), H(o.headRel), materials.get('doorLeaf')); q.add(m, edges(m, D.ownerChangeColor));
       registry.add(q, { ...tags, layer: 'ownerChanges' }, { id: dd.doorId, name: `${doorCh.id} – ${dd.name}`, status: 'provisional', variant: on,
-        rows: [['רוחב × גובה', `${Math.round(o.width_m * 100)} × ${Math.round((o.headRel - dd.finishRel) * 100)} ס"מ (כולל משקוף)`], ['במקום', `חלון ${o.id}`]], note: doorCh.description, source: DW.source });
+        rows: [['רוחב × גובה', `${Math.round(O.width_m * 100)} × ${Math.round((o.headRel - dd.finishRel) * 100)} ס"מ (כולל משקוף)`], ['במקום', `חלון ${o.id}, רוחב ${Math.round(o.width_m * 100)} ס"מ`], ...(dd.carriedBy ? [['מעל הפתח', dd.carriedBy.text]] : [])], note: doorCh.description, source: DW.source });
       scene.add(q);
     }
     for (const [id, b] of Object.entries(DW.beams)) {

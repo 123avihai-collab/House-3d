@@ -337,12 +337,12 @@ def front_check(G, off, ov, tol, grid=0.02, extra=()):
         e = s.get('ext') or [0, 0]
         sheets.append((a, u, n, L, max(e[0], ov), max(e[1], ov), s['z0'] - ov, s['z1'] + ov, list(holes), (s.get('shift') or 0) + off, s, fill, hid))
     for f in G['FACES']:
-        if drawn_t(f): add(f, [(o['s0'], o['s1'], o['z0'], o['z1']) for o in f['openings']])
+        if drawn_t(f): add(f, SKIN._holes(f))
     for b in G['BEAMSURF']:
         if drawn_t(b):
-            for x in b['sides']: add(dict(x, type=b['type'], floor=b['floor'], room=b.get('room'), roomType=b.get('roomType')))
+            for x in b['sides']: add(dict(x, type=b['type'], floor=b['floor'], room=b.get('room'), roomType=b.get('roomType')), SKIN._holes(x))
     for p in G['PATCHES']:
-        if p['vertical'] and drawn_t(p): add(p)
+        if p['vertical'] and drawn_t(p): add(p, SKIN._holes(p))
     for p in extra: add(p, fill=True)   # fillers close a gap; they do not make the skin around them 'needed'
     grid_ = defaultdict(list)
     for k, sh in enumerate(sheets):

@@ -16,29 +16,32 @@ const A = (x) => x < 0.05 ? '0' : x < 10 ? x.toFixed(1) : x.toFixed(0);
 // The window floats over the house, is dragged by its head and sized by its corner, or is docked to the side. No breaker moves the camera
 // (Avihai 24.12.2026: "כל מתג בלוח מקפיץ אותי מהמבט"): only "הקו במודל", "כל הדרך מהרחוב" and "מבט מלמעלה" do.
 export class PanelView {
-  constructor(app, h) {
-    this.app = app; this.h = h; this.C = app.data.electricalCircuits; this.E = app.modules.electrical?.boards; if (!this.C || !this.E) return;
+  // key: one more board window of the control centre (js/ui/center.js), beside the main one. Its place is kept under its own name
+  constructor(app, h, key = '') {
+    this.key = key; this.app = app; this.h = h; this.C = app.data.electricalCircuits; this.E = app.modules.electrical?.boards; if (!this.C || !this.E) return;
     this.live = this.E.live; this.N = this.live.N; this.view = electricView(app); this.board = 'MDB'; this.sel = null; this.fit = false; this.msg = '';
-    this.el = document.createElement('section'); this.el.id = 'pv'; this.el.className = 'hidden'; this.el.setAttribute('aria-label', 'לוח החשמל'); document.body.append(this.el);
+    this.el = document.createElement('section'); this.el.id = key ? '' : 'pv'; this.el.className = key ? 'pvx hidden' : 'hidden'; this.el.setAttribute('aria-label', 'לוח החשמל'); document.body.append(this.el);
+    let last = ''; this.off = app.store.on(() => { const k = JSON.stringify(app.store.get().elLive); if (k !== last) { last = k; if (this.shown) this.draw(); } });
+    if (key) { this.win = { float: true }; try { Object.assign(this.win, JSON.parse(localStorage.getItem('pvWin:' + key) || '{}'), { float: true }); } catch {} this.drag(); return; }
     this.E.open = (b, d) => this.open(b, d); this.E.draw = (B) => { const sel = this.sel; this.sel = null; try { return this.svg(B, this.live.now()); } finally { this.sel = sel; } }; this.E.refresh();   // the same picture is the front of the board in the model
     this.win = { float: !app.ui.isMobile() }; try { Object.assign(this.win, JSON.parse(localStorage.getItem('pvWin') || '{}')); } catch {}
     this.drag(); this.bar = new PowerBar(app, this.live, h); this.link = new PanelLink(this);
-    let last = ''; app.store.on(() => { const k = JSON.stringify(app.store.get().elLive); if (k !== last) { last = k; if (this.shown) this.draw(); } });
     for (const it of app.registry.items) if (['elLine', 'elPoint'].includes(it.meta.kind) && !it.meta.onClick) it.meta.onClick = () => { if (!this.shown) return; const id = it.meta.line || this.C.lines.find(l => l.points.includes(it.meta.id))?.id; if (this.N.has(id)) this.pick(id, true); };
   }
   get shown() { return !!this.el && !this.el.classList.contains('hidden'); }
+  get floats() { return !!this.key || (this.win.float && !this.remote); }
   get remote() { return !!this.link?.remote; }
   // floating window: where it is and how big, kept in this browser
   place() {
-    const f = this.win.float && !this.remote, b = document.body.classList, e = this.el.style; b.toggle('pv-float', f && this.shown);
+    const f = this.floats, b = document.body.classList, e = this.el.style; if (!this.key) b.toggle('pv-float', f && this.shown);
     if (!f) { for (const k of ['left', 'top', 'width', 'height']) e[k] = ''; return; }
     const W = innerWidth, H = innerHeight, m = this.app.ui.isMobile(), w = Math.min(W - 16, Math.max(280, this.win.w || (m ? W - 16 : 480))), t = Math.min(H - 80, Math.max(260, this.win.h || (m ? H * 0.46 : Math.min(640, H * 0.68))));
     const x = Math.min(W - 60, Math.max(60 - w, this.win.x ?? (W - w - 8 - (m ? 0 : 6)))), y = Math.min(H - 48, Math.max(0, this.win.y ?? (m ? H - t - 76 : 72))); Object.assign(e, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${t}px` });
   }
-  keepWin() { try { localStorage.setItem('pvWin', JSON.stringify(this.win)); } catch {} }
+  keepWin() { try { localStorage.setItem(this.key ? 'pvWin:' + this.key : 'pvWin', JSON.stringify(this.win)); } catch {} }
   drag() {
     let g = null; const el = this.el;
-    el.addEventListener('pointerdown', (e) => { if (!document.body.classList.contains('pv-float') || e.button) return; const size = e.target.closest('.pv-grip'); if (!size && (!e.target.closest('.pv-h') || e.target.closest('button'))) return; const r = el.getBoundingClientRect(); g = { size, x: e.clientX, y: e.clientY, r }; el.setPointerCapture(e.pointerId); e.preventDefault(); });
+    el.addEventListener('pointerdown', (e) => { if (!this.floats || e.button) return; const size = e.target.closest('.pv-grip'); if (!size && (!e.target.closest('.pv-h') || e.target.closest('button'))) return; const r = el.getBoundingClientRect(); g = { size, x: e.clientX, y: e.clientY, r }; el.setPointerCapture(e.pointerId); e.preventDefault(); });
     el.addEventListener('pointermove', (e) => { if (!g) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; Object.assign(this.win, g.size ? { x: g.r.left, y: g.r.top, w: g.r.width + dx, h: g.r.height + dy } : { x: g.r.left + dx, y: g.r.top + dy }); this.place(); });
     const end = () => { if (!g) return; g = null; const r = el.getBoundingClientRect(); Object.assign(this.win, { x: r.left, y: r.top, w: r.width, h: r.height }); this.keepWin(); if (this.fits && !this.asList) this.draw(); }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
     addEventListener('resize', () => { if (this.shown) { this.place(); if (this.fits && !this.asList) this.draw(); } });
@@ -48,19 +51,21 @@ export class PanelView {
   dockPanel() { const ui = this.app.ui; if (this.win.float && !this.remote) { this.panelWas ??= ui.panelOpen(); ui.setPanel(false, undefined, false); } else ui.setPanel(ui.panelOpen(), undefined, false); }
   asRemote(on) { if (on && this.shown) this.close(); this.link.setRemote(on); }
   open(board = this.board, dev = null) {
-    this.board = board; document.body.classList.add('pv-open'); document.body.classList.remove('pv-min'); this.el.classList.remove('hidden');
+    const CC = this.app.ui.center; if (!this.key && CC?.on) return CC.board(board, dev);
+    this.board = board; this.el.classList.remove('hidden'); if (!this.key) { document.body.classList.add('pv-open'); document.body.classList.remove('pv-min'); }
     if (!this.live.state().on) this.live.act({}); this.app.tools.inspect.clear();
     this.place(); if (dev && this.N.has(dev)) this.pick(dev); else { if (this.sel && this.N.get(this.sel).board !== board) this.sel = null; this.draw(); }
-    this.dockPanel();
+    if (!this.key) this.dockPanel();
   }
   // the part of the house a board feeds, open from above, with what is lit; the pillar and the pool room: the board itself
   overview(b = this.board) {
-    this.post(true); if (['MDB', 'DB-U1', 'DB-U2'].includes(b)) return this.view(b === 'MDB' ? 'ground' : 'unit');
+    this.post(true); const fl = { MDB: 'ground', 'DB-F': 'first', 'DB-U1': 'unit', 'DB-U2': 'unit' }[b]; if (fl) return this.view(fl);
     this.view('all', null, false); if (b === 'PIL') this.post(false); const p = this.E.place[b]; if (p) this.app.ui.flyCentred(p.mid, p.n.clone().add({ x: 0, y: 0.25, z: 0 }).normalize(), this.app.data.electricalDisplay.live.viewDist_m[b]);
   }
   // the post of the plot corner stands right in front of the cabinet
   post(on) { const L = this.app.store.get().layers; if (on ? !this.hid : L.plotBoundary === false) return; this.hid = !on; this.app.store.set({ layers: { ...L, plotBoundary: on } }, { record: false }); }
   close() {
+    if (this.key) { this.el.classList.add('hidden'); this.onClose?.(); return; }
     this.post(true); const held = this.link.on;
     this.el.classList.add('hidden'); document.body.classList.remove('pv-open', 'pv-min', 'pv-float'); this.sel = null; if (!held) this.live.stop(); this.app.store.set({ elCircuit: null, elKeep: null }, { record: false }); this.app.ui.setPanel(this.panelWas ?? this.app.ui.panelOpen(), undefined, false); this.panelWas = null; this.app.viewer.invalidate();
   }
@@ -99,6 +104,7 @@ export class PanelView {
   }
 
   draw() {
+    if (this.drawn !== this.board) { this.drawn = this.board; this.onBoard?.(); }
     const { h, C, live } = this, S = live.state(), R = live.now(), B = C.boards.find(b => b.id === this.board), n = this.sel && this.N.get(this.sel);
     const list = this.asList, old = this.el.querySelector(list ? '.pv-list' : '.pv-scroll'), sc = old && old.dataset.b === B.id ? [old.scrollLeft, old.scrollTop] : null;
     const root = (b) => b.head.find(x => ['main'].includes(x.kind) || x.id === 'Q0').id, load = (b) => peak(R.I[root(b)]);
@@ -110,7 +116,7 @@ export class PanelView {
     if (!list) svg.addEventListener('click', (e) => { const g = e.target.closest('[data-id]'); if (!g) return; const id = g.dataset.id; if (!this.N.has(id)) return; if (this.remote && this.win.tap === 'mark') return this.mark(id); if (this.can(this.N.get(id))) { this.sel = id; this.after(live.toggle(id), id); } else this.pick(id); });   // one tap = the breaker moves, nothing opens over the board (Avihai 24.12.2026: "קופץ לי זה... מה אני צריך את זה?")
     const seg = (v, t) => h('button', { class: S.scn === v ? 'on' : '', onclick: () => { const f = live.act({ scn: v, trip: [] }); this.after(f); } }, t);
     this.el.classList.toggle('list', list); this.el.replaceChildren(
-      h('header', {}, h('div', { class: 'pv-h' }, h('b', {}, B.name), ...([h('button', { class: 'small pv-look', onclick: () => this.min(true) }, 'במודל'), h('button', { class: 'small', 'data-pv': 'float', title: this.win.float ? 'הצמדה לצד המסך' : 'חלון שגוררים מעל המודל', onclick: () => this.setFloat(!this.win.float) }, this.win.float ? 'הצמד' : 'חלון צף'), h('button', { class: 'small', 'data-pv': 'remote', title: 'המסך הזה שולט במודל שפתוח במסך אחר', onclick: () => this.asRemote(!this.remote) }, this.remote ? 'סיום שלט' : 'שלט')]), h('button', { class: 'pv-x', title: 'סגירה', onclick: () => this.close() }, '✕')), list && this.remote ? h('select', { class: 'pv-pick', 'aria-label': 'איזה לוח', onchange: (e) => { this.board = e.target.value; this.sel = null; this.msg = ''; this.draw(); } }, byUse(C.boards).map(b => h('option', { value: b.id, selected: b.id === B.id }, b.name))) : h('nav', { class: 'pv-tabs' }, byUse(C.boards).map(tab))),
+      h('header', {}, h('div', { class: 'pv-h' }, h('b', {}, B.name), ...(this.key ? [] : [h('button', { class: 'small', 'data-pv': 'center', title: 'כמה לוחות, תוכנית ושליטה בחלונות זה לצד זה', onclick: () => { const b = this.board; this.close(); this.app.ui.center.open(b); } }, 'עוד חלונות'), h('button', { class: 'small pv-look', onclick: () => this.min(true) }, 'במודל'), h('button', { class: 'small', 'data-pv': 'float', title: this.win.float ? 'הצמדה לצד המסך' : 'חלון שגוררים מעל המודל', onclick: () => this.setFloat(!this.win.float) }, this.win.float ? 'הצמד' : 'חלון צף'), h('button', { class: 'small', 'data-pv': 'remote', title: 'המסך הזה שולט במודל שפתוח במסך אחר', onclick: () => this.asRemote(!this.remote) }, this.remote ? 'סיום שלט' : 'שלט')]), h('button', { class: 'pv-x', title: 'סגירה', onclick: () => this.close() }, '✕')), list && this.remote ? h('select', { class: 'pv-pick', 'aria-label': 'איזה לוח', onchange: (e) => { this.board = e.target.value; this.sel = null; this.msg = ''; this.draw(); } }, byUse(C.boards).map(b => h('option', { value: b.id, selected: b.id === B.id }, b.name))) : h('nav', { class: 'pv-tabs' }, byUse(C.boards).map(tab))),
       h('div', { class: 'pv-bar' }, h('button', { class: 'pv-grid' + (S.conn ? ' on' : ''), onclick: () => { live.act({ conn: !S.conn }); this.after(); } }, h('i'), S.conn ? 'מחובר לרשת' : 'מנותק מהרשת'), h('div', { class: 'seg' }, seg('normal', 'ערב רגיל'), seg('full', 'הכול דולק')), ...(S.off.length || S.trip.length || !S.conn ? [h('button', { class: 'small', onclick: () => { live.reset(); this.after(); } }, 'הרם הכול')] : []), ...([h('button', { class: 'small', 'data-pv': 'top', onclick: () => { document.body.classList.toggle('pv-min', this.app.ui.isMobile() && !this.win.float); this.overview(); } }, 'מבט מלמעלה')]), h('button', { class: 'small', 'data-pv': 'list', onclick: () => { this.list = !list; this.draw(); } }, list ? 'כמו לוח אמיתי' : 'רשימה'), ...(this.remote && !list ? [h('div', { class: 'seg', role: 'group', 'aria-label': 'מה עושה לחיצה על מאז' }, [['cut', 'לחיצה מכבה'], ['mark', 'לחיצה מסמנת בבית']].map(([v, t]) => h('button', { class: (this.win.tap || 'cut') === v ? 'on' : '', 'data-tap': v, onclick: () => { this.win.tap = v; this.keepWin(); this.draw(); } }, t))), h('div', { class: 'seg pv-size' }, h('button', { title: 'להקטין את הלוח', 'data-size': '-', onclick: () => this.size(1 / 1.25) }, '−'), h('button', { title: 'הלוח על כל החלון', 'data-size': '0', onclick: () => this.size(0) }, 'כל החלון'), h('button', { title: 'להגדיל את הלוח', 'data-size': '+', onclick: () => this.size(1.25) }, '+'))] : []), list || this.remote ? '' : h('button', { class: 'small pv-fit', onclick: () => { this.fit = !this.fit; this.draw(); } }, this.fit ? 'מקרוב' : 'כל הלוח')),
       h('div', { class: 'pv-load' }, bars, h('small', { class: un > 0.25 && Math.max(...I) >= max * 0.3 ? 'hi' : '' }, bal)),
       svg, ...(list ? this.msg ? [h('div', { class: 'pv-msg' }, this.msg)] : [] : [this.strip(n, R), ...(n && this.more ? [this.card(n, R)] : [])]),
@@ -161,7 +167,7 @@ export class PanelView {
   get fits() { return this.fit || this.remote; }
   size(d) { this.win.zoom = d ? Math.min(4, Math.max(0.5, (this.win.zoom || 1) * d)) : 1; this.keepWin(); this.draw(); }
   picture(B, R) {
-    const box = this.el.querySelector('.pv-scroll'), { k, s } = this.spread(B), z = this.remote ? this.win.zoom || 1 : 1; box.innerHTML = this.svg(B, R, k);
+    const box = this.el.querySelector('.pv-scroll'), { k, s } = this.spread(B), z = this.remote ? this.win.zoom || 1 : 1; box.innerHTML = this.svg(B, R, k).replace(/(id="|url\(#)pv/g, `$1${this.key || 'm'}pv`);   // every window has its own gradients
     if (this.fits) Object.assign(box.firstElementChild.style, { width: `${Math.floor(this.dims(B, k)[0] * s * z)}px`, maxWidth: 'none', height: 'auto' });
   }
   svg(B, R, k = 1) {

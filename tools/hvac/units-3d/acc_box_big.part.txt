@@ -1,0 +1,17 @@
+partdown 3
+part "קופסת חלוקה, 30 ס״מ" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb5b8"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). עובי הפח להמחשה
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param dp = 300 mm "עומק לפי הנתונים"
+  sketch plan on xz(2.5 mm) { outline = rect(w, 225 mm, center: [0, 122.5 mm]) }
+  body = extrude(plan, dp - 2.5 mm)
+  hollow = shell(open: body.start, wall: 6 mm)
+  sketch holes_plan on xz(dp - 20 mm) { holes = circle(d: 150 mm, center: [-550 mm, 125 mm]) + circle(d: 200 mm, center: [-280 mm, 125 mm]) + circle(d: 200 mm, center: [-10 mm, 125 mm]) + circle(d: 200 mm, center: [260 mm, 125 mm]) + circle(d: 200 mm, center: [530 mm, 125 mm]) }
+  outlets = cut(holes_plan, depth: 40 mm, both: true)
+  sketch side_plan on yz(w / 2 - 20 mm) { side = circle(d: 150 mm, center: [-100 mm, 125 mm]) }
+  side_outlet = cut(side_plan, depth: 40 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

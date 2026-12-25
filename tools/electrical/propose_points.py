@@ -43,7 +43,8 @@ def lpoly(ring): return Polygon([to_loc(*p) for p in ring]).buffer(0)
 # ---------------------------------------------------------------- sources
 rooms = {r['key']: r for r in J('data/architecture/rooms.json')['rooms']}
 tiling = J('data/finishes/tiling/surfaces.json')['rooms']
-openings = J('data/architecture/openings.json')['openings']
+UL = J('data/architecture/unit-layout.json')   # partitions, doors and furniture of the housing units (the owner's sketch)
+openings = J('data/architecture/openings.json')['openings'] + UL['doors']
 OPN = {o['id']: o for o in openings}
 ceilings = J('data/finishes/plaster/surfaces.json')['ceilings']
 drop = J('data/finishes/dropped-ceiling.json')
@@ -119,11 +120,34 @@ def furn_find(floor, key, zonepoly=None):
     return c
 
 
+ROLE = {'bed': 'Bed', 'basin': 'כיור', 'shower': 'מקלחון', 'wc': 'toilet', 'sofa': 'Sofa'}
+for t in UL['items']:
+    q = [to_loc(*p) for p in t['ringITM']]; b = (min(a for a, _ in q), max(a for a, _ in q), min(a for _, a in q), max(a for _, a in q))
+    if t['kind'] in ROLE: FURN['unit'].append({'name': ROLE[t['kind']], 'layer': 'sketch', 'box': b, 'ins': ((b[0] + b[1]) / 2, (b[2] + b[3]) / 2)})
+
+
+def partitions():
+    """the partitions of the units, open at the doors"""
+    out = []
+    for w in UL['walls']:
+        a, b = (to_loc(*p) for p in w['axisITM']); L = w['length_m']; d = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); at = lambda s: (a[0] + d[0] * s, a[1] + d[1] * s)
+        g = LineString([a, b]).buffer(w['thickness_m'] / 2, cap_style=2)
+        for o in w['openings']: g = g.difference(LineString([at(o['s0']), at(o['s1'])]).buffer(0.2, cap_style=2))
+        out.append(g)
+    return unary_union(out)
+
+
+PART = partitions()
+def rpoly(r):
+    """a room, without the partitions that stand in it"""
+    p = lpoly(r['ringITM']); return p.difference(PART).buffer(0) if r['floor'] == 'unit' else p
+
+
 # ---------------------------------------------------------------- geometry helpers
 def wall_edges(roompoly, zonepoly):
     """wall segments of the room ring (interior faces) that bound the zone: [(a, b, inwardNormal)]"""
     out = []
-    rings = [roompoly.exterior] + list(roompoly.interiors)
+    rings = [r for g in getattr(roompoly, 'geoms', [roompoly]) for r in (g.exterior, *g.interiors)]
     for ring in rings:
         cs = list(ring.coords)
         for i in range(len(cs) - 1):
@@ -143,7 +167,7 @@ def wall_edges(roompoly, zonepoly):
 def real_walls(edges, floor, outdoor=False):
     """drop edges that face open space (gallery railing over the void): 5 cm outward is inside a room of the same floor.
     Outdoor zones keep only the house walls (40 cm outward is inside a room)."""
-    rps = [lpoly(r['ringITM']) for r in rooms.values() if r['floor'] == floor]
+    rps = [rpoly(r) for r in rooms.values() if r['floor'] == floor]
     out = []
     for a, b, n in edges:
         m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
@@ -196,7 +220,7 @@ NORM = {'+v': (1, 0), '-v': (-1, 0), '+u': (0, 1), '-u': (0, -1)}
 
 def is_exterior(n, p, floor):
     q = Point(p[0] - n[0] * 0.6, p[1] - n[1] * 0.6)
-    return not any(lpoly(r['ringITM']).contains(q) for r in rooms.values() if r['floor'] == floor)
+    return not any(rpoly(r).contains(q) for r in rooms.values() if r['floor'] == floor)
 
 
 def kmeans_points(poly, n):
@@ -225,7 +249,7 @@ pid = defaultdict(int)
 
 def zone_poly(z):
     if z.get('room'):
-        rp = lpoly(rooms[z['room']]['ringITM'])
+        rp = rpoly(rooms[z['room']])
     elif z.get('tilingRoom'):
         t = next(t for t in tiling if t.get('roomName') == z['tilingRoom'] and t['floor'] == z['tilingFloor'])
         rp = lpoly(t['ringITM'])
@@ -300,7 +324,7 @@ def run_zone(z):
     def wall_pt(typ, role, label, v, u, normal, h, floor=None, floor_rel=None, extra=None):
         ed = edges
         if floor and floor != z['floor']:   # anchor on another floor (stair): snap to the room there
-            rr = [lpoly(r['ringITM']) for r in rooms.values() if r['floor'] == floor and lpoly(r['ringITM']).buffer(0.6).contains(Point(v, u))]
+            rr = [rpoly(r) for r in rooms.values() if r['floor'] == floor and rpoly(r).buffer(0.6).contains(Point(v, u))]
             ed = [e for q in rr for e in wall_edges(q, q)]
         s = snap_to_wall(ed, v, u, normal)
         if s and s[0] < 0.6: (v, u), normal = s[1], s[2]
@@ -420,16 +444,6 @@ def run_zone(z):
             p = wall_pt('כ', 'ac', z['ac'] + ' (נקודת כוח + ניקוז + צנרת גז)', m[0], m[1], sg[2], 'ac')
             p['exteriorWall'] = is_exterior(sg[2], m, z['floor'])
 
-    # remaining appliances (unit kitchenette) on the longest free wall, 0.6 m apart
-    if z.get('appliances'):
-        fs = free_segments(edges, z['floor'], taken)
-        if fs:
-            sg = max(fs, key=lambda s: s[3]); a, b = sg[0], sg[1]; L = sg[3]
-            for k, nm in enumerate(z['appliances']):
-                if cnt.get('כ', 0) - placed['כ'] <= 0: break
-                t = min(1, (0.3 + 0.6 * k) / L)
-                wall_pt('כ', 'appliance', nm + ' (מטבחון)', a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, sg[2], 'socket' if nm != 'מקרר' else 'fridge')
-
     # comm left (non-bed rooms)
     while cnt.get('נ', 0) - placed['נ'] > 0:
         fs = free_segments(edges, z['floor'], taken)
@@ -472,7 +486,7 @@ def run_zone(z):
             best = None
             for r in rooms.values():
                 if r['floor'] != z['floor'] or r['key'] == z.get('room'): continue
-                q = lpoly(r['ringITM']); s = snap_to_wall(wall_edges(q, q), *sa['at'], NORM.get(sa.get('normal')))
+                q = rpoly(r); s = snap_to_wall(wall_edges(q, q), *sa['at'], NORM.get(sa.get('normal')))
                 if s and (best is None or s[0] < best[0]): best = s
             sw = add_point(z, 'switch', 'switch', 'מפסקי תאורה' + (' (מחוץ לחדר הרטוב)' if z.get('wet') else ''), best[1][0], best[1][1], 'switch', 'wall', best[2]); taken.append(best[1])
         elif sa.get('at'):
@@ -488,7 +502,7 @@ def run_zone(z):
                         # outside the wet room: on the wall face of the neighbouring space
                         for r in rooms.values():
                             if r['floor'] != z['floor'] or r['key'] == z.get('room'): continue
-                            rp2 = lpoly(r['ringITM'])
+                            rp2 = rpoly(r)
                             s = snap_to_wall(wall_edges(rp2, rp2), *q)
                             if s and s[0] < 0.4 and (best is None or s[0] < best[0]): best = (s[0], s[1], s[2], o['id'])
                     else:
@@ -534,10 +548,15 @@ def run_zone(z):
             bad = unary_union([p for p, zr, slab, rt in ceil_polys['unit'] if slab == 'GS7'])
             area = zp.difference(bad.buffer(0.15)) if not bad.is_empty else zp
             if area.is_empty or area.area < 0.5: area = zp
+        given = z.get('lampsAt')   # places given by hand (a grid on one line, the chandelier over the table)
         if z.get('lampKeepOut'): area = area.difference(box(*z['lampKeepOut']))   # [v0, u0, v1, u1]: the return grille of the AC and the way around it
-        lp = kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
-        for p in place_ceiling(z, lp, 'גוף תאורה שקוע בגבס'):
-            if not p['inDrop']: p['label'] = 'גוף תאורה בתקרת הבטון (אין כאן הנמכה)'
+        lp = [tuple(g['at']) for g in given] if given else kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
+        for i, p in enumerate(place_ceiling(z, lp, 'גוף תאורה שקוע בגבס')):
+            if z.get('hub'): p['hub'] = True; p['label'] = 'נקודת תאורה אחת עם קופסה, ממנה מושכים לכל הספוטים'
+            if given:
+                for k in ('label', 'hub', 'chandelier'):
+                    if given[i].get(k): p[k] = given[i][k]
+            elif not p['inDrop']: p['label'] = 'גוף תאורה בתקרת הבטון (אין כאן הנמכה)'
         placed['מ'] += len(lp)
     # beside every bed, on both sides: a light switch next to the socket, two-way with the one at the entrance (last, so the other ids stay)
     for v, u, n in bedSw if z.get('bedSwitch') else []: add_point(z, 'switch', 'bedSwitch', 'מפסק תאורה ליד המיטה (מחליף)', v, u, 'bedSocket', 'wall', n)
@@ -550,12 +569,12 @@ def run_zone(z):
             t = (-n[1], n[0]); sg = 1 if (q[0] - c[0]) * t[0] + (q[1] - c[1]) * t[1] >= 0 else -1; q = (near['loc'][0] + sg * t[0] * RU['switchPitch_m'], near['loc'][1] + sg * t[1] * RU['switchPitch_m'])
         p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid}' + (' (חלון עליון)' if z['floor'] != o['floor'] else ''), q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
         if oid in z.get('preparedShutters', []): p['prepared'] = True
-    for a in z.get('late', []): add_point(z, a['t'], a['role'], a['label'], *a['at'], a['h'], 'wall', tuple(a['n']))
+    for a in z.get('late', []): add_point(z, a['t'], a['role'], a['label'], *a['at'], a['h'], 'wall', tuple(a['n']), extra={k: a[k] for k in ('beside', 'lightsChandelier') if a.get(k)} or None)
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)
     zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': z['floor'], 'panel': z['panel'], 'counts': z['counts'],
                       'extra': {k: z.get('extra', {}).get(k, 0) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}, 'placed': {k: placed.get(k, 0) for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')}, 'switches': sum(1 for p in points if p['zone'] == z['id'] and p['type'] == 'switch'),
-                      'cove': cove, 'note': ' · '.join(x for x in (z.get('note'), z.get('why')) if x), 'polyITM': [[r3(c) for c in to_itm(*q)] for q in (zp.exterior.coords if zp.geom_type == 'Polygon' else max(zp.geoms, key=lambda g: g.area).exterior.coords)]})
+                      **({'nameITM': [r3(c) for c in to_itm(*z['nameAt'])]} if z.get('nameAt') else {}), 'cove': cove, 'note': ' · '.join(x for x in (z.get('note'), z.get('why')) if x), 'polyITM': [[r3(c) for c in to_itm(*q)] for q in (zp.exterior.coords if zp.geom_type == 'Polygon' else max(zp.geoms, key=lambda g: g.area).exterior.coords)]})
 
 
 PERIM = {w['id']: lpoly(w['ringITM']) for w in J('data/structure/perimeter.json')['walls']}
@@ -579,7 +598,7 @@ def outdoor_zone(z):
         p = add_point(z, a['t'], a['role'], a['label'], *at, 0 if fan else a.get('h', 0), a.get('mount', 'wall'), tuple(a['n']) if a.get('n') else None, a.get('floor', 'site'), a.get('base', 0.0))
         if fan: p['H'] = r3(H0 + a['hang']); p['hangH'] = r3(H0 + RIBS['bottomRel']); p['hangFrom'] = [[r3(x) for x in to_itm(at[0], w)] for w in (13.17, 16.275)]
         if a.get('mount') == 'ceiling': p.update(H=r3(H0 + a['rel']), ceilingRel=a['rel'], ceiling=a['what'], slab='', inDrop=bool(a.get('inDrop')), soffitRel=a.get('soffit', a['rel']))
-        for k in ('ask', 'wall', 'beam', 'pool', 'outlets', 'rcdNearWater'):
+        for k in ('ask', 'wall', 'beam', 'pool', 'outlets', 'rcdNearWater', 'alsoZones', 'beside'):
             if a.get(k): p[k] = a[k]
         if a['t'] != 'switch': placed[a['t']] += 1
     T = ('מ', 'ש', 'כ', 'ת', 'ר', 'נ')
@@ -618,9 +637,18 @@ def roof_zone(z):
 
 for z in INP['zones']: run_zone(z)
 
+# ---------------------------------------------------------------- what every switch lights: the lamps of its zone, less what has a switch of its own
+for z in INP['zones']:
+    ps = [p for p in points if p['zone'] == z['id']]; lamps = [p for p in ps if (p['type'] == 'מ' or p['role'] == 'fan')]; own = [p['id'] for p in lamps if p.get('chandelier')]
+    for p in ps:
+        if p['type'] == 'switch' and p['role'] in ('switch', 'bedSwitch'): p['lights'] = own if p.pop('lightsChandelier', None) else [q['id'] for q in lamps if q['id'] not in own or not any(x.get('lightsChandelier') or x.get('lights') == own for x in ps)]
+
+for p in points:   # one switch for places with boards of their own (the whole boundary wall)
+    if p.get('alsoZones'): p['lights'] += [q['id'] for q in points if q['zone'] in p['alsoZones'] and q['type'] == 'מ']; del p['alsoZones']
+
 # ---------------------------------------------------------------- the panel of every point
 zmap = {z['id']: z for z in INP['zones']}
-for p in points: p['panel'] = 'MDB' if p['floor'] == 'roof' or p['zone'] == 'G-STAIR' else zmap[p['zone']]['panel']
+for p in points: p['panel'] = 'MDB' if p['floor'] == 'roof' or p['zone'] == 'G-STAIR' or (p['floor'] == 'first' and p['type'] == 'נ') else zmap[p['zone']]['panel']   # the communication of the first floor comes from the communication cabinet, not from the sub-board
 for p in points: p['panel'] = INP.get('panelOf', {}).get(p['id'], p['panel'])   # the boilers of the units: each on the board of its unit (Avihai 24.12.2026)
 
 # ---------------------------------------------------------------- shutter circuits: panel -> switch -> switch, and switch -> motor

@@ -1,0 +1,10 @@
+partdown 3
+part "קטע מדופן הגבס (להמחשה)" {
+  material "Gypsum board" (density: 800 kg/m3)
+  color "#e4dfd3"
+  bought
+  // rough: רק כדי להראות איך הג׳ט יושב בקיר. המידות להמחשה
+  sketch plan on xy(-9.5 mm) { board = rect(360 mm, 360 mm, corner: 4 mm) - circle(d: 224 mm) }
+  board = extrude(plan, 12.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

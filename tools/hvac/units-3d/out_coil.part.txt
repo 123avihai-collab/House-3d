@@ -1,0 +1,23 @@
+partdown 3
+part "סוללת צלעות (להמחשה)" {
+  material "Aluminum fin block" (density: 280 kg/m3)
+  color "#b7bfc3"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  param s = 250 mm "תא המדחס, להמחשה"
+  // סוללה בצורת L, מאחור ובצד שמאל
+  sketch plan on xy(45 mm) {
+    back = rect(w - s - 30 mm, 30 mm, center: [-s / 2 + 3 mm, d - 27 mm])
+    side = rect(30 mm, d - 90 mm, center: [-w / 2 + 27 mm, d / 2 + 33 mm])
+    outline = back + side
+  }
+  coil = extrude(plan, h - 85 mm)
+  sketch back_grooves on coil.back { fins = repeat(rect(4 mm, h - 100 mm, center: [0, h / 2 + 2 mm]), at: row(from: [s / 2 - (w - s) / 2 + 40 mm, 0], to: [s / 2 + (w - s) / 2 - 40 mm, 0], count: 60)) }
+  back_fins = cut(back_grooves, depth: 6 mm)
+  sketch side_grooves on coil.left { fins = repeat(rect(4 mm, h - 100 mm, center: [0, h / 2 + 2 mm]), at: row(from: [-d + 50 mm, 0], to: [-100 mm, 0], count: 24)) }
+  side_fins = cut(side_grooves, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "בית מפוח (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#d9dcda"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  param bw = 220 mm "רוחב מפוח, להמחשה"
+  let bs = h - 40 mm
+  let by = d - 45 mm - bs / 2
+  // בית חלזוני שזורק קדימה, עם פתחי יניקה משני הצדדים
+  sketch side_view on yz {
+    scroll = circle(d: bs, center: [by, h / 2]) + rect(bs * 0.75, bs * 0.46, center: [by - bs * 0.375, h / 2 + bs * 0.27])
+    outline = scroll - circle(d: bs * 0.76, center: [by, h / 2])
+  }
+  house = extrude(side_view, bw, both: true)
+  sketch mouth_plan on house.front { mouth = rect(bw - 12 mm, bs * 0.46 - 12 mm, center: [0, h / 2 + bs * 0.27]) }
+  mouth = cut(mouth_plan, depth: bs * 0.42)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -9,7 +9,7 @@ export const WAY = { panel: 'ירידה מהלוח לרצפה', floor: 'ברצפ
   riser: "בעלייה לקומה א'", sleeve: 'שרוול דרך התקרה', roof: 'על הגג', island: 'עלייה באי המטבח', floorBox: 'קופסת רצפה', open: 'צמוד לקיר', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', garden: 'באדמה, בגינה', padCast: 'בתוך יציקת רצפת החניה', beam: 'בתוך יציקת הקורה', crossBeam: 'בתוך הקורה הדקה של המאווררים', underGutter: 'מתחת לתעלת הגלישה', poolWall: 'בתוך קיר הבריכה, הונח לפני היציקה' };
 // the same in two or three words, for the signs on the line
 const SHORT = { floor: 'מתחת לריצוף', chase: 'בתוך הקיר, בחציבה', cast: 'בתוך קיר הבטון', plenum: 'מעל הנמכת הגבס', slab: 'בתוך תקרת הבטון', riser: "עולה לקומה א'", roof: 'על הגג', island: 'עולה באי', unitCeil: 'על תקרת היחידה', paving: 'מתחת לריצוף בחוץ', garden: 'באדמה', padCast: 'ביציקת רצפת החניה', beam: 'בתוך הקורה', poolWall: 'בתוך קיר הבריכה', open: 'צמוד לקיר' };
-export const roomName = (z) => { const t = z.name.replace(/^(חלל מרכזי|יחידת דיור) – /, '').replace(/ \((?!חדר )[^)]*\)/g, '').split(' – ')[0]; return z.floor === 'unit' ? `יחידת דיור: ${t}` : t; };
+export const roomName = (z) => { const t = z.name.replace(/ \((?!חדר )[^)]*\)/g, ''); return z.floor === 'unit' ? t.replace(' – ', ': ') : t.split(' – ')[0]; };
 
 // the room the camera stands in, or null from outside
 export function roomInside(app) {
@@ -69,17 +69,19 @@ export function buildCircuits(ctx, add) {
     }
   }
 
-  // the riser to the first floor: a boxed shaft against the wall, and its sleeves
+  // the way to the board of the first floor: a gypsum box on the gallery wall, and the sleeves in the slab over the entrance
   const R = C.riser, sleeveM = new THREE.MeshStandardMaterial({ color: D.sleeveColor, roughness: 0.7, side: THREE.DoubleSide });
   {
-    const g = new THREE.Group(), q = R.ringITM.map(p => L([...p, R.bottom])), h = R.top - R.bottom, sh = new THREE.Shape(q.map(p => new THREE.Vector2(p.x, -p.z)));
-    const geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, q[0].y, 0);
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: D.riserColor, transparent: true, opacity: D.riserOpacity, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 2; g.add(m, new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: D.riserEdge })));
-    label(g, L([...R.ITM, (R.bottom + R.top) / 2]), `העלייה לקומה א': ${R.conduits} צינורות`);
-    add(g, { floor: 'ground', system: 'electrical', stage: 'walls', layer: 'elLines', step: 'electricalRough' }, { name: `${R.name} (${R.id})`, kind: 'elRiser', id: R.id, status: 'provisional', source: R.source, note,
-      rows: [['מעמד', D.statusLabel], ['צינורות', `${R.conduits}, כולל 2 שמורים לקומה א' והכנה לסולארי`], ['צינור', C.conduitTypes.riser.label], ['על קיר', R.wall], ['סגירה', R.boxTop], ['איך', R.note]] });
+    const g = new THREE.Group();   // the gypsum box under the board and over it
+    for (const [b, t] of R.parts) {
+      const q = R.ringITM.map(p => L([...p, b])), sh = new THREE.Shape(q.map(p => new THREE.Vector2(p.x, -p.z))), geo = new THREE.ExtrudeGeometry(sh, { depth: t - b, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, q[0].y, 0);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: D.riserColor, transparent: true, opacity: D.riserOpacity, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 2; g.add(m, new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: D.riserEdge })));
+    }
+    label(g, L([...R.ITM, R.parts[1][1]]), `מהלוח הראשי, מלמעלה: ${R.conduits} צינורות`);
+    add(g, { floor: 'first', system: 'electrical', stage: 'walls', layer: 'elLines', step: 'electricalRough' }, { name: `${R.name} (${R.id})`, kind: 'elRiser', id: R.id, status: 'provisional', source: R.source, note,
+      rows: [['מעמד', D.statusLabel], ['צינורות', `${R.conduits}: הקו ללוח ועוד 2 שמורים`], ['צינור', C.conduitTypes.riser.label], ['על קיר', R.wall], ['איך', R.note]] });
   }
-  for (const [key, name, floor, step, at, text] of [['FS1', "שרוולים בתקרה, לקומה א'", 'first', 'groundCeiling', R.ITM, `יציאה מהרצפה בקומה א': ${C.sleeves.FS1.length} שרוולים`], ['RS', 'שרוולים בגג', 'roof', 'firstCeiling', C.roofRiser.ITM, `העלייה לגג: ${C.sleeves.RS.length} צינורות`],
+  for (const [key, name, floor, step, at, text] of [['RF', 'שרוולים בתקרה שמעל הכניסה, מראש הלוח הראשי', 'first', 'groundCeiling', null, ''], ['FS1', 'שרוולים בתקרה, קווי הדודים', 'first', 'groundCeiling', C.boilerRiser.ITM, `קווי הדודים: ${C.sleeves.FS1.length} שרוולים`], ['RS', 'שרוולים בגג', 'roof', 'firstCeiling', C.roofRiser.ITM, `העלייה לגג: ${C.sleeves.RS.length} צינורות`],
     ['GS1', 'שרוולים ברצפת הקרקע, לדודים של היחידות', 'ground', 'groundSlab', null, ''], ['POOL', 'שרוול בתקרת חדר המכונות', 'site', 'groundSlab', null, '']]) {
     const S = C.sleeves[key]; if (!S?.length) continue; const g = new THREE.Group(), geos = S.map(s => { const r = s.D_mm / 2000 + D.sleeveExtra_m, a = L([...s.ITM, s.bottom]), h = s.top - s.bottom; return new THREE.CylinderGeometry(r, r, h, 12, 1, true).translate(a.x, a.y + h / 2, a.z); });
     g.add(new THREE.Mesh(mergeGeometries(geos), sleeveM));
@@ -165,9 +167,9 @@ export function buildCircuits(ctx, add) {
   const focus = (id, dead, k, s) => draw(id + dead + k, [...upOf(id).flatMap(i => part(i, V.feedR_m, V.feedColor, s)), ...part(id, D.focusR_m, colorOf(id), s)], herePts(pointsOf(id)).map(p => [p, colorOf(id)]), id);
 
   // by kind (Avihai 24.12.2026: "אם אני מסמן תאורה, אתה מציג לי רק תאורה"): the lamps, the switches and the cables from the board, and nothing else. state.elShow = ids of lines and feeders, state.elShowFl = floor
-  const FEEDS = ['QH', 'QU1', 'QU2', 'Y4', 'P-3'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
+  const FEEDS = ['QH', 'QU1', 'QU2', 'Y6', 'Y4', 'P-3'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
   const KINDS = [{ id: 'feed', label: 'הזנה', color: V.feedColor, ids: FEEDS }, { id: 'light', label: 'תאורה', ids: ids('light', 'lv') }, { id: 'socket', label: 'שקעים', ids: ids('socket') }, { id: 'power', label: 'מכשירים', ids: ids('power', 'power3') }, { id: 'shutter', label: 'תריסים', ids: ids('shutter') }, { id: 'comm', label: 'תקשורת', ids: ids('comm') }].map(k => ({ color: C.classes[k.id]?.color, ...k }));
-  const onFloor = (id, fl) => { if (fl === 'all' || fl === 'here') return true; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : (id === 'QH' ? fl === 'ground' : fl === 'site'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
+  const onFloor = (id, fl) => { if (fl === 'all' || fl === 'here') return true; if (id === 'Y6') return fl === 'ground' || fl === 'first'; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : (id === 'QH' ? fl === 'ground' : fl === 'site'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
   const FEED_ITEMS = new Set(['elFeeder', 'elUnitFeeder', 'elTrench', 'elSand', 'elPit', 'elPitCover', 'elCable', 'elSleeve', 'elRise']);
   // what is marked, by the state and by where he stands
   const paint = (s) => {

@@ -1,0 +1,17 @@
+partdown 3
+part "פקק ליציאת מחלק 16" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 21201611"
+  // rough: measured from the maker's photo, no drawing published
+  sketch body_1_plan on yz(0 mm) { o = ngon(6, across: 24 mm) }
+  body_1 = extrude(body_1_plan, 26 mm)
+  sketch bevel_2_half on xz { o = polygon([[-0.5 mm, 12 mm], [-0.5 mm, 14.856 mm], [1.571 mm, 14.856 mm], [0 mm, 12 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[26.5 mm, 12 mm], [26.5 mm, 14.856 mm], [24.429 mm, 14.856 mm], [26 mm, 12 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch inner_thread_4_half on xz { o = polygon([[-0.5 mm, 0 mm], [-0.5 mm, 10.927 mm], [0 mm, 10.877 mm], [1.4 mm, 9.316 mm], [2.307 mm, 10.477 mm], [3.214 mm, 9.316 mm], [4.121 mm, 10.477 mm], [5.028 mm, 9.316 mm], [5.935 mm, 10.477 mm], [6.842 mm, 9.316 mm], [7.749 mm, 10.477 mm], [8.656 mm, 9.316 mm], [9.563 mm, 10.477 mm], [10.47 mm, 9.316 mm], [11.377 mm, 10.477 mm], [12.284 mm, 9.316 mm], [14.01 mm, 9.316 mm], [14.01 mm, 0 mm]]) }
+  inner_thread_4 = cut(inner_thread_4_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

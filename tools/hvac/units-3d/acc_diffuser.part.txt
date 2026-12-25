@@ -1,0 +1,24 @@
+partdown 3
+part "מפזר תקרתי 400×400" {
+  material "1018 steel"
+  color "#f0f0ec"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). גובה הקופסה וחלוקת הפנים להמחשה
+  param s = 400 mm "מידה לפי הנתונים"
+  sketch box_plan on xy(15 mm) { box = rect(s * 0.75, s * 0.75) }
+  box = extrude(box_plan, 520 mm)
+  hollow = shell(open: box.start, wall: 3 mm)
+  sketch inlet_plan on xz(s * 0.375 - 20 mm) { inlet = circle(d: 150 mm, center: [0, 420 mm]) }
+  inlet = cut(inlet_plan, depth: 40 mm, both: true)
+  sketch face_plan on xy {
+    a = rect(s, s, corner: 4 mm) - rect(s - 70 mm, s - 70 mm)
+    b = rect(s - 110 mm, s - 110 mm) - rect(s - 140 mm, s - 140 mm)
+    c = rect(s - 180 mm, s - 180 mm) - rect(s - 210 mm, s - 210 mm)
+    e = rect(s - 250 mm, s - 250 mm)
+    outline = a + b + c + e
+  }
+  face = extrude(face_plan, 15 mm)
+  sketch bars_plan on xy(9 mm) { bars = rect(s - 60 mm, 6 mm) + rect(6 mm, s - 60 mm) }
+  bars = extrude(bars_plan, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

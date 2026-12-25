@@ -1,0 +1,13 @@
+partdown 3
+part "שלט מידות (לא חלק מהיחידה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#24425e"
+  bought
+  param w = 560 mm "רוחב השלט"
+  sketch plan on xy { outline = rect(w, 90 mm, corner: 10 mm) }
+  plate = extrude(plan, 8 mm)
+  sketch word_plan on plate.top { words = text("1100 × 460 × 870", height: 42 mm, font: bold, at: [0, -21 mm], align: center) }
+  words = extrude(word_plan, 1.5 mm)
+  color words "#ffffff"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

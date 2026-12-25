@@ -1,0 +1,21 @@
+partdown 3
+part "רשת הגנה (להמחשה)" {
+  material "1018 steel"
+  color "#8b9194"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  param s = 250 mm "תא המדחס, להמחשה"
+  // רשת מאחור, בתוך מידת העומק של היחידה
+  let gw = w - s - 50 mm
+  let gh = h - 110 mm
+  sketch plan on xz(-d + 4 mm) {
+    tall = repeat(rect(3 mm, gh, center: [-s / 2 - 5 mm, h / 2 + 5 mm]), at: row(from: [-gw / 2, 0], to: [gw / 2, 0], count: 13))
+    wide = repeat(rect(gw + 3 mm, 3 mm, center: [-s / 2 - 5 mm, h / 2 + 5 mm]), at: row(from: [0, -gh / 2 + 1.5 mm], to: [0, gh / 2 - 1.5 mm], count: 12))
+    outline = tall + wide
+  }
+  guard = extrude(plan, 3 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

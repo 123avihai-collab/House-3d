@@ -1,0 +1,9 @@
+partdown 3
+part "גוף סמוי לסוללה" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  box_1 = tube(along: [[-55 mm, -400 mm, 1100 mm], [-1 mm + fw, -400 mm, 1100 mm]], d: 130 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

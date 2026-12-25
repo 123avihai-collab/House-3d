@@ -1,0 +1,13 @@
+partdown 3
+part "קופסת המפזר הקווי" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb5b8"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). עובי הפח להמחשה
+  sketch plan on xy(-308 mm) { outline = rect(1000 mm, 120 mm, center: [0, -1290 mm]) }
+  body = extrude(plan, 488 mm)
+  hollow = shell(open: body.start, wall: 4 mm)
+  sketch in_plan on xz(1230 mm) { inlet = rect(680 mm, 140 mm, center: [0, 100 mm]) }
+  inlet = cut(in_plan, depth: 30 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

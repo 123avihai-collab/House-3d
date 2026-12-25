@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { HvacPlan } from '../../js/ui/hvacPlan.js';
+import { indoor } from '../../js/core/materials.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // the geometry of every kind of part, also used by the coloured view of the plan (js/ui/hvacScene.js)
-export function hvacShapes(L, qv, D) {
+export function hvacShapes(L, qv, D, pitch = () => D.ribPitch_m) {
   const UP = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1), one = new THREE.Vector3(1, 1, 1);
   const put = (geo, pos, q) => geo.applyMatrix4(new THREE.Matrix4().compose(pos, q, one));
   const make = {
@@ -13,7 +14,7 @@ export function hvacShapes(L, qv, D) {
       const o = [], r = s.d / 2, P = s.pts.map(L);
       for (let i = 0; i + 1 < P.length; i++) {
         const d = P[i + 1].clone().sub(P[i]), n = d.length(); if (n < 1e-4) continue;
-        const g = new THREE.CylinderGeometry(r, r, n, D.segments), uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setY(j, uv.getY(j) * n / D.ribPitch_m);
+        const g = new THREE.CylinderGeometry(r, r, n, D.segments), uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setY(j, uv.getY(j) * n / pitch(s));
         o.push(put(g, P[i].clone().addScaledVector(d, 0.5), new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()))); if (i) o.push(new THREE.SphereGeometry(r, D.segments, 8).translate(...P[i].toArray()));
       } return o;
     },
@@ -39,12 +40,23 @@ export function buildHvac(ctx) {
   const ax = new THREE.Vector3(V.frame.v[0], 0, -V.frame.v[1]).normalize(), qv = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), ax);
   const cv = document.createElement('canvas'); cv.width = 4; cv.height = 16; const cx = cv.getContext('2d'), gr = cx.createLinearGradient(0, 0, 0, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(0.5, '#fff'); gr.addColorStop(0.8, '#777'); gr.addColorStop(1, '#fff'); cx.fillStyle = gr; cx.fillRect(0, 0, 4, 16);
   const ribs = new THREE.CanvasTexture(cv); ribs.wrapS = ribs.wrapT = THREE.RepeatWrapping; ribs.colorSpace = THREE.SRGBColorSpace;
-  const mats = {}, mat = (m) => mats[m] ||= (() => { const { ribs: r, opacity, ...c } = D.materials[m]; return new THREE.MeshStandardMaterial({ ...c, map: r ? ribs : null, emissive: new THREE.Color(D.tint), emissiveIntensity: D.glow, side: r ? THREE.DoubleSide : THREE.FrontSide, ...(opacity ? { transparent: true, opacity, depthWrite: false } : {}) }); })();
-  const make = hvacShapes(L, qv, D);
+  const mats = {}, mat = (m) => mats[m] ||= (() => { const { ribs: r, opacity, ribPitch_m, bump, ...c } = D.materials[m]; return new THREE.MeshStandardMaterial({ ...c, map: r && !bump ? ribs : null, ...(bump ? { bumpMap: ribs, bumpScale: bump, map: ribs } : {}), emissive: new THREE.Color(D.tint), emissiveIntensity: D.glow, side: r ? THREE.DoubleSide : THREE.FrontSide, ...(opacity ? { transparent: true, opacity, depthWrite: false } : {}) }); })();
+  const make = hvacShapes(L, qv, D, (s) => D.materials[s.m].ribPitch_m || D.ribPitch_m);
+  // the bodies made in 3D Builds (data/hvac/bodies.json): one geometry for every colour of a group, shared by the units; a left-handed place is a mirror image
+  const W = data.hvacBodies, bytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer, made = new Map(), bodyMats = new Map();
+  const bodyGeo = (g, turn) => { const k = g + turn; if (!made.has(k)) { const by = new Map();
+    for (const p of W.parts) if (p.group === g) { const o = new THREE.BufferGeometry(), t = turn.includes(p.id), P = Float32Array.from(new Int16Array(bytes(p.pos)), (v, i) => (t && i % 3 === 0 ? -v : v) * W.unit_m), N = Float32Array.from(new Int8Array(bytes(p.nrm)), (v, i) => (t && i % 3 === 0 ? -v : v) / 127), I = new Uint16Array(bytes(p.idx)); if (t) for (let i = 0; i < I.length; i += 3) [I[i], I[i + 1]] = [I[i + 1], I[i]];
+      o.setAttribute('position', new THREE.BufferAttribute(P, 3)); o.setAttribute('normal', new THREE.BufferAttribute(N, 3)); o.setIndex(new THREE.BufferAttribute(I, 1)); const c = p.color + (p.metal ? 'm' : ''); by.set(c, [...(by.get(c) || []), o]); }
+    made.set(k, [...by].map(([c, L]) => [c, mergeGeometries(L)])); } return made.get(k); };
+  const bodyMat = (c) => { if (!bodyMats.has(c)) bodyMats.set(c, indoor(new THREE.MeshStandardMaterial({ color: c.slice(0, 7), ...(c[7] ? D.body.metal : D.body.plain) }), D.body.light)); return bodyMats.get(c); };
+  const body = (b) => { const o = new THREE.Group(), x = new THREE.Vector3(b.x[0], 0, -b.x[1]).normalize().multiplyScalar(b.fit[0]), y = new THREE.Vector3(b.y[0], 0, -b.y[1]).normalize().multiplyScalar(b.fit[1]);
+    for (const [c, geo] of bodyGeo(b.g, b.turn || [])) { const m = new THREE.Mesh(geo, bodyMat(c)); m.castShadow = m.receiveShadow = true; m.userData.keep = true; o.add(m); }
+    o.applyMatrix4(new THREE.Matrix4().makeBasis(x, y, new THREE.Vector3(0, 1, 0)).setPosition(L(b.at))); return o; };
   const items = [], nameOf = Object.fromEntries(V.units.map(u => [u.id, u]));
   for (const it of V.items) {
-    const g = new THREE.Group(), by = new Map(); for (const s of it.shapes) by.set(s.m, [...(by.get(s.m) || []), ...make[s.t](s).map(x => x.index ? x.toNonIndexed() : x)]);
+    const g = new THREE.Group(), by = new Map(); for (const s of it.shapes) if (!(s.b && W)) by.set(s.k || s.m, [...(by.get(s.k || s.m) || []), ...make[s.t](s).map(x => x.index ? x.toNonIndexed() : x)]);
     for (const [m, geos] of by) { const me = new THREE.Mesh(mergeGeometries(geos), mat(m)); me.castShadow = me.receiveShadow = true; me.userData.keep = true; g.add(me); }
+    if (W) for (const b of it.bodies || []) g.add(body(b));
     if (nameOf[it.id]) { const d = document.createElement('div'); d.className = 'lbl el'; d.textContent = `${it.id} ${nameOf[it.id].name}`; const o = new CSS2DObject(d), c = L(it.shapes[0].c); o.position.set(c.x, c.y - D.labelOffset_m, c.z); o.userData.annotation = true; g.add(o); }
     scene.add(g);
     items.push(registry.add(g, { floor: it.floor, system: 'hvac', stage: 'finishes', layer: it.layer, step: 'electricalRough' }, { id: it.id, name: it.name, kind: 'hvac', status: 'provisional', source: V.source,
@@ -66,7 +78,7 @@ export function hvacPanel(app, h) {
   return h('div', { class: 'hvac' },
     h('p', { class: 'muted' }, 'הצעה, לאישור יועץ מיזוג. לא מופיע בתוכניות.'),
     h('div', { class: 'btns' }, ...[['plan', 'תוכנית מיזוג'], ['calc', 'חישוב לכל חלל'], ['ideas', 'רעיונות להסתרה'], ['three', 'תלת ממד']].map(([m, t], i) => h('button', { class: i ? 'small' : '', 'data-hvplan': m, onclick: () => openHvacPlan(app, h, m) }, t))),
-    h('h4', {}, 'החלל המרכזי'), h('p', {}, `${Math.round(P.area_m2 + P.gallery_m2)} מ"ר כולל הגלריה, ${P.volume_m3} מ"ק. ${P.why}.`),
+    h('h4', {}, 'החלל המרכזי'), h('p', {}, `${Math.round(P.area_m2 + P.gallery_m2)} מ"ר כולל המסדרון למעלה, ${P.volume_m3} מ"ק. ${P.why}.`),
     h('h4', {}, 'איפה לשים אותו'),
     ...V.options.map(o => h('div', { class: 'ctl-row' + (o.recommended ? ' lit day' : '') }, h('div', { class: 'hv-o' }, h('b', {}, (o.recommended ? '✓ מומלץ: ' : '') + o.name), h('small', {}, `קירור: ${end(o.cool)}. חימום: ${end(o.heat)}.`), h('small', { class: 'muted' }, `בעד: ${o.pros}. נגד: ${o.cons}.`)))),
     h('small', { class: 'muted' }, V.jetNote),

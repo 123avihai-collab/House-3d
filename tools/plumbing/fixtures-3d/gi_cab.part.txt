@@ -1,0 +1,15 @@
+partdown 3
+part "שידה תלויה: גוף" {
+  material "Oak plywood" (density: 700 kg/m3)
+  color "#b58a5c"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  // rough: שידה גנרית, הדגם עוד לא נבחר. החיבור לקיר לא מוצג
+  sketch left_1_plan on xy(350 mm) { o = polygon([[-210 mm, -308 mm], [-192 mm, -308 mm], [-192 mm, -fw], [-210 mm, -fw]]) }
+  left_1 = extrude(left_1_plan, 480 mm)
+  sketch right_2_plan on xy(350 mm) { o = polygon([[192 mm, -308 mm], [210 mm, -308 mm], [210 mm, -fw], [192 mm, -fw]]) }
+  right_2 = extrude(right_2_plan, 480 mm)
+  sketch low_3_plan on xy(350 mm) { o = polygon([[-210 mm, -308 mm], [210 mm, -308 mm], [210 mm, -fw], [-210 mm, -fw]]) }
+  low_3 = extrude(low_3_plan, 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

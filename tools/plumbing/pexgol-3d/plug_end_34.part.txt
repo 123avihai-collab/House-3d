@@ -1,0 +1,17 @@
+partdown 3
+part "פקק קצה ¾ חיצוני" {
+  material "360 brass"
+  color "#c9a14a"
+  bought
+  designation "Golan 21400711"
+  // rough: the size of the hex and the length are a guess, only the thread is known
+  sketch hex_1_plan on yz(-6 mm) { o = ngon(6, across: 27 mm) }
+  hex_1 = extrude(hex_1_plan, 6 mm)
+  sketch bevel_2_half on xz { o = polygon([[-6.5 mm, 13.5 mm], [-6.5 mm, 16.588 mm], [-4.301 mm, 16.588 mm], [-6 mm, 13.5 mm]]) }
+  bevel_2 = cut(bevel_2_half, axis: x)
+  sketch bevel_3_half on xz { o = polygon([[0.5 mm, 13.5 mm], [0.5 mm, 16.588 mm], [-1.699 mm, 16.588 mm], [0 mm, 13.5 mm]]) }
+  bevel_3 = cut(bevel_3_half, axis: x)
+  sketch thread_4_half on xz { o = polygon([[-0.5 mm, 0 mm], [-0.5 mm, 12.058 mm], [-0.27 mm, 12.058 mm], [0.637 mm, 13.22 mm], [1.544 mm, 12.058 mm], [2.451 mm, 13.22 mm], [3.358 mm, 12.058 mm], [4.265 mm, 13.22 mm], [5.172 mm, 12.058 mm], [6.079 mm, 13.22 mm], [6.986 mm, 12.058 mm], [7.893 mm, 13.22 mm], [8.8 mm, 12.058 mm], [10 mm, 11.758 mm], [10 mm, 0 mm]]) }
+  thread_4 = revolve(thread_4_half, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

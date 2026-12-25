@@ -1,0 +1,22 @@
+partdown 3
+part "עין הג׳ט, פתח 160 (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#fafaf7"
+  bought
+  // rough: קוטר הפתח והטיה של 25 מעלות מהנתונים. הצורה להמחשה, לאמת בדף היצרן
+  param nozzle = 160 mm "קוטר פתח לפי הנתונים"
+  // כדור שמתארך לצווארון, עם שפה מעוגלת בקצה
+  sketch half on xz { profile = (circle(r: 104 mm) & rect(104 mm, 105 mm, center: [52 mm, -7.5 mm])) + polygon([[0, 40 mm], [96 mm, 40 mm], [91 mm, 52 mm], [88 mm, 66 mm], [87 mm, 78 mm], [0, 78 mm]]) }
+  ball = revolve(half, axis: y)
+  // המעבר לאוויר, בקוטר מהנתונים
+  sketch bore_plan on xy(-60 mm) { bore = circle(d: nozzle) }
+  bore = cut(bore_plan, depth: 320 mm, both: true)
+  // כניסה מתרחבת, כדי שהאוויר ייכנס חלק
+  sketch mouth_half on xz { mouth = polygon([[0, -61 mm], [83.5 mm, -61 mm], [81.5 mm, -50 mm], [80 mm, -35 mm], [0, -35 mm]]) }
+  mouth = cut(mouth_half, axis: y)
+  // שפה עגולה ביציאה
+  sketch lip_half on xz { lip = circle(r: 4.5 mm, center: [84.5 mm, 78 mm]) }
+  lip = revolve(lip_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -44,7 +44,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     const T = F.totals();
     return { before, after: a.registry.items.length, plasterItems: items.length, shown, byType: T.byType, extras: T.extras, tiling: T.tiling,
       waterproof: a.registry.items.filter(i => i.meta.kind === 'waterproofing').length, floorLayers: a.registry.items.filter(i => i.meta.kind === 'floorLayer').length, cladding: a.registry.items.filter(i => i.meta.kind === 'cladding').length,
-      offByDefault: a.data.layers.groups.filter(g => ['plaster', 'waterproofingGroup', 'tilingInterior', 'tilingExterior', 'cladding'].includes(g.id)).flatMap(g => g.layers).filter(l => !['waterproofing', 'wetProofing'].includes(l.id)).every(l => l.visible === false),
+      offByDefault: a.data.layers.groups.filter(g => ['plaster', 'waterproofingGroup', 'tilingInterior', 'tilingExterior', 'cladding'].includes(g.id)).flatMap(g => g.layers).filter(l => !['waterproofing', 'wetProofing', 'claddingStone'].includes(l.id)).every(l => l.visible === false),
       wetOnByDefault: a.data.layers.groups.find(g => g.id === 'waterproofingGroup').layers.find(l => l.id === 'wetProofing').visible === true,
       lastGroup: a.data.layers.groups.at(-1).id, undrawnPlaster: items.filter(i => ['plaster_membrane', 'plaster_none', 'plaster_cladding'].includes(i.tags.layer)).length,
       labels: a.registry.items.filter(i => i.meta.kind === 'room').length };

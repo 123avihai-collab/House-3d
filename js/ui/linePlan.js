@@ -22,6 +22,7 @@ export class LinePlan {
     const x = this.list.find(q => q.id === id), rec = { state: '', text: '', ...this.done[id], ...patch, name: x.name, at: new Date().toISOString() }; this.done[id] = rec;
     if (this.col) { try { await this.col.doc(id).set(rec); } catch { this.plan.app.ui.toast('השמירה נכשלה'); } } else try { localStorage.setItem(LS, JSON.stringify(this.done)); } catch {}
   }
+  get typing() { return document.activeElement?.className === 'lp-text'; }
   get cur() { return this.list[this.at] || null; }
   color(x) { return this.C.classes[x.d?.cls || x.l?.cls]?.color || '#888'; }
   floors(x) { const f = new Set(x.l ? [...x.l.segs.map(s => s.floor), ...x.l.points.map(p => this.pts.get(p)?.floor)] : []); return this.plan.tabs.map(t => t[0]).filter(q => f.has(q)); }

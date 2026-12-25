@@ -163,6 +163,15 @@ FL += ['', '## תצוגה', '',
        '- הטיח מטיל צל: הוא סוגר בצל את הסדקים של מ"מ בין חלקי השלד.']
 open(os.path.join(ROOT, 'docs/verification/plaster-flatten.md'), 'w', encoding='utf-8').write('\n'.join(FL) + '\n')
 print(f'one plane: {len(front)} samples in front of / between the drawn sheets · {len(corners_bad)} open corners · {R_["moved"]} surfaces moved · {len(G["FILLERS"])} fillers · {len(big_rest)} steps >1cm left')
+# ---- one layer, only where it shows (25.12.2026, tools/finishes/trim.py): the cut run again on its own result must find nothing
+import copy, trim as TRIM
+G2 = dict(G, **{k: copy.deepcopy(G[k]) for k in ('FACES', 'PATCHES', 'BEAMSURF', 'REVS', 'CEILS', 'TOPS')})
+again = TRIM.trim(G2, skin.model_prisms(G) + skin.hidden_prisms(G), G['SOIL_AT'], G['PAVE'].treads, G['CFG']['trim']); LIM = G['CFG']['trim']['checkMax_m2']
+print(f"one layer: {again['cut']:.3f} m2 double / buried / behind an element (allowed {LIM}) · plaster {G['TRIM_BEFORE']:.1f} -> {G['TRIM_AFTER']:.1f} m2", again['top'][:6] if again['cut'] > LIM else '')
+import sides as SIDES
+ws = SIDES.wrong_side(G); print(f'inside / outside: {len(ws)} sheets of the wrong type', ws[:8])
+if CHECK and ws: print('inside / outside check FAILED'); sys.exit(1)
+if CHECK and again['cut'] > LIM: print('one-layer check FAILED'); sys.exit(1)
 if CHECK and n_bad: print('coverage FAILED'); sys.exit(1)
 if CHECK and front: print('one-plane check FAILED (skeleton in front of / between the plaster sheets)'); sys.exit(1)
 if CHECK and corners_bad: print('one-plane check FAILED (open outer corners)', corners_bad[:5]); sys.exit(1)

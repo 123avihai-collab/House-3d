@@ -1,0 +1,14 @@
+partdown 3
+assembly "תעלה, גריל אספקה וגריל שירות, 1 כ״ס" {
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  use box = part("acc_box_side.part")
+  use duct = part("acc_duct_side.part")
+  use grille = part("acc_side_grille.part")
+  use rim = part("acc_frame_side.part")
+  joint j_box = fixed(o, box.o, same_way: true)
+  joint j_duct = fixed(o, duct.o, same_way: true)
+  joint j_grille = fixed(o, grille.o, same_way: true)
+  joint j_rim = fixed(o, rim.o, same_way: true)
+  use leaf = part("acc_leaf_side.part")
+  joint door = revolute(rim.hinge, leaf.hinge, limit: 0..90 deg, at: 0 deg, same_way: true)
+}

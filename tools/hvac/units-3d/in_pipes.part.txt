@@ -1,0 +1,18 @@
+partdown 3
+part "חיבורי גז ונוזל (להמחשה)" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#b8713d"
+  bought
+  // rough: הקטרים לפי הנתונים, ושם הם ערך מקובל שצריך לאמת. המקום להמחשה
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  param gas_d = 15.9 mm "צינור גז לפי הנתונים (ערך מקובל, לאמת)"
+  param liquid_d = 9.5 mm "צינור נוזל לפי הנתונים (ערך מקובל, לאמת)"
+  sketch pipe_plan on yz(w / 2 - 30 mm) { pipes = circle(d: gas_d, center: [210 mm, h * 0.68]) + circle(d: liquid_d, center: [150 mm, h * 0.68]) }
+  pipes = extrude(pipe_plan, 100 mm)
+  sketch nut_plan on yz(w / 2 + 34 mm) { nuts = move(ngon(6, across: gas_d + 9 mm), by: [210 mm, h * 0.68]) + move(ngon(6, across: liquid_d + 8 mm), by: [150 mm, h * 0.68]) }
+  nuts = extrude(nut_plan, 22 mm)
+  color nuts "#c79a4b"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

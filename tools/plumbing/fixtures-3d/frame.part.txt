@@ -1,0 +1,45 @@
+partdown 3
+part "מסגרת פלדה מגולוונת" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aab2b8"
+  bought
+  param w = 420 mm in 400..500 mm "רוחב המתקן"
+  param h = 1080 mm in 820..1200 mm "גובה המתקן"
+  // rough: רוחב הפרופיל, העובי וגובה החיזוקים להמחשה, אין שרטוט יצרן
+  param t = 2.5 mm "עובי הפח"
+  let xo = w / 2
+  // עמודי הצד: פרופיל U פתוח כלפי חוץ, כדי שהטיט ייאחז בו
+  sketch posts_plan on xy {
+    right_u = polygon([[xo - 28 mm, 30 mm], [xo, 30 mm], [xo, 30 mm + t], [xo - 28 mm + t, 30 mm + t], [xo - 28 mm + t, 80 mm - t], [xo, 80 mm - t], [xo, 80 mm], [xo - 28 mm, 80 mm]])
+    outline = right_u + mirror(right_u, across: y)
+  }
+  posts = extrude(posts_plan, h)
+  // רגלי עיגון לרצפה
+  sketch feet_plan on xy {
+    foot_r = rect(48 mm, 90 mm, center: [xo - 24 mm, 65 mm], corner: 4 mm)
+    feet_all = foot_r + mirror(foot_r, across: y)
+  }
+  feet = extrude(feet_plan, 4 mm)
+  // לוח הנשיאה: עליו נתלית האסלה
+  sketch plate_plan on xz(-34 mm) { plate = rect(w - 50 mm, 90 mm, center: [0, 320 mm]) }
+  plate = extrude(plate_plan, 4 mm)
+  // חיזוק תחתון שמחזיק את ברך הביוב, וחיזוקים מאחור
+  sketch low_plan on xz(-34 mm) { low = rect(w - 50 mm, 30 mm, center: [0, 135 mm]) }
+  low = extrude(low_plan, 4 mm)
+  // מעבר לצינור הביוב
+  sketch drain_gap on xz(-30 mm) { gap_d = rect(98 mm, 60 mm, center: [0, 135 mm]) }
+  drain_pass = cut(drain_gap, both: true, depth: 20 mm)
+  sketch back_plan on xz(-80 mm) { back_a = rect(w - 50 mm, 40 mm, center: [0, 480 mm])
+    back_b = rect(w - 50 mm, 30 mm, center: [0, 1065 mm]) }
+  backs = extrude(back_plan, 3 mm)
+  // פתח מים בלוח הנשיאה
+  sketch flush_gap on xz { gap = circle(d: 62 mm, center: [0, 355 mm]) }
+  flush_hole = cut(flush_gap, both: true, depth: 100 mm)
+  // שני זוגות חורים לברגי האסלה: 18 ו-23 ס"מ
+  sketch rods_gap on xz { r1 = circle(d: 13 mm, center: [-115 mm, 320 mm])
+    r2 = circle(d: 13 mm, center: [-90 mm, 320 mm])
+    r3 = circle(d: 13 mm, center: [90 mm, 320 mm])
+    r4 = circle(d: 13 mm, center: [115 mm, 320 mm]) }
+  rod_holes = cut(rods_gap, both: true, depth: 100 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

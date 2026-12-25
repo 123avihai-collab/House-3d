@@ -1,0 +1,12 @@
+partdown 3
+part "פרופיל לזכוכית הקצה" {
+  material "304 stainless"
+  color "#c9cdd0"
+  bought
+  param fw = 30 mm in 0..60 mm "טיח וריצוף על הבלוקים"
+  sketch low_1_plan on xy(0 mm) { o = polygon([[0 mm, -1940 mm], [850 mm - fw, -1940 mm], [850 mm - fw, -1920 mm], [0 mm, -1920 mm]]) }
+  low_1 = extrude(low_1_plan, 10 mm)
+  sketch post_2_plan on xy(8 mm) { o = polygon([[833.4 mm - fw, -1940 mm], [850 mm - fw, -1940 mm], [850 mm - fw, -1920 mm], [833.4 mm - fw, -1920 mm]]) }
+  post_2 = extrude(post_2_plan, 1992 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

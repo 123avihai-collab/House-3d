@@ -1,0 +1,14 @@
+partdown 3
+part "מוט הברגה M12 עם אומים" {
+  material "304 stainless"
+  color "#d5dade"
+  bought
+  // rough: האורך להמחשה. מרחק בין המוטות 18 ס"מ לפי הקטלוג, גובה 32 ס"מ מקובל
+  sketch rod_plan on xz(-75 mm) { rod = circle(d: 12 mm) }
+  rod = extrude(rod_plan, 175 mm)
+  sketch nut_a_plan on xz(-34 mm) { nut_a = ngon(6, across: 19 mm) }
+  nut_front = extrude(nut_a_plan, 10 mm, from: 4 mm)
+  sketch nut_b_plan on xz(-44 mm) { nut_b = ngon(6, across: 19 mm) }
+  nut_back = extrude(nut_b_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

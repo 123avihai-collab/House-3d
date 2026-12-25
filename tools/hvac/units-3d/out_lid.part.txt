@@ -1,0 +1,16 @@
+partdown 3
+part "מכסה עליון" {
+  material "Painted sheet steel" (density: 2500 kg/m3)
+  color "#efede6"
+  bought
+  // rough: מידות החוץ לפי הנתונים, הצורה להמחשה
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  sketch plan on xy(h - 26 mm) { outline = rect(w, d - 10 mm, center: [0, d / 2 + 5 mm], corner: 20 mm) }
+  lid = extrude(plan, 26 mm)
+  soft = fillet(edges(lid.top, lid.sides), 7 mm)
+  sketch under on lid.bottom { inner = rect(w - 7 mm, d - 21 mm, center: [0, -d / 2 - 7 mm], corner: 16 mm) }
+  hollow = cut(under, depth: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "ידיות" {
+  material "360 brass"
+  color "#c9cdd0"
+  bought
+  peg_1 = tube(along: [[773.2 mm, -735 mm, 960 mm], [812 mm, -735 mm, 960 mm]], d: 10 mm)
+  peg_2 = tube(along: [[735 mm, -793.2 mm, 960 mm], [735 mm, -832 mm, 960 mm]], d: 10 mm)
+  peg_3 = tube(along: [[773.2 mm, -735 mm, 1140 mm], [812 mm, -735 mm, 1140 mm]], d: 10 mm)
+  peg_4 = tube(along: [[735 mm, -793.2 mm, 1140 mm], [735 mm, -832 mm, 1140 mm]], d: 10 mm)
+  bar_5 = tube(along: [[812 mm, -735 mm, 930 mm], [812 mm, -735 mm, 1170 mm]], d: 14 mm)
+  bar_6 = tube(along: [[735 mm, -832 mm, 930 mm], [735 mm, -832 mm, 1170 mm]], d: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

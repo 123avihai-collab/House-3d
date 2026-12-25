@@ -1,0 +1,19 @@
+partdown 3
+part "כיור שקוע" {
+  material "Vitreous china" (density: 2400 kg/m3)
+  color "#f4f3ef"
+  bought
+  // rough: הצורה להמחשה, הדגם עוד לא נבחר
+  sketch r on xy(850.2 mm) { o = ellipse(354 mm, 214 mm, center: [0, -205 mm]) }
+  rim = extrude(r, 5 mm)
+  sketch o2 on xy(851 mm) { o = ellipse(320 mm, 180 mm, center: [0, -205 mm]) }
+  sketch o1 on xy(780 mm) { o = ellipse(292.4 mm, 172 mm, center: [0, -205 mm]) }
+  sketch o0 on xy(728 mm) { o = ellipse(170 mm, 100 mm, center: [0, -205 mm]) }
+  body = loft([o0, o1, o2])
+  sketch i2 on xy(855.2 mm) { o = ellipse(306 mm, 166 mm, center: [0, -205 mm]) }
+  sketch i1 on xy(790 mm) { o = ellipse(270.4 mm, 150 mm, center: [0, -205 mm]) }
+  sketch i0 on xy(740 mm) { o = ellipse(136 mm, 80 mm, center: [0, -205 mm]) }
+  inside = cut(loft: [i2, i1, i0])
+  drain_1 = cut(along: [[0 mm, -205 mm, 760 mm], [0 mm, -205 mm, 720 mm]], d: 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

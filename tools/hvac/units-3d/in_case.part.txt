@@ -1,0 +1,33 @@
+partdown 3
+part "מעטפת מאייד" {
+  material "Insulated sheet steel" (density: 900 kg/m3)
+  param m = 20 kg "משקל המעטפת"
+  mass m
+  color "#bac0c3"
+  bought
+  // rough: רוחב, עומק וגובה לפי הנתונים. הפתחים והחיזוקים להמחשה בלבד
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  param gas_d = 15.9 mm "צינור גז לפי הנתונים (ערך מקובל, לאמת)"
+  param liquid_d = 9.5 mm "צינור נוזל לפי הנתונים (ערך מקובל, לאמת)"
+  let t = 10 mm
+  sketch plan on xy { outline = rect(w, d, center: [0, d / 2]) }
+  body = extrude(plan, h)
+  // חלל פנימי פתוח לאחור (חזרת אוויר)
+  sketch back_plan on body.back { inside = rect(w - 2 * t, h - 2 * t, center: [0, h / 2]) }
+  inside = cut(back_plan, depth: d - t)
+  // פתח יציאת האוויר בחזית
+  sketch front_plan on body.front { mouth = rect(w - 150 mm, h - 80 mm, center: [0, h / 2 + 10 mm]) }
+  mouth = cut(front_plan, depth: 20 mm)
+  // חיזוקי פח מוטבעים, בתוך מידת הגובה
+  sketch rib_plan on body.top { ribs = repeat(slot(from: [0, 90 mm], to: [0, d - 90 mm], width: 14 mm), at: row(from: [-w / 2 + 130 mm, 0], to: [w / 2 - 130 mm, 0], count: 6)) }
+  top_ribs = cut(rib_plan, depth: 2 mm)
+  // שקע ללוח החשמל, המכסה יושב במישור הדופן
+  sketch box_plan on body.right { pocket = rect(200 mm, h - 60 mm, center: [d - 170 mm, h / 2], corner: 6 mm) }
+  box_pocket = cut(box_plan, depth: 4 mm)
+  // מעברי הצנרת והניקוז
+  pipe_holes = hole(body.right, at: [[150 mm, h * 0.68], [210 mm, h * 0.68]], d: gas_d + 14 mm, depth: 12 mm)
+  drain_hole = hole(body.right, at: [80 mm, 44 mm], d: 34 mm, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

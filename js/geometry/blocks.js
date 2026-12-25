@@ -59,7 +59,7 @@ export function buildBlocks(ctx) {
   // electrical preparation on; before it the wall is whole. Two sets of blocks per wall, one shown at a time
   const EC = data.electricalCircuits, carve = {}, sets = [];
   for (const c of [...(EC?.chases || []), ...(EC?.boxes || []).filter(b => b.host === 'block')]) (carve[c.wall] ||= []).push([...c.s, ...c.z, ...(c.side > 0 ? [c.thickness_m / 2 - c.depth_m, c.thickness_m / 2 + 0.01] : [-c.thickness_m / 2 - 0.01, -c.thickness_m / 2 + c.depth_m])]);
-  for (const w0 of B.walls) {
+  for (const w0 of [...B.walls, ...(data.unitLayout?.walls || [])]) {   // the partitions of the units: from the owner's sketch, in a layer of their own and out of the quantities
     const rb = w0.removedBy || removedBy[w0.id];   // blocks.json removedBy (resolved by a point in tools/extract_blocks.py) or an id in the change
     const w = rb && !w0.variant ? { ...w0, ownerChange: rb, variant: { change: rb, show: 'original' } } : w0;
     const [[E0, N0], [E1, N1]] = w.axisITM, L = w.length_m, t = w.thickness_m;
@@ -140,12 +140,12 @@ export function buildBlocks(ctx) {
       g.add(orientedBox(g, DF.ownerChangeColor));
       if (w.variant?.show === 'changed') { const bb = new THREE.Box3().setFromObject(g); g.add(ocTag(w.ownerChange, new THREE.Vector3((bb.min.x + bb.max.x) / 2, bb.max.y + DB.labelLift_m, (bb.min.z + bb.max.z) / 2))); }
     } else if (w.status !== 'source') g.add(orientedBox(g, DF.provisionalEdgeColor));
-    const asDrawn = w.variant?.show !== 'changed';
+    const asDrawn = w.variant?.show !== 'changed' && !w.sketch;
     const tc = Math.round(t * 100);
     if (asDrawn) { stats.full += nFull; stats.cut += nCut; stats.area_m2 += w.area_m2; if (w.bonding) { stats.mortar_l = (stats.mortar_l || 0) + w.bonding.mortar_l; stats.adhesive_l = (stats.adhesive_l || 0) + w.bonding.adhesive_l; } }
     if (asDrawn) { const bt = (stats.byThickness[tc] ||= { full: 0, cut: 0, area_m2: 0 }); bt.full += nFull; bt.cut += nCut; bt.area_m2 += w.area_m2; }
-    registry.add(g, { floor: w.floor, system: 'walls', stage: 'walls', layer: 'blockWalls', step: 'blockWalls' }, {
-      id: w.id, name: `קיר בלוקים ${tc} ס"מ – ${FLOOR[w.floor] || w.floor}${w.ownerChange ? ` · ${w.ownerChange} ${w.variant?.show === 'changed' ? '(עם השינוי)' : '(לפי התוכניות)'}` : ''}`, status: w.status, ...vmeta(w),
+    registry.add(g, { floor: w.floor, system: 'walls', stage: 'walls', layer: w.sketch ? 'unitPartitions' : 'blockWalls', step: 'blockWalls' }, {
+      id: w.id, name: w.sketch ? `מחיצה ${tc} ס"מ: ${w.name}` : `קיר בלוקים ${tc} ס"מ – ${FLOOR[w.floor] || w.floor}${w.ownerChange ? ` · ${w.ownerChange} ${w.variant?.show === 'changed' ? '(עם השינוי)' : '(לפי התוכניות)'}` : ''}`, status: w.status, ...vmeta(w),
       rows: [['בלוק', `${B.block.type} ${Math.round(BL * 100)}×${Math.round(BH * 100)}, עובי ${tc}`], ['אורך × גובה', `${L.toFixed(2)} × ${(w.topRel - w.bottomRel).toFixed(2)} מ'`],
         ['נדבכים', `${w.courses}`], ['בלוקים', `${nFull} שלמים + ${nCut} חתוכים (בלוק חתוך = בלוק אחד, גם כשנחתך לכמה חלקים)`], ['שטח נטו', `${w.area_m2.toFixed(2)} מ"ר`],
         ...(w.bonding && BD ? [['נדבך ראשון על טיט', `${w.bonding.firstCourse_m.toFixed(2)} מ' · ${w.bonding.mortar_l.toFixed(1)} ליטר טיט מלט (${Math.round(BD.firstCourse.calc_m * 100)} ס"מ)`],

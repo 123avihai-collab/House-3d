@@ -33,7 +33,9 @@
       {"label": "תמיכות זמניות וקוצים", "layers": ["props", "starters"]} ] },
     { "id": "walls", "label": "קירות בלוקים", "rows": [
       {"label": "קירות ומחיצות", "layers": ["blockWalls"]},
-      {"label": "קורות משקוף מעל הפתחים", "layers": ["lintels"]} ] },
+      {"label": "קורות משקוף מעל הפתחים", "layers": ["lintels"]},
+      {"label": "יחידות הדיור: מחיצות (סקיצה)", "layers": ["unitPartitions"]},
+      {"label": "יחידות הדיור: מטבחים, ריהוט ודלתות (סקיצה)", "layers": ["unitFurniture"]} ] },
     { "id": "windows", "label": "חלונות", "rows": [
       {"label": "אדנים (קופינג)", "layers": ["windowCopings"]},
       {"label": "מסגרות (משקופי חלונות)", "layers": ["windowFrames"]},
@@ -553,6 +555,16 @@
     {
      "id": "blockWalls",
      "label": "קירות ומחיצות בלוקים – איטונג 60×25",
+     "visible": true
+    },
+    {
+     "id": "unitPartitions",
+     "label": "מחיצות יחידות הדיור (סקיצת החלוקה)",
+     "visible": true
+    },
+    {
+     "id": "unitFurniture",
+     "label": "מטבחים, ריהוט ודלתות ביחידות הדיור (סקיצת החלוקה)",
      "visible": true
     },
     {

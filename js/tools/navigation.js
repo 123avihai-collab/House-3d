@@ -262,7 +262,7 @@ export class Minimap {
   buildPlans() {
     const d = this.app.data; const T = Object.fromEntries(d.tags.floors.map(f => [f.id, f]));
     const fp = (arr) => (arr || []).map(w => ({ ring: w.footprintITM || w.outlineITM || w.ringITM, holes: w.holesITM || [] })).filter(w => w.ring?.length > 2);
-    const blocks = (fl) => (d.blocks?.walls || []).filter(w => w.floor === fl);
+    const blocks = (fl) => [...(d.blocks?.walls || []), ...(d.unitLayout?.walls || [])].filter(w => w.floor === fl);
     const P = (id, slabs, walls, cols) => ({ id, label: T[id]?.label || id, level: T[id]?.level ?? 0, slabs: fp(slabs), walls: fp(walls), cols: fp(cols), blocks: blocks(id) });
     return [
       P('unit', d.framing?.slabs, d.framing?.basementWalls, []),

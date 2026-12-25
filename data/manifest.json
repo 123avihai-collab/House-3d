@@ -42,6 +42,7 @@
   "perimeter": "data/structure/perimeter.json",
   "ourNames": "data/structure/our-names.json",
   "openings": "data/architecture/openings.json",
+  "unitLayout": "data/architecture/unit-layout.json",
   "windows": "data/architecture/windows.json",
   "windowsCfg": "data/config/windows.json",
   "mamad": "data/architecture/mamad.json",

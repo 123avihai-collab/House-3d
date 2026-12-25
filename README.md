@@ -75,6 +75,7 @@ js/
     (js/tools/prefs.js     תצוגות שמורות + שחזור השכבות האחרונות – לכל משתמש ב-db של הארטיפקט, data/users/<id>/prefs)
     mamad.js               ממ"ד לפי תוכנית האדריכל: כנפי חלון (נגררות לגומחות) ודלת הזזה – נפתחות / נסגרות בלחיצה, שרוולים ביציקה (data/architecture/mamad.json ← tools/extract_mamad.py)
     blocks.js              שלב 4א: קירות בלוקים איטונג 60×25 בנדבכים + ארגזי תריס + משקופים (דלתות וחלונות) מבלוק משקוף (data/architecture/blocks.json ← tools/extract_blocks.py; כמויות: python3 tools/extract_blocks.py --xlsx → docs/quantities/blocks-quantities.xlsx) · בדיקת מגע: python3 tools/verify_blocks.py → docs/verification/blocks-check.md
+    unitLayout.js          יחידות הדיור מבפנים לפי סקיצת החלוקה: דלתות, מטבחים, ריהוט (tools/build_unit_layout.py → data/architecture/unit-layout.json)
 src/tiling/coping.js       מנוע פריסת קופינג (טהור): מיטר / ישר, סימטריה מהמרכז, כללי מינימום, תפרי התפשטות, רשימת חיתוכים, מלאי ושילוב פינות · node tests/coping.mjs
 src/tiling/pool.js         בריכה – ריצוף וקופינג (פרק בסדנת הריצוף; תוכנית ורצועות קופינג עם מידות): אריח (פסיפס / פורצלן), צבע לרצפה / קירות / מדרגות, פס בשפת המדרגות, קופינג (חומר, אורך, עובי, בליטה, שפה), כמויות; שכבות poolTile / poolCoping · נתונים: python3 tools/finishes/derive_pool_finish.py → data/finishes/pool/surfaces.json, catalog.json, layout.json · [אימות](docs/verification/pool-tiling.md)
 src/tiling/                (רצועות בפתחי דלתות: python3 tools/finishes/door_strips.py → data/finishes/tiling/door-strips.json – הרצפה בעובי הקיר, שייכת לאזור הגדול הצמוד)

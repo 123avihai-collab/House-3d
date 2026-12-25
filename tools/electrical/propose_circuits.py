@@ -33,7 +33,7 @@ tiling = J('data/finishes/tiling/surfaces.json'); supply = J('data/electrical/su
 holed = lambda w: poly(w['footprintITM']).difference(unary_union([poly(h) for h in w.get('holesITM') or []]))
 CONC = [(fl, w['id'], holed(w), w['bottomRel'], w['topRel']) for fl, ws in (('ground', GR['walls'] + GR['columns']), ('first', FI['walls'] + FI['columns']), ('unit', FM['basementWalls'])) for w in ws]
 BLK = []
-for w in J('data/architecture/blocks.json')['walls']:
+for w in J('data/architecture/blocks.json')['walls'] + J('data/architecture/unit-layout.json')['walls']:
     if (w.get('variant') or {}).get('show') == 'changed': continue
     a, b = (loc(q) for q in w['axisITM']); L = math.dist(a, b); d = ((b[0] - a[0]) / L, (b[1] - a[1]) / L)
     BLK.append(dict(w=w, id=w['id'], fl=w['floor'], a=a, d=d, n=(-d[1], d[0]), L=L, t=w['thickness_m'], poly=LineString([a, b]).buffer(w['thickness_m'] / 2, cap_style=2)))

@@ -9,3 +9,5 @@ __pycache__/
 sources/permit/
 # agent worktrees (temporary)
 .claude/worktrees/
+# Basement sketch (names and phone numbers in the title block) – kept local only
+sources/basement/

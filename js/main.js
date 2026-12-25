@@ -24,6 +24,7 @@ import { buildStarters } from './geometry/starters.js';
 import { buildWallProposals } from './geometry/proposals.js';
 import { buildProps } from './geometry/props.js';
 import { buildBlocks } from './geometry/blocks.js';
+import { buildUnitLayout } from './geometry/unitLayout.js';
 import { buildOwnerElements } from './geometry/ownerElements.js';
 import { buildAttention } from './geometry/attention.js';
 import { buildPlumbing } from '../src/plumbing/index.js';
@@ -81,6 +82,7 @@ async function main() {
     proposals: tm('proposals', () => buildWallProposals(ctx)), props: tm('props', () => buildProps(ctx)), blocks: tm('blocks', () => buildBlocks(ctx)) };
   const windows = tm('windows', () => buildWindows(ctx));   // windows, stone sills, door frames, roller shutters with their mechanism (Avihai 24.12.2026); after the blocks – the shutter boxes are theirs
   buildOwnerChangeZones(ctx);
+  tm('unitLayout', () => buildUnitLayout(ctx));   // doors, kitchens and furniture of the housing units, from the owner's sketch (data/architecture/unit-layout.json)
   buildPergola(ctx);   // ribs of the pergolas per the architect (data/architecture/pergola.json)
   buildAttention(ctx);   // red marks where two sheets disagree (Avihai 11.12.2026)
   buildOwnerElements(ctx);   // OC-12 / OC-13 – elements from the architectural plans, red, for Avihai's check

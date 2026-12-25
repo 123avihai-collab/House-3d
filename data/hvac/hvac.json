@@ -268,7 +268,7 @@
    "zone": "G-MAMAD",
    "floor": "ground",
    "eq": "s",
-   "point": "G-MAMAD-05",
+   "point": "G-MAMAD-06",
    "blow": [
     -0.374,
     -0.927
@@ -1458,7 +1458,7 @@
     ],
     [
      "נקודת חשמל",
-     "G-MAMAD-05"
+     "G-MAMAD-06"
     ],
     [
      "לאימות",

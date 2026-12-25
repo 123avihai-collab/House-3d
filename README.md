@@ -43,7 +43,7 @@ node tools/plumbing/editor_findings.mjs            # עורך הצנרת: ממצ
 
 ```
 index.html                 מעטפת הדף + importmap
-plans.html                 תוכניות קונסטרוקציה חיות (js/plans/, css/plans.css, data/plans/, tools/plans/). נפתח גם בתוך המודל: js/ui/plansView.js, לשונית "תוכניות"
+plans.html                 תוכניות קונסטרוקציה חיות (js/plans/, css/plans.css, data/plans/, tools/plans/). נפתח גם בתוך המודל: js/ui/plansView.js, כפתור "תוכניות" בשורה העליונה (js/ui/hub.js)
 editor.html                עורך צנרת דו-ממדי (js/editor/, css/editor.css) – docs/plumbing/editor.md
 css/app.css                עיצוב (RTL, מותאם לטלפון)
 js/
@@ -129,6 +129,7 @@ data/
   hvac/bodies.json           גופי המזגנים, המדחסים, הג'טים והגרילים מ-3D Builds (tools/hvac/pack_units.py, מקור: tools/hvac/units-3d; docs/verification/hvac-bodies.md)
   electrical/circuits.json   קווי החשמל: צנרת, חציבות, העלייה ולוח קומה א', כל הלוחות (tools/electrical/propose_circuits.py אחרי propose_units.py ו-propose_points.py; src/electrical/circuits.js, הלוח החי: live.js, boards.js, js/ui/panelView.js, הארון בלשונית תצוגה: js/ui/cabinet.js; docs/electrical/06-circuits-and-panel.md)
   (שליטה: js/tools/control.js, js/ui/controlPanel.js – תריסים מהמתג, תאורה לכל חדר, דלתות, מאזים)
+  (כל התוכניות בחלונות צפים, ו"מה סגור": js/ui/hub.js · data/decisions.json · נעילת מה שנסגר: tools/decisions.py · docs/verification/plans-hub.md)
   (תוכנית חשמל במבט על: js/ui/electricPlan.js · מרכז בקרה, כמה חלונות יחד: js/ui/center.js · קיר שחסר בחילוץ: tools/apply_missing_walls.py · הנמכות תקרה: tools/finishes/build_dropped_ceiling.py, src/finishes/dropped.js)
   structure/               כלונסאות, קו מרתף, חפירה (tools/extract_structure.py); קורות/רצפות/קירות (tools/extract_framing.py); בריכה (tools/extract_pool.py); שלד הקומות (tools/extract_floor.py → floor-ground.json, floor-first.json, floor-roof.json); מדרגות ופילר (tools/extract_stairs.py → stairs.json); חומות היקפיות (tools/extract_perimeter.py → perimeter.json); פתחים (tools/extract_openings.py → ../architecture/openings.json + חיתוך קירות הבטון – להריץ אחרי extract_floor.py ו-extract_framing.py); בדיקה עצמית tools/overlay_check.py; בדיקת תקרות ומעקות מול התוכניות tools/plan_check.py → docs/verification/plan-check.json
   config/                  תגיות, שכבות, כלים, קבועי תצוגה, חוקי מעטפת שכנים

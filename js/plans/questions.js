@@ -65,7 +65,7 @@ function store(k, v) { try { if (v === undefined) return localStorage.getItem(k)
 const MIN_W = 46;
 let qaState = 'hidden', cardState = 'open';
 let qaW = +store('pl:qaW') || 380, cardW = +store('pl:cardW') || 0;
-const mobile = () => matchMedia('(max-width: 760px)').matches;
+const mobile = () => (host.clientWidth || innerWidth) <= 760;   // the width of the plans themselves: they can stand in a window over the house
 function layout() {
   const st = host.style;
   st.setProperty('--qa-col', qaState === 'open' ? qaW + 'px' : qaState === 'min' ? MIN_W + 'px' : '0px');
@@ -99,6 +99,8 @@ function cardShell() {
   tb.addEventListener('click', () => setCard(cardState === 'hidden' ? 'open' : 'hidden'));
   resizer($('#pl-panel > .pl-rs'), 'pl:cardW', (w) => { cardW = w; layout(); });
   setCard(store('pl:cardState') || 'open', true);
+  // an element was picked while the card is folded and the plan is narrow: its card opens
+  new MutationObserver(() => { if (cardState === 'min' && mobile() && $('#pl-card [data-3d]')) setCard('open', true); }).observe($('#pl-card'), { childList: true });
 }
 // כשבוחרים אלמנט מסומן והרשימה פתוחה, ההערה שלו מודגשת ברשימה מימין
 function showInList() {

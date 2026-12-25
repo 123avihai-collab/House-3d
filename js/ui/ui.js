@@ -681,7 +681,7 @@ export class UI {
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
-      this.seeBox());
+      this.gypsumBox(), this.seeBox());
   }
 
   panel_sun() {
@@ -1162,6 +1162,7 @@ export class UI {
       info.comp?.meta.panel ? info.comp.meta.panel() : '',   // a live drawing of the element itself (the roller shutter)
       info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
+      /^DC-/.test(info.comp?.meta.id || '') ? h('div', { class: 'in' }, h('button', { class: 'primary', 'data-act': 'gypsum-off', onclick: () => { this.showInfo(null); const S = this.app.store; S.set({ layers: { ...S.get().layers, droppedCeiling: false, droppedFrame: false } }, { label: 'drop' }); this.toast('הגבס כבוי. להחזיר: תצוגה, "גבס (הנמכות תקרה)"'); } }, 'כבה גבס')) : '',
       (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.plans.open(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)
         return how ? h('details', { class: 'more how' }, h('summary', {}, 'איך בונים את זה'), h('ol', {}, how.map(x => h('li', {}, x))), h('div', { class: 'muted' }, HB.disclaimer)) : ''; })(),

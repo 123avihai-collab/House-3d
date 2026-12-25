@@ -5,6 +5,7 @@ import * as THREE from 'three';
 export class SearchTool {
   constructor(app) {
     this.app = app; this.sel = new THREE.Group(); app.viewer.scene.add(this.sel);
+    app.registry.onChange(() => { if (this.cur && !this.cur.object.visible) this.highlight(null); });   // a hidden element takes its outline with it
   }
   static norm(s) { return String(s || '').toUpperCase().replace(/[\s\-_.·'"׳]/g, ''); }
   find(q) {
@@ -29,7 +30,7 @@ export class SearchTool {
     return `${fl} · שלב: ${step}`;
   }
   highlight(it) {
-    this.sel.clear();
+    this.sel.clear(); this.cur = it || null;
     if (!it) { this.app.labels?.select(null); this.app.viewer.invalidate(); return; }
     it.object.updateMatrixWorld(true);
     it.object.traverse(o => {

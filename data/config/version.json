@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 66,
+ "model": 67,
  "date": "25.12.2026",
- "time": "05:39",
- "note": "כיבוי הגבס מהסרגל המהיר, בכפתור \"מוצג\"",
+ "time": "06:11",
+ "note": "כיבוי הגבס בלשונית \"תצוגה\" ובכרטיס של הגבס, וקו ההדגשה נעלם יחד עם מה שמכבים",
  "history": [
+  {
+   "model": 67,
+   "date": "25.12.2026",
+   "time": "06:11",
+   "note": "כיבוי הגבס בלשונית \"תצוגה\" ובכרטיס של הגבס, וקו ההדגשה נעלם יחד עם מה שמכבים"
+  },
   {
    "model": 66,
    "date": "25.12.2026",

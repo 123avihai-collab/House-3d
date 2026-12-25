@@ -262,8 +262,8 @@ export class UI {
       { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
       // the live structural plans and the list of what does not add up in the skeleton (Avihai 24.12.2026)
       { id: 'plans', icon: 'plans', label: 'תוכניות', tabs: [['plans', 'תוכניות ובדיקת שלד']] },
-      // every system that has a 3D Builds design, to edit it from here (Avihai 25.12.2026)
-      { id: 'systems', icon: 'edit', label: 'עריכה', tabs: [['systems', 'עריכת מערכות']] },
+      // everything that was made for the house, in the model or not, finished or not (Avihai 25.12.2026)
+      { id: 'systems', icon: 'edit', label: '3D Builds', tabs: [['systems', '3D Builds: מה יש ומה חסר']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },

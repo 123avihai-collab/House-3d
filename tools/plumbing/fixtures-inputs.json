@@ -1,0 +1,15 @@
+{
+ "_doc": "קלטים ל-tools/plumbing/build_fixtures.py: מידות המתקן הסמוי וגבהים. מיקום הקבועות לא כאן: הוא נקרא מתוכנית האדריכל.",
+ "product": {
+  "name": "Geberit Kombifix 110.302.00.5", "title": "מתקן סמוי לאסלה תלויה, לבנייה בתוך קיר בלוקים",
+  "width_m": 0.42, "height_m": 1.08, "depth_m": 0.12, "confirmed": "רוחב 42, גובה 108, עומק 12 ס\"מ, ביוב 90/110, מים 1/2\" – קטלוג ודפי מוצר (25.12.2026)",
+  "typical": {"drainCentre_m": 0.22, "bolts_m": 0.32, "boltSpacing_m": 0.18, "flushPipe_m": 0.355, "drainRadius_m": 0.045, "drainDepth_m": 0.07, "drainBelowFloor_m": 0.1},
+  "typicalNote": "גובה היציאה לביוב 22, הברגים 32 (מרווח 18), צינור ההדחה 35.5 ס\"מ מהריצוף: מקובל לאסלה תלויה, לא אומת מול שרטוט היצרן",
+  "maker": "catalog.geberit-global.com"
+ },
+ "niche": {"gap_m": 0.01, "depth_m": 0.12, "_doc": "הגומחה בבלוקים: המתקן ועוד 1 ס\"מ מכל צד לטיט (הנחה)"},
+ "wc": {"WC1@ground": {"wall": "BK-G7", "window": "G11"}, "WC2@ground": {"wall": "BK-G42", "window": "G13"}, "WC3@ground": {"wall": "BK-G4", "window": "G12"}, "WC1@first": {"wall": "BK-F67", "window": "F02"}, "WC2@first": {"wall": "BK-F54", "window": "F01"}},
+ "basin": {"rim_m": 0.85, "depth_m": 0.14, "note": "הקו והמקום לפי האדריכל. גובה השפה (85 ס\"מ מהריצוף) והעומק: מקובל, אין בתוכניות"},
+ "shower": {"note": "השטח לפי האדריכל. מתחת: עד הבטון (מילוי, איטום וריצוף). שיפוע וניקוז קווי: אין בתוכניות"},
+ "slabTop": {"ground": -0.15, "first": 3.7}, "finish": {"ground": 0.0, "first": 3.85}
+}

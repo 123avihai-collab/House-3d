@@ -124,6 +124,16 @@ class Finishes {
   // ---------------------------------------------------------------- geometry builders (positions + triangle -> surface map)
   // s.shift: the plaster brought forward to the plane of its wall surface (tools/finishes/flatten.py – one plane, varying
   // thickness); s.ext: [at a, at b] – the face extended to meet the next one at an outer corner (no slit)
+  // the wall round a concealed toilet frame stays open in the drawing, so the frame is seen at every step (display only, quantities unchanged)
+  wcHoles(s, L, ux, uy) {
+    const X = this.ctx.data.fixtures, out = [];
+    for (const w of X?.wc || []) {
+      const n = X.niches.find(c => c.id === `NI-${w.id}`), dx = w.faceITM[0] - s.a[0], dy = w.faceITM[1] - s.a[1], u = dx * ux + dy * uy, h = (n.s[1] - n.s[0]) / 2;
+      if (s.normal[0] * w.intoDir[0] + s.normal[1] * w.intoDir[1] > -0.95 || Math.abs(dx * s.normal[0] + dy * s.normal[1]) > n.depth_m / 2 || u + h < 0 || u - h > L) continue;
+      out.push({ s0: u - h, s1: u + h, z0: n.z[0], z1: n.z[1] });
+    }
+    return out;
+  }
   wallTris(s, off, z0 = s.z0, z1 = s.z1, holes = s.cuts ? [...(s.openings || []), ...s.cuts] : s.openings) {   // cuts: no plaster there (under the ground, behind an element, or another sheet covers it – tools/finishes/trim.py)
     const [ax, ay] = s.a, [bx, by] = s.b, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L;
     const [nx, ny] = s.normal; off += s.shift || 0;
@@ -132,7 +142,7 @@ class Finishes {
     const ov = this.D.seamOverlap_m || 0, ea = Math.max(ov, s.ext?.[0] || 0), eb = Math.max(ov, s.ext?.[1] || 0);
     // grid of cells cut by the openings (robust where an opening reaches the face edge – doors)
     const us = [-ea, L + eb], vs = [z0 - ov, z1 + ov];
-    const hs = (holes || []).filter(o => o.z1 > z0 && o.z0 < z1);
+    const hs = [...(holes || []), ...this.wcHoles(s, L, ux, uy)].filter(o => o.z1 > z0 && o.z0 < z1);
     for (const o of hs) { us.push(Math.max(-ea, o.s0), Math.min(L + eb, o.s1)); vs.push(Math.max(z0 - ov, o.z0), Math.min(z1 + ov, o.z1)); }
     const U = [...new Set(us.map(v => +v.toFixed(4)))].sort((a, b) => a - b), Z = [...new Set(vs.map(v => +v.toFixed(4)))].sort((a, b) => a - b);
     const out = [];

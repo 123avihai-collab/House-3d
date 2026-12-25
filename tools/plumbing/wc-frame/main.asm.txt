@@ -1,0 +1,27 @@
+partdown 3
+assembly "מתקן אסלה סמויה לקיר בלוקים" {
+  use frame_steel = part("frame.part")
+  use cistern = part("cistern.part")
+  use insulation = part("insulation.part")
+  use service_box = part("service_box.part")
+  use flush_pipe = part("flush_pipe.part")
+  use drain_bend = part("drain_bend.part")
+  use drain_cap = part("caps.part")
+  use flush_cap = part("flush_cap.part")
+  use rods = part("rod.part", copies: 2)
+  use water = part("water.part")
+  // הציר: y=0 פני הבלוקים, z=0 פני הריצוף
+  joint j_frame = fixed(world, frame_steel.o, same_way: true)
+  joint j_cistern = fixed(world, cistern.o, same_way: true)
+  joint j_insulation = fixed(world, insulation.o, same_way: true)
+  joint j_box = fixed(world, service_box.o, same_way: true)
+  joint j_flush = fixed(world, flush_pipe.o, same_way: true)
+  joint j_drain = fixed(world, drain_bend.o, same_way: true)
+  joint j_drain_cap = fixed(world, drain_cap.o, same_way: true)
+  joint j_flush_cap = fixed(world, flush_cap.o, same_way: true)
+  frame rod_l = place(origin: [-90 mm, 0, 320 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rod_r = place(origin: [90 mm, 0, 320 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j_rod_l = fixed(rod_l, rods[0].o, same_way: true)
+  joint j_rod_r = fixed(rod_r, rods[1].o, same_way: true)
+  joint j_water = fixed(world, water.o, same_way: true)
+}

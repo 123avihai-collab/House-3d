@@ -1,0 +1,22 @@
+partdown 3
+part "מיכל הדחה סמוי" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#3d4348"
+  bought
+  param tank_w = 352 mm in 300..360 mm "רוחב המיכל"
+  param depth = 120 mm in 80..120 mm "עומק המתקן"
+  // rough: צורת המיכל להמחשה. העומק 12 ס"מ לפי הקטלוג
+  sketch body_plan on xz(-120 mm) {
+    outline = polygon([[-tank_w / 2, 600 mm], [-60 mm, 545 mm], [60 mm, 545 mm], [tank_w / 2, 600 mm], [tank_w / 2, 1045 mm], [-tank_w / 2, 1045 mm]], corner: 22 mm)
+  }
+  body = extrude(body_plan, depth - 12 mm)
+  // צלעות הקשחה בחזית
+  sketch grooves_plan on body.front {
+    outline = rect(tank_w - 70 mm, 7 mm, center: [0, 660 mm], corner: 3 mm) + rect(tank_w - 70 mm, 7 mm, center: [0, 710 mm], corner: 3 mm) + rect(tank_w - 70 mm, 7 mm, center: [0, 760 mm], corner: 3 mm) + rect(tank_w - 70 mm, 7 mm, center: [0, 810 mm], corner: 3 mm)
+  }
+  grooves = cut(grooves_plan, depth: 4 mm)
+  // מקום לעמודים ולחיזוק האחורי
+  sketch strip on xz(-120 mm) { s = rect(400 mm, 34 mm, center: [0, 1065 mm]) }
+  soft = fillet(edges(body.front, body.sides), 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

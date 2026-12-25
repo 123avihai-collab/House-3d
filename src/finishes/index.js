@@ -7,6 +7,7 @@ import { wallRuns, countSlabs } from '../tiling/walls.js';
 import { Hatches } from '../tiling/hatches.js';
 import { PoolFinish } from '../tiling/pool.js';
 import { DroppedCeilings } from './dropped.js';
+import { Putty } from './putty.js';
 import { buildStoneCladding } from './stone.js';
 
 // Finishes layer (separate module): cement plaster (one light grey – the plaster stage, not the finish), reveals and
@@ -217,6 +218,7 @@ class Finishes {
     registry.defer(['roomLabels'], () => this.buildLabels());
     registry.defer(['wetTile'], () => this.buildWetTile());
     if (this.ctx.data.droppedBuild) registry.defer(['droppedCeiling', 'droppedFrame'], () => { this.dropped = new DroppedCeilings(this); this.dropped.build(); });
+    if (this.ctx.data.putty) { this.putty = new Putty(this); registry.defer(['puttyWalls'], () => this.putty.build()); if (this.ctx.data.droppedBuild) registry.defer(['puttyGypsum'], () => this.putty.buildGypsum()); }
   }
   add(obj, tags, meta) {
     this.ctx.scene.add(obj);
@@ -284,7 +286,7 @@ class Finishes {
   syncOverhead() {
     const app = this.app; if (!app) return;
     this.syncEdges();
-    if (!this.overhead?.length && !this.dropped) return;
+    if (!this.overhead?.length && !this.dropped && !this.putty?.items.length) return;
     const st = app.store.get(), sec = st.section || {}, cut = sec.hOn ? sec.hLevel : Infinity, eps = 0.003;
     const reg = this.ctx.registry;
     if (!this._beamIdx) {   // concrete beams by name, with their height range (built once – beams are not deferred)
@@ -301,8 +303,9 @@ class Finishes {
       const L = new Set(app.data.display.sectionCut?.wallCut?.ceilingSlabLayers || []);
       for (const it of reg.items) if (L.has(it.tags.layer)) { b.setFromObject(it.object); if (!b.isEmpty()) this._slabAt.push({ it, y0: b.min.y, y1: b.max.y }); }
     }
-    this.dropped?.sync(cut, z => { const sl = this._slabAt.filter(x => Math.abs(x.y0 - z) < 0.02); return !sl.length || sl.some(x => x.it.object.visible); });
-    for (const c of this.overhead || []) {
+    const slabOn = z => { const sl = this._slabAt.filter(x => Math.abs(x.y0 - z) < 0.02); return !sl.length || sl.some(x => x.it.object.visible); };
+    this.dropped?.sync(cut, slabOn); this.putty?.sync(cut, slabOn, st.layers.droppedCeiling !== false);
+    for (const c of [...(this.overhead || []), ...(this.putty?.over || [])]) {
       const o = c.userData.overhead;
       if (o.partitions) { c.visible = reg.items.some(i => i.tags.layer === 'unitPartitions' && i.object.visible); continue; }
       let on = cut > o.z + eps;
@@ -320,7 +323,7 @@ class Finishes {
   rebuildPlaster() {
     if (!this.plasterItems) return;   // never shown yet: built with the current types when first switched on
     this.ctx.registry.remove(this.plasterItems); this.items = this.items.filter(i => !this.plasterItems.includes(i));
-    this.buildPlaster();
+    this.buildPlaster(); this.putty?.rebuild();
     this.app?.store && this.ctx.registry.apply(this.app.store.get());
     this.app?.viewer.invalidate();
   }

@@ -71,6 +71,16 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
   info.override = ov;
   if (Math.abs(ov.moved - ov.net) > 0.001 || Math.abs(ov.back) > 0.001 || !ov.info.includes('טיח')) { failed = true; console.error(name, 'override failed', ov); }
   if (!info.offByDefault || info.lastGroup !== 'cladding' || info.undrawnPlaster || info.floorLayers < 4) { failed = true; console.error(name, 'layers check failed', info); }
+  // putty (שפכטל) over the interior plaster and the gypsum: switched on, never more than the plaster under it, gone with the boards
+  const pt = await page.evaluate(() => {
+    const a = window.__app, F = a.modules.finishes, P = F.putty, set = (o) => a.store.set({ layers: { ...a.store.get().layers, ...o } });
+    set({ puttyWalls: true, puttyGypsum: true, droppedCeiling: true });
+    const it = a.registry.items.filter(i => i.meta.kind === 'putty'), on = it.filter(i => i.object.visible).length, by = F.totals().byType, m2 = Object.values(P.m2).reduce((x, y) => x + y, 0), most = (by.interior || 0) + (by.skim || 0);
+    const boards = P.gyp.every(g => g.m.visible); set({ droppedCeiling: false }); const gone = P.gyp.every(g => !g.m.visible); set({ puttyWalls: false, puttyGypsum: false, droppedCeiling: true });
+    return { items: it.length, on, m2: +m2.toFixed(1), most: +most.toFixed(1), boards, gone, off: it.every(i => !i.object.visible) };
+  });
+  info.putty = pt;
+  if (pt.on < 7 || !(pt.m2 > pt.most * 0.7 && pt.m2 <= pt.most + 0.1) || !pt.boards || !pt.gone || !pt.off) { failed = true; console.error(name, 'putty check failed', pt); }
   // waterproofing heights from the panel (defaults 0.20 / 1.5 – provisional): area follows, rebuilt, back to the default
   const wp = await page.evaluate(async (dataWall) => {
     const a = window.__app, F = a.modules.finishes;

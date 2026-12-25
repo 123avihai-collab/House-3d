@@ -98,7 +98,7 @@ export class PlansHub {
       h('div', { class: 'btns' }, t.layers?.length ? h('button', { 'data-t': 'show', onclick: () => this.show(t.layers, t.system) }, 'בבית') : '', t.plan ? h('button', { 'data-t': 'plan', onclick: go[t.plan] }, 'תוכנית') : '', t.system ? h('button', { 'data-t': 'edit', onclick: () => { this.away(); this.app.ui.systems.open(t.system); } }, 'עיצוב') : '',
         h('button', { class: t.state === 'closed' ? 'hub-re' : 'primary', 'data-t': 'mark', onclick: () => this.set(t, t.state === 'closed' ? 'open' : 'closed') }, t.state === 'closed' ? 'פתיחה מחדש' : 'סגור')));
     const A = T.filter(t => t.state === 'closed'), B = T.filter(t => t.state !== 'closed');
-    return h('div', { class: 'hub-b' }, h('p', { class: 'muted' }, 'מה שסגור לא משתנה בלי שתבקש.'), h('h4', {}, `סגור (${A.length})`), ...A.map(card), h('h4', {}, `עוד פתוח (${B.length})`), ...B.map(card), this.where ? '' : h('p', { class: 'muted' }, 'הסימון נשמר בדפדפן הזה בלבד.'));
+    return h('div', { class: 'hub-b' }, h('p', { class: 'muted' }, 'מה שסגור לא משתנה בלי שתבקש.'), h('button', { 'data-t': 'center', onclick: () => this.panel('systems') }, 'מה נבנה ומה חסר: 3D Builds'), h('h4', {}, `סגור (${A.length})`), ...A.map(card), h('h4', {}, `עוד פתוח (${B.length})`), ...B.map(card), this.where ? '' : h('p', { class: 'muted' }, 'הסימון נשמר בדפדפן הזה בלבד.'));
   }
   async set(t, state) {
     const m = { state, date: new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' }), at: new Date().toISOString() }, was = this.mark[t.id]; this.mark = { ...this.mark, [t.id]: m }; this.draw();

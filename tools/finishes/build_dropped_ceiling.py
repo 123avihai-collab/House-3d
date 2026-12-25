@@ -84,7 +84,9 @@ for k, A in D['floors'].items():
                 if P.contains(Point((a[0] + b[0]) / 2 + nx * 0.004, (a[1] + b[1]) / 2 + ny * 0.004)): nx, ny = -nx, -ny
                 run = []; N = max(1, round(Ls / 0.05))
                 for i in range(N):
-                    q = Point(a[0] + (b[0] - a[0]) * (i + 0.5) / N + nx * 0.03, a[1] + (b[1] - a[1]) * (i + 0.5) / N + ny * 0.03); o = next((x for x in pieces if x is not p and D['floors'][x['area']]['floor'] == A['floor'] and x['poly'].contains(q)), None)
+                    q = Point(a[0] + (b[0] - a[0]) * (i + 0.5) / N + nx * 0.03, a[1] + (b[1] - a[1]) * (i + 0.5) / N + ny * 0.03)
+                    o = next((x for x in pieces if x is not p and (D['floors'][x['area']]['floor'] == A['floor'] or abs(x['h'] - h) < 0.5) and x['poly'].contains(q)   # the hall goes up through two floors
+                             ), None)
                     if A.get('rect'): top = p['z']
                     elif o and o['h'] > h + 0.005: top = min(o['h'], p['z'])
                     elif o: top = None

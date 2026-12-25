@@ -1084,7 +1084,7 @@ DISP_F = J('data/config/display.json')['finishes']
 FILLERS = FLAT.fillers(globals(), DISP_F['offset_m'], DISP_F.get('seamOverlap_m', 0), CFG.get('flattenMax_m', 0.08))
 REV_SPLIT = SIDES.split_reveals(globals()); print('reveals split at the frame:', REV_SPLIT)
 BASE = SIDES.base_strips(globals(), SKIN, CFG.get('skinGrid_m', 0.02)); FILLERS += BASE; print('base strips down to the slab:', len(BASE), round(sum(f['length'] * (f['z1'] - f['z0']) for f in BASE), 2), 'm2 (display only)')
-print('sheets drawn over their seams:', SIDES.close_seams(globals(), SKIN, CFG['bare']['seam_m'], CFG['bare']['slit_m']))
+print('sheets drawn over their seams:', SIDES.close_seams(globals(), SKIN, CFG['bare']['seam_m'], CFG['bare']['slit_m'], CFG['bare']['seamWide_m']))
 print('fillers:', len(FILLERS), round(sum(f['length'] * (f['z1'] - f['z0']) for f in FILLERS), 3), 'm2 (display only)')
 
 # ---------------------------------------------------------------- floors: area per room, skirting, the floor build-up layers (no plaster on floors)

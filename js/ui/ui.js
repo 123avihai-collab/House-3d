@@ -262,8 +262,8 @@ export class UI {
       // what works in the house: shutters, lamps, doors, the breakers (Avihai 24.12.2026)
       { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
       // the plans have a button of their own in the top bar (js/ui/hub.js, Avihai 25.12.2026); the list of what does not add up in the skeleton is under "בקרה"
-      // every system that has a 3D Builds design, to edit it from here (Avihai 25.12.2026)
-      { id: 'systems', icon: 'edit', label: 'עריכה', tabs: [['systems', 'עריכת מערכות']] },
+      // everything that was made for the house, in the model or not, finished or not (Avihai 25.12.2026)
+      { id: 'systems', icon: 'edit', label: '3D Builds', tabs: [['systems', '3D Builds: מה יש ומה חסר']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: 'review', label: 'בקרה', tabs: [['plans', 'בדיקת שלד'], ['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },

@@ -1,20 +1,38 @@
 import { ic } from './icons.js';
 
-// "עריכת מערכות" (Avihai 25.12.2026: "אני ארצה תמיד את הגישה ל-3D builds … להשאיר לי איזה מתג מעבר לעריכת המודל, לעריכת המזגן … כל דבר חייב את הקישור אליו"):
-// every system of the house that has a 3D Builds design opens here, live, over the model – from the list and from the card of an element.
-// The list, what of each design is in the model and which version of it: data/config/systems.json. A design does not flow into the house by itself: it is rebuilt with the tool named there.
-const STATE = { in: 'במודל', part: 'חלק במודל', trial: 'בניסוי', none: 'עוד לא במודל' };
+// The "3D Builds" centre (Avihai 25.12.2026: "יהיה לי מרכז … שלוחץ עליו אני מקבל את כל החלונות של כל מה שעשינו עד עכשיו, ואם הוא בתוך המודל או לא … או שהוא בבנייה"):
+// every topic of the house: finished or not, what is still missing, and how far it got on the way visualisation -> 3D Builds -> model. Everything that was made for it
+// opens from its card: the 3D Builds design and the pages here, live, over the model; a screen of the model itself in its place; the chat it was built in.
+// The list: data/config/systems.json. A design does not flow into the house by itself: it is rebuilt with the tool named there.
+const WORK = { build: 'בבנייה', done: 'גמור', todo: 'עוד לא התחיל' };
+const FILTERS = [['all', 'הכול', () => true], ['build', 'בבנייה', (s) => s.work === 'build'], ['todo', 'עוד לא התחיל', (s) => s.work === 'todo'], ['done', 'גמור', (s) => s.work === 'done'], ['out', 'לא במודל', (s) => s.state === 'none']];
 export class SystemsView {
-  constructor(app, h) { this.app = app; this.h = h; this.S = app.data.systems; }
+  constructor(app, h) { this.app = app; this.h = h; this.S = app.data.systems; this.all = [...this.S.systems, ...this.S.topics]; this.filter = 'all'; }
   get on() { return !!this.el; }
   of(comp) { const l = comp?.tags.layer; return l && this.S.systems.find(s => s.layers.includes(l)) || null; }
   item(s) { return this.app.registry.items.find(i => s.layers.includes(i.tags.layer) && (!s.first || i.meta.id === s.first)); }
 
   panel() {
-    const { h } = this, card = (s) => h('section', { class: 'sy-card', 'data-system': s.id }, h('div', { class: 'sy-h' }, h('b', {}, s.name), h('i', { class: 'sy-s ' + s.state }, STATE[s.state])), h('p', {}, s.inModel),
-      h('div', { class: 'btns' }, h('button', { class: 'primary', 'data-sy': 'edit', onclick: () => this.open(s.id) }, ic('edit'), 'עריכה'), s.layers.length ? h('button', { 'data-sy': 'show', onclick: () => this.show(s) }, 'הצג בבית') : ''));
-    return h('div', { class: 'systems' }, h('p', { class: 'muted' }, 'כל מערכת נפתחת לעריכה ב-3D Builds, מעל המודל.'), ...this.S.systems.map(card), h('p', { class: 'muted' }, this.S.note), h('p', { class: 'muted' }, this.S.later));
+    const { h } = this, box = h('div', { class: 'systems' }), draw = () => {
+      const f = FILTERS.find(q => q[0] === this.filter)[2], list = this.all.filter(f);
+      box.replaceChildren(h('div', { class: 'sy-f' }, FILTERS.map(([id, name, q]) => h('button', { 'data-f': id, class: id === this.filter ? 'on' : '', 'aria-pressed': String(id === this.filter), onclick: () => { this.filter = id; draw(); } }, name, h('b', {}, String(this.all.filter(q).length))))),
+        ...this.S.areas.flatMap(a => { const L = list.filter(s => s.area === a.id); return L.length ? [h('h4', {}, a.name), ...L.map(s => this.card(s))] : []; }), h('p', { class: 'muted' }, `${this.S.note} נבדק ${this.S.date}.`));
+    }; draw(); return box;
   }
+  steps(s) {   // the way of a topic: a visualisation, an exact design, the house
+    const T = [['הדמיה', s.also?.length ? 'yes' : 'no'], ['3D Builds', s.link ? 'yes' : 'no'], [s.state === 'old' ? 'במודל, גרסה ישנה' : s.state === 'in' ? 'במודל' : 'לא במודל', { in: 'yes', old: 'half', none: 'no' }[s.state]]];
+    return this.h('ol', { class: 'sy-w' }, T.map(([name, k]) => this.h('li', { class: k, title: { yes: 'יש', half: 'לא מעודכן', no: 'אין עדיין' }[k] }, name)));
+  }
+  card(s) {
+    const { h } = this, B = [];
+    if (s.link) B.push(h('button', { class: 'primary', 'data-sy': 'edit', onclick: () => this.open(s.id) }, ic('edit'), '3D Builds'));
+    if (s.go?.page) B.push(h('a', { class: 'sy-b', href: s.go.page, target: '_blank', rel: 'noopener' }, s.go.label)); else if (s.go) B.push(h('button', { 'data-sy': 'go', onclick: () => this.go(s.go) }, s.go.label));
+    if (s.layers?.length) B.push(h('button', { 'data-sy': 'show', onclick: () => this.show(s) }, 'הצג בבית'));
+    for (const p of s.also || []) B.push(h('button', { 'data-sy': 'page', onclick: () => this.open(s.id, p) }, p.label));
+    return h('section', { class: 'sy-card', 'data-system': s.id }, h('div', { class: 'sy-h' }, h('b', {}, s.name), h('i', { class: 'sy-s ' + s.work }, WORK[s.work])), this.steps(s),
+      h('p', {}, s.inModel), s.missing ? h('p', { class: 'sy-m' }, h('b', {}, 'חסר: '), s.missing) : '', B.length ? h('div', { class: 'btns' }, B) : '', s.chat ? h('a', { class: 'sy-c', href: s.chat.link, target: '_blank', rel: 'noopener' }, `השיחה: ${s.chat.label}`) : '');
+  }
+  go(g) { const { ui } = this.app; if (g.tab) return ui.openTab(g.tab); if (ui.isMobile()) ui.setPanel(false, false, false); ({ plan: () => ui.openPlan(), plans: () => ui.hub.open('plans'), center: () => ui.center.open() })[g.do](); }
   show(s) {
     const { app } = this, st = app.store.get(), it = this.item(s); if (!it) return;
     app.store.set({ layers: { ...st.layers, ...Object.fromEntries(s.layers.filter(l => !(s.optional || []).includes(l)).map(l => [l, true])) } }, { label: 'systems' }); if (app.ui.isMobile()) app.ui.setPanel(false, false, false);
@@ -22,19 +40,20 @@ export class SystemsView {
     if (s.view) app.ui.flyTo3(app.ui.isMobile() && s.view.phone || s.view);
   }
 
-  async open(id) {
-    const s = this.S.systems.find(q => q.id === id), { h, app } = this; if (!s) return; this.close();
-    const say = this.msg = h('span', { class: 'sy-msg' }, 'פותח את העיצוב…'), pane = h('section', { class: 'sy-embed', title: s.design }, h('div', { class: 'sy-fall' }, h('p', {}, s.design), h('a', { href: s.link, target: '_blank', rel: 'noopener' }, 'פתח את העיצוב')));
-    const pick = h('select', { 'aria-label': 'מערכת', onchange: (e) => this.open(e.target.value) }, this.S.systems.map(q => h('option', { value: q.id }, q.name))); pick.value = id;
-    const el = this.el = h('div', { class: 'sy', role: 'dialog', 'aria-label': 'עריכת מערכות' }, h('div', { class: 'sy-top' }, pick, say, h('a', { class: 'sy-a', href: s.link, target: '_blank', rel: 'noopener' }, 'חלון מלא'), h('button', { class: 'sy-x', title: 'חזרה לבית', onclick: () => this.close() }, 'חזרה לבית')),
-      h('p', { class: 'sy-how' }, `אחרי שינוי כותבים לי בצ'אט: `, h('b', {}, `עדכן ${s.word}`), ', והוא נכנס לבית.'), pane);
+  // page: another page of the same topic (a visualisation), not its 3D Builds design
+  async open(id, page) {
+    const s = this.all.find(q => q.id === id), { h, app } = this, link = page?.link || s?.link, title = page?.label || s?.design; if (!link) return; this.close();
+    const say = this.msg = h('span', { class: 'sy-msg' }, 'פותח את העיצוב…'), pane = h('section', { class: 'sy-embed', title }, h('div', { class: 'sy-fall' }, h('p', {}, title), h('a', { href: link, target: '_blank', rel: 'noopener' }, 'פתח את העיצוב')));
+    const pick = h('select', { 'aria-label': 'מערכת', onchange: (e) => e.target.value && this.open(e.target.value) }, this.S.systems.map(q => h('option', { value: q.id }, q.name)), page ? h('option', { value: '' }, title) : ''); pick.value = page ? '' : id;
+    const el = this.el = h('div', { class: 'sy', role: 'dialog', 'aria-label': '3D Builds' }, h('div', { class: 'sy-top' }, pick, say, h('a', { class: 'sy-a', href: link, target: '_blank', rel: 'noopener' }, 'חלון מלא'), h('button', { class: 'sy-x', title: 'חזרה לבית', onclick: () => this.close() }, 'חזרה לבית')),
+      page ? '' : h('p', { class: 'sy-how' }, `אחרי שינוי כותבים לי בצ'אט: `, h('b', {}, `עדכן ${s.word}`), ', והוא נכנס לבית.'), pane);
     document.body.append(el); this.esc = (e) => { if (e.key === 'Escape') this.close(); }; addEventListener('keydown', this.esc);
     this.was = app.viewer.paused; app.viewer.paused = true;   // the house rests while a design is open: two 3D pages at once are heavy on a phone
     const E = await window.claude?.use?.('embed').catch(() => null), live = this.el === el; if (!live) return;
     const fail = () => { if (this.el === el) say.textContent = 'לא נפתח כאן. לחץ "חלון מלא"'; };
     if (!E?.render) return fail();
     try {
-      const r = await E.render(pane, { server: 'Artifacts', tool: 'render_artifact', input: { slug: s.link }, theme: 'light' }); if (this.el !== el) { r?.remove?.(); return; }
+      const r = await E.render(pane, { server: 'Artifacts', tool: 'render_artifact', input: { slug: link }, theme: 'light' }); if (this.el !== el) { r?.remove?.(); return; }
       this.r = r; const st = (x) => { if (this.el !== el) return; if (x === 'live') say.textContent = ''; else if (x === 'blocked' || x === 'fallback') fail(); }; st(r?.status); r?.onStatus?.(q => st(q.status));
     } catch { fail(); }
   }

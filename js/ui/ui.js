@@ -10,6 +10,7 @@ import { electricBoard } from './electricBoard.js';
 import { ElectricPlan } from './electricPlan.js';
 import { tilePanel } from './tilePanel.js';
 import { PlansView } from './plansView.js';
+import { TilePlans } from './tilePlans.js';
 import { SystemsView } from './systems.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
@@ -265,7 +266,7 @@ export class UI {
       { id: 'systems', icon: 'edit', label: 'עריכה', tabs: [['systems', 'עריכת מערכות']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
       { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
-      { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
+      { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
     ];
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
     const placed = new Set(this.sections.flatMap(x => x.tabs.map(t => t[0])));
@@ -459,7 +460,6 @@ export class UI {
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
-    if (s.tileZones) R.push({ k: 'tile', t: 'ריצוף: מוצגים רק חלק מהאזורים', b: 'כל האזורים', p: { tileZones: null } });
     if (s.elShow && !s.elCircuit) R.push({ k: 'elShow', t: `חשמל: מוצגים רק ${this.app.modules.electrical.circuits.KINDS.filter(k => k.ids.some(i => s.elShow.includes(i))).map(k => k.label).join(', ') || 'הקווים שנבחרו'}`, b: 'כל הקווים', p: { elShow: null } });
     if (s.elCircuit) R.push({ k: 'elLine', t: `חשמל: מוצג רק קו ${s.elCircuit}`, b: 'כל הקווים', p: { elCircuit: null } });
     if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'שקיפות: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
@@ -965,7 +965,6 @@ export class UI {
       h('div', { class: 'btns' }, h('button', { onclick: () => this.copy(list.map(({ item, info, key }) => `${T.checks[key]?.ok ? '✓' : '☐'} ${idOf(item.meta)} ${item.meta.name || ''}\n` + info.map(([k, v]) => `   ${k}: ${v}`).join('\n') + (T.checks[key]?.note ? `\n   הערה: ${T.checks[key].note}` : '')).join('\n'), 'רשימת הביקורת הועתקה') }, '📋 העתק רשימה')));
   }
 
-  panel_tiling() { return this.app.modules?.finishes?.tiling?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני ריצוף'); }
   panel_finishes() { return this.app.modules?.finishes?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני גמרים'); }
   panel_hvac() { return hvacPanel(this.app, h); }
   panel_operate() { return controlPanel(this.app, h); }
@@ -1030,6 +1029,7 @@ export class UI {
   get systems() { return this.systemsView ||= new SystemsView(this.app, h); }
   panel_systems() { return this.systems.panel(); }
   get plan() { return this.ePlan ||= new ElectricPlan(this.app, h); }
+  openTiles(id, tab) { (this.tilePlans ||= new TilePlans(this.app, h)).open(id, tab); }
   openPlan(floor) { this.plan.mode = 'points'; this.plan.open(floor); }
   openLine(id) { if (this.center?.on) this.center.toPlan(null, id || null); else this.plan.openLine(id); }
 

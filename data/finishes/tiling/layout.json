@@ -1,147 +1,166 @@
 {
- "_doc": "בחירות הריצוף לכל אזור (מפתח = מפתח החדר ב-data/architecture/rooms.json). המקור החי – מסד הארטיפקט (collection \"tiling\"), שאביחי ממלא בסדנת הריצוף; הקובץ הזה = עותק שנשמר בריפו (נטען כברירת מחדל לפני המסד). ריק = טרם נבחר אריח.",
- "source": "סדנת הריצוף – בחירות אביחי (src/tiling)",
- "status": "provisional",
- "rooms": {
-  "first@balcony-1": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "first@balcony-2": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:GS2": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:GS3": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:GS4": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:GS5": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:GS6": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:GS8": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:H1": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  },
-  "ext:H2": {
-   "size": "60x120",
-   "finish": "outdoorGrey",
-   "pattern": "grid",
-   "direction": "across",
-   "origin": "center",
-   "joint_mm": 3,
-   "du_cm": -50.1,
-   "dv_cm": -2.5,
-   "spare_pct": 5,
-   "grout": "grey",
-   "product": "",
-   "grid": "ext"
-  }
+ "_doc": "נקודת ההתחלה הטובה ביותר של כל פריסה (הזזה בס\"מ), מחושבת מראש. נוצר ע\"י tools/finishes/lay_tiles.mjs, לא לערוך ידנית. שינוי בתוכניות הריצוף מחושב במקום.",
+ "source": "src/tiling/plan.js; data/finishes/tiling/design.json",
+ "auto": {
+  "ground@179599.75,576240.00|1.2x1.2|grid|along|3|look": [
+   -11.2,
+   52.6
+  ],
+  "ground@179599.75,576240.00|1.2x1.2|grid|along|3|save": [
+   -15,
+   -15
+  ],
+  "first@179601.75,576240.25|1.2x1.2|grid|along|3|look": [
+   0,
+   31.3
+  ],
+  "first@179601.75,576240.25|1.2x1.2|grid|along|3|save": [
+   -47,
+   0
+  ],
+  "ground@179593.50,576237.50|0.6x0.6|grid|along|3|look": [
+   0,
+   26.3
+  ],
+  "ground@179593.50,576237.50|0.6x0.6|grid|along|3|save": [
+   1.9,
+   3.8
+  ],
+  "ground@179593.25,576243.50|0.6x0.6|grid|along|3|look": [
+   16.3,
+   13.2
+  ],
+  "ground@179593.25,576243.50|0.6x0.6|grid|along|3|save": [
+   3.8,
+   7.5
+  ],
+  "first@179596.50,576244.25|0.6x0.6|grid|along|3|look": [
+   26.3,
+   -19.5
+  ],
+  "first@179596.50,576244.25|0.6x0.6|grid|along|3|save": [
+   10.4,
+   -2.9
+  ],
+  "first@179595.25,576241.00|0.6x0.6|grid|along|3|look": [
+   10.7,
+   -19.5
+  ],
+  "first@179595.25,576241.00|0.6x0.6|grid|along|3|save": [
+   11.3,
+   3.8
+  ],
+  "unit@179593.75,576242.50#bed1|0.6x0.6|grid|along|3|look": [
+   15.1,
+   -19.5
+  ],
+  "unit@179593.75,576242.50#bed1|0.6x0.6|grid|along|3|save": [
+   15.1,
+   22.6
+  ],
+  "unit@179593.75,576242.50#bed2|0.6x0.6|grid|along|3|look": [
+   0,
+   -1.3
+  ],
+  "unit@179593.75,576242.50#bed2|0.6x0.6|grid|along|3|save": [
+   -2.8,
+   -0.9
+  ],
+  "ground@179596.50,576247.50|0.2x1.2|third|across|2|look": [
+   -27.5,
+   6.1
+  ],
+  "ground@179596.50,576247.50|0.2x1.2|third|across|2|save": [
+   7.5,
+   7
+  ],
+  "ground@179593.00,576246.75|0.6x0.6|grid|along|3|look": [
+   10.7,
+   26.3
+  ],
+  "ground@179593.00,576246.75|0.6x0.6|grid|along|3|save": [
+   2.9,
+   26.4
+  ],
+  "ground@179590.25,576238.50|0.6x0.6|grid|along|3|look": [
+   18.2,
+   14.5
+  ],
+  "ground@179590.25,576238.50|0.6x0.6|grid|along|3|save": [
+   1.9,
+   -0.9
+  ],
+  "ground@179595.75,576236.75|1.2x1.2|grid|along|3|look": [
+   57.6,
+   0
+  ],
+  "ground@179595.75,576236.75|1.2x1.2|grid|along|3|save": [
+   58.2,
+   0
+  ],
+  "first@179592.75,576244.25|0.6x0.6|grid|along|3|look": [
+   10.7,
+   10.7
+  ],
+  "first@179592.75,576244.25|0.6x0.6|grid|along|3|save": [
+   0,
+   11.3
+  ],
+  "first@179592.00,576242.50|0.6x0.6|grid|along|3|look": [
+   10.7,
+   10.7
+  ],
+  "first@179592.00,576242.50|0.6x0.6|grid|along|3|save": [
+   0,
+   11.3
+  ],
+  "unit@179593.75,576242.50#bath1|0.6x0.6|grid|along|3|look": [
+   15.1,
+   -16.3
+  ],
+  "unit@179593.75,576242.50#bath1|0.6x0.6|grid|along|3|save": [
+   10.4,
+   -3.8
+  ],
+  "unit@179593.75,576242.50#bath2|0.6x0.6|grid|along|3|look": [
+   0,
+   -18.2
+  ],
+  "unit@179593.75,576242.50#bath2|0.6x0.6|grid|along|3|save": [
+   0,
+   -2.9
+  ],
+  "ground@179590.75,576241.00|0.6x0.6|grid|along|3|look": [
+   0,
+   -22.6
+  ],
+  "ground@179590.75,576241.00|0.6x0.6|grid|along|3|save": [
+   27.3,
+   -22.6
+  ],
+  "unit@179593.75,576242.50#living1|0.6x0.6|grid|along|3|look": [
+   -5.6,
+   0
+  ],
+  "unit@179593.75,576242.50#living1|0.6x0.6|grid|along|3|save": [
+   21.7,
+   6.6
+  ],
+  "unit@179593.75,576242.50#living2|0.6x0.6|grid|along|3|look": [
+   -18.2,
+   8.1
+  ],
+  "unit@179593.75,576242.50#living2|0.6x0.6|grid|along|3|save": [
+   -1.9,
+   24.5
+  ],
+  "grid:ext|0.6x1.2|third|across|3|look": [
+   60.1,
+   -3.7
+  ],
+  "grid:ext|0.6x1.2|third|across|3|save": [
+   60.1,
+   24.1
+  ]
  }
 }

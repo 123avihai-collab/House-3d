@@ -51,6 +51,8 @@ export class PlansView {
       h('div', { class: 'btns' }, ...sheets.map(([id, t]) => h('button', { class: 'small', 'data-plans': id, onclick: () => this.open(id) }, `${t} ${id}`))),
       h('button', { class: 'wide', 'data-plans': 'qa', onclick: async () => { await this.open(); (await this.api).questions(); } }, 'השאלות וההערות שלך לתוכניות'),
       h('button', { class: 'wide', 'data-plans': 'house', onclick: () => app.ui.openPlan() }, 'תוכנית הבית עם המפסקים'),
+      ...(app.modules.finishes?.tiling ? [h('h4', {}, 'תוכניות ריצוף'), h('button', { class: 'primary wide', 'data-plans': 'tiles', onclick: () => app.ui.openTiles('central') }, 'פריסה, חומרים וכמויות'),
+        h('div', { class: 'btns' }, ...[['central', 'חלל מרכזי'], ['corridors', 'מסדרונות'], ['stairs', 'מדרגות פנים'], ['bedrooms', 'חדרי שינה'], ['parents', 'חדר הורים'], ['WC2@ground', 'חדרי רחצה'], ['outdoor', 'ריצוף חוץ'], ['pool', 'בריכה ופסיפס'], ['coping', 'קופינג'], ['materials', 'חומרים'], ['order', 'כמויות']].map(([k, t]) => h('button', { class: 'small', 'data-plans': 'tiles-' + k, onclick: () => app.ui.openTiles(k) }, t)))] : []),
       ...(app.data.hvac && app.data.hvacCalc ? [h('h4', {}, 'תוכניות מיזוג'), h('p', { class: 'muted' }, 'הצעה, אין תוכנית יועץ.'),
         h('div', { class: 'btns' }, ...[['ground', 'קומת קרקע'], ['first', "קומה א'"], ['roof', 'גג'], ['unit', 'יחידות הדיור']].map(([f, t]) => h('button', { class: 'small', 'data-plans': 'hvac-' + f, onclick: () => openHvacPlan(app, h, 'plan', f) }, t))),
         h('div', { class: 'btns' }, ...[['calc', 'חישוב לכל חלל'], ['ideas', 'רעיונות להסתרה'], ['three', 'תלת ממד']].map(([m, t]) => h('button', { class: 'small', 'data-plans': 'hvac-' + m, onclick: () => openHvacPlan(app, h, m) }, t)))] : []),

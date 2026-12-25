@@ -532,10 +532,15 @@
   "explodeGap_m": 0.12,
   "_explodeGap": "הרחקת שכבות הריצוף (תצוגה בלבד): כל שכבה מוגבהת במרווח הזה מעל השכבה שמתחתיה, כדי לראות כל שכבה ועוביה. לא מידה – המיקום האמיתי בכיבוי ההרחקה"
  },
+ "tilePlans": {
+  "_doc": "תוכניות הריצוף (js/ui/tilePlans.js, js/ui/tileCanvas.js), קבועי תצוגה בלבד",
+  "paper": "#f3f5f8", "concrete": "#a7adb4", "dim": "#1f5fa8", "line": "rgba(70, 52, 30, .62)", "pick": "#0a6cff", "opening": "#e3ecf5",
+  "cut": "rgba(33, 118, 255, .16)", "narrow": "rgba(255, 145, 0, .55)", "sliver": "rgba(224, 32, 32, .7)",
+  "dim_m": 0.55, "wallGap_m": 0.5, "margin_px": 14, "tools_px": 52, "minJoint_px": 1.1, "label_px": 17, "maxZoom_px": 900, "texture_px": 1024,
+  "icon": { "w": 46, "h": 34, "tile": 20, "joint": 1.6 }
+ },
  "tiling": {
-  "_doc": "תצוגת סדנת הריצוף (src/tiling) – קבועי תצוגה בלבד.",
-  "narrowColor": "#ffa726",
-  "sliverColor": "#e53935",
+  "_doc": "האריחים במודל (src/tiling/design.js), קבועי תצוגה בלבד.",
   "viewDistance": 1.1,
   "jointMinPx": 1.0,
   "envMapIntensity": 0.9,
@@ -544,8 +549,6 @@
   "ambientScale": 0.7,
   "_neutralAmbient": "אור מפוזר על האריחים: 1 = ניטרלי (כמו אור שחוזר מתקרה וקירות לבנים) במקום השמיים הכחולים של ה-HDRI, שמשטיפים את הגוון החם. ambientScale – עוצמתו. כוונון מול תמונת AT12625 (docs/verification/tiling.md).",
   "_interiorSun": "שמש ישירה על האריחים – חלק (0–1). במבט מלמעלה, כשהתקרה מוסתרת, השמש פוגעת ישר ברצפה, ובגוונים בהירים הצבע נשרף ללבן (ACES). רצפה פנימית מוארת בפועל בעיקר באור מפוזר, לכן מחלישים רק את הישיר. 1 = בלי שינוי.",
-  "gridColor": "#d32f2f",
-  "gridPx": 2.2,
   "exteriorGrid_m": 0.5,
   "_exteriorGrid": "ריצוף חוץ: שכבות על משטח בשיפוע מחולקות לתאים של 0.5 מ' כדי לעקוב אחרי פני הריצוף (תצוגה בלבד)",
   "riserJointShade": 0.75,

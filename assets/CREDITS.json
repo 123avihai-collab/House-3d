@@ -243,5 +243,53 @@
   },
   "license": "CC0",
   "url": "https://ambientcg.com/a/Plaster003"
+ },
+ "marble_012": {
+  "name": "Marble 012, brightened",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Marble012"
+ },
+ "marble_016": {
+  "name": "Marble 016",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Marble016"
+ },
+ "marble_020": {
+  "name": "Marble 020",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Marble020"
+ },
+ "travertine_009": {
+  "name": "Travertine 009",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Travertine009"
+ },
+ "terrazzo_013": {
+  "name": "Terrazzo 013",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Terrazzo013"
+ },
+ "concrete_tile": {
+  "name": "Concrete 016, brightened",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Concrete016"
  }
 }

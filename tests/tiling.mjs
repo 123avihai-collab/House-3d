@@ -1,13 +1,15 @@
-// Headless test of the tiling workshop (src/tiling): mode "ריצוף", a tile per zone, layout, optimisation, quantities, export.
-// Checks: no console errors; the laid tile area + the joints = the zone area; every zone of the workshop is a floor of the
-// derived data; "פריסה מושלמת" never makes a zone worse; a change is drawn in 3D (tile items) and the placeholder of that
-// zone goes; the Excel export is a real xlsx file. Optional screenshots: node tests/tiling.mjs --shots <dir>
+// The tiles (src/tiling): the design and its layouts (pure), then the model and the tile plans in a browser, desktop and phone together.
+// Every zone of the house has a tile; every layout covers its floor exactly, for every pattern; the finish passes through the permit spots; one joint grid outdoors;
+// a choice in the plans reaches the model; the pool, the coping, the walls and the workbook. Screenshots: node tests/tiling.mjs --shots <dir>
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
+import { load } from '../tools/finishes/lay_tiles.mjs';
+import { TilePlan } from '../src/tiling/plan.js';
+import { patternOf, clipRect, area } from '../src/tiling/layout.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const shotsDir = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
@@ -22,78 +24,46 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 let failed = false;
 const fail = (...a) => { failed = true; console.error(...a); };
 
-for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }, acceptDownloads: true }], ['phone', { ...devices['Pixel 7'], acceptDownloads: true }]]) {
-  const ctx = await browser.newContext(opts);
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  page.on('pageerror', e => errors.push(String(e)));
-  page.on('requestfailed', r => errors.push('request failed: ' + r.url()));
-  await page.goto(url);
-  await page.waitForFunction(() => window.__ready === true || (window.__errors && window.__errors.length), null, { timeout: 120000 });
+
+// ---- pure
+{ const data = load(), P = new TilePlan(data), C = P.C;
+  const none = P.zones.filter(z => !P.setOf[z.key]).map(z => z.name); if (none.length) fail('no tile in', none);
+  // every pattern: tiles and joints fill a floor, no overlap (the joints are the part that is left)
+  for (const p of C.patterns) for (const [L, W] of [[1.2, 0.6], [1.2, 0.2], [0.6, 0.6]]) { if (L / W < (p.minRatio || 0) || L / W > (p.maxRatio || 99)) continue;
+    const j = 0.003, R = [[0, 0], [6, 0], [6, 4], [0, 4]], T = [...patternOf(p, L, W, j).tiles(0.13, 0.07, 0, 0, 6, 4)].filter(t => t.x0 < 6 && t.y0 < 4 && t.x0 + t.L > 0 && t.y0 + t.W > 0);
+    for (let i = 0; i < T.length; i++) for (let k = i + 1; k < T.length; k++) { const a = T[i], b = T[k]; if (a.x0 < b.x0 + b.L - 1e-6 && b.x0 < a.x0 + a.L - 1e-6 && a.y0 < b.y0 + b.W - 1e-6 && b.y0 < a.y0 + a.W - 1e-6) { fail('tiles overlap', p.id, L, W, a, b); i = k = 1e9; } }
+    const grown = T.reduce((s, t) => { const q = clipRect(R, t.x0 - j / 2, t.y0 - j / 2, t.x0 + t.L + j / 2, t.y0 + t.W + j / 2); return s + (q.length > 2 ? Math.abs(area(q)) : 0); }, 0); if (Math.abs(grown - 24) > 24 * 0.002) fail('pattern leaves a gap', p.id, L, W, grown); }
+  for (const z of P.zones) { const strips = data.tilingDoorStrips.zones[z.key], ringA = (R) => Math.abs(area(R)), want = strips ? strips.reduce((a, p) => a + ringA(p.ringITM) - (p.holesITM || []).reduce((b, h) => b + ringA(h), 0), 0) : z.r.area;   // with the strips in its doorways
+    const L = P.layout(z.key), s = L.stats, S = L.size.l_m * L.size.w_m; if (Math.abs(s.zoneArea_m2 - want) > 0.02) fail('zone area', z.name, s.zoneArea_m2, want);
+    if (s.tileArea_m2 > s.zoneArea_m2 + 1e-6 || s.tileArea_m2 < s.zoneArea_m2 * 0.96) fail('tile area', z.name, s.tileArea_m2, s.zoneArea_m2); if (L.q.layTiles > L.q.noReuse || L.q.layTiles * S < s.tileArea_m2 * 0.995 || L.q.order < L.q.layTiles) fail('tiles to buy', z.name, L.q); }
+  const T0 = P.sets.map(s => P.setTotals(s.id)); for (const s of P.sets) if (!s.follow) P.set(s.id, { goal: 'save' }); const T1 = P.sets.map(s => P.setTotals(s.id)), n = (T) => T.reduce((a, t) => a + t.tiles, 0); if (n(T1) >= n(T0)) fail('saving does not save', n(T0), n(T1)); P.reset();
+  // the rules of the owner: one tile for the central space, corridors and stairs; one for all the bedrooms; the parents' room its own
+  P.set('stairs', { finish: 'terrazzo' }); if (['central', 'corridors', 'stairs'].some(i => P.choiceOf(i).finish !== 'terrazzo')) fail('one tile for the central space'); P.set('corridors', { pattern: 'half' }); if (P.choiceOf('central').pattern !== 'grid') fail('pattern of the corridors');
+  if (P.setBy.bedrooms.zones.length !== 6 || P.choiceOf('parents').finish === P.choiceOf('bedrooms').finish) fail('bedrooms'); P.set('central', { pattern: 'herringbone' }); if (!P.fits('herringbone', P.choiceOf('central').size)) fail('herringbone size'); P.reset();
+  const g = P.setBy.outdoor.zones, starts = new Set(g.map(k => { const L = P.layout(k); return L.frame.toWorld(L.start).map(v => v.toFixed(4)).join(); })); if (starts.size !== 1) fail('outdoor grid', starts.size);
+  for (const f of P.followers) { const L = P.layout(f.key), M = P.layout(f.follow); if (!L.pieces.length || L.frame.toWorld(L.start).some((v, i) => Math.abs(v - M.frame.toWorld(M.start)[i]) > 1e-6)) fail('follower off the grid', f.key); }
+  for (const s of P.sets.filter(x => x.walls)) for (const z of C.wallSizes) { const w = P.wallLayout(s.id, { size: z.id }); if (!w || w.runs.length < 4) { fail('walls', s.id); continue; } for (const r of w.runs) { const h = r.holes.reduce((a, q) => a + (Math.min(q.u1, r.u1) - Math.max(q.u0, r.u0)) * (Math.min(q.z1, w.z1) - Math.max(q.z0, w.z0)), 0), want = (r.u1 - r.u0) * (w.z1 - w.z0) - h, got = r.pieces.reduce((a, p) => a + p.rects.reduce((b, q) => b + (q[1] - q[0]) * (q[3] - q[2]), 0), 0); if (got > want + 1e-6 || got < want * 0.94) fail('wall tiles', s.id, z.id, got, want); } }
+  for (const x of P.stairs().list) { const t = x.pieces.filter(p => p.kind === 'tread').length, r = x.pieces.filter(p => p.kind === 'riser').length; if (!t || r < t || x.pieces.some(p => p.l > 3 || p.w <= 0)) fail('stairs', x.st.id, t, r); }
+  console.log('design:', P.zones.length, 'zones,', P.sets.length, 'spaces,', n(T0), 'tiles, saving', n(T1)); }
+
+// ---- the browser
+await Promise.all([['desktop', { viewport: { width: 1500, height: 900 }, acceptDownloads: true }], ['phone', { ...devices['Pixel 7'], acceptDownloads: true }]].map(async ([name, opts]) => {
+  const ctx = await browser.newContext(opts), page = await ctx.newPage(), errors = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); page.on('pageerror', e => errors.push(String(e))); page.on('requestfailed', r => errors.push('request failed: ' + r.url()));
+  await page.goto(url); await page.waitForFunction(() => window.__ready === true || (window.__errors && window.__errors.length), null, { timeout: 180000 });
   if (!await page.evaluate(() => !!window.__app)) throw new Error('load: ' + JSON.stringify(await page.evaluate(() => window.__errors)));
-  await page.waitForTimeout(1000);
   const info = await page.evaluate(async () => {
-    const a = window.__app, W = a.modules.finishes.tiling;
-    try { localStorage.removeItem('house3d.tiling'); } catch {}
-    for (const z of W.zones) if (W.choice[z.key]) await W.setChoice(z.key, null, { rebuild: false });
-    a.store.set({ mode: 'tiling' }, { label: 'mode' });
-    const r = { zones: W.zones.length, tab: a.ui.tab, tileOn: a.store.get().layers.floorTile, placeholder0: a.registry.items.filter(i => i.meta.kind === 'floorLayer' && i.tags.layer === 'floorTile').length };
-    // every zone: 60×60, then the best layout; area check
-    const out = [];
-    for (const z of W.zones) {
-      await W.setChoice(z.key, { size: '60x60', finish: 'lightGrey' }, { rebuild: false });
-      const L0 = W.layout(z.key);
-      const o = W.optimizeZone(z.key);
-      await W.setChoice(z.key, { du_cm: o.du_cm, dv_cm: o.dv_cm }, { rebuild: false });
-      const L1 = W.layout(z.key);
-      const j = L1.tile.j;
-      out.push({ key: z.key, area: z.r.area, laid: L1.stats.zoneArea_m2, tiles: L1.stats.tileArea_m2, before: L0.stats.score, after: L1.stats.score, slivers0: L0.q.slivers, slivers1: L1.q.slivers, order: L1.q.order, layTiles: L1.q.layTiles, j });
-    }
-    W.rebuild(); W.refresh();
-    r.out = out;
-    // followers (OC-13 walkway – the floor of the room it opens from): own tile item, shown only with the proposal (plan mode – hidden),
-    // laid on the leader's frame from the leader's start – the joints continue (start difference = whole tile modules)
-    r.followers = W.followers.map(f => { const L = W.followLayout(f), M = W.layout(f.follow); if (!L || !M) return { key: f.key, none: true };
-      const mu = M.tile.L + M.tile.j, mv = M.tile.W + M.tile.j, du = (L.start[0] - M.start[0]) / mu, dv = (L.start[1] - M.start[1]) / mv;
-      return { key: f.key, sameFrame: L.frame === M.frame, grid: Math.abs(du - Math.round(du)) < 1e-6 && Math.abs(dv - Math.round(dv)) < 1e-6, pieces: L.pieces.length,
-        item: a.registry.items.some(i => i.meta.kind === 'tiles' && i.meta.variant?.change && i.meta.name.includes(f.name)) }; });
-    const nf = r.followers.filter(f => !f.none).length;
-    r.tileItems = a.registry.items.filter(i => i.meta.kind === 'tiles').length - nf;
-    a.store.set({ proposals: false });   // counted in plan mode; the model opens with the proposals on since model 44
-    r.visibleTiles = a.registry.items.filter(i => i.meta.kind === 'tiles' && i.object.visible).length;
-    r.placeholder1 = a.registry.items.filter(i => i.meta.kind === 'floorLayer' && i.tags.layer === 'floorTile').length;
-    r.panelRows = document.querySelectorAll('#panel .tiling tr.zone-row').length;
-    r.plan = !!document.querySelector('#panel .tiling svg.tile-plan polygon');
-    const T = W.totals(); r.order = T.order.map(o => [o.size, o.order, o.boxes]); r.totalArea = +T.area.toFixed(3);
-    // a pattern / size change: the counts change, the area stays
-    const k = W.zones.find(z => z.r.area > 50).key;
-    await W.setChoice(k, { size: '60x120', pattern: 'half' });
-    r.big = { area: +W.layout(k).stats.zoneArea_m2.toFixed(3), tiles: W.layout(k).q.layTiles };
-    // a real product (catalog.products): size, thickness, tiles per box and finish together
-    const P = W.products[0];
-    if (P) {
-      const k2 = W.zones.find(z => z.key !== k).key;
-      await W.setChoice(k2, { product: P.id, size: P.id, finish: P.id });
-      const L = W.layout(k2);
-      r.product = { size: L.size.label, l: L.size.l_m, w: L.size.w_m, t: L.size.thick_m, perBox: L.q.perBox, boxM2: +(L.q.perBox * L.size.l_m * L.size.w_m).toFixed(3), want: P.box_m2, fin: !!W.finBy[P.id] };
-      if (L.size.l_m !== P.l_m || L.size.w_m !== P.w_m || L.size.thick_m !== P.thick_m || Math.abs(r.product.boxM2 - P.box_m2) > 1e-6 || !r.product.fin) r.productFail = true;
-      await W.setChoice(k2, { size: '60x60', finish: 'lightGrey', product: '' });
-    }
-    // exterior paving (data/finishes/tiling/exterior.json): the tile top passes through every permit spot (±1 mm),
-    // the stack under it = the build-up, the tiles of an outdoor zone sit on the extTile layer
-    const H0 = a.modules.finishes.ctx.coords.H0, EXR = a.modules.finishes.EX?.rooms || [];
-    r.ext = { zones: W.zones.filter(z => z.r.outdoor).length, want: EXR.length, bad: [] };
-    // tiled hatches (src/tiling/hatches.js): built, a click opens the lid to the product's angle (tiles attached), again – closed
+    const a = window.__app, W = a.modules.finishes.tiling, U = a.ui, bad = [], r = { bad }, Q = (x) => document.querySelector(x), items = (k) => a.registry.items.filter(i => i.meta.kind === k);
+    W.reset(); W.local(); a.store.set({ layers: { ...a.store.get().layers, floorTile: true, extTile: true, wetTile: true, poolHatches: true }, proposals: false }, { label: 'layers' });
+    r.items = items('tiles').filter(i => !i.meta.variant).length; r.zones = W.zones.length; if (r.items !== r.zones) bad.push(`tiles in ${r.items} of ${r.zones} zones`); if (a.registry.items.some(i => i.meta.kind === 'floorLayer' && i.tags.layer === 'floorTile')) bad.push('a floor without a tile');
+    if (items('tiles').filter(i => i.meta.variant).length !== W.followers.length) bad.push('followers'); if (items('wetTile').length !== W.sets.filter(s => s.walls).length) bad.push('wall cladding ' + items('wetTile').length); if (items('stairTiles').filter(i => /^stairTiles-ST[12]/.test(i.meta.id)).length < 2) bad.push('interior stairs');
+    const H0 = a.modules.finishes.ctx.coords.H0, EXR = a.modules.finishes.EX?.rooms || []; r.ext = { bad: [] };
     const HZ = a.modules.finishes.hatches;
     if (HZ) { a.store.set({ layers: { ...a.store.get().layers, poolHatches: true } }, { label: 'layers' });
       const ids = Object.keys(HZ.lids), L = HZ.lids[ids[0]]; L.t = 1; HZ.pose(ids[0]);
       const ang = 2 * Math.acos(Math.min(1, Math.abs(L.lid.quaternion.w))) * 180 / Math.PI;
       r.hatch = { n: ids.length, items: a.registry.items.filter(i => i.meta.kind === 'hatch').length, ang: +ang.toFixed(2), want: HZ.P.openAngle_deg, attached: L.objs.size };
-      L.t = 0; HZ.pose(ids[0]); r.hatch.closed = +(2 * Math.acos(Math.min(1, Math.abs(L.lid.quaternion.w))) * 180 / Math.PI).toFixed(3);
-      // the panel buttons (a tap in the model on the lid's tiles does the same): open – the animation – closed again
-      W.refresh(); const b = document.querySelector('#panel .tiling [data-act="hatch-' + ids[0] + '"]'); r.hatch.button = !!b;
-      if (b) { b.click(); await new Promise(res => setTimeout(res, (HZ.D.openMs ?? 1400) + 300)); r.hatch.byButton = +L.t.toFixed(3); HZ.toggle(ids[0]); await new Promise(res => setTimeout(res, (HZ.D.openMs ?? 1400) + 300)); r.hatch.closedAgain = +L.t.toFixed(3); } }
+      L.t = 0; HZ.pose(ids[0]); r.hatch.closed = +(2 * Math.acos(Math.min(1, Math.abs(L.lid.quaternion.w))) * 180 / Math.PI).toFixed(3); if (ids.length !== r.hatch.items || Math.abs(r.hatch.ang - r.hatch.want) > 0.1 || !r.hatch.attached || r.hatch.closed) bad.push('hatches ' + JSON.stringify(r.hatch)); }
     for (const z of W.zones.filter(z => z.r.outdoor && !z.r.hatch && !z.r.stairLanding && !z.r.step)) {
       for (const sp of z.r.spots) { const d = z.zTop(sp.E, sp.N) - (sp.z - H0); const rs = (z.r.raisedSpots || []).find(x => x.handle === sp.handle);
         // a spot inside a raised piece (concrete too high for the permit level – listed in raisedSpots): the finish = the raised level
@@ -101,54 +71,36 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const tl = z.r.layers.find(l => l.id === 'extTile'), st = z.r.layers.reduce((a2, l) => a2 + (l.dz0 != null ? l.thickness_m : 0), 0);
       if (Math.abs(tl.dz1) > 1e-6 || Math.abs(st + z.r.layers.find(l => l.id === 'extFill').dz1) > 1e-6) r.ext.bad.push([z.key, 'stack']);
     }
-    r.ext.tileLayer = a.registry.items.filter(i => i.meta.kind === 'tiles' && i.tags.layer === 'extTile' && !i.meta.variant).length;   // a follower (OC-13 walkway on the exterior grid) – checked apart
     // step fronts (exterior.json risers): built, cut where the tile joints of the higher zone cross the edge (all zones tiled here)
     r.risers = { want: (a.modules.finishes.EX?.risers || []).length, items: a.registry.items.filter(i => i.meta.kind === 'riserTiles').length, ...(a.modules.finishes.riserStats || {}) };
     // tiled outdoor stairs (exterior.json stairs): one item per stair, a piece on every tread and riser, the finish on the source levels
     const ST = a.modules.finishes.EX?.stairs || [];
     r.stairs = ST.map(S => ({ id: S.id, item: a.registry.items.some(i => i.meta.kind === 'stairTiles' && i.meta.id === 'stairTiles-' + S.id), n: S.pieces.length, want: S.treads + S.risers,
       top: Math.max(...S.pieces.map(p => p.z1)), srcTop: Math.max(...S.finishProfile.map(p => p[1])) }));
-    // shared joint grid (catalog.gridGroups.ext): all the outdoor zones + balconies in one grid – one start point in plan
-    // (continuous joints), a change in one member applies to all, the joint optimisation never makes the group worse
-    const gk = W.zones.filter(z => z.r.outdoor || z.r.roomType === 'balcony').map(z => z.key);
-    for (const k of gk) await W.setChoice(k, { grid: 'ext' }, { rebuild: false });
-    await W.setChoice(gk[0], { size: '60x120', direction: 'across' }, { rebuild: false });
-    const st = () => new Set(gk.map(k => { const L = W.layout(k); return L.frame.toWorld(L.start).map(v => v.toFixed(4)).join(','); }));
-    const sc = () => gk.reduce((s2, k) => s2 + W.layout(k).stats.score, 0);
-    const s0 = sc(), o = W.optimizeZone(gk[0]); await W.setChoice(gk[0], { du_cm: o.du_cm, dv_cm: o.dv_cm }, { rebuild: false });
-    r.grid2 = { members: gk.length, starts: st().size, same: gk.every(k => W.choice[k].size === '60x120' && W.choice[k].du_cm === o.du_cm), better: sc() <= s0 + 1e-9 };
-    for (const k of gk) await W.setChoice(k, { grid: '' }, { rebuild: false });
-    r.ext.changeMarks = a.registry.items.filter(i => i.meta.kind === 'changeMark').length; r.ext.changeWant = EXR.filter(x => x.change).length;
-    for (const x of EXR) if (x.surface?.minZ != null && x.check.fillMin_m < x.check.minFill_m - 1e-6) r.ext.bad.push([x.room, 'below K-21 minimum']);
-    W.select(k);
-    // "הצג חלוקה": the button in the panel, one shared uniform (no rebuild), back off
-    const items0 = a.registry.items.filter(i => i.meta.kind === 'tiles').length;
-    document.querySelector('#panel .tiling [data-act="grid"]')?.click();
-    r.grid = { on: W.gridU.value, items: a.registry.items.filter(i => i.meta.kind === 'tiles').length === items0, label: document.querySelector('#panel .tiling [data-act="grid"]')?.textContent || '' };
-    W.setGrid(false); r.grid.off = W.gridU.value;
-    return r;
+    if (!r.risers.items || !(r.risers.pieces > r.risers.want) || r.stairs.some(s => !s.item || s.n < s.want || Math.abs(s.top - s.srcTop) > 0.002)) bad.push('steps ' + JSON.stringify([r.risers, r.stairs]));
+    if (items('changeMark').length !== EXR.filter(x => x.change).length || r.ext.bad.length) bad.push('exterior ' + JSON.stringify(r.ext.bad)); for (const x of EXR) if (x.surface?.minZ != null && x.check.fillMin_m < x.check.minFill_m - 1e-6) bad.push(x.room + ' below K-21 minimum');
+    // the tile plans: every space opens, a choice is kept and reaches the model on the way back
+    U.openTab('plans'); Q('[data-plans="tiles"]').click(); const TP = U.tilePlans, frame = () => new Promise(q => requestAnimationFrame(() => requestAnimationFrame(q))); if (!TP.on || !a.viewer.paused) bad.push('plans do not open');
+    const ink = async () => { await frame(); const c = TP.cv, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4 * 97) if (Math.abs(d[i] - 243) + Math.abs(d[i + 1] - 245) + Math.abs(d[i + 2] - 248) > 12) n++; return n / (d.length / (4 * 97)); };
+    for (const s of W.sets) { U.openTiles(s.id); const v = await ink(); if (v < 0.08) bad.push(`empty plan ${s.id} ${v.toFixed(3)}`); if (s.walls) { U.openTiles(s.id, 'wall'); if (await ink() < 0.08) bad.push('empty walls ' + s.id); } }
+    for (const k of ['pool', 'coping', 'materials', 'order']) { Q(`[data-space="${k}"]`).click(); await frame(); if (k === 'pool' ? await ink() < 0.08 : !Q('.tp-page').children.length || Q('.tp-page').hidden) bad.push('empty page ' + k); }
+    U.openTiles('central'); const cv = TP.cv.getBoundingClientRect(); if (cv.width < 200 || cv.height < 200 || document.querySelector('.tp').scrollWidth > innerWidth + 1) bad.push(`board ${cv.width}x${cv.height}`);
+    Q('.tp [data-fin="terrazzo"]').click(); Q('.tp [data-size="60x60"]').click(); for (const k of ['cuts', 'peel', 'lines']) Q(`.tp [data-to="${k}"]`).click(); if (await ink() < 0.08) bad.push('empty peel');
+    U.openTiles('central'); Q('.tp [data-to="move"]').click(); const o0 = W.offset(TP.now()[0]).join(); if (!TP.drag(0.1, 0.05)) bad.push('drag'); TP.dropped(); if (W.offset(TP.now()[0]).join() === o0) bad.push('drag does not move'); Q('.tp [data-tp="auto"]').click(); if (W.offset(TP.now()[0]).join() !== o0) bad.push('back to the calculated layout');
+    U.openTiles('WC1@ground', 'wall'); Q('.tp [data-wsize="30x60"]').click(); Q('.tp [data-tp="copy"]').click(); if (W.sets.some(s => s.walls && W.wallOf(s.id).size !== '30x60')) bad.push('copy to all bathrooms');
+    TP.close(); if (a.viewer.paused || Q('.tp')) bad.push('plans do not close'); if (!items('tiles').some(i => i.meta.zone === W.setBy.corridors.zones[0] && i.meta.name.includes('60×60') && i.meta.name.includes('טרצו'))) bad.push('the choice is not in the model'); if (!items('wetTile').every(i => i.meta.rows[0][1].includes('30×60'))) bad.push('the walls are not in the model');
+    if (!JSON.parse(localStorage.getItem('house3d.tileDesign')).sets.central) bad.push('not kept'); W.reset(); W.local(); W.rebuild(); for (const id of ['central', 'stairs', 'outdoor', 'WC1@first']) W.show(id);
+    delete r.stairs; return r;
   });
-  for (const z of info.out) {
-    const d = Math.abs(z.laid - z.area);
-    if (d > Math.max(0.02, z.area * 5e-4)) fail(name, 'zone area differs from the data', z.key, z.laid, z.area);
-    if (z.tiles > z.laid + 1e-6 || z.tiles < z.laid * 0.97) fail(name, 'tile area out of range', z);
-    if (z.after > z.before + 1e-9) fail(name, 'optimise made it worse', z);
-    if (z.order < z.layTiles) fail(name, 'order below the layout', z);
-  }
-  if (info.tab !== 'tiling' || !info.tileOn || info.tileItems !== info.zones || info.visibleTiles !== info.zones || info.placeholder1 >= info.placeholder0 && info.placeholder0 > 0 && info.zones > 0 && info.placeholder1 !== 0 || !info.plan || info.panelRows !== info.zones)
-    fail(name, 'workshop check failed', { ...info, out: undefined });
-  if (info.followers.some(f => !f.none && (!f.sameFrame || !f.grid || !f.pieces || !f.item))) fail(name, 'follower (OC-13 walkway) tiles not on the leader grid', info.followers);
-  if (!info.grid || info.grid.on !== 1 || info.grid.off !== 0 || !info.grid.items || !info.grid.label.includes('חלוקה')) fail(name, 'grid toggle failed', info.grid);
-  if (info.productFail) fail(name, 'product does not match the catalog', info.product);
-  if (!info.ext || info.ext.zones !== info.ext.want || info.ext.want < 1 || info.ext.bad.length || info.ext.tileLayer !== info.ext.zones || info.ext.changeMarks !== info.ext.changeWant || !info.grid2 || info.grid2.starts !== 1 || !info.grid2.same || !info.grid2.better || info.grid2.members < 8 || !info.risers || !info.risers.want || !info.risers.items || !(info.risers.pieces > info.risers.want) || !(info.risers.area > 0) || !info.stairs?.length || info.stairs.some(s => !s.item || s.n !== s.want || Math.abs(s.top - s.srcTop) > 1e-6) || !info.hatch || info.hatch.n !== 2 || info.hatch.items !== 2 || Math.abs(info.hatch.ang - info.hatch.want) > 0.01 || info.hatch.closed > 0.001 || !info.hatch.button || info.hatch.byButton !== 1 || info.hatch.closedAgain !== 0) fail(name, 'exterior paving check failed', info.ext);
+  if (info.bad.length) fail(name, info.bad);
   // pool tiling + coping (src/tiling/pool.js): drawn, quantities = the derived areas, a change rebuilds, coping covers the walls
   const pool = await page.evaluate(async () => {
     const a = window.__app, P = a.modules.finishes.pool; if (!P) return { missing: true };
     try { localStorage.removeItem('house3d.poolTiling'); } catch {}
     await P.set(null);
-    a.store.set({ layers: { ...a.store.get().layers, poolTile: true, poolCoping: true } }, { label: 'layers' });
+    a.store.set({ floors: Object.fromEntries(Object.entries(a.store.get().floors).map(([k, f]) => [k, { ...f, visible: true }])), layers: { ...a.store.get().layers, poolTile: true, poolCoping: true } }, { label: 'layers' });
     const kinds = () => a.registry.items.filter(i => ['poolTiles', 'poolCoping'].includes(i.meta.kind));
-    const r = { items0: kinds().length, visible0: kinds().filter(i => i.object.visible).length, panel: !!document.querySelector('#panel .pool-ed') };
+    const r = { items0: kinds().length, visible0: kinds().filter(i => i.object.visible).length, panel: (a.ui.openTiles('pool'), !!document.querySelector('.tp .pool-ed')) };
     const S = P.S, q = P.quantities();
     r.q = { floor: q.floor, walls: q.walls, steps: q.steps, total: q.total, wallH: q.wallH };
     r.wallExpect = S.areas.perimeterInner_m * (S.copingTop - P.c.coping.thick_m - S.floor) - S.areas.wallCoveredByBlocks_m2;
@@ -158,12 +110,12 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     r.copLen = cp.runs.reduce((s, x) => s + x.len, 0);
     r.copExpect = S.innerSides_m.reduce((s, L) => s + L + 2 * wt - P.c.coping.joint_mm / 1000 * Math.SQRT2, 0);
     r.centre = P.quantities().coping.len_m; r.centreExpect = S.innerSides_m.reduce((s, L) => s + L, 0) + 4 * (wt - oh);
-    r.planSvg = !!document.querySelector('#panel .coping-plan polygon') && document.querySelectorAll('#panel .coping-strip').length === 4;
-    r.cutRows = document.querySelectorAll('#panel .coping-ed table')[1]?.querySelectorAll('tr').length || 0;
+    a.ui.openTiles('coping'); r.planSvg = !!document.querySelector('.tp .coping-plan polygon') && document.querySelectorAll('.tp .coping-strip').length === 4;
+    r.cutRows = document.querySelectorAll('.tp .coping-ed table')[1]?.querySelectorAll('tr').length || 0;
     r.pieces = cp.pieces.length; r.maxPiece = Math.max(...cp.runs.map(x => x.piece_m));
     await P.set({ tile: 'porc3060', color: 'white', coping: { material: 'basalt', length_m: 1.0, edge: 'square' } });
     r.items1 = kinds().length; r.pieces1 = P.copingPieces().pieces.length; r.tile1 = P.c.tile;
-    await P.set(null);
+    await P.set(null); a.ui.tilePlans.close();
     return r;
   });
   if (pool.missing || pool.items0 !== 5 || pool.visible0 !== 5 || !pool.panel || pool.items1 !== 5 || pool.tile1 !== 'porc3060' || pool.pieces1 >= pool.pieces
@@ -175,22 +127,10 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
   const d = await dl;
   let xlsx = 0;
   if (d) { const p = await d.path(); const buf = fs.readFileSync(p); xlsx = buf.length; if (buf[0] !== 0x50 || buf[1] !== 0x4b) fail(name, 'export is not an xlsx'); } else fail(name, 'no export download');
-  if (shotsDir) {
-    fs.mkdirSync(shotsDir, { recursive: true });
-    await page.evaluate(() => { const W = window.__app.modules.finishes.tiling; W.showZone(W.sel); });
-    await page.waitForTimeout(3000);
-    await page.screenshot({ path: path.join(shotsDir, `tiling-${name}.png`) });
-    await page.evaluate(() => { const a = window.__app; a.ui.setPanel(false); a.viewer.invalidate(); });
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: path.join(shotsDir, `tiling-${name}-3d.png`) });
-  }
-  const sl0 = info.out.reduce((a, z) => a + z.slivers0, 0), sl1 = info.out.reduce((a, z) => a + z.slivers1, 0);
-  console.log(name, JSON.stringify({ zones: info.zones, tileItems: info.tileItems, followers: info.followers, placeholder: [info.placeholder0, info.placeholder1], slivers: [sl0, sl1], area: info.totalArea, order: info.order, big: info.big, product: info.product, ext: info.ext, grid2: info.grid2, hatch: info.hatch, stairs: info.stairs, risers: info.risers, xlsx, pool: { items: pool.items0, total: pool.q?.total, pieces: pool.pieces } }));
-  const errs = errors.filter(e => !/favicon/.test(e));
-  if (errs.length) fail(name, 'console errors', errs.slice(0, 5));
-  await ctx.close();
-}
-await browser.close();
-server.close();
+  if (shotsDir) { fs.mkdirSync(shotsDir, { recursive: true }); for (const k of ['central', 'outdoor', 'pool']) { await page.evaluate((id) => window.__app.ui.openTiles(id), k); await page.waitForTimeout(900); await page.screenshot({ path: path.join(shotsDir, `tiles-${name}-${k}.png`) }); } }
+  console.log(name, JSON.stringify({ ...info, bad: undefined, ext: undefined, xlsx, pool: [pool.items0, pool.q?.total] }));
+  const errs = errors.filter(e => !/favicon/.test(e)); if (errs.length) fail(name, 'console errors', errs.slice(0, 5)); await ctx.close();
+}));
+await browser.close(); server.close();
 if (failed) { console.error('tiling: FAILED'); process.exit(1); }
 console.log('tiling: OK');

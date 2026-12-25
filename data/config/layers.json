@@ -115,12 +115,11 @@
       {"label": "קווים ומספרי מגרשים בסביבה", "layers": ["neighborLotLines", "neighborBuildingLines", "neighborLabels", "contextParcels", "itmGrid"]},
       {"label": "בתי שכנים כגושים", "layers": ["neighborHouses", "neighborEnvelopes"]} ] }
   ],
- "_docTile": "קטגוריית ריצוף (js/ui/tilePanel.js): לכל אזור השכבות שלו, מהבטון ומעלה. tileSteps = 'עד איזו שכבה', לפי מקום בסדר",
+ "_docTile": "ריצוף בלשונית התצוגה (js/ui/tilePanel.js): area = השם, top = מה שמדליקים ומכבים, layers = כל השכבות מהבטון ומעלה. tileSteps = עד איזו שכבה, לפי מקום בסדר",
   "tileKinds": [
-    { "id": "in", "area": "פנים", "label": "פנים, מהבטון למעלה", "layers": [["floorFill", "מילוי סומסום וחול"], ["floorScreed", "מדה"], ["floorAdhesive", "דבק"], ["floorTile", "אריח"]] },
-    { "id": "out", "area": "חוץ", "label": "חוץ ומרפסות, מהבטון למעלה", "layers": [["extFill", "בטון שיפועים"], ["extProofing", "איטום"], ["extAdhesive", "דבק"], ["extTile", "אריח"]] },
-    { "id": "pool", "area": "בריכה", "label": "בריכה", "layers": [["poolTile", "אריחי הבריכה"], ["poolCoping", "קופינג"]] },
-    { "id": "more", "label": "מכסים", "layers": [["poolHatches", "מכסי חדר המכונות"]] }
+    { "id": "in", "area": "רצפה בפנים", "label": "פנים, מהבטון למעלה", "top": ["floorTile"], "layers": [["floorFill", "מילוי סומסום וחול"], ["floorScreed", "מדה"], ["floorAdhesive", "דבק"], ["floorTile", "אריח"]] },
+    { "id": "out", "area": "חוץ, מרפסות ומכסים", "label": "חוץ ומרפסות, מהבטון למעלה", "top": ["extTile", "poolHatches"], "layers": [["extFill", "בטון שיפועים"], ["extProofing", "איטום"], ["extAdhesive", "דבק"], ["extTile", "אריח"], ["poolHatches", "מכסי חדר המכונות"]] },
+    { "id": "pool", "area": "בריכה וקופינג", "label": "בריכה", "top": ["poolTile", "poolCoping"], "layers": [["poolTile", "אריחי הבריכה"], ["poolCoping", "קופינג"]] }
   ],
   "tileNames": {"ground@179596.50,576247.50": "חדר שינה הורים וחדר ארונות", "unit@179593.75,576242.50": "יחידות הדיור", "ground@179593.25,576243.50": "ממ\"ד", "ground@179599.75,576240.00": "סלון, אוכל ומטבח", "ground@179595.75,576236.75": "שירותי אורחים", "ground@179593.50,576237.50": "חדר שינה", "ground@179593.00,576246.75": "רחצה הורים", "ground@179590.25,576238.50": "חדר רחצה", "first@179601.75,576240.25": "מסדרון קומה א'", "first@179596.50,576244.25": "חדר 1 (צפון)", "first@179595.25,576241.00": "חדר 2 (דרום)", "first@179592.75,576244.25": "חדר רחצה 1 (צפון)", "first@179592.00,576242.50": "חדר רחצה 2 (דרום)", "first@balcony-1": "מרפסת צפונית", "first@balcony-2": "מרפסת דרומית"},
   "tileSteps": ["מילוי", "מדה או איטום", "דבק", "אריח"],
@@ -687,7 +686,7 @@
     },
     {
      "id": "floorTile",
-     "label": "ריצוף פנים: אריחים (סדנת ריצוף)",
+     "label": "ריצוף פנים: אריחים",
      "visible": false,
      "buildStep": "tiling"
     },
@@ -724,7 +723,7 @@
     },
     {
      "id": "extTile",
-     "label": "ריצוף חוץ: אריחים (סדנת ריצוף)",
+     "label": "ריצוף חוץ: אריחים",
      "visible": false,
      "buildStep": "tiling"
     },

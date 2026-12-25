@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Tiled access hatches over the pool machine room (Avihai 13.11.2026): a recessed tile-insert cover – stainless frame in the
-// slab opening, a tray holding the same tiles as the paving around (the tiles are laid by the tiling workshop in the shared
+// slab opening, a tray holding the same tiles as the paving around (the tiles are laid by the tile design in the shared
 // joint grid – zones ext:H1 / ext:H2 – and attached here to the lid), hinged on one side, opening to 95° on two struts.
 // Click a hatch to open / close it. The machine-room roof slab: js/geometry/foundations.js buildPool.
 // Data: data/finishes/exterior/hatches.json (tools/finishes/derive_hatches.py); look: data/config/display.json → hatches.
@@ -45,7 +45,7 @@ export class Hatches {
       const top = (E, N) => this.zTop(id, E, N), depth = (E, N) => top(E, N) - P.frameDepth_m;
       // frame (fixed): the stainless ring in the opening, frameTop wide, frameDepth deep
       const fg = new THREE.Group(); fg.add(mk(box(ring, [lid], depth, top), mat));
-      // lid (hinged): tray sides + bottom plate (steel) + the mortar bed under the tiles; the tiles – the workshop's zone ext:<id>
+      // lid (hinged): tray sides + bottom plate (steel) + the mortar bed under the tiles; the tiles – the zone ext:<id>
       const tile = L.r.layers.find(l => l.id === 'extTile');
       const bed = (E, N) => top(E, N) + tile.dz0 - this.F.EX.buildUp.layers.find(l => l.id === 'extAdhesive').thickness_m;
       const tray = inset(lid, P.trayPlate_m);
@@ -83,7 +83,7 @@ export class Hatches {
       this.pose(id);
     }
   }
-  // the tiles of a lid (built by the workshop – src/tiling/workshop.js): rotate with it
+  // the tiles of a lid (built by src/tiling/design.js): rotate with it
   attach(id, obj) { const L = this.lids[id]; if (!L) return; L.objs.add(obj); this.pose(id); if (L.placeholder) L.placeholder.visible = false; }
   detachAll() { for (const L of Object.values(this.lids)) { for (const o of [...L.objs]) if (o !== L.lid) L.objs.delete(o); if (L.placeholder) L.placeholder.visible = true; } }
   pose(id) {

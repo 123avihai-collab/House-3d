@@ -122,7 +122,6 @@ async function main() {
     elLit: null,   // the light of every room: {zone: 'on'}; null = all (js/tools/control.js)
     elPass: false,   // in a room: also the lines that only pass under its floor
     elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
-    tileZones: null,   // the areas whose tiling is shown, null = all (js/ui/tilePanel.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
     elLive: { on: false, conn: true, scn: 'normal', off: [], trip: [] },   // the breakers: what is on, what is off, what tripped (src/electrical/live.js)
     quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },
@@ -223,18 +222,11 @@ async function main() {
   };
   store.on(applyState);
   // (the edit mode with its correction form is gone, Avihai 22.12.2026: he says what to fix; a written note is an option in the element card)
-  let lastMode = store.get().mode;
-  store.on((s) => {
-    if (s.mode === lastMode) return; const prevMode = lastMode; lastMode = s.mode;
-    // tiling mode = the tiling workshop (src/tiling): tile layer on, the zone list in "נתונים ← סדנת ריצוף"
-    if (s.mode === 'tiling') finishes?.tiling?.enter(); else if (prevMode === 'tiling') finishes?.tiling?.leave();
-  });
   applyState(store.get());
   app.prefs = new Prefs(app);   // last layers / saved views – restored on open (Avihai 08.11)
   app.ui.refreshPanel();
-  if (store.get().mode === 'edit') store.set({ mode: 'view' }, { record: false });
+  if (['edit', 'tiling'].includes(store.get().mode)) store.set({ mode: 'view' }, { record: false });
   app.setTool('inspect');
-  if (store.get().mode === 'tiling') finishes?.tiling?.enter();
 
   // deep link
   const hp = new URLSearchParams(location.hash.slice(1));

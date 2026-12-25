@@ -1073,6 +1073,18 @@ for c in CEILS:
     A_ = next((A for A in J('data/finishes/dropped-ceiling.json')['floors'].values() if not A.get('rect') and not A.get('only') and A['floor'] == c['floor'] and c['roomType'] not in A.get('excludeRoomTypes', [])
                and A.get('aboveRel', -9) < c['z'] < A.get('belowRel', 99)), None)
     if A_ and not c['overridden']: c['type'] = 'none'; c['typeReason'] = f"תקרת בטון מעל הנמכת הגבס ({A_['name']}): בלי טיח, החלטת אביחי 25.12.2026"
+# bare concrete soffits by decision (config.json bareSoffits): that part of the soffit becomes a piece of its own with type 'none'
+_DF = J('data/finishes/dropped-ceiling.json')['frame']; _AT = lambda v, u: tuple(_DF['origin'][k] + v * _DF['v'][k] + u * _DF['u'][k] for k in (0, 1))
+for B_ in CFG.get('bareSoffits', []):
+    v0, v1, u0, u1 = B_['rect']; Z_ = Polygon([_AT(v0, u0), _AT(v1, u0), _AT(v1, u1), _AT(v0, u1)]); new_ = []
+    for p_ in PATCHES:
+        P_ = None if p_['vertical'] or p_['up'] or abs(p_['z'] - B_['z']) > 0.03 else Polygon(p_['ringITM'], p_.get('holesITM') or []).buffer(0)
+        if P_ is None or P_.intersection(Z_).area < 0.004: new_.append(p_); continue
+        for G_, bare in ((P_.difference(Z_), False), (P_.intersection(Z_), True)):
+            for i_, q_ in enumerate(x for x in getattr(G_, 'geoms', [G_]) if x.geom_type == 'Polygon' and x.area > 0.004):
+                new_.append(dict(p_, key=f"{p_['key']}{'/bare' if bare else '/'}{i_ + 1}", ringITM=[[r3(a), r3(b)] for a, b in list(q_.exterior.coords)[:-1]], holesITM=[[[r3(a), r3(b)] for a, b in list(h.coords)[:-1]] for h in q_.interiors],
+                                 area=r3(q_.area), net=r3(q_.area), **(dict(type='none', typeReason=B_['reason']) if bare else {})))
+    PATCHES[:] = new_
 # what the cuts left open (strips of a cm or two at their edges)
 CLOSE = SKIN.make_patches(*SKIN.analyse(globals(), patches=PATCHES, grid=CFG.get('skinGrid_m', 0.02)), globals())
 keyed(CLOSE, lambda p_: f"{p_['floor']}|close|{p_['owner'] or 'x'}|{p_['part']}"); PATCHES += CLOSE

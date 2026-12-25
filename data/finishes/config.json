@@ -10,6 +10,7 @@
  "minRoom_m2": 0.4,
  "unitPartitions": {"_doc": "חדר רחצה ביחידת דיור = תא שיש בו אחד מהכלים האלה (data/architecture/unit-layout.json items.kind)", "wetItems": ["wc", "shower"]},
  "trim": {"_doc": "שכבת טיח אחת ורק היכן שרואים (tools/finishes/trim.py): samePlane_m – משטחים מקבילים עד מרחק זה נחשבים אותו משטח; step_m – קטע לבדיקת גובה הקרקע לאורך הקיר; minCut_m – חיתוך קטן מזה לא מבוצע; minLeft_m2 – שארית קטנה מזה נמחקת; checkMax_m2 – כמה מותר שיישאר כפול או קבור בכל הבית בבדיקה (שוליים של מ\"מ)", "samePlane_m": 0.03, "step_m": 0.5, "minCut_m": 0.02, "minLeft_m2": 0.004, "minVoid_m2": 0.05, "checkMax_m2": 0.3},
+ "bareSoffits": [{"z": 3.45, "rect": [3.17, 6.1, 13.19, 16.55], "frame": "data/finishes/dropped-ceiling.json frame, [v0, v1, u0, u1]", "reason": "תקרת הבטון בחוץ ליד חלון G17: בלי גבס ובלי טיח, החלטת אביחי 25.12.2026"}],
  "flattenMax_m": 0.08,
  "_flattenMax": "טיח במישור אחד (12.11.2026): מדרגה בין פני אלמנטים סמוכים באותו משטח קיר (בלוק / בטון / עמוד / קורה) עד המידה הזאת נבלעת בעובי הטיח – כל הפנים מובאים לפני הבולט שבהם (tools/finishes/flatten.py). מעבר לזה – בליטה מתוכננת, נשארת.",
  "beamFlushMax_m": 0.75,

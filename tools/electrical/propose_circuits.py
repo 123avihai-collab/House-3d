@@ -662,12 +662,12 @@ for PASS in (0, 1):
             """the pergola: from the switch inside up to the beam, along inside its pour, and over on the light cross beams"""
             v, u = sw['loc']; hs = sw['H'] - H0; zb = OD['beamZ']; ub = 13.02
             def st(L):
-                def roofOut(L, q):   # the gypsum ceiling outside, over G17
+                def roofOut(L, q):   # the bare concrete ceiling outside, over G17 (no gypsum, Avihai 25.12.2026): the conduit is cast in the slab, at the level of the beam
                     o_ = [p for p in ps if p['role'] == 'ceilingLight']
                     if not o_: return
-                    z_ = o_[0]['soffitRel'] - RT['clip_m']; v0 = OD['ceilingEntry_v']; u_ = o_[0]['loc'][1]
-                    L += seg('beam', [(q[0], ub, zb), (v0, ub, zb), (v0, ub, z_), (v0, 13.2, z_)], 'ground') + seg('plenum', [(v0, 13.2, z_), (v0, u_, z_)], 'site')
-                    for p in sorted(o_, key=lambda p: -p['loc'][0]): L += seg('plenum', [(v0, u_, z_), (p['loc'][0], u_, z_)], 'site'); v0 = p['loc'][0]; reach(L + seg('plenum', [(v0, u_, z_), (v0, u_, p['H'] - H0)], 'site', lead=True), p)
+                    v0 = OD['ceilingEntry_v']; u_ = o_[0]['loc'][1]
+                    L += seg('beam', [(q[0], ub, zb), (v0, ub, zb), (v0, 13.2, zb)], 'ground') + seg('slab', [(v0, 13.2, zb), (v0, u_, zb)], 'ground')
+                    for p in sorted(o_, key=lambda p: -p['loc'][0]): L += seg('slab', [(v0, u_, zb), (p['loc'][0], u_, zb)], 'ground'); v0 = p['loc'][0]; reach(L + seg('slab', [(v0, u_, zb), (v0, u_, p['H'] - H0)], 'ground', lead=True), p)
                 face, q, kd = climb(cid, sw, v, u, sw['normalLoc'], hs, zb, D); L += seg(kd, [(*q, hs + CH['box_m'] / 2), (*q, zb), (q[0], ub, zb)], 'ground'); roofOut(L, q)
                 for i, vf in enumerate(sorted({p['loc'][0] for p in ps if p['role'] == 'fan'})):
                     A = L + seg('beam', [(q[0] if i == 0 else vPrev, ub, zb), (vf, ub, zb)], 'ground'); vPrev = vf; L = A

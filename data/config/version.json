@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 73,
+ "model": 74,
  "date": "25.12.2026",
- "time": "13:45",
- "note": "יחידות הדיור לפי תוכנית החלוקה: חדרים, דלתות, מטבחים וריהוט, וחשמל לכל חדר",
+ "time": "14:03",
+ "note": "סידור הכבלים: פחות הצטלבויות ברצפה, קווים ישרים יותר וחלוקה לפי אזורים",
  "history": [
+  {
+   "model": 74,
+   "date": "25.12.2026",
+   "time": "14:03",
+   "note": "סידור הכבלים: פחות הצטלבויות ברצפה, קווים ישרים יותר וחלוקה לפי אזורים"
+  },
   {
    "model": 73,
    "date": "25.12.2026",

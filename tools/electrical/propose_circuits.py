@@ -502,7 +502,7 @@ def tree(fl, root):
     """the tree of a floor by where it starts: a board, the riser, the hole of the boilers"""
     near = min((T for (f, k), T in TREES.items() if f == fl), key=lambda T: math.dist(T.root, root), default=None)
     if near and math.dist(near.root, root) < (1.2 if PASS else 0.75): return near   # the foot of a board is wider than the board
-    T = TREES[(fl, len(TREES))] = Tree(root); T.fl = fl; return T
+    T = TREES[(fl, len(TREES))] = Tree(root); T.fl = fl; T.queue = []; return T
 FOOT0 = 0.03   # from the wall to the row at the wall
 FEED_R = supply['feeder']['conduits'][0]['D_mm'] / 2000
 def panelFoot(pn, cid, P, al):
@@ -531,6 +531,9 @@ for PASS in (0, 1):
     taken = {}; upK = [0]; roofK = [0]; sleeves = defaultdict(list); chases.clear(); marks.clear(); walls_used.clear(); BUN.clear(); USED.clear(); checks[:] = checks0[:] if PASS else checks; warnings.clear()
     if PASS == 0: checks0 = checks[:]
     else:
+        for T in TREES.values():   # the farthest point first: the long corridors are set by it and the near points join them, with fewer crossings (Avihai 25.12.2026). The floor of the first floor starts at the riser, there the order of the lines is better
+            far1 = lambda a: 0 if T.fl == 'first' else -sum(abs(x - y) for x, y in zip(a[3][4] if a[3][2] is None and len(a[3]) > 4 else a[3], T.root))
+            for a in sorted(T.queue, key=far1): T.add(*a)
         for T in TREES.values():
             q = next((P for P in PANEL.values() if P.get('n') and math.dist(P['at'], T.root) < 0.3), None); n_ = q['n'] if q else RS['normal']
             if isinstance(T.fl, tuple): n_ = min((p for p in PT['points'] if p.get('normalLoc') and p['type'] == 'switch'), key=lambda p: math.dist(p['loc'], T.root))['normalLoc']
@@ -623,7 +626,7 @@ for PASS in (0, 1):
             """in the floor all the lines lie side by side, in one ordered tree (see Tree)"""
             T = tree(fl if kind == 'floor' else (fl, kind if kind == 'roof' else 'high' if z > 5 else kind), root)
             if PASS == 0:
-                for i, t in enumerate(targets): T.add(net, own2(t), i, t)
+                T.queue += [(net, own2(t), i, t) for i, t in enumerate(targets)]
                 for t in targets: t[3](base)
                 return
             for k_ in dict.fromkeys(own2(t) for t in targets):   # what lies on the other side of the board leaves the same breaker in a conduit of its own, so it does not cross the rest

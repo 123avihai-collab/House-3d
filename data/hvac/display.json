@@ -11,5 +11,11 @@
  },
  "view": { "dist_m": 3.1, "bigDist_m": 6.2, "bigDown": 0.22, "down": 0.42 },
  "ring_m": [0.14, 0.014], "arrow_m": [0.035, 0.11],
- "ribPitch_m": 0.05, "statusLabel": "הצעה, לאישור יועץ מיזוג"
+ "ribPitch_m": 0.05,
+ "scene": { "_doc": "תצוגת תלת ממד של המיזוג (js/ui/hvacScene.js): חתך הקירות מעל הרצפה, וגובה התוויות. לא מידות", "wallCut_m": 2.2, "label_m": 0.75, "powerPipe_m": 0.03, "wall": "#eef1f4", "concrete": "#aeb8c2", "slab": "#f8f9fb", "edge": "#7d8894", "fit": 2.05, "glass": "#8fc9ec", "view": [0.35, 1.05, 0.75], "eye_m": 1.5, "back_m": 3.0 }, "statusLabel": "הצעה, לאישור יועץ מיזוג",
+ "plan": {"_doc": "תוכנית המיזוג במבט על (js/ui/hvacPlan.js): צבעים וגדלי סימנים, לא מידות",
+  "thin_m": 0.018, "pipe_m": 0.045, "rib_m": 0.07, "chip_m": 0.2, "chipPhone": 2, "phoneSide_m": 0.9, "jetArrow_m": 0.75,
+  "colors": {"supply": "#3cc3ee", "supplyEdge": "#0a7fae", "back": "#d63fc4", "unit": "#c3cbd4", "unitEdge": "#4b5663", "cond": "#e6e3da", "gas": "#e8622c", "drain": "#17954c", "power": "#6a3fe0", "warn": "#e02b2b", "good": "#17a05a", "ok": "#17a05a", "edge": "#e39a00", "low": "#e02b2b", "open": "#5b7fb0"},
+  "layers": {"unit": ["מזגנים ומדחסים", "unitEdge"], "supply": ["אספקת אוויר", "supply"], "back": ["אוויר חוזר ושירות", "back"], "gas": ["צנרת גז", "gas"], "drain": ["ניקוז", "drain"], "power": ["חשמל", "power"], "air": ["לאן האוויר זורק", "supply"], "name": ["שמות", null]}
+ }
 }

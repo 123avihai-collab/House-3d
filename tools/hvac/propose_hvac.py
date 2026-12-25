@@ -161,7 +161,7 @@ for d in I['drains']:
     dn = tuple(d['down']); f = [(*dn, fl), (dn[0], end[1], fl), (*end, fl)]; tot = main + f; sh.append(Tb(tot, d['d'], 'drain')); sh.append(dict(t='ring', c=out3((*end, 0.0 if d['floor'] == 'ground' else 3.85)), m='drainEnd'))
     sh += [dict(t='arrow', a=out3(a), b=out3(b2), m='drainEnd') for a, b2 in zip(main, main[1:]) if math.dist(a, b2) > .6]; names = ', '.join(d['units'])
     LL = sum(math.dist(a, b2) for a, b2 in zip(tot, tot[1:]))
-    item(d['id'], f'ניקוז מזגנים {names}', 'hvacDrains', d['floor'], sh, [['לאן', d['to'] + ' (הטבעת התכולה מסמנת את הנקודה)'], ['מתחיל / נגמר בתקרה', f"{main[0][2]:.2f} / {main[-1][2]:.2f}, יורד {(main[0][2] - main[-1][2]) * 100:.0f} ס\"מ"], ['צינור', f"{d['d'] * 1000:g} מ\"מ, שיפוע {sl * 100:g}%"], ['ירידה', f"בחציבה ליד קיר {d['chase']}, ואז במילוי הרצפה"], ['אורך', f'{LL:.1f} מ\''], ['איך', d['note']], ['כלל', I['drainRules']['note']]])
+    item(d['id'], f'ניקוז מזגנים {names}', 'hvacDrains', d['floor'], sh, [['לאן', d['to'] + ' (הטבעת התכולה מסמנת את הנקודה)'], ['מתחיל / נגמר בתקרה', f"{main[0][2]:.2f} / {main[-1][2]:.2f}, יורד {(main[0][2] - main[-1][2]) * 100:.0f} ס\"מ"], ['צינור', f"{d['d'] * 1000:g} מ\"מ, שיפוע {sl * 100:g}%"], ['ירידה', f"בחציבה ליד קיר {d['chase']}, ואז במילוי הרצפה"], ['אורך', f'{LL:.1f} מ\''], ['איך', d['note']], ['כלל', I['drainRules']['note']], *([['שרוול', d['sleeve']]] if 'sleeve' in d else [])], None, warn=d.get('warn'))
     chk('drain/' + d['id'], main[-1][2] - d['d'] / 2 > (DR if d['floor'] == 'ground' else 6.31), f"{d['id']}: נגמר בגובה {main[-1][2]:.2f}, מעל ההנמכה")
 # lamps inside a unit
 for p in PT['points']:
@@ -180,3 +180,6 @@ for c in checks:
     if not c['ok']: print('  FAILED', c['ref'], c['text'])
 if '-v' in sys.argv: print(json.dumps(load, ensure_ascii=False, indent=1)); print(json.dumps(opts, ensure_ascii=False, indent=1)); print(rooms); print(doc['units'])
 if doc['failed']: sys.exit(1)
+# the calculation of every space stands on this proposal (calc_hvac.py): kept up to date with it
+if '--check' in sys.argv:
+    import subprocess; sys.exit(subprocess.call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'calc_hvac.py'), '--check']))

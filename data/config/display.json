@@ -285,6 +285,7 @@
  },
  "fixtures": { "_doc": "js/geometry/fixtures.js: מתקני אסלה סמויה, מקלחות וכיורים – קבועי תצוגה בלבד", "basin": "#f4f4f2", "basinBase_m": 0.02, "shower": "#8fc3d8", "showerOpacity": 0.45, "edge": "#33596b", "drain": "#8d949a", "drainRadius_m": 0.05, "lift_m": 0.004, "viewUp_m": 0.35, "clashPad_m": 0.008,
   "glassOpacity": 0.28, "elbow": 1.04, "pipe": { "cold": "#2f6fd0", "hot": "#d0402f", "sewage": "#6b7077" }, "gloss": ["wc_pan", "wc_seat", "bs_bowl", "bt_tub"], "pan": ["wc_pan", "wc_seat", "wc_plate"], "panCard": [0.36, 0.56, 0.435], "bathCard": "170 × 75 ס\"מ", "bathRim_m": 0.57,
+  "mixerCard": { "shower_long": [["אינטרפוץ", "2 יציאות עם בורר: ראש גשם ומזלף. 110 ס\"מ מהריצוף"], ["ראש גשם", "ø25, זרוע מהקיר, 207 ס\"מ מהריצוף"]], "shower_corner": [["אינטרפוץ", "2 יציאות עם בורר: ראש גשם ומזלף. 110 ס\"מ מהריצוף"], ["ראש גשם", "ø25, זרוע מהקיר, 207 ס\"מ מהריצוף"]], "bath": [["אינטרפוץ", "3 יציאות עם בורר: ראש גשם, מזלף נייד ופיה למילוי. 90 ס\"מ מהריצוף"], ["ראש גשם", "ø25, זרוע מהקיר, 221 ס\"מ מהריצוף"]] },
   "inWall": ["bs_waste", "sc_box", "sc_mixed", "sc_trap", "sl_box", "sl_mixed", "sl_trap", "bt_box", "bt_mixed", "bt_trap"] },
  "unitLayout": { "_doc": "js/geometry/unitLayout.js: גוונים להמחשה בלבד", "edge": "#6b7280", "colors": { "counter": "#d9d4c7", "tall": "#c9b79c", "bed": "#b9c7d6", "sofa": "#9fb0a0", "table": "#a98d6d", "chair": "#a98d6d", "tv": "#22262b", "wc": "#f4f4f2", "basin": "#f4f4f2", "shower": "#cfe3ea", "door": "#cdb48f", "other": "#cccccc" } },
  "windows": {

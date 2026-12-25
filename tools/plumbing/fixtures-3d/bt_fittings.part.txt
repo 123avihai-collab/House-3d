@@ -1,5 +1,5 @@
 partdown 3
-part "סט אמבטיה: סוללה, פיה ומזלף" {
+part "סט אמבטיה: סוללה, ראש גשם, פיה ומזלף" {
   material "360 brass"
   color "#d3d8dc"
   bought
@@ -21,5 +21,13 @@ part "סט אמבטיה: סוללה, פיה ומזלף" {
   hose_14 = tube(along: spline([[575 mm, -32 mm - fw, 874 mm], [579 mm, -40 mm - fw, 690 mm], [613 mm, -58 mm - fw, 620 mm], [649 mm, -72 mm - fw, 710 mm], [655 mm, -72 mm - fw, 1300 mm], [655 mm, -73 mm - fw, 1476 mm]]), d: 13 mm)
   srose_15 = tube(along: [[425 mm, -fw, 720 mm], [425 mm, -8 mm - fw, 720 mm]], d: 62 mm)
   spout_16 = tube(along: [[425 mm, -fw, 720 mm], [425 mm, -165 mm - fw, 720 mm], [425 mm, -165 mm - fw, 692 mm]], d: 32 mm, bend: 20 mm)
+  // בורר יציאות
+  selector = tube(along: [[425 mm, -fw, 846 mm], [425 mm, -34 mm - fw, 846 mm]], d: 34 mm)
+  pointer = tube(along: [[425 mm, -30 mm - fw, 846 mm], [451 mm, -30 mm - fw, 846 mm]], d: 8 mm)
+  // ראש גשם על זרוע מהקיר
+  rain_rose = tube(along: [[425 mm, -fw, 2250 mm], [425 mm, -8 mm - fw, 2250 mm]], d: 60 mm)
+  rain_arm = tube(along: [[425 mm, -fw, 2250 mm], [425 mm, -400 mm, 2250 mm], [425 mm, -400 mm, 2220 mm]], d: 22 mm, bend: 22 mm)
+  rain_neck = tube(along: [[425 mm, -400 mm, 2236 mm], [425 mm, -400 mm, 2220 mm]], d: 40 mm)
+  rain_head = tube(along: [[425 mm, -400 mm, 2224 mm], [425 mm, -400 mm, 2214 mm]], d: 250 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -42,7 +42,7 @@ def offset_ring(ring, d):   # outward offset of a polygon by d (miter, convex-is
     return out
 
 floorU = H0-2.60; soffit = H0+next(q for q in fg['slab'] if q['id'] == 'GS1')['bottomRel']
-SF = sup['feeder']['pts3d']; PIT, CC, CABR, ZIN = sup['pullPit']['centreITM'], SF[0], SF[1], SF[0][2]   # the approved route of the house feeder (10.11.2026), not searched again
+SF = sup['feeder']['pts3d']; PIT = sup['pullPit']['centreITM']   # the approved route of the house feeder (10.11.2026), not searched again
 W = I['way']; O_, U_, V_ = (179590, 576235), (0.374379, 0.927276), (0.927276, -0.374379)   # the house axes, as in points.json
 loc = lambda p: ((p[0]-O_[0])*V_[0]+(p[1]-O_[1])*V_[1], (p[0]-O_[0])*U_[0]+(p[1]-O_[1])*U_[1])
 itm = lambda v, u: (O_[0]+v*V_[0]+u*U_[0], O_[1]+v*V_[1]+u*U_[1])
@@ -97,15 +97,15 @@ for k, U in enumerate(I['units']):
     chk('panelWall', f"{U['panelId']} – על קיר המרתף לכל רוחבו", 1 if okWall else -1, 0, 'הלוח כולו על קיר (לא חורג מפינה או מפתח)')
     chk('panelRoom', f"{U['panelId']} – בתוך היחידה", 1 if okRoom else -1, 0, 'צד הלוח הרחוק בתוך המרתף')
     # ---- the feeder: pillar -> pit -> trench along the west side -> inside the cast basement wall -> the back of the panel
-    F = I['feeder']; r = F['conduitD_mm']/2000; off = W['pitchInTrench_m']*(k+W['besideMain']); zc = H0+W['centreRel']; zw = H0+W['inWallRel']-k*W['pitchInWall_m']
+    F = I['feeder']; r = F['conduitD_mm']/2000; off = W['pitchInTrench_m']*(k+W['besideMain']); zc = H0+W['centreRel']; zw = H0+W['inWallRel']-(1-k)*W['pitchInWall_m']   # the outer one goes in above the inner one
+   
     pv, pu = loc(pc); uw = W['wallAxis_u']; vs = W['strip_v']-off
-    pit = loc(PIT); cab = [loc(CC), loc(CABR)]; side_ = W['pitchInTrench_m']*(k+1)*0.5
-    q = [(*cab[0], ZIN+side_), (*cab[1], ZIN+side_), (cab[1][0]+side_, cab[1][1], ZIN+side_), (cab[1][0]+side_, cab[1][1], zc), (*pit, zc), (vs, pit[1], zc), (vs, uw, zc), (W['wallOuter_v']-W['riserOffset_m'], uw, zc), (W['wallOuter_v']-W['riserOffset_m'], uw, zw), (W['wallOuter_v'], uw, zw)]
+    q = PS.laneTop(2+k)+[(vs, PS.laneU[2+k], zc), (vs, uw, zc), (vs, uw, zw), (W['wallOuter_v'], uw, zw)]   # straight to the pit, one turn north, straight along the strip, up and into the wall
     inWall = [(W['wallOuter_v'], uw, zw)]
     if abs(pu-uw) < 0.3: inWall += [(pv, uw, zw), (pv, pu, zw)]          # the panel is on this wall
     else: inWall += [(W['crossWallAxis_v'], uw, zw), (W['crossWallAxis_v'], pu, zw), (pv, pu, zw)]
     d3 = lambda t: sum(math.dist(t[i], t[i+1]) for i in range(len(t)-1)); to3 = lambda t: [[*(r3(x) for x in itm(a_, b_)), r3(z_)] for a_, b_, z_ in t]
-    plan = [itm(a_, b_) for a_, b_, z_ in q[4:8]]; top_ = zc+r
+    plan = [itm(a_, b_) for a_, b_, z_ in q[2:5]]; top_ = zc+r
     for kind, ref, val, need in PS.path_checks(plan):
         if kind == 'basement' or (kind in ('pile', 'chamber') and val > 1.0): continue
         chk('unitFeeder', f"FD-{U['id'].upper()} – {ref}", val+PS.halfB-r, need, 'מרחק אופקי')
@@ -137,9 +137,15 @@ for k, U in enumerate(I['units']):
       'feeder': {'id': f"FD-{U['id'].upper()}", 'from': 'PIL', 'to': U['panelId'], 'protection': F['protection'], 'cable': F['cable'], 'conduit': F['conduit'], 'conduitD_mm': F['conduitD_mm'],
                  'ground3d': to3(q), 'wall3d': to3(inWall), 'wallLength_m': r3(d3(inWall)), 'length_m': r3(tot), 'cableLength_m': r3(tot+2.0), 'status': 'provisional', 'source': 'tools/electrical/propose_units.py'},
       'meter': {'id': U['meterId'], 'type': I['subMeter']['type'], 'where': I['subMeter']['where'], 'modules': I['subMeter']['modules']}})
-for kind, ref, val, need in PS.path_checks([p_[:2] for p_ in SF[1:-1]]):   # the approved feeder against the plans as they are now
-    if kind not in ('pile', 'chamber') or val < 1.0: chk('mainFeeder', f'קו הבית – {ref}', val, need, 'התוואי שאושר מול הנתונים של היום')
+for kind, ref, val, need in PS.path_checks(PS.path2):   # the pair of the house (its middle line) against the plans as they are now
+    if kind not in ('pile', 'chamber') or val < 1.0: chk('mainFeeder', f'קו הבית – {ref}', val, need, 'התוואי מול הנתונים של היום')
 half = W['pitchInTrench_m']*len(units)/2+0.1; vm = W['strip_v']-W['pitchInTrench_m']*(W['besideMain']+0.5); pu_ = loc(PIT)[1]
+import numpy as np
+def dense(t): return np.array([[a[i]+(b[i]-a[i])*j/m for i in range(3)] for a, b in zip(t, t[1:]) for m in [max(1, int(math.dist(a, b)/0.02))] for j in range(m+1)])
+ALL = [('הבית', 0.075, sup['feeder']['lanes3d'][0]), ('שמור', 0.075, sup['feeder']['lanes3d'][1])]+[(u['name'], u['feeder']['conduitD_mm']/1000, u['feeder']['ground3d']+u['feeder']['wall3d'][1:]) for u in units]
+for i, (n1, d1, p1) in enumerate(ALL):   # no conduit on another, all the way (Avihai 25.12.2026)
+    for n2, d2, p2 in ALL[i+1:]:
+        a_, b_ = dense(p1), dense(p2); m_ = min(float(np.sqrt(((b_-x)**2).sum(1)).min()) for x in a_)-d1/2-d2/2; chk('lanes', f'רווח בין הצינורות: {n1} / {n2}', m_, PS.LN['minGap_m'], 'לכל האורך, גם בכיפופים')
 trench = [{'from': [r3(x) for x in itm(vm, pu_)], 'to': [r3(x) for x in itm(vm, W['wallAxis_u'])]}, {'from': [r3(x) for x in itm(vm, W['wallAxis_u'])], 'to': [r3(x) for x in itm(W['wallOuter_v']-W['riserOffset_m'], W['wallAxis_u'])]}]
 gs5 = next(q for q in fg['slab'] if q['id'] == 'GS5')
 trench = {'segments': trench, 'width_m': r3(2*half), 'bottomAbs': r3(H0+W['centreRel']-0.12), 'topAbs': r3(H0+gs5['bottomRel']-0.30), 'note': W['note']}

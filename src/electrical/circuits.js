@@ -165,7 +165,7 @@ export function buildCircuits(ctx, add) {
   const focus = (id, dead, k, s) => draw(id + dead + k, [...upOf(id).flatMap(i => part(i, V.feedR_m, V.feedColor, s)), ...part(id, D.focusR_m, colorOf(id), s)], herePts(pointsOf(id)).map(p => [p, colorOf(id)]), id);
 
   // by kind (Avihai 24.12.2026: "אם אני מסמן תאורה, אתה מציג לי רק תאורה"): the lamps, the switches and the cables from the board, and nothing else. state.elShow = ids of lines and feeders, state.elShowFl = floor
-  const FEEDS = ['QH', 'QU1', 'QU2', 'Y4', 'Y6', 'P-3'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
+  const FEEDS = ['QH', 'QU1', 'QU2', 'Y4', 'P-3'], ids = (...cls) => C.lines.filter(l => cls.includes(l.cls) && !FEEDS.includes(l.id)).map(l => l.id);
   const KINDS = [{ id: 'feed', label: 'הזנה', color: V.feedColor, ids: FEEDS }, { id: 'light', label: 'תאורה', ids: ids('light', 'lv') }, { id: 'socket', label: 'שקעים', ids: ids('socket') }, { id: 'power', label: 'מכשירים', ids: ids('power', 'power3') }, { id: 'shutter', label: 'תריסים', ids: ids('shutter') }, { id: 'comm', label: 'תקשורת', ids: ids('comm') }].map(k => ({ color: C.classes[k.id]?.color, ...k }));
   const onFloor = (id, fl) => { if (fl === 'all' || fl === 'here') return true; if (FEEDS.includes(id)) return fl === 'unit' ? id.startsWith('QU') : (id === 'QH' ? fl === 'ground' : fl === 'site'); const p = pointsOf(id); return p.length ? p.some(q => q.floor === fl) : C.lines.find(l => l.id === id).segs.at(-1).floor === fl; };
   const FEED_ITEMS = new Set(['elFeeder', 'elUnitFeeder', 'elTrench', 'elSand', 'elPit', 'elPitCover', 'elCable', 'elSleeve', 'elRise']);

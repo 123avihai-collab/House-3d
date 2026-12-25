@@ -3,12 +3,13 @@ import { PanelLink } from './panelLink.js';
 import { whereBox, whereOf, byUse, showLayers } from './cabinet.js';
 import { electricView, floorOf } from './electricBoard.js';
 import { WAY, roomName } from '../../src/electrical/circuits.js';
+import { M, RH, DH, DUCT, PAD, TOP, FOOT } from '../../src/electrical/boardPic.js';
 import { peak } from '../../src/electrical/live.js';
 
 // The electric board as it looks on the wall, alive (Avihai 24.12.2026: "that the board will look real, with the breakers, and when I choose
 // a breaker it shows me its whole line, how it goes and where it comes from"). A tap on a device chooses it, a tap on its lever switches it.
 // Data: data/electrical/circuits.json (boards). What has power and what trips: src/electrical/live.js. The sizes below are of the picture, not of the house.
-const M = 26, RH = 176, DH = 112, DUCT = 40, PAD = 16, TOP = 46, FOOT = 74, WIRE = ['#8a4b22', '#23262a', '#8b9096'];   // a module, a row, a device, the wire ducts, L1 / L2 / L3
+const WIRE = ['#8a4b22', '#23262a', '#8b9096'];   // a module, a row, a device, the wire ducts, L1 / L2 / L3
 const iso = (t) => `\u2066${t}\u2069`, esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const A = (x) => x < 0.05 ? '0' : x < 10 ? x.toFixed(1) : x.toFixed(0);
 
@@ -19,7 +20,7 @@ export class PanelView {
     this.app = app; this.h = h; this.C = app.data.electricalCircuits; this.E = app.modules.electrical?.boards; if (!this.C || !this.E) return;
     this.live = this.E.live; this.N = this.live.N; this.view = electricView(app); this.board = 'MDB'; this.sel = null; this.fit = false; this.msg = '';
     this.el = document.createElement('section'); this.el.id = 'pv'; this.el.className = 'hidden'; this.el.setAttribute('aria-label', 'לוח החשמל'); document.body.append(this.el);
-    this.E.open = (b, d) => this.open(b, d);
+    this.E.open = (b, d) => this.open(b, d); this.E.draw = (B) => { const sel = this.sel; this.sel = null; try { return this.svg(B, this.live.now()); } finally { this.sel = sel; } }; this.E.refresh();   // the same picture is the front of the board in the model
     this.win = { float: !app.ui.isMobile() }; try { Object.assign(this.win, JSON.parse(localStorage.getItem('pvWin') || '{}')); } catch {}
     this.drag(); this.bar = new PowerBar(app, this.live, h); this.link = new PanelLink(this);
     let last = ''; app.store.on(() => { const k = JSON.stringify(app.store.get().elLive); if (k !== last) { last = k; if (this.shown) this.draw(); } });

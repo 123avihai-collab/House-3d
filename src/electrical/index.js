@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { buildShutterCircuits } from './shutters.js';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { cylBetween, collar, sphere } from '../plumbing/geom.js';
+import { collar } from '../plumbing/geom.js';
 import { buildElectricalPoints } from './points.js';
 import { buildCircuits } from './circuits.js';
 import { buildBoards } from './boards.js';
+import { conduit, conduitMat, cable, gland } from './conduit.js';
 
 // Electrical layer (separate module). Stage ח1: main supply – meter cabinet (pillar) -> pull pit -> feeder conduits -> main panel.
 // Data: data/electrical/supply.json (tools/electrical/propose_supply.py), display constants: data/electrical/display.json.
@@ -66,24 +67,15 @@ export function buildElectrical(ctx) {
   }
 
   // ---- step 2: conduits (main + spare), parallel along the route
-  const pts = F.pts3d.map(L);
-  const up = new THREE.Vector3(0, 1, 0);
-  const wallAlong = new THREE.Vector3(P.alongITM[0], 0, -P.alongITM[1]).normalize();
-  const side = (i) => {
-    let d = null;
-    for (const [a, b] of [[i - 1, i], [i, i + 1]]) { if (a < 0 || b >= pts.length) continue; const v = pts[b].clone().sub(pts[a]); v.y = 0; if (v.length() > 0.05) d = d ? d.add(v.normalize()) : v.normalize(); }
-    if (!d || d.length() < 1e-3) return wallAlong.clone();
-    return new THREE.Vector3().crossVectors(up, d.normalize()).normalize();
-  };
-  const n = F.conduits.length;
-  const lanes = F.conduits.map((c, k) => { const off = (k - (n - 1) / 2) * F.conduitSpacing_m; return pts.map((p, i) => p.clone().addScaledVector(i >= pts.length - 2 ? wallAlong : side(i), off)); });
+  // Every conduit has its own way from the data (lanes3d). In the cabinet of the pillar it comes in at the back, turns up and ends under the board: the rows stand one behind the other
+  const pts = F.pts3d.map(L), K = D.conduit, PB = data.electricalCircuits?.boards.find(b => b.id === 'PIL'), n = F.conduits.length;
+  const inCabinet = (q, row) => { const a = q[0], back = a.clone().sub(q[1]).setY(0).normalize(), c = a.clone().addScaledVector(back, K.inCabinet_m[row]); return PB?.at ? [L([0, 0, PB.at.bottomAbs - K.cabinetEndBelow_m[row]]).setX(c.x).setZ(c.z), c, ...q.slice(1)] : q; };
+  const lanes = F.lanes3d.map(l => inCabinet(l.map(L), 0)), mat = (c) => conduitMat(K, c, { emissive: new THREE.Color(c), emissiveIntensity: D.circuits.glow });
+  const GM = { body: std(K.gland), nut: std(K.nut), seal: std(K.seal, 0.8), cap: std(K.cap) }, UPV = new THREE.Vector3(0, 1, 0);
+  ctx.elLanes = F.conduits.map((c, k) => ({ q: lanes[k], D: c.D_mm / 1000, spare: k > 0, name: k ? 'שמור' : 'לבית', color: k ? D.spareConduitColor : D.conduitColor }));   // what comes up in the cabinet: src/electrical/boards.js ties it to the board
   {
     const g = new THREE.Group();
-    F.conduits.forEach((c, k) => {
-      const r = c.D_mm / 2000, m = tint(std(k === 0 ? D.conduitColor : D.spareConduitColor, 0.6)), q = lanes[k];
-      for (let i = 0; i < q.length - 1; i++) { const s = cylBetween(q[i], q[i + 1], r, m, D.radialSegments); if (s) g.add(s); }
-      for (let i = 1; i < q.length - 1; i++) g.add(sphere(q[i], r, m, 12));
-    });
+    F.conduits.forEach((c, k) => { const d = c.D_mm / 1000, q = lanes[k]; g.add(conduit(q, d, K, mat(k ? D.spareConduitColor : D.conduitColor)), gland(q[q.length - 1].clone().addScaledVector(UPV, -d * 0.35), UPV, d, GM, k > 0)); });
     const mid = pts[F.pitIndex + 1].clone().lerp(pts[F.pitIndex + 2], 0.5);
     label(g, mid.clone().add(new THREE.Vector3(0, D.labelOffset_m, 0)), `קו הזנה ${S.connection.size} · ${n}×ø${F.conduits[0].D_mm} · ${F.length_m.toFixed(1)} מ'`);
     const fails = S.checks.filter(c => !c.ok);
@@ -120,7 +112,8 @@ export function buildElectrical(ctx) {
   const sleeveM = std(D.sleeveColor, 0.6, 0, { transparent: true, opacity: 0.75 });
   for (const s of S.sleeves) {
     const g = new THREE.Group(); const dir = s.axis === 'v' ? new THREE.Vector3(0, 1, 0) : pts[1].clone().sub(pts[0]).normalize();
-    g.add(collar(L(s.at), dir, s.sleeveD_mm / 2000 * (1 + (s.count - 1) * 0.9), D.sleeveLength_m, sleeveM));
+    const at = L(s.at), ways = s.axis === 'v' ? F.lanes3d.map(l => L(l[l.length - 1])) : [...F.lanes3d, ...(data.electricalUnits?.units || []).map(u => u.feeder.ground3d)].map(l => L(l[0]));   // a sleeve round every conduit
+    for (const w of ways) g.add(collar(w.addScaledVector(dir, at.clone().sub(w).dot(dir)), dir, s.sleeveD_mm / 2000, D.sleeveLength_m, sleeveM));
     add(g, { floor: s.id === 'ES-1' ? 'ground' : 'site', system: 'electrical', stage: s.id === 'ES-1' ? 'slab' : 'walls', layer: 'elSupply', step: s.step }, {
       name: `שרוול ${s.id} – ${s.through}`, kind: 'elSleeve', id: s.id,
       rows: [['מעמד', st(s.status)], ['מעבר', s.through], ['שרוולים', `${s.count} × ø${s.sleeveD_mm}`], ['ITM / רום', `${coords.fmtEN(s.at[0], s.at[1])} · ${fmtH(s.at[2])}`], ['הערה', s.note]],
@@ -144,7 +137,7 @@ export function buildElectrical(ctx) {
         ['מוזן מ', 'הפילר, מאז QH']],
       source: P.source, note: 'הצעה בלבד – ממתין לאישור' });
     const gk = new THREE.Group(), km = std(D.cableColor, 0.5), q = lanes[0];
-    for (let i = 0; i < q.length - 1; i++) { const s = cylBetween(q[i], q[i + 1], D.cableD_m / 2, km, 10); if (s) gk.add(s); }
+    gk.add(cable(q, D.cableD_m, km));
     add(gk, { ...base, stage: 'finishes', step: 'finishes' }, {
       name: `כבל הזנה ${F.cable.type}`, kind: 'elCable',
       rows: [['מעמד', st(F.status)], ['כבל', `${F.cable.type} – ${F.cable.note}`], ['אורך משוער', `${F.cableLength_m.toFixed(1)} מ' (${F.cableLengthNote})`],
@@ -157,7 +150,6 @@ export function buildElectrical(ctx) {
     const stU = (s) => D.statusLabel[s] || s, note = 'הצעה בלבד, לאישור חשמלאי מוסמך';
     const ustep = Object.fromEntries(UN.steps.map(s => [s.step, s]));
     const addU = (grp, tags, meta) => { scene.add(grp); const it = registry.add(grp, tags, { ...meta, rows: [...(meta.rows || []), ['שלב ביצוע', ustep[tags.step] ? `${ustep[tags.step].n}. ${ustep[tags.step].title}` : tags.step]] }); it.meta.electrical = true; items.push(it); return it; };
-    const tube = (q, r, m) => { const g = new THREE.Group(); for (let i = 0; i < q.length - 1; i++) { const s = cylBetween(q[i], q[i + 1], r, m, D.radialSegments); if (s) g.add(s); if (i) g.add(sphere(q[i], r, m, 10)); } return g; };
     const X = UN.trench, gt = new THREE.Group(), tm = std(D.trenchUnitColor, 0.95, 0, { transparent: true, opacity: D.trenchOpacity, depthWrite: false });
     for (const s of X.segments) gt.add(slabAlong(s.from, s.to, X.width_m, X.bottomAbs, X.topAbs, tm));
     addU(gt, { ...base, stage: 'excavation', step: 'underSlab', stepTo: 'underSlab' }, { name: 'תעלה לקווים של יחידות הדיור', kind: 'elTrench', id: 'ET-U', rows: [['מעמד', stU('proposal')], ['רוחב', `${Math.round(X.width_m * 100)} ס"מ`], ['תחתית', fmtH(X.bottomAbs)], ['איפה', X.note]], source: UN.source, note });
@@ -170,7 +162,8 @@ export function buildElectrical(ctx) {
         ['הזנה', `ישירות מהפילר · ${f.protection} · ${f.cable} · ${f.conduit}`], ['מונה', `${u.meter.id} · ${u.meter.type} · ${u.meter.where}`], ['הערה', p.note]];
       if (u.warning) rows.push(['⚠ לבדיקה', u.warning]);
       addU(g, { floor: 'unit', system: 'electrical', stage: 'finishes', layer: 'elSupply', step: 'electricalRough' }, { name: p.name, kind: 'elUnitPanel', id: p.id, board: p.id, rows, source: p.source, note });
-      const m = tint(std(D.unitConduitColor, 0.6)), ground = tube(f.ground3d.map(L), r, m), wall = tube(f.wall3d.map(L), r, m), mid = f.ground3d[f.ground3d.length - 4];
+      const color = K[`unit${UN.units.indexOf(u) + 1}Color`], m = mat(color), ground = new THREE.Group(), wall = new THREE.Group(), gq = inCabinet(f.ground3d.map(L), 1), mid = f.ground3d[f.ground3d.length - 4];
+      ground.add(conduit(gq, r * 2, K, m, { ends: [K.ribbed_m, 0] })); wall.add(conduit(f.wall3d.map(L), r * 2, K, m, { ends: [0, 0] })); ctx.elLanes.push({ q: gq, D: r * 2, name: `ל${u.name}`, color });
       label(ground, L([mid[0], mid[1], mid[2] + D.labelOffset_m]), `קו ל${u.name} · ø${f.conduitD_mm} · ${f.length_m.toFixed(1)} מ'`);
       const fr = [['מעמד', stU(f.status)], ['מ → אל', `הפילר → ${p.name}. לא עובר בלוח של הבית`], ['הגנה / כבל', `${f.protection} · ${f.cable}`], ['צנרת', f.conduit], ['באדמה', X.note], ['בתוך הקיר', `${f.wallLength_m.toFixed(2)} מ' ביציקת קיר המרתף, עד גב הלוח. ${UN.sleeve.note}`], ['אורך', `${f.length_m.toFixed(1)} מ' צינור, כ-${f.cableLength_m.toFixed(1)} מ' כבל`]];
       addU(ground, { ...base, stage: 'groundBeams', step: 'underSlabPlumbing' }, { name: `קו ההזנה ל${u.name}, באדמה`, kind: 'elUnitFeeder', id: f.id, concealed: true, rows: fr, source: f.source, note });

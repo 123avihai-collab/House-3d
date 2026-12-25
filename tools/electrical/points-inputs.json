@@ -240,11 +240,6 @@
    "id": "DB-PL",
    "ref": "tools/electrical/circuits-inputs.json boards",
    "floor": "site"
-  },
-  {
-   "id": "DB-B",
-   "ref": "tools/electrical/circuits-inputs.json boards",
-   "floor": "site"
   }
  ],
  "zones": [
@@ -1004,7 +999,12 @@
   },
   {
    "id": "F-R2",
-   "lampKeepOut": [-1.3, 4.2, 0.1, 6.6],
+   "lampKeepOut": [
+    -1.3,
+    4.2,
+    0.1,
+    6.6
+   ],
    "excel": 15,
    "floor": "first",
    "name": "חדר 2 (דרום)",
@@ -2336,144 +2336,6 @@
    "why": "נוספו שקעים וטלוויזיה על קיר BK-G32 מצד הגינה (אביחי 24.12.2026)"
   },
   {
-   "id": "X-BAR",
-   "excel": 26,
-   "name": "בר ליד הבריכה",
-   "counts": {
-    "מ": 0,
-    "ש": 0,
-    "כ": 0,
-    "ת": 1,
-    "ר": 0,
-    "נ": 0
-   },
-   "extra": {
-    "כ": 2,
-    "ש": 2,
-    "מ": 1
-   },
-   "poly": [
-    [
-     15.05,
-     10.0
-    ],
-    [
-     16.1,
-     10.0
-    ],
-    [
-     15.85,
-     12.9
-    ],
-    [
-     14.8,
-     12.9
-    ]
-   ],
-   "why": "הבר לא מופיע בתוכניות. המקום הנחה: צמוד לחומה המזרחית, רחוק מהמים",
-   "pts": [
-    {
-     "t": "ת",
-     "role": "board",
-     "label": "ארון חשמל לבר, תלת פאזי",
-     "at": null,
-     "n": [
-      -1,
-      0
-     ],
-     "h": "charger",
-     "base": -0.08,
-     "wall": "PW4",
-     "u": 10.2
-    },
-    {
-     "t": "כ",
-     "role": "fridge",
-     "label": "מקרר בר",
-     "at": null,
-     "n": [
-      -1,
-      0
-     ],
-     "h": "outdoorSocket",
-     "base": -0.08,
-     "wall": "PW4",
-     "u": 10.9
-    },
-    {
-     "t": "כ",
-     "role": "fryer",
-     "label": "צ'יפסר, קו נפרד",
-     "at": null,
-     "n": [
-      -1,
-      0
-     ],
-     "h": "counterOut",
-     "base": -0.08,
-     "wall": "PW4",
-     "u": 11.5
-    },
-    {
-     "t": "ש",
-     "role": "socket",
-     "label": "שקע כפול מעל המשטח (IP65)",
-     "at": null,
-     "n": [
-      -1,
-      0
-     ],
-     "h": "counterOut",
-     "base": -0.08,
-     "wall": "PW4",
-     "u": 12.0
-    },
-    {
-     "t": "ש",
-     "role": "socket",
-     "label": "שקע כפול מעל המשטח (IP65)",
-     "at": null,
-     "n": [
-      -1,
-      0
-     ],
-     "h": "counterOut",
-     "base": -0.08,
-     "wall": "PW4",
-     "u": 12.4
-    },
-    {
-     "t": "מ",
-     "role": "wallLight",
-     "label": "גוף תאורה מעל הבר (IP65)",
-     "at": null,
-     "n": [
-      -1,
-      0
-     ],
-     "h": "barLight",
-     "base": -0.08,
-     "wall": "PW4",
-     "u": 11.2
-    }
-   ],
-   "floor": "site",
-   "panel": "MDB",
-   "outdoor": true,
-   "look": [
-    [
-     13.4,
-     14.6,
-     1.6
-    ],
-    [
-     16.1,
-     11.2,
-     0.7
-    ]
-   ]
-  },
-  {
    "id": "X-POOL",
    "excel": "תוספת",
    "name": "בריכה: תאורה בתוך המים, 12V",
@@ -2695,11 +2557,6 @@
  "notPlaced": [],
  "panelOf": {
   "R-ROOF-02": "DB-U2",
-  "R-ROOF-03": "DB-U1",
-  "X-BAR-02": "DB-B",
-  "X-BAR-03": "DB-B",
-  "X-BAR-04": "DB-B",
-  "X-BAR-05": "DB-B",
-  "X-BAR-06": "DB-B"
+  "R-ROOF-03": "DB-U1"
  }
 }

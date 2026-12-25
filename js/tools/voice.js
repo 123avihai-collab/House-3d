@@ -56,7 +56,7 @@ export class Voice {
   }
   do_windows(c, { all, rooms, has, z, names }) {
     const W = new Set(rooms.flatMap(r => r.shutters.flatMap(s => s.windows.map(w => w.id)))), M = this.C.leaves.filter(m => all || W.has(m.it.id) || (c.floors.length && c.floors.includes(m.item.tags.floor)));
-    if (has.has('G-MAMAD')) { this.toggle('G09-leaves', c.to); } else if (!M.length) return `אין כאן חלון שנפתח במודל: ${names}`;
+    if (has.has('G-MAMAD')) { this.toggle('G09-leaves', c.to); this.toggle('G09-glass', c.to); } else if (!M.length) return `אין כאן חלון שנפתח במודל: ${names}`;
     M.forEach(m => { m.target = c.to; }); this.app.viewer.invalidate(); return `חלונות ${c.to ? 'נפתחים' : 'נסגרים'}: ${names}`;
   }
   do_door(c, { all, has }) { if (!all && !has.has('G-MAMAD')) return 'רק דלת הממ"ד נפתחת במודל'; this.toggle('G21-leaf', c.to); return `דלת הממ"ד ${c.to ? 'נפתחת' : 'נסגרת'}`; }

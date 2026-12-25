@@ -361,21 +361,27 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       });
       if (prep.sleeves !== prep.want || !prep.want) return `sleeves ${prep.sleeves} / ${prep.want}`;
       const pos = () => page.evaluate(() => { const a = window.__app, f = (id) => a.registry.items.find(i => i.meta.id === id);
-        const w = f('G09-leaves').object.children.filter(o => o.userData.keep).map(o => o.position.toArray()), d = f('G21-leaf').object.children[0].position.toArray();
-        return { w, d, st: [f('G09-leaves').meta.toggleState(), f('G21-leaf').meta.toggleState()] }; });
+        const w = f('G09-leaves').object.children.filter(o => o.userData.keep).map(o => o.position.toArray()), d = f('G21-leaf').object.children[0].position.toArray(), wing = f('G09-glass').object.children[0], flat = (p) => Math.hypot(p.x - wing.position.x, p.z - wing.position.z), far = wing.children.map(c => c.getWorldPosition(c.position.clone())).sort((p, q) => flat(q) - flat(p))[0].toArray();   // the free stile: furthest from the hinge on plan
+        return { w, d, far, turn: wing.rotation.y, st: [f('G09-leaves').meta.toggleState(), f('G21-leaf').meta.toggleState()] }; });
       const p0 = await pos();
       await page.waitForTimeout(600); await page.mouse.click(prep.px[0], prep.px[1]);
       await page.evaluate(() => window.__app.registry.items.find(i => i.meta.id === 'G21' && i.tags.layer === 'mamadFrames').meta.onClick());   // via the cast frame
+      if (await page.evaluate(() => window.__app.registry.items.find(i => i.meta.id === 'G09-glass').meta.toggleState())) return 'the glass opened with the steel';
+      await page.evaluate(() => window.__app.registry.items.find(i => i.meta.id === 'G09-glass').meta.onClick());
       await page.waitForFunction(() => { const a = window.__app; return a.registry.items.filter(i => i.tags.layer === 'mamadLeaves').every(i => i.meta.toggleState() === 1 && i.meta.toggleSettled()); }, null, { timeout: 90000 }).catch(() => {});
       const p1 = await pos(), T = await page.evaluate(() => ({ w: window.__app.data.mamad.window.leaves.map(l => l.travel_m), d: window.__app.data.mamad.door.leaf.travel_m }));
       const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
       if (p1.st.join() !== '1,1') return 'not opened by the click: ' + p1.st.join();
       for (let i = 0; i < 2; i++) if (Math.abs(dist(p0.w[i], p1.w[i]) - T.w[i]) > 0.001) return `window leaf ${i} moved ${dist(p0.w[i], p1.w[i]).toFixed(3)} / ${T.w[i]}`;
       if (Math.abs(dist(p0.d, p1.d) - T.d) > 0.001) return `door leaf moved ${dist(p0.d, p1.d).toFixed(3)} / ${T.d}`;
+      // the glass wing: turned by the angle of the data, its free end inside the room
+      const gl = await page.evaluate((far) => { const a = window.__app, W = a.data.mamad.window, [ox, oz] = a.coords.xz(...W.originITM), [vx, vz] = a.coords.xz(W.originITM[0] + W.vITM[0], W.originITM[1] + W.vITM[1]);
+        return { deg: W.glass.open.deg, v: (far[0] - ox) * (vx - ox) + (far[2] - oz) * (vz - oz), in: W.glass.v[0] - (W.glass.u[1] - W.glass.u[0]) * 0.9 }; }, p1.far);
+      if (Math.abs(Math.abs(p1.turn) * 180 / Math.PI - gl.deg) > 0.1 || gl.v > gl.in) return `glass wing turned ${p1.turn.toFixed(2)}, free end at v ${gl.v.toFixed(2)}`;
       await page.evaluate(() => window.__app.registry.items.filter(i => i.tags.layer === 'mamadLeaves').forEach(i => i.meta.onClick()));
       await page.waitForFunction(() => window.__app.registry.items.filter(i => i.tags.layer === 'mamadLeaves').every(i => i.meta.toggleSettled()), null, { timeout: 90000 }).catch(() => {});
       const p2 = await pos();
-      if (dist(p0.w[0], p2.w[0]) > 0.001 || dist(p0.d, p2.d) > 0.001) return 'did not close back';
+      if (dist(p0.w[0], p2.w[0]) > 0.001 || dist(p0.d, p2.d) > 0.001 || Math.abs(p2.turn) > 0.001) return 'did not close back';
       await page.evaluate(() => document.getElementById('info').classList.add('hidden'));
       return 'ok';
     })();

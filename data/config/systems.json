@@ -114,6 +114,19 @@
    "synced": null
   },
   {
+   "id": "carport",
+   "name": "פרגולה לחניה",
+   "word": "פרגולה לחניה",
+   "design": "פרגולה לחניה, רקפות 5187",
+   "link": "https://claude.ai/artifact/NQ3Fy13AsgPqUUoitVVLPi",
+   "slug": "ad4768fe-2539-451c-8695-61126a8bb411",
+   "state": "trial",
+   "inModel": "עוד בניסוי בעיצוב. תיכנס לבית אחרי שתאשר איך היא נראית.",
+   "layers": [],
+   "tool": null,
+   "synced": null
+  },
+  {
    "id": "pexgol",
    "name": "אביזרי מים פקסגול",
    "word": "פקסגול",

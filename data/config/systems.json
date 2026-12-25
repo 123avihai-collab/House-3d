@@ -127,6 +127,19 @@
    "synced": null
   },
   {
+   "id": "tvwall",
+   "name": "קיר טלוויזיה",
+   "word": "קיר טלוויזיה",
+   "design": "קיר טלוויזיה, רקפות 5187",
+   "link": "https://claude.ai/artifact/3q3kQaHTdYbkQNM6bPQEPk",
+   "slug": "16e7ac0a-657b-45cd-ba5d-4aa68cda3073",
+   "state": "trial",
+   "inModel": "עוד בניסוי בעיצוב. ייכנס לבית אחרי שתאשר איך הוא נראה.",
+   "layers": [],
+   "tool": null,
+   "synced": null
+  },
+  {
    "id": "pexgol",
    "name": "אביזרי מים פקסגול",
    "word": "פקסגול",

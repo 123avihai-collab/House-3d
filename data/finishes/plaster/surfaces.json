@@ -27861,10 +27861,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179599.75,576240.00#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -27900,10 +27900,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179599.75,576240.00#2",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -27947,10 +27947,10 @@
    "scaffoldArea": 0,
    "height": 3.5,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=20",
    "key": "ground|ceil|FS2|179599.75,576240.00#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28062,10 +28062,10 @@
    "scaffoldArea": 51.394,
    "height": 6.65,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (החלל הכפול): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "ground|ceil|RS1|179599.75,576240.00#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28105,10 +28105,10 @@
    "scaffoldArea": 0.462,
    "height": 6.65,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (החלל הכפול): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "ground|ceil|RS1|179599.75,576240.00#2",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28260,10 +28260,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179596.50,576247.50#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28319,10 +28319,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179595.75,576236.75#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28450,10 +28450,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179593.50,576237.50#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28525,10 +28525,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179593.00,576246.75#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28600,10 +28600,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179590.75,576241.00#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28679,10 +28679,10 @@
    "scaffoldArea": 0,
    "height": 3.45,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומת קרקע): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-31.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+3.70 D=25",
    "key": "ground|ceil|FS1|179590.25,576238.50#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28766,10 +28766,10 @@
    "scaffoldArea": 0,
    "height": 2.8,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומה א'): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "first|ceil|RS1|179601.75,576240.25#2",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28873,10 +28873,10 @@
    "scaffoldArea": 0,
    "height": 2.8,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומה א'): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "first|ceil|RS1|179596.50,576244.25#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -28980,10 +28980,10 @@
    "scaffoldArea": 0,
    "height": 2.8,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומה א'): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "first|ceil|RS1|179595.25,576241.00#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -29031,10 +29031,10 @@
    "scaffoldArea": 0,
    "height": 2.8,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומה א'): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "first|ceil|RS1|179592.75,576244.25#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   },
   {
@@ -29090,10 +29090,10 @@
    "scaffoldArea": 0,
    "height": 2.8,
    "defaultType": "interior",
-   "typeReason": "תקרה – טיח צמנטי",
+   "typeReason": "תקרת בטון מעל הנמכת הגבס (קומה א'): בלי טיח, החלטת אביחי 25.12.2026",
    "source": "sources/structure/k-41.dxf IfcSlab + קווי קירות/עמודים; Floor Tag O.K=+6.90 D=25",
    "key": "first|ceil|RS1|179592.00,576242.50#1",
-   "type": "interior",
+   "type": "none",
    "overridden": false
   }
  ],
@@ -131733,8 +131733,8 @@
    "scaffold": 0.0
   },
   "ground|interior": {
-   "net": 524.632,
-   "scaffold": 82.378
+   "net": 380.662,
+   "scaffold": 30.522
   },
   "ground|wet": {
    "net": 116.8,
@@ -131745,7 +131745,7 @@
    "scaffold": 36.012
   },
   "first|interior": {
-   "net": 265.32,
+   "net": 206.196,
    "scaffold": 53.563
   },
   "first|wet": {
@@ -131774,6 +131774,14 @@
   },
   "ground|skim": {
    "net": 11.064,
+   "scaffold": 0.0
+  },
+  "ground|none": {
+   "net": 143.97,
+   "scaffold": 51.856
+  },
+  "first|none": {
+   "net": 59.124,
    "scaffold": 0.0
   },
   "unit|none": {

@@ -51,6 +51,9 @@ export function buildFoundations(ctx) {
       area_m2: null, variant: { change: ch.id, show: 'changed' }, note: `${w.note} | ${ch.id}: בלי קיר ${ch.openWall.piece} (פתח מעבר)` }));
   }
   // a window that becomes a door (owner-changes.json doorway, tools/derive_doorway.py): each wall version is drawn as in the plan / with the door
+  // a new door in a solid wall (OC-1, the entrance of unit 2): the versions of the wall that the change shows, already open
+  const newDoors = OC.filter(c => c.doorWall?.door && data.doorwayGeometry?.changes?.[c.id]).map(c => [c, data.doorwayGeometry.changes[c.id]]);
+  for (const [, g] of newDoors) for (const w of wallList) if (g.walls[w.id]) { w.shape = w.id; w.doorPieces = g.walls[w.id].pieces; }
   const doorCh = OC.find(c => c.doorway && data.doorwayGeometry?.changes?.[c.id]), DW = doorCh && data.doorwayGeometry.changes[doorCh.id];
   for (const w of doorCh ? [...wallList] : []) {
     const dw = DW.walls[w.id]; if (!dw) continue;
@@ -78,6 +81,19 @@ export function buildFoundations(ctx) {
       note: w.note, source: w.source,
     });
     scene.add(g);
+  }
+  for (const [c, g] of newDoors) {   // its leaf: closed, or open as in the sketch
+    const O = g.door, [ux, uy] = O.axisITM, [cx, cy] = O.centerITM, w = O.width_m, t = display.openings.doorLeaf_m, q = new THREE.Group(), hx = cx + ux * O.hinge * w / 2, hy = cy + uy * O.hinge * w / 2;
+    const ring = [[0, 0], [-O.hinge * w, 0], [-O.hinge * w, t], [0, t]].map(([a, b]) => [hx + ux * a - uy * b, hy + uy * a + ux * b]), m = prism(ring, [], H(O.finishRel), H(O.headRel), materials.get('doorLeaf')); q.add(m, edges(m, D.ownerChangeColor));
+    registry.add(q, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'ownerChanges' }, { id: O.id, name: O.name, status: 'provisional', variant: { change: c.id, show: 'changed' },
+      rows: [['רוחב × גובה', `${Math.round(w * 100)} × ${Math.round((O.headRel - O.finishRel) * 100)} ס"מ`], ['מעל הדלת', `קורה ${O.under}, תחתית ${coords.fmtRel(O.headRel)}. לא נשאר גובה לדלת רגילה`], ['סטטוס', '⚠ לא בתוכניות. צריך אישור אדריכל וקונסטרוקטור']], note: g.source, source: g.source });
+    scene.add(q);
+  }
+  // what K-11 leaves open round the window of the yard: closed while the plan is shown
+  if (DW?.close) {
+    for (const [list, id, variant] of [[DW.close.pieces, '', { change: doorCh.id, show: 'original' }], [DW.close.head, '-H', null]]) {   // under the window: cast by the change itself (fill) when it is shown. Over it: in both
+    const g = new THREE.Group(); for (const p of list) { const m = prism(p.ringITM, p.holesITM, H(p.bottomRel), H(p.topRel), concWall); g.add(m, edges(m, D.provisionalEdgeColor)); }
+    registry.add(g, { floor: 'unit', system: 'structure', stage: 'walls', layer: 'basementWalls' }, { id: `CLOSE-${doorCh.doorway.closeWindow}${id}`, noPlan: true, name: DW.close.name, status: 'provisional', ...(variant ? { variant } : {}), note: DW.close.note, source: 'אביחי 25.12.2026. אין תוכנית' }); scene.add(g); }
   }
   // the cancelled beams (red ghosts) and what is cast in their place
   if (doorCh) {
@@ -129,7 +145,7 @@ export function buildFoundations(ctx) {
       scene.add(g);
     };
     if (ch.openWall) mark(ch.openWall.piece, 'open');
-    if (ch.doorWall) mark(ch.doorWall.piece, 'door');
+    if (ch.doorWall && !data.doorwayGeometry?.changes?.[ch.id]?.door) mark(ch.doorWall.piece, 'door');
   }
   // slabs
   // owner changes (data/changes/owner-changes.json): a slab may be replaced by another level/outline

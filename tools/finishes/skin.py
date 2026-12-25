@@ -188,7 +188,7 @@ class Cover:
 
 # ---------------------------------------------------------------- the model -> skin + targets (G = derive_finishes globals)
 def model_prisms(G):
-    P = []
+    P = [dict(p) for p in G.get('RIB_PRISMS', [])]   # the concrete ribs of the upper pergola
     # block walls: rebuilt from blocks.json with the openings cut out (sill below, lintel / shutter box above, jambs at the sides)
     for w in G['BL']['walls']:   # incl. the walls an owner change would cancel – plan mode shows them (OC-10: BK-F83 / BK-F84)
         (x0, y0), (x1, y1) = w['axisITM']; L = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L

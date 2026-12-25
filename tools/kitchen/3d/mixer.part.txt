@@ -9,14 +9,15 @@ part "ברז מטבח" {
   sketch body_plan on xy(900 mm) { outline = circle(d: 40 mm) }
   body = extrude(body_plan, 130 mm)
   // The spout reaches over the middle of the bowl
-  spout = tube(along: [[0, 0, 1020 mm], [0, 0, 1290 mm], [-230 mm, 0, 1290 mm], [-230 mm, 0, 1150 mm]], d: 24 mm, bend: 110 mm)
-  sketch head_plan on xy(1105 mm) { outline = circle(d: 32 mm, center: [-230 mm, 0]) }
+  spout = tube(along: [[0, 0, 1020 mm], [0, 0, 1290 mm], [-260 mm, 0, 1290 mm], [-260 mm, 0, 1150 mm]], d: 24 mm, bend: 110 mm)
+  sketch head_plan on xy(1105 mm) { outline = circle(d: 32 mm, center: [-260 mm, 0]) }
   head = extrude(head_plan, 70 mm)
-  lever = tube(along: [[0, -10 mm, 985 mm], [0, -65 mm, 985 mm], [-40 mm, -75 mm, 1050 mm]], d: 12 mm, bend: 14 mm)
   // The shank and the nut under the top
   sketch shank_plan on xy(835 mm) { outline = circle(d: 33 mm) }
   shank = extrude(shank_plan, 66 mm)
   sketch nut_plan on xy(868 mm) { outline = circle(d: 56 mm) }
   nut = extrude(nut_plan, 11.8 mm)
+  // The lever turns on this axis
+  frame lever_axis = place(origin: [0, -20 mm, 985 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

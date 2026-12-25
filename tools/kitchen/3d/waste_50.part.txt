@@ -5,6 +5,6 @@ part "צינור דלוחין 50" {
   bought
   designation "צינור PP 50 מ״מ עם ברכיים"
   // Down through the cabinet floor and into the side of the floor box
-  pipe = tube(along: [[2840 mm, -2768 mm, 527 mm], [2840 mm, -2850 mm, 525 mm], [2840 mm, -2850 mm, -70 mm], [2840 mm, -2906 mm, -71.5 mm]], d: 50 mm, wall: 2 mm, bend: 45 mm)
+  pipe = tube(along: [[2800.7 mm, -2950 mm, 527 mm], [2840 mm, -2850 mm, 525 mm], [2840 mm, -2850 mm, -70 mm], [2840 mm, -2906 mm, -71.5 mm]], d: 50 mm, wall: 2 mm, bend: 45 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

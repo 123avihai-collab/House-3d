@@ -1,0 +1,15 @@
+partdown 3
+part "שקע בתוך מגירה" {
+  mass 0.4 kg
+  color "#2a2c2f"
+  bought
+  designation "שקע למגירה עם זרוע כבל וניתוק בסגירה"
+  sketch body_plan on xy(16.2 mm) { outline = rect(190 mm, 50 mm, center: [0, 458 mm], corner: 6 mm) }
+  body = extrude(body_plan, 62 mm)
+  sketch face_plan on body.front { a = circle(d: 38 mm, center: [-55 mm, 48 mm])
+    b = circle(d: 38 mm, center: [0, 48 mm])
+    usb = rect(22 mm, 9 mm, center: [55 mm, 48 mm]) }
+  faces = cut(face_plan, depth: 12 mm)
+  color faces.floor "#f2f2ee"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

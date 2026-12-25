@@ -49,7 +49,7 @@ def build(src):
         s, m = src['shapes'][b['shape']], b['matrix']; un = lambda k, f: struct.unpack(f'<{len(base64.b64decode(s[k])) // 4}{f}', base64.b64decode(s[k])); P, N, I = un('positions', 'f'), un('normals', 'f'), un('indices', 'I')
         rot = lambda a, i, t: [sum(m[c * 4 + r] * a[i + c] for c in range(3)) + (m[12 + r] if t else 0) for r in range(3)]
         pos = [round(v * 10) for i in range(0, len(P), 3) for v in rot(P, i, 1)]; nrm = [round(max(-1, min(1, v)) * 127) for i in range(0, len(N), 3) for v in rot(N, i, 0)]; assert max(map(abs, pos)) < 65536 and len(P) // 3 < 65536
-        off = [min(pos[i::3]) for i in range(3)]; pos = [v - off[i % 3] for i, v in enumerate(pos)]; assert max(pos) < 65536   # from the corner of the part, so that 0.1 mm fits in 16 bits
+        off = [min(pos[i::3]) for i in range(3)]; drop = g.get('lower_mm', 0) * 10; pos = [v - drop if i % 3 == 2 else v for i, v in enumerate(pos)]; off[2] -= drop; pos = [v - off[i % 3] for i, v in enumerate(pos)]; assert max(pos) < 65536   # from the corner of the part, so that 0.1 mm fits in 16 bits
         boxes[pid] = ([v / 10000 for v in off], [(off[i] + max(pos[i::3])) / 10000 for i in range(3)]); total += len(I) // 3
         b64 = lambda f, a: base64.b64encode(struct.pack(f'<{len(a)}{f}', *a)).decode()
         parts.append({'id': pid, 'group': g['id'], 'color': b['color'], 'look': K['partLook'].get(pid) or K['look'].get(b.get('material'), 'paint'), 'at': off, 'pos': b64('H', pos), 'nrm': b64('b', nrm), 'idx': b64('H', I)})
@@ -62,7 +62,7 @@ if __name__ == '__main__':
     parts, boxes, n = build(json.load(open(sys.argv[1]))); G = []
     for g in K['groups']:
         L = [boxes[p['id']] for p in parts if p['group'] == g['id']]; lo, hi = [min(b[0][i] for b in L) for i in range(3)], [max(b[1][i] for b in L) for i in range(3)]
-        G.append({'id': g['id'], 'name': g['name'], 'size_m': [round(hi[i] - lo[i], 3) for i in (1, 0, 2)], 'bottomRel': round(lo[2], 3), 'topRel': round(hi[2], 3), 'rows': g.get('rows', [])})
+        G.append({'id': g['id'], 'name': g['name'], 'size_m': [round(hi[i] - lo[i], 3) for i in (1, 0, 2)], 'bottomRel': round(lo[2], 3), 'topRel': round(hi[2], 3), 'rows': g.get('rows', []), **({'layer': g['layer']} if 'layer' in g else {})})
     json.dump({'_doc': 'המטבח של קומת הקרקע, מהעיצוב ב-3D Builds. נוצר ע"י tools/kitchen/pack_kitchen.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'floor': 'ground', 'unit_m': .0001, 'originITM': itm(v0, u0), 'xDir': V, 'yDir': U,
                'groups': G, 'findings': findings(v0, u0, end, boxes), 'boxes': boxes, 'parts': parts}, open(os.path.join(R, OUT), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(len(parts), 'parts', n, 'triangles', os.path.getsize(os.path.join(R, OUT)) // 1024, 'KB'); [print(g['id'], g['size_m'], g['bottomRel'], g['topRel']) for g in G]; [print('-', f['text']) for f in findings(v0, u0, end, boxes)]

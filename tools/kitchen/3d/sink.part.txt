@@ -1,16 +1,23 @@
 partdown 3
-part "כיור נירוסטה בהתקנה תחתונה" {
-  material "304 stainless"
-  color "#c3c7ca"
-  bought
-  designation "כיור נירוסטה 750x440, אגן 710x400x200"
-  sketch bowl_plan on xy(680 mm) { bowl = rect(400 mm, 710 mm, center: [2785 mm, -2990 mm], corner: 15 mm) }
-  bowl = extrude(bowl_plan, 199.8 mm)
-  hollow = shell(open: bowl.top, wall: 1.5 mm)
-  // The rim that is glued and clipped under the stone
-  sketch rim_plan on xy(878 mm) { rim = rect(438 mm, 748 mm, center: [2785 mm, -2990 mm], corner: 12 mm) - rect(398.6 mm, 708.6 mm, center: [2785 mm, -2990 mm], corner: 14.3 mm) }
-  rim = extrude(rim_plan, 1.8 mm)
-  waste_hole = hole(hollow.floor, at: [2840 mm, -2725 mm], d: 91 mm)
-  overflow_hole = hole(bowl.right, at: [-2725 mm, 835 mm], d: 26 mm, depth: 5 mm)
+part "כיור אבן מאותו לוח של המשטח" {
+  material "Marble look stone slab" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  color "#f4f1ec"
+  made by saw then waterjet as "Stone fabrication"
+  or made by saw then cnc_router
+  // why: cut from the same slab as the worktop, so that the bowl and the top read as one stone
+  // rough: made to order by a stone workshop, which has yet to confirm the sizes and the joints
+  // The floor slab, which falls to the waste in the middle
+  sketch floor_plan on xy(661.7 mm) { floor_slab = rect(440 mm, 750 mm, center: [2785 mm, -2990 mm]) }
+  floor_slab = extrude(floor_plan, 27.3 mm)
+  sketch fall_plan on xz(2990 mm) { fall = polygon([[2785 mm, 681.7 mm], [2845 mm, 681.7 mm], [3245 mm, 689 mm], [3245 mm, 700 mm], [2785 mm, 700 mm]]) }
+  fall = cut(fall_plan, axis: y, at: 2785 mm)
+  // Four walls of 20, mitred at the corners
+  sketch wall_plan on xy(670 mm) { walls = rect(440 mm, 750 mm, center: [2785 mm, -2990 mm]) - rect(400 mm, 710 mm, center: [2785 mm, -2990 mm], corner: 12 mm) }
+  walls = extrude(wall_plan, 209.8 mm)
+  sketch waste_plan on xy(700 mm) { waste = circle(d: 91 mm, center: [2785 mm, -2990 mm]) }
+  waste_hole = cut(waste_plan, depth: 60 mm)
+  // The overflow, in the wall toward the walkway
+  sketch overflow_plan on xz(2620 mm) { overflow = circle(d: 26 mm, center: [2785 mm, 835 mm]) }
+  overflow_hole = cut(overflow_plan, depth: 60 mm, both: true)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

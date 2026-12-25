@@ -1,0 +1,11 @@
+partdown 3
+part "ארגז תריס" {
+  material "White painted aluminum" (density: 2700 kg/m3)
+  color "#ecebe6"
+  bought
+  designation "ארגז תריס גלילה 160x35 ס״מ"
+  sketch box_plan on xy(2400.5 mm) { inside = rect(1598 mm, 74 mm, center: [1660 mm, 157 mm])
+    outside = rect(1598 mm, 58 mm, center: [1660 mm, 270 mm]) }
+  box = extrude(box_plan, 349 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

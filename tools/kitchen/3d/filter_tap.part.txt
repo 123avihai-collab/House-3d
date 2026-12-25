@@ -1,0 +1,19 @@
+partdown 3
+part "ברז מים מסוננים, חם וקר" {
+  material "304 stainless"
+  color "#b39a72"
+  bought
+  designation "ברז חכם למים מסוננים חמים וקרים, קדח 35 מ״מ"
+  sketch foot_plan on xy(900 mm) { outline = circle(d: 48 mm) }
+  foot = extrude(foot_plan, 6 mm)
+  sketch body_plan on xy(900 mm) { outline = circle(d: 34 mm) }
+  body = extrude(body_plan, 120 mm)
+  spout = tube(along: [[0, 0, 1010 mm], [0, 0, 1190 mm], [-160 mm, 0, 1190 mm], [-160 mm, 0, 1110 mm]], d: 16 mm, bend: 60 mm)
+  // The shank and the nut under the top
+  sketch shank_plan on xy(840 mm) { outline = circle(d: 32 mm) }
+  shank = extrude(shank_plan, 61 mm)
+  sketch nut_plan on xy(868 mm) { outline = circle(d: 52 mm) }
+  nut = extrude(nut_plan, 11.8 mm)
+  frame knob_axis = place(origin: [0, -17 mm, 975 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

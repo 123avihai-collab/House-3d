@@ -1,0 +1,23 @@
+partdown 3
+part "מוצרים לדוגמה במקרר" {
+  mass 6 kg
+  color "#c94f3d"
+  bought
+  designation "מוצרים לתצוגה בלבד"
+  // rough: only shows the depth and the height of the shelves
+  sketch pot_plan on xy(1056.5 mm) { pot = circle(d: 200 mm, center: [230 mm, 440 mm]) }
+  pot = extrude(pot_plan, 130 mm)
+  sketch box_plan on xy(1056.5 mm) { box = rect(300 mm, 220 mm, center: [640 mm, 440 mm], corner: 12 mm) }
+  box = extrude(box_plan, 90 mm)
+  color box "#8fc0a8"
+  sketch cheese_plan on xy(1286.5 mm) { a = rect(220 mm, 180 mm, center: [210 mm, 430 mm], corner: 10 mm) }
+  cheese = extrude(cheese_plan, 80 mm)
+  color cheese "#e8c65a"
+  sketch bowl_plan on xy(1286.5 mm) { b = circle(d: 220 mm, center: [640 mm, 440 mm]) }
+  bowl = extrude(bowl_plan, 90 mm)
+  color bowl "#e9e6df"
+  sketch top_plan on xy(1516.5 mm) { all = repeat(circle(d: 80 mm), at: row(from: [150 mm, 420 mm], to: [750 mm, 420 mm], count: 6)) }
+  tubs = extrude(top_plan, 100 mm)
+  color tubs "#f2efe8"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

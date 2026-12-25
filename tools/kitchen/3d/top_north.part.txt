@@ -1,18 +1,28 @@
 partdown 3
 part "משטח אבן לאי, חלק צפוני" {
-  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  material "Marble look stone slab" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
   color "#f4f1ec"
   made by saw then waterjet as "Stone fabrication"
   or made by saw then cnc_router
-  // The slab
-  sketch slab_plan on xy(880 mm) { slab = rect(1190 mm, 2090 mm, center: [3055 mm, -1045 mm]) }
+  // why: the island starts 1000 from the window wall, for a walkway. This changes the plan and waits for the architect
+  sketch slab_plan on xy(880 mm) { slab = rect(1190 mm, 2600 mm, center: [3055 mm, -2300 mm]) }
   slab = extrude(slab_plan, 20 mm)
   // Built-up edges, so that the top looks 40 thick
-  sketch edge_plan on xy(860 mm) { west = rect(19.5 mm, 2090 mm, center: [2469.75 mm, -1045 mm])
-    east = rect(19.5 mm, 2090 mm, center: [3640.25 mm, -1045 mm]) }
+  sketch edge_plan on xy(860 mm) { west = rect(19.5 mm, 2580 mm, center: [2469.75 mm, -2310 mm])
+    east = rect(19.5 mm, 2580 mm, center: [3640.25 mm, -2310 mm]) }
   edges_down = extrude(edge_plan, 21 mm)
   // Cutout for the hob
-  sketch hob_plan on xy(900 mm) { opening = rect(490 mm, 560 mm, center: [2830 mm, -1195 mm], corner: 8 mm) }
+  sketch hob_plan on xy(900 mm) { opening = rect(490 mm, 860 mm, center: [2830 mm, -1870 mm], corner: 8 mm) }
   hob_cutout = cut(hob_plan, depth: 60 mm)
+  // Undermount sink, mixer, filtered water tap and pop-up socket
+  sketch sink_plan on xy(900 mm) { bowl = rect(400 mm, 710 mm, center: [2785 mm, -2990 mm], corner: 12 mm)
+    mixer = circle(d: 35 mm, center: [3045 mm, -2990 mm])
+    filter_tap = circle(d: 35 mm, center: [3045 mm, -3230 mm])
+    popup = circle(d: 60 mm, center: [3215 mm, -2389 mm]) }
+  sink_cutout = cut(sink_plan, depth: 60 mm)
+  // Eased corners at the free end
+  sketch ease_plan on xy(910 mm) { corner_a = (rect(15 mm, 15 mm, center: [2467.5 mm, -1007.5 mm]) - circle(d: 30 mm, center: [2475 mm, -1015 mm]))
+    corner_b = (rect(15 mm, 15 mm, center: [3642.5 mm, -1007.5 mm]) - circle(d: 30 mm, center: [3635 mm, -1015 mm])) }
+  eased = cut(ease_plan, depth: 910 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

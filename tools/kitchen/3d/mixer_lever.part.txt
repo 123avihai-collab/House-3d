@@ -1,0 +1,12 @@
+partdown 3
+part "ידית ברז המטבח" {
+  material "304 stainless"
+  color "#b39a72"
+  bought
+  designation "ידית, חלק מסוללת המטבח"
+  sketch hub_plan on xy { outline = circle(d: 30 mm) }
+  hub = extrude(hub_plan, 26 mm)
+  arm = tube(along: [[0, 0, 16 mm], [-85 mm, 0, 16 mm]], d: 11 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

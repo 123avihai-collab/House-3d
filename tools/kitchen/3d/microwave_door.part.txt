@@ -1,0 +1,25 @@
+partdown 3
+part "דלת מיקרוגל" {
+  mass 4 kg
+  color "#1b1c1f"
+  bought
+  designation "דלת זכוכית שחורה, חלק מהמיקרוגל"
+  param w = 595 mm in 590..600 mm "רוחב"
+  param h = 382 mm in 370..400 mm "גובה"
+  sketch front_plan on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
+  glass = extrude(front_plan, 20 mm)
+  sketch view_plan on xz(20 mm) { view = rect(350 mm, 225 mm, center: [225 mm, h / 2], corner: 10 mm) }
+  view = cut(view_plan, depth: 1 mm)
+  color view.floor "#3a3f45"
+  // A narrow control strip, and an edge to pull in place of a handle
+  sketch clock_plan on xz(20 mm) { clock = rect(76 mm, 24 mm, center: [w - 75 mm, h - 70 mm]) }
+  clock = cut(clock_plan, depth: 0.5 mm)
+  color clock.floor "#8fd0e8"
+  sketch keys_plan on xz(20 mm) { all = repeat(circle(d: 12 mm), at: grid(center: [w - 75 mm, h / 2 - 20 mm], count: [3, 4], step: [26 mm, 34 mm])) }
+  keys = cut(keys_plan, depth: 0.5 mm)
+  color keys.floor "#7d8286"
+  sketch pull_plan on xz(20 mm) { pull = rect(6 mm, 180 mm, center: [w - 10 mm, h / 2]) }
+  pull = cut(pull_plan, depth: 8 mm)
+  frame hinge = place(origin: [0, -20 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

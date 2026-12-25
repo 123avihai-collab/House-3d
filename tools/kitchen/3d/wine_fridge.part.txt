@@ -1,0 +1,34 @@
+partdown 3
+part "מקרר יין ומשקאות, גוף" {
+  mass 42 kg
+  color "#17181a"
+  bought
+  designation "מקרר יין ומשקאות בנוי מתחת למשטח, 60 ס״מ, אוורור קדמי"
+  param w = 595 mm in 590..600 mm "רוחב"
+  // rough: a common built-in size, to be replaced by the maker's sheet of the chosen model
+  param h = 846 mm in 820..850 mm "גובה"
+  // The cooled box, open to the front
+  sketch box_plan on xz(-568 mm) { outline = rect(w, h - 100 mm, center: [w / 2, (h + 100 mm) / 2]) }
+  box = extrude(box_plan, 524 mm)
+  sketch room_plan on xz(-44 mm) { room = rect(w - 70 mm, h - 170 mm, center: [w / 2, (h + 100 mm) / 2]) }
+  room = cut(room_plan, depth: 480 mm)
+  color room.walls "#2b2521"
+  color room.floor "#3a322b"
+  // why: air goes in and out at the front, so this grille must stay open
+  sketch base_plan on xz(-568 mm) { outline = rect(w, 101 mm, center: [w / 2, 50.5 mm]) }
+  plinth_box = extrude(base_plan, 500 mm)
+  sketch slot_plan on xz(-68 mm) { slots = repeat(rect(500 mm, 8 mm), at: row(from: [w / 2, 22 mm], to: [w / 2, 82 mm], count: 5)) }
+  slots = cut(slot_plan, depth: 12 mm)
+  color slots.floor "#050506"
+  // Soft light down both sides
+  sketch light_plan on xz(-60 mm) { left_light = rect(5 mm, h - 180 mm, center: [37 mm, (h + 100 mm) / 2])
+    right_light = rect(5 mm, h - 180 mm, center: [w - 37 mm, (h + 100 mm) / 2]) }
+  lights = extrude(light_plan, 10 mm)
+  color lights "#ffe9b8"
+  // Oak shelves for the bottles
+  sketch shelf_plan on xz(-500 mm) { all = repeat(rect(w - 69 mm, 14 mm), at: [[w / 2, 268 mm], [w / 2, 388 mm], [w / 2, 508 mm]]) }
+  shelves = extrude(shelf_plan, 435 mm)
+  color shelves "#cbab80"
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "מכסה אבן לניקוז" {
+  material "Marble look stone slab" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  color "#f4f1ec"
+  made by saw then waterjet as "Stone fabrication"
+  or made by saw then cnc_router
+  // Hides the steel waste. Water goes under its edges, and it lifts out for cleaning
+  sketch plate_plan on xy(689 mm) { plate = rect(150 mm, 150 mm, corner: 6 mm) - circle(d: 24 mm, center: [0, 50 mm]) }
+  plate = extrude(plate_plan, 12 mm)
+  sketch foot_plan on xy(683.2 mm) { feet = repeat(circle(d: 12 mm), at: grid(center: [0, 0], count: [2, 2], step: [120 mm, 120 mm])) }
+  feet = extrude(foot_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

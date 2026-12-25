@@ -1,0 +1,20 @@
+partdown 3
+part "ג׳ט מיזוג" {
+  mass 1.5 kg
+  color "#dfe1dd"
+  bought
+  designation "ג׳ט אוויר, פתח 16 ס״מ, הצעה לאישור מתכנן מיזוג"
+  // why: place and size follow the house's air conditioning proposal, which an engineer has yet to approve
+  sketch flange_plan on yz { ring = circle(d: 240 mm) - circle(d: 196 mm) }
+  flange_ring = extrude(flange_plan, 8 mm)
+  sketch throat_plan on yz(-60 mm) { throat = circle(d: 198 mm) - circle(d: 188 mm) }
+  throat = extrude(throat_plan, 66 mm)
+  // The nozzle that can be tilted
+  sketch nozzle_plan on yz(-40 mm) { nozzle = circle(d: 189 mm) - circle(d: 160 mm) }
+  nozzle = extrude(nozzle_plan, 62 mm)
+  color nozzle "#b9bdb8"
+  sketch back_plan on yz(-60 mm) { back = circle(d: 190 mm) }
+  back_disc = extrude(back_plan, 2 mm)
+  color back_disc "#2b2d2f"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

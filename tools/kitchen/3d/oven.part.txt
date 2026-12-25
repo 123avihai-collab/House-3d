@@ -1,21 +1,22 @@
 partdown 3
-part "תנור בנוי" {
-  mass 35 kg
-  color "#3a3d40"
+part "גוף תנור או מיקרוגל בנוי" {
+  mass 30 kg
+  color "#24262a"
   bought
-  designation "תנור או מיקרוגל בנוי 60 ס״מ"
+  designation "תנור או מיקרוגל בנוי 60 ס״מ, שחור"
   param w = 595 mm in 590..600 mm "רוחב"
   param h = 595 mm in 380..600 mm "גובה"
-  // The body in the cabinet
+  // The body in the cabinet, hollow behind the door
   sketch body_plan on xz(-550 mm) { outline = rect(556 mm, h - 25 mm, center: [w / 2, h / 2]) }
-  body = extrude(body_plan, 550 mm)
-  // The glass front
-  sketch front_plan on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
-  glass = extrude(front_plan, 20 mm)
-  sketch seam_plan on glass.front { seam = rect(w - 4 mm, 3 mm, center: [w / 2, h - 100 mm]) }
-  seam = cut(seam_plan, depth: 4 mm)
-  // The handle
-  bar = tube(along: [[60 mm, -10 mm, h - 135 mm], [60 mm, -55 mm, h - 135 mm], [w - 60 mm, -55 mm, h - 135 mm], [w - 60 mm, -10 mm, h - 135 mm]], d: 14 mm, bend: 8 mm)
-  color bar "#c3c7ca"
+  body = extrude(body_plan, 549.5 mm)
+  sketch room_plan on xz(-0.5 mm) { room = rect(460 mm, h - 175 mm, center: [w / 2, h / 2 - 40 mm], corner: 12 mm) }
+  room = cut(room_plan, depth: 420 mm)
+  color room.walls "#5a5e63"
+  color room.floor "#5a5e63"
+  // A rack to stand food on
+  sketch rack_plan on xz(-420.5 mm) { rack = rect(460 mm, 8 mm, center: [w / 2, h / 2 - 60 mm]) }
+  rack = extrude(rack_plan, 400 mm)
+  color rack "#c3c7ca"
+  frame hinge = place(origin: [0, -20 mm, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

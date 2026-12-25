@@ -1,0 +1,10 @@
+partdown 3
+part "פס לד בתוך ארון הקפה" {
+  material "Opal plastic LED profile" (density: 1200 kg/m3)
+  color "#fff4d8"
+  bought
+  designation "פרופיל לד צר, אור חם, נדלק בפתיחת הדלת"
+  sketch bar_plan on xy { outline = rect(690 mm, 17 mm, center: [345 mm, 0]) }
+  bar = extrude(bar_plan, 7 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

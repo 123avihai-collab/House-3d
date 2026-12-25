@@ -12,10 +12,10 @@ part "גוף עמודת תנורים" {
   sketch ring_plan on xz(-d) { outline = rect(w, h, center: [w / 2, h / 2]) - rect(w - 2 * t, h - 2 * t, center: [w / 2, h / 2]) }
   ring_body = extrude(ring_plan, d)
   // Shelves under the oven, under the microwave and over it
-  sketch shelf_plan on xz(-d) { all = repeat(rect(w - t, t), at: [[w / 2, 609 mm], [w / 2, 1227 mm], [w / 2, 1704 mm]]) }
+  sketch shelf_plan on xz(-d) { all = repeat(rect(w - t, t), at: [[w / 2, 609 mm], [w / 2, 1227 mm], [w / 2, 1631 mm]]) }
   shelf = extrude(shelf_plan, d)
   // why: open behind the ovens so that warm air can rise
-  sketch back_plan on xz(-d) { outline = rect(w - t, h - 1710 mm, center: [w / 2, (h + 1700 mm) / 2]) }
+  sketch back_plan on xz(-d) { outline = rect(w - t, h - 1637 mm, center: [w / 2, (h + 1627 mm) / 2]) }
   back = extrude(back_plan, 8 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

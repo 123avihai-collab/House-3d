@@ -80,7 +80,8 @@
       {"label": "צנרת לכלים", "layers": ["fixturePipes"]} ] },
     { "id": "kitchen", "label": "מטבח", "rows": [
       {"label": "ארונות, אי ומכשירים", "layers": ["kitchen"]},
-      {"label": "כיסאות בר", "layers": ["kitchenStools"]} ] },
+      {"label": "כיסאות בר", "layers": ["kitchenStools"]},
+      {"label": "פס LED מעל האי", "layers": ["kitchenLed"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
       {"label": "תאורה", "layers": ["lighting", "elCove"]},
@@ -793,7 +794,8 @@
    "implemented": true,
    "layers": [
     { "id": "kitchen", "label": "מטבח: ארונות, אי ומכשירים", "visible": true },
-    { "id": "kitchenStools", "label": "מטבח: כיסאות בר", "visible": true }
+    { "id": "kitchenStools", "label": "מטבח: כיסאות בר", "visible": true },
+    { "id": "kitchenLed", "label": "מטבח: פס LED בהנמכה מעל האי", "visible": true }
    ]
   },
   {

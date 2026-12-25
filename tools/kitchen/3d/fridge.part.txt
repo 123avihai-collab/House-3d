@@ -1,21 +1,33 @@
 partdown 3
-part "מקרר" {
-  mass 120 kg
-  color "#c3c7ca"
+part "גוף מקרר שחור" {
+  mass 95 kg
+  color "#17181a"
   bought
-  designation "מקרר דלתות צרפתיות, רוחב 91 ס״מ"
-  param w = 910 mm in 700..910 mm "רוחב"
+  designation "מקרר שחור, שתי דלתות ומקפיא תחתון, רוחב 91 ס״מ"
+  param w = 910 mm in 800..910 mm "רוחב"
+  // why: stands 50 off the wall for air, with its front level with the end wall so that the doors can swing
   param h = 1790 mm in 1700..1830 mm "גובה"
-  // why: stands 50 off the wall for air, with its front level with the end wall so that the door can swing
-  param d = 700 mm in 650..700 mm "עומק ללא ידיות"
-  sketch body_plan on xy(20 mm) { outline = rect(w, d, center: [w / 2, d / 2]) }
-  body = extrude(body_plan, h - 20 mm)
-  // The gaps between the two doors and the freezer drawer
-  sketch gap_plan on body.front { upright = rect(5 mm, h - 700 mm, center: [w / 2, (h + 700 mm) / 2])
-    level = rect(w, 6 mm, center: [w / 2, 700 mm]) }
-  gaps = cut(gap_plan, depth: 40 mm)
-  handle_l = tube(along: [[w / 2 - 40 mm, 5 mm, 800 mm], [w / 2 - 40 mm, -30 mm, 800 mm], [w / 2 - 40 mm, -30 mm, 1500 mm], [w / 2 - 40 mm, 5 mm, 1500 mm]], d: 16 mm, bend: 9 mm)
-  handle_r = tube(along: [[w / 2 + 40 mm, 5 mm, 800 mm], [w / 2 + 40 mm, -30 mm, 800 mm], [w / 2 + 40 mm, -30 mm, 1500 mm], [w / 2 + 40 mm, 5 mm, 1500 mm]], d: 16 mm, bend: 9 mm)
-  handle_low = tube(along: [[120 mm, 5 mm, 640 mm], [120 mm, -30 mm, 640 mm], [w - 120 mm, -30 mm, 640 mm], [w - 120 mm, 5 mm, 640 mm]], d: 16 mm, bend: 9 mm)
+  param d = 700 mm in 650..700 mm "עומק"
+  let gap = 62 mm
+  // The insulated box, open to the front: fridge above, freezer below
+  sketch box_plan on xz(-d) { outline = rect(w, h - 20 mm, center: [w / 2, (h + 20 mm) / 2]) }
+  box = extrude(box_plan, d - gap)
+  sketch room_plan on xz(-gap) { cold = rect(w - 90 mm, h - 790 mm, center: [w / 2, (h + 700 mm) / 2])
+    freeze = rect(w - 90 mm, 570 mm, center: [w / 2, 365 mm]) }
+  rooms = cut(room_plan, depth: d - gap - 50 mm)
+  color rooms.walls "#eef1f2"
+  color rooms.floor "#eef1f2"
+  // Light at the back of the fridge
+  sketch lamp_plan on xz(50 mm - d) { lamp = rect(14 mm, 800 mm, center: [w / 2, 1240 mm]) }
+  lamp = extrude(lamp_plan, 6 mm)
+  color lamp "#fff6dc"
+  // Two crisper drawers under the shelves
+  sketch crisp_plan on xz(50 mm - d) { crisp_a = rect(395 mm, 190 mm, center: [252 mm, 846 mm])
+    crisp_b = rect(395 mm, 190 mm, center: [w - 252 mm, 846 mm]) }
+  crisp = extrude(crisp_plan, 380 mm)
+  color crisp "#cfdde3"
+  frame hinge_l = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_r = place(origin: [w, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

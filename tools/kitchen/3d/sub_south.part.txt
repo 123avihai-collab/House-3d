@@ -5,7 +5,7 @@ part "לוח נשיאה מתחת לשיש, שמאל" {
   made by saw then cnc_router
   or made by saw then drill
   // Carries the stone over the cabinets
-  sketch board_plan on xy(862 mm) { outline = rect(640 mm, 1662 mm, center: [320 mm, -3831 mm]) }
+  sketch board_plan on xy(862 mm) { outline = rect(640 mm, 900 mm, center: [320 mm, -3450 mm]) }
   board = extrude(board_plan, 18 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

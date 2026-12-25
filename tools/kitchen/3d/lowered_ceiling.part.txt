@@ -3,16 +3,18 @@ part "הנמכת תקרה מגבס" {
   material "Plasterboard" (density: 800 kg/m3)
   color "#fbfaf7"
   made by "drywall"
-  param drop = 550 mm in 500..600 mm "הנמכה מהתקרה"
-  // rough: drawn in full only at the window end, so that the kitchen can be seen. 5720 shows all of it
-  param shown = 1500 mm in 700..5720 mm "אורך מוצג"
+  use led = part("led_line.part")
+  // why: 600 brings the underside to 2850, as in the house model
+  param drop = 600 mm in 500..600 mm "הנמכה מהתקרה"
   let low = 3450 mm - drop
-  // The board under the first floor, up to the double height space at 3140
-  sketch board_plan on xy(low) { part_a = rect(3140 mm, shown, center: [1570 mm, -shown / 2])
-    strip = rect(700 mm, 5620 mm, center: [350 mm, -2810 mm]) }
+  // Closed over the whole kitchen, open only for the light, the return grille and the two diffusers
+  sketch board_plan on xy(low) { outline = rect(3140 mm, 5720 mm, center: [1570 mm, -2860 mm]) - rect(751 mm, 101 mm, center: [375 mm, -5670 mm]) - rect(led.width + 2 mm, led.length + 2 mm, center: [3055 mm, -3082.5 mm]) - rect(1122 mm, 1572 mm, center: [639 mm, -1972 mm]) - rect(302 mm, 302 mm, center: [1314 mm, -472 mm]) - rect(302 mm, 302 mm, center: [1564 mm, -3572 mm]) }
   board = extrude(board_plan, 12.5 mm)
-  // The upright edge that closes the drop toward the living room
-  sketch edge_plan on xy(low) { edge = rect(12.5 mm, shown, center: [3133.75 mm, -shown / 2]) }
-  edge = extrude(edge_plan, drop)
+  // The upright edge that closes the drop toward the living room, open for the four air jets
+  sketch edge_plan on yz(3127.5 mm) { edge = rect(5720 mm, drop, center: [-2860 mm, low + drop / 2]) - circle(d: 202 mm, center: [-472 mm, 3270 mm]) - circle(d: 202 mm, center: [-1712 mm, 3270 mm]) - circle(d: 202 mm, center: [-3272 mm, 3270 mm]) - circle(d: 202 mm, center: [-4672 mm, 3270 mm]) }
+  edge = extrude(edge_plan, 12.5 mm)
+  // The upright edge at the exit from the kitchen
+  sketch end_plan on xz(5707.5 mm) { end_shape = rect(2389 mm, drop, center: [1945.5 mm, low + drop / 2]) }
+  end_edge = extrude(end_plan, 12.5 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

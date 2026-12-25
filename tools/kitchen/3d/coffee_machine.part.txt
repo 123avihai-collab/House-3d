@@ -1,0 +1,17 @@
+partdown 3
+part "מכונת קפה" {
+  mass 10 kg
+  color "#1d1f22"
+  bought
+  designation "מכונת קפה אוטומטית למשטח, 26x44x36 ס״מ"
+  // rough: a common size, to be replaced by the maker's sheet of the chosen model
+  sketch side_plan on yz(-130 mm) { outline = polygon([[0, 0], [440 mm, 0], [440 mm, 355 mm], [90 mm, 355 mm], [90 mm, 250 mm], [180 mm, 250 mm], [180 mm, 45 mm], [0, 45 mm]]) }
+  body = extrude(side_plan, 260 mm)
+  sketch spout_plan on xy(170 mm) { outline = rect(60 mm, 50 mm, center: [0, 135 mm]) }
+  spout = extrude(spout_plan, 82 mm)
+  color spout "#b39a72"
+  sketch tray_plan on xy(44 mm) { tray = rect(220 mm, 140 mm, center: [0, 90 mm]) }
+  tray = extrude(tray_plan, 4 mm)
+  color tray "#c3c7ca"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

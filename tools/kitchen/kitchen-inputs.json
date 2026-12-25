@@ -2,23 +2,27 @@
  "_doc": "מה נכנס מעיצוב המטבח (3D Builds) למודל הבית, ואיך הוא מחולק לכרטיסים. נקרא ע\"י tools/kitchen/pack_kitchen.py",
  "room": "ground@179599.75,576240.00",
  "source": "העיצוב \"מטבח רקפות 5187\" ב-3D Builds (tools/kitchen/3d/). המיקום: פינת הקירות של המטבח ב-data/architecture/rooms.json",
- "design": { "_doc": "מה שהעיצוב מניח על החדר, במ\"מ. נבדק מול המודל", "length_mm": 5620, "window_mm": [861, 2459], "windowZ_mm": [1, 2499], "ceiling_mm": 2900 },
+ "design": {"_doc": "מה שהעיצוב מניח על החדר, במ\"מ. נבדק מול המודל", "length_mm": 5620, "window_mm": [860, 2460], "windowZ_mm": [400, 2750], "ceiling_mm": 2850},
  "skip": {
-  "_doc": "לא נכנס: מה שכבר קיים במודל (חדר, חלון, גבס, קווי מים וביוב), ומה שלא רואים (רגליות, מסילות, תיבות מגירה, צלעות, לוחות נשיאה)",
-  "room": ["floor_slab", "floor_fill", "floor_tiles", "walls", "end_wall", "window", "lowered_ceiling", "apron"],
+  "_doc": "לא נכנס: מה שכבר קיים במודל (חדר, חלון, תריס, גבס, פתחי מיזוג, קווי מים וביוב), ומה שלא רואים כשהדלתות סגורות (רגליות, מסילות, תיבות מגירה, צלעות, לוחות נשיאה, תוכן הארונות, מסגרת הכיור, מסנן, נקודות חשמל)",
+  "room": ["floor_slab", "floor_fill", "floor_tiles", "walls", "end_wall", "window", "lowered_ceiling", "apron", "window_leaf_a", "window_leaf_b", "window_pane_a", "window_pane_b", "window_sill", "shutter_box", "shutter_high", "shutter_low", "ac_return", "ac_diffuser0", "ac_diffuser1", "ac_jet0", "ac_jet1", "ac_jet2", "ac_jet3"],
   "lines": ["drain_110", "floor_box", "waste_50", "pexgol_cold", "pexgol_hot", "sleeve_cold", "sleeve_hot", "elbow_cold", "elbow_hot", "tee", "valve_cold", "valve_hot", "valve_dw", "trap", "overflow", "basket_waste"],
-  "hidden": ["_foot", "_rail", "runner", "_box", "_anchor", "rib", "sub_", "island_sub"]
+  "hidden": ["_foot", "_rail", "runner", "_box", "_anchor", "rib", "sub_", "island_sub", "power_", "fridge_shelf", "fridge_food", "coffee_shelf", "coffee_machine", "coffee_items", "coffee_light", "spice_rack", "filter_unit", "filter_cartridge", "sink_frame", "drawer_socket", "_tower", "wine_panel"]
  },
  "groups": [
-  { "id": "KT-WALL", "name": "ארונות לאורך הקיר", "parts": ["wall_", "worktop_", "splash_", "tall_plinth"], "rows": [["ארון תחתון", "עומק 66 ס\"מ עם השיש, גובה 90"], ["ארון עליון", "עומק 37 ס\"מ, מגובה 150 עד 240"], ["חיפוי בין הארונות", "60 ס\"מ, אבן"]] },
-  { "id": "KT-TALL", "name": "מזווה ועמודת תנורים", "parts": ["pantry", "oven_case", "oven_drawer", "oven_door"], "rows": [["מזווה", "רוחב 60 ס\"מ, ליד החלון"], ["עמודת תנורים", "רוחב 60 ס\"מ"]] },
-  { "id": "KT-OVEN", "name": "תנור ומיקרוגל", "parts": ["oven", "microwave"], "exact": true },
-  { "id": "KT-FRIDGE", "name": "מקרר וארון מעליו", "parts": ["fridge"], "rows": [["מקום למקרר", "94 ס\"מ רוחב, 179 גובה המקרר"]] },
-  { "id": "KT-ISLAND", "name": "אי", "parts": ["island_", "sink_case", "sink_door", "bin_", "grip_", "fluted_panel", "top_north", "top_south", "gable_stone", "dishwasher"], "rows": [["משטח", "119 על 516 ס\"מ, גובה 90"], ["בליטה לישיבה", "30 ס\"מ"], ["מדיח", "באי, ליד הכיור"]] },
-  { "id": "KT-HOB", "name": "כיריים באי", "parts": ["hob"], "exact": true },
-  { "id": "KT-SINK", "name": "כיור וברז באי", "parts": ["sink", "mixer"], "exact": true },
-  { "id": "KT-STOOLS", "name": "כיסאות בר", "parts": ["stool"], "rows": [["כמה", "6"]] }
+  {"id": "KT-WALL", "name": "ארונות לאורך הקיר", "parts": ["wall_", "worktop_", "splash_", "tall_plinth", "led_under"], "rows": [["ארון תחתון", "עומק 66 ס\"מ עם השיש, גובה 90"], ["ארון עליון", "עומק 37 ס\"מ, מגובה 150 עד 240, תאורה מתחת"], ["חיפוי בין הארונות", "60 ס\"מ, אבן"], ["שיש פנוי", "2.70 מ'"]]},
+  {"id": "KT-TALL", "name": "מזווה ועמודת תנורים", "parts": ["pantry", "oven_case", "oven_drawer", "oven_door"], "rows": [["מזווה", "רוחב 60 ס\"מ, ליד החלון"], ["עמודת תנורים", "רוחב 60 ס\"מ"]]},
+  {"id": "KT-OVEN", "name": "תנור ומיקרוגל", "parts": ["oven", "oven_glass", "microwave", "microwave_door"], "exact": true},
+  {"id": "KT-FRIDGE", "name": "מקרר שחור וארון מעליו", "parts": ["fridge"], "rows": [["מקום למקרר", "94 ס\"מ רוחב, 179 גובה המקרר"]]},
+  {"id": "KT-COFFEE", "name": "ארון קפה סגור", "parts": ["coffee_case", "coffee_door"], "rows": [["בפנים", "מכונת הקפה על מדף נשלף"], ["הפעלה", "עם דלתות פתוחות בלבד"]]},
+  {"id": "KT-ISLAND", "name": "אי", "parts": ["island_", "sink_case", "sink_door", "bin_", "spice_", "grip_", "fluted_panel", "top_north", "top_south", "gable_", "dishwasher"], "rows": [["משטח", "4.17 מ', גובה 90"], ["מעבר ליד החלון", "1.00 מ' (OC-23, ממתין לאדריכל)"], ["מדיח", "באי, ליד הכיור"]]},
+  {"id": "KT-HOB", "name": "כיריים באי", "parts": ["hob"], "exact": true},
+  {"id": "KT-SINK", "name": "כיור אבן, ברז וברז מים מסוננים", "parts": ["sink", "sink_cover", "mixer", "mixer_lever", "filter_tap", "filter_knob"], "exact": true},
+  {"id": "KT-WINE", "name": "מקרר יין באי", "parts": ["wine_"], "rows": [["מקום", "בקצה האי, לכיוון הסלון"]]},
+  {"id": "KT-POPUP", "name": "שקעים נשלפים בשיש", "parts": ["popup_"], "rows": [["כמה", "3: אחד בקיר ושניים באי"]]},
+  {"id": "KT-STOOLS", "name": "כיסאות בר", "parts": ["stool"], "rows": [["כמה", "4"]]},
+  {"id": "KT-LED", "name": "פס LED בהנמכה מעל האי", "parts": ["led_line"], "lower_mm": 4, "_lower": "4 מ\"מ מתחת לגבס, כדי שיראו אותו במודל. בעיצוב הוא שקוע בקו הגבס", "layer": "kitchenLed", "rows": [["פס", "4.00 מ' על 5 ס\"מ, הצעה"]]}
  ],
- "look": { "Oak veneered board": "oak", "Quartz stone": "stone", "304 stainless": "metal", "6061-T6": "metal" },
- "partLook": { "hob": "dark", "oven": "dark", "microwave": "dark", "fridge": "metal", "dishwasher": "metal" }
+ "look": {"Oak veneered board": "oak", "304 stainless": "metal", "6061-T6": "metal", "Marble look stone slab": "stone", "Clear glass": "glass", "Opal plastic LED profile": "led"},
+ "partLook": {"hob": "dark", "oven": "dark", "oven_glass": "dark", "microwave": "dark", "microwave_door": "dark", "wine_fridge": "dark", "wine_door": "dark", "fridge": "black", "fridge_left": "black", "fridge_right": "black", "fridge_freezer": "black", "dishwasher": "metal"}
 }

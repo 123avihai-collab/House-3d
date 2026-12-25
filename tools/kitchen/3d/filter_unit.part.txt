@@ -1,0 +1,13 @@
+partdown 3
+part "יחידת סינון, חימום וקירור" {
+  mass 11 kg
+  color "#3a3d40"
+  bought
+  designation "יחידה מתחת לכיור למים מסוננים חמים וקרים, 25x30x38 ס״מ"
+  // rough: a common size, to be replaced by the maker's sheet of the chosen model
+  sketch body_plan on xy(118.3 mm) { outline = rect(250 mm, 300 mm, center: [2665 mm, -3265 mm], corner: 12 mm) }
+  body = extrude(body_plan, 380 mm)
+  sketch vent_plan on yz(2540 mm) { vents = repeat(rect(200 mm, 6 mm), at: row(from: [-3265 mm, 180 mm], to: [-3265 mm, 280 mm], count: 6)) }
+  vents = cut(vent_plan, depth: 4 mm, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -4,9 +4,9 @@ part "גוף ארון תחתון" {
   color "#efeae1"
   made by saw then cnc_router
   or made by saw then drill
-  param w = 900 mm in 300..1200 mm "רוחב"
+  param w = 900 mm in 200..1200 mm "רוחב"
   param h = 762 mm in 700..800 mm "גובה"
-  param d = 600 mm in 500..650 mm "עומק"
+  param d = 600 mm in 240..650 mm "עומק"
   let t = 18 mm
   // Two sides and a floor
   sketch u_plan on xz(-d) { outline = rect(w, h, center: [w / 2, h / 2]) - rect(w - 2 * t, h, center: [w / 2, h / 2 + t]) }

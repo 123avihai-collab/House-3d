@@ -1,0 +1,28 @@
+partdown 3
+part "מגירת מקפיא תחתונה" {
+  mass 14 kg
+  color "#17181a"
+  bought
+  designation "מגירת מקפיא, חלק מהמקרר"
+  sketch front_plan on xz(-60 mm) { outline = rect(906 mm, 636 mm, center: [455 mm, 382 mm], corner: 4 mm) }
+  front = extrude(front_plan, 60 mm)
+  sketch box_plan on xy(110 mm) { outline = rect(780 mm, 531 mm, center: [455 mm, 324.5 mm]) }
+  box = extrude(box_plan, 330 mm)
+  sketch hollow_plan on xy(440 mm) { inner = rect(768 mm, 519 mm, center: [455 mm, 324.5 mm]) }
+  hollow = cut(hollow_plan, depth: 324 mm)
+  color box "#dfeaee"
+  color hollow.walls "#dfeaee"
+  color hollow.floor "#dfeaee"
+  // rough: boxes of frozen food only show how it is used
+  sketch food_plan on xy(115 mm) { a = rect(200 mm, 300 mm, center: [220 mm, 300 mm])
+    b = rect(200 mm, 300 mm, center: [690 mm, 300 mm]) }
+  food = extrude(food_plan, 190 mm)
+  color food "#5b8fb8"
+  sketch peas_plan on xy(115 mm) { c = rect(180 mm, 260 mm, center: [455 mm, 320 mm]) }
+  peas = extrude(peas_plan, 130 mm)
+  color peas "#6fa35a"
+  handle = tube(along: [[140 mm, 6 mm, 640 mm], [140 mm, -42 mm, 640 mm], [770 mm, -42 mm, 640 mm], [770 mm, 6 mm, 640 mm]], d: 16 mm, bend: 14 mm)
+  color handle "#3a3c40"
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

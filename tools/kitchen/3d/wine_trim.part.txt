@@ -1,0 +1,10 @@
+partdown 3
+part "פס אלון ליד מקרר היין" {
+  material "Oak veneered board" (density: 720 kg/m3)
+  color "#cbab80"
+  made by saw then cnc_router
+  // Covers the edge of the end rib, level with the fluted cladding
+  sketch board_plan on xy(100 mm) { outline = rect(18 mm, 29 mm, center: [3341 mm, -5130.5 mm]) }
+  board = extrude(board_plan, 762 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -9,11 +9,12 @@
    "design": "מטבח רקפות 5187",
    "link": "https://claude.ai/artifact/NwesSCUGwGkshZZLYhTwjD",
    "slug": "b1b169d3-9886-4f49-b64d-a577a43dc6d8",
-   "state": "old",
-   "inModel": "ארונות, אי, מכשירים וכיסאות מגרסה קודמת. בעיצוב יש גרסה חדשה שעוד לא נכנסה.",
+   "state": "in",
+   "inModel": "המטבח המלא: ארונות, אי מנותק מהקיר, מקרר שחור, ארון קפה, מקרר יין, כיור אבן ופס LED. לא מאומת.",
    "layers": [
     "kitchen",
-    "kitchenStools"
+    "kitchenStools",
+    "kitchenLed"
    ],
    "first": "KT-ISLAND",
    "view": {
@@ -42,13 +43,13 @@
    },
    "tool": "tools/kitchen/pack_kitchen.py",
    "synced": {
-    "version": "1798217702-e7c6",
-    "main": "4199f2268d1705ff9adbaa147e5cd7ab0045304b44761919d43677da33b4f790",
+    "version": "1798233552-2e63",
+    "main": "0f40eb564658d2b618fc0ce384ad6af9eb23bf3c6f3c68c779ef3bbb8a3e452b",
     "date": "25.12.2026"
    },
    "area": "in",
    "work": "build",
-   "missing": "גוון אלון ואבן, ואז לכתוב \"עדכן מטבח\"",
+   "missing": "לבחור גוון אלון ואבן ודגמי מכשירים, אדריכל: האי המנותק (OC-23), והזזת נקודות החשמל (#359)",
    "chat": {
     "label": "מטבח 3D לפי התוכניות",
     "link": "https://claude.ai/code/session_012mX9ny7BfzncfP9CuYUxCM"

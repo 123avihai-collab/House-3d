@@ -1,0 +1,31 @@
+partdown 3
+part "מתקן תבלינים נשלף" {
+  material "304 stainless"
+  color "#c3c7ca"
+  bought
+  designation "מתקן נשלף לארון צר, שלוש קומות"
+  let w = 140 mm
+  // Three trays between two end frames
+  sketch tray_plan on xy { outline = rect(w, 470 mm, center: [w / 2, 235 mm]) }
+  tray_low = extrude(tray_plan, 3 mm)
+  sketch mid_plan on xy(215 mm) { outline = rect(w, 470 mm, center: [w / 2, 235 mm]) }
+  tray_mid = extrude(mid_plan, 3 mm)
+  sketch high_plan on xy(430 mm) { outline = rect(w, 470 mm, center: [w / 2, 235 mm]) }
+  tray_high = extrude(high_plan, 3 mm)
+  sketch end_plan on xz(-3 mm) { outline = rect(w, 560 mm, center: [w / 2, 280 mm]) - rect(w - 30 mm, 530 mm, center: [w / 2, 280 mm]) }
+  end_front = extrude(end_plan, 3 mm)
+  sketch back_plan on xz(-470 mm) { outline = rect(w, 560 mm, center: [w / 2, 280 mm]) - rect(w - 30 mm, 530 mm, center: [w / 2, 280 mm]) }
+  end_back = extrude(back_plan, 3 mm)
+  // rough: jars and bottles only show how it is used
+  sketch jar_plan on xy(2 mm) { all = repeat(circle(d: 50 mm), at: grid(center: [w / 2, 235 mm], count: [2, 7], step: [62 mm, 62 mm])) }
+  jars_low = extrude(jar_plan, 120 mm)
+  color jars_low "#b5562c"
+  sketch jar_mid_plan on xy(217 mm) { all = repeat(circle(d: 50 mm), at: grid(center: [w / 2, 235 mm], count: [2, 7], step: [62 mm, 62 mm])) }
+  jars_mid = extrude(jar_mid_plan, 110 mm)
+  color jars_mid "#d9a83c"
+  sketch oil_plan on xy(432 mm) { all = repeat(circle(d: 56 mm), at: grid(center: [w / 2, 235 mm], count: [2, 6], step: [66 mm, 72 mm])) }
+  oils = extrude(oil_plan, 170 mm)
+  color oils "#6f7f3a"
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

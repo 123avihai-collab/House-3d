@@ -1,0 +1,10 @@
+partdown 3
+part "זכוכית חלון" {
+  material "Clear glass" (density: 2500 kg/m3)
+  color "#dcebf0"
+  bought
+  designation "זכוכית בידודית, חלק מהחלון"
+  sketch pane_plan on xz(-10 mm) { outline = rect(699.6 mm, 1787.6 mm) }
+  pane = extrude(pane_plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

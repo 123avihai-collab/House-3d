@@ -69,17 +69,19 @@ export function buildCircuits(ctx, add) {
     }
   }
 
-  // the way up to the board of the first floor: a gypsum box on the gallery wall under the board, and the sleeves in the slab
+  // the way to the board of the first floor: a gypsum box on the gallery wall, and the sleeves in the slab over the entrance
   const R = C.riser, sleeveM = new THREE.MeshStandardMaterial({ color: D.sleeveColor, roughness: 0.7, side: THREE.DoubleSide });
   {
-    const g = new THREE.Group(), q = R.ringITM.map(p => L([...p, R.bottom])), h = R.top - R.bottom, sh = new THREE.Shape(q.map(p => new THREE.Vector2(p.x, -p.z)));
-    const geo = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, q[0].y, 0);
-    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: D.riserColor, transparent: true, opacity: D.riserOpacity, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 2; g.add(m, new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: D.riserEdge })));
-    label(g, L([...R.ITM, (R.bottom + R.top) / 2]), `עלייה מהלוח הראשי: ${R.conduits} צינורות`);
+    const g = new THREE.Group();   // the gypsum box under the board and over it
+    for (const [b, t] of R.parts) {
+      const q = R.ringITM.map(p => L([...p, b])), sh = new THREE.Shape(q.map(p => new THREE.Vector2(p.x, -p.z))), geo = new THREE.ExtrudeGeometry(sh, { depth: t - b, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, q[0].y, 0);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: D.riserColor, transparent: true, opacity: D.riserOpacity, depthWrite: false, side: THREE.DoubleSide })); m.renderOrder = 2; g.add(m, new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: D.riserEdge })));
+    }
+    label(g, L([...R.ITM, R.parts[1][1]]), `מהלוח הראשי, מלמעלה: ${R.conduits} צינורות`);
     add(g, { floor: 'first', system: 'electrical', stage: 'walls', layer: 'elLines', step: 'electricalRough' }, { name: `${R.name} (${R.id})`, kind: 'elRiser', id: R.id, status: 'provisional', source: R.source, note,
-      rows: [['מעמד', D.statusLabel], ['צינורות', `${R.conduits}, כולל 2 שמורים לקומה א' והכנה לסולארי`], ['צינור', C.conduitTypes.riser.label], ['על קיר', R.wall], ['איך', R.note]] });
+      rows: [['מעמד', D.statusLabel], ['צינורות', `${R.conduits}: הקו ללוח ועוד 2 שמורים`], ['צינור', C.conduitTypes.riser.label], ['על קיר', R.wall], ['איך', R.note]] });
   }
-  for (const [key, name, floor, step, at, text] of [['RF', "שרוולים בתקרה, ליד לוח קומה א'", 'first', 'groundCeiling', null, ''], ['FS1', 'שרוולים בתקרה, קווי הדודים', 'first', 'groundCeiling', C.boilerRiser.ITM, `קווי הדודים: ${C.sleeves.FS1.length} שרוולים`], ['RS', 'שרוולים בגג', 'roof', 'firstCeiling', C.roofRiser.ITM, `העלייה לגג: ${C.sleeves.RS.length} צינורות`],
+  for (const [key, name, floor, step, at, text] of [['RF', 'שרוולים בתקרה שמעל הכניסה, מראש הלוח הראשי', 'first', 'groundCeiling', null, ''], ['FS1', 'שרוולים בתקרה, קווי הדודים', 'first', 'groundCeiling', C.boilerRiser.ITM, `קווי הדודים: ${C.sleeves.FS1.length} שרוולים`], ['RS', 'שרוולים בגג', 'roof', 'firstCeiling', C.roofRiser.ITM, `העלייה לגג: ${C.sleeves.RS.length} צינורות`],
     ['GS1', 'שרוולים ברצפת הקרקע, לדודים של היחידות', 'ground', 'groundSlab', null, ''], ['POOL', 'שרוול בתקרת חדר המכונות', 'site', 'groundSlab', null, '']]) {
     const S = C.sleeves[key]; if (!S?.length) continue; const g = new THREE.Group(), geos = S.map(s => { const r = s.D_mm / 2000 + D.sleeveExtra_m, a = L([...s.ITM, s.bottom]), h = s.top - s.bottom; return new THREE.CylinderGeometry(r, r, h, 12, 1, true).translate(a.x, a.y + h / 2, a.z); });
     g.add(new THREE.Mesh(mergeGeometries(geos), sleeveM));

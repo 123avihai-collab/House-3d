@@ -4,8 +4,8 @@
 The way of the power (Avihai 24.12.2026): panel -> floor fill (on the concrete, under the tiles) -> a vertical chase in the block wall
 -> the box at the height of the point. Lamps: from the switch up the same wall to the ceiling. In concrete there is no chase: the conduit
 is laid before the pour. Wet rooms are not crossed in the floor: up outside, over the ceiling, down to the point.
-First floor (E23, Avihai 25.12.2026): a board of its own in the gallery (DB-F). Its feeder leaves the TOP of the main board, runs above the gypsum and goes up
-through the slab beside that board (upRiser); only the boiler lines still rise in the kitchen wall (riser). The lamps of a room are one chain, lamp to lamp (E38). Everything here is axis-parallel in the house frame (v, u); lanes keep the lines apart.
+First floor (E23, Avihai 25.12.2026): a board of its own in the gallery (DB-F). Its feeder leaves the TOP of the main board, goes straight up through the slab over the entrance, runs above
+the high gypsum and comes down into that board (upRiser); only the boiler lines and the unit over the kitchen rise in the kitchen wall (riser). The lamps of a room are one chain, lamp to lamp (E38). Everything here is axis-parallel in the house frame (v, u); lanes keep the lines apart.
 
 In:  tools/electrical/circuits-inputs.json, data/electrical/points.json (tools/electrical/propose_points.py – run it first), walls, slabs, rooms.
 Out: data/electrical/circuits.json (lines, chases, boxes, riser, panel).
@@ -44,7 +44,7 @@ rooms = [(r['floor'], r.get('type') or next((t['roomType'] for t in tiling['room
 slabTop = {fl: min(t['slabTop'] for t in tiling['rooms'] if t['floor'] == fl and t['slabTop'] is not None and t['area'] > 6) for fl in ('unit', 'ground', 'first')}
 FM_SOFFIT = next(q['bottomRel'] for q in GR['slab'] if q['id'] == 'GS1')
 FS = {s['id']: s for s in GR['ceiling']['slab']}; ROOF = max(r['topRel'] for r in FI['roofLevels'])
-FS1 = FS['FS1']; gal = next(poly(t['ringITM']) for t in tiling['rooms'] if t['floor'] == 'first' and 'חלל עולה' in (t['roomName'] or ''))
+FS1, FS2 = FS['FS1'], FS['FS2']; gal = next(poly(t['ringITM']) for t in tiling['rooms'] if t['floor'] == 'first' and 'חלל עולה' in (t['roomName'] or ''))
 stair = next(s for s in J('data/structure/stairs.json')['stairs'] if s['id'] == 'ST2')
 checks, warnings = [], []
 chk = lambda ref, ok, text: checks.append({'ref': ref, 'ok': bool(ok), 'text': text})
@@ -408,7 +408,8 @@ class Tree:
             row = [x for e in r['ends'] if e in self.up and self.chain[e][-1] == r['i'] for x in ((RS['v'] if r['ax'] else (RS['face_u'], RS['face_u'] + RS['boxDepth_m'])) if self.fl == 'ground' and math.dist(self.ends[e][1:], RC) < 0.4 else (self.ends[e][2 - r['ax']],))]; lo, hi = ext(r); last = r['cells'][-1]; goal = {round(self.ends[e][2 - r['ax']], 3) for e in r['ends'] if self.ends[e][0] == last and len(r['ends']) == 1}; c0 = r['c']; best = None
             cand = [c0 + s * RT['laneTry_m'] * i for i in range(0, int(RT['laneShift_m'] / RT['laneTry_m']) + 1) for s in ((1, -1) if i else (1,))] + [g for g in goal if abs(g - c0) < 0.2]
             F_ = next((RT['footU'][n_] for n_, P_ in PANEL.items() if n_ in RT['footU'] and self.fl == P_['fl'] and 'at' in P_ and math.dist(self.root, P_['at']) < 1), None)
-            if self.fl == ('ground', 'plenum') and r['ax'] == 0 and all(e[0] in RF['order'] for e in r['ends']) and last[0] * G < RF['at'][0] + 0.3: cand = [RF['at'][1]]   # the bundle to the first floor arrives in front of its sleeves
+            if self.fl == ('first', 'high') and r['ax'] == 0 and all(e[0] in RF['into'] for e in r['ends']) and last[0] * G < RF['at'][0] + 0.3: cand = [RF['at'][1]]   # the bundle arrives right over the board of the first floor
+            if self.fl == ('first', 'high') and r['ax'] == 0 and r['up'] is None and math.dist(self.root, PANEL['DB-F']['at']) < 0.3: cand = [PANEL['DB-F']['at'][1] + DF['topShift_m']]   # and what leaves that board stands beside it
             if F_ and r['up'] is None and r['ax'] == self.normAx and r['w'] > 0.5: cand = [F_[0] + r['w'] / 2]   # the bank starts at the foot of the board, so its lines leave straight
             for c in cand:
                 bad = 0
@@ -459,7 +460,7 @@ class Tree:
             zs = zz(ax); fan = []
             if r['up'] is None:
                 v = r['d'][ax]
-                if ax == self.normAx:   # straight out of the wall: the lines open like a fan to their lanes
+                if ax == self.normAx and self.fl != ('first', 'high'):   # straight out of the wall: the lines open like a fan to their lanes
                     f = self.root[ax] + v * RT['fan_m']; n_ = next((k_[0] for q_, k_ in slotOf.items() if q_[1] == cid), 0) % 2 * RT['fanLayer_m']; fan = [(*root, z), (*root, z + n_), pt(ax, f, x, zs + n_), pt(ax, f, x, zs)]; start_ = f   # in the narrow place under the board: two layers in turn, so no conduit touches the next one
                    
                 else: fan = [(*root, z), pt(ax, start[i], x, z), pt(ax, start[i], x, zs)]; start_ = start[i]
@@ -556,12 +557,13 @@ for PASS in (0, 1):
         for (f, _), T in TREES.items():
             if f != 'first': T.plan(pref)
         topAt.clear(); slotF.clear(); backOf.clear()
-        for pn, f_ in (('MDB', ('ground', 'plenum')), ('DB-F', ('first', 'high'))):   # what leaves the top of a board stands there in the order of its lanes
+        for pn, f_ in (('MDB', ('first', 'high')), ('DB-F', ('first', 'high'))):   # what leaves the top of a board stands there in the order of its lanes
             T = min((T for (f, _), T in TREES.items() if f == f_), key=lambda T: math.dist(T.root, PANEL[pn]['at'])); al = {}
             for e, ch in T.chain.items():
                 if ch: al[e[0]] = T.lane(ch[0], e[0])
                 if ch and e[0] in RF['order'] and T.runs[ch[-1]]['ax'] == 0: slotF[e[0]] = r3(T.lane(ch[-1], e[0]))   # the sleeve stands where the lane arrives
-            for i, c_ in enumerate(sorted(al, key=al.get)): topAt[c_] = (i, len(al))
+            for i, c_ in enumerate(sorted(al, key=al.get)): topAt[c_] = (i, len(al), al[c_])
+            if pn == 'MDB': topAt[RF['toRoof']] = (len(al), len(al))   # straight on to the roof, beside the others
         for pn, P in PANEL.items():
             if 'at' not in P: continue
             T = next((T for (f, _), T in TREES.items() if f == P['fl'] and math.dist(T.root, P['at']) < 0.3), None); ids = [k_ for c in order if c['panel'] == pn and not (pn == 'MDB' and c['id'] in TOPS) for k_ in [c['id'] + '+' * k for k in range(len(c.get('second', [])) + 1)]]; al = (-P['n'][1], P['n'][0])
@@ -796,16 +798,15 @@ for PASS in (0, 1):
                 chases.append(dict(wall=w['id'], circuit=cid, point=p['id'], side=sd, s=[r3(min(x) - r), r3(max(x) + r)], z=[r3(h - r), r3(h + r)], depth_m=r3(D + CH['cover_m']), thickness_m=w['t'], floor=w['fl'], aside=True))
             return [(*q, h), (*e, h)]
         away = byFloor.pop('site', None); perg = [p for p in ps if p['zone'] == 'X-PERG']
-        zcT, cnT = (HIGHZ if P['fl'] == 'first' else SOFFIT) - RT['clip_m'], ceil_net('plenum', 'first' if P['fl'] == 'first' else 'ground', None)
+        zcT, cnT = HIGHZ - RT['clip_m'], ceil_net('plenum', 'first', None)
         def topWay(targets):
-            """out of the top of the main board, up the wall and above the gypsum"""
-            i_, n_a = topAt.get(cid, (0, 1)); k = i_ - (n_a - 1) / 2; rt = (P['at'][0] + P['n'][0] * 0.03, P['at'][1] + k * RF['pitch_m']); zc = zcT
-            grow(cnT, rt, zc, seg('panel', [(*rt, P['bottom'] + P['height']), (*rt, zc)], P['fl']), targets, 'plenum', P['fl'], off)
-        def upSlot():
-            """through the slab beside the board of the first floor"""
-            s = tuple(RF['own'].get(cid) or (RF['at'][0], slotF.get(cid, RF['at'][1]))); und = FS1['topRel'] - FS1['thickness_m']; z1 = slabTop['first'] + RT['conduitAboveSlab_m'] + D / 2; got = {}; zc = SOFFIT - RT['clip_m']
-            topWay([(*s, None, lambda L: got.update(L=L), RF['at'])]); sleeves['RF'].append(dict(circuit=cid, D_mm=Dmm, ITM=[r3(x) for x in itm(*s)], bottom=r3(H0 + und), top=r3(H0 + FS1['topRel'])))
-            return s, got.get('L', 0) + seg('plenum', [(*s, zc), (*s, und)], 'ground') + seg('sleeve', [(*s, und), (*s, z1)], 'first'), z1
+            """out of the top of the board, straight up the wall to the gypsum under the roof; from the main board through the slab over the entrance"""
+            rt, L = up_(zcT); grow(cnT, rt, zcT, L, targets, 'plenum', 'first', off)
+        def up_(zc):
+            i_, n_a = topAt.get(cid, (0, 1))[:2]; k = i_ - (n_a - 1) / 2; rt = (P['at'][0] + P['n'][0] * 0.03, topAt[cid][2] if P['fl'] == 'first' and cid in topAt else P['at'][1] + k * RF['pitch_m']); t_ = P['bottom'] + P['height']
+            if P['fl'] == 'first': return rt, seg('panel', [(*rt, t_), (*rt, zc)], 'first')
+            a_, b_ = FS2['topRel'] - FS2['thickness_m'], FS2['topRel']; sleeves['RF'].append(dict(circuit=cid, D_mm=Dmm, ITM=[r3(x) for x in itm(*rt)], bottom=r3(H0 + a_), top=r3(H0 + b_)))
+            return rt, seg('panel', [(*rt, t_), (*rt, a_)], 'ground') + seg('sleeve', [(*rt, a_), (*rt, b_)], 'first') + seg('riser', [(*rt, b_), (*rt, zc)], 'first')
         def toRoof(s, L, z1, tp):
             a = (RR['at'][0] + roofK[0] * CH['pitch_m'], RR['at'][1]); roofK[0] += 1; zr = ROOF + RT['aboveRoof_m']; got = {}
             dummy = {'id': RR['id'], 'floor': 'first'}; face, q, kd = climb(cid, dummy, *a, RR['normal'], z1, ROOF - 0.26, D)
@@ -813,20 +814,23 @@ for PASS in (0, 1):
             L = got.get('L', 0) + seg(kd, [(*q, z1), (*q, ROOF - 0.25)], 'first') + seg('sleeve', [(*q, ROOF - 0.25), (*q, zr)], 'roof'); sleeves['RS'].append(dict(circuit=cid, D_mm=Dmm, ITM=[r3(x) for x in itm(*q)], bottom=r3(H0 + ROOF - 0.25), top=r3(H0 + ROOF)))
             if tp: grow(ceil_net('roof', 'roof', None), q, zr, L, [(*p['loc'], p, lambda L, p=p: reach(L + seg('roof', [(*p['loc'], zr), (*p['loc'], p['H'] - H0)], 'roof'), p)) for p in tp], 'roof', 'roof', off)
             else: seg('roof', [(*q, zr), (q[0], q[1], zr + 0.4)], 'roof')
-        if c.get('climb') == 'top':   # a unit above the gypsum: straight from the top of the board
+        if c.get('climb') == 'top' or (cid in TOPS and ps):   # a unit above the gypsum: straight from the top of the board
             T = []; zc = zcT
             for p in ps:
                 h = p['H'] - H0
                 if p['mount'] == 'plenum': T.append((*p['loc'], p, lambda L, p=p, h=h: reach(L + seg('plenum', [(*p['loc'], zc), (*p['loc'], h)], P['fl'], lead=True), p))); continue
                 face, q, kd = climb(cid, p, *p['loc'], p['normalLoc'], h, zc, D); T.append((*q, p, lambda L, p=p, q=q, h=h, kd=kd: reach(L + seg(kd, [(*q, zc), *into(p, q, h, zc)], P['fl']), p)))
             byFloor.clear(); topWay(T)
-        elif c.get('toBoard') == 'DB-F' or (sp and sp['to'] == 'first'):   # into the bottom of the board of the first floor
-            byFloor.clear(); s, L, z1 = upSlot(); w_ = PANEL['DB-F']; k_ = RF['order'][::-1].index(cid); e_ = w_['at'][1] - w_['width'] / 2 + 0.05 + k_ * RF['pitch_m']; zt = w_['bottom'] - 0.1 - 0.05 * k_
-            far = [L + seg('panel', [(*s, z1), (*s, zt), (s[0], e_, zt), (s[0], e_, w_['bottom'])], 'first'), 'DB-F']
-        elif cid in TOPS:
-            s, L, z1 = upSlot()
-            for tf, tp in byFloor.items(): serve('first', tp, s, L, off, z1) if tf == 'first' else toRoof(s, L, z1, tp)
-            byFloor.clear()
+        elif c.get('climb') == 'kitchen':   # the unit over the kitchen: up in the end of the kitchen wall like the boilers, and on above the gypsum. There is no slab over the living room to hang from
+            byFloor.clear(); s = (c['slot_v'], RS['face_u'] + 0.025); got = {}; zc = SOFFIT - RT['clip_m']; face, q, kd = climb(cid, {'id': RS['id'], 'floor': 'ground'}, s[0], RS['face_u'], RS['normal'], z, zc, D)
+            grow(floor_net('ground', False), r0, z, base, [(*s, None, lambda L: got.update(L=L), RC)], 'floor', 'ground', off)
+            L = got.get('L', 0) + seg('wallPass', [(*s, z), (*q, z)], 'ground') + seg(kd, [(*q, z), (*q, zc)], 'ground')
+            grow(ceil_net('plenum', 'ground', None), q, zc, L, [(*p['loc'], p, lambda L, p=p: reach(L + seg('plenum', [(*p['loc'], zc), (*p['loc'], p['H'] - H0)], 'ground', lead=True), p)) for p in ps], 'plenum', 'ground', off)
+        elif c.get('toBoard') == 'DB-F' or (sp and sp['to'] == 'first'):   # into the top of the board of the first floor
+            byFloor.clear(); w_ = PANEL['DB-F']; s = (RF['at'][0], slotF.get(cid, RF['at'][1])); got = {}; topWay([(*s, None, lambda L: got.update(L=L), RF['at'])])
+            far = [got.get('L', 0) + seg('panel', [(*s, zcT), (*s, w_['bottom'] + w_['height'])], 'first'), 'DB-F']
+        elif cid in TOPS:   # straight up to the roof
+            byFloor.clear(); q, L = up_(ROOF - 0.25); zr = ROOF + RT['aboveRoof_m']; seg('sleeve', [(*q, ROOF - 0.25), (*q, zr)], 'roof'); sleeves['RS'].append(dict(circuit=cid, D_mm=Dmm, ITM=[r3(x) for x in itm(*q)], bottom=r3(H0 + ROOF - 0.25), top=r3(H0 + ROOF))); seg('roof', [(*q, zr), (*q, zr + 0.4)], 'roof')
         elif P['fl'] == 'first' and 'roof' in byFloor: toRoof(r0, base, z, byFloor.pop('roof'))
         here = byFloor.pop(P['fl'], None) if P['fl'] in byFloor else None
         if here: serve(P['fl'], here, r0, base, off, z)
@@ -974,7 +978,8 @@ for c in lines:
     for k, v in c['by'].items(): by[k] += v
 nr = upK[0]; seen = {c['wall'] for c in chases}
 doc = {'_doc': 'ח7 – מעגלים, צנרת, חציבות, העלייה לקומה א\' והלוח הראשי. נוצר ע"י tools/electrical/propose_circuits.py – לא לערוך ידנית. הצעה, לאישור חשמלאי מוסמך.', 'status': INP['status'], 'source': INP['source'], 'classes': INP['classes'], 'conduitTypes': INP['conduitTypes'],
-       'riser': {**{k: v for k, v in RF.items() if k not in ('_doc', 'at', 'pitch_m', 'box', 'own')}, 'conduits': len(RF['order']), 'ITM': [r3(x) for x in itm(*RF['at'])], 'ringITM': [[r3(x) for x in itm(*q)] for q in ((DF['at']['v'], RF['box']['u'][0]), (DF['at']['v'], RF['box']['u'][1]), (DF['at']['v'] + RF['box']['depth_m'], RF['box']['u'][1]), (DF['at']['v'] + RF['box']['depth_m'], RF['box']['u'][0]))], 'bottom': r3(H0 + slabTop['first']), 'top': r3(H0 + DF['at']['bottomRel'])},
+       'riser': {**{k: v for k, v in RF.items() if k not in ('_doc', 'at', 'pitch_m', 'box', 'into', 'toRoof')}, 'conduits': len(RF['into']), 'ITM': [r3(x) for x in itm(*RF['at'])], 'ringITM': [[r3(x) for x in itm(DF['at']['v'] + d_, u_)] for d_, u_ in ((0, RF['box']['u'][0]), (0, RF['box']['u'][1]), (RF['box']['depth_m'], RF['box']['u'][1]), (RF['box']['depth_m'], RF['box']['u'][0]))],
+                 'parts': [[r3(H0 + slabTop['first']), r3(H0 + DF['at']['bottomRel'])], [r3(H0 + DF['at']['bottomRel'] + DF['size'][1]), r3(H0 + HIGHZ)]]},
        'boilerRiser': {**{k: v for k, v in RS.items() if k not in ('v', 'face_u', 'normal', 'rowStep_m', 'boxDepth_m')}, 'conduits': len(sleeves['FS1']), 'ITM': [r3(x) for x in itm(sum(RS['v']) / 2, RS['face_u'])]},
        'roofRiser': {**{k: v for k, v in RR.items() if k not in ('at', 'normal')}, 'conduits': roofK[0], 'ITM': [r3(x) for x in itm(*RR['at'])]}, 'commCabinet': INP['commCabinet'], 'sleeves': sleeves, 'lines': lines, 'chases': chases, 'marks': marks, 'boxes': boxes, 'chaseRule': CH['note'], 'boxSize': {'w': CH['box_m'], 'd': CH['boxDeep_m']}, 'boards': boards, 'live': INP['live'],
        'checks': checks, 'warnings': sorted(set(warnings)), 'summary': {'lines': len(lines), 'length_m': {k: r3(v) for k, v in by.items()}, 'total_m': r3(sum(by.values())), 'chase_m': r3(sum(c['z'][1] - c['z'][0] for c in chases if not c.get('aside'))), 'aside': sum(1 for c in chases if c.get('aside')), 'chasedWalls': len(seen), 'boxesBlock': sum(b['host'] == 'block' for b in boxes), 'boxesConcrete': sum(b['host'] == 'concrete' for b in boxes), 'checks': len(checks), 'failed': sum(not c['ok'] for c in checks)}}

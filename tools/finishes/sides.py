@@ -117,7 +117,7 @@ def base_strips(G, SKIN, grid):
     return out
 
 
-def close_seams(G, SKIN, g, slit):
+def close_seams(G, SKIN, g, slit, wide):
     """display only: two sheets of one plane may leave a slit of up to about a cm between them (the grid of the patches) and the beam behind it shows as a
     coloured line. `seam` = [at a, at b, down, up]: how far the sheet is drawn over its edge - only where the skeleton goes on behind that edge"""
     prisms = SKIN.model_prisms(G); T = shapely.STRtree([p['poly'] for p in prisms]); n = 0
@@ -129,8 +129,10 @@ def close_seams(G, SKIN, g, slit):
         a, b = x['a'], x['b']; L = math.dist(a, b); u = ((b[0] - a[0]) / L, (b[1] - a[1]) / L); m = x['normal']; k = [0, 0, 0, 0]
         at = lambda s, z: solid(a[0] + u[0] * s - m[0] * 0.01, a[1] + u[1] * s - m[1] * 0.01, z)
         S = [L * f for f in (0.08, 0.35, 0.65, 0.92)]; Z = [x['z0'] + (x['z1'] - x['z0']) * f for f in (0.08, 0.35, 0.65, 0.92)]
-        for i, t in enumerate(([(-g, z) for z in Z], [(L + g, z) for z in Z], [(s, x['z0'] - g) for s in S], [(s, x['z1'] + g) for s in S])):
-            if all(at(*q) for q in t): k[i] = g
+        side = lambda i, e: ([(-e, z) for z in Z], [(L + e, z) for z in Z], [(s, x['z0'] - e) for s in S], [(s, x['z1'] + e) for s in S])[i]
+        for i in range(4):
+            t = side(i, g); e = next((e for e in (wide, g) if all(at(*q) for q in side(i, e))), None)      # wide = the 2 cm grid of the patches (the edge lines round U01, Avihai 25.12.2026)
+            if e: k[i] = e
             elif i > 1 and ty.get(id(x), x.get('type')) == 'exterior' and all(at(s, z + (slit - g) * (1 if i == 3 else -1)) for s, z in t): k[i] = slit      # an open slit between two elements of the facade
         if any(k): x['seam'] = k; n += 1
     return n

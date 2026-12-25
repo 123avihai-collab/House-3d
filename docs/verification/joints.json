@@ -18,12 +18,12 @@
    0.226
   ],
   "under-beam": [
-   36,
-   2.378
+   37,
+   2.56
   ],
   "yard": [
-   14,
-   0.836
+   15,
+   0.839
   ],
   "cap": [
    1,
@@ -34,8 +34,8 @@
    1.2
   ],
   "on-beam": [
-   7,
-   0.165
+   6,
+   0.149
   ],
   "pool": [
    2,
@@ -1256,7 +1256,7 @@
    "b": "basement:BW1",
    "owner": "found:B-34",
    "rule": "under-beam",
-   "volume_m3": 0.0549,
+   "volume_m3": 0.0889,
    "height_m": 0.45
   },
   {
@@ -1272,7 +1272,7 @@
    "b": "basement:BW1·OC-1-1",
    "owner": "found:B-34",
    "rule": "under-beam",
-   "volume_m3": 0.0549,
+   "volume_m3": 0.0889,
    "height_m": 0.45
   },
   {
@@ -1580,6 +1580,14 @@
    "height_m": 0.25
   },
   {
+   "a": "ground:GS5",
+   "b": "per:PW1",
+   "owner": "per:PW1",
+   "rule": "yard",
+   "volume_m3": 0.0032,
+   "height_m": 0.25
+  },
+  {
    "a": "ground:GS9",
    "b": "per:PF4",
    "owner": "per:PF4",
@@ -1743,9 +1751,9 @@
    "a": "ground:B-30",
    "b": "roof:RW21",
    "owner": "ground:B-30",
-   "rule": "on-beam",
-   "volume_m3": 0.0162,
-   "height_m": 0.1
+   "rule": "under-beam",
+   "volume_m3": 0.1131,
+   "height_m": 0.7
   },
   {
    "a": "ground:B-9",

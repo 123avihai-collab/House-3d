@@ -46,7 +46,8 @@
      "layers": [
       "gardenFill",
       "gardenBase",
-      "gardenTurf"
+      "gardenTurf",
+      "planters"
      ]
     },
     {

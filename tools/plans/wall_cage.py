@@ -81,8 +81,8 @@ def main():
     ends = [s(p1), s(p2)]; print('710', ends, hk)
     top = {'count': q['count'], 'dia_mm': q['dia_mm'], 'length_cm': 710, 'position': 'top', 'from_m': min(ends), 'to_m': max(ends), 'hook_cm': hk if ends[0] < ends[1] else hk[::-1], 'source': 'K-42 "3ø16 L=710 ב.ע"'}
     ctx = {'along': 'B-27', 'walls': ['FW1', 'FW9', 'RW6', 'RW5'], 'ends': ['B-28', 'B-30'], 'supports': ['GW2', 'GW8'], 'roofBars': top,
-           'gap': {'fromRel': b27['bottomRel'], 'toRel': w1['bottomRel'], 'from_m': s(w1['axis'][1]), 'to_m': 0, 'issue': '#238',
-                   'text': 'מתחת לקיר, בין B-28 ל-B-30: המוטות של B-27 (3ø16) מצוירים כאן, אבל בטון במפלס הזה לא כתוב באף גיליון. שאלה לקונסטרוקטור.'}}
+           'gap': {'fromRel': b27['bottomRel'], 'toRel': 4.05, 'from_m': s(w1['axis'][1]), 'to_m': 0, 'issue': '#238',
+                   'text': 'מתחת לקיר, בין B-28 ל-B-30: המוטות של B-27 (3ø16) מצוירים כאן, אבל בטון במפלס הזה לא כתוב באף גיליון. הושלם במודל עד ‎+3.45, לאישור הקונסטרוקטור.'}}
     for w in (w1, w2):
         w['context'] = ctx
         w['rebar'][0]['desc'] = 'קיר 30 לכל האורך עם 2 רשתות + רשת נוספת קשורה בקלמרות (הערות K-32). קוטר הרשת לא כתוב, המשקל לפי יחס'

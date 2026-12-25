@@ -1,6 +1,6 @@
 {
- "_doc": "סדנת הריצוף (src/tiling): קטלוג מידות אריחים מסחריות, גימורים, דוגמאות הנחה, כללי חיתוך ומקדמי צריכה לחישוב כמויות. אלה אפשרויות בחירה לאביחי – לא מידות מהתוכניות. הבחירה לכל אזור נשמרת במסד הארטיפקט (collection \"tiling\") ונרשמת ב-data/finishes/tiling/layout.json. מקדמי הצריכה (דבק, רובה, אריחים בקרטון, גובה פנל) – זמניים, לבדוק מול היצרן / הספק שייבחר (open-issues #178).",
- "source": "קטלוג מידות סטנדרטיות של אריחי פורצלן (אביחי 13.11.2026 – בחירה לפי אזורים בסדנה); מקדמי צריכה – זמני",
+ "_doc": "קטלוג הריצוף (src/tiling): חומרים, מידות אריחים מסחריות, דוגמאות הנחה, כללי חיתוך ומקדמי צריכה. אלה אפשרויות בחירה, לא מידות מהתוכניות. הבחירה לכל חלל: data/finishes/tiling/design.json, ומה שאביחי משנה בתוכניות הריצוף נשמר במסד הארטיפקט (collection \"tiling\", מסמך design). מקדמי הצריכה (דבק, רובה, אריחים בקרטון, גובה פנל) זמניים, לבדוק מול הספק שייבחר (open-issues #178).",
+ "source": "קטלוג מידות סטנדרטיות של אריחי פורצלן; מקדמי צריכה: זמני",
  "status": "catalog",
  "sizes": [
   {
@@ -106,19 +106,93 @@
  "finishes": [
   {
    "id": "whiteMarble",
-   "label": "לבן דמוי שיש",
-   "color": "#e8e5df",
-   "vary": 0.053,
-   "roughness": 0.28,
+   "label": "שיש לבן אפור",
+   "color": "#ffffff",
+   "vary": 0.03,
+   "roughness": 0.3,
+   "texture": "assets/textures/marble_012",
+   "texSize_m": 2.0,
+   "swatch": "#d7d7da",
+   "use": [
+    "floor",
+    "wall"
+   ],
    "grout": "lightGrey"
   },
   {
-   "id": "ivory",
-   "label": "שמנת",
-   "color": "#ddd3c2",
-   "vary": 0.045,
-   "roughness": 0.45,
+   "id": "beigeMarble",
+   "label": "שיש בז'",
+   "color": "#ffffff",
+   "vary": 0.03,
+   "roughness": 0.3,
+   "texture": "assets/textures/marble_020",
+   "texSize_m": 2.0,
+   "swatch": "#b2a396",
+   "use": [
+    "floor",
+    "wall"
+   ],
    "grout": "beige"
+  },
+  {
+   "id": "blackMarble",
+   "label": "שיש שחור",
+   "color": "#ffffff",
+   "vary": 0.03,
+   "roughness": 0.3,
+   "texture": "assets/textures/marble_016",
+   "texSize_m": 2.0,
+   "swatch": "#424443",
+   "use": [
+    "floor",
+    "wall"
+   ],
+   "grout": "anthracite"
+  },
+  {
+   "id": "travertine",
+   "label": "טרוורטין",
+   "color": "#fffffe",
+   "vary": 0.03,
+   "roughness": 0.5,
+   "texture": "assets/textures/travertine_009",
+   "texSize_m": 2.0,
+   "swatch": "#dfccac",
+   "use": [
+    "floor",
+    "wall"
+   ],
+   "grout": "beige"
+  },
+  {
+   "id": "terrazzo",
+   "label": "טרצו",
+   "color": "#ffffff",
+   "vary": 0.03,
+   "roughness": 0.45,
+   "texture": "assets/textures/terrazzo_013",
+   "texSize_m": 1.5,
+   "swatch": "#dbd6d0",
+   "use": [
+    "floor",
+    "wall"
+   ],
+   "grout": "lightGrey"
+  },
+  {
+   "id": "concrete",
+   "label": "דמוי בטון",
+   "color": "#fefffd",
+   "vary": 0.075,
+   "roughness": 0.8,
+   "texture": "assets/textures/concrete_tile",
+   "texSize_m": 2.0,
+   "swatch": "#a9a8a3",
+   "grout": "grey",
+   "use": [
+    "floor",
+    "wall"
+   ]
   },
   {
    "id": "lightGrey",
@@ -126,19 +200,23 @@
    "color": "#c4c2bd",
    "vary": 0.045,
    "roughness": 0.5,
-   "grout": "grey"
+   "grout": "grey",
+   "use": [
+    "floor",
+    "wall"
+   ]
   },
   {
-   "id": "concrete",
-   "label": "דמוי בטון",
-   "color": "#e2dfd8",
-   "vary": 0.075,
-   "roughness": 0.8,
-   "texture": "assets/textures/concrete_floor_01",
-   "texSize_m": 1.2,
-   "pbr": true,
-   "swatch": "#a19f99",
-   "grout": "grey"
+   "id": "ivory",
+   "label": "שמנת",
+   "color": "#ddd3c2",
+   "vary": 0.045,
+   "roughness": 0.45,
+   "grout": "beige",
+   "use": [
+    "floor",
+    "wall"
+   ]
   },
   {
    "id": "anthracite",
@@ -146,7 +224,11 @@
    "color": "#55575a",
    "vary": 0.045,
    "roughness": 0.55,
-   "grout": "anthracite"
+   "grout": "anthracite",
+   "use": [
+    "floor",
+    "wall"
+   ]
   },
   {
    "id": "oak",
@@ -158,73 +240,114 @@
    "texSize_m": 1.83,
    "pbr": true,
    "grainAlongLength": true,
-   "swatch": "#b08c62",
-   "grout": "oak"
+   "swatch": "#99744d",
+   "grout": "oak",
+   "use": [
+    "floor",
+    "wall"
+   ]
   },
   {
    "id": "outdoorStone",
-   "label": "חוץ – דמוי אבן בז' (R11)",
-   "color": "#cbbfa9",
-   "vary": 0.07,
+   "label": "אבן בז' לחוץ",
+   "color": "#e8effa",
+   "vary": 0.05,
    "roughness": 0.85,
+   "texture": "assets/textures/travertine_009",
+   "texSize_m": 2.0,
+   "swatch": "#cbbfa9",
+   "use": [
+    "out"
+   ],
    "grout": "beige"
   },
   {
    "id": "outdoorGrey",
-   "label": "חוץ – אפור בטון (R11)",
-   "color": "#a9a8a3",
+   "label": "בטון אפור לחוץ",
+   "color": "#fefffd",
    "vary": 0.06,
    "roughness": 0.85,
+   "texture": "assets/textures/concrete_tile",
+   "texSize_m": 2.0,
+   "swatch": "#a9a8a3",
+   "use": [
+    "out"
+   ],
    "grout": "grey"
+  },
+  {
+   "id": "outdoorGraphite",
+   "label": "גרפיט לחוץ",
+   "color": "#a6a8aa",
+   "vary": 0.05,
+   "roughness": 0.85,
+   "texture": "assets/textures/concrete_tile",
+   "texSize_m": 2.0,
+   "swatch": "#6d6d6c",
+   "use": [
+    "out"
+   ],
+   "grout": "anthracite"
+  },
+  {
+   "id": "slab",
+   "label": "לוח אבן בהיר עם גידים",
+   "slab": true,
+   "color": "#ffffff",
+   "vary": 0,
+   "roughness": 0.28,
+   "swatch": "#d3cabd",
+   "use": [
+    "wall"
+   ],
+   "grout": "beige"
   }
  ],
  "patterns": [
   {
    "id": "grid",
-   "label": "ישר (רשת)",
-   "rowShift": 0
+   "label": "ישר"
   },
   {
    "id": "half",
-   "label": "הזחה 1/2 (לבנים)",
+   "label": "הזחה חצי",
    "rowShift": 0.5
   },
   {
    "id": "third",
-   "label": "הזחה 1/3",
+   "label": "הזחה שליש",
    "rowShift": 0.3333333
   },
   {
+   "id": "herringbone",
+   "label": "אדרה",
+   "kind": "herringbone",
+   "minRatio": 2
+  },
+  {
+   "id": "modular",
+   "label": "גדול וקטן",
+   "kind": "modular",
+   "rowShift": 0.5,
+   "minRatio": 2,
+   "maxRatio": 2
+  },
+  {
    "id": "diagonal",
-   "label": "אלכסון 45°",
-   "rowShift": 0,
+   "label": "אלכסון",
    "rotate_deg": 45
   }
  ],
  "directions": [
   {
    "id": "along",
-   "label": "לאורך הקיר הארוך",
+   "label": "לאורך",
    "rotate_deg": 0
   },
   {
    "id": "across",
-   "label": "לרוחב (90°)",
+   "label": "לרוחב",
    "rotate_deg": 90
-  }
- ],
- "origins": [
-  {
-   "id": "center",
-   "label": "אריח במרכז האזור"
-  },
-  {
-   "id": "jointCenter",
-   "label": "פוגה במרכז האזור"
-  },
-  {
-   "id": "corner",
-   "label": "אריח שלם מהפינה"
   }
  ],
  "joints_mm": [
@@ -240,16 +363,17 @@
   "direction": "along",
   "origin": "center",
   "joint_mm": 2,
-  "du_cm": 0,
-  "dv_cm": 0,
+  "goal": "look",
   "spare_pct": 5,
   "grout": ""
  },
- "_defaults": "ערכי פתיחה כשבוחרים אריח לאזור – אביחי משנה בסדנה.",
+ "_defaults": "ערכי פתיחה לשדה שלא נבחר.",
  "cuts": {
   "hardMin_m": 0.05,
   "softMinFrac": 0.3333,
-  "_doc": "חתיכה צרה מ-5 ס\"מ – פסולה (אדום); צרה משליש מהאריח בכיוון החיתוך – לא מומלצת (כתום). כללי עבודה מקובלים – לא ממקור."
+  "_doc": "חתיכה צרה מ-5 ס\"מ – פסולה (אדום); צרה משליש מהאריח בכיוון החיתוך – לא מומלצת (כתום). כללי עבודה מקובלים – לא ממקור.",
+  "trace_m": 0.005,
+  "_trace": "פס צר מ-5 מ\"מ בקצה: הפוגה בקיר סוגרת אותו, לא נחשב חתיכה."
  },
  "consumption": {
   "status": "provisional",
@@ -279,8 +403,8 @@
   "court",
   "outdoor"
  ],
- "_excludeRoomTypes": "חצרות אנגליות / גג – לא בסדנה (ריצוף חוץ – בהמשך).",
- "_finishes": "גימור = מראה בלבד. דמוי עץ – טקסטורת oak_veneer_01, דמוי בטון – concrete_floor_01 (Poly Haven, CC0); השאר – צבע אחיד עם גיוון קל בין אריחים. הפוגות מצוירות בשיידר (נראות מכל מרחק).",
+ "_excludeRoomTypes": "חצרות אנגליות וגג לא בריצוף.",
+ "_finishes": "מראה בלבד, לא מוצר. טקסטורות CC0 (assets/CREDITS.json): שיש, טרוורטין וטרצו מ-ambientCG, בטון ואלון מ-Poly Haven. color = הגוון שמכפיל את הטקסטורה כדי שהממוצע ייראה כמו swatch. use: floor רצפת פנים, wall קיר, out חוץ. לחוץ חובה מוצר נגד החלקה, הדירוג נקבע במוצר שייבחר (open-issues #202). הפוגות מצוירות בשיידר.",
  "grouts": [
   {
    "id": "white",
@@ -313,7 +437,7 @@
    "color": "#4d4d4d"
   }
  ],
- "_grouts": "צבע הרובה לכל אזור (ברירת מחדל – לפי הגימור). מראה בלבד; הכמות (ק\"ג) – consumption.",
+ "_grouts": "צבע הרובה לכל חלל (ברירת מחדל לפי החומר). מראה בלבד.",
  "products": [
   {
    "id": "AT12625",
@@ -342,13 +466,18 @@
     "faceTexture": "assets/textures/at12625/faces.webp",
     "faces": 3,
     "_look": "טקסטורה: 3 פני האריח (V3) מדף המוצר באתר נגב (AT12625_2/3/4.jpg, 600×600 = אריח שלם 120×120), אטלס 1800×600 – כל אריח מקבל פנים אחד מהשלושה. הגוון מהתמונה (ממוצע ‎#cec3b2). חספוס 0.75 – מט (הערכה).",
-    "status": "product-image"
+    "status": "product-image",
+    "faceSize_m": 1.2,
+    "use": [
+     "floor",
+     "wall"
+    ]
    },
    "source": "דף המוצר באתר נגב (boost_icor-2025), פרטים שאביחי העתיק 13.11.2026: 120/120 ס\"מ, עובי 9 מ\"מ, מט R10, V3, 2.88 מ\"ר בחבילה (= 2 אריחים); תמונות הפנים – מדף המוצר (נמשכו 13.11.2026); מפרט AT12625.pdf – טרם התקבל",
    "status": "product"
   }
  ],
- "_products": "מוצרים אמיתיים שאביחי בחר (מק\"ט ספק). בחירת מוצר באזור קובעת יחד מידה, עובי, אריחים בקרטון וגימור. מידות ואריזה – מהספק; המראה – זמני עד טקסטורה מתמונה.",
+ "_products": "מוצרים אמיתיים שאביחי בחר (מק\"ט ספק). faceSize_m: גודל האריח שבתמונה. מידה אחרת של אותו מוצר לא נבדקה מול הספק.",
  "outdoorDefaults": {
   "size": "60x60",
   "finish": "outdoorStone",
@@ -368,5 +497,58 @@
    ]
   }
  },
- "_gridGroups": "רשת פוגות משותפת (אביחי 13.11.2026): כל אזורי החוץ והמרפסות של קומה א' מונחים באותה רשת – אותו כיוון ואותה נקודת התחלה (מסגרת המרפסת GS2), כך שקווי הפוגה ממשיכים בין האזורים והמפלסים. 'פריסה מושלמת' – על כל האזורים יחד."
+ "_gridGroups": "רשת פוגות משותפת (אביחי 13.11.2026): כל אזורי החוץ והמרפסות באותה רשת, כך שקווי הפוגה ממשיכים בין האזורים והמפלסים.",
+ "_patterns": "kind: rows שורות עם הזחה (rowShift), herringbone אדרה, modular אריח שלם וחצי אריח לסירוגין. minRatio / maxRatio: יחס אורך לרוחב שהדוגמה מתאימה לו. הזחה באריחים ארוכים: עד שליש, כי אריח ארוך מתעקל מעט (כלל עבודה מקובל).",
+ "goals": [
+  {
+   "id": "look",
+   "label": "מראה נקי",
+   "hint": "בלי פסים צרים בקירות"
+  },
+  {
+   "id": "save",
+   "label": "חיסכון בחומר",
+   "hint": "הכי מעט אריחים, גם אם יש חיתוך צר"
+  }
+ ],
+ "wallSizes": [
+  {
+   "id": "slab",
+   "label": "300×120",
+   "slab": true
+  },
+  {
+   "id": "60x120",
+   "label": "60×120",
+   "w_m": 0.6,
+   "h_m": 1.2,
+   "thick_m": 0.01,
+   "perBox": 2
+  },
+  {
+   "id": "120x60",
+   "label": "120×60 שוכב",
+   "w_m": 1.2,
+   "h_m": 0.6,
+   "thick_m": 0.01,
+   "perBox": 2
+  },
+  {
+   "id": "30x60",
+   "label": "30×60",
+   "w_m": 0.3,
+   "h_m": 0.6,
+   "thick_m": 0.009,
+   "perBox": 8
+  },
+  {
+   "id": "20x20",
+   "label": "20×20",
+   "w_m": 0.2,
+   "h_m": 0.2,
+   "thick_m": 0.009,
+   "perBox": 25
+  }
+ ],
+ "_wallSizes": "מידות לחיפוי קיר (רוחב × גובה). slab: הלוח הגדול של data/finishes/wall-tiling.json. שאר המידות: מסחריות, זמני."
 }

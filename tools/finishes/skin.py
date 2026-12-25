@@ -188,7 +188,7 @@ class Cover:
 
 # ---------------------------------------------------------------- the model -> skin + targets (G = derive_finishes globals)
 def model_prisms(G):
-    P = []
+    P = [dict(p) for p in G.get('RIB_PRISMS', [])]   # the concrete ribs of the upper pergola
     # block walls: rebuilt from blocks.json with the openings cut out (sill below, lintel / shutter box above, jambs at the sides)
     for w in G['BL']['walls']:   # incl. the walls an owner change would cancel – plan mode shows them (OC-10: BK-F83 / BK-F84)
         (x0, y0), (x1, y1) = w['axisITM']; L = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / L, (y1 - y0) / L
@@ -222,6 +222,8 @@ def model_prisms(G):
             pcs += [(f_['ringITM'], f_.get('holesITM', []), f_['bottomRel'], f_['topRel']) for f_ in w.get('raisedITM') or []]
             for r_, h_, b_, t_ in pcs: P.append(dict(id=w['id'], kind='concrete', poly=poly_(r_, h_), bottom=b_, top=t_, floor=fl, src=w['source']))
         for c in D['columns']: P.append(dict(id=c['id'], kind='column', poly=poly_(c['footprintITM']), bottom=c['bottomRel'], top=c['topRel'], floor=fl, src=c['source']))
+        for c in D['columns']:   # the foot of a column wider than the upstand beam it stands on: without it the plaster stops over the beam and leaves holes (C1, Avihai 25.12.2026)
+            for q in (c.get('foot') or {}).get('pieces', []): P.append(dict(id=c['id'], kind='column', poly=poly_(q['ringITM']), bottom=q['bottomRel'], top=c['bottomRel'], floor=fl, src=c['source']))
         for c in D.get('basementWallCaps') or []: P.append(dict(id=c['wall'], kind='concrete', poly=poly_(c['footprintITM'], c.get('holesITM', [])), bottom=c['bottomRel'], top=c['topRel'], floor='unit', src=c['source']))
     for w in G['FR']['basementWalls']:
         pcs = [(p_['ringITM'], p_.get('holesITM', [])) for p_ in w['partsITM']] if w.get('partsITM') else [(w['footprintITM'], w.get('holesITM', []))]

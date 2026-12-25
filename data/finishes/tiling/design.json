@@ -1,0 +1,305 @@
+{
+ "_doc": "תכנון הריצוף: איזה אריח בכל חלל (אביחי 25.12.2026: \"ריצוף אחד לחלל המרכזי, כלומר מטבח, סלון ופרוזדורים. לכל חדרי השינה אותו ריצוף, חוץ מחדר ההורים\"). sets = הכפתורים בתוכניות הריצוף (js/ui/tilePlans.js). follow = אותו אריח כמו החלל שרשום, ושינוי באחד משנה את שניהם. zones = מפתחות ב-surfaces.json, exterior.json, unit-rooms.json. walls = חיפוי הקירות של החדר (fixture = מזהה ב-data/plumbing/fixtures.json, unitRoom = unit-rooms.json). מה שאביחי משנה בתוכניות נשמר במסד הארטיפקט וגובר.",
+ "source": "אביחי 25.12.2026 (חלוקה לחללים, אריח אחד לכל קבוצה). החומרים: נקודת פתיחה לפי מה שבחר בעבר בכל חדר, עד שיבחר כאן",
+ "status": "provisional",
+ "sets": [
+  {
+   "id": "central",
+   "label": "חלל מרכזי",
+   "note": "סלון, אוכל ומטבח",
+   "zones": [
+    "ground@179599.75,576240.00"
+   ],
+   "choice": {
+    "size": "AT12625",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   }
+  },
+  {
+   "id": "corridors",
+   "label": "מסדרונות",
+   "note": "מסדרון קומה א'",
+   "zones": [
+    "first@179601.75,576240.25"
+   ],
+   "follow": "central"
+  },
+  {
+   "id": "stairs",
+   "label": "מדרגות פנים",
+   "note": "מהמרתף לקרקע ומהקרקע לקומה א'",
+   "zones": [],
+   "stairs": [
+    "ST1",
+    "ST2"
+   ],
+   "follow": "central"
+  },
+  {
+   "id": "bedrooms",
+   "label": "חדרי שינה",
+   "note": "כל חדרי השינה והממ\"ד, בלי חדר ההורים",
+   "zones": [
+    "ground@179593.50,576237.50",
+    "ground@179593.25,576243.50",
+    "first@179596.50,576244.25",
+    "first@179595.25,576241.00",
+    "unit@179593.75,576242.50#bed1",
+    "unit@179593.75,576242.50#bed2"
+   ],
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   }
+  },
+  {
+   "id": "parents",
+   "label": "חדר הורים",
+   "note": "חדר השינה וחדר הארונות",
+   "zones": [
+    "ground@179596.50,576247.50"
+   ],
+   "choice": {
+    "size": "20x120",
+    "finish": "oak",
+    "pattern": "third",
+    "direction": "across",
+    "joint_mm": 2,
+    "grout": "oak"
+   }
+  },
+  {
+   "id": "WC2@ground",
+   "label": "רחצה הורים",
+   "group": "baths",
+   "zones": [
+    "ground@179593.00,576246.75"
+   ],
+   "walls": {
+    "fixture": "WC2@ground"
+   },
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "WC1@ground",
+   "label": "רחצה קרקע",
+   "group": "baths",
+   "zones": [
+    "ground@179590.25,576238.50"
+   ],
+   "walls": {
+    "fixture": "WC1@ground"
+   },
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "WC3@ground",
+   "label": "שירותי אורחים",
+   "group": "baths",
+   "zones": [
+    "ground@179595.75,576236.75"
+   ],
+   "walls": {
+    "fixture": "WC3@ground"
+   },
+   "choice": {
+    "size": "AT12625",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "WC2@first",
+   "label": "רחצה חדר 1",
+   "group": "baths",
+   "zones": [
+    "first@179592.75,576244.25"
+   ],
+   "walls": {
+    "fixture": "WC2@first"
+   },
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "WC1@first",
+   "label": "רחצה חדר 2",
+   "group": "baths",
+   "zones": [
+    "first@179592.00,576242.50"
+   ],
+   "walls": {
+    "fixture": "WC1@first"
+   },
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "unit-bath1",
+   "label": "רחצה יחידה 1",
+   "group": "baths",
+   "zones": [
+    "unit@179593.75,576242.50#bath1"
+   ],
+   "walls": {
+    "unitRoom": "unit@179593.75,576242.50#bath1"
+   },
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "unit-bath2",
+   "label": "רחצה יחידה 2",
+   "group": "baths",
+   "zones": [
+    "unit@179593.75,576242.50#bath2"
+   ],
+   "walls": {
+    "unitRoom": "unit@179593.75,576242.50#bath2"
+   },
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   },
+   "wall": {
+    "size": "slab",
+    "finish": "slab"
+   }
+  },
+  {
+   "id": "laundry",
+   "label": "כביסה",
+   "zones": [
+    "ground@179590.75,576241.00"
+   ],
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   }
+  },
+  {
+   "id": "units",
+   "label": "סלון יחידות",
+   "note": "סלון ומטבח בשתי היחידות",
+   "zones": [
+    "unit@179593.75,576242.50#living1",
+    "unit@179593.75,576242.50#living2"
+   ],
+   "choice": {
+    "size": "60x60",
+    "finish": "AT12625",
+    "pattern": "grid",
+    "direction": "along",
+    "joint_mm": 3,
+    "grout": "grey"
+   }
+  },
+  {
+   "id": "outdoor",
+   "label": "ריצוף חוץ",
+   "note": "גינה, שבילים, חניה, כניסה ומרפסות. רשת פוגות אחת",
+   "zones": [
+    "ext:GS2",
+    "ext:GS3",
+    "ext:GS4",
+    "ext:GS5",
+    "ext:GS6",
+    "ext:GS8",
+    "ext:H1",
+    "ext:H2",
+    "ext:ST3L",
+    "ext:STP1",
+    "first@balcony-1",
+    "first@balcony-2"
+   ],
+   "outdoor": true,
+   "choice": {
+    "size": "60x120",
+    "finish": "outdoorGrey",
+    "pattern": "third",
+    "direction": "across",
+    "joint_mm": 3,
+    "grout": "grey",
+    "grid": "ext"
+   }
+  }
+ ],
+ "groups": {
+  "baths": "חדרי רחצה"
+ }
+}

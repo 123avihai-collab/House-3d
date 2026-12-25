@@ -72,6 +72,8 @@ export class Registry {
     const si = state.stageIndex;   // index into the step sequence
     const sec = state.section || {};
     const cutFloor = sec.hOn && sec.hideBeams === true ? this.cutFloor(sec.hLevel) : null;
+    // plaster inside and outside = the finished house: the edge lines of the concrete and the blocks behind it are off, they flickered through round the windows (Avihai 25.12.2026)
+    const pl = this.items.find(i => i.tags.layer === 'plaster_interior'), covered = !!pl && ['plaster_interior', 'plaster_exterior'].every(k => state.layers[k] !== false) && si >= this.range(pl.tags)[0] && !state.systemFilter && !state.showHidden;
     for (const it of this.items) {
       const t = it.tags;
       const [from, to] = this.range(t);
@@ -86,7 +88,6 @@ export class Registry {
       const varOk = (c) => (this.ocChanged ? this.ocChanged(c.change, state) : false) === (c.show === 'changed');
       const varOn = !v || (v.all ? v.all.every(varOk) : varOk(v));
       let visible = layerOn && floor.visible && sysOn && varOn && si >= from && si <= to;
-      if (visible && state.tileZones && it.meta.zone && ![it.meta.zone].flat().some(z => state.tileZones.includes(z))) visible = false;   // tiling of the chosen areas only (js/ui/tilePanel.js)
       if (visible && it.meta.yieldsTo && state.layers[it.meta.yieldsTo] !== false) visible = false;   // an alternative stands in the same place while its layer is on (bath instead of shower, js/geometry/fixtures.js)
       if (visible && it.meta.onlyWith && state.layers[it.meta.onlyWith] === false) visible = false;   // belongs to an alternative: shown only with it (src/finishes/stone.js)
       // "צנרת מוסתרת": pipes hidden by the pour (meta.concealed) are shown again from their own step on
@@ -99,6 +100,9 @@ export class Registry {
       // per-layer label switch: the marking lines (userData.annotation) here; the CSS labels are filtered every frame by
       // js/core/labels.js (step / distance / section / selection)
       if (visible) { const lo = !!state.labelsOff?.[t.layer]; it.object.traverse(o => { if (o.userData.annotation && !o.isCSS2DObject) o.visible = !lo; }); }
+      if (visible && (t.system === 'structure' || t.system === 'walls') && !!it._bare !== covered) {
+        it._bare = covered; it.object.traverse(o => { if (!o.isLineSegments || o.userData.annotation || o.material?.isLineDashedMaterial || this.markLines?.has(o.material?.color?.getHex())) return; if (covered) { if (o.visible) { o.visible = false; o.userData.behind = true; } } else if (o.userData.behind) { o.visible = true; o.userData.behind = false; } });
+      }
       if (visible) this.applyOpacity(it, floor.opacity * (state.partOpacity?.[this.partOf[t.layer]] ?? 1));
     }
     this.listeners.forEach(f => f(state));

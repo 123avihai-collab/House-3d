@@ -1,7 +1,6 @@
 {
- "_doc": "js/ui/systems.js: כל מערכת בבית שיש לה עיצוב ב-3D Builds. state: in / part / trial / none. synced = הגרסה של העיצוב שממנה נבנה מה שבמודל (get_artifact version, ו-sha256 של project/main.asm.txt). tool = איך מעדכנים. הכלל: CLAUDE.md סעיף 8.",
- "note": "שינוי בעיצוב לא נכנס לבית לבד. אחרי שמשנים, כותבים בצ'אט \"עדכן\" ואת שם המערכת.",
- "later": "בריכה ומערכות נוספות יופיעו פה כשיהיה להן עיצוב.",
+ "_doc": "js/ui/systems.js, מרכז \"3D Builds\" (אביחי 25.12.2026: לדעת מה במודל, מה בבנייה ומה נשכח). systems = יש עיצוב ב-3D Builds. topics = אין עיצוב כזה. state: in / old / none (במודל / במודל גרסה ישנה / לא במודל). work: build / done / todo (בבנייה / גמור / עוד לא התחיל). missing = מה חסר כדי לסיים. go = מסך בתוך המודל, also = הדמיות נוספות. synced = הגרסה של העיצוב שממנה נבנה מה שבמודל (get_artifact version, ו-sha256 של project/main.asm.txt). tool = איך מעדכנים. הכלל: CLAUDE.md סעיף 8. chat = השיחה שבה הנושא נבנה. שלושת השלבים בכרטיס: הדמיה (also), 3D Builds (link), במודל (state).",
+ "note": "הסטטוס מתעדכן בכל פרסום של המודל. שינוי בעיצוב לא נכנס לבית לבד: כותבים בצ'אט \"עדכן\" ואת שם המערכת.",
  "systems": [
   {
    "id": "kitchen",
@@ -10,8 +9,8 @@
    "design": "מטבח רקפות 5187",
    "link": "https://claude.ai/artifact/NwesSCUGwGkshZZLYhTwjD",
    "slug": "b1b169d3-9886-4f49-b64d-a577a43dc6d8",
-   "state": "in",
-   "inModel": "ארונות, אי, מכשירים וכיסאות. עיצוב ראשון, לא סופי.",
+   "state": "old",
+   "inModel": "ארונות, אי, מכשירים וכיסאות מגרסה קודמת. בעיצוב יש גרסה חדשה שעוד לא נכנסה.",
    "layers": [
     "kitchen",
     "kitchenStools"
@@ -46,6 +45,138 @@
     "version": "1798217702-e7c6",
     "main": "4199f2268d1705ff9adbaa147e5cd7ab0045304b44761919d43677da33b4f790",
     "date": "25.12.2026"
+   },
+   "area": "in",
+   "work": "build",
+   "missing": "גוון אלון ואבן, ואז לכתוב \"עדכן מטבח\"",
+   "chat": {
+    "label": "מטבח 3D לפי התוכניות",
+    "link": "https://claude.ai/code/session_012mX9ny7BfzncfP9CuYUxCM"
+   }
+  },
+  {
+   "id": "bath",
+   "name": "חדרי רחצה",
+   "word": "חדרי רחצה",
+   "design": "חדר רחצה: אסלה, כיור, מקלחון ואמבטיה",
+   "link": "https://claude.ai/artifact/Hypcu9bHGfBs7L9TK2vEk4",
+   "slug": "89813745-4164-40ed-a02d-97d4a8924ead",
+   "state": "in",
+   "inModel": "אסלות, מתקנים בקיר, מקלחונים וכיורים. האמבטיה היא חלופה כבויה: תצוגה, אמבטיה במקום המקלחון.",
+   "layers": [
+    "toilets",
+    "wcFrames",
+    "showers",
+    "basins",
+    "basinsInset",
+    "baths"
+   ],
+   "optional": [
+    "basinsInset",
+    "baths"
+   ],
+   "tool": "tools/plumbing/pack_fixtures.py",
+   "synced": {
+    "version": "1798217892-6227",
+    "main": "60d6f2d20f74b38c3d209e57924fd1f56da728261424adc0d4a18df6f0c823d0",
+    "date": "25.12.2026"
+   },
+   "area": "in",
+   "work": "done",
+   "missing": "",
+   "chat": {
+    "label": "מיקומי מקלחות, אסלות וכיורים",
+    "link": "https://claude.ai/code/session_012mX9nu5aK8D94RxUHJQPwV"
+   }
+  },
+  {
+   "id": "tvwall",
+   "name": "קיר טלוויזיה",
+   "word": "קיר טלוויזיה",
+   "design": "קיר טלוויזיה, רקפות 5187",
+   "link": "https://claude.ai/artifact/3q3kQaHTdYbkQNM6bPQEPk",
+   "slug": "16e7ac0a-657b-45cd-ba5d-4aa68cda3073",
+   "state": "none",
+   "inModel": "העיצוב מוכן לצפייה. עוד לא במודל.",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "אישור שלך להכניס לבית",
+   "chat": {
+    "label": "קיר כוח טלוויזיה",
+    "link": "https://claude.ai/code/session_012mX9nv31ZAbSUwdcHY92PE"
+   }
+  },
+  {
+   "id": "furniture",
+   "name": "ריהוט חדרים ומשרד",
+   "word": "ריהוט",
+   "design": "ריהוט החדרים והמשרד, רקפות 5187",
+   "link": "https://claude.ai/artifact/TKWGidjN3LRN2hMg4xnwWX",
+   "slug": "d523082b-69d8-494d-ba8b-6fa94d2a4060",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "גרסה ראשונה מוכנה. אישור שלך, ושקעים לשולחן המשרד ולמקרר",
+   "inModel": "עוד לא במודל.",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   }
+  },
+  {
+   "id": "closets",
+   "name": "חדרי ארונות",
+   "word": "חדרי ארונות",
+   "design": "חדרי ארונות עם לדים ודלתות זכוכית, רקפות 5187",
+   "link": "https://claude.ai/artifact/UUpsG9VJMtKdzVXn3xqFdV",
+   "slug": "de89530e-01a0-40b7-87af-3ca92ae38bac",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "גרסה ראשונה מוכנה. אישור שלך, והזנת חשמל ללדים בכל חדר",
+   "inModel": "עוד לא במודל.",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   }
+  },
+  {
+   "id": "windows",
+   "name": "חלונות ותריסים",
+   "word": "חלונות",
+   "design": "חלונות הבית, בית 5187",
+   "link": "https://claude.ai/artifact/5rSvsBoU4jxPWR9YjsWL2t",
+   "slug": "274bfa7f-6376-4cd0-8904-3bc34035b9c1",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "החלטה שלך אם להכניס את העיצוב למודל. התנגשויות פתוחות: G15, G20, U01, U07, F10",
+   "inModel": "במודל יש חלונות ותריסים פשוטים לפי ההיתר. העיצוב המפורט עוד לא במודל.",
+   "also": [
+    {
+     "label": "סימולטור ארגז תריס",
+     "link": "https://claude.ai/artifact/NNEsFa11DQVZrP67Vft8gm"
+    }
+   ],
+   "go": {
+    "label": "תריסים וחלונות בבית",
+    "tab": "operate"
+   },
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
    }
   },
   {
@@ -70,61 +201,24 @@
     "version": "1798217891-a07b",
     "main": "2c377a2c0ccfa73a70c0a725daf15ae5058e2b2441d8e55ec591d176daf2bb62",
     "date": "25.12.2026"
-   }
-  },
-  {
-   "id": "bath",
-   "name": "חדרי רחצה",
-   "word": "חדרי רחצה",
-   "design": "חדר רחצה: אסלה, כיור, מקלחון ואמבטיה",
-   "link": "https://claude.ai/artifact/Hypcu9bHGfBs7L9TK2vEk4",
-   "slug": "89813745-4164-40ed-a02d-97d4a8924ead",
-   "state": "in",
-   "inModel": "אסלות, מתקנים בקיר, מקלחונים, כיורים ואמבטיה.",
-   "layers": [
-    "toilets",
-    "wcFrames",
-    "showers",
-    "basins",
-    "basinsInset",
-    "baths"
+   },
+   "area": "sys",
+   "work": "build",
+   "missing": "אישור יועץ מיזוג",
+   "also": [
+    {
+     "label": "תוכנית מיזוג",
+     "link": "https://claude.ai/artifact/AGpbbai7WGaF8FoYatvNs3"
+    }
    ],
-   "optional": [
-    "basinsInset",
-    "baths"
-   ],
-   "tool": "tools/plumbing/pack_fixtures.py",
-   "synced": {
-    "version": "1798217892-6227",
-    "main": "60d6f2d20f74b38c3d209e57924fd1f56da728261424adc0d4a18df6f0c823d0",
-    "date": "25.12.2026"
+   "go": {
+    "label": "תוכנית ממודל הבית",
+    "tab": "hvac"
+   },
+   "chat": {
+    "label": "מיזוג אוויר רקפות",
+    "link": "https://claude.ai/code/session_012mX9nwZJzCZ3YqPjYkcwvv"
    }
-  },
-  {
-   "id": "cladding",
-   "name": "חיפוי אלומיניום דמוי עץ",
-   "word": "חיפוי אלומיניום",
-   "design": "חיפוי אלומיניום דמוי עץ",
-   "link": "https://claude.ai/artifact/HhxGt2F32SLEKqf5WzJTeJ",
-   "slug": "874a0875-6c14-43b3-ae90-3871ca103e73",
-   "state": "trial",
-   "inModel": "עוד בניסוי בעיצוב. ייכנס לבית אחרי שתאשר איך הוא נראה.",
-   "layers": [],
-   "tool": null,
-   "synced": null
-  },
-  {
-   "id": "carport",
-   "name": "פרגולה לחניה",
-   "word": "פרגולה לחניה",
-   "design": "פרגולה לחניה, רקפות 5187",
-   "link": "https://claude.ai/artifact/NQ3Fy13AsgPqUUoitVVLPi",
-   "slug": "ad4768fe-2539-451c-8695-61126a8bb411",
-   "state": "trial",
-   "inModel": "עוד בניסוי בעיצוב. תיכנס לבית אחרי שתאשר איך היא נראית.",
-   "layers": [],
-   "tool": null,
-   "synced": null
   },
   {
    "id": "pexgol",
@@ -137,7 +231,349 @@
    "inModel": "ספריית חלקים מוכנה: ברזים, מתאמים ומחלק. עוד לא הוצבו בבית.",
    "layers": [],
    "tool": null,
-   "synced": null
+   "synced": null,
+   "area": "sys",
+   "work": "build",
+   "missing": "להציב את האביזרים בבית"
+  },
+  {
+   "id": "gates",
+   "name": "חניה א: גג סגור, שערים וגדר",
+   "word": "חניה ושערים",
+   "design": "חניה, שער וגדר חזית",
+   "link": "https://claude.ai/artifact/CmATWHgF6f6BYUT7v9MURb",
+   "slug": "5f3f1447-3edb-4212-80f3-868fea1c1d9e",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "לבחור בין א ל-ב, סוג השער, מדרגת ביניים או רמפה בכניסה, קונסטרוקטור",
+   "inModel": "עוד לא במודל.",
+   "chat": {
+    "label": "פרגולה לחנייה ושער כניסה",
+    "link": "https://claude.ai/code/session_012mX9nvGb8jAYdYg4qW9jGu"
+   }
+  },
+  {
+   "id": "carport",
+   "name": "חניה ב: פרגולת צלעות",
+   "word": "פרגולה לחניה",
+   "design": "פרגולה לחניה, רקפות 5187",
+   "link": "https://claude.ai/artifact/NQ3Fy13AsgPqUUoitVVLPi",
+   "slug": "ad4768fe-2539-451c-8695-61126a8bb411",
+   "state": "none",
+   "inModel": "עוד לא במודל.",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "לבחור בין א ל-ב, הערות שלך על שתי התמונות, אדריכל, קונסטרוקטור",
+   "chat": {
+    "label": "פרגולה לחניה ב-3D Builds",
+    "link": "https://claude.ai/code/session_012mX9nxqqSYZr7VATr4SwPi"
+   }
+  },
+  {
+   "id": "facade",
+   "name": "חיפוי דמוי עץ: חזית הבית",
+   "word": "חיפוי חזית",
+   "design": "חזית הבית עם חיפוי דמוי עץ",
+   "link": "https://claude.ai/artifact/CYZ2pcjoaoWh4noKN2n1tY",
+   "slug": "5d7c527a-5364-42a4-977e-4b8df2e84e65",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "גוון, סרגל ואילו קירות",
+   "inModel": "החזית עם החיפוי. עוד לא במודל.",
+   "also": [
+    {
+     "label": "הדמיה של החזית",
+     "link": "https://claude.ai/artifact/6ZnaHVa6YtKMwPGroW5Mb2"
+    }
+   ],
+   "chat": {
+    "label": "חיפוי אלומיניום דמוי עץ",
+    "link": "https://claude.ai/code/session_012mX9nwhQekvj5sxcX8zZh6"
+   }
+  },
+  {
+   "id": "cladding",
+   "name": "חיפוי דמוי עץ: דוגמה",
+   "word": "חיפוי אלומיניום",
+   "design": "חיפוי אלומיניום דמוי עץ",
+   "link": "https://claude.ai/artifact/HhxGt2F32SLEKqf5WzJTeJ",
+   "slug": "874a0875-6c14-43b3-ae90-3871ca103e73",
+   "state": "none",
+   "inModel": "דוגמת שלבים אנכיים. עוד לא במודל.",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "גוון, סרגל ואילו קירות",
+   "chat": {
+    "label": "חיפוי אלומיניום דמוי עץ",
+    "link": "https://claude.ai/code/session_012mX9nwhQekvj5sxcX8zZh6"
+   }
+  },
+  {
+   "id": "poolpergola",
+   "name": "פרגולה ליד הבריכה",
+   "word": "פרגולה לבריכה",
+   "design": "פרגולת אלומיניום ליד הבריכה, בית 5187",
+   "link": "https://claude.ai/artifact/3kUpwsPc17keXcnrtv3gDF",
+   "slug": "16446880-d283-43a3-8296-51d952dda082",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "אישור שלך להכניס לבית",
+   "inModel": "העיצוב עוד לא במודל."
+  },
+  {
+   "id": "poolcover",
+   "name": "כיסוי הבריכה",
+   "word": "כיסוי בריכה",
+   "design": "כיסוי הבריכה ומנגנון הפיר, רקפות 5187",
+   "link": "https://claude.ai/artifact/7CXBUXNzjvQRgwWmFoo3Ug",
+   "slug": "32329ce5-e40e-452d-8339-a3162c32d2dd",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "גרסה ראשונה מוכנה. אדריכל וקונסטרוקטור: עומק הפיר. חשמלאי בריכות. ספק",
+   "inModel": "הפיר במודל, הכיסוי והמנגנון עוד לא.",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   },
+   "also": [
+    {
+     "label": "גרסה קודמת (נובמבר)",
+     "link": "https://claude.ai/artifact/BbV3vnEeXth1pyaUsgxzR7"
+    }
+   ]
+  },
+  {
+   "id": "gratings",
+   "name": "סבכות לחצרות האנגליות",
+   "word": "סבכות",
+   "design": "סבכות מדרך לחצרות האנגליות",
+   "link": "https://claude.ai/artifact/C1F2tdBUnJVfte72WVJmi1",
+   "slug": "591d2c53-7fbe-4fa3-b16d-3d3bd7c04942",
+   "state": "none",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "out",
+   "work": "build",
+   "missing": "קונסטרוקטור, פתחי מילוט, הכנסה לבית",
+   "inModel": "עוד לא במודל."
+  }
+ ],
+ "date": "25.12.2026",
+ "areas": [
+  {
+   "id": "in",
+   "name": "בתוך הבית"
+  },
+  {
+   "id": "sys",
+   "name": "מערכות"
+  },
+  {
+   "id": "out",
+   "name": "חוץ"
+  },
+  {
+   "id": "base",
+   "name": "שלד ובנייה"
+  }
+ ],
+ "topics": [
+  {
+   "id": "pipesplan",
+   "area": "sys",
+   "name": "תוכנית אינסטלציה",
+   "state": "none",
+   "work": "todo",
+   "inModel": "עוד לא נבנתה. לחזור לזה.",
+   "missing": "לבנות תוכנית לכל קומה, כמו בחשמל ובמיזוג"
+  },
+  {
+   "id": "pipes",
+   "area": "sys",
+   "name": "צנרת מים וביוב",
+   "state": "in",
+   "work": "build",
+   "inModel": "שכבת היועץ והצעת המים, ועורך צנרת.",
+   "missing": "אישור יועץ אינסטלציה",
+   "go": {
+    "label": "עורך הצנרת",
+    "page": "editor.html"
+   },
+   "also": [
+    {
+     "label": "מים לבית",
+     "link": "https://claude.ai/artifact/YDCA1Ciy1Fsv4nKgxFVvH2"
+    }
+   ]
+  },
+  {
+   "id": "electric",
+   "area": "sys",
+   "name": "חשמל: תוכנית ונקודות",
+   "state": "in",
+   "work": "build",
+   "inModel": "נקודות, קווים, תאורה ומפסקים. הצעה.",
+   "missing": "אישור חשמלאי",
+   "go": {
+    "label": "תוכנית החשמל",
+    "do": "plan"
+   },
+   "also": [
+    {
+     "label": "מערכות החשמל (נובמבר)",
+     "link": "https://claude.ai/artifact/9afC5jg6dBC3XrZdiorgjR"
+    }
+   ]
+  },
+  {
+   "id": "smart",
+   "name": "בית חכם",
+   "area": "sys",
+   "work": "todo",
+   "state": "none",
+   "inModel": "עוד לא תוכנן. הרעיון: המודל מציג את הבית האמיתי, תריסים, מזגנים וחשמל, ושולט בהם מרחוק.",
+   "missing": "שיחה עם החשמלאי לפני הטיח: אפס בכל קופסת מפסק, מנועי תריסים ומזגנים עם תקשורת, נקודות רשת, חיישנים"
+  },
+  {
+   "id": "boards",
+   "area": "sys",
+   "name": "לוחות חשמל",
+   "state": "in",
+   "work": "build",
+   "inModel": "הלוח הראשי, לוח קומה א ולוחות היחידות. הצעה.",
+   "missing": "אישור חשמלאי",
+   "go": {
+    "label": "מרכז הבקרה",
+    "do": "center"
+   }
+  },
+  {
+   "id": "tiling",
+   "area": "in",
+   "name": "ריצוף",
+   "state": "in",
+   "work": "build",
+   "inModel": "כל 31 האזורים, מדרגות פנים, חיפוי קירות, חוץ ובריכה. הצעה.",
+   "missing": "בחירת חומרים",
+   "go": {
+    "label": "תוכניות ריצוף",
+    "do": "tiles"
+   },
+   "chat": {
+    "label": "מודל ריצוף וחיפוי",
+    "link": "https://claude.ai/code/session_012mX9nv1eTVSA29im9iECn4"
+   },
+   "also": [
+    {
+     "label": "מעבדת ריצוף (נובמבר)",
+     "link": "https://claude.ai/artifact/5R8nXjHMpQw8ieCvwfHmMz"
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "area": "in",
+   "name": "יחידות הדיור",
+   "state": "in",
+   "work": "build",
+   "inModel": "חלוקה, מטבחים וריהוט לפי הסקיצה.",
+   "missing": "אישור החלוקה"
+  },
+  {
+   "id": "pool",
+   "area": "out",
+   "name": "בריכה וחדר מכונות",
+   "state": "in",
+   "work": "build",
+   "inModel": "הבריכה, הפיר וחדר המכונות.",
+   "missing": "אדריכל: עומק פיר הכיסוי",
+   "also": [
+    {
+     "label": "מערכת סחרור הבריכה (אוקטובר)",
+     "link": "https://claude.ai/artifact/1D8xJCEvufL4gitCYFHcP6"
+    },
+    {
+     "label": "כוחות מכסה חדר משאבות",
+     "link": "https://claude.ai/artifact/G7x6sfYtVaE3RWdnYGgERP"
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "area": "out",
+   "name": "אבן לחומה",
+   "state": "in",
+   "work": "build",
+   "inModel": "חיפוי אבן באר שבע אפור וטיח מעליו.",
+   "missing": "לבחור גוון טיח מעל האבן: IS 0174, IS 0181 או NTC 104",
+   "chat": {
+    "label": "חיפוי אבן לחומה החיצונית",
+    "link": "https://claude.ai/code/session_012mX9nwMLukrrPZyC9Z3Nhd"
+   }
+  },
+  {
+   "id": "planters",
+   "area": "out",
+   "name": "אדניות בנויות",
+   "state": "in",
+   "work": "build",
+   "inModel": "האדנית ליד פרגולת החניה, לפי האדריכל. השנייה, מתחת לחלון המדרגות, עוד לא.",
+   "missing": "אדריכל: האם חובה, גובה האדמה וניקוז",
+   "chat": {
+    "label": "עיצובים בית 3D - מצב עדכני",
+    "link": "https://claude.ai/code/session_012mX9nu6CH6WgTCNoctwZL5"
+   }
+  },
+  {
+   "id": "structure",
+   "area": "base",
+   "name": "שלד ותוכניות קונסטרוקציה",
+   "state": "in",
+   "work": "build",
+   "inModel": "יסודות, קורות, קירות, תקרות וברזל.",
+   "missing": "תשובות הקונסטרוקטור",
+   "go": {
+    "label": "התוכניות",
+    "do": "plans"
+   },
+   "also": [
+    {
+     "label": "תוכניות חיות",
+     "link": "https://claude.ai/artifact/KZGRehkmopAgbxZPqYMBbP"
+    }
+   ]
+  },
+  {
+   "id": "plaster",
+   "area": "base",
+   "name": "קירות וטיח",
+   "state": "in",
+   "work": "done",
+   "inModel": "בלוקים, טיח פנים וחוץ.",
+   "missing": ""
   }
  ]
 }

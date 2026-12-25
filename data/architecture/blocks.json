@@ -3167,19 +3167,17 @@
      "id": "F02",
      "kind": "window",
      "s0": 2.416,
-     "s1": 2.798,
+     "s1": 3.016,
      "z0": 5.15,
      "z1": 5.95,
-     "clip": [
-      "R"
-     ],
+     "clip": [],
      "shutter": false
     }
    ],
    "courses": 12,
    "blocksFull": 44,
    "blocksCut": 26,
-   "area_m2": 8.373,
+   "area_m2": 8.199,
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf (תוכנית Revit alef: A-WALL-PATT / I-WALL) פחות הבטון במודל; מפלסים: הבטון שמתחת / מעל",
    "lintels": [
@@ -3187,39 +3185,21 @@
      "id": "LT-F02",
      "opening": "F02",
      "s0": 2.248,
-     "s1": 2.798,
+     "s1": 3.048,
      "z0": 5.95,
      "z1": 6.2,
      "bearL_m": 0.168,
-     "bearR_m": 0.0,
-     "length_m": 0.55,
+     "bearR_m": 0.032,
+     "length_m": 0.8,
      "status": "provisional",
-     "onConcrete": [],
-     "continues": [
+     "onConcrete": [
       "R"
      ],
+     "continues": [],
      "pier": [],
      "intoCrossWall": [
       "L"
      ],
-     "shortBearing": [],
-     "continuedIn": "BK-F68"
-    },
-    {
-     "opening": "F02",
-     "z0": 5.95,
-     "z1": 6.2,
-     "status": "provisional",
-     "id": "LT-F02-R",
-     "s0": 2.798,
-     "s1": 3.048,
-     "bearL_m": 0.0,
-     "bearR_m": 0.0,
-     "length_m": 0.25,
-     "stubOf": "LT-F02",
-     "onConcrete": [],
-     "continues": [],
-     "intoCrossWall": [],
      "shortBearing": []
     }
    ],
@@ -3269,9 +3249,9 @@
    "bonding": {
     "firstCourse_m": 3.048,
     "mortar_l": 13.411,
-    "bedJoints_m2": 6.893,
-    "headJoints_m2": 3.993,
-    "adhesive_l": 32.658
+    "bedJoints_m2": 6.749,
+    "headJoints_m2": 3.883,
+    "adhesive_l": 31.896
    }
   },
   {
@@ -4557,7 +4537,7 @@
    "t10_m2": 66.87,
    "t22_cut": 159,
    "t22_full": 214,
-   "t22_m2": 44.13,
+   "t22_m2": 43.96,
    "t30_cut": 187,
    "t30_full": 96,
    "t30_m2": 26.96

@@ -42,3 +42,20 @@ export function countSlabs(runs, height, T) {
   for (const c of cuts) { const k = bins.findIndex(b => b + c + T.joint_m <= T.slab.w_m); if (k < 0) bins.push(c); else bins[k] += c + T.joint_m; }
   return { whole: all.length - cuts.length, cut: cuts.length, order: all.length - cuts.length + bins.length, narrow: Math.min(...all.map(p => p.u1 - p.u0)), area: runs.reduce((s, r) => s + (r.u1 - r.u0) * height, 0) - holes };
 }
+
+// the tiles of a run as they are laid: columns from slabsOf, rows from the floor up. The last row is cut at the ceiling; when less than a third of a
+// tile would be left there, the rows start lower so that the first and the last are equal. A tile is cut round doors and windows:
+// { x, z: its lower-left corner, u0, u1, z0, z1, rects: [[u0, u1, z0, z1]] what is left of it, bw, bh, full }
+export function wallPieces(r, z0, z1, T) {
+  const w = T.slab.w_m, hh = T.slab.h_m, j = T.joint_m, H = z1 - z0, out = []; let from = z0;
+  if (hh < H) { const rest = H % (hh + j); if (rest > j && rest - j < hh / 3) from = z0 - (hh - (rest + hh - j) / 2); }
+  for (const s of r.slabs) for (let row = 0, z = from; z < z1 - 1e-4; row++, z = from + row * (hh + j)) {
+    const a = s.u0, b = s.u1, c = Math.max(z, z0), d = Math.min(z + hh, z1); if (d - c < 1e-3) continue;
+    const H0 = r.holes.filter(h => h.u0 < b && h.u1 > a && h.z0 < d && h.z1 > c), cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const U = [...new Set([a, b, ...H0.flatMap(h => [cl(h.u0, a, b), cl(h.u1, a, b)])])].sort((x, y) => x - y), Z = [...new Set([c, d, ...H0.flatMap(h => [cl(h.z0, c, d), cl(h.z1, c, d)])])].sort((x, y) => x - y), R = [];
+    for (let i = 1; i < U.length; i++) for (let k = 1; k < Z.length; k++) { const u = (U[i] + U[i - 1]) / 2, v = (Z[k] + Z[k - 1]) / 2; if (!H0.some(h => u > h.u0 && u < h.u1 && v > h.z0 && v < h.z1)) R.push([U[i - 1], U[i], Z[k - 1], Z[k]]); }
+    if (!R.length) continue; const m = (k, f) => f(...R.map(q => q[k])), bw = m(1, Math.max) - m(0, Math.min), bh = m(3, Math.max) - m(2, Math.min);
+    out.push({ x: s.whole || s !== r.slabs[0] ? a : a - (w - (b - a)), z, u0: a, u1: b, z0: c, z1: d, rects: R, bw, bh, full: R.length === 1 && bw > w - 1e-3 && bh > hh - 1e-3 });
+  }
+  return out;
+}

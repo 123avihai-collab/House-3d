@@ -50,7 +50,7 @@ export class Putty {
     for (const g of Object.values(groups)) {
       const m = F.mesh(g.pts, null, this.mat());
       for (const o of Object.values(g.over)) if (o.pts.length) { const c = F.mesh(o.pts, null, m.material); c.userData.overhead = o; m.add(c); this.over.push(c); }
-      this.items.push(F.add(m, { floor: g.fl, step: 'finishes', layer: 'puttyWalls' }, { name: `שפכטל על טיח: ${FL[g.fl] || g.fl}`, kind: 'putty', id: 'PT-' + g.fl + (g.variant ? '-' + g.variant.change : ''), status: 'provisional', pickable: true, ...(g.variant ? { variant: g.variant } : {}),
+      this.items.push(F.add(m, { floor: g.fl, step: 'finishes', layer: 'puttyWalls' }, { name: `שפכטל על טיח: ${FL[g.fl] || g.fl}`, kind: 'putty', id: 'PT-' + g.fl + (g.variant ? '-' + g.variant.change + '-' + g.variant.show : ''), status: 'provisional', pickable: true, ...(g.variant ? { variant: g.variant } : {}),
         rows: [['שטח', `כ-${Math.round(this.m2[g.fl] || 0)} מ"ר, קירות ותקרות`], ['הסדר', this.C.order], ['איפה לא', this.C.notIn]], source: this.C.source, note: this.C.note }));
     }
   }

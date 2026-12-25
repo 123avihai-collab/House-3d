@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { loadTexture } from '../../js/core/texload.js';
 import { layoutCoping, cutList } from './coping.js';
 
-// Pool tiling + coping ("סדנת ריצוף ← בריכה"): one tile for the pool (floor / walls / steps + platform, each its own colour),
+// Pool tiling + coping (shown in the tile plans, js/ui/tilePlans.js): one tile for the pool (floor / walls / steps + platform, each its own colour),
 // a contrasting strip on the step edges, and the coping on the pool wall tops (material, piece length, thickness,
 // overhang, joint, edge). Geometry: data/finishes/pool/surfaces.json (tools/finishes/derive_pool_finish.py ← pool.json);
 // options: data/finishes/pool/catalog.json (provisional); the choice kept in the repo: data/finishes/pool/layout.json, the live
@@ -69,7 +69,7 @@ export class PoolFinish {
       try { await this.col.doc(DOC).set({ ...doc, at: new Date().toISOString() }); } catch { this.app?.ui.toast('השמירה במסד נכשלה – נשמר בדפדפן'); }
     }
   }
-  refresh() { this.app?.ui.refreshPanel('tiling'); this.app?.viewer.invalidate(); }
+  refresh() { this.app?.ui.tilePlans?.draw(); this.app?.viewer.invalidate(); }
 
   // ---------------------------------------------------------------- geometry helpers (ITM + absolute height → scene)
   V(E, N, H) { return this.F.V(E, N, H - this.F.ctx.coords.H0); }
@@ -209,7 +209,7 @@ export class PoolFinish {
     const q = this.quantities(), prov = this.chosen() ? '' : ' (ברירת מחדל – טרם נבחר)';
     const meta = (name, rows) => ({ name, kind: 'poolTiles', zone: 'pool', id: 'POOL-' + name, pickable: true, status: 'provisional', rows,
       source: 'src/tiling/pool.js – data/finishes/pool/catalog.json; משטחים: data/finishes/pool/surfaces.json ← data/structure/pool.json', note: 'מידות אריח, אריזה ומקדמי צריכה – זמניים (open-issues #194).',
-      onClick: () => this.app?.ui.openTab('tiling') });
+      onClick: () => this.app?.ui.openTiles('pool') });
     const add = (g, col, name, rows) => {
       if (!g.pos.length) return;
       const grp = new THREE.Group(); grp.add(this.mesh(g.pos, g.uv, this.tileMat(t, col)));
@@ -227,7 +227,7 @@ export class PoolFinish {
     // the water edge profile (t, z) from the bottom up: square – straight; bullnose – a half round of radius thickness / 2
     const prof = r ? Array.from({ length: 9 }, (_, k) => { const f = -Math.PI / 2 + k * Math.PI / 8; return [-oh + r - r * Math.cos(f), zt - r + r * Math.sin(f)]; }) : [[-oh, zb], [-oh, zt]];
     const pos = [], uv = [], col = [], base = new THREE.Color(cm.color), tmp = new THREE.Color(), cutTint = new THREE.Color(this.D?.copingCutColor || '#ffb74d');
-    const mark = this.app?.store.get().mode === 'tiling' && this.showCopingCuts;
+    const mark = this.showCopingCuts;
     for (const p of L.pieces) {
       const run = L.runs[p.side];
       const W = (sv, tv, z) => this.V(run.a[0] + run.d[0] * sv + run.n[0] * tv, run.a[1] + run.d[1] * sv + run.n[1] * tv, z);
@@ -261,34 +261,30 @@ export class PoolFinish {
         ['יחידות', `${L.pieces.length}: ${cnt('full')} שלמות, ${cnt('cut')} חתוכות, ${cnt('miterStart') + cnt('miterEnd') + cnt('miter2')} פינה`],
         ['מלאי', `${st.units} יחידות ${f1(c.length_m * 100)}×${f1(c.stockW_m * 100)}${st.miterPairs ? ` (${st.miterPairs} זוגות פינה מיחידה אחת)` : ''}`], ['אורך', `${f2(q.coping.len_m)} מ"א`]],
       source: 'src/tiling/coping.js + pool.js – data/finishes/pool/catalog.json; ראש 280.48 – חתכי הבריכה (sources/structure/pool-walls/)', note: 'כללי פריסה מקובלים – אין מפרט קופינג במקורות; ראש בטון הקיר – לא כתוב (open-issues #194).',
-      onClick: () => this.app?.ui.openTab('tiling') }));
+      onClick: () => this.app?.ui.openTiles('coping') }));
   }
   removeItems() { const reg = this.F.ctx.registry; if (!this.items.length) return; reg.remove(this.items); this.F.items = this.F.items.filter(i => !this.items.includes(i)); this.items = []; }
   rebuild() { if (!this.built) return; this.build3D(); this.app?.store && this.F.ctx.registry.apply(this.app.store.get()); this.app?.viewer.invalidate(); }
 
-  // ---------------------------------------------------------------- panel (inside the tiling workshop)
-  panel() {
-    const app = this.app, st = app.store.get(), c = this.c, q = this.quantities();
+  // ---------------------------------------------------------------- the choices, in the tile plans: part 'tile' or 'coping'
+  panel(part) {
+    const c = this.c, q = this.quantities();
     const box = h('div', { class: 'zone-ed pool-ed' });
-    box.append(h('h4', {}, `בריכה – ריצוף וקופינג${this.chosen() ? '' : ' (ברירת מחדל – טרם נבחר)'}`));
-    const lay = ['poolTile', 'poolCoping'];
-    box.append(h('div', { class: 'btns' },
-      lay.map(id => { const v = st.layers[id] !== false; return h('button', { class: 'small' + (v ? ' on' : ''), onclick: () => app.store.set({ layers: { ...app.store.get().layers, [id]: !v } }, { label: 'layers' }) }, id === 'poolTile' ? 'ריצוף הבריכה' : 'קופינג'); }),
-      h('button', { class: 'small', onclick: () => this.show() }, '👁 הצג במודל')));
+    box.append(h('h4', {}, `${part === 'tile' ? 'ריצוף הבריכה' : 'קופינג'}${this.chosen() ? '' : ' (הצעה, טרם נבחר)'}`));
     const set = (k, cast = (v) => v) => (e) => this.set({ [k]: cast(e.target.value) });
     const setC = (k, cast = (v) => v) => (e) => this.set({ coping: { [k]: cast(e.target.value) } });
     const sel = (val, opts, on) => h('select', { onchange: on }, opts.map(([v, l]) => h('option', { value: v, selected: String(val) === String(v) }, l)));
     const sw = (col) => h('i', { class: 'swc', style: `background:${col}` });
     const row = (label, ...el) => h('div', { class: 'row' }, h('span', {}, label), ...el);
     const colors = this.C.colors.map(x => [x.id, x.label]);
-    box.append(
+    if (part === 'tile') box.append(
       row('אריח:', sel(c.tile, this.C.tiles.map(x => [x.id, x.label]), set('tile'))),
       row('צבע – רצפה:', sel(c.color, colors, set('color')), sw(this.surfColor('floor').color)),
       row('צבע – קירות:', sel(c.wallColor, [['', 'כמו הרצפה'], ...colors], set('wallColor')), sw(this.surfColor('walls').color)),
       row('צבע – מדרגות:', sel(c.stepColor, [['', 'כמו הרצפה'], ...colors], set('stepColor')), sw(this.surfColor('steps').color)),
       row('פס בשפת המדרגות:', h('input', { type: 'checkbox', checked: c.stepEdge, onchange: (e) => this.set({ stepEdge: e.target.checked }) }), c.stepEdge ? sel(c.stepEdgeColor, colors, set('stepEdgeColor')) : null, c.stepEdge ? sw(this.colBy[c.stepEdgeColor]?.color) : null),
-      row('רזרבה (%):', h('input', { type: 'number', class: 'price', step: 1, min: 0, max: 30, value: c.spare_pct, onchange: set('spare_pct', (v) => +v || 0) })),
-      h('h4', {}, 'קופינג'),
+      row('רזרבה (%):', h('input', { type: 'number', class: 'price', step: 1, min: 0, max: 30, value: c.spare_pct, onchange: set('spare_pct', (v) => +v || 0) })));
+    else box.append(
       row('חומר:', sel(c.coping.material, this.C.coping.materials.map(x => [x.id, x.label]), setC('material')), sw(this.copBy[c.coping.material]?.color)),
       row('פינות:', sel(c.coping.corner, this.C.coping.corners.map(x => [x.id, x.label]), setC('corner'))),
       row('פריסה:', sel(c.coping.layout, this.C.coping.layouts.map(x => [x.id, x.label]), setC('layout'))),
@@ -302,7 +298,7 @@ export class PoolFinish {
       this.chosen() ? null : h('button', { class: 'primary', onclick: () => this.set({}) }, '✓ אשר בחירה זו'),
       this.chosen() ? h('button', { class: 'small x', onclick: () => this.set(null) }, 'חזרה לברירת המחדל') : null));
     const t = q.tile, cons = this.C.consumption;
-    box.append(h('table', { class: 'qty' }, [
+    if (part === 'tile') box.append(h('table', { class: 'qty' }, [
       ['רצפה (נטו, בלי המדרגות)', `${f2(q.floor)} מ"ר`],
       ['קירות', `${f2(q.walls)} מ"ר (גובה ${f2(q.wallH)} מ', היקף ${f2(this.S.areas.perimeterInner_m)} מ')`],
       ['מדרגות ומשטח רביצה', `${f2(q.steps)} מ"ר`],
@@ -313,7 +309,7 @@ export class PoolFinish {
       ['רובה אפוקסי', `${f2(q.epoxy_kg)} ק"ג · ${Math.ceil(q.epoxy_kg / cons.epoxyPack_kg)} אריזות × ${cons.epoxyPack_kg}`],
 ].filter(Boolean).map(([k, v]) => h('tr', {}, h('td', {}, k), h('td', {}, v)))),
       h('div', { class: 'muted' }, `רצפה ${this.F.ctx.coords.fmtH(this.S.floor)}, ראש קופינג ${this.F.ctx.coords.fmtH(this.S.copingTop)} – מחתכי הבריכה. מידות אריח, אריזה, עובי וחתך קופינג ומקדמי צריכה – זמניים (open-issues #194).`));
-    box.append(this.copingBox(q));
+    if (part === 'coping') box.append(this.copingBox(q));
     return box;
   }
   // ---------------------------------------------------------------- coping: plan with dimensions, cut list, stock

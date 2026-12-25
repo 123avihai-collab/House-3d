@@ -10,6 +10,8 @@ import { electricBoard } from './electricBoard.js';
 import { ElectricPlan } from './electricPlan.js';
 import { tilePanel } from './tilePanel.js';
 import { PlansView } from './plansView.js';
+import { TilePlans } from './tilePlans.js';
+import { PlansHub } from './hub.js';
 import { SystemsView } from './systems.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
@@ -91,6 +93,7 @@ export class UI {
     document.addEventListener('click', () => this.topMenu.classList.add('hidden'));
     top.append(
       h('div', { class: 'brand', title: `${app.data.manifest.project.name}\n${app.data.manifest.project.stageLabel}` }, h('b', {}, app.data.manifest.project.name.split(' · ')[0])),
+      h('button', { id: 'plansBtn', title: 'כל התוכניות, ומה סגור', 'aria-pressed': 'false', onclick: () => this.hub.toggle() }, ic('plans'), h('span', {}, 'תוכניות')),
       this.buildVersionBadge(),
       h('div', { class: 'search-wrap' }, sInput, results),
       // proposals layer (js/tools/proposals.js): plan mode / proposals mode – the red markings of changes waiting for the architect
@@ -259,13 +262,12 @@ export class UI {
       { id: 'layers', icon: 'layers', label: 'תצוגה', tabs: [['control', 'מרכז תצוגה']] },
       // what works in the house: shutters, lamps, doors, the breakers (Avihai 24.12.2026)
       { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
-      // the live structural plans and the list of what does not add up in the skeleton (Avihai 24.12.2026)
-      { id: 'plans', icon: 'plans', label: 'תוכניות', tabs: [['plans', 'תוכניות ובדיקת שלד']] },
-      // every system that has a 3D Builds design, to edit it from here (Avihai 25.12.2026)
-      { id: 'systems', icon: 'edit', label: 'עריכה', tabs: [['systems', 'עריכת מערכות']] },
+      // the plans have a button of their own in the top bar (js/ui/hub.js, Avihai 25.12.2026); the list of what does not add up in the skeleton is under "בקרה"
+      // everything that was made for the house, in the model or not, finished or not (Avihai 25.12.2026)
+      { id: 'systems', icon: 'edit', label: '3D Builds', tabs: [['systems', '3D Builds: מה יש ומה חסר']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
-      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
-      { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
+      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['plans', 'בדיקת שלד'], ['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
+      { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
     ];
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
     const placed = new Set(this.sections.flatMap(x => x.tabs.map(t => t[0])));
@@ -403,6 +405,24 @@ export class UI {
     return h('div', { class: 'see' }, h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, 'גבס (הנמכות תקרה)'), h('input', { type: 'checkbox', checked: on, 'data-gyp': 'all', onchange: (e) => set(Object.fromEntries(ids.map(i => [i, e.target.checked]))) })),
       on ? h('div', { class: 'btns' }, [['droppedCeiling', 'לוחות'], ['droppedFrame', 'ניצבים']].map(([i, t]) => h('button', { class: 'small' + (L[i] !== false ? ' on' : ''), 'data-gyp': i, 'aria-pressed': String(L[i] !== false), onclick: () => set({ [i]: L[i] === false }) }, t))) : '');
   }
+  // the housing units in two states (Avihai 25.12.2026: "מתג תצוגה ליחידות"): as in the approved plans – one space, no second door – or divided, with the entrance of unit 2
+  unitState(s = this.app.store.get()) { const U = this.app.data.layers.unitView, P = this.app.proposals; return U.layers.some(i => s.layers[i] !== false) && P?.proposalOn(U.doorChange, s) ? 'after' : U.layers.every(i => s.layers[i] === false) && !U.changes.some(c => P?.proposalOn(c, s)) ? 'plan' : null; }
+  setUnits(k) {
+    const S = this.app.store, s = S.get(), U = this.app.data.layers.unitView, on = k === 'after', lay = Object.fromEntries(U.layers.map(i => [i, on]));
+    S.set({ layers: { ...s.layers, ...lay }, ...(on ? { proposals: true, ...this.unblock(U.layers, s) } : {}), proposalShow: { ...s.proposalShow, ...Object.fromEntries((on ? [U.doorChange] : U.changes).map(c => [c, on])) } }, { label: 'units' });
+  }
+  unitBox() {
+    const S = this.app.store, s = S.get(), U = this.app.data.layers.unitView, cur = this.unitState(s);
+    return h('div', { class: 'see' }, h('b', {}, 'יחידות הדיור'), h('div', { class: 'btns' }, U.states.map(x => h('button', { class: 'small' + (cur === x.id ? ' on' : ''), 'data-unit': x.id, 'aria-pressed': String(cur === x.id), title: x.title, onclick: () => this.setUnits(x.id) }, x.label))),
+      cur !== 'plan' ? h('div', { class: 'btns' }, U.parts.map(([i, t]) => h('button', { class: 'small' + (s.layers[i] !== false ? ' on' : ''), 'data-unit': i, 'aria-pressed': String(s.layers[i] !== false), onclick: () => { const q = S.get(); S.set({ layers: { ...q.layers, [i]: q.layers[i] === false } }, { label: 'units' }); } }, t))) : '',
+      h('p', { class: 'muted' }, U.states.find(x => x.id === cur)?.title || ''));
+  }
+  // the stairs to the first floor: concrete (OC-3) or the floating ones of the plan (Avihai 25.12.2026: "לא יודע איפה מכבים את זה")
+  stairBox() {
+    const S = this.app.store, s = S.get(), T = this.app.data.layers.stairView, on = this.app.proposals?.proposalOn(T.change, s);
+    const set = (v) => S.set({ ...(v ? { proposals: true } : {}), proposalShow: { ...S.get().proposalShow, [T.change]: v }, layers: { ...S.get().layers, ...Object.fromEntries(T.layers.map(i => [i, true])) } }, { label: 'stairs' });
+    return h('div', { class: 'see' }, h('b', {}, T.label), h('div', { class: 'btns' }, [[true, 'בטון'], [false, 'מרחפות (לפי התוכנית)']].map(([v, t]) => h('button', { class: 'small' + (!!on === v ? ' on' : ''), 'data-stair': v ? 'concrete' : 'light', 'aria-pressed': String(!!on === v), onclick: () => set(v) }, t))));
+  }
   // a whole subject on or off (the words of js/tools/voice.js and the quick list). an id that is no subject = one layer
   subjectIds(id) { const D = this.app.data.layers, x = D.subjects.find(q => q.id === id); return x ? x.rows.flatMap(r => r.layers) : [id]; }
   subject(id, on) {
@@ -459,7 +479,6 @@ export class UI {
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
     if (plf.length || pls) R.push({ k: 'plf', t: `צנרת מסוננת: ${[plf.length && 'בלי ' + plf.join(', '), pls && 'חלק מממצאי הבדיקה מוסתרים'].filter(Boolean).join(' · ')}`, b: 'החזר', p: { plumbing: { ...s.plumbing, floors: {}, severity: {} } } });
-    if (s.tileZones) R.push({ k: 'tile', t: 'ריצוף: מוצגים רק חלק מהאזורים', b: 'כל האזורים', p: { tileZones: null } });
     if (s.elShow && !s.elCircuit) R.push({ k: 'elShow', t: `חשמל: מוצגים רק ${this.app.modules.electrical.circuits.KINDS.filter(k => k.ids.some(i => s.elShow.includes(i))).map(k => k.label).join(', ') || 'הקווים שנבחרו'}`, b: 'כל הקווים', p: { elShow: null } });
     if (s.elCircuit) R.push({ k: 'elLine', t: `חשמל: מוצג רק קו ${s.elCircuit}`, b: 'כל הקווים', p: { elCircuit: null } });
     if (s.showHidden || s.plumbing?.xray) R.push({ k: 'xray', t: 'שקיפות: בטון וקרקע שקופים', b: 'בטל', p: { showHidden: false, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) } });
@@ -685,7 +704,7 @@ export class UI {
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
-      this.gypsumBox(), this.seeBox());
+      this.unitBox(), this.stairBox(), this.gypsumBox(), this.seeBox());
   }
 
   panel_sun() {
@@ -965,7 +984,6 @@ export class UI {
       h('div', { class: 'btns' }, h('button', { onclick: () => this.copy(list.map(({ item, info, key }) => `${T.checks[key]?.ok ? '✓' : '☐'} ${idOf(item.meta)} ${item.meta.name || ''}\n` + info.map(([k, v]) => `   ${k}: ${v}`).join('\n') + (T.checks[key]?.note ? `\n   הערה: ${T.checks[key].note}` : '')).join('\n'), 'רשימת הביקורת הועתקה') }, '📋 העתק רשימה')));
   }
 
-  panel_tiling() { return this.app.modules?.finishes?.tiling?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני ריצוף'); }
   panel_finishes() { return this.app.modules?.finishes?.panel(this) || h('div', { class: 'muted' }, 'אין נתוני גמרים'); }
   panel_hvac() { return hvacPanel(this.app, h); }
   panel_operate() { return controlPanel(this.app, h); }
@@ -1025,11 +1043,13 @@ export class UI {
     return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), h('button', { class: 'elopen', 'data-act': 'lines', onclick: () => this.openLine() }, 'קו אחר קו: איפה כל קו עובר'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
+  get hub() { return this.hub_ ||= new PlansHub(this.app, h); }
   get plans() { return this.plansView ||= new PlansView(this.app, h); }
   panel_plans() { return this.plans.panel(); }
   get systems() { return this.systemsView ||= new SystemsView(this.app, h); }
   panel_systems() { return this.systems.panel(); }
   get plan() { return this.ePlan ||= new ElectricPlan(this.app, h); }
+  openTiles(id, tab) { (this.tilePlans ||= new TilePlans(this.app, h)).open(id, tab); }
   openPlan(floor) { this.plan.mode = 'points'; this.plan.open(floor); }
   openLine(id) { if (this.center?.on) this.center.toPlan(null, id || null); else this.plan.openLine(id); }
 
@@ -1171,7 +1191,7 @@ export class UI {
       info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
       /^DC-/.test(info.comp?.meta.id || '') ? h('div', { class: 'in' }, h('button', { class: 'primary', 'data-act': 'gypsum-off', onclick: () => { this.showInfo(null); const S = this.app.store; S.set({ layers: { ...S.get().layers, droppedCeiling: false, droppedFrame: false } }, { label: 'drop' }); this.toast('הגבס כבוי. להחזיר: תצוגה, "גבס (הנמכות תקרה)"'); } }, 'כבה גבס')) : '',
-      (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.plans.open(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
+      (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.hub.structure(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
       (() => { const q = this.systems.of(info.comp); return q ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'edit-system', onclick: () => this.systems.open(q.id) }, `עריכה: ${q.name}`)) : ''; })(),   // its 3D Builds design
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)
         return how ? h('details', { class: 'more how' }, h('summary', {}, 'איך בונים את זה'), h('ol', {}, how.map(x => h('li', {}, x))), h('div', { class: 'muted' }, HB.disclaimer)) : ''; })(),

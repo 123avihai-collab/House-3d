@@ -6,7 +6,7 @@
   "flex": { "color": "#8f9aa3", "roughness": 0.5, "metalness": 0.45, "ribs": true }, "steel": { "color": "#6d757c", "roughness": 0.4, "metalness": 0.7 },
   "rubber": { "color": "#22262a", "roughness": 0.9 }, "grille": { "color": "#f4f4f0", "roughness": 0.6 }, "jet": { "color": "#ffffff", "roughness": 0.4, "metalness": 0.1 },
   "pipe": { "color": "#c9764a", "roughness": 0.6 }, "gas": { "color": "#3b4145", "roughness": 0.85 }, "liquid": { "color": "#e7e9ea", "roughness": 0.85 }, "cable": { "color": "#e08a2c", "roughness": 0.6 }, "drain": { "color": "#f6f7f5", "roughness": 0.45, "ribs": true, "ribPitch_m": 0.012, "bump": 3 },
-  "drainEnd": { "color": "#0a5fd0", "roughness": 0.4 }, "cond": { "color": "#e6e3da", "roughness": 0.5, "metalness": 0.2 }, "fan": { "color": "#34393d", "roughness": 0.6 }, "isolator": { "color": "#d8452e", "roughness": 0.5 },
+  "drainEnd": { "color": "#0a5fd0", "roughness": 0.4 }, "cond": { "color": "#e6e3da", "roughness": 0.5, "metalness": 0.2 }, "fan": { "color": "#34393d", "roughness": 0.6 }, "tray": {"color": "#cfd4d6", "roughness": 0.5, "metalness": 0.35}, "isolator": { "color": "#d8452e", "roughness": 0.5 },
   "shaft": { "color": "#e9e4d8", "roughness": 0.9, "opacity": 0.35 }
  },
  "body": { "_doc": "גופי המזגנים (data/hvac/bodies.json): ברק למתכת ולפלסטיק, ואור פנים כמו בכלים הסניטריים", "metal": { "roughness": 0.38, "metalness": 0.55 }, "plain": { "roughness": 0.5, "metalness": 0.02 }, "light": { "k": 0.6, "gain": 1.1 } },

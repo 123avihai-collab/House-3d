@@ -6,7 +6,8 @@ the flight of the outside stairs or behind another element. Here every vertical 
 
   1. below what stands in front of it: the paving, the turf of the gardens, the treads of the outside stairs, the slab over the soil
   2. where another element stands against it (concrete, blocks), in a sealed void, under a stone sill or coping (skin.hidden_prisms)
-  3. where another sheet of the same plane already covers it (the one in front stays; the same plane - the order below)
+  3. where nothing stands behind it: a face carried on along a wall that ended before it (25.12.2026, Avihai: "a wall in the middle of nowhere")
+  4. where another sheet of the same plane already covers it (the one in front stays; the same plane - the order below)
 
 A cut is a rectangle in `cuts` (s0, s1 along a->b, z0, z1), like an opening; the net area goes down with it. A piece with nothing
 left is removed. Horizontal pieces (ceilings, heads, soffits, sills) lose the part another one covers. Reveals are cut into smaller quads.
@@ -65,6 +66,25 @@ class Piece:
     def at(self, s, o): return (self.a[0] + self.u[0] * s + self.n[0] * o, self.a[1] + self.u[1] * s + self.n[1] * o)
 
 
+def air(p, prisms, PT, C):
+    """the parts of a sheet with no concrete or block behind it -> [(s0, s1, z0, z1)]"""
+    hs = []
+    for d in C['airDepths_m']:
+        ln = LineString([p.at(0, -d), p.at(p.L, -d)])
+        for i in PT.query(ln):
+            w = prisms[int(i)]
+            if min(w['top'], p.z1) - max(w['bottom'], p.z0) < 1e-3: continue
+            q = w['poly'].intersection(ln)
+            for g in getattr(q, 'geoms', [q]):
+                if g.geom_type == 'LineString' and g.length > 1e-3: ss = sorted(p.s(c) for c in g.coords); hs.append((ss[0] - 0.005, ss[-1] + 0.005, w['bottom'] - 0.005, w['top'] + 0.005))
+    hs += p.holes; out = []; mn = C['airMin_m']
+    U = sorted({0.0, p.L, *[min(max(v, 0.0), p.L) for h in hs for v in h[:2]]}); Z = sorted({p.z0, p.z1, *[min(max(v, p.z0), p.z1) for h in hs for v in h[2:]]})
+    for a, b in zip(U, U[1:]):
+        for c, d in zip(Z, Z[1:]):
+            if b - a > 1e-6 and d - c > 1e-6 and not any(h[0] < (a + b) / 2 < h[1] and h[2] < (c + d) / 2 < h[3] for h in hs): out.append((a, b, c, d))
+    return [h for h in merge(out) if h[1] - h[0] > mn and h[3] - h[2] > mn]
+
+
 def trim(G, prisms, level, stairs, C):
     """G - derive_finishes globals; prisms - the solids (skin.model_prisms + boxes); level(X, Y) - the lowest level that shows;
     stairs - [(tread polygon, level)]; C - config.trim"""
@@ -116,8 +136,10 @@ def trim(G, prisms, level, stairs, C):
             hs = [(max(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), min(a[3], b[3])) for a in hit[0] for b in hit[1]]
             hs = [h for h in hs if h[1] - h[0] > mn and h[3] - h[2] > mn]
         else: hs = hit[0]
+        if p.kind != 'reveal':
+            for h in air(p, prisms, PT, C): p.cuts.append(h); log['air'] += (min(h[1], p.L) - max(h[0], 0)) * (min(h[3], p.z1) - max(h[2], p.z0))
         for h in hs: p.cuts.append(h); log['against'] += (min(h[1], p.L) - max(h[0], 0)) * (min(h[3], p.z1) - max(h[2], p.z0))
-    # 3. one sheet on one plane
+    # 4. one sheet on one plane
     ST = shapely.STRtree([LineString([p.a, p.b]).buffer(near + 0.09) for p in V])
     for i, p in enumerate(V):
         for j in ST.query(LineString([p.a, p.b])):

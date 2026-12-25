@@ -118,16 +118,20 @@ if 'routes' in D:
     for n in R['nodes']:
         if 'source' not in n: errors.append(f'routes node {n["id"]} without source')
 if 'planBackground' in D and 'source' not in D['planBackground']: errors.append('plan-background without source')
-# tiling workshop (src/tiling): catalog options + the choices kept in the repo
+# tiles (src/tiling): catalog options + the design, every zone in one space only
 if 'tilingCatalog' in D:
     TC = D['tilingCatalog']
     if 'source' not in TC: errors.append('tiling catalog without source')
     for s_ in TC['sizes']:
         if not (s_['w_m'] > 0 and s_['l_m'] >= s_['w_m'] and s_.get('perBox', 0) >= 1): errors.append(f'tiling size {s_["id"]} bad')
-    ids = {k: {x['id'] for x in TC[k]} for k in ('sizes', 'finishes', 'patterns', 'directions', 'origins')}
-    for k, v in (D.get('tilingLayout', {}).get('rooms') or {}).items():
-        for f_, grp in (('size', 'sizes'), ('finish', 'finishes'), ('pattern', 'patterns'), ('direction', 'directions'), ('origin', 'origins')):
-            if v.get(f_) not in ids[grp] and not (f_ == 'size' and v.get(f_) == 'custom'): errors.append(f'tiling layout {k}: unknown {f_} {v.get(f_)}')
+    ds_, ur_ = D['tilingDesign'], D['tilingUnitRooms']; zid = {r['room'] for r in D['tiling']['rooms']} | {r['room'] for r in D['tilingExterior']['rooms']} | {u['room'] for u in ur_['rooms']}; seen_ = set()
+    ok_ = {'size': {x['id'] for x in TC['sizes'] + TC['products']}, 'finish': {x['id'] for x in TC['finishes'] + TC['products']}, 'pattern': {x['id'] for x in TC['patterns']}, 'direction': {x['id'] for x in TC['directions']}, 'grout': {x['id'] for x in TC['grouts']}}
+    for st_ in ds_['sets']:
+        for z_ in st_['zones']:
+            if z_ not in zid or z_ in seen_: errors.append(f'tile design {st_["id"]}: zone {z_} unknown or twice')
+            seen_.add(z_)
+        for f_, v in st_.get('choice', {}).items():
+            if f_ in ok_ and v not in ok_[f_]: errors.append(f'tile design {st_["id"]}: unknown {f_} {v}')
     if 'tilingLayout' in D and 'source' not in D['tilingLayout']: errors.append('tiling layout without source')
     DS = D.get('tilingDoorStrips')
     if DS:

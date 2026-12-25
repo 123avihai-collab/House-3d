@@ -46,11 +46,12 @@ def main():
                 walls.append({'floor': f['id'], 'id': e['id'], 'mesh': any(x.get('mesh') for x in e['rebar']), 'bars': any(not x.get('mesh') and not x.get('ratio') for x in e['rebar'])})
     R, rules = J('data/structure/rebar.json'), []
     rule = lambda k, i, v, lim, ok, src: rules.append({'rule': k, 'id': i, 'value': v, 'limit': lim, 'ok': bool(ok), 'source': src})
+    SP = {e['id']: ((e.get('section') or {}).get('stirrup') or {}).get('spacing_cm') for f in P['floors'] for e in f['elements'] if e['kind'] == 'beam'}
     for b in R['beams']:
         for x in b.get('bars', []):
             if x['count'] > 1:
                 g = (b['width_m'] * 1000 - 2 * COVER * 1000 - 16 - x['count'] * x['dia_mm']) / (x['count'] - 1); rule('מרווח נטו בין מוטות (מ"מ)', f"{b['id']} {x['position']}", round(g), max(20, x['dia_mm']), g >= max(20, x['dia_mm']), 'EN 1992-1-1 8.2')
-        sp = [int(m) for t in (b.get('section') or {}).get('stirrups', []) if not t.startswith('2') for m in re.findall(r'@(\d+)', t)]
+        sp = [SP[b['id']]] if SP.get(b['id']) else []
         if sp: rule('מרווח חישוקים (ס"מ)', b['id'], max(sp), round(75 * (b['depth_m'] - .05)), max(sp) <= 75 * (b['depth_m'] - .05), 'EN 1992-1-1 9.2.2')
     need = max(.26 * FCTM / FYK, .0013) * 100 * 21.5
     for s in R['slabs']:

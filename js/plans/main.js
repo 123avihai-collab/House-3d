@@ -912,7 +912,8 @@ function renderFloorCard(e) {
     sk = `<div class="sketches wide"><figure class="sk">${beamSection(bb, FD.cover_m.value)}<figcaption>חתך רוחב (ס"מ)</figcaption></figure><figure class="sk">${beamElevation(bb, {}, sp ? sp / 100 : null)}<figcaption>מבט צד (סכמטי)</figcaption></figure></div>`;
     dims = [['רוחב × גובה', `${Math.round(e.width_m * 100)} × ${Math.round(e.depth_m * 100)} ס"מ`], ['אורך (ציר)', `${n2(e.length_m)} מ'`], ['מפלס עליון O.K', lv(e.topRel)], ['מפלס תחתון', lv(e.bottomRel)], ['נפח בטון', volTxt(e)], ['כיסוי בטון', `${FD.cover_m.value * 100} ס"מ`]];
     if (e.section) extra += `<div class="sec"><h3>מה כתוב בחתך בגיליון</h3><p class="num note">${esc(e.section.texts.join(' · ')).replace(/ï/g, 'ø')}</p></div>`;
-    if (e.bars.some((b) => b.along_m != null)) extra += `<p class="note">מיקום קבוצות המוטות לאורך הקורה בתלת-ממד: לפי נקודת התווית בגיליון ${e.rebarSheet} (מוט ארוך מהקורה – ממורכז ונכנס לסמכים).</p>`;
+    if (e.bars.some((b) => b.from_m != null)) extra += `<p class="note">מיקום ואורך כל מוט, והכפופים בקצוות: מהקו שמצויר בגיליון ${e.rebarSheet}. כיוון הכפוף (לתוך הקורה) – הנחה.</p>`;
+    if (e.id === 'B-27') extra += `<div class="sec"><h3>מחוברת אל</h3><div class="links">${go('wall:RW21', 'קיר 60 בפינת הפרגולה')}</div></div>`;
     spec = beamSpec({ ...e, bars: e.bars }, FD.cover_m.value);
   } else if (e.kind === 'column') {
     chips.splice(1, 0, `<span class="chip">${e.size_cm.join('/')}</span>`);
@@ -928,7 +929,7 @@ function renderFloorCard(e) {
     dims = [['עובי', `${Math.round(e.thickness_m * 100)} ס"מ`], ['אורך (ציר)', `${n2(e.length_m)} מ'`], ['גובה', `${n2(e.height_m)} מ'`], ['תחתית', lv(e.bottomRel)], ['ראש', lv(e.topRel)], ['נפח בטון', volTxt(e)]];
     if (e.zones.length) extra += `<div class="sec"><h3>ריכוזי מוטות</h3>${kv(e.zones.map((z) => [`${z.count}ø${z.dia}`, `${n2(z.along_m)} מ' מתחילת הקיר · ${z.section ? 'חתך ' + esc(z.section) + (z.stirrup ? ` · חישוק ø${z.stirrup.dia}@${z.stirrup.spacing_cm} L=${z.stirrup.L_cm}` : '') + (z.inner_cm ? ` · ${z.inner_cm.join('×')} ס"מ` : '') : 'אין חתך – בתלת-ממד רוחב משוער'}`]))}</div>`;
     if (e.note) extra += `<p class="note">${esc(e.note)}</p>`;
-    const r0 = e.rings[0]; spec = wallSpec(e, FD.lap_d.value, r0.reduce((s, q) => s + q[0], 0) / r0.length, r0.reduce((s, q) => s + q[1], 0) / r0.length);
+    const r0 = e.rings[0]; spec = wallSpec(e, FD.lap_d.value, r0.reduce((s, q) => s + q[0], 0) / r0.length, r0.reduce((s, q) => s + q[1], 0) / r0.length, (k, id) => FD.floors.flatMap((f) => f.elements).find((x) => x.kind === k && x.id === id));
   } else {
     plain = `${esc(e.dname)}. <b>עובי ${Math.round(e.thickness_m * 100)} ס"מ, שטח ${n1(e.area_m2)} מ"ר</b>, פני הבטון במפלס <b class="num">${f2(e.topRel)}</b>.` + (e.zone ? ` אזור: ${esc(e.zone)}.` : '');
     dims = [['עובי', `${Math.round(e.thickness_m * 100)} ס"מ`], ['שטח', `${n2(e.area_m2)} מ"ר`], ['מפלס עליון', lv(e.topRel)], ['מפלס תחתון', lv(e.bottomRel)], ['נפח בטון', volTxt(e)], ['כיסוי', `${FD.cover_m.value * 100} ס"מ`]];

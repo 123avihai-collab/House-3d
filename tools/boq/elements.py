@@ -71,6 +71,10 @@ ZONE_HE = {'house': 'בית', 'terrace': 'מרפסת', 'parking': 'חניה', 's
            'eastYard': 'חצר מזרח', 'eastStep': 'מדרגה לחניה', 'mamad': 'ממ"ד', 'entry': 'כניסה'}
 
 
+# sections of the beams as read by tools/plans/beam_bars.py
+SECTIONS = {(e['rebarSheet'], e['id']): e.get('section') for F in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../data/plans/floors.json'), encoding='utf-8'))['floors'] for e in F['elements'] if e['kind'] == 'beam'}
+
+
 def parse_stirrup(texts):
     """('ï8 @15', 'L=170', …) → (legs, dia, spacing_cm, length_cm) of the main stirrup, or None."""
     if not texts:
@@ -356,8 +360,14 @@ def beam_rebar(b):
         if x.get('countedIn'): continue          # the same bar runs on from the neighbouring beam
         out.append(dict(desc=f"{x['count']}ø{x['dia_mm']} L={x['length_cm']} {'ב.ע' if x['position'] == 'top' else 'ב.ת'}", dia=x['dia_mm'], count=x['count'], length=x['length_cm'] / 100,
                         src=f"{b['sheet']} {x['text']}", status='source'))
+    S = SECTIONS.get((b['sheet'], b['id'])) or {}
     s = parse_stirrup((b.get('section') or {}).get('stirrups'))
-    if s:
+    if S.get('stirrup'):                          # the @ written beside the L= of the stirrup; the other spacing of the section is the side bars
+        st, g = S['stirrup'], S.get('sideBars')
+        out.append(dict(desc=f"חישוקים ø{st['dia']}@{st['spacing_cm']} L={st['L_cm']}", dia=st['dia'], count=f"ROUNDUP({{L}}/{st['spacing_cm']/100}+1,0)", length=st['L_cm'] / 100, src=f"{b['sheet']} חתך {b['id']}", status='source'))
+        if g and S.get('sideRows'):
+            out.append(dict(desc=f"ברזל צד 2ø{g['dia']}@{g['spacing_cm']}", dia=g['dia'], count=2 * S['sideRows'], length='{L}', src=f"{b['sheet']} חתך {b['id']}", status='source'))
+    elif s:
         legs, dia, sp, L = s
         length = (L / 100) if L else '2*({W}+{H})-8*{P:cover_m}+0.2'
         out.append(dict(desc=f"חישוקים {legs if legs > 1 else ''}ø{dia}@{sp}{' L=' + str(L) if L else ''}", dia=dia, count=f"{legs}*ROUNDUP({{L}}/{sp/100}+1,0)", length=length,

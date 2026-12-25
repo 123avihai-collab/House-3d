@@ -26,50 +26,40 @@ export function beamSpec(b, cover) {
   const S = { concrete: [{ box: [L, h, w], at: [L / 2, h / 2, 0] }], bars: [], loops: [], helix: [], notes: [], dims: `${Math.round(w * 100)}/${Math.round(h * 100)} · L=${L.toFixed(2)} מ'` };
   const ties = (b.rebar || []).filter((r) => r.dia && role(r.desc) === 'tie');
   const tie = ties[0]; const dt = tie ? tie.dia / 1000 : 0.008;
-  const sets = tie && tie.count && tie.length_m ? Math.max(1, Math.round(tie.count / Math.ceil(L / (spOf(tie.desc) || 0.15) + 1))) : 1;
-  // longitudinal groups: one layer per group, extra groups at the same face go to a second layer
-  const layer = { top: 0, bottom: 0 };
+  // longitudinal bars: each group from end to end as its stroke is drawn on the rebar sheet (from_m / to_m, tools/plans/beam_bars.py), with
+  // the bent ends. What goes past the end of the beam (into the beam / wall beside it) is drawn paler. Bars that lap lie side by side;
+  // a second group over the same length goes to a second layer.
+  const done = { top: [], bottom: [] };
   for (const g of b.bars || []) {
-    const pos = g.position === 'top' ? 'top' : 'bottom', d = g.dia_mm / 1000, n = g.count, len = (g.length_cm || L * 100) / 100;
-    const k = layer[pos]++;
+    const pos = g.position === 'top' ? 'top' : 'bottom', d = g.dia_mm / 1000, n = g.count, len = (g.length_cm || L * 100) / 100, known = g.from_m != null;
+    let s0 = g.from_m, s1 = g.to_m;
+    if (!known) { s0 = L / 2 - len / 2; s1 = s0 + len; S.notes.push(`${n}ø${g.dia_mm} L=${g.length_cm}: המקום לאורך הקורה לא נקרא מהגיליון, צויר במרכז (הערכה)`); }
+    const lap = (q) => Math.max(0, Math.min(s1, q.s1) - Math.max(s0, q.s0)), over = done[pos].filter((q) => lap(q) > 0.05);
+    const k = over.filter((q) => lap(q) > 0.5 * Math.min(s1 - s0, q.s1 - q.s0)).length, beside = over.find((q) => q.k === k);
+    done[pos].push({ s0, s1, k, d });
     const y = pos === 'top' ? h - c - dt - d / 2 - k * (d + 0.025) : c + dt + d / 2 + k * (d + 0.025);
-    const zMax = w / 2 - c - dt - d / 2;
-    // a bar never leaves the concrete: it is drawn between the end covers. A sheet length longer than the
-    // beam (K-22 "L=790" on a 5.84 m axis) is the part that continues into the neighbouring beam / support
-    // (anchorage, lap) – drawn ghosted outside the beam and hidden until "המשך עיגון" is pressed.
-    const x0 = c, x1 = L - c, inner = x1 - x0;
-    let a0 = x0, a1 = x1;
-    if (len < inner) {
-      let mid = g.along_m != null ? g.along_m : L / 2;
-      mid = Math.min(Math.max(mid, x0 + len / 2), x1 - len / 2);
-      a0 = mid - len / 2; a1 = mid + len / 2;
-      if (g.along_m == null) S.notes.push(`${n}ø${g.dia_mm} L=${g.length_cm} – מיקום לאורך הקורה לא מסומן בגיליון; צויר במרכז (הערכה)`);
-    }
-    const extra = Math.max(0, len - inner);
-    if (extra > 0.01) S.notes.push(`${n}ø${g.dia_mm} L=${g.length_cm} ארוך מהקורה (${L.toFixed(2)} מ') ב-${extra.toFixed(2)} מ' – ההמשך נכנס לאלמנט הסמוך לעיגון / חפיפה`);
-    const lab = `${n}ø${g.dia_mm} L=${g.length_cm} ${pos === 'top' ? 'ב.ע' : 'ב.ת'}`;
+    const zMax = w / 2 - c - dt - d / 2, dz = beside ? (d + beside.d) / 2 : 0, up = pos === 'top' ? -1 : 1;
+    const lab = `${n}ø${g.dia_mm} L=${g.length_cm} ${pos === 'top' ? 'ב.ע' : 'ב.ת'}`, r = pos === 'top' ? 'top' : 'long';
+    if (s0 < -0.05 || s1 > L + 0.05) S.notes.push(`${lab}: ממשיך ${[s0 < -0.05 ? `${(-s0).toFixed(2)} מ'` : '', s1 > L + 0.05 ? `${(s1 - L).toFixed(2)} מ'` : ''].filter(Boolean).join(' ו-')} מעבר לקורה, כמו שמצויר בגיליון`);
     for (let i = 0; i < n; i++) {
-      const z = n === 1 ? 0 : -zMax + (2 * zMax * i) / (n - 1);
-      S.bars.push({ a: [a0, y, z], b: [a1, y, z], d, role: pos === 'top' ? 'top' : 'long', label: lab });
-      if (extra > 0.01) for (const [p, q] of [[a0 - extra / 2, a0], [a1, a1 + extra / 2]])
-        S.bars.push({ a: [p, y, z], b: [q, y, z], d, role: 'anchor', ghost: true, label: `${lab} – המשך לעיגון באלמנט הסמוך (חלוקת ההמשך בין שני הקצוות – הערכה)` });
+      const z = n === 1 ? 0 : (zMax - dz) * (-1 + (2 * i) / (n - 1)), put = (p, q, ghost) => q - p > 0.005 && S.bars.push({ a: [p, y, z], b: [q, y, z], d, role: ghost ? 'anchor' : r, ghost, label: ghost ? `${lab}, המשך אל האלמנט הסמוך` : lab });
+      put(Math.max(s0, 0), Math.min(s1, L), false); put(s0, Math.min(s1, 0), true); put(Math.max(s0, L), s1, true);
+      (g.hook_cm || []).forEach((v, e) => { if (!v) return; const x = e ? s1 : s0, ghost = x < 0 || x > L; S.bars.push({ a: [x, y, z], b: [x, y + up * v / 100, z], d, role: ghost ? 'anchor' : r, ghost, label: `${lab}, כפוף ${v} ס"מ בקצה` }); });
     }
   }
   if (tie) {
-    const s = spOf(tie.desc) || 0.15;
-    const xs = range(c, L - c, s);   // stirrups along the whole beam, inside the end covers
-    const iy0 = c + dt / 2, iy1 = h - c - dt / 2;
-    const zw = w / 2 - c - dt / 2;
-    for (let k = 0; k < sets; k++) {
-      // 2 sets = two overlapping stirrups, each over ~60% of the width
-      const z0 = sets === 1 ? -zw : -zw + k * (2 * zw * 0.4), z1 = sets === 1 ? zw : z0 + 2 * zw * 0.6;
-      S.loops.push({ pts: rect([0, iy0, z0], [0, iy1, z1]), d: dt, role: 'tie', label: tie.desc, at: xs.map((x) => [x, 0, 0]) });
-    }
+    const xs = range(c, L - c, spOf(tie.desc) || 0.15), zw = w / 2 - c - dt / 2;   // stirrups along the whole beam, inside the end covers
+    S.loops.push({ pts: rect([0, c + dt / 2, -zw], [0, h - c - dt / 2, zw]), d: dt, role: 'tie', label: tie.desc, at: xs.map((x) => [x, 0, 0]) });
+  }
+  const sb = b.section?.sideBars, rows = b.section?.sideRows || 0;
+  if (sb && rows) {   // side bars: a pair in every row, spread between the bottom and the top layer
+    const d = sb.dia / 1000, z = w / 2 - c - dt - d / 2;
+    for (let i = 1; i <= rows; i++) for (const e of [-1, 1]) { const y = c + dt + (h - 2 * c - 2 * dt) * i / (rows + 1); S.bars.push({ a: [c, y, e * z], b: [L - c, y, e * z], d, role: 'ring', label: `ברזל צד 2ø${sb.dia}@${sb.spacing_cm}` }); }
   }
   const faces = new Set((b.bars || []).map((g) => (g.position === 'top' ? 'top' : 'bottom')));
   if (faces.size === 1) S.notes.push(`בגיליון זוהה ברזל ${faces.has('top') ? 'עליון' : 'תחתון'} בלבד לקורה הזו – קורה אמיתית נושאת ברזל למעלה ולמטה; כנראה המוט החסר רציף מקורה סמוכה או שלא שויך בחילוץ. פתוח לבדיקה (open-issues)`);
-  S.notes = [...new Set(S.notes)];
-  if (L > 4) S.focus = { c: [1.4, h / 2, 0], r: 1.7 };   // one end up close; "כל האלמנט" shows the whole beam
+  S.notes = [...new Set(S.notes)]; S.dir = L > 3 ? [0.32, 0.3, 0.9] : null;
+  if (L > 4) S.near = { c: [1.4, h / 2, 0], r: 1.7 };   // the whole beam first; "מקרוב" goes to one end
   return S;
 }
 
@@ -139,7 +129,60 @@ export function columnSpec(el, lapD) {
   return S;
 }
 
-export function wallSpec(el, lapD, E0, N0) {
+// A wall whose bars are drawn one by one on the sheet (cage, tools/plans/wall_cage.py), with what it is cast on: the beam under it whose
+// bars run on below it, the wall it continues, the ends of the beams it meets. What no sheet gives is a concrete of its own colour (est).
+function cageSpec(el, cover, E0, N0, find) {
+  const C = el.cage, y0 = el.bottomRel, P = ([E, N], rel) => [E - E0, rel - y0, -(N - N0)], S = { concrete: [], bars: [], loops: [], helix: [], notes: [], cage: true };
+  const flat = (r) => r.map(([E, N]) => [E - E0, -(N - N0)]), solid = (ring, a, b, o) => S.concrete.push({ shape: flat(ring), holes: [], y0: a - y0, y1: b - y0, ...o });
+  const put = (K, name) => {
+    const d = K.est.dia_mm / 1000, lab = (t) => `${name}: ${t} (ø${K.est.dia_mm} – הערכה, הקוטר לא כתוב)`;
+    K.tiers.forEach((t, i) => {
+      const top = t.topRel - (i === K.tiers.length - 1 ? cover : 0), lo = i ? 0 : 0.05, rows = (k, o) => { const r = []; for (let y = t.bottomRel + lo + o; y < t.topRel - 0.04; y += k / 100) r.push(y); return r; };
+      for (const p of t.verticals) S.bars.push({ a: P(p, t.bottomRel), b: P(p, top), d, role: 'mesh', label: lab(`מוט אנכי, כל ${K.pitchDrawn_cm} ס"מ כמו שמצויר ב-K-32`) });
+      for (const y of rows(K.est.pitchV_cm, 0)) for (const [a, b] of t.horizontals) S.bars.push({ a: P(a, y), b: P(b, y), d, role: 'long', label: lab(`מוט אופקי, כל ${K.est.pitchV_cm} ס"מ (הערכה)`) });
+      for (const y of rows(K.est.clampV_cm, 0.15)) for (const [a, b] of t.clamps) S.bars.push({ a: P(a, y + d), b: P(b, y + d), d, role: 'tie', label: 'קלמרה שקושרת את הרשת הנוספת לקיר (K-32)' });
+    });
+  };
+  put(C, el.id === 'RW21' ? 'קיר 60' : 'קיר 30');
+  S.notes.push(C.est.why);
+  const X = el.context;
+  if (!X || !find) return S;
+  const [wy0, wy1] = [C.tiers[0].bottomRel, C.tiers.at(-1).topRel];
+  for (const r of el.rings) solid(r, wy0, wy1);
+  for (const id of X.walls) { const w = find('wall', id); if (!w) continue; for (const r of w.rings) solid(r, w.bottomRel, w.topRel, { ctx: true }); if (w.cage) put(w.cage, 'קיר 30 (ממשיך)'); }
+  // a beam in the wall's frame, only the piece [s0, s1] along it
+  const beam = (e, s0, s1) => {
+    const [A, B] = e.axis, L = Math.hypot(B[0] - A[0], B[1] - A[1]), u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], at = ([x, y, z]) => [A[0] - E0 + u[0] * x + u[1] * z, e.bottomRel - y0 + y, -(A[1] - N0) - u[1] * x + u[0] * z];
+    const ring = (a, b) => [[a, -1], [b, -1], [b, 1], [a, 1]].map(([s, q]) => [A[0] + u[0] * s - u[1] * q * e.width_m / 2, A[1] + u[1] * s + u[0] * q * e.width_m / 2]);
+    const q = beamSpec(e, cover), name = `קורה ${e.id}: `; solid(ring(Math.max(0, s0), Math.min(L, s1)), e.bottomRel, e.topRel, { ctx: true });
+    for (const b of q.bars) { const x0 = Math.max(Math.min(b.a[0], b.b[0]), s0), x1 = Math.min(Math.max(b.a[0], b.b[0]), s1); if (x1 < x0) continue; S.bars.push({ ...b, ghost: false, role: b.role === 'anchor' ? (b.a[1] > e.depth_m / 2 ? 'top' : 'long') : b.role, a: at([x0, b.a[1], b.a[2]]), b: at([x1, b.b[1], b.b[2]]), label: name + b.label }); }
+    for (const l of q.loops) for (const p of l.at) if (p[0] >= s0 && p[0] <= s1) S.loops.push({ ...l, label: name + l.label, pts: l.pts.map((v) => at([v[0] + p[0], v[1], v[2]])), at: [[0, 0, 0]] });
+    return { ring, at };
+  };
+  const m = find('beam', X.along), g = X.gap, rb = X.roofBars, reach = Math.max(rb.to_m, ...m.bars.filter((b) => b.from_m < 0).map((b) => b.to_m)) + 0.9, B = beam(m, g.from_m, reach);
+  for (const id of X.ends) { const e = find('beam', id); if (e) beam(e, e.length_m - 1.2, e.length_m + 0.3); }
+  for (const id of X.supports) { const w = find('wall', id); if (w) for (const r of w.rings) solid(r, w.topRel - 1, w.topRel, { ctx: true }); }
+  solid(B.ring(g.from_m, g.to_m), g.fromRel, g.toRel, { est: true });
+  // the bars along the top of the wall (K-42), one by one over the 30 wall, bent down at the free end
+  const d = rb.dia_mm / 1000, w = m.width_m / 2 - cover - d / 2, yT = wy1 - m.bottomRel - cover - d / 2, lab = `${rb.count}ø${rb.dia_mm} L=${rb.length_cm} ב.ע (K-42), בראש הקיר`;
+  for (let i = 0; i < rb.count; i++) { const z = w * (-1 + (2 * i) / (rb.count - 1)); S.bars.push({ a: B.at([rb.from_m, yT, z]), b: B.at([rb.to_m, yT, z]), d, role: 'top', label: lab }); rb.hook_cm.forEach((v, e) => v && S.bars.push({ a: B.at([e ? rb.to_m : rb.from_m, yT, z]), b: B.at([e ? rb.to_m : rb.from_m, yT - v / 100, z]), d, role: 'top', label: lab })); }
+  S.notes.unshift(g.text); S.dims = `קיר ${Math.round(el.thickness_m * 100)} · L=${el.length_m.toFixed(2)} · מ-+${wy0.toFixed(2)} עד +${wy1.toFixed(2)}`;
+  S.near = { c: P([(el.axis[0][0] + el.axis[1][0]) / 2, (el.axis[0][1] + el.axis[1][1]) / 2], (wy0 + wy1) / 2 - 0.3), r: 2.5 };
+  const a = el.axis[0], b = el.axis[1], t = Math.hypot(b[0] - a[0], b[1] - a[1]); S.dir = [-(b[1] - a[1]) / t * 0.8 - (b[0] - a[0]) / t * 0.15, 0.3, -(b[0] - a[0]) / t * 0.8 + (b[1] - a[1]) / t * 0.15];
+  return S;
+}
+
+// concrete of a spec entry -> geometry in the spec's frame
+export function concreteGeo(THREE, c) {
+  if (c.box) return new THREE.BoxGeometry(...c.box);
+  if (c.cyl) return new THREE.CylinderGeometry(c.cyl[0], c.cyl[0], c.cyl[1], 48, 1, true);
+  const sh = new THREE.Shape(c.shape.map(([x, z]) => new THREE.Vector2(x, -z)));
+  for (const h of c.holes || []) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z))));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: c.y1 - c.y0, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, c.y0, 0); return g;
+}
+
+export function wallSpec(el, lapD, E0, N0, find) {
+  if (el.cage) { const S = cageSpec(el, 0.025, E0, N0, find); if (!S.concrete.length) { S.concrete = el.rings.map((r) => ({ shape: r.map(([E, N]) => [E - E0, -(N - N0)]), holes: [], y0: 0, y1: el.height_m })); S.dims = `עובי ${Math.round(el.thickness_m * 100)} · L≈${el.length_m.toFixed(2)} · H=${el.height_m.toFixed(2)} מ'`; } return S; }
   // true plan shape: every wall leg is reinforced along both of its faces (bars follow each footprint edge, inside the cover)
   const P = (r) => r.map(([E, N]) => [E - E0, -(N - N0)]);
   const rings = el.rings.map(P), holes = (el.holesBy || el.rings.map(() => [])).map((hs) => hs.map(P)), t = el.thickness_m, H = el.height_m, c = 0.025;
@@ -227,7 +270,7 @@ export function slabSpec(el, cover, E0, N0) {
 /* ------------------------------------------------------------------ steel meshes of a spec (shared by plans.html and js/tools/inside.js) */
 // mat(role) / ghostMat(role) -> material. ghosts = the parts that continue into the neighbouring element (hidden until asked for)
 export function buildSteel(THREE, spec, mat, ghostMat) {
-  const root = new THREE.Group(), ghosts = new THREE.Group(), pick = []; ghosts.visible = false; root.add(ghosts);
+  const root = new THREE.Group(), ghosts = new THREE.Group(), pick = []; root.add(ghosts);
   // straight bars → one instanced cylinder per (role, diameter)
   const groups = {};
   for (const b of spec.bars) (groups[(b.ghost ? 'g' : '') + b.role + '|' + b.d] ||= []).push(b);
@@ -284,19 +327,12 @@ export async function mount(box, spec) {
   // concrete
   const cMat = new THREE.MeshStandardMaterial({ color: css('--concrete'), transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide, roughness: 0.95 });
   const eMat = new THREE.LineBasicMaterial({ color: css('--concrete-edge'), transparent: true, opacity: 0.8 });
+  const qMat = new THREE.MeshBasicMaterial({ color: css('--bad'), transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide }), qeMat = new THREE.LineBasicMaterial({ color: css('--bad') });   // concrete that no sheet gives
   const conc = new THREE.Group(); root.add(conc);
   for (const c of spec.concrete) {
-    let g;
-    if (c.box) g = new THREE.BoxGeometry(...c.box);
-    else if (c.cyl) g = new THREE.CylinderGeometry(c.cyl[0], c.cyl[0], c.cyl[1], 48, 1, true);
-    else if (c.shape) {
-      const sh = new THREE.Shape(c.shape.map(([x, z]) => new THREE.Vector2(x, -z)));
-      for (const h of c.holes || []) sh.holes.push(new THREE.Path(h.map(([x, z]) => new THREE.Vector2(x, -z))));
-      g = new THREE.ExtrudeGeometry(sh, { depth: c.y1 - c.y0, bevelEnabled: false });
-      g.rotateX(-Math.PI / 2); g.translate(0, c.y0, 0);
-    }
-    const m = new THREE.Mesh(g, cMat); if (c.at) m.position.set(...c.at); conc.add(m);
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), eMat); e.position.copy(m.position); conc.add(e);
+    const g = concreteGeo(THREE, c);
+    const m = new THREE.Mesh(g, c.est ? qMat : cMat); if (c.at) m.position.set(...c.at); conc.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), c.est ? qeMat : eMat); e.position.copy(m.position); conc.add(e);
   }
 
   const mats = {};
@@ -305,18 +341,24 @@ export async function mount(box, spec) {
   const { root: steel, ghosts, pick } = buildSteel(THREE, spec, mat, ghostMat); root.add(steel);
 
   // frame the camera
-  steel.remove(ghosts); const bb = new THREE.Box3().setFromObject(root); steel.add(ghosts); const ctr = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+  const bb = new THREE.Box3().setFromObject(root); const ctr = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
   const R = Math.max(sz.length() / 2, 0.3);
   ctl.target.copy(ctr);
-  const home = (all) => {
-    const f = !all && spec.focus; const c0 = f ? new THREE.Vector3(...f.c) : ctr, R0 = f ? f.r : R;
-    ctl.target.copy(c0); const dist = R0 / Math.sin((cam.fov * Math.PI) / 360) * 1.05; cam.position.copy(c0).add(new THREE.Vector3(0.55, 0.42, 0.72).normalize().multiplyScalar(dist)); cam.near = Math.min(dist, R) / 200; cam.far = (dist + R) * 20; cam.updateProjectionMatrix(); ctl.update(); };
+  // the whole element in the frame, whatever the shape of the window; near = one end close up
+  const home = (near) => {
+    const f = spec.focus && !near ? spec.focus : near && spec.near, c0 = f ? new THREE.Vector3(...f.c) : ctr, dir = new THREE.Vector3(...(spec.dir || [0.55, 0.42, 0.72])).normalize(), t = Math.tan((cam.fov * Math.PI) / 360);
+    let dist = f ? f.r / Math.sin((cam.fov * Math.PI) / 360) * 1.05 : 0;
+    if (!f) {
+      const rt = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), dir).normalize(), up = new THREE.Vector3().crossVectors(dir, rt);
+      for (let i = 0; i < 8; i++) { const v = new THREE.Vector3(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z).sub(ctr); dist = Math.max(dist, v.dot(dir) + 1.12 * Math.max(Math.abs(v.dot(up)) / t, Math.abs(v.dot(rt)) / (t * cam.aspect))); }
+    }
+    ctl.target.copy(c0); cam.position.copy(c0).addScaledVector(dir, dist); cam.near = Math.min(dist, R) / 200; cam.far = (dist + R) * 20; cam.updateProjectionMatrix(); ctl.update(); };
   home();
 
   // UI overlay
   const ui = document.createElement('div'); ui.className = 'r3d-ui';
   ui.innerHTML = `<span class="r3d-dims">${spec.dims || ''}</span><span class="r3d-btns">` +
-    `<button type="button" data-a="conc" aria-pressed="true">בטון</button>${spec.bars.some((b) => b.ghost) ? '<button type="button" data-a="anch" aria-pressed="false">המשך עיגון</button>' : ''}<button type="button" data-a="home">מבט התחלתי</button>${spec.focus ? '<button type="button" data-a="all">כל האלמנט</button>' : ''}<button type="button" data-a="full">הגדלה</button></span>` +
+    `<button type="button" data-a="conc" aria-pressed="true">בטון</button>${spec.bars.some((b) => b.ghost) ? '<button type="button" data-a="anch" aria-pressed="true">המשך בשכן</button>' : ''}<button type="button" data-a="home">מבט התחלתי</button>${spec.near ? '<button type="button" data-a="near">מקרוב</button>' : spec.focus ? '<button type="button" data-a="near">כל האלמנט</button>' : ''}<button type="button" data-a="full">הגדלה</button></span>` +
     `<span class="r3d-tip" hidden></span>`;
   box.appendChild(ui);
   const tip = ui.querySelector('.r3d-tip');
@@ -325,8 +367,8 @@ export async function mount(box, spec) {
     if (a === 'conc') { conc.visible = !conc.visible; e.target.setAttribute('aria-pressed', String(conc.visible)); }
     if (a === 'anch') { ghosts.visible = !ghosts.visible; e.target.setAttribute('aria-pressed', String(ghosts.visible)); }
     if (a === 'home') home();
-    if (a === 'all') home(true);
-    if (a === 'full') { box.classList.toggle('full'); e.target.textContent = box.classList.contains('full') ? 'הקטנה' : 'הגדלה'; resize(); }
+    if (a === 'near') home(true);
+    if (a === 'full') { box.classList.toggle('full'); e.target.textContent = box.classList.contains('full') ? 'הקטנה' : 'הגדלה'; resize(); home(); }
   });
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
   let down = null;
@@ -346,7 +388,7 @@ export async function mount(box, spec) {
     dispose() {
       cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose();
       scene.traverse((o) => { o.geometry?.dispose?.(); });
-      Object.values(mats).forEach((m) => m.dispose()); cMat.dispose(); eMat.dispose();
+      Object.values(mats).forEach((m) => m.dispose()); for (const m of [cMat, eMat, qMat, qeMat]) m.dispose();
       renderer.dispose(); renderer.forceContextLoss?.();
     },
   };

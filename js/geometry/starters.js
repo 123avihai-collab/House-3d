@@ -62,7 +62,7 @@ export function buildStarters(ctx) {
         const pts = ring.map(([E, N]) => coords.toLocal(E, N, zTop + D.lift_m)); g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
         // bars
         let barsTxt;
-        if (w.noRebar) barsTxt = 'אין פרט זיון – לא מוצג';
+        if (w.noRebar) barsTxt = 'לא כתובים בגיליון – לא מוצג';
         else {
           const P = along(ring, best?.count, D.schematicSpacing_m, S.cover_m + dia / 2);
           const geo = new THREE.CylinderGeometry(dia / 2 * D.barScale, dia / 2 * D.barScale, proj, 6); geo.translate(0, proj / 2, 0);

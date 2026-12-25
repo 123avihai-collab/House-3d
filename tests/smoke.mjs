@@ -337,7 +337,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       const q = P.clone().project(a.viewer.camera), f = a.ui.freeArea(), x = (q.x + 1) / 2 * f.W, y = (1 - q.y) / 2 * f.H; if (x < f.l || x > f.r || y < f.t || y > f.b) bad.push('card over the element ' + [x, y, f.l, f.r, f.t, f.b].map(Math.round));
       const el = document.getElementById('info'); if (!/C5/.test(el.textContent) || !/שלד/.test(el.textContent) || el.querySelectorAll('.size b').length !== 3) bad.push('card text');
       const r = await T.inside.open(c); if (!r.steel || !r.bars || n() !== 0) bad.push('inside ' + JSON.stringify([r.steel, r.bars, n()])); T.inside.close(); if (n() !== n0 || document.body.classList.contains('inside')) bad.push('not back from inside');
-      const w = await T.inside.open(a.registry.items.find(i => i.meta.id === 'GW1')); if (w.steel || n() !== n0) bad.push('steel made up for GW1'); a.ui.showInfo(null); T.inspect.clear(); await land();
+      const w = await T.inside.open(a.registry.items.find(i => i.meta.id === 'GW1')); if (w.steel || n() !== n0) bad.push('steel made up for GW1'); const g = await T.inside.open(a.registry.items.find(i => i.meta.id === 'RW21')); if (!(g.bars > 400) || !g.notes.length) bad.push('wall 60: ' + g.bars); T.inside.close(); a.ui.showInfo(null); T.inspect.clear(); await land();
       return bad.length ? bad.join(' | ') : 'ok';
     });
     if (info.card !== 'ok') errors.push('card: ' + info.card);

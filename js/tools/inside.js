@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { beamSpec, pileSpec, columnSpec, wallSpec, slabSpec, buildSteel } from '../plans/rebar3d.js';
+import { beamSpec, pileSpec, columnSpec, wallSpec, slabSpec, buildSteel, concreteGeo } from '../plans/rebar3d.js';
 
 // "מבפנים" (Avihai 22.12.2026: "הייתי רוצה לראות איך הוא נראה מבפנים"): the clicked element alone in the middle of the screen, its concrete
 // see-through and the steel of the constructor's sheets inside it, at its true place and size. The steel comes from the element records of
@@ -53,7 +53,7 @@ export class InsideTool {
       const mid = (d) => { const v = r.map(p => p[0] * d[0] + p[1] * d[1]); return (Math.max(...v) + Math.min(...v)) / 2; }, y = [-x[1], x[0]], mx = mid(x), my = mid(y);
       return { rec: e, spec: columnSpec(e, F.lap_d.value), ...at(x[0] * mx + y[0] * my, x[1] * mx + y[1] * my, e.bottomRel, Math.atan2(x[1], x[0])), src, centre: [cx, cy] };
     }
-    if (kind === 'wall') { const [E, N] = mean(e.rings[0]), [a, b] = e.axis; return { rec: e, spec: wallSpec(e, F.lap_d.value, E, N), ...at(E, N, e.bottomRel), src, clip: e.height_m, dir: [b[0] - a[0], -(b[1] - a[1])] }; }
+    if (kind === 'wall') { const [E, N] = mean(e.rings[0]), [a, b] = e.axis; return { rec: e, spec: wallSpec(e, F.lap_d.value, E, N, (k, i) => all.find(x => x.kind === k && x.id === i)), ...at(E, N, e.bottomRel), src, clip: e.cage ? 0 : e.height_m, dir: [b[0] - a[0], -(b[1] - a[1])] }; }
     const [E, N] = mean(e.ring); return { rec: e, spec: slabSpec(e, F.cover_m.value, E, N), ...at(E, N, e.bottomRel), src, flat: true };
   }
   // -> { steel: true / false, lines: [text], notes: [text], src } ; the scene changes only when there is steel to show
@@ -78,6 +78,12 @@ export class InsideTool {
     const box = new THREE.Box3(); for (const m of body) box.expandByObject(m);
     const frame = new THREE.Group(); frame.position.copy(R.pos); frame.rotation.y = R.rotY; frame.updateMatrixWorld(true);
     if (R.clip) { ghost.side = THREE.DoubleSide; R.spec.bars = this.clip(R.spec.bars, body, frame, R.clip); ghost.side = THREE.BackSide; }   // the rays need both faces, near and far
+    // what the wall is cast on, when the sheet gives its bars together with it (context); red = concrete that no sheet gives
+    for (const c of R.spec.concrete || []) {
+      if (!c.ctx && !c.est) continue;
+      const geo = own(concreteGeo(THREE, c)), m = new THREE.Mesh(geo, c.est ? own(new THREE.MeshBasicMaterial({ color: C.estColor, transparent: true, opacity: C.estOpacity, depthWrite: false, side: THREE.DoubleSide })) : ghost), e = new THREE.LineSegments(own(new THREE.EdgesGeometry(geo, 25)), c.est ? own(new THREE.LineBasicMaterial({ color: C.estColor })) : line);
+      frame.add(m, e); box.expandByObject(m);
+    }
     const mats = {}, mat = (r) => (mats[r] ||= own(new THREE.MeshStandardMaterial({ color: C.colors[r] || C.colors.long, roughness: 0.5, metalness: 0.2 })));
     const S = buildSteel(THREE, R.spec, mat, mat); this.pick = S.pick; S.root.traverse(o => { if (o.geometry) own(o.geometry); }); frame.add(S.root); g.add(frame);
     // the element alone: everything else is hidden until the way back (registry.apply restores it)

@@ -375,3 +375,6 @@ html:has(> body > .pl-app), body:has(> .pl-app) { margin: 0; height: 100%; overf
   .pl-app #pl-legend { display: none; }
   .pl-app[data-qa="open"] #pl-panel { display: none !important; }
 }
+/* the enlarged 3D covers the whole window: opaque, and its panel stops being a glass pane (a glass pane would hold it inside) */
+.pl-app .r3d.full { background: linear-gradient(var(--panel), var(--panel)), #fff; border-radius: 12px; }
+.pl-app #pl-panel:has(.r3d.full) { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; z-index: 60; overflow: visible; }

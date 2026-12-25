@@ -299,7 +299,7 @@
  },
  "inside": {
   "_doc": "js/tools/inside.js: מבט מבפנים - האלמנט לבדו, הבטון שקוף והברזל מגיליונות הקונסטרוקטור. צבעי תצוגה בלבד, כמו ב-plans.html",
-  "concreteOpacity": 0.3, "edgeColor": "#36424e", "fitMargin": 1.25,
+  "concreteOpacity": 0.3, "edgeColor": "#36424e", "fitMargin": 1.25, "estColor": "#d3222a", "estOpacity": 0.14,
   "colors": { "long": "#c0392b", "top": "#d97706", "tie": "#2563eb", "ring": "#059669", "start": "#9333ea", "mesh": "#0e7490", "anchor": "#d97706" }
  },
  "measure": {

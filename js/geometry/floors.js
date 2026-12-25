@@ -185,7 +185,7 @@ export function buildFloorSkeleton(ctx, F) {
       id: w.id, label: wn.label, name: w.tag ? `קיר ${w.tag} – ${({ ground: 'קומת קרקע', first: "קומה א'", roof: 'מעל הגג' })[floor] || floor}` : `${wn.label} (${OURS})`, status: w.status,
       rows: [['שם בתוכנית', w.tag ? `${w.tag}${w.tagK41 ? ` (K-31 ו-K-41: ${w.tagK41})` : ''}` : '— (אין שם בגיליון)'], ...(w.tag ? [] : [[OURS, wn.label]]),
         ['תחתית / ראש', `${coords.fmtH(H(w.bottomRel))} / ${coords.fmtH(H(w.topRel))}`], ['יושב על', w.standsOn || '— (חסר במקורות)'], ['עובי (מהשרטוט)', `${Math.round(w.thickness_m * 100)} ס"מ`],
-        ...(w.noRebar ? [['זיון', 'אין פרט – לא נבנה במודל']] : []),
+        ...(w.noRebar ? [['זיון', 'לפי K-32, בכפתור "מבפנים". קוטר הרשת לא כתוב']] : []),
         ...(w.openings?.length ? [['פתחים', `${w.openings.join(', ')} (אדן / משקוף בטון)`]] : []),
         ['נפח בטון', `${(w.area_m2 * (w.topRel - w.bottomRel)).toFixed(2)} מ"ק`]],
       note: [w.mamad ? 'קיר ממ"ד – נוצק יחד עם התקרה והקורות שמעליו כגוף אחד (שלב תקרת הקרקע).' : '', cancelledBy ? `מבוטל בהצעה ${cancelledBy} (כפתור "שינויים") – מוצג כאן לפי התוכניות.` : '', heldBy ? 'השינוי שלך מ-7.11 (ביטול הקיר וקורת זיז מהפינה) בהמתנה לקונסטרוקטור. הקיר מוצג לפי התוכניות.' : '',

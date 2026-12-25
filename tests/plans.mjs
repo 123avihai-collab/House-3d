@@ -39,6 +39,24 @@ const server = http.createServer((req, res) => {
   fs.readFile(f, (err, buf) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); res.end(buf); });
 }).listen(0);
 const url = `http://127.0.0.1:${server.address().port}/plans.html`;
+// beam bars lie where their strokes are drawn (tools/plans/beam_bars.py): both ends known, stroke + hooks = the written L; the stirrup is the
+// @ beside its L. The cage of the 60 wall: no bar outside the drawn concrete, except in the piece that no sheet gives (red, #238)
+{
+  const F = JSON.parse(fs.readFileSync(path.join(root, 'data/plans/floors.json'), 'utf8')), all = F.floors.flatMap((f) => f.elements), beams = all.filter((e) => e.kind === 'beam');
+  const { beamSpec, wallSpec } = await import(path.join(root, 'js/plans/rebar3d.js'));
+  for (const e of beams) {
+    for (const b of e.bars) { const L = b.from_m == null ? NaN : (b.to_m - b.from_m) * 100 + b.hook_cm[0] + b.hook_cm[1]; if (!(Math.abs(L - b.length_cm) < 6.5)) fail(`${e.id} ${b.text}: stroke ${L}`); }
+    const S = beamSpec(e, F.cover_m.value); if (S.bars.some((b) => !b.ghost && [b.a, b.b].some(([x, y, z]) => x < -1e-6 || x > e.length_m + 1e-6 || y < 0 || y > e.depth_m || Math.abs(z) > e.width_m / 2))) fail(`${e.id}: a bar outside the beam`);
+    if (e.section && e.section.stirrup?.spacing_cm !== 15) fail(`${e.id}: stirrup ${JSON.stringify(e.section.stirrup)}`);
+  }
+  const w = all.find((e) => e.id === 'RW21'), r = w.rings[0], c = [0, 1].map((k) => r.reduce((s, p) => s + p[k], 0) / r.length), S = wallSpec(w, 45, c[0], c[1], (k, id) => all.find((e) => e.kind === k && e.id === id));
+  const near = (p, q, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], t = Math.max(0, Math.min(1, ((p - a[0]) * d[0] + (q - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2 || 1))); return Math.hypot(p - a[0] - t * d[0], q - a[1] - t * d[1]); };
+  const inside = ([x, y, z], tol) => S.concrete.some((k) => { if (y < k.y0 - tol || y > k.y1 + tol) return false; let o = false; const s = k.shape; for (let i = 0, j = s.length - 1; i < s.length; j = i++) { if (near(x, z, s[j], s[i]) < tol) return true; if ((s[i][1] > z) !== (s[j][1] > z) && x < (s[j][0] - s[i][0]) * (z - s[i][1]) / (s[j][1] - s[i][1]) + s[i][0]) o = !o; } return o; });
+  const out = S.bars.filter((b) => [0.02, 0.5, 0.98].some((t) => !inside(b.a.map((v, i) => v + (b.b[i] - v) * t), 0.03)));
+  if (S.bars.length < 400 || out.length) fail(`wall 60: ${S.bars.length} bars, ${out.length} in the air: ${[...new Set(out.map((b) => b.label))].join(' | ')}`);
+  if (S.concrete.filter((k) => k.est).length !== 1 || !S.notes.length) fail('wall 60: the missing concrete is not marked');
+  console.log(`beam bars: ${beams.reduce((s, e) => s + e.bars.length, 0)} by their strokes, wall 60: ${S.bars.length} bars`);
+}
 const browser = await chromium.launch();
 for (const [name, opts] of [['desktop', { viewport: { width: 1400, height: 860 } }], ['phone', devices['Pixel 7']]]) {
   const ctx = await browser.newContext(opts); const page = await ctx.newPage(); const errors = [];

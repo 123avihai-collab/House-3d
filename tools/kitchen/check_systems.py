@@ -7,4 +7,9 @@ for s in D['systems']:
     if not s['link'].startswith('https://claude.ai/artifact/'): bad.append(f"{s['id']}: link")
     bad += [f"{s['id']}: no layer {l}" for l in s['layers'] if l not in L]
     if s['id'] in SRC and hashlib.sha256(open(os.path.join(R, SRC[s['id']], 'main.asm.txt'), 'rb').read()).hexdigest() != s['synced']['main']: bad.append(f"{s['id']}: the source here is not the synced version")
+AR = {a['id'] for a in D['areas']}; LINK = ('https://claude.ai/artifact/', 'https://claude.ai/code/session_')
+for s in D['systems'] + D['topics']:   # the 3D Builds centre: a known place and state for every topic, and what is missing for every one that is not finished
+    if s['area'] not in AR or s['state'] not in ('in', 'old', 'none') or s['work'] not in ('build', 'done', 'todo') or bool(s['missing']) != (s['work'] != 'done'): bad.append(f"{s['id']}: area / state / work / missing")
+    if (s['synced'] is None) if s['state'] in ('in', 'old') and 'link' in s else False: bad.append(f"{s['id']}: in the model without a version")
+    bad += [f"{s['id']}: {x['link']}" for x in s.get('also', []) + ([s['chat']] if 'chat' in s else []) if not x['link'].startswith(LINK)]
 print('systems', 'ok' if not bad else bad); sys.exit(bool(bad))

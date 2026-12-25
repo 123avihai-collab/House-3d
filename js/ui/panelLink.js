@@ -162,20 +162,21 @@ export class PanelLink {
   // this screen becomes the remote, or stops being one
   setRemote(on) {
     this.remote = on; if (on) { this.muted = false; this.me = { v: 0, by: this.id }; this.cv = { v: 0, by: this.id }; } this.last = this.key(); this.lastCam = null; this.publish(); const best = on && this.newest(); if (best) this.adopt(best); const c = on && this.newestCam(); if (c) this.adoptCam(c);
-    if (!on) { this.app.ui.quick(false); this.drive.close(); } this.paint(); if (on) this.go('board'); else if (this.pv.shown) this.pv.close(); this.app.ui.refreshPanel('operate');
+    if (!on) { this.app.ui.hub_?.close(); this.app.ui.quick(false); this.drive.close(); } this.paint(); if (on) this.go('board'); else if (this.pv.shown) this.pv.close(); this.app.ui.refreshPanel('operate');
   }
   // the remote shows only the remote. The house keeps its buttons (Avihai 24.12.2026: "הוא מכבה לי את המתגים, הוא משאיר רק את הבית... לא בא לי ככה");
   // "רק הבית" in the badge hides them
   layout() {
     const b = document.body.classList, { h } = this.pv, ui = this.app.ui, house = !this.remote && this.on && this.bare; if (b.contains('remote') === this.remote && b.contains('house-only') === house) return;
     b.toggle('remote', this.remote); b.toggle('house-only', house); b.remove('r-look');
-    if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'חשמל'], ['operate', 'שליטה'], ['mine', 'שמורות'], ['control', 'תצוגה'], ['move', 'תנועה']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
+    if (this.remote && !this.bar) { this.bar = h('nav', { id: 'rbar', 'aria-label': 'שלט' }, [['board', 'חשמל'], ['operate', 'שליטה'], ['plans', 'תוכניות'], ['mine', 'שמורות'], ['control', 'תצוגה'], ['move', 'תנועה']].map(([k, t]) => h('button', { 'data-r': k, onclick: () => this.go(k) }, t))); document.body.append(this.bar); }
     if (house) { this.wasOpen = ui.panelOpen(); if (this.pv.shown) this.pv.close(); this.app.tools.inspect?.clear(); ui.setPanel(false, undefined, false); } else ui.setPanel(this.remote || (this.wasOpen ?? ui.panelOpen()), undefined, false); this.rest();
   }
   // a screen that is only a remote does not show the house, on a computer too (Avihai 25.12.2026: "אני לא רוצה לראות את האיש שלי הולך"): it moves on the other screen
   rest() { const b = document.body.classList, v = this.app.viewer, p = b.contains('remote') && !b.contains('r-look'); if (v.paused && !p) v.invalidate(); v.paused = p; }
   go(k) {
-    const { pv } = this, ui = this.app.ui; document.body.classList.remove('r-look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); ui.quick(k === 'mine'); this.rest(); if (k !== 'move') this.drive.close();
+    const { pv } = this, ui = this.app.ui; document.body.classList.remove('r-look'); this.bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.r === k)); ui.quick(k === 'mine'); this.rest(); if (k !== 'move') this.drive.close(); if (k !== 'plans') ui.hub_?.close();
+    if (k === 'plans') { if (pv.shown) pv.close(); ui.setPanel(false, undefined, false); return ui.hub.open(); }
     if (k === 'board') return pv.open(); if (pv.shown) pv.close(); if (k === 'move') { ui.setPanel(false, undefined, false); return this.drive.open(); } if (k === 'mine') return ui.setPanel(false, undefined, false); ui.openTab(k); ui.setPanel(true, undefined, false);
   }
   // this screen shows the house too, to move it by hand; the tab brings the page back

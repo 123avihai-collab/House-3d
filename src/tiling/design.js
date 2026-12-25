@@ -89,7 +89,7 @@ export class TilingDesign extends TilePlan {
     set('position', 3, v => v.p); set('uv', 2, v => v.uv); set('tileXY', 4, v => v.xy); set('tileJ', 1, () => [joint / 2]); set('color', 3, v => { const k = v.k || 1; return [c.r * k, c.g * k, c.b * k]; }); set('groutC', 3, () => [gr.r, gr.g, gr.b]); g.computeVertexNormals();
     const m = new THREE.Mesh(g, this.matOf(fin)); m.receiveShadow = true; m.userData.keep = true; return m;
   }
-  // the interior stairs: a thin tile on every tread, riser and landing (the concrete has no allowance for it: open-issues #370)
+  // the interior stairs: a thin tile on every tread, riser and landing (the concrete has no allowance for it: open-issues #371)
   buildStairs() {
     const R = this.stairs(), gr = this.groutOf(R.c, R.fin), j = R.c.joint_mm / 1000, P3 = (E, N, z) => this.F.V(E, N, z);
     for (const { st, pieces, thick, q } of R.list) for (const change of [false, true]) {
@@ -104,7 +104,7 @@ export class TilingDesign extends TilePlan {
       });
       const g = new THREE.Group(); g.add(this.tileMesh(V, R.fin, gr, j)); const cm = (v) => `${f2(v * 100)} ס"מ`;
       this.items.push(this.F.add(g, { floor: st.floor, step: 'tiling', layer: 'floorTile' }, { name: `ריצוף ${change ? 'רומים' : 'מדרגות'}, ${st.name}`, kind: 'stairTiles', zone: 'stairs', id: `stairTiles-${st.id}${change ? '-risers' : ''}`, pickable: true, status: 'provisional', ...(change ? { variant: { change: use[0].change, show: 'changed' } } : {}),
-        rows: [['אריח', `${R.size.label} ס"מ, ${R.fin.label}`], ['מדרכים', `${f2(q.treads)} מ"ר`], ['רומים', `${f2(q.risers)} מ"ר`], ['עובי עם הדבק', cm(thick)], ['מצב', 'בתוכנית הבטון הוא המדרך הגמור. הריצוף מוסיף גובה לכל מדרגה (open-issues #370)']], source: `${st.source || 'data/structure/stairs.json'}`, onClick: () => this.app?.ui.openTiles('stairs') }));
+        rows: [['אריח', `${R.size.label} ס"מ, ${R.fin.label}`], ['מדרכים', `${f2(q.treads)} מ"ר`], ['רומים', `${f2(q.risers)} מ"ר`], ['עובי עם הדבק', cm(thick)], ['מצב', 'בתוכנית הבטון הוא המדרך הגמור. הריצוף מוסיף גובה לכל מדרגה (open-issues #371)']], source: `${st.source || 'data/structure/stairs.json'}`, onClick: () => this.app?.ui.openTiles('stairs') }));
     }
   }
   build3D() {

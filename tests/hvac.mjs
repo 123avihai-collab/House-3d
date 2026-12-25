@@ -9,7 +9,7 @@ await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitF
 await p.evaluate(() => [__app.ui.panel_hvac()].flat()[0].querySelector('[data-hvplan=plan]').click());
 const at = (f) => p.evaluate(f);
 ok(await at(() => document.querySelectorAll('.ep.hv svg .hp-g').length > 40), 'the ground floor shows the systems');
-const floors = { ground: 4, first: 2, roof: 6, unit: 3 };
+const floors = { ground: 4, first: 3, roof: 7, unit: 3 };
 for (const [f, k] of Object.entries(floors)) { await p.click(`.hv [data-fl=${f}]`); ok(await p.evaluate((k) => new Set([...document.querySelectorAll('.hp-top .hp-chip[data-unit]')].map(e => e.dataset.unit)).size === k, k), `${f}: ${k} units are named`); }
 ok(await at(() => __app.data.hvac.units.every(u => { const f = __app.hvacPlan.feed(u.point); return f.l && f.d && /מיזוג|מזגן/.test(f.p?.label); })), 'every unit has a point, a line and a breaker');
 await p.click(".hv [data-fl=ground]"); for (const u of await at(() => __app.data.hvac.units.map(u => u.id))) { await p.selectOption('.hv .lp-pick', u); ok(await at(() => document.querySelectorAll('.hv .lp-info p').length >= 7), u + ': the card is full'); ok(!(await at(() => /undefined|NaN/.test(document.querySelector('.ep.hv').textContent))), u + ': no missing values'); }

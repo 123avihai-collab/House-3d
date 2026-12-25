@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { HvacPlan } from '../../js/ui/hvacPlan.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // Air conditioning – a proposal (Avihai 24.12.2026): a concealed unit in every room, a strong one for the central space, ducts, jets, diffusers,
@@ -45,6 +46,8 @@ export function buildHvac(ctx) {
   return { items, data: V };
 }
 
+export function openHvacPlan(app, h, mode = 'plan', floor = 'ground') { const P = app.hvacPlan ||= new HvacPlan(app, h); P.mode = mode; P.open(floor); return P; }
+
 // "מיזוג": which place is best for the big unit, why, and a way to every unit
 export function hvacPanel(app, h) {
   const V = app.data.hvac; if (!V) return h('p', {}, 'אין נתוני מיזוג');
@@ -55,6 +58,7 @@ export function hvacPanel(app, h) {
   const btn = (t, id) => h('button', { class: 'small', 'data-hvac': id, onclick: () => look(id) }, t);
   return h('div', { class: 'hvac' },
     h('p', { class: 'muted' }, 'הצעה, לאישור יועץ מיזוג. לא מופיע בתוכניות.'),
+    h('div', { class: 'btns' }, ...[['plan', 'תוכנית מיזוג'], ['calc', 'חישוב לכל חלל'], ['ideas', 'רעיונות להסתרה'], ['three', 'תלת ממד']].map(([m, t], i) => h('button', { class: i ? 'small' : '', 'data-hvplan': m, onclick: () => openHvacPlan(app, h, m) }, t))),
     h('h4', {}, 'החלל המרכזי'), h('p', {}, `${Math.round(P.area_m2 + P.gallery_m2)} מ"ר כולל הגלריה, ${P.volume_m3} מ"ק. ${P.why}.`),
     h('h4', {}, 'איפה לשים אותו'),
     ...V.options.map(o => h('div', { class: 'ctl-row' + (o.recommended ? ' lit day' : '') }, h('div', { class: 'hv-o' }, h('b', {}, (o.recommended ? '✓ מומלץ: ' : '') + o.name), h('small', {}, `קירור: ${end(o.cool)}. חימום: ${end(o.heat)}.`), h('small', { class: 'muted' }, `בעד: ${o.pros}. נגד: ${o.cons}.`)))),

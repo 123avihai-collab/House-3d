@@ -2,6 +2,8 @@
 
 אין תוכנית מיזוג. הכול הצעה, לאישור יועץ מיזוג. הקלט: `tools/hvac/hvac-inputs.json`. יצירה: `python3 tools/hvac/propose_hvac.py`.
 
+במודל: גופים מ-3D Builds (docs/verification/hvac-bodies.md). תוכניות: לשונית "תוכניות", "תוכניות מיזוג".
+
 ## החלל המרכזי
 
 | מה | ערך |

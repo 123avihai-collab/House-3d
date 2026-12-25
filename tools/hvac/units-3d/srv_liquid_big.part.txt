@@ -1,0 +1,9 @@
+partdown 3
+part "צינור נוזל 9.5, בידוד 13" {
+  material "Copper in foam insulation" (density: 900 kg/m3)
+  color "#e7e9ea"
+  bought
+  // rough: הבידוד לפי הנתונים. קוטר הצינור הוא ערך מקובל שם, לאמת בדף היצרן. המסלול מקוצר להמחשה, האורך בבית 21.3 מ׳
+  pipe = tube(along: [[770 mm, 150 mm, 166.6 mm], [1330 mm, 150 mm, 166.6 mm], [1330 mm, 150 mm, -1075 mm], [1330 mm, 620 mm, -1075 mm], [3150 mm, 620 mm, -1075 mm], [3150 mm, 350 mm, -1075 mm], [3150 mm, 350 mm, -1605 mm], [2996 mm, 350 mm, -1605 mm]], d: 35.5 mm, wall: 13 mm, bend: 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

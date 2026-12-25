@@ -1,0 +1,20 @@
+partdown 3
+part "חבקי תלייה לניקוז, יורדים בשיפוע (להמחשה)" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb6ba"
+  bought
+  // rough: המיקום, הצורה והמרווח להמחשה. התמיכה הצפופה שומרת על השיפוע, כדי שהצינור לא ישקע ויצבור מים
+  sketch r0 on xz(30 mm) { g = circle(d: 39 mm, center: [800 mm, 25.12 mm]) - circle(d: 34.4 mm, center: [800 mm, 25.12 mm]) }
+  clip_1 = extrude(r0, 16 mm, both: true)
+  rod_1 = tube(along: [[800 mm, -30 mm, 43.32 mm], [800 mm, -30 mm, 280 mm]], d: 6 mm)
+  sketch r1 on xz(283.333 mm) { g = circle(d: 39 mm, center: [800 mm, 14.987 mm]) - circle(d: 34.4 mm, center: [800 mm, 14.987 mm]) }
+  clip_2 = extrude(r1, 16 mm, both: true)
+  rod_2 = tube(along: [[800 mm, -283.333 mm, 33.187 mm], [800 mm, -283.333 mm, 280 mm]], d: 6 mm)
+  sketch r2 on xz(536.667 mm) { g = circle(d: 39 mm, center: [800 mm, 4.853 mm]) - circle(d: 34.4 mm, center: [800 mm, 4.853 mm]) }
+  clip_3 = extrude(r2, 16 mm, both: true)
+  rod_3 = tube(along: [[800 mm, -536.667 mm, 23.053 mm], [800 mm, -536.667 mm, 280 mm]], d: 6 mm)
+  sketch r3 on xz(790 mm) { g = circle(d: 39 mm, center: [800 mm, -5.28 mm]) - circle(d: 34.4 mm, center: [800 mm, -5.28 mm]) }
+  clip_4 = extrude(r3, 16 mm, both: true)
+  rod_4 = tube(along: [[800 mm, -790 mm, 12.92 mm], [800 mm, -790 mm, 280 mm]], d: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

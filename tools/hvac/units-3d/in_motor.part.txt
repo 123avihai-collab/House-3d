@@ -1,0 +1,21 @@
+partdown 3
+part "מנוע המפוחים (להמחשה)" {
+  material "1018 steel"
+  color "#7f868a"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  param pitch = 420 mm "מרחק בין מפוחים, להמחשה"
+  param n: count = 3 in 2..3 "מספר מפוחים, להמחשה"
+  let bs = h - 40 mm
+  let by = d - 45 mm - bs / 2
+  let mx = [0, pitch / 2][n - 2]
+  sketch plan on yz(mx) { motor = circle(d: 104 mm, center: [by, h / 2]) - circle(d: 16 mm, center: [by, h / 2]) }
+  motor = extrude(plan, 100 mm, both: true)
+  sketch foot_plan on yz(mx) { foot = rect(70 mm, h / 2 - 50 mm, center: [by, (h / 2 - 50 mm) / 2 + 10 mm]) }
+  foot = extrude(foot_plan, 50 mm, both: true)
+  frame axle = place(origin: [0, by, h / 2], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "מסנן בחזרת האוויר (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#3d4448"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  let fw = w - 50 mm
+  let fh = h - 34 mm
+  sketch plan on xz(-d - 20 mm) {
+    rim = rect(fw, fh, center: [0, h / 2], corner: 6 mm) - rect(fw - 28 mm, fh - 28 mm, center: [0, h / 2])
+    tall = repeat(rect(3 mm, fh - 20 mm, center: [0, h / 2]), at: row(from: [-fw / 2 + 50 mm, 0], to: [fw / 2 - 50 mm, 0], count: 27))
+    wide = repeat(rect(fw - 20 mm, 3 mm, center: [0, h / 2]), at: row(from: [0, -fh / 2 + 40 mm], to: [0, fh / 2 - 40 mm], count: 4))
+    outline = rim + tall + wide
+  }
+  filter = extrude(plan, 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

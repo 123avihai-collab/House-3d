@@ -1,0 +1,12 @@
+partdown 3
+part "תעלה למפזר מטבח 1, קוטר 150, בידוד 25" {
+  material "Aluminum foil duct" (density: 120 kg/m3)
+  color "#c9cfd2"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). הטבעות להמחשה
+  duct = tube(along: [[700 mm, -100 mm, 125 mm], [1350 mm, -100 mm, 125 mm]], d: 200 mm, wall: 25 mm)
+  sketch rp0 on yz(720 mm) { g = circle(d: 206 mm, center: [-100 mm, 125 mm]) - circle(d: 192 mm, center: [-100 mm, 125 mm]) }
+  ra0 = extrude(rp0, 7 mm)
+  rs0 = repeat(ra0, count: 11, by: [60 mm, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

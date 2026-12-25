@@ -1,0 +1,16 @@
+partdown 3
+assembly "תעלה, מפזר קווי וגריל שירות, 1.5 כ״ס" {
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  use box = part("acc_box_slim.part")
+  use duct = part("acc_duct_slim.part")
+  use slot_box = part("acc_slot_box.part")
+  use slot = part("acc_slot.part")
+  use rim = part("acc_frame_slim.part")
+  joint j_box = fixed(o, box.o, same_way: true)
+  joint j_duct = fixed(o, duct.o, same_way: true)
+  joint j_slot_box = fixed(o, slot_box.o, same_way: true)
+  joint j_slot = fixed(o, slot.o, same_way: true)
+  joint j_rim = fixed(o, rim.o, same_way: true)
+  use leaf = part("acc_leaf_slim.part")
+  joint door = revolute(rim.hinge, leaf.hinge, limit: 0..90 deg, at: 0 deg, same_way: true)
+}

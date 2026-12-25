@@ -126,6 +126,7 @@ data/
   electrical/shutters.json   חשמל לתריסים: מהמפסק עד המנוע (tools/electrical/propose_points.py; src/electrical/shutters.js; docs/electrical/05-shutters.md)
   hvac/hvac.json             מיזוג: יחידות, תעלות, צנרת, ניקוזים, מדחסים וחישוב (tools/hvac/propose_hvac.py; src/hvac; docs/hvac/01-proposal.md)
   hvac/calc.json             חישוב מיזוג לכל חלל, תעלות, סילונים ורעיונות (tools/hvac/calc_hvac.py; js/ui/hvacPlan.js, hvacCards.js, hvacScene.js; docs/hvac/02-calculation.md)
+  hvac/bodies.json           גופי המזגנים, המדחסים, הג'טים והגרילים מ-3D Builds (tools/hvac/pack_units.py, מקור: tools/hvac/units-3d; docs/verification/hvac-bodies.md)
   electrical/circuits.json   קווי החשמל: צנרת, חציבות, העלייה ולוח קומה א', כל הלוחות (tools/electrical/propose_circuits.py אחרי propose_units.py ו-propose_points.py; src/electrical/circuits.js, הלוח החי: live.js, boards.js, js/ui/panelView.js, הארון בלשונית תצוגה: js/ui/cabinet.js; docs/electrical/06-circuits-and-panel.md)
   (שליטה: js/tools/control.js, js/ui/controlPanel.js – תריסים מהמתג, תאורה לכל חדר, דלתות, מאזים)
   (תוכנית חשמל במבט על: js/ui/electricPlan.js · מרכז בקרה, כמה חלונות יחד: js/ui/center.js · קיר שחסר בחילוץ: tools/apply_missing_walls.py · הנמכות תקרה: tools/finishes/build_dropped_ceiling.py, src/finishes/dropped.js)

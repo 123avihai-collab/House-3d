@@ -1,0 +1,66 @@
+partdown 3
+part "צינור ניקוז שרשורי לבן 32, שיפוע 4%" {
+  material "PVC" (density: 1400 kg/m3)
+  color "#f6f7f5"
+  bought
+  // why: המשתמש ביקש שרשורי לבן בשיפוע רציף לכיוון הירידה, בלי עלייה ובלי מקום שצובר מים
+  // rough: קוטר 32 לפי הנתונים. שם השיפוע הוא 2% לפחות, וכאן 4% כדי שייראה בקטע קצר. המסלול, הגלים ועובי הדופן להמחשה
+  // הדופן הפנימית, יורדת כל הדרך
+  hose = tube(along: [[438 mm, 80 mm, 44 mm], [800 mm, 80 mm, 29.52 mm], [800 mm, -900 mm, -9.68 mm], [800 mm, -900 mm, -1800 mm]], d: 28 mm, wall: 0.8 mm, bend: 60 mm)
+  // שרוול חיבור על יציאת הניקוז של היחידה
+  sketch cuff_plan on yz(400 mm) { cuff = circle(d: 36 mm, center: [80 mm, 44 mm]) - circle(d: 26.4 mm, center: [80 mm, 44 mm]) }
+  cuff = extrude(cuff_plan, 40 mm)
+  // גלי השרשורי, קטע 1.1
+  frame f0_1 = place(origin: [449.683 mm, 80 mm, 43.533 mm], z: [0.039968, 0.000000, 0.999201], x: [0.000000, -1.000000, 0.000000])
+  sketch s0_1 on f0_1 { w = path([13.5 mm, 0], line([14.2 mm, 0]), spline([[16 mm, 7.5 mm], [14.2 mm, 15 mm], [16 mm, 22.5 mm], [14.2 mm, 30 mm], [16 mm, 37.5 mm], [14.2 mm, 45 mm], [16 mm, 52.5 mm], [14.2 mm, 60 mm], [16 mm, 67.5 mm], [14.2 mm, 75 mm], [16 mm, 82.5 mm], [14.2 mm, 90 mm], [16 mm, 97.5 mm], [14.2 mm, 105 mm], [16 mm, 112.5 mm], [14.2 mm, 120 mm], [16 mm, 127.5 mm], [14.2 mm, 135 mm], [16 mm, 142.5 mm], [14.2 mm, 150 mm], [16 mm, 157.5 mm], [14.2 mm, 165 mm], [16 mm, 172.5 mm], [14.2 mm, 180 mm], [16 mm, 187.5 mm], [14.2 mm, 195 mm], [16 mm, 202.5 mm], [14.2 mm, 210 mm], [16 mm, 217.5 mm], [14.2 mm, 225 mm], [16 mm, 232.5 mm], [14.2 mm, 240 mm], [16 mm, 247.5 mm], [14.2 mm, 255 mm], [16 mm, 262.5 mm], [14.2 mm, 270 mm], [16 mm, 277.5 mm], [14.2 mm, 285 mm]]), line([13.5 mm, 285 mm])) }
+  waves_1_1 = revolve(s0_1, axis: y)
+  frame b1 = place(origin: [747.96 mm, 79.488 mm, 31.581 mm], z: [-0.039936, 0.039936, -0.998404], x: [0.131873, 0.990671, 0.034352])
+  sketch c1 on b1 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_1 = revolve(c1, axis: y)
+  frame b2 = place(origin: [763.057 mm, 75.446 mm, 30.816 mm], z: [-0.039936, 0.039936, -0.998404], x: [0.383484, 0.923295, 0.021592])
+  sketch c2 on b2 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_2 = revolve(c2, axis: y)
+  frame b3 = place(origin: [776.589 mm, 67.635 mm, 29.962 mm], z: [-0.039936, 0.039936, -0.998404], x: [0.609014, 0.793125, 0.007364])
+  sketch c3 on b3 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_3 = revolve(c3, axis: y)
+  frame b4 = place(origin: [787.635 mm, 56.589 mm, 29.078 mm], z: [-0.039936, 0.039936, -0.998404], x: [0.793125, 0.609014, -0.007364])
+  sketch c4 on b4 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_4 = revolve(c4, axis: y)
+  frame b5 = place(origin: [795.446 mm, 43.057 mm, 28.224 mm], z: [-0.039936, 0.039936, -0.998404], x: [0.923295, 0.383484, -0.021592])
+  sketch c5 on b5 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_5 = revolve(c5, axis: y)
+  frame b6 = place(origin: [799.488 mm, 27.96 mm, 27.459 mm], z: [-0.039936, 0.039936, -0.998404], x: [0.990671, 0.131873, -0.034352])
+  sketch c6 on b6 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_6 = revolve(c6, axis: y)
+  // גלי השרשורי, קטע 2.1
+  frame f1_1 = place(origin: [800 mm, 16.031 mm, 26.961 mm], z: [0.000000, -0.039968, 0.999201], x: [-1.000000, -0.000000, 0.000000])
+  sketch s1_1 on f1_1 { w = path([13.5 mm, 0], line([14.2 mm, 0]), spline([[16 mm, 7.5 mm], [14.2 mm, 15 mm], [16 mm, 22.5 mm], [14.2 mm, 30 mm], [16 mm, 37.5 mm], [14.2 mm, 45 mm], [16 mm, 52.5 mm], [14.2 mm, 60 mm], [16 mm, 67.5 mm], [14.2 mm, 75 mm], [16 mm, 82.5 mm], [14.2 mm, 90 mm], [16 mm, 97.5 mm], [14.2 mm, 105 mm], [16 mm, 112.5 mm], [14.2 mm, 120 mm], [16 mm, 127.5 mm], [14.2 mm, 135 mm], [16 mm, 142.5 mm], [14.2 mm, 150 mm], [16 mm, 157.5 mm], [14.2 mm, 165 mm], [16 mm, 172.5 mm], [14.2 mm, 180 mm], [16 mm, 187.5 mm], [14.2 mm, 195 mm], [16 mm, 202.5 mm], [14.2 mm, 210 mm], [16 mm, 217.5 mm], [14.2 mm, 225 mm], [16 mm, 232.5 mm], [14.2 mm, 240 mm], [16 mm, 247.5 mm], [14.2 mm, 255 mm], [16 mm, 262.5 mm], [14.2 mm, 270 mm], [16 mm, 277.5 mm], [14.2 mm, 285 mm], [16 mm, 292.5 mm], [14.2 mm, 300 mm], [16 mm, 307.5 mm], [14.2 mm, 315 mm], [16 mm, 322.5 mm], [14.2 mm, 330 mm], [16 mm, 337.5 mm], [14.2 mm, 345 mm], [16 mm, 352.5 mm], [14.2 mm, 360 mm], [16 mm, 367.5 mm], [14.2 mm, 375 mm], [16 mm, 382.5 mm], [14.2 mm, 390 mm], [16 mm, 397.5 mm], [14.2 mm, 405 mm], [16 mm, 412.5 mm], [14.2 mm, 420 mm], [16 mm, 427.5 mm], [14.2 mm, 435 mm], [16 mm, 442.5 mm], [14.2 mm, 450 mm], [16 mm, 457.5 mm], [14.2 mm, 465 mm], [16 mm, 472.5 mm], [14.2 mm, 480 mm], [16 mm, 487.5 mm], [14.2 mm, 495 mm], [16 mm, 502.5 mm], [14.2 mm, 510 mm], [16 mm, 517.5 mm], [14.2 mm, 525 mm], [16 mm, 532.5 mm], [14.2 mm, 540 mm], [16 mm, 547.5 mm], [14.2 mm, 555 mm], [16 mm, 562.5 mm], [14.2 mm, 570 mm], [16 mm, 577.5 mm], [14.2 mm, 585 mm], [16 mm, 592.5 mm], [14.2 mm, 600 mm], [16 mm, 607.5 mm], [14.2 mm, 615 mm], [16 mm, 622.5 mm], [14.2 mm, 630 mm], [16 mm, 637.5 mm], [14.2 mm, 645 mm], [16 mm, 652.5 mm], [14.2 mm, 660 mm], [16 mm, 667.5 mm], [14.2 mm, 675 mm], [16 mm, 682.5 mm], [14.2 mm, 690 mm], [16 mm, 697.5 mm], [14.2 mm, 705 mm], [16 mm, 712.5 mm], [14.2 mm, 720 mm], [16 mm, 727.5 mm], [14.2 mm, 735 mm], [16 mm, 742.5 mm], [14.2 mm, 750 mm], [16 mm, 757.5 mm], [14.2 mm, 765 mm], [16 mm, 772.5 mm], [14.2 mm, 780 mm], [16 mm, 787.5 mm], [14.2 mm, 795 mm], [16 mm, 802.5 mm], [14.2 mm, 810 mm], [16 mm, 817.5 mm], [14.2 mm, 825 mm], [16 mm, 832.5 mm], [14.2 mm, 840 mm], [16 mm, 847.5 mm], [14.2 mm, 855 mm]]), line([13.5 mm, 855 mm])) }
+  waves_2_1 = revolve(s1_1, axis: y)
+  frame b7 = place(origin: [800 mm, -850.006 mm, -8.168 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -0.166764, 0.985997])
+  sketch c7 on b7 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_7 = revolve(c7, axis: y)
+  frame b8 = place(origin: [800 mm, -864.613 mm, -12.608 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -0.410209, 0.911992])
+  sketch c8 on b8 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_8 = revolve(c8, axis: y)
+  frame b9 = place(origin: [800 mm, -877.626 mm, -20.591 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -0.627096, 0.778942])
+  sketch c9 on b9 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_9 = revolve(c9, axis: y)
+  frame b10 = place(origin: [800 mm, -888.203 mm, -31.6 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -0.803383, 0.595462])
+  sketch c10 on b10 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_10 = revolve(c10, axis: y)
+  frame b11 = place(origin: [800 mm, -895.659 mm, -44.922 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -0.927658, 0.373431])
+  sketch c11 on b11 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_11 = revolve(c11, axis: y)
+  frame b12 = place(origin: [800 mm, -899.512 mm, -59.695 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -0.991874, 0.127222])
+  sketch c12 on b12 { g = circle(r: 2.6 mm, center: [13.4 mm, 0]) }
+  bend_12 = revolve(c12, axis: y)
+  // גלי השרשורי, קטע 3.1
+  frame f2_1 = place(origin: [800 mm, -900 mm, -69.164 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000])
+  sketch s2_1 on f2_1 { w = path([13.5 mm, 0], line([14.2 mm, 0]), spline([[16 mm, 7.5 mm], [14.2 mm, 15 mm], [16 mm, 22.5 mm], [14.2 mm, 30 mm], [16 mm, 37.5 mm], [14.2 mm, 45 mm], [16 mm, 52.5 mm], [14.2 mm, 60 mm], [16 mm, 67.5 mm], [14.2 mm, 75 mm], [16 mm, 82.5 mm], [14.2 mm, 90 mm], [16 mm, 97.5 mm], [14.2 mm, 105 mm], [16 mm, 112.5 mm], [14.2 mm, 120 mm], [16 mm, 127.5 mm], [14.2 mm, 135 mm], [16 mm, 142.5 mm], [14.2 mm, 150 mm], [16 mm, 157.5 mm], [14.2 mm, 165 mm], [16 mm, 172.5 mm], [14.2 mm, 180 mm], [16 mm, 187.5 mm], [14.2 mm, 195 mm], [16 mm, 202.5 mm], [14.2 mm, 210 mm], [16 mm, 217.5 mm], [14.2 mm, 225 mm], [16 mm, 232.5 mm], [14.2 mm, 240 mm], [16 mm, 247.5 mm], [14.2 mm, 255 mm], [16 mm, 262.5 mm], [14.2 mm, 270 mm], [16 mm, 277.5 mm], [14.2 mm, 285 mm], [16 mm, 292.5 mm], [14.2 mm, 300 mm], [16 mm, 307.5 mm], [14.2 mm, 315 mm], [16 mm, 322.5 mm], [14.2 mm, 330 mm], [16 mm, 337.5 mm], [14.2 mm, 345 mm], [16 mm, 352.5 mm], [14.2 mm, 360 mm], [16 mm, 367.5 mm], [14.2 mm, 375 mm], [16 mm, 382.5 mm], [14.2 mm, 390 mm], [16 mm, 397.5 mm], [14.2 mm, 405 mm], [16 mm, 412.5 mm], [14.2 mm, 420 mm], [16 mm, 427.5 mm], [14.2 mm, 435 mm], [16 mm, 442.5 mm], [14.2 mm, 450 mm], [16 mm, 457.5 mm], [14.2 mm, 465 mm], [16 mm, 472.5 mm], [14.2 mm, 480 mm], [16 mm, 487.5 mm], [14.2 mm, 495 mm], [16 mm, 502.5 mm], [14.2 mm, 510 mm], [16 mm, 517.5 mm], [14.2 mm, 525 mm], [16 mm, 532.5 mm], [14.2 mm, 540 mm], [16 mm, 547.5 mm], [14.2 mm, 555 mm], [16 mm, 562.5 mm], [14.2 mm, 570 mm], [16 mm, 577.5 mm], [14.2 mm, 585 mm], [16 mm, 592.5 mm], [14.2 mm, 600 mm], [16 mm, 607.5 mm], [14.2 mm, 615 mm], [16 mm, 622.5 mm], [14.2 mm, 630 mm], [16 mm, 637.5 mm], [14.2 mm, 645 mm], [16 mm, 652.5 mm], [14.2 mm, 660 mm], [16 mm, 667.5 mm], [14.2 mm, 675 mm], [16 mm, 682.5 mm], [14.2 mm, 690 mm], [16 mm, 697.5 mm], [14.2 mm, 705 mm], [16 mm, 712.5 mm], [14.2 mm, 720 mm], [16 mm, 727.5 mm], [14.2 mm, 735 mm], [16 mm, 742.5 mm], [14.2 mm, 750 mm], [16 mm, 757.5 mm], [14.2 mm, 765 mm], [16 mm, 772.5 mm], [14.2 mm, 780 mm], [16 mm, 787.5 mm], [14.2 mm, 795 mm], [16 mm, 802.5 mm], [14.2 mm, 810 mm], [16 mm, 817.5 mm], [14.2 mm, 825 mm], [16 mm, 832.5 mm], [14.2 mm, 840 mm], [16 mm, 847.5 mm], [14.2 mm, 855 mm], [16 mm, 862.5 mm], [14.2 mm, 870 mm], [16 mm, 877.5 mm], [14.2 mm, 885 mm], [16 mm, 892.5 mm], [14.2 mm, 900 mm]]), line([13.5 mm, 900 mm])) }
+  waves_3_1 = revolve(s2_1, axis: y)
+  // גלי השרשורי, קטע 3.2
+  frame f2_2 = place(origin: [800 mm, -900 mm, -969.164 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000])
+  sketch s2_2 on f2_2 { w = path([13.5 mm, 0], line([14.2 mm, 0]), spline([[16 mm, 7.5 mm], [14.2 mm, 15 mm], [16 mm, 22.5 mm], [14.2 mm, 30 mm], [16 mm, 37.5 mm], [14.2 mm, 45 mm], [16 mm, 52.5 mm], [14.2 mm, 60 mm], [16 mm, 67.5 mm], [14.2 mm, 75 mm], [16 mm, 82.5 mm], [14.2 mm, 90 mm], [16 mm, 97.5 mm], [14.2 mm, 105 mm], [16 mm, 112.5 mm], [14.2 mm, 120 mm], [16 mm, 127.5 mm], [14.2 mm, 135 mm], [16 mm, 142.5 mm], [14.2 mm, 150 mm], [16 mm, 157.5 mm], [14.2 mm, 165 mm], [16 mm, 172.5 mm], [14.2 mm, 180 mm], [16 mm, 187.5 mm], [14.2 mm, 195 mm], [16 mm, 202.5 mm], [14.2 mm, 210 mm], [16 mm, 217.5 mm], [14.2 mm, 225 mm], [16 mm, 232.5 mm], [14.2 mm, 240 mm], [16 mm, 247.5 mm], [14.2 mm, 255 mm], [16 mm, 262.5 mm], [14.2 mm, 270 mm], [16 mm, 277.5 mm], [14.2 mm, 285 mm], [16 mm, 292.5 mm], [14.2 mm, 300 mm], [16 mm, 307.5 mm], [14.2 mm, 315 mm], [16 mm, 322.5 mm], [14.2 mm, 330 mm], [16 mm, 337.5 mm], [14.2 mm, 345 mm], [16 mm, 352.5 mm], [14.2 mm, 360 mm], [16 mm, 367.5 mm], [14.2 mm, 375 mm], [16 mm, 382.5 mm], [14.2 mm, 390 mm], [16 mm, 397.5 mm], [14.2 mm, 405 mm], [16 mm, 412.5 mm], [14.2 mm, 420 mm], [16 mm, 427.5 mm], [14.2 mm, 435 mm], [16 mm, 442.5 mm], [14.2 mm, 450 mm], [16 mm, 457.5 mm], [14.2 mm, 465 mm], [16 mm, 472.5 mm], [14.2 mm, 480 mm], [16 mm, 487.5 mm], [14.2 mm, 495 mm], [16 mm, 502.5 mm], [14.2 mm, 510 mm], [16 mm, 517.5 mm], [14.2 mm, 525 mm], [16 mm, 532.5 mm], [14.2 mm, 540 mm], [16 mm, 547.5 mm], [14.2 mm, 555 mm], [16 mm, 562.5 mm], [14.2 mm, 570 mm], [16 mm, 577.5 mm], [14.2 mm, 585 mm], [16 mm, 592.5 mm], [14.2 mm, 600 mm], [16 mm, 607.5 mm], [14.2 mm, 615 mm], [16 mm, 622.5 mm], [14.2 mm, 630 mm], [16 mm, 637.5 mm], [14.2 mm, 645 mm], [16 mm, 652.5 mm], [14.2 mm, 660 mm], [16 mm, 667.5 mm], [14.2 mm, 675 mm], [16 mm, 682.5 mm], [14.2 mm, 690 mm], [16 mm, 697.5 mm], [14.2 mm, 705 mm], [16 mm, 712.5 mm], [14.2 mm, 720 mm], [16 mm, 727.5 mm], [14.2 mm, 735 mm], [16 mm, 742.5 mm], [14.2 mm, 750 mm], [16 mm, 757.5 mm], [14.2 mm, 765 mm], [16 mm, 772.5 mm], [14.2 mm, 780 mm], [16 mm, 787.5 mm], [14.2 mm, 795 mm], [16 mm, 802.5 mm], [14.2 mm, 810 mm], [16 mm, 817.5 mm], [14.2 mm, 825 mm]]), line([13.5 mm, 825 mm])) }
+  waves_3_2 = revolve(s2_2, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

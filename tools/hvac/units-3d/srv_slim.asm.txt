@@ -1,0 +1,22 @@
+partdown 3
+assembly "גז, חשמל וניקוז" {
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  use rods = part("srv_rods_slim.part")
+  use gas = part("srv_gas_slim.part")
+  use liquid = part("srv_liquid_slim.part")
+  use comm = part("srv_comm_slim.part")
+  use isolator = part("srv_isolator_slim.part")
+  use feed = part("srv_feed_slim.part")
+  use drain = part("srv_drain_slim.part")
+  use trap = part("srv_trap_slim.part")
+  joint j_rods = fixed(o, rods.o, same_way: true)
+  joint j_gas = fixed(o, gas.o, same_way: true)
+  joint j_liquid = fixed(o, liquid.o, same_way: true)
+  joint j_comm = fixed(o, comm.o, same_way: true)
+  joint j_isolator = fixed(o, isolator.o, same_way: true)
+  joint j_feed = fixed(o, feed.o, same_way: true)
+  joint j_drain = fixed(o, drain.o, same_way: true)
+  joint j_trap = fixed(o, trap.o, same_way: true)
+  use clips = part("srv_clips_slim.part")
+  joint j_clips = fixed(o, clips.o, same_way: true)
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "חבק נירוסטה לשרוול (להמחשה)" {
+  material "304 stainless" (density: 8000 kg/m3)
+  color "#b9bfc3"
+  bought
+  // rough: הצורה להמחשה בלבד
+  sketch half on xz { band = rect(1.6 mm, 12 mm, center: [126 mm, -82 mm]) }
+  band = revolve(half, axis: y)
+  // בורג ההידוק
+  sketch screw_plan on xy(-88 mm) { screw = rect(24 mm, 12 mm, center: [0, 131 mm], corner: 2 mm) }
+  screw = extrude(screw_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

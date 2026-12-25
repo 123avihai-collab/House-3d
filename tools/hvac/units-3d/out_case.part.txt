@@ -1,0 +1,38 @@
+partdown 3
+part "מעטפת חיצונית" {
+  material "1018 steel"
+  param m = 20 kg "משקל המעטפת"
+  mass m
+  color "#e8e6de"
+  bought
+  // rough: רוחב, עומק וגובה לפי הנתונים. הפתחים, החריצים והחלוקה להמחשה בלבד
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  param fd = 560 mm "קוטר מאוורר, להמחשה"
+  param s = 250 mm "תא המדחס, להמחשה"
+  let fx = -s / 2
+  let fz = (h + 11 mm) / 2
+  // המעטפת, קטנה ב-4 מ"מ מכל צד כדי שהמכסה יקבע את מידת החוץ
+  sketch plan on xy(35 mm) { outline = rect(w - 8 mm, d - 22 mm, center: [0, d / 2 + 7 mm], corner: 16 mm) }
+  body = extrude(plan, h - 57 mm)
+  hollow = shell(open: body.top, wall: 3 mm)
+  // פתח המאוורר
+  sketch mouth_plan on xz(-10 mm) { mouth = circle(d: fd + 24 mm, center: [fx, fz]) }
+  mouth = cut(mouth_plan, depth: 20 mm)
+  // פתח הסוללה מאחור ומצד שמאל
+  sketch back_plan on xz(-d + 20 mm) { back = rect(w - s - 70 mm, h - 130 mm, center: [-s / 2 - 5 mm, h / 2 + 5 mm], corner: 6 mm) }
+  back_window = cut(back_plan, depth: 30 mm)
+  sketch left_plan on yz(-w / 2 + 20 mm) { left = rect(d - 130 mm, h - 130 mm, center: [d / 2 + 30 mm, h / 2 + 5 mm], corner: 6 mm) }
+  left_window = cut(left_plan, depth: 30 mm)
+  // תא ברזי השירות וחריצי אוורור בצד ימין
+  sketch right_plan on yz(w / 2 - 20 mm) {
+    bay = rect(130 mm, 170 mm, center: [d - 110 mm, 150 mm], corner: 8 mm)
+  }
+  right_openings = cut(right_plan, depth: 40 mm, both: true)
+  // קו ההפרדה של פנל השירות בחזית
+  sketch seam_plan on xz(-17 mm) { seam = rect(2.5 mm, h - 80 mm, center: [w / 2 - s + 25 mm, h / 2 + 5 mm]) }
+  seam = cut(seam_plan, depth: 2.2 mm)
+  frame fan_center = place(origin: [fx, 0, fz], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "סוללת קירור (להמחשה)" {
+  material "Aluminum fin block" (density: 280 kg/m3)
+  color "#c2c9cc"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  // סוללה משופעת מעל מגש הניקוז
+  let y1 = d * 0.12 + 20 mm
+  let y2 = d * 0.4
+  let z1 = 26 mm
+  let z2 = h - 22 mm
+  sketch side_view on yz { slab = polygon([[y1, z1], [y1 + 50 mm, z1], [y2, z2], [y2 - 50 mm, z2]]) }
+  coil = extrude(side_view, w - 130 mm, both: true)
+  sketch fin_plan on coil.side(slab.edge[3]) at [0, (y1 + y2 - 50 mm) / 2, (z1 + z2) / 2] { fins = repeat(rect(4 mm, d), at: row(from: [-w / 2 + 80 mm, 0], to: [w / 2 - 80 mm, 0], count: 60)) }
+  fins = cut(fin_plan, depth: 6 mm)
+  sketch tube_plan on yz(w / 2 - 66 mm) { tubes = repeat(circle(d: 10 mm, center: [y1 + 25 mm, z1 + 14 mm]), at: row(from: [0, 0], to: [(y2 - y1 - 50 mm) * 0.86, (z2 - z1) * 0.86], count: 7)) }
+  tubes = extrude(tube_plan, 14 mm)
+  color tubes "#b8713d"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

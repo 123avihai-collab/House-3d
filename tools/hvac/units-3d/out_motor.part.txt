@@ -1,0 +1,19 @@
+partdown 3
+part "מנוע המאוורר ותושבת (להמחשה)" {
+  material "1018 steel"
+  color "#7f868a"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  param s = 250 mm "תא המדחס, להמחשה"
+  let fx = -s / 2
+  let fz = (h + 11 mm) / 2
+  sketch motor_plan on xz(-122 mm) { motor = circle(d: 110 mm, center: [fx, fz]) }
+  motor = extrude(motor_plan, 80 mm, down: true)
+  soft = fillet(edges(motor.start, motor.sides), 6 mm)
+  sketch bracket_plan on xz(-190 mm) { bars = repeat(rect(28 mm, h - 90 mm, center: [fx, h / 2 + 5 mm]), at: [[-38 mm, 0], [38 mm, 0]]) }
+  bracket = extrude(bracket_plan, 6 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

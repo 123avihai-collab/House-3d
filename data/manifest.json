@@ -79,6 +79,7 @@
   "electricalReview": "data/electrical/review.json",
   "hvac": "data/hvac/hvac.json",
   "hvacDisplay": "data/hvac/display.json",
+ "hvacBodies": "data/hvac/bodies.json",
   "hvacCalc": "data/hvac/calc.json",
   "electricalPoints": "data/electrical/points.json",
   "voice": "data/config/voice.json",

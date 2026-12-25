@@ -1,0 +1,13 @@
+partdown 3
+part "קופסת חיבור, 12 ס״מ" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb5b8"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). עובי הפח להמחשה
+  sketch plan on xz(2.5 mm) { outline = rect(700 mm, 180 mm, center: [0, 100 mm]) }
+  body = extrude(plan, 117.5 mm)
+  hollow = shell(open: body.start, wall: 6 mm)
+  sketch out_plan on xz(100 mm) { out = rect(680 mm, 140 mm, center: [0, 100 mm]) }
+  outlet = cut(out_plan, depth: 40 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

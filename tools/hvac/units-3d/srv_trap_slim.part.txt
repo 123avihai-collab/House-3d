@@ -1,0 +1,12 @@
+partdown 3
+part "מחסום רצפה (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#d5d8d9"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  sketch plan on xy(-1820 mm) { outline = rect(150 mm, 150 mm, center: [800 mm, -900 mm], corner: 8 mm) }
+  plate = extrude(plan, 14 mm)
+  sketch cup_plan on plate.end { cup = circle(d: 48 mm, center: [800 mm, -900 mm]) - circle(d: 34 mm, center: [800 mm, -900 mm]) }
+  cup = extrude(cup_plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

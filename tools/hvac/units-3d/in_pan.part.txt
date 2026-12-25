@@ -1,0 +1,15 @@
+partdown 3
+part "מגש ניקוז (להמחשה)" {
+  material "EPS foam" (density: 30 kg/m3)
+  color "#5b6266"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  sketch plan on xy(11 mm) { outline = rect(w - 60 mm, d * 0.42, center: [0, d * 0.25 + 14 mm], corner: 12 mm) }
+  pan = extrude(plan, 26 mm)
+  sketch water_plan on pan.top { outline = rect(w - 90 mm, d * 0.42 - 30 mm, center: [0, d * 0.25 + 14 mm], corner: 8 mm) }
+  water = cut(water_plan, depth: 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

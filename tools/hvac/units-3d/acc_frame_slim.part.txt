@@ -1,0 +1,11 @@
+partdown 3
+part "מסגרת גריל חזרה ושירות 950×970" {
+  material "Aluminum fin block" (density: 280 kg/m3)
+  color "#e4e4df"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). הצירים להמחשה
+  sketch plan on xy(-320 mm) { outline = rect(950 mm, 970 mm, center: [0, 485 mm]) - rect(890 mm, 910 mm, center: [0, 485 mm]) }
+  rim = extrude(plan, 20 mm)
+  frame hinge = place(origin: [0, 937 mm, -320 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

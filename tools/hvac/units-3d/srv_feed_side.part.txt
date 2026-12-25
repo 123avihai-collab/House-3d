@@ -1,0 +1,12 @@
+partdown 3
+part "הזנת חשמל 3×2.5 בצינור 20" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#3f7fb8"
+  bought
+  // rough: סוג הכבל וקוטר הצינור לפי נתוני החשמל (הצעה, לאישור חשמלאי). המסלול להמחשה
+  conduit = tube(along: [[495 mm, 1220 mm, 250 mm], [495 mm, 490 mm, 250 mm], [495 mm, 490 mm, 125 mm], [375 mm, 490 mm, 125 mm]], d: 20 mm, bend: 45 mm)
+  sketch wire_plan on xz(-1220 mm) { wire = circle(d: 12 mm, center: [495 mm, 250 mm]) }
+  wire = extrude(wire_plan, 70 mm, down: true)
+  color wire "#2a2d2f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

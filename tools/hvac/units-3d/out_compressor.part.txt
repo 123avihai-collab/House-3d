@@ -1,0 +1,24 @@
+partdown 3
+part "מדחס בתוך התא (להמחשה)" {
+  material "Compressor shell" (density: 1100 kg/m3)
+  color "#33383b"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1100 mm "רוחב לפי הנתונים"
+  param d = 460 mm "עומק לפי הנתונים"
+  param h = 870 mm "גובה לפי הנתונים"
+  param s = 250 mm "תא המדחס, להמחשה"
+  let cx = w / 2 - s / 2 + 5 mm
+  let ch = h * 0.42
+  sketch wall_plan on xy(40 mm) { wall = rect(3 mm, d - 60 mm, center: [w / 2 - s, d / 2 + 5 mm]) }
+  wall = extrude(wall_plan, h - 75 mm)
+  sketch base_plan on xy(38 mm) { base = rect(s - 12 mm, 200 mm, center: [w / 2 - s / 2 - 5 mm, d * 0.42]) }
+  base = extrude(base_plan, 8 mm)
+  sketch drum_plan on xy(44 mm) { drum = circle(d: 140 mm, center: [cx - 15 mm, d * 0.42]) }
+  drum = extrude(drum_plan, ch)
+  drum_soft = fillet(edges(drum.end, drum.sides), 28 mm)
+  sketch tank_plan on xy(44 mm) { tank = circle(d: 56 mm, center: [cx + 72 mm, d * 0.42]) }
+  tank = extrude(tank_plan, ch * 0.75)
+  tank_soft = fillet(edges(tank.end, tank.sides), 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

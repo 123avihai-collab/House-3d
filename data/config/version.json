@@ -1,16 +1,22 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 87,
+ "model": 88,
  "date": "25.12.2026",
- "time": "19:05",
+ "time": "19:10",
  "note": "המטבח נכנס לבית (עיצוב ראשון), וכפתור עריכה שפותח כל מערכת ב-3D Builds מעל המודל",
  "history": [
   {
+   "model": 88,
+   "date": "25.12.2026",
+   "time": "19:10",
+   "note": "המטבח נכנס לבית (עיצוב ראשון), וכפתור עריכה שפותח כל מערכת ב-3D Builds מעל המודל"
+  },
+  {
    "model": 87,
    "date": "25.12.2026",
-   "time": "19:05",
-   "note": "המטבח נכנס לבית (עיצוב ראשון), וכפתור עריכה שפותח כל מערכת ב-3D Builds מעל המודל"
+   "time": "18:59",
+   "note": "המזגנים מ-3D Builds בתוך המודל: מאיידים, מדחסים, ג'טים, גרילים, צנרת וניקוז לבן בשיפוע. תוכניות המיזוג גם בלשונית תוכניות"
   },
   {
    "model": 86,

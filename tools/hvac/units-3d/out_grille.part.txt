@@ -1,0 +1,24 @@
+partdown 3
+part "סבכת מאוורר (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#4b4f52"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param fd = 560 mm "קוטר מאוורר, להמחשה"
+  // טבעות וחישורים מעוקלים, כמו סבכה של מדחס ביתי
+  sketch web_plan on xz(-10 mm) {
+    ring_a = circle(d: fd) - circle(d: fd - 8 mm)
+    ring_b = circle(d: fd * 0.86) - circle(d: fd * 0.86 - 7 mm)
+    ring_c = circle(d: fd * 0.72) - circle(d: fd * 0.72 - 7 mm)
+    ring_d = circle(d: fd * 0.58) - circle(d: fd * 0.58 - 7 mm)
+    ring_e = circle(d: fd * 0.44) - circle(d: fd * 0.44 - 7 mm)
+    cap = circle(d: fd * 0.26)
+    arms = spin(stroke([fd * 0.12, 0], arc([fd * 0.44, fd * 0.22], radius: fd * 0.5, way: ccw), width: 5 mm), count: 20)
+  }
+  web = extrude(web_plan, 7 mm)
+  // הטבעת ההיקפית שיושבת על החזית
+  sketch rim_plan on xz(-18 mm) { rim = circle(d: fd + 44 mm) - circle(d: fd - 3 mm) }
+  rim = extrude(rim_plan, 17 mm)
+  soft = fillet(edges(near: [fd / 2 + 22 mm, -1 mm, 0]), 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

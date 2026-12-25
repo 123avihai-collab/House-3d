@@ -1,0 +1,12 @@
+partdown 3
+part "מוטות תלייה M10" {
+  material "1018 steel"
+  color "#8d9396"
+  bought
+  // rough: קוטר, מרחק מהקצה וגובה התקרה לפי הנתונים. האומים להמחשה
+  sketch plan on xy(130 mm) { rods = repeat(circle(d: 10 mm), at: [[-403 mm, 80 mm], [-403 mm, 540 mm], [403 mm, 80 mm], [403 mm, 540 mm]]) }
+  rods = extrude(plan, 150 mm)
+  sketch nut_plan on xy(146 mm) { nuts = repeat(ngon(6, across: 17 mm), at: [[-403 mm, 80 mm], [-403 mm, 540 mm], [403 mm, 80 mm], [403 mm, 540 mm]]) }
+  nuts = extrude(nut_plan, 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

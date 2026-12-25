@@ -3,7 +3,7 @@ import { ic } from './icons.js';
 // "עריכת מערכות" (Avihai 25.12.2026: "אני ארצה תמיד את הגישה ל-3D builds … להשאיר לי איזה מתג מעבר לעריכת המודל, לעריכת המזגן … כל דבר חייב את הקישור אליו"):
 // every system of the house that has a 3D Builds design opens here, live, over the model – from the list and from the card of an element.
 // The list, what of each design is in the model and which version of it: data/config/systems.json. A design does not flow into the house by itself: it is rebuilt with the tool named there.
-const STATE = { in: 'במודל', part: 'חלק במודל', apart: 'המודל מצויר מהתוכנית', trial: 'בניסוי', none: 'עוד לא במודל' };
+const STATE = { in: 'במודל', part: 'חלק במודל', trial: 'בניסוי', none: 'עוד לא במודל' };
 export class SystemsView {
   constructor(app, h) { this.app = app; this.h = h; this.S = app.data.systems; }
   get on() { return !!this.el; }

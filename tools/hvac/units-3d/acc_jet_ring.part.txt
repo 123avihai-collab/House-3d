@@ -1,0 +1,23 @@
+partdown 3
+part "בית הג׳ט, קוטר 240 (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#f1f1ed"
+  bought
+  // rough: הקוטר 240 (תעלה + 4 ס״מ) והמיקום לפי הנתונים. הצורה להמחשה
+  // מרכז הכדור 70 מ"מ לפני קצה התעלה, לפי הנתונים
+  // גוף שנכנס לגבס, ומסגרת דקה שמכסה את החור
+  sketch half on xz { profile = polygon([[0, -66 mm], [111 mm, -66 mm], [111 mm, 3 mm], [120 mm, 3 mm], [120 mm, 7 mm], [117 mm, 12 mm], [112 mm, 15 mm], [0, 15 mm]]) }
+  ring = revolve(half, axis: y)
+  // מושב הכדור
+  sketch ballcut on xz { c = circle(r: 107 mm) & rect(107 mm, 300 mm, center: [53.5 mm, 0]) }
+  socket = cut(ballcut, axis: y)
+  sketch bore_plan on xy(-66 mm) { bore = circle(d: 200 mm) }
+  bore = cut(bore_plan, depth: 40 mm, both: true)
+  // חריץ לאטם
+  sketch groove_half on xz { groove = rect(10 mm, 4 mm, center: [105 mm, 9 mm]) }
+  groove = cut(groove_half, axis: y)
+  // צווארון שנכנס לתוך השרוול
+  sketch neck_half on xz { neck = polygon([[95 mm, -105 mm], [99 mm, -105 mm], [99 mm, -70 mm], [111 mm, -70 mm], [111 mm, -64 mm], [95 mm, -64 mm]]) }
+  neck = revolve(neck_half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

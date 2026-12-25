@@ -1,5 +1,5 @@
 {
- "_doc": "js/ui/systems.js: כל מערכת בבית שיש לה עיצוב ב-3D Builds. state: in / part / apart / trial / none. synced = הגרסה של העיצוב שממנה נבנה מה שבמודל (get_artifact version, ו-sha256 של project/main.asm.txt). tool = איך מעדכנים. הכלל: CLAUDE.md סעיף 8.",
+ "_doc": "js/ui/systems.js: כל מערכת בבית שיש לה עיצוב ב-3D Builds. state: in / part / trial / none. synced = הגרסה של העיצוב שממנה נבנה מה שבמודל (get_artifact version, ו-sha256 של project/main.asm.txt). tool = איך מעדכנים. הכלל: CLAUDE.md סעיף 8.",
  "note": "שינוי בעיצוב לא נכנס לבית לבד. אחרי שמשנים, כותבים בצ'אט \"עדכן\" ואת שם המערכת.",
  "later": "בריכה ומערכות נוספות יופיעו פה כשיהיה להן עיצוב.",
  "systems": [
@@ -55,8 +55,8 @@
    "design": "מזגני הבית: יחידות, תעלות, גז, חשמל וניקוז",
    "link": "https://claude.ai/artifact/4YbXbFciJUJ1knJN99JoyA",
    "slug": "1cb4c04a-1865-4d74-8a04-1bb0c3d91419",
-   "state": "apart",
-   "inModel": "בבית המזגנים מצוירים מתוכנית המיזוג והחישוב. העיצוב מראה איך היחידות בנויות.",
+   "state": "in",
+   "inModel": "המאיידים, המדחסים, הג'טים והגרילים מהעיצוב. הצעה, לאישור יועץ מיזוג.",
    "layers": [
     "hvacUnits",
     "hvacDucts",
@@ -65,7 +65,7 @@
     "hvacDrains",
     "hvacRoof"
    ],
-   "tool": "tools/hvac/propose_hvac.py",
+   "tool": "tools/hvac/pack_units.py, tools/hvac/propose_hvac.py",
    "synced": {
     "version": "1798217891-a07b",
     "main": "2c377a2c0ccfa73a70c0a725daf15ae5058e2b2441d8e55ec591d176daf2bb62",

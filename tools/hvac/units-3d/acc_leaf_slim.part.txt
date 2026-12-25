@@ -1,0 +1,15 @@
+partdown 3
+part "כנף נפתחת: גריל חזרה ופתח שירות" {
+  material "Aluminum fin block" (density: 280 kg/m3)
+  color "#f2f2ee"
+  bought
+  // rough: המידות לפי קובץ הנתונים (הצעה, הציוד עוד לא נבחר). הלמלות, הצירים והנעילות להמחשה
+  sketch plan on xy { outline = rect(884 mm, 904 mm, center: [0, -452 mm]) - rect(834 mm, 854 mm, center: [0, -452 mm]) }
+  rim = extrude(plan, 20 mm)
+  sketch vane_plan on yz { vane = repeat(turn(rect(26 mm, 2 mm), 35 deg), at: row(from: [-859 mm, 10 mm], to: [-45 mm, 10 mm], count: 21)) }
+  vanes = extrude(vane_plan, 838 mm, both: true)
+  sketch bar_plan on xy(6 mm) { bars = repeat(rect(4 mm, 858 mm, center: [0, -452 mm]), at: row(from: [-221 mm, 0], to: [221 mm, 0], count: 2)) }
+  bars = extrude(bar_plan, 8 mm)
+  latches = hole(rim.start, at: [[-294.667 mm, 891.5 mm], [294.667 mm, 891.5 mm]], d: 9 mm, depth: 6 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

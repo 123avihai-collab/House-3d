@@ -1,0 +1,10 @@
+partdown 3
+part "כבל למדחס 5×1.5, קוטר 12" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#e08a2c"
+  bought
+  // rough: קוטר וסוג הכבל לפי הנתונים. המסלול מקוצר להמחשה
+  cable = tube(along: [[375 mm, 410 mm, 80 mm], [1060 mm, 410 mm, 80 mm], [1060 mm, 410 mm, -1098 mm], [1060 mm, 621 mm, -1098 mm], [2167 mm, 621 mm, -1098 mm], [2167 mm, 200.5 mm, -1098 mm], [2167 mm, 200.5 mm, -1273 mm]], d: 12 mm, bend: 40 mm)
+  link = tube(along: [[2167 mm, 200.5 mm, -1453 mm], [2167 mm, 200.5 mm, -1670 mm], [2167 mm, 243 mm, -1670 mm], [2068 mm, 243 mm, -1670 mm]], d: 12 mm, bend: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

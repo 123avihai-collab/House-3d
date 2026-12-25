@@ -1,0 +1,10 @@
+partdown 3
+part "אטם גומי של הג׳ט (להמחשה)" {
+  material "EPDM" (density: 1200 kg/m3)
+  color "#2b2d2f"
+  bought
+  // rough: הצורה להמחשה בלבד
+  sketch half on xz { seal = rect(4.8 mm, 4 mm, center: [107.6 mm, 9 mm]) }
+  seal = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

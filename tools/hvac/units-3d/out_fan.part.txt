@@ -1,0 +1,21 @@
+partdown 3
+part "מאוורר (להמחשה)" {
+  material "Polypropylene" (density: 905 kg/m3)
+  color "#2f3437"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param fd = 560 mm "קוטר מאוורר, להמחשה"
+  let tip = fd / 2 - 6 mm
+  sketch hub_plan on xz(-48 mm) { hub = circle(d: fd * 0.22) }
+  hub = extrude(hub_plan, 70 mm, down: true)
+  nose = fillet(edges(hub.start, hub.sides), 14 mm)
+  // כנף מפותלת, תלולה ליד הציר ושטוחה בקצה
+  sketch root on yz(fd * 0.09) { outline = move(turn(rect(fd * 0.2, 7 mm, corner: 3 mm), 48 deg), by: [82 mm, 0]) }
+  sketch middle on yz(fd * 0.28) { outline = move(turn(rect(fd * 0.31, 6 mm, corner: 2.6 mm), 60 deg), by: [82 mm, 0]) }
+  sketch outer on yz(fd * 0.52) { outline = move(turn(rect(fd * 0.42, 4.5 mm, corner: 2 mm), 68 deg), by: [82 mm, 0]) }
+  blade = loft([root, middle, outer])
+  blades = spin(blade, count: 3, about: y)
+  sketch round_plan on xz { disc = circle(r: tip) }
+  trimmed = cut(round_plan, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "מכסה לוח החשמל (להמחשה)" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#9da5a9"
+  bought
+  // rough: הצורה להמחשה בלבד. המקום והמידות לא נמצאים בקובץ הנתונים, לאמת בדף היצרן
+  param w = 1400 mm "רוחב לפי הנתונים"
+  param d = 800 mm "עומק לפי הנתונים"
+  param h = 245 mm "גובה לפי הנתונים"
+  sketch plan on yz(w / 2 - 4 mm) { cover = rect(198 mm, h - 62 mm, center: [d - 170 mm, h / 2], corner: 5 mm) }
+  cover = extrude(plan, 4 mm)
+  screws = hole(cover.end, at: [[d - 255 mm, h / 2], [d - 85 mm, h / 2]], d: 6 mm, depth: 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

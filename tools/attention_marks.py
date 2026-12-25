@@ -44,6 +44,12 @@ for oid, elname, step, floor, whom, what, ask in CLASH:
     out.append(dict(id=f'A-{oid}', title=f'{oid} מול {shown}', floor=floor, step=step, whom=whom, what=what, ask=ask,
                     ringITM=[[round(x, 3), round(y, 3)] for x, y in X.exterior.coords[:-1]], bottomRel=round(z0, 3), topRel=round(z1, 3),
                     source=f"sources/architecture (openings.json {oid}: {o['heightSource']}); {shown}: K-21/K-31"))
+# U05: the gap between BW1 and BW2 (K-11) had no concrete under the window; the sill is closed as at the other basement windows, no detail in the sheets (#369)
+o = OP['U05']; bw = next(w for w in J('data/structure/framing.json')['basementWalls'] if w['id'] == o['host']); f = next(x for x in bw['infill'] if x['opening'] == 'U05' and x['kind'] == 'sill')
+fl = next(s['top'] for s in J('data/structure/framing.json')['slabs'] if s['id'] == 'BS1')
+out.append(dict(id='A-U05-sill', title='אדן בטון מתחת לחלון U05: השלמה שלנו', floor='unit', step='basementWalls', whom='קונסטרוקטור',
+                what='ב-K-11 יש רווח של 40 ס"מ בין קיר BW1 ל-BW2, במקום של חלון U05. אין בגיליונות פרט של מה שמתחת לחלון. במודל היה שם חור עד הרצפה, אל האדמה. נסגר בבטון כמו מתחת לשאר חלונות המרתף.',
+                ask='לאשר קיר בטון מתחת לחלון U05, עד ‎-1.30, וזיון שלו.', ringITM=f['ringITM'], bottomRel=fl, topRel=f['topRel'], source='sources/structure/k-11.dxf; tools/opening-overrides.json U05'))
 # B-8: K-41 dimension 327 next to the beam, K-42 draws it ~6.15 m (bar L=460) – the part beyond 3.27 m from B-1 (north part)
 R = J('data/structure/floor-roof.json'); b8 = next(b for b in R['ceiling']['beams'] if b['id'] == 'B-8')
 (E1, N1), (E2, N2) = b8['axisITM']; L = math.hypot(E2 - E1, N2 - N1); f = (L - 3.27) / L

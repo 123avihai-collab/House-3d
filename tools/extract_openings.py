@@ -288,6 +288,10 @@ def main():
         if o['id'] in OVR and OVR[o['id']].get('host', '') is None:
             o['host'] = None; o['note'] = (o.get('note', '') + ' ' + OVR[o['id']]['reason']).strip(); o['hostOverride'] = 'tools/opening-overrides.json'
             stats['noConcrete'] += 1; continue
+        if o['id'] in OVR and OVR[o['id']].get('cutITM'):   # between two wall corners: the gap of the sheet is given, with the evidence
+            v_ = OVR[o['id']]; w = next(x for x in walls[o['floor']] if x['id'] == v_['host'])
+            o.update(host=w['id'], hostThickness_m=v_['thickness_m'], cutITM=v_['cutITM'], hostOverride='tools/opening-overrides.json')
+            o['note'] = (o.get('note', '') + ' ' + v_['reason']).strip(); cut(w, Polygon(v_['cutITM']), o); stats['filledGap'] += 1; continue
         best = None
         for w in walls[o['floor']]:
             g = Polygon(w['footprintITM'], w.get('holesITM') or []).buffer(0)

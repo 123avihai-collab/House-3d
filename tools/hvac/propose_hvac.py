@@ -20,6 +20,7 @@ U = {u['id']: u for u in I['units']}; EQ = I['equipment']
 # ---------------- loads
 L = I['loads']; h = L['hall']; T = L['outside_C'] - L['inside_C']; area = lambda ids: sum(OP[i]['width_m'] * (OP[i]['headRel'] - OP[i]['sillRel']) for i in ids)
 gl = {k: area(v) for k, v in h['windows'].items()}; first = J('data/structure/floor-ground.json')['ceiling']['slab']
+big_ = {u['id'] for u in I['units'] if u['eq'] == 'big' or u.get('helps')}; second = [u for u in I['units'] if u.get('helps')]   # the units of the central space: the big one and those that help it
 low = Polygon([loc(p) for p in next(s for s in first if s['id'] == 'FS1').get('polygonITM') or next(s for s in first if s['id'] == 'FS1')['footprintITM']]).buffer(0)
 hall = ZP['G-LIV'].union(ZP['G-KIT']); lowA = hall.intersection(low).area; dbl = hall.area - lowA; gal = ZP[h['gallery']].area
 vol = dbl * h['doubleH_m'] + lowA * h['lowH_m'] + gal * h['galleryH_m']; roofA = dbl + gal; b = hall.bounds
@@ -35,9 +36,10 @@ flow = peak * L['sensibleShare'] / (0.335 * L['supplyDT_C'])
 load = {'status': L['status'], 'note': L['note'], 'area_m2': r3(hall.area), 'double_m2': r3(dbl), 'low_m2': r3(lowA), 'gallery_m2': r3(gal), 'volume_m3': round(vol), 'glass_m2': {k: round(v, 1) for k, v in gl.items()},
         'cases': cases, 'peak_W': peak, 'peak_BTU': round(peak * 3.412), 'heating_W': round(heat), 'flow_m3h': round(flow),
         'pick': '6 כ"ס', 'why': f'השיא יוצא {peak / 1000:.1f} קילוואט ({round(peak * 3.412 / 1000)} אלף BTU). יחידה של 6 כ"ס נותנת עד 14 קילוואט, כלומר רזרבה של {round((14000 / peak - 1) * 100)}%. 7 כ"ס לא נחוצים לפי ההנחות האלה'}
-chk('load/big', 14000 >= peak, f'עומס שיא {peak} ואט מול 14,000'); chk('flow/big', EQ['big']['flow_m3h'] >= flow * 0.9, f'ספיקה נדרשת {round(flow)} מול {EQ["big"]["flow_m3h"]} מ"ק לשעה')
+chk('load/big', 14000 >= peak, f'עומס שיא {peak} ואט מול 14,000'); FL_ = EQ['big']['flow_m3h'] + sum(EQ[u['eq']]['flow_m3h'] for u in second); chk('flow/big', FL_ >= flow, f'ספיקה נדרשת {round(flow)} מול {FL_} מ"ק לשעה')
 rooms = []
-for u in I['units'][1:]:
+for u in I['units']:
+    if u['id'] in big_: continue
     A = ZP[u['zone']].area; A += ZP[CLOSET[u['zone']]].area if u['zone'] in CLOSET else 0; W = A * L['rooms_Wm2'][u['floor']]; cap = {'s': 2500, 'm': 3500}[u['eq']]
     rooms.append({'unit': u['id'], 'area_m2': round(A, 1), 'load_W': round(W), 'unit_W': cap}); chk('load/' + u['id'], cap >= W * 0.98, f"{u['name']}: עומס {round(W)} ואט, יחידה {cap}")
 
@@ -89,8 +91,7 @@ for u in I['units']:
     chk('room/' + u['id'], zone.buffer(.06).contains(box(V[0], Uu[0], V[1], Uu[1])), f"{u['id']}: כל היחידה בתוך החדר")
     s = I['service']; m, back = s['margin_m'], s['back_m']; q = [[V[0] - m, V[1] + m], [Uu[0] - m, Uu[1] + m]]; ax = 0 if bx else 1; q[ax] = [q[ax][0] - back + m, q[ax][1] - m] if dr[ax] > 0 else [q[ax][0] + m, q[ax][1] + back - m]
     zz = zone.bounds; q = [[max(q[0][0], zz[0] + .03), min(q[0][1], zz[2] - .03)], [max(q[1][0], zz[1] + .03), min(q[1][1], zz[3] - .03)]]
-    if u['id'] == 'AC-5': q[1] = [10.83, 11.67]
-    if u['id'] == 'AC-6': q[1] = [5.685, 6.495]
+    if 'service_u' in u: q[1] = u['service_u']
     (a0, a1), (c0, c1) = q; f = s['frame_m']; y = [u['drop'], u['drop'] + s['panel_m']]
     fr = [B([a0, a1], [c0, c0 + f], y, 'grille'), B([a0, a1], [c1 - f, c1], y, 'grille'), B([a0, a0 + f], [c0 + f, c1 - f], y, 'grille'), B([a1 - f, a1], [c0 + f, c1 - f], y, 'grille')]
     k = max(4, round((c1 - c0) / .08)); fr += [B([a0 + f, a1 - f], [c0 + (i + .5) * (c1 - c0) / k - .004, c0 + (i + .5) * (c1 - c0) / k + .004], y, 'grille') for i in range(1, k - 1)]
@@ -131,14 +132,14 @@ for b_ in J('data/structure/floor-ground.json')['ceiling']['beams'] + J('data/st
     if a: chk('shaft/' + b_['id'], LineString([loc(p) for p in a]).buffer(b_['width_m'] / 2, cap_style=2).distance(hole) > 0, f"הפיר מחוץ לקורה {b_['id']}")
 for o in OP.values():
     if o['floor'] == 'first': c = loc(o['centerITM']); chk('shaft/' + o['id'], Point(c).distance(box(v[0], u[0], v[1], u[1])) > o['width_m'] / 2, f"הפיר לא מסתיר את {o['id']}")
-R = I['roof']; branches = []; cond = {c['unit']: c for c in R['condensers']}; tubes = 0; di = I['insulation_m']
+R = I['roof']; branches = []; owns = []; cond = {c['unit']: c for c in R['condensers']}; tubes = 0; di = I['insulation_m']
 for p in I['pipes']:
     un = U[p['unit']]; e = EQ[un['eq']]; dl, dg = e['liquid_mm'] / 1000 + 2 * di, e['gas_mm'] / 1000 + 2 * di; k = p['k']; leg = p['legs'][0]; c = cond[p['unit']]; ex = 'up' not in p
     ga = (S['opening']['v'][0] + .04 + k * .07) if ex else p['up'][0]; top = (ga, S['at'][1] if ex else p['up'][1])
     path = [tuple(x) for x in leg['path'] if x != 'shaft']
     if ex: path[-1] = (ga, path[-1][1]); path.append(top); chk('shaft/' + p['unit'], hole.contains(Point(top)), f"{p['unit']}: עולה דרך הפתח של הפיר")
     o = e['out']; cv = c['at'][0]; cu = c['at'][1]; sd = 1 if c['face'] == '+v' else -1; ce = (cv - sd * o['d'] / 2, cu - o['w'] / 2 + .12)
-    TR = R['tray']; sl_ = TR['lanes'].index(TR['share'].get(p['unit'], p['unit'])); nl = len(TR['lanes']); tv = TR['v'] - ((nl - 1) * TR['pitch'] + TR['mid']) / 2 + sl_ * TR['pitch'] + (TR['mid'] if cond[TR['lanes'][sl_]]['at'][0] > TR['v'] else 0); cs = -sd if p['unit'] not in TR['share'] else sd   # its lane in the tray, the side of its cable
+    TR = R['tray']; own = p['unit'] in TR['own']; sl_ = 0 if own else TR['lanes'].index(TR['share'].get(p['unit'], p['unit'])); nl = len(TR['lanes']); tv = TR['v'] - ((nl - 1) * TR['pitch'] + TR['mid']) / 2 + sl_ * TR['pitch'] + (TR['mid'] if cond[TR['lanes'][sl_]]['at'][0] > TR['v'] else 0); cs = -sd if p['unit'] not in TR['share'] else sd   # its lane in the tray, the side of its cable
     rows = [['קוטר נוזל / גז', f"{e['liquid_mm']:g} / {e['gas_mm']:g} מ\"מ, בידוד {di * 1000:g} מ\"מ"]]
     # from the port of the unit straight out, up, and along the way of the pipe. On the roof: down beside the unit and into its valve from the side, the cable to the isolator
     zp = un['z'] + BD['pipe']['z'][un['eq']]; ax = 1 if un['blow'][1] == 'v' else 0; VL = BD['valve']; vv = cv + sd * (o['d'] / 2 - VL['y'][un['eq']]); sideU = cu - o['w'] / 2; z0c = R['deck'] + R['stand_m']; si_ = I['power']['isolator_m']
@@ -150,8 +151,10 @@ for p in I['pipes']:
         ord_ = {'gas': 0, 'liquid': 1, 'cable': 2}[kind]; tz = TR['gas_z'] + (TR['liquidUp'] if kind == 'liquid' else 0); lv = tv + (cs * TR['cable'] if kind == 'cable' else 0); hu_ = a[-1][1] if ex else p['up'][1] + (TR['cable'] if kind == 'cable' else 0)
         ul = sideU - VL['side_m'] - (0, .045, .08)[ord_]; ev = cv if kind == 'cable' else vv; zv = z0c + (o['h'] * .5 if kind == 'cable' else VL[kind + 'Z']); eu = sideU - si_[2] / 2 if kind == 'cable' else sideU
         g = [a[-1], (*a[-1][:2], tz)] + ([] if ex or abs(hu_ - a[-1][1]) < .002 else [(a[-1][0], hu_, tz)])
+        if own: lv, hu_ = a[-1][0], ul; g = [a[-1], (*a[-1][:2], tz)]   # a unit far from the shaft: its own cowl, straight to its condenser
         r = [(lv, hu_, tz), (lv, ul, tz), (ev, ul, tz)] + ([(ev, ul, zv - .05), (ev, eu, zv - .05), (ev, eu, zv)] if kind == 'cable' else [(ev, ul, zv), (ev, eu, zv)])
-        if kind == 'gas': branches.append((p['unit'], sd, vv, ul, None if ex else p['up'], cs))
+        if kind == 'gas' and own: owns.append((p['unit'], sd, vv, ul, p['up']))
+        elif kind == 'gas': branches.append((p['unit'], sd, vv, ul, None if ex else p['up'], cs))
         return q, a, g + r
     A, Bb = line(-.02, dl, 'liquid'), line(.02, dg, 'gas'); C = line(.045, I['power']['commCable_m'], 'cable'); ln = LineString([x[:3] for x in A[0] + A[1][1:] + A[2][1:]]); n = sum(math.dist(x, y) for x, y in zip(ln.coords, ln.coords[1:]))
     rows.append(['אורך עד המדחס', f'{n:.1f} מ\'']); rows.append(['כבל', I['power']['note']]); p['len'] = n
@@ -170,6 +173,10 @@ for i in range(nleg + 1): y = lo + .06 + i * (hi - lo - .12) / nleg; tray.append
 for un_, sd, vv, ul, up, cs in branches:
     tray.append(B(sorted([tw[1] if sd > 0 else tw[0], vv - .03 if sd > 0 else vv + .03]), [ul - TR['branch'][0], ul + TR['branch'][1]], TR['z'], 'tray'))
     if up: tray += [B([up[0] + .1, tw[0]], [up[1] - .04, up[1] + .06], TR['z'], 'tray'), B([up[0] - .1, up[0] + .1], [up[1] - .1, up[1] + .1], cz, 'tray')]
+for un_, sd, vv, ul, up in owns:   # its own closed tray and cowl
+    m_ = TR['ownCowl_m'] / 2; to = vv - .03 if up[0] > vv else vv + .03; v_ = sorted([to, up[0]]); nl_ = math.ceil((v_[1] - v_[0]) / TR['legs_m'])
+    bx_ = [B(v_, [ul - TR['branch'][0], ul + TR['branch'][1]], TR['z'], 'tray'), B([up[0] - m_, up[0] + m_], [min(ul - TR['branch'][0], up[1] - m_), max(ul + TR['branch'][1], up[1] + m_)], cz, 'tray')] + [B([x_ - .04, x_ + .04], [ul - .1, ul + .02], [R['deck'], TR['z'][0]], 'rubber') for x_ in (v_[0] + .2 + i * (v_[1] - v_[0] - .5) / nl_ for i in range(nl_ + 1))]
+    item('TRAY-' + un_, f'תעלת הצנרת על הגג, {un_}', 'hvacRoof', 'roof', bx_, [['אורך', f"{v_[1] - v_[0]:.1f} מ'"], ['מעל הפתח', 'ארגז סגור, הצנרת לא יוצאת גלויה']], None, warn='מידות ואיטום: הנחה, לאישור יועץ האיטום')
 item('TRAY-roof', 'תעלת הצנרת של המזגנים על הגג', 'hvacRoof', 'roof', tray, [['מידות', f"רוחב {TR['w'] * 100:g} ס\"מ, גובה {(TR['z'][1] - TR['z'][0]) * 100:g} ס\"מ, אורך {hi - lo:.1f} מ'"], ['סדר הקווים', R['trayNote']], ['מעל הפתחים', 'כובע פח אטום למים, עם דופן נפתחת לשירות'], ['עגינה', 'על רגלי גומי, בלי לקדוח באיטום']])
 cb = [(c['unit'], box(c['at'][0] - EQ[U[c['unit']]['eq']]['out']['d'] / 2, c['at'][1] - EQ[U[c['unit']]['eq']]['out']['w'] / 2, c['at'][0] + EQ[U[c['unit']]['eq']]['out']['d'] / 2, c['at'][1] + EQ[U[c['unit']]['eq']]['out']['w'] / 2)) for c in R['condensers']]
 for i, (n, a) in enumerate(cb):
@@ -189,7 +196,7 @@ for d in I['drains']:
     mz = d['start'] - max([LineString(b2).length for b2 in d['branches']] or [0]) * sl; main = run([tuple(x) for x in d['main']], mz); sh = []
     for b2 in d['branches']:
         z = mz + LineString(b2).length * sl; un = min(d['units'], key=lambda i: math.dist(U[i]['at'], b2[0])); q = run([tuple(x) for x in b2], z); sh.append(Tb([(*b2[0], U[un]['z'] + .03), *q], d['d'], 'drain'))
-    dn = tuple(d['down']); f = [(*dn, fl), (dn[0], end[1], fl), (*end, fl)]; tot = [(*port(du, DP['out'] - .03, DP['y'], ds), zo), (*main[0][:2], zo), *main] if main[0][2] > zo + .02 else [(*port(du, DP['out'] - .03, DP['y'], ds), zo), *main]; tot = tot + f; sh.append(Tb(tot, d['d'], 'drain'))
+    dn = tuple(d['down']); f = [(*dn, fl), *([(*x, fl) for x in d['floorPath']] if 'floorPath' in d else [(dn[0], end[1], fl)]), (*end, fl)]; tot = [(*port(du, DP['out'] - .03, DP['y'], ds), zo), (*main[0][:2], zo), *main] if main[0][2] > zo + .02 else [(*port(du, DP['out'] - .03, DP['y'], ds), zo), *main]; tot = tot + f; sh.append(Tb(tot, d['d'], 'drain'))
     # a strap on a rod every metre, always lower than the one before
     DC, sf = I['drainClip'], I['levels'][d['floor']]['soffit']; ml = LineString([x[:2] for x in main]); nc = max(1, int(ml.length / DC['every_m']))
     for i in range(nc):

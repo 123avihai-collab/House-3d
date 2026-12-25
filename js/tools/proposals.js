@@ -22,6 +22,7 @@ export class Proposals {
     this.app = app;
     const D = app.display; const F = D.framing, P = D.proposals || {};
     this.red = new Set([F.ownerChangeColor, F.ownerChangeRemovedColor].map(c => new THREE.Color(c).getHex()));
+    app.registry.markLines = this.red;   // the marks stay when the edge lines of the concrete are off behind the plaster (js/core/registry.js)
     this.neutral = new THREE.MeshStandardMaterial({ color: P.approvedColor || '#a7adb2', roughness: 0.8 });
     this.list = (app.data.ownerChanges?.changes || []).filter(c => c.kind !== 'query');
     this.byId = Object.fromEntries(this.list.map(c => [c.id, c]));

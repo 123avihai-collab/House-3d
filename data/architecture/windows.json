@@ -309,7 +309,7 @@
     -0.1,
     0.1
    ],
-   "wall": null,
+   "wall": "BW1",
    "status": "source",
    "source": "sources/plumbing/אינסטלציה חתכים הכל.dxf בלוק martef, שכבה A-GLAZ, \"חלון חד כנפי - חדר מרתף\" (מזהה 930859); גובה: תגית התוכנית \"U.K.=130 O.K=210\" (הקרובה, בלוק martef)",
    "headRel": -0.5,

@@ -12,13 +12,16 @@ G = {'in_big': ('in_big', (0, 0, 1795), IN), 'in_slim': ('in_slim', (-2400, -370
      'slot': ('sup_slim', (-2400, -4990, 1500), ('slot',)), 'side_grille': ('sup_side', (700, -4000, 1670), ('grille',)),
      'service_big': ('sup_big', (0, 0, 1500), ('rim', 'leaf')), 'service_slim': ('sup_slim', (-2400, -3700, 1500), ('rim', 'leaf')), 'service_side': ('sup_side', (700, -3700, 1500), ('rim', 'leaf'))}
 METAL = {'Galvanized steel', '304 stainless', '360 brass', 'Copper', 'Aluminum fin block', '1018 steel', 'Insulated sheet steel', 'Painted sheet steel'}
-src = json.load(open(sys.argv[1])); B = {b['id'].split('#')[1]: b for b in src['bodies']}; b64 = lambda f, v: base64.b64encode(struct.pack(f'<{len(v)}{f}', *v)).decode(); parts = []
+src = json.load(open(sys.argv[1])); WIDE = {'in_wide': ('in_slim', 400)}   # the same slim unit in the maker's wider size: its middle grows by so many mm, the ends keep their shape
+for g, (a, _) in WIDE.items(): G[g] = G[a]
+B = {b['id'].split('#')[1]: b for b in src['bodies']}; b64 = lambda f, v: base64.b64encode(struct.pack(f'<{len(v)}{f}', *v)).decode(); parts = []
 un = lambda f, s: struct.unpack(f'<{len(base64.b64decode(s)) // 4}{f}', base64.b64decode(s))
 for g, (asm, o, names) in G.items():
     for n in names:
         b = B[f'{asm}.{n}']; s, m = src['shapes'][b['shape']], b['matrix']; P, N, X = un('f', s['positions']), un('f', s['normals']), un('I', s['indices'])
         turn = lambda q, i, t: [m[r] * q[i] + m[4 + r] * q[i + 1] + m[8 + r] * q[i + 2] + (m[12 + r] - o[r] if t else 0) for r in range(3)]
-        pos = [round(c * 10) for i in range(0, len(P), 3) for c in turn(P, i, 1)]; nrm = [round(max(-1, min(1, c)) * 127) for i in range(0, len(N), 3) for c in turn(N, i, 0)]
+        grow = lambda c, i, k=WIDE.get(g, (0, 0))[1] / 2: c + k * max(-1, min(1, c / 300)) if i == 0 else c
+        pos = [round(grow(c, j) * 10) for i in range(0, len(P), 3) for j, c in enumerate(turn(P, i, 1))]; nrm = [round(max(-1, min(1, c)) * 127) for i in range(0, len(N), 3) for c in turn(N, i, 0)]
         assert max(map(abs, pos)) < 32768 and len(P) // 3 < 65536
         parts.append({'id': n.removesuffix('_1'), 'group': g, 'name': b['path'][-1], 'color': b['color'], 'metal': b['material'] in METAL, 'min_m': [min(pos[i::3]) / 1e4 for i in range(3)], 'max_m': [max(pos[i::3]) / 1e4 for i in range(3)], 'pos': b64('h', pos), 'nrm': b64('b', nrm), 'idx': b64('H', X)})
 json.dump({'_doc': 'מזגנים, מדחסים, ג\'טים, מפזרים וגרילים: גופים תלת-ממדיים. נבנו ב-3D Builds (המקור: tools/hvac/units-3d/), נארזו ב-tools/hvac/pack_units.py. לא לערוך ידנית.',

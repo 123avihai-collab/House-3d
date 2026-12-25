@@ -28,7 +28,7 @@ export class InspectTool {
       edge: new LineMaterial({ color: C.edgeColor, linewidth: C.edgeWidth_px, transparent: true, depthTest: false }) };
     root.updateWorldMatrix(true, true); this.marked = comp;
     const put = (o, src, order) => { o.matrixAutoUpdate = false; o.matrix.copy(src.matrixWorld); o.renderOrder = order; o.raycast = () => {}; this.group.add(o); };
-    const lines = []; root.traverse((o) => { if (o.isLineSegments && o.visible && !o.userData.annotation && !o.material.isLineDashedMaterial) lines.push(o); });
+    const lines = []; root.traverse((o) => { if (o.isLineSegments && (o.visible || o.userData.behind) && !o.userData.annotation && !o.material.isLineDashedMaterial) lines.push(o); });
     // thick frame around the element: where it starts and where it ends
     const frame = (pos, src) => { const g = new LineSegmentsGeometry(); g.setPositions(pos); const l = new LineSegments2(g, this.mats.edge); l.userData.own = true; put(l, src, 10); };
     if (comp.meta.frameBox) {   // a thing of many small parts (kitchen): one frame around it, not the edges of every strip

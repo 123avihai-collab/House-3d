@@ -108,7 +108,7 @@ class Finishes {
   // the plaster itself: a photographed plaster in world metres (data/materials/materials.json), in the shade of its type
   plasterMat(t) {
     const lib = this.ctx.materials; if (!t.material || !lib) return this.mat(t.color);
-    return this.mats['pl:' + t.id] ||= Object.assign(lib.paint(lib.get(t.material).clone(), t.color, 1), { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 });
+    return this.mats['pl:' + t.id] ||= Object.assign(indoor(lib.paint(lib.get(t.material).clone(), t.color, 1), this.D.plasterShade), { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 });
   }
   // texture coordinates in metres on the plane of each triangle: along the wall and up, or the plan – neighbours continue each other
   uvs(pts) {
@@ -141,11 +141,11 @@ class Finishes {
     const [nx, ny] = s.normal; off += s.shift || 0;
     // + a hair of overlap at every edge (display.json seamOverlap_m): neighbouring sheets do not share vertices – without it
     // the joint rasterises with pin-holes (a dotted dark line)
-    const ov = this.D.seamOverlap_m || 0, ea = Math.max(ov, s.ext?.[0] || 0), eb = Math.max(ov, s.ext?.[1] || 0);
+    const ov = this.D.seamOverlap_m || 0, sm = (z0 === s.z0 && z1 === s.z1 && s.seam) || [0, 0, 0, 0], ea = Math.max(ov, s.ext?.[0] || 0, sm[0]), eb = Math.max(ov, s.ext?.[1] || 0, sm[1]), lo = Math.max(ov, sm[2]), hi = Math.max(ov, sm[3]);   // seam: tools/finishes/sides.py close_seams
     // grid of cells cut by the openings (robust where an opening reaches the face edge – doors)
-    const us = [-ea, L + eb], vs = [z0 - ov, z1 + ov];
+    const us = [-ea, L + eb], vs = [z0 - lo, z1 + hi];
     const hs = [...(holes || []), ...(wc ? this.wcHoles(s, L, ux, uy) : [])].filter(o => o.z1 > z0 && o.z0 < z1);
-    for (const o of hs) { us.push(Math.max(-ea, o.s0), Math.min(L + eb, o.s1)); vs.push(Math.max(z0 - ov, o.z0), Math.min(z1 + ov, o.z1)); }
+    for (const o of hs) { us.push(Math.max(-ea, o.s0), Math.min(L + eb, o.s1)); vs.push(Math.max(z0 - lo, o.z0), Math.min(z1 + hi, o.z1)); }
     const U = [...new Set(us.map(v => +v.toFixed(4)))].sort((a, b) => a - b), Z = [...new Set(vs.map(v => +v.toFixed(4)))].sort((a, b) => a - b);
     const out = [];
     const pt = (u, v) => this.V(ax + ux * u + nx * off, ay + uy * u + ny * off, v);

@@ -703,6 +703,7 @@
   },
   {"id": "U-WALLSLABS", "title": "חיפוי פורצלן בחדרי הרחצה", "whom": "אביחי, ספק", "what": "סוג החיפוי לפי אביחי 25.12.2026. מידת הלוח (300×120), העובי והפוגה הם הנחה, אין בתוכניות.", "issue": "#349", "marks": [{"layer": "wetTile", "id": "WT-WC1@ground"}, {"layer": "wetTile", "id": "WT-WC2@ground"}, {"layer": "wetTile", "id": "WT-WC3@ground"}, {"layer": "wetTile", "id": "WT-WC1@first"}, {"layer": "wetTile", "id": "WT-WC2@first"}]},
   {"id": "U-SHOWERFALL", "title": "שיפוע ותעלת ניקוז במקלחונים", "whom": "יועץ אינסטלציה", "what": "לפי בקשת אביחי 25.12.2026, אין בתוכניות. השיפוע (2%) וגובה המחסום הם הנחה.", "issue": "#350", "marks": [{"layer": "showerFalls", "id": "SF-SH1@ground"}, {"layer": "showerFalls", "id": "SF-SH2@ground"}, {"layer": "showerFalls", "id": "SF-SH1@first"}, {"layer": "showerFalls", "id": "SF-SH2@first"}]},
-  {"id": "U-WCCLOSURE", "title": "סגירת הגומחה של האסלה הסמויה", "whom": "Geberit, אדריכל", "what": "רשת וטיח לפני החיפוי. אין פרט בתוכניות, העוביים הם הנחה.", "issue": "#351", "marks": [{"layer": "wcClosure", "id": "CV-WC1@ground"}, {"layer": "wcClosure", "id": "CV-WC2@ground"}, {"layer": "wcClosure", "id": "CV-WC3@ground"}, {"layer": "wcClosure", "id": "CV-WC1@first"}, {"layer": "wcClosure", "id": "CV-WC2@first"}]}
- ]
+  {"id": "U-WCCLOSURE", "title": "סגירת הגומחה של האסלה הסמויה", "whom": "Geberit, אדריכל", "what": "רשת וטיח לפני החיפוי. אין פרט בתוכניות, העוביים הם הנחה.", "issue": "#351", "marks": [{"layer": "wcClosure", "id": "CV-WC1@ground"}, {"layer": "wcClosure", "id": "CV-WC2@ground"}, {"layer": "wcClosure", "id": "CV-WC3@ground"}, {"layer": "wcClosure", "id": "CV-WC1@first"}, {"layer": "wcClosure", "id": "CV-WC2@first"}]},
+  {"id": "U-ENTRYREVEAL", "title": "גליף דלת הכניסה: גבול טיח חוץ ופנים", "whom": "אדריכל, ספק הדלת", "what": "מקום המשקוף בעובי הקיר לא כתוב. הגבול הונח באמצע הקיר.", "issue": "#352", "marks": [{"layer": "doorFrames", "id": "DF-G01"}]}
+]
 }

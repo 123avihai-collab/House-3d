@@ -26,3 +26,11 @@ for src, (name, large, fine, relief, div, mean, even) in SETS.items():
         Image.fromarray(((np.stack([nx / k, ny / k, 1 / k], -1) * 0.5 + 0.5) * 255).astype('uint8')).save(f'{out}/normal.jpg', quality=80)
     else: f('NormalGL').convert('RGB').save(f'{out}/normal.jpg', quality=85)
     f('Roughness').convert('L').save(f'{out}/roughness.webp', quality=80)
+# the outside set once more, calmer (25.12.2026): without the long scars of the scan - they repeated over the facades and read as cracks. Only the grain
+# stays: broad marks filtered out, the strongest strokes clipped
+D = f'{ROOT}/plaster_003'
+def calm(a, div, k): a = a - low(a, div); s = a.std(); return np.clip(a, -k * s, k * s)
+n = np.asarray(Image.open(f'{D}/normal.jpg').convert('RGB'), float) / 127.5 - 1; nx, ny = calm(n[..., 0], 60, 1.5), calm(n[..., 1], 60, 1.5); k = np.sqrt(nx ** 2 + ny ** 2 + 1)
+Image.fromarray(((np.stack([nx / k, ny / k, 1 / k], -1) * 0.5 + 0.5) * 255).astype('uint8')).save(f'{D}/normal.jpg', quality=82)
+g = np.asarray(Image.open(f'{D}/color.webp').convert('L'), float); c = g.mean() + calm(g, 60, 1.4)
+Image.fromarray(np.clip(c, 0, 255).astype('uint8')).convert('RGB').save(f'{D}/color.webp', quality=80)

@@ -1040,7 +1040,10 @@ keyed(FACES, lambda f: f"{f['floor']}|{f['owner']}|{f['side']}|{(f['room'] or f.
 keyed(CEILS, lambda c: f"{c['floor']}|ceil|{c['slab']}|{c['room'].split('@')[-1]}")
 keyed(TOPS, lambda t: f"{t['floor']}|top|{t['owner']}")
 REVS = list(REV.values()); keyed(REVS, lambda r: f"{r['floor']}|rev|{r['opening']}")
-keyed(BEAMSURF, lambda b: f"{b['floor']}|beam|{b['beam']}")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sides as SIDES   # what is seen from outside gets exterior plaster, also on an element between a room and the outside
+print('beams split inside / outside:', SIDES.split_beams(globals()))
+keyed(BEAMSURF, lambda b: f"{b['floor']}|beam|{b['beam']}" + ('|out' if b.pop('outer', None) else ''))
 
 # ---------------------------------------------------------------- patches (plaster round 4): the exposed skin of the skeleton that no surface
 # above covers – sills, slab edges at level steps, niches, the ends of walls, soffits outside, ledges (tools/finishes/skin.py; check:
@@ -1073,6 +1076,9 @@ keyed(CLOSE, lambda p_: f"{p_['floor']}|close|{p_['owner'] or 'x'}|{p_['part']}"
 print('trim (m2 cut):', {k: v for k, v in TRIM_RES.items() if k != 'top'}, 'closed', len(CLOSE), r3(sum(p_['area'] for p_ in CLOSE)))
 DISP_F = J('data/config/display.json')['finishes']
 FILLERS = FLAT.fillers(globals(), DISP_F['offset_m'], DISP_F.get('seamOverlap_m', 0), CFG.get('flattenMax_m', 0.08))
+REV_SPLIT = SIDES.split_reveals(globals()); print('reveals split at the frame:', REV_SPLIT)
+BASE = SIDES.base_strips(globals(), SKIN, CFG.get('skinGrid_m', 0.02)); FILLERS += BASE; print('base strips down to the slab:', len(BASE), round(sum(f['length'] * (f['z1'] - f['z0']) for f in BASE), 2), 'm2 (display only)')
+print('sheets drawn over their seams:', SIDES.close_seams(globals(), SKIN, CFG['bare']['seam_m'], CFG['bare']['slit_m']))
 print('fillers:', len(FILLERS), round(sum(f['length'] * (f['z1'] - f['z0']) for f in FILLERS), 3), 'm2 (display only)')
 
 # ---------------------------------------------------------------- floors: area per room, skirting, the floor build-up layers (no plaster on floors)

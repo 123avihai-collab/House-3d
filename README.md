@@ -86,6 +86,7 @@ src/tiling/                סדנת ריצוף: layout.js (מנוע פריסה �
 src/finishes/stone.js      חיפוי אבן באר שבע אפור בצד הרחוב של החומה הקדמית: אריחים 30/50/3.2 בחצי הסטה עד פני הרחוב, קופינג 30/50/4.5 (data/finishes/cladding/stone.json, docs/verification/stone-cladding.md)
 src/finishes/index.js      שלב 5א: טיח לפי סוג (7 סוגים, צבע לכל סוג), איטום חדרים רטובים, הכנה לריצוף, שמות חדרים – שכבות "טיח, איטום וריצוף", לשונית "טיח וריצוף" (מקרא, כמויות, מחירון, ייצוא xlsx, מבט פנימי), לחיצה על משטח → שינוי סוג (נשמר ב-db של הארטיפקט, collection "plaster")
                            נתונים: python3 tools/finishes/derive_finishes.py → data/architecture/rooms.json, data/finishes/plaster/surfaces.json, data/finishes/tiling/surfaces.json, docs/quantities/plaster-quantities.xlsx
+                           חוץ בחוץ, פנים בפנים, עד הבטון: tools/finishes/sides.py;
                            שכבה אחת: tools/finishes/trim.py (בלי כפול, קבור או מוסתר); טקסטורה: tools/finishes/build_plaster_textures.py (docs/verification/plaster-review.md)
                            סדר הרצה: derive_exterior.py לפני derive_finishes.py – מול ריצוף חוץ הטיח מתחיל בפני הריצוף (tools/finishes/paving.py, ק68–ק76)
                            ריצוף חוץ: python3 tools/finishes/derive_exterior.py → data/finishes/tiling/exterior.json (אזור לכל רצפת בטון חיצונית, פני ריצוף בשיפוע מגבהי הפיתוח בהיתר, שכבות לפי data/finishes/floors/exterior-buildup.json)

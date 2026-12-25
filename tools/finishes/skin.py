@@ -261,6 +261,10 @@ def soil_and_floor(G):
             d = np.hypot(dxy[None, :, 0] - X[ii, None], dxy[None, :, 1] - Y[ii, None]); j = d.argmin(1)
             g = np.where(d[np.arange(len(ii)), j] < 4, dz[j], -0.15); base[ii] = g
         out = np.minimum(base, T)
+        if G.get('LOW'):   # the bare site, for the strips under the paving (sides.py): the slab a few cm off the wall, the apron of the gate
+            pi, si = tree.query(pts, predicate='dwithin', distance=G['LOW']['near_m']); m = tops[si] > base[pi] - G['LOW']['drop_m'] if len(pi) else []
+            if len(pi): np.minimum.at(out, pi[m], tops[si][m])
+            m = shapely.contains_xy(G['LOW']['apron'], X, Y); out[m] = np.minimum(out[m], G['LOW']['apronZ'])
         # in front of an exterior paving zone: the paving finish surface (ק69–ק75) – what is below it is inside the paving build-up
         PV = G.get('PAVE')
         if PV is not None and paving:

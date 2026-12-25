@@ -509,6 +509,8 @@
  },
  "finishes": {
   "_doc": "תצוגת שכבות הגמר (src/finishes) – קבועי תצוגה בלבד, לא מידות בנייה.",
+  "plasterShade": { "k": 0.85, "gain": 1.6, "sky": 0.55 },
+  "_plasterShade": "האור בצל על הטיח: k – כמה מהגוון הכחול של השמיים יורד, gain – הגברה, sky – חלק האור שמגיע מהשמיים לכל קיר, גם בצל. בלי זה אותו טיח נראה שחור בצל ובהיר בשמש (אביחי 25.12.2026)",
   "offset_m": 0.006,
   "wetTile": { "_doc": "מראה הלוחות והתקרה בחדרי הרחצה (תצוגה). המידות: data/finishes/wall-tiling.json", "ceilingLift_m": 0.006, "jointLift_m": 0.0005, "px": 1024, "seed": 11, "colors": ["#d9d1c4", "#c4b8a6", "#e8e2d8", "#b9ac99"], "clouds": 90, "vein": ["#9c8c76", "#efe9df", "#a8926f"], "veinDir": 1.05, "veinTurn": 0.24, "veinCoats": [[40, 0.035], [14, 0.045], [2, 0.11]], "veins": 12, "grout": "#8f887c", "groutOpacity": 0.55, "roughness": 0.28, "env": 0.9, "ceiling": "#f6f5f2", "ceilingGlow": 0.25 },
     "seamOverlap_m": 0.002,

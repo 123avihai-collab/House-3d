@@ -5,7 +5,7 @@
   {
    "id": "interior",
    "label": "טיח פנים (צמנטי)",
-   "color": "#acada8",
+   "color": "#cbbfa6",
    "material": "plasterCement",
    "drawn": true,
    "layers": [
@@ -18,7 +18,7 @@
   {
    "id": "exterior",
    "label": "טיח חוץ (צמנטי)",
-   "color": "#85847d",
+   "color": "#747573",
    "material": "plasterExterior",
    "drawn": true,
    "layers": [
@@ -31,7 +31,7 @@
   {
    "id": "wet",
    "label": "טיח צמנטי מוחלק (חדרים רטובים)",
-   "color": "#acada8",
+   "color": "#cbbfa6",
    "material": "plasterCement",
    "drawn": true,
    "layers": [
@@ -44,7 +44,7 @@
   {
    "id": "skim",
    "label": "שפכטל (תקרת ממ\"ד)",
-   "color": "#b9bab5",
+   "color": "#d3c9b4",
    "material": "plasterSkim",
    "drawn": true,
    "layers": [

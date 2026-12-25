@@ -1,12 +1,16 @@
 import * as THREE from 'three';
 
 // Inside a room the light is neutral: it comes back from the ceiling and the walls, not from the blue sky that lights the scene. k = how neutral, gain = how bright
-export const indoor = (m, { k, gain }) => {
+// sky: the share of light taken from the open sky whatever way the face looks (a facade in the shade is lit by the sky and the ground too, not only by the dark side of the picture)
+export const indoor = (m, { k, gain, sky = 0 }) => {
   m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
     { vec3 W = vec3(0.2126, 0.7152, 0.0722), irr = reflectedLight.indirectDiffuse / max(diffuseColor.rgb, vec3(1e-3));
+      ${sky ? `#if defined(USE_ENVMAP) && defined(ENVMAP_TYPE_CUBE_UV)
+        irr = mix(irr, getIBLIrradiance(normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz)) * RECIPROCAL_PI, ${sky.toFixed(3)}); reflectedLight.indirectDiffuse = irr * diffuseColor.rgb;
+      #endif` : ''}
       reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, vec3(dot(irr, W)) * diffuseColor.rgb, ${k.toFixed(3)}) * ${gain.toFixed(3)};
       reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, vec3(dot(reflectedLight.indirectSpecular, W)), ${k.toFixed(3)}); }`); };
-  m.customProgramCacheKey = () => `indoor${k}|${gain}`; return m;
+  m.customProgramCacheKey = () => `indoor${k}|${gain}|${sky}`; return m;
 };
 
 // Builds PBR materials from data/materials/materials.json. Texture tiles are mapped in world metres

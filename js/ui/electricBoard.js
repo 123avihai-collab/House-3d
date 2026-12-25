@@ -52,7 +52,7 @@ export function electricBoard(app, h) {
     h('p', { class: 'muted' }, 'לוח חי: מרימים ומורידים מאזים, ורואים מה דולק ומה נופל.'),
     h('h4', {}, 'מה להציג'), cabinet(app, h),
     h('h4', {}, 'חשמל בקירות, לפני הטיח'),
-    h('div', { class: 'btns' }, ['ground', 'first', 'unit', 'all'].map(f => h('button', { class: 'small', onclick: () => view(f) }, FL[f])), h('button', { class: 'small', onclick: () => { view('ground', null, false); const it = app.registry.items.find(i => i.meta.id === C.riser.id); app.tools.search.show(it); } }, "העלייה לקומה א'")),
+    h('div', { class: 'btns' }, ['ground', 'first', 'unit', 'all'].map(f => h('button', { class: 'small', onclick: () => view(f) }, FL[f])), h('button', { class: 'small', onclick: () => { view('first', null, false); const it = app.registry.items.find(i => i.meta.id === C.riser.id); app.tools.search.show(it); } }, "העלייה לקומה א'")),
     h('div', { class: 'ellegend' }, K.map(k => h('span', { style: `--c:${k.color}` }, k.label))),
     h('details', { class: 'elmore' }, h('summary', {}, 'שרשורי או לא, ואיפה חוצבים'), h('table', { class: 'kv' }, ...Object.values(C.conduitTypes).map(t => tr(t.corrugated ? 'שרשורי' : 'חלק', `${t.label}: ${t.where}`)), tr('בבלוק', C.chaseRule), tr('בבטון', 'אין חציבה. קו מקווקו על הקיר מראה איפה הצינור בפנים'))),
     h('h4', {}, 'הלוח הראשי'),

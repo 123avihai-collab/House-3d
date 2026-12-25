@@ -56,7 +56,7 @@ export class DrivePad {
   close() { this.stop(); if (this.el) this.el.hidden = true; }
   draw() {
     if (!this.el || this.el.hidden) return; this.stop(); const { h, app } = this, walk = this.mode === 'walk', C = app.display.camera, V = app.nav.viewpoints(), by = {}, sp = app.store.get().quality.walkSpeed ?? 1;
-    for (const r of app.tools.control.rooms) if (r.z.polyITM && r.z.floor !== 'site') (by[r.z.floor] ||= []).push(r);
+    for (const r of app.tools.control.rooms) if (!r.own && r.z.polyITM && r.z.floor !== 'site') (by[r.z.floor] ||= []).push(r);
     const seg = (m, t) => h('button', { class: this.mode === m ? 'on' : '', 'data-dm': m, onclick: () => this.setMode(m) }, t);
     const rooms = h('select', { 'aria-label': 'מעבר לחדר', 'data-dp': 'room', onchange: (e) => { const id = e.target.value; e.target.value = ''; if (id) this.toRoom(id); } }, h('option', { value: '' }, 'מעבר לחדר'),
       ['ground', 'first', 'unit'].filter(f => by[f]).map(f => h('optgroup', { label: { ground: 'קומת קרקע', first: "קומה א'", unit: 'מרתף' }[f] }, by[f].map(r => h('option', { value: r.z.id }, r.name)))));

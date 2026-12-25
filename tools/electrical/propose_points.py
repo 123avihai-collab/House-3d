@@ -534,10 +534,15 @@ def run_zone(z):
             bad = unary_union([p for p, zr, slab, rt in ceil_polys['unit'] if slab == 'GS7'])
             area = zp.difference(bad.buffer(0.15)) if not bad.is_empty else zp
             if area.is_empty or area.area < 0.5: area = zp
+        given = z.get('lampsAt')   # places given by hand (a grid on one line, the chandelier over the table)
         if z.get('lampKeepOut'): area = area.difference(box(*z['lampKeepOut']))   # [v0, u0, v1, u1]: the return grille of the AC and the way around it
-        lp = kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
-        for p in place_ceiling(z, lp, 'גוף תאורה שקוע בגבס'):
-            if not p['inDrop']: p['label'] = 'גוף תאורה בתקרת הבטון (אין כאן הנמכה)'
+        lp = [tuple(g['at']) for g in given] if given else kmeans_points(area.buffer(-0.35) if area.buffer(-0.35).area > 0.3 else area, nl)
+        for i, p in enumerate(place_ceiling(z, lp, 'גוף תאורה שקוע בגבס')):
+            if z.get('hub'): p['hub'] = True; p['label'] = 'נקודת תאורה אחת עם קופסה, ממנה מושכים לכל הספוטים'
+            if given:
+                for k in ('label', 'hub', 'chandelier'):
+                    if given[i].get(k): p[k] = given[i][k]
+            elif not p['inDrop']: p['label'] = 'גוף תאורה בתקרת הבטון (אין כאן הנמכה)'
         placed['מ'] += len(lp)
     # beside every bed, on both sides: a light switch next to the socket, two-way with the one at the entrance (last, so the other ids stay)
     for v, u, n in bedSw if z.get('bedSwitch') else []: add_point(z, 'switch', 'bedSwitch', 'מפסק תאורה ליד המיטה (מחליף)', v, u, 'bedSocket', 'wall', n)
@@ -550,7 +555,7 @@ def run_zone(z):
             t = (-n[1], n[0]); sg = 1 if (q[0] - c[0]) * t[0] + (q[1] - c[1]) * t[1] >= 0 else -1; q = (near['loc'][0] + sg * t[0] * RU['switchPitch_m'], near['loc'][1] + sg * t[1] * RU['switchPitch_m'])
         p = wall_pt('ר', 'shutter', f'הכנה למפסק תריס {oid}' if oid in z.get('preparedShutters', []) else f'מפסק תריס {oid}' + (' (חלון עליון)' if z['floor'] != o['floor'] else ''), q[0], q[1], n, 'shutterSwitch'); p['window'] = oid; p['windowHeadRel'] = o.get('headRel'); placed['ר'] = keep
         if oid in z.get('preparedShutters', []): p['prepared'] = True
-    for a in z.get('late', []): add_point(z, a['t'], a['role'], a['label'], *a['at'], a['h'], 'wall', tuple(a['n']))
+    for a in z.get('late', []): add_point(z, a['t'], a['role'], a['label'], *a['at'], a['h'], 'wall', tuple(a['n']), extra={k: a[k] for k in ('beside', 'lightsChandelier') if a.get(k)} or None)
     for k in ('מ', 'ש', 'כ', 'ת', 'ר', 'נ'):
         if k == 'מ': placed[k] += cnt.get('_mirror', 0)
     zones_out.append({'id': z['id'], 'excelRow': z['excel'], 'name': z['name'], 'floor': z['floor'], 'panel': z['panel'], 'counts': z['counts'],
@@ -618,9 +623,15 @@ def roof_zone(z):
 
 for z in INP['zones']: run_zone(z)
 
+# ---------------------------------------------------------------- what every switch lights: the lamps of its zone, less what has a switch of its own
+for z in INP['zones']:
+    ps = [p for p in points if p['zone'] == z['id']]; lamps = [p for p in ps if (p['type'] == 'מ' or p['role'] == 'fan')]; own = [p['id'] for p in lamps if p.get('chandelier')]
+    for p in ps:
+        if p['type'] == 'switch' and p['role'] in ('switch', 'bedSwitch'): p['lights'] = own if p.pop('lightsChandelier', None) else [q['id'] for q in lamps if q['id'] not in own or not any(x.get('lightsChandelier') or x.get('lights') == own for x in ps)]
+
 # ---------------------------------------------------------------- the panel of every point
 zmap = {z['id']: z for z in INP['zones']}
-for p in points: p['panel'] = 'MDB' if p['floor'] == 'roof' or p['zone'] == 'G-STAIR' else zmap[p['zone']]['panel']
+for p in points: p['panel'] = 'MDB' if p['floor'] == 'roof' or p['zone'] == 'G-STAIR' or (p['floor'] == 'first' and p['type'] == 'נ') else zmap[p['zone']]['panel']   # the communication of the first floor comes from the communication cabinet, not from the sub-board
 for p in points: p['panel'] = INP.get('panelOf', {}).get(p['id'], p['panel'])   # the boilers of the units: each on the board of its unit (Avihai 24.12.2026)
 
 # ---------------------------------------------------------------- shutter circuits: panel -> switch -> switch, and switch -> motor

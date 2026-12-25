@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { roomName } from '../../src/electrical/circuits.js';
+import { lightGroups } from '../../src/electrical/lights.js';
 
 // Control of the house (Avihai 24.12.2026: "נעשה שליטה ובקרה … כדי להפעיל דברים"): shutters run from their switches, lamps are lit room by room,
 // both only while their breaker is up (src/electrical/live.js). The panel: js/ui/controlPanel.js. Distances of the views: data/config/display.json (control).
@@ -9,9 +10,9 @@ export class HouseControl {
     if (!P || !E?.boards?.live || !W?.shutters) return;
     this.live = E.boards.live; this.shutters = W.shutters; this.zones = P.zones; this.rooms = [];
     const lineOf = {}; for (const l of app.data.electricalCircuits.lines) for (const i of l.points) lineOf[i] = l.id;
-    for (const z of P.zones) {
-      const ps = P.points.filter(p => p.zone === z.id), lamps = ps.filter(p => p.layer === 'lighting'), sw = ps.filter(p => p.type === 'ר').map(p => ({ id: p.id, line: lineOf[p.id], windows: this.windowsOf(p.id) }));
-      this.rooms.push({ z, name: roomName(z), lamps, lines: [...new Set(lamps.map(p => lineOf[p.id]).filter(Boolean))], switches: ps.filter(p => p.type === 'switch' && !['gateButton', 'boilerSwitch'].includes(p.role)), shutters: sw });
+    for (const { key, z, lamps, switches, own } of lightGroups(P).G) {
+      const ps = own ? switches : P.points.filter(p => p.zone === z.id), sw = ps.filter(p => p.type === 'ר').map(p => ({ id: p.id, line: lineOf[p.id], windows: this.windowsOf(p.id) }));
+      this.rooms.push({ z, key, own, name: own ? switches[0].label.replace(/^מתג ל/, '') : roomName(z), lamps, lines: [...new Set(lamps.map(p => lineOf[p.id]).filter(Boolean))], switches, shutters: sw });
     }
     this.hook(); this.windows = W; this.leaves = W.movers || [];
     // seen from inside, a room is as dark as its shutters make it. The camera went away -> the house as it was
@@ -41,18 +42,18 @@ export class HouseControl {
   all(to) { const S = this.rooms.flatMap(r => r.shutters).filter(s => s.windows.some(w => w.drives.length)), on = S.filter(s => this.power(s.line)); on.forEach(s => this.run(s, to)); if (on.length < S.length) this.app.ui.toast(`${S.length - on.length} תריסים לא זזו. ${this.dead([...new Set(S.map(s => s.line))])}`); }
   stateOf(sw) { const o = sw.windows.flatMap(w => w.drives)[0]; return !o ? null : { t: o.t, moving: o.t !== o.target, lift: o.c.lift, air: o.c.air }; }
 
-  // ---- lamps: one light in a room, on or off, the LED cove together with the lamps (Avihai 24.12.2026: "עזוב את האור המעומם … תבטל אותו")
-  lit() { const s = this.app.store.get(); return !s.elLive?.on ? {} : s.elLit || Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, 'on'])); }
-  isLit(r) { return !!this.lit()[r.z.id]; }
+  // ---- lamps: one light in a room (src/electrical/lights.js), on or off, the LED cove together with the lamps (Avihai 24.12.2026: "עזוב את האור המעומם … תבטל אותו")
+  lit() { const s = this.app.store.get(); return !s.elLive?.on ? {} : s.elLit || Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.key, 'on'])); }
+  isLit(r) { return !!this.lit()[r.key]; }
   hasPower(r) { return r.lines.some(l => this.power(l)); }
   setLit(map) { const s = this.app.store.get(); this.app.store.set({ elLit: map, elLive: { ...this.live.state(), on: true }, layers: { ...s.layers, lighting: true, elCove: true } }, { label: 'elLit' }); }
   nameOf(id) { return this.app.modules.electrical?.circuits?.dev[id]?.name || id; }
   dead(ids) { return `אין חשמל. בלוח כבוי: ${ids.filter(i => !this.power(i)).map(i => this.nameOf(i)).join(', ') || ids.map(i => this.nameOf(i)).join(', ')}`; }
-  set(r, mode) { if (mode && !this.hasPower(r)) { this.app.ui.toast(this.dead(r.lines)); return false; } const L = { ...this.lit() }; if (mode) L[r.z.id] = 'on'; else delete L[r.z.id]; this.setLit(L); return true; }
+  set(r, mode) { if (mode && !this.hasPower(r)) { this.app.ui.toast(this.dead(r.lines)); return false; } const L = { ...this.lit() }; if (mode) L[r.key] = 'on'; else delete L[r.key]; this.setLit(L); return true; }
   flip(r) { return this.set(r, !this.isLit(r)); }
-  lights(on) { this.setLit(on ? Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.z.id, 'on'])) : {}); }
+  lights(on) { this.setLit(on ? Object.fromEntries(this.rooms.filter(r => r.lamps.length).map(r => [r.key, 'on'])) : {}); }
   // all the lamps around the house, the rooms stay as they are
-  outside(on) { const L = { ...this.lit() }, R = this.rooms.filter(r => r.z.floor === 'site' && r.lamps.length); if (on && !R.some(r => this.hasPower(r))) { this.app.ui.toast(this.dead([...new Set(R.flatMap(r => r.lines))])); return; } for (const r of R) if (on) L[r.z.id] = 'on'; else delete L[r.z.id]; this.setLit(L); }
+  outside(on) { const L = { ...this.lit() }, R = this.rooms.filter(r => r.z.floor === 'site' && r.lamps.length); if (on && !R.some(r => this.hasPower(r))) { this.app.ui.toast(this.dead([...new Set(R.flatMap(r => r.lines))])); return; } for (const r of R) if (on) L[r.key] = 'on'; else delete L[r.key]; this.setLit(L); }
   done() { this.inside = null; this.show(['unit', 'ground', 'first', 'roof'], null, { elLit: null, elLive: { ...this.live.state(), on: false } }); }
 
   // ---- where to look

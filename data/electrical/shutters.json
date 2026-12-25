@@ -453,7 +453,7 @@
   },
   {
    "id": "SH-F",
-   "panel": "MDB",
+   "panel": "DB-F",
    "floor": "first",
    "name": "תריסים, קומה א'",
    "breaker": "10A C",
@@ -465,7 +465,7 @@
    "motors": [
     {
      "window": "F03",
-     "switch": "F-R1-01",
+     "switch": "F-R1-02",
      "side": -1,
      "boxITM": [
       179595.186,
@@ -501,7 +501,7 @@
     },
     {
      "window": "F04",
-     "switch": "F-R2-01",
+     "switch": "F-R2-02",
      "side": -1,
      "boxITM": [
       179592.48,

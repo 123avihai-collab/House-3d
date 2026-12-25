@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { buildLive } from './live.js';
+import { lightGroups } from './lights.js';
 import { cable, gland, tag } from './conduit.js';
 import { DH, picSize, picCell } from './boardPic.js';
 
@@ -21,7 +22,7 @@ export function buildBoards(ctx, add) {
     const u = data.electricalUnits?.units.find(x => x.panel.id === b.id)?.panel; if (u) return at(u.faceITM, u.normalITM, u.depth_m - V.recess_m, u.bottomAbs, u.height_m);
     return b.at && at(b.at.faceITM, b.at.normalITM, b.id === 'PIL' ? 0 : b.box[2] - V.recess_m, b.at.bottomAbs, b.box[1]);
   };
-  const where = { PIL: ['site', 'elSupply'], MDB: ['ground', 'elSupply'], 'DB-U1': ['unit', 'elSupply'], 'DB-U2': ['unit', 'elSupply'], 'DB-P': ['site', 'elSupply'], 'DB-PL': ['site', 'elSupply'] };
+  const where = { PIL: ['site', 'elSupply'], MDB: ['ground', 'elSupply'], 'DB-F': ['first', 'elSupply'], 'DB-U1': ['unit', 'elSupply'], 'DB-U2': ['unit', 'elSupply'], 'DB-P': ['site', 'elSupply'], 'DB-PL': ['site', 'elSupply'] };
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...o });
 
   // The front of a board is the same picture as in the board window (Avihai 25.12.2026: "הלוח בשטח לא נראה טוב"), on a body with depth: every device stands out of
@@ -80,7 +81,7 @@ export function buildBoards(ctx, add) {
   }
 
   // ---- the live state in the model
-  const zoneLine = {}, PT = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p])), lineOf = {};
+  const litKey = data.electricalPoints ? lightGroups(data.electricalPoints).keyOf : {}, zoneLine = {}, PT = Object.fromEntries((data.electricalPoints?.points || []).map(p => [p.id, p])), lineOf = {};
   for (const l of C.lines) for (const id of l.points) { lineOf[id] = l.id; const p = PT[id]; if (p?.type === 'מ') zoneLine[p.zone] ||= l.id; }
   const dead = std(W.dead, { roughness: 0.8 }), lampOff = std(W.lampOff), lampOn = new THREE.MeshBasicMaterial({ color: W.lampOn }), lampDay = new THREE.MeshBasicMaterial({ color: W.lampDay }), haloC = Object.fromEntries(['halo', 'haloDay'].map(k => [k, new THREE.Color(W[k])]));
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
@@ -109,7 +110,7 @@ export function buildBoards(ctx, add) {
     for (const it of registry.items) {
       const m = it.meta, id = m.kind === 'elLine' ? m.line : m.kind === 'elPoint' ? lineOf[m.id] : m.kind === 'elShutterMotor' ? lineOf[m.switch] : m.kind === 'elCove' ? zoneLine[m.id.replace(/-COVE$/, '')] : null;
       if (!id || !A.N.has(id)) continue; const has = live.has(id), lamp = m.kind === 'elCove' || (m.kind === 'elPoint' && PT[m.id].type === 'מ');
-      const z = m.kind === 'elCove' ? m.id.replace(/-COVE$/, '') : PT[m.id]?.zone, lamp1 = lamp && has && (!lit || !!lit[z]);   // the cove with the lamps of its room
+      const z = m.kind === 'elCove' ? m.id.replace(/-COVE$/, '') : litKey[m.id] || PT[m.id]?.zone, lamp1 = lamp && has && (!lit || !!lit[z]);   // the cove with the lamps of its room
       swap(it, !on ? null : lamp ? (lamp1 ? (lit ? lampDay : lampOn) : lampOff) : has || m.kind === 'elLine' ? null : dead);   // a cable keeps its colour, with power and without (Avihai: "שינית להם את הצבעים")
       if (on && lamp1 && it.object.visible && m.kind === 'elPoint') { const p = PT[m.id]; glow.push(...L([...p.ITM, p.H - (p.mount === 'ceiling' ? 0.06 : 0)]).toArray()); tint.push(...haloC[lit ? 'haloDay' : 'halo'].toArray()); }
     }

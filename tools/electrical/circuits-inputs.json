@@ -1,160 +1,2018 @@
 {
- "maxCrossings": {"floor ground": 205, "ceiling ground": 18, "floor first": 47, "ceiling first": 5, "ceiling roof": 0, "floor unit": 18, "ceiling unit": 0},
+ "maxCrossings": {
+  "floor ground": 150,
+  "ceiling ground": 18,
+  "floor first": 88,
+  "ceiling first": 5,
+  "ceiling roof": 0,
+  "floor unit": 15,
+  "ceiling unit": 0
+ },
  "_doc": "ח7 – קלט למעגלים, לצנרת וללוח (tools/electrical/propose_circuits.py). הצעת תכנון: כל ערך כאן הוא הנחה מקובלת ולא מתוכנית של מהנדס חשמל. לאישור חשמלאי מוסמך.",
  "status": "proposal",
- "source": "הצעת תכנון 24.12.2026. עומסים: docs/electrical/01-program.md. נקודות: data/electrical/points.json. החלטות אביחי 13.11.2026 (E19, E23: הכול מהלוח הראשי, קו נפרד לכל מעגל) ו-24.12.2026 (החשמל מגיע מהרצפה ועולה בחציבה לגובה הנקודה)",
+ "source": "הצעת תכנון 24.12.2026. עומסים: docs/electrical/01-program.md. נקודות: data/electrical/points.json. החלטות אביחי 13.11.2026 (E19) ו-24.12.2026 (החשמל מגיע מהרצפה ועולה בחציבה לגובה הנקודה). 25.12.2026: לוח משנה בקומה א' (E23), תאורה בשרשור (E38)",
  "routing": {
-  "grid_m": 0.1, "turnCost_m": 0.4, "wallNear_m": 0.3, "nearWallFactor": 1.4, "blockCrossFactor": 4, "reach_m": 0.26,
-  "conduitAboveSlab_m": 0.015, "layerStep_m": 0.025, "layers": 3, "lanes": 3, "lanePitch_m": 0.033, "sameLaneFactor": 2, "bundleFactor": 0.55, "clip_m": 0.03, "islandStub_m": 0.17, "laneGap_m": 0.006, "footU": {"MDB": [3.66, 5.0]}, "footStraight_m": 0.12, "feederGap_m": 0.012, "fanLayer_m": 0.022, "turnOn_m": 0.06, "nearBoard_m": 0.9, "laneTry_m": 0.05, "laneShift_m": 1.2, "treeFactor": 0.6, "fan_m": 0.35,
-  "plenumAboveDrop_m": 0.12, "slabAboveSoffit_m": 0.06, "aboveRoof_m": 0.03, "maxVoltDrop_pct": 3.0
+  "grid_m": 0.1,
+  "turnCost_m": 0.4,
+  "wallNear_m": 0.3,
+  "nearWallFactor": 1.4,
+  "blockCrossFactor": 4,
+  "reach_m": 0.26,
+  "conduitAboveSlab_m": 0.015,
+  "layerStep_m": 0.025,
+  "layers": 3,
+  "lanes": 3,
+  "lanePitch_m": 0.033,
+  "sameLaneFactor": 2,
+  "bundleFactor": 0.55,
+  "clip_m": 0.03,
+  "islandStub_m": 0.17,
+  "laneGap_m": 0.006,
+  "footU": {
+   "MDB": [
+    3.66,
+    5.0
+   ]
+  },
+  "footStraight_m": 0.12,
+  "feederGap_m": 0.012,
+  "fanLayer_m": 0.022,
+  "turnOn_m": 0.06,
+  "nearBoard_m": 0.9,
+  "laneTry_m": 0.05,
+  "laneShift_m": 1.2,
+  "treeFactor": 0.6,
+  "fan_m": 0.35,
+  "plenumAboveDrop_m": 0.12,
+  "slabAboveSoffit_m": 0.06,
+  "aboveRoof_m": 0.03,
+  "maxVoltDrop_pct": 3.0,
+  "chainBelow_m": 0.055,
+  "chainTurn_m": 0.35,
+  "trunk": {
+   "MDB": [
+    1,
+    5
+   ],
+   "DB-F": [
+    -1,
+    4
+   ]
+  }
  },
- "chase": { "cover_m": 0.008, "side_m": 0.008, "pitch_m": 0.045, "boxDeep_m": 0.05, "box_m": 0.075, "maxDepthRatio": 0.3333, "minBackToBack_m": 0.12,
-  "note": "חציבה אנכית בלבד, עד שליש מעובי הקיר. כלל כללי לקירות בנויים, לא נתון של יצרן האיטונג. לאישור הקונסטרוקטור" },
+ "chase": {
+  "cover_m": 0.008,
+  "side_m": 0.008,
+  "pitch_m": 0.045,
+  "boxDeep_m": 0.05,
+  "box_m": 0.075,
+  "maxDepthRatio": 0.3333,
+  "minBackToBack_m": 0.12,
+  "note": "חציבה אנכית בלבד, עד שליש מעובי הקיר. כלל כללי לקירות בנויים, לא נתון של יצרן האיטונג. לאישור הקונסטרוקטור"
+ },
  "conduitTypes": {
-  "flex": { "label": "צינור שרשורי (מריכף), כבה מאליו", "corrugated": true, "where": "במילוי הרצפה, בחציבה בקיר ובהנמכה" },
-  "cast": { "label": "צינור שרשורי (מריכף) מתאים ליציקה", "corrugated": true, "where": "בתוך קיר או תקרת בטון. מונח לפני היציקה, אין חציבה בבטון" },
-  "riser": { "label": "צינור שרשורי רציף, בלי חיבורים", "corrugated": true, "where": "בעלייה לקומה א', על קיר BK-G50, בתוך סגירת גבס" },
-  "surface": { "label": "צינור על תקרת היחידה, מוסתר בגבס או בתעלה", "corrugated": false, "where": "קווי הדודים של היחידות" },
-  "cobra": { "label": "צינור שרשורי דו-שכבתי (קוברה)", "corrugated": true, "where": "בחוץ, מתחת לריצוף" },
-  "rigid": { "label": "צינור חלק וקשיח, עמיד לשמש", "corrugated": false, "where": "על הגג" }
+  "flex": {
+   "label": "צינור שרשורי (מריכף), כבה מאליו",
+   "corrugated": true,
+   "where": "במילוי הרצפה, בחציבה בקיר ובהנמכה"
+  },
+  "cast": {
+   "label": "צינור שרשורי (מריכף) מתאים ליציקה",
+   "corrugated": true,
+   "where": "בתוך קיר או תקרת בטון. מונח לפני היציקה, אין חציבה בבטון"
+  },
+  "riser": {
+   "label": "צינור שרשורי רציף, בלי חיבורים",
+   "corrugated": true,
+   "where": "בעלייה מהלוח הראשי ללוח של קומה א', בשרוולים שבתקרה"
+  },
+  "surface": {
+   "label": "צינור על תקרת היחידה, מוסתר בגבס או בתעלה",
+   "corrugated": false,
+   "where": "קווי הדודים של היחידות"
+  },
+  "cobra": {
+   "label": "צינור שרשורי דו-שכבתי (קוברה)",
+   "corrugated": true,
+   "where": "בחוץ, מתחת לריצוף"
+  },
+  "rigid": {
+   "label": "צינור חלק וקשיח, עמיד לשמש",
+   "corrugated": false,
+   "where": "על הגג"
+  }
  },
  "riser": {
-  "id": "RS-1", "name": "העלייה לקומה א'", "wall": "BK-G50", "normal": [0, 1], "face_u": 7.25, "v": [3.2, 3.84], "rowStep_m": 0.04, "boxDepth_m": 0.12, "boxTop": "עד תקרת הבטון",
-  "note": "בקצה קיר המטבח. העלייה צמודה לקיר ולא בחציבה, כי קיר של 10 ס\"מ לא סובל חציבה כל כך רחבה. סגירת גבס בעומק 12 ס\"מ, או בתוך דופן הארון הגבוה",
-  "status": "provisional", "source": "הצעת תכנון 24.12.2026. קיר BK-G50 מ-data/architecture/blocks.json, תקרה FS1 מ-K-31"
+  "id": "RS-1",
+  "name": "עליית קווי הדודים",
+  "wall": "BK-G50",
+  "normal": [
+   0,
+   1
+  ],
+  "face_u": 7.25,
+  "v": [
+   3.2,
+   3.84
+  ],
+  "rowStep_m": 0.04,
+  "boxDepth_m": 0.12,
+  "note": "רק 3 קווי הדודים (הבית ושתי היחידות) עולים כאן, בחציבה בקצה קיר המטבח. כל השאר עולה מהלוח הראשי למעלה, מעל הגבס",
+  "status": "provisional",
+  "source": "הצעת תכנון 24.12.2026. קיר BK-G50 מ-data/architecture/blocks.json, תקרה FS1 מ-K-31"
  },
- "roofRiser": { "id": "RS-2", "name": "העלייה לגג", "at": [2.2, 5.68], "normal": [0, 1], "floor": "first", "status": "provisional", "note": "בקיר הבלוקים BK-F74 (30 ס\"מ) בחדר 2, ליד המרפסת. במעבר דרך תקרת הגג: שרוול עם צווארון איטום" },
- "commCabinet": { "id": "COM", "name": "ארון תקשורת", "note": "עוד לא נקבע מקום. זמנית: הקווים מגיעים לנישת הלוח הראשי, בצינורות נפרדים מהחשמל" },
+ "roofRiser": {
+  "id": "RS-2",
+  "name": "העלייה לגג",
+  "at": [
+   2.2,
+   5.68
+  ],
+  "normal": [
+   0,
+   1
+  ],
+  "floor": "first",
+  "status": "provisional",
+  "note": "בקיר הבלוקים BK-F74 (30 ס\"מ) בחדר 2, ליד המרפסת. במעבר דרך תקרת הגג: שרוול עם צווארון איטום"
+ },
+ "commCabinet": {
+  "id": "COM",
+  "name": "ארון תקשורת",
+  "note": "עוד לא נקבע מקום. זמנית: הקווים מגיעים לנישת הלוח הראשי, בצינורות נפרדים מהחשמל"
+ },
  "groups": [
-  { "id": "RCD-1", "name": "פחת 1: תאורה קרקע, שקעים קומה א'", "poles": 4, "amps": 40, "mA": 30, "why": "תאורה ושקעים של אותה קומה בפחתים שונים, כך שנפילה אחת לא מחשיכה קומה שלמה" },
-  { "id": "RCD-2", "name": "פחת 2: שקעים קרקע, תאורה קומה א'", "poles": 4, "amps": 40, "mA": 30 },
-  { "id": "RCD-3", "name": "פחת 3: מטבח", "poles": 4, "amps": 63, "mA": 30 },
-  { "id": "RCD-4", "name": "פחת 4: כביסה וחדרים רטובים", "poles": 4, "amps": 40, "mA": 30 },
-  { "id": "RCD-5", "name": "פחת 5: מיזוג ודודים", "poles": 4, "amps": 63, "mA": 30 },
-  { "id": "RCD-6", "name": "פחת 6: חוץ ומשאבות", "poles": 4, "amps": 40, "mA": 30 },
-  { "id": "FEED", "name": "קווים עם הגנה משלהם", "poles": 0 }
+  {
+   "id": "RCD-1",
+   "name": "פחת 1: תאורה ותריסים",
+   "poles": 4,
+   "amps": 40,
+   "mA": 30,
+   "why": "תאורה ושקעים בפחתים שונים, כך שתקלה בשקע לא מחשיכה את הבית"
+  },
+  {
+   "id": "RCD-2",
+   "name": "פחת 2: שקעים",
+   "poles": 4,
+   "amps": 40,
+   "mA": 30
+  },
+  {
+   "id": "RCD-3",
+   "name": "פחת 3: מטבח",
+   "poles": 4,
+   "amps": 63,
+   "mA": 30
+  },
+  {
+   "id": "RCD-4",
+   "name": "פחת 4: כביסה וחדרים רטובים",
+   "poles": 4,
+   "amps": 40,
+   "mA": 30
+  },
+  {
+   "id": "RCD-5",
+   "name": "פחת 5: מיזוג ודודים",
+   "poles": 4,
+   "amps": 63,
+   "mA": 30
+  },
+  {
+   "id": "RCD-6",
+   "name": "פחת 6: חוץ ומשאבות",
+   "poles": 4,
+   "amps": 40,
+   "mA": 30
+  },
+  {
+   "id": "FEED",
+   "name": "קווים עם הגנה משלהם",
+   "poles": 0
+  }
  ],
  "head": [
-  { "id": "Q0", "name": "מפסק ראשי", "text": "3×63A", "modules": 4, "note": "מנתק את כל הבית. לפי החיבור שאושר, 3×63A" },
-  { "id": "SPD", "name": "מגן נחשולי מתח", "text": "Type 2", "modules": 4, "note": "מגן מפני ברק וקפיצות מתח" },
-  { "id": "H1", "name": "נורות סימון 3 פאזות", "text": "L1 L2 L3", "modules": 3, "note": "מראות אם חסרה פאזה" }
+  {
+   "id": "Q0",
+   "name": "מפסק ראשי",
+   "text": "3×63A",
+   "modules": 4,
+   "note": "מנתק את כל הבית. לפי החיבור שאושר, 3×63A"
+  },
+  {
+   "id": "SPD",
+   "name": "מגן נחשולי מתח",
+   "text": "Type 2",
+   "modules": 4,
+   "note": "מגן מפני ברק וקפיצות מתח"
+  },
+  {
+   "id": "H1",
+   "name": "נורות סימון 3 פאזות",
+   "text": "L1 L2 L3",
+   "modules": 3,
+   "note": "מראות אם חסרה פאזה"
+  }
  ],
  "classes": {
-  "light": { "amps": 10, "curve": "C", "poles": 1, "cable": "3×1.5 ממ\"ר", "mm2": 1.5, "conduit_mm": 20, "color": "#ffc400", "label": "תאורה" },
-  "socket": { "amps": 16, "curve": "C", "poles": 1, "cable": "3×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 20, "color": "#1e88e5", "label": "שקעים" },
-  "power": { "amps": 16, "curve": "C", "poles": 1, "cable": "3×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 20, "color": "#e53935", "label": "כוח, מכשיר על קו משלו" },
-  "power3": { "amps": 16, "curve": "C", "poles": 3, "cable": "5×2.5 ממ\"ר", "mm2": 2.5, "conduit_mm": 25, "color": "#c62828", "label": "תלת פאזי" },
-  "shutter": { "amps": 10, "curve": "C", "poles": 1, "cable": "3×1.5 ממ\"ר", "mm2": 1.5, "conduit_mm": 20, "color": "#00acc1", "label": "תריסים" },
-  "lv": {"amps": 10, "curve": "C", "poles": 1, "cable": "2×6 ממ\"ר", "mm2": 6, "conduit_mm": 25, "color": "#00bfa5", "label": "מתח נמוך 12V", "volts": 12, "maxDrop_pct": 6}, "comm": { "amps": 0, "curve": "", "poles": 0, "cable": "CAT6 + קואקס", "mm2": 0, "conduit_mm": 25, "color": "#43a047", "label": "תקשורת, בצינור נפרד" }
+  "light": {
+   "amps": 10,
+   "curve": "C",
+   "poles": 1,
+   "cable": "3×1.5 ממ\"ר",
+   "mm2": 1.5,
+   "conduit_mm": 20,
+   "color": "#ffc400",
+   "label": "תאורה"
+  },
+  "socket": {
+   "amps": 16,
+   "curve": "C",
+   "poles": 1,
+   "cable": "3×2.5 ממ\"ר",
+   "mm2": 2.5,
+   "conduit_mm": 20,
+   "color": "#1e88e5",
+   "label": "שקעים"
+  },
+  "power": {
+   "amps": 16,
+   "curve": "C",
+   "poles": 1,
+   "cable": "3×2.5 ממ\"ר",
+   "mm2": 2.5,
+   "conduit_mm": 20,
+   "color": "#e53935",
+   "label": "כוח, מכשיר על קו משלו"
+  },
+  "power3": {
+   "amps": 16,
+   "curve": "C",
+   "poles": 3,
+   "cable": "5×2.5 ממ\"ר",
+   "mm2": 2.5,
+   "conduit_mm": 25,
+   "color": "#c62828",
+   "label": "תלת פאזי"
+  },
+  "shutter": {
+   "amps": 10,
+   "curve": "C",
+   "poles": 1,
+   "cable": "3×1.5 ממ\"ר",
+   "mm2": 1.5,
+   "conduit_mm": 20,
+   "color": "#00acc1",
+   "label": "תריסים"
+  },
+  "lv": {
+   "amps": 10,
+   "curve": "C",
+   "poles": 1,
+   "cable": "2×6 ממ\"ר",
+   "mm2": 6,
+   "conduit_mm": 25,
+   "color": "#00bfa5",
+   "label": "מתח נמוך 12V",
+   "volts": 12,
+   "maxDrop_pct": 6
+  },
+  "comm": {
+   "amps": 0,
+   "curve": "",
+   "poles": 0,
+   "cable": "CAT6 + קואקס",
+   "mm2": 0,
+   "conduit_mm": 25,
+   "color": "#43a047",
+   "label": "תקשורת, בצינור נפרד"
+  }
  },
  "circuits": [
-  { "id": "L1", "second": [["G-LIV"]], "n": 1, "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.4, "name": "תאורה: סלון וכניסה", "take": [["G-LIV", "מ"], ["G-LIV", "switch"], ["G-ENT", "מ"], ["G-ENT", "switch"]] },
-  { "id": "L2", "second": [["G-KIT"]], "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.4, "name": "תאורה: מטבח, מסדרון, שירותים וכביסה", "take": [["G-KIT", "מ"], ["G-KIT", "switch"], ["G-COR", "מ"], ["G-COR", "switch"], ["G-WC", "מ"], ["G-WC", "switch"], ["G-LAUN", "מ"], ["G-LAUN", "switch"]] },
-  { "id": "L3", "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.3, "name": "תאורה: חדר שינה, ממ\"ד ורחצה", "take": [["G-BED", "מ"], ["G-BED", "switch"], ["G-MAMAD", "מ"], ["G-MAMAD", "switch"], ["G-BATH", "מ"], ["G-BATH", "switch"]] },
-  { "id": "L4", "panel": "MDB", "cls": "light", "group": "RCD-1", "kW": 0.3, "name": "תאורה: יחידת הורים", "take": [["G-MASTER", "מ"], ["G-MASTER", "switch"], ["G-CLOSET", "מ"], ["G-CLOSET", "switch"], ["G-MBATH", "מ"], ["G-MBATH", "switch"]] },
-  { "id": "L5", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.1, "name": "תאורה: מדרגות, מהמרתף עד קומה א'", "stairs": true, "take": [["G-STAIR", "מ"], ["G-STAIR", "switch"]] },
-  { "id": "L6", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.3, "name": "תאורה קומה א': חדר 1, רחצה 1, מרפסת צפונית", "take": [["F-R1", "מ"], ["F-R1", "switch"], ["F-BATH1", "מ"], ["F-BATH1", "switch"], ["F-TN", "מ"], ["F-TN", "switch"]] },
-  { "id": "L7", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.3, "name": "תאורה קומה א': חדר 2, רחצה 2, גלריה, מרפסת דרומית", "take": [["F-R2", "מ"], ["F-R2", "switch"], ["F-BATH2", "מ"], ["F-BATH2", "switch"], ["F-GAL", "מ"], ["F-GAL", "switch"], ["F-TS", "מ"], ["F-TS", "switch"]] },
-  { "id": "S1", "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: סלון", "take": [["G-LIV", "ש"]] },
-  { "id": "S2", "second": [["G-ENT-01"]], "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: כניסה, מסדרון, מדרגות, חדר שינה", "take": [["G-ENT", "ש"], ["G-COR", "ש"], ["G-STAIR", "ש"], ["G-BED", "ש"]] },
-  { "id": "S3", "panel": "MDB", "cls": "socket", "group": "RCD-2", "kW": 1.0, "name": "שקעים: הורים, ארונות, ממ\"ד", "take": [["G-MASTER", "ש"], ["G-CLOSET", "ש"], ["G-MAMAD", "ש"]] },
-  { "id": "S4", "panel": "MDB", "cls": "socket", "group": "RCD-1", "kW": 0.8, "name": "שקעים קומה א': חדר 1", "take": [["F-R1", "ש"]] },
-  { "id": "S5", "panel": "MDB", "cls": "socket", "group": "RCD-1", "kW": 0.8, "name": "שקעים קומה א': חדר 2", "take": [["F-R2", "ש"]] },
-  { "id": "S6", "panel": "MDB", "cls": "socket", "group": "RCD-1", "kW": 0.5, "name": "שקעים קומה א': גלריה ומרפסות", "take": [["F-GAL", "ש"], ["F-TN", "ש"], ["F-TS", "ש"]] },
-  { "id": "K1", "panel": "MDB", "cls": "socket", "group": "RCD-3", "kW": 2.0, "name": "מטבח: שקעי משטח עבודה", "take": [["G-KIT-05"], ["G-KIT-06"], ["G-KIT-07"], ["G-KIT-08"]] },
-  { "id": "K2", "panel": "MDB", "cls": "socket", "group": "RCD-3", "kW": 1.0, "name": "מטבח: אי ושקעים כלליים", "take": [["G-KIT-09"], ["G-KIT-10"], ["G-KIT-11"], ["G-KIT-12"]] },
-  { "id": "K3", "panel": "MDB", "cls": "power", "group": "RCD-3", "kW": 0.3, "name": "מקרר", "take": [["G-KIT-01"]] },
-  { "id": "K4", "panel": "MDB", "cls": "power", "group": "RCD-3", "kW": 3.5, "name": "תנור 1", "take": [["G-KIT-02"]] },
-  { "id": "K5", "panel": "MDB", "cls": "power", "group": "RCD-3", "kW": 1.5, "name": "מיקרוגל", "take": [["G-KIT-03"]] },
-  { "id": "K6", "panel": "MDB", "cls": "power", "group": "RCD-3", "kW": 2.2, "name": "מדיח", "take": [["G-KIT-04"]] },
-  { "id": "K7", "panel": "MDB", "cls": "power", "group": "RCD-3", "kW": 3.5, "name": "תנור 2", "take": [], "reserve": "אין עוד נקודה בתוכנית המטבח" },
-  { "id": "K8", "panel": "MDB", "cls": "power3", "group": "RCD-3", "kW": 7.4, "name": "כיריים אינדוקציה", "take": [], "reserve": "באקסל כתוב גז ובפרוגרמה אינדוקציה. המקום בלוח שמור" },
-  { "id": "W1", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.2, "name": "מכונת כביסה", "take": [["G-LAUN-01"]] },
-  { "id": "W2", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.5, "name": "מייבש", "take": [["G-LAUN-02"]] },
-  { "id": "W3", "panel": "MDB", "cls": "socket", "group": "RCD-4", "kW": 1.0, "name": "שקעים: חדרים רטובים, קרקע", "take": [["G-WC", "ש"], ["G-BATH", "ש"], ["G-MBATH", "ש"], ["G-LAUN", "ש"]] },
-  { "id": "W4", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.0, "name": "תנור חימום: רחצה", "take": [["G-BATH", "כ"]] },
-  { "id": "W5", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.0, "name": "תנור חימום: רחצה הורים", "take": [["G-MBATH", "כ"]] },
-  { "id": "W6", "panel": "MDB", "cls": "socket", "group": "RCD-4", "kW": 0.5, "name": "שקעים: רחצה 1 ו-2, קומה א'", "take": [["F-BATH1", "ש"], ["F-BATH2", "ש"]] },
-  { "id": "W7", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.0, "name": "תנור חימום: רחצה 1, קומה א'", "take": [["F-BATH1", "כ"]] },
-  { "id": "W8", "panel": "MDB", "cls": "power", "group": "RCD-4", "kW": 2.0, "name": "תנור חימום: רחצה 2, קומה א'", "take": [["F-BATH2", "כ"]] },
-  { "id": "A1", "panel": "MDB", "cls": "power3", "group": "RCD-5", "kW": 5.0, "name": "מזגן נסתר, החלל המרכזי", "climb": "riser", "take": [["G-LIV", "ת"]] },
-  { "id": "A2", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: חדר שינה", "take": [["G-BED", "כ"]] },
-  { "id": "A3", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: ממ\"ד", "take": [["G-MAMAD", "כ"]] },
-  { "id": "A4", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: הורים", "take": [["G-MASTER", "כ"]] },
-  { "id": "A5", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: חדר 1, קומה א'", "take": [["F-R1", "כ"]] },
-  { "id": "A6", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 1.5, "name": "מזגן: חדר 2, קומה א'", "take": [["F-R2", "כ"]] },
-  { "id": "R1", "panel": "MDB", "cls": "power", "group": "RCD-5", "kW": 2.5, "name": "דוד הבית, גג", "take": [["R-ROOF-01"], ["G-KIT-18"]] },
-  { "id": "R4", "panel": "MDB", "cls": "socket", "group": "RCD-6", "kW": 0.3, "name": "גג: מאור ושקע שירות", "take": [["R-ROOF", "מ"], ["R-ROOF", "ש"], ["R-ROOF", "switch"]] },
-  { "id": "SH-G", "second": [["G-LIV"], ["G-ENT"]], "panel": "MDB", "cls": "shutter", "group": "RCD-1", "kW": 0.9, "name": "תריסים, קומת קרקע", "take": [["G-LIV", "ר"], ["G-BED", "ר"], ["G-MASTER", "ר"], ["G-ENT", "ר"]] },
-  { "id": "SH-F", "panel": "MDB", "cls": "shutter", "group": "RCD-2", "kW": 0.3, "name": "תריסים, קומה א'", "take": [["F-R1", "ר"], ["F-R2", "ר"]] },
-  {"id": "X1", "panel": "MDB", "cls": "light", "group": "RCD-6", "kW": 0.2, "name": "תאורת חוץ: חזיתות, כניסה וחניה", "take": [["X-FACE", "מ"], ["X-PARK", "מ"]], "exit": "S", "extra": {"name": "שעון ועין אור", "modules": 2}},
-  {"id": "X6", "panel": "MDB", "cls": "light", "group": "RCD-6", "kW": 0.1, "name": "תאורה על החומות", "take": [["X-WALLS", "מ"]], "exit": "S", "extra": {"name": "שעון ועין אור", "modules": 2}},
-  {"id": "X7", "panel": "MDB", "cls": "light", "group": "RCD-6", "kW": 0.3, "name": "פרגולה: תאורה ומאווררים", "take": [["X-PERG", "switch"], ["X-PERG", "מ"], ["X-PERG", "כ"]]},
-  {"id": "X2", "panel": "MDB", "cls": "socket", "group": "RCD-6", "kW": 1.0, "name": "שקעי חוץ: חצר וחניה", "take": [["X-YARD", "ש"], ["X-PARK", "ש"]], "exit": "N"},
-  {"id": "X8", "panel": "MDB", "cls": "power", "group": "RCD-6", "kW": 0.6, "name": "שער החניה", "take": [["X-PARK-08"], ["X-PARK", "switch"]], "exit": "S", "ask": "סוג השער והמנוע לא נקבעו"},
-  { "id": "X3", "panel": "MDB", "cls": "power", "group": "RCD-6", "kW": 1.0, "name": "משאבת ביוב 1", "take": [], "reserve": "התוואי עוד לא נקבע" },
-  { "id": "X4", "panel": "MDB", "cls": "power", "group": "RCD-6", "kW": 1.0, "name": "משאבת ביוב 2", "take": [], "reserve": "התוואי עוד לא נקבע" },
-  {"id": "X5", "panel": "MDB", "cls": "light", "group": "RCD-2", "kW": 0.2, "name": "אינטרקום, מנעולים וארון תקשורת", "take": [["X-PARK-10"], ["X-PARK-11"]], "exit": "S", "ask": "מקום ארון התקשורת לא נקבע"},
-  {"id": "Y3", "panel": "MDB", "cls": "power3", "group": "FEED", "kW": 11.0, "amps": 16, "cable": "5×6 ממ\"ר", "mm2": 6, "extra": {"name": "פחת לעמדת טעינה, Type A + 6mA DC", "modules": 4}, "name": "עמדת טעינה לרכב, 11 קילוואט", "take": [["X-PARK", "ת"]], "exit": "S"},
-  { "id": "Y4", "panel": "MDB", "cls": "power3", "group": "FEED", "kW": 6.0, "amps": 20, "cable": "5×4 ממ\"ר", "name": "קו ללוח הבריכה", "mm2": 4, "take": [], "toBoard": "DB-P" },
-  { "id": "Y5", "panel": "MDB", "cls": "power3", "group": "FEED", "kW": 0, "amps": 25, "cable": "5×6 ממ\"ר", "extra": { "name": "פחת לממיר סולארי", "modules": 4 }, "name": "מערכת סולארית (מייצרת)", "take": [], "reserve": "צינור הכנה עולה לגג. גודל המערכת עוד לא נקבע" },
-  { "id": "U1-L", "panel": "DB-U1", "cls": "light", "kW": 0.2, "name": "יחידה 1: תאורה", "take": [["U-S", "מ"], ["U-S", "switch"], ["U-ST", "מ"]] },
-  { "id": "U1-S", "panel": "DB-U1", "cls": "socket", "kW": 1.0, "name": "יחידה 1: שקעים", "take": [["U-S", "ש"], ["U-ST", "ש"]] },
-  { "id": "U1-A", "panel": "DB-U1", "cls": "power", "kW": 1.5, "name": "יחידה 1: מזגן", "take": [["U-S-01"]] },
-  { "id": "U1-K1", "panel": "DB-U1", "cls": "power", "kW": 0.3, "name": "יחידה 1: מקרר", "take": [["U-S-02"]] },
-  { "id": "U1-K2", "panel": "DB-U1", "cls": "power", "kW": 2.5, "name": "יחידה 1: תנור / מדיח", "take": [["U-S-03"]] },
-  { "id": "U1-K3", "panel": "DB-U1", "cls": "power", "kW": 2.2, "name": "יחידה 1: מכונת כביסה", "take": [["U-S-04"]] },
-  { "id": "U1-B", "panel": "DB-U1", "cls": "power", "kW": 2.5, "name": "יחידה 1: דוד בגג", "take": [["R-ROOF-03"]] },
-  { "id": "U2-L", "panel": "DB-U2", "cls": "light", "kW": 0.2, "name": "יחידה 2: תאורה", "take": [["U-N", "מ"], ["U-N", "switch"], ["U-P", "מ"], ["U-P", "switch"]] },
-  { "id": "U2-S", "panel": "DB-U2", "cls": "socket", "kW": 1.0, "name": "יחידה 2: שקעים", "take": [["U-N", "ש"], ["U-P", "ש"]] },
-  { "id": "U2-A1", "panel": "DB-U2", "cls": "power", "kW": 1.5, "name": "יחידה 2: מזגן, חלל צפוני", "take": [["U-N", "כ"]] },
-  { "id": "U2-A2", "panel": "DB-U2", "cls": "power", "kW": 1.5, "name": "יחידה 2: מזגן, מעבר", "take": [["U-P", "כ"]] },
-  { "id": "U2-B", "panel": "DB-U2", "cls": "power", "kW": 2.5, "name": "יחידה 2: דוד בגג", "take": [["R-ROOF-02"]] },
-  { "id": "P-1", "panel": "DB-P", "cls": "power", "kW": 1.1, "name": "משאבת סינון", "take": [], "reserve": "מיקום הציוד בחדר עוד לא נקבע" },
-  { "id": "P-2", "panel": "DB-P", "cls": "power", "kW": 0.3, "name": "מכשיר מלח ובקר מים", "take": [], "reserve": "עובד רק כשמשאבת הסינון עובדת. מיקום הציוד עוד לא נקבע" },
-  {"id": "P-3", "panel": "DB-P", "cls": "light", "kW": 0.2, "name": "קו לארון תאורת הבריכה", "take": [], "toBoard": "DB-PL"},
-  { "id": "P-4", "panel": "DB-P", "cls": "power", "kW": 1.0, "name": "מנוע כיסוי הבריכה", "take": [], "reserve": "לפי דגם הכיסוי שייבחר" },
-  { "id": "P-5", "panel": "DB-P", "cls": "power", "kW": 0.8, "name": "משאבת ניקוז בחדר המכונות", "take": [], "reserve": "כדאי התראה כשהמאז הזה נופל" },
-  { "id": "P-6", "panel": "DB-P", "cls": "socket", "kW": 0.5, "name": "תאורה ושקע שירות בחדר", "take": [], "reserve": "מיקום עוד לא נקבע" },
-  { "id": "P-7", "panel": "DB-P", "cls": "power", "kW": 2.0, "name": "שמור: משאבת חום", "take": [], "reserve": "לא הוחלט אם מחממים את הבריכה" },
-  {"id": "PL-1", "panel": "DB-PL", "cls": "lv", "kW": 0.025, "name": "בריכה, גוף 1", "take": [["X-POOL-01"]]},
-  {"id": "PL-2", "panel": "DB-PL", "cls": "lv", "kW": 0.025, "name": "בריכה, גוף 2", "take": [["X-POOL-02"]]},
-  {"id": "PL-3", "panel": "DB-PL", "cls": "lv", "kW": 0.025, "name": "בריכה, גוף 3", "take": [["X-POOL-03"]]},
-  {"id": "PL-4", "panel": "DB-PL", "cls": "lv", "kW": 0.03, "name": "חומות ליד הבריכה", "take": [["X-POOLW", "מ"]]}
+  {
+   "id": "L1",
+   "second": [
+    [
+     "G-LIV"
+    ]
+   ],
+   "n": 1,
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-1",
+   "kW": 0.4,
+   "name": "תאורה: סלון וכניסה",
+   "take": [
+    [
+     "G-LIV",
+     "מ"
+    ],
+    [
+     "G-LIV",
+     "switch"
+    ],
+    [
+     "G-ENT",
+     "מ"
+    ],
+    [
+     "G-ENT",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "L2",
+   "second": [
+    [
+     "G-KIT"
+    ]
+   ],
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-1",
+   "kW": 0.4,
+   "name": "תאורה: מטבח, מסדרון, שירותים וכביסה",
+   "take": [
+    [
+     "G-KIT",
+     "מ"
+    ],
+    [
+     "G-KIT",
+     "switch"
+    ],
+    [
+     "G-COR",
+     "מ"
+    ],
+    [
+     "G-COR",
+     "switch"
+    ],
+    [
+     "G-WC",
+     "מ"
+    ],
+    [
+     "G-WC",
+     "switch"
+    ],
+    [
+     "G-LAUN",
+     "מ"
+    ],
+    [
+     "G-LAUN",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "L3",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-1",
+   "kW": 0.3,
+   "name": "תאורה: חדר שינה, ממ\"ד ורחצה",
+   "take": [
+    [
+     "G-BED",
+     "מ"
+    ],
+    [
+     "G-BED",
+     "switch"
+    ],
+    [
+     "G-MAMAD",
+     "מ"
+    ],
+    [
+     "G-MAMAD",
+     "switch"
+    ],
+    [
+     "G-BATH",
+     "מ"
+    ],
+    [
+     "G-BATH",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "L4",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-1",
+   "kW": 0.3,
+   "name": "תאורה: יחידת הורים",
+   "take": [
+    [
+     "G-MASTER",
+     "מ"
+    ],
+    [
+     "G-MASTER",
+     "switch"
+    ],
+    [
+     "G-CLOSET",
+     "מ"
+    ],
+    [
+     "G-CLOSET",
+     "switch"
+    ],
+    [
+     "G-MBATH",
+     "מ"
+    ],
+    [
+     "G-MBATH",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "L5",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-2",
+   "kW": 0.1,
+   "name": "תאורה: מדרגות, מהמרתף עד קומה א'",
+   "stairs": true,
+   "take": [
+    [
+     "G-STAIR",
+     "מ"
+    ],
+    [
+     "G-STAIR",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "L6",
+   "panel": "DB-F",
+   "cls": "light",
+   "group": "F-RCD1",
+   "kW": 0.3,
+   "name": "תאורה קומה א': חדר 1, רחצה 1, מרפסת צפונית",
+   "take": [
+    [
+     "F-R1",
+     "מ"
+    ],
+    [
+     "F-R1",
+     "switch"
+    ],
+    [
+     "F-BATH1",
+     "מ"
+    ],
+    [
+     "F-BATH1",
+     "switch"
+    ],
+    [
+     "F-TN",
+     "מ"
+    ],
+    [
+     "F-TN",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "L7",
+   "panel": "DB-F",
+   "cls": "light",
+   "group": "F-RCD1",
+   "kW": 0.3,
+   "name": "תאורה קומה א': חדר 2, רחצה 2, גלריה, מרפסת דרומית",
+   "take": [
+    [
+     "F-R2",
+     "מ"
+    ],
+    [
+     "F-R2",
+     "switch"
+    ],
+    [
+     "F-BATH2",
+     "מ"
+    ],
+    [
+     "F-BATH2",
+     "switch"
+    ],
+    [
+     "F-GAL",
+     "מ"
+    ],
+    [
+     "F-GAL",
+     "switch"
+    ],
+    [
+     "F-TS",
+     "מ"
+    ],
+    [
+     "F-TS",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "S1",
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-2",
+   "kW": 1.0,
+   "name": "שקעים: סלון",
+   "take": [
+    [
+     "G-LIV",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "S2",
+   "second": [
+    [
+     "G-ENT-01"
+    ]
+   ],
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-2",
+   "kW": 1.0,
+   "name": "שקעים: כניסה, מסדרון, מדרגות, חדר שינה",
+   "take": [
+    [
+     "G-ENT",
+     "ש"
+    ],
+    [
+     "G-COR",
+     "ש"
+    ],
+    [
+     "G-STAIR",
+     "ש"
+    ],
+    [
+     "G-BED",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "S3",
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-2",
+   "kW": 1.0,
+   "name": "שקעים: הורים, ארונות, ממ\"ד",
+   "take": [
+    [
+     "G-MASTER",
+     "ש"
+    ],
+    [
+     "G-CLOSET",
+     "ש"
+    ],
+    [
+     "G-MAMAD",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "S4",
+   "panel": "DB-F",
+   "cls": "socket",
+   "group": "F-RCD2",
+   "kW": 0.8,
+   "name": "שקעים קומה א': חדר 1",
+   "take": [
+    [
+     "F-R1",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "S5",
+   "panel": "DB-F",
+   "cls": "socket",
+   "group": "F-RCD2",
+   "kW": 0.8,
+   "name": "שקעים קומה א': חדר 2",
+   "take": [
+    [
+     "F-R2",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "S6",
+   "panel": "DB-F",
+   "cls": "socket",
+   "group": "F-RCD2",
+   "kW": 0.5,
+   "name": "שקעים קומה א': גלריה ומרפסות",
+   "take": [
+    [
+     "F-GAL",
+     "ש"
+    ],
+    [
+     "F-TN",
+     "ש"
+    ],
+    [
+     "F-TS",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "K1",
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-3",
+   "kW": 2.0,
+   "name": "מטבח: שקעי משטח עבודה",
+   "take": [
+    [
+     "G-KIT-05"
+    ],
+    [
+     "G-KIT-06"
+    ],
+    [
+     "G-KIT-07"
+    ],
+    [
+     "G-KIT-08"
+    ]
+   ]
+  },
+  {
+   "id": "K2",
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-3",
+   "kW": 1.0,
+   "name": "מטבח: אי ושקעים כלליים",
+   "take": [
+    [
+     "G-KIT-09"
+    ],
+    [
+     "G-KIT-10"
+    ],
+    [
+     "G-KIT-11"
+    ],
+    [
+     "G-KIT-12"
+    ]
+   ]
+  },
+  {
+   "id": "K3",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-3",
+   "kW": 0.3,
+   "name": "מקרר",
+   "take": [
+    [
+     "G-KIT-01"
+    ]
+   ]
+  },
+  {
+   "id": "K4",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-3",
+   "kW": 3.5,
+   "name": "תנור 1",
+   "take": [
+    [
+     "G-KIT-02"
+    ]
+   ]
+  },
+  {
+   "id": "K5",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-3",
+   "kW": 1.5,
+   "name": "מיקרוגל",
+   "take": [
+    [
+     "G-KIT-03"
+    ]
+   ]
+  },
+  {
+   "id": "K6",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-3",
+   "kW": 2.2,
+   "name": "מדיח",
+   "take": [
+    [
+     "G-KIT-04"
+    ]
+   ]
+  },
+  {
+   "id": "K7",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-3",
+   "kW": 3.5,
+   "name": "תנור 2",
+   "take": [],
+   "reserve": "אין עוד נקודה בתוכנית המטבח"
+  },
+  {
+   "id": "K8",
+   "panel": "MDB",
+   "cls": "power3",
+   "group": "RCD-3",
+   "kW": 7.4,
+   "name": "כיריים אינדוקציה",
+   "take": [],
+   "reserve": "באקסל כתוב גז ובפרוגרמה אינדוקציה. המקום בלוח שמור"
+  },
+  {
+   "id": "W1",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-4",
+   "kW": 2.2,
+   "name": "מכונת כביסה",
+   "take": [
+    [
+     "G-LAUN-01"
+    ]
+   ]
+  },
+  {
+   "id": "W2",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-4",
+   "kW": 2.5,
+   "name": "מייבש",
+   "take": [
+    [
+     "G-LAUN-02"
+    ]
+   ]
+  },
+  {
+   "id": "W3",
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-4",
+   "kW": 1.0,
+   "name": "שקעים: חדרים רטובים, קרקע",
+   "take": [
+    [
+     "G-WC",
+     "ש"
+    ],
+    [
+     "G-BATH",
+     "ש"
+    ],
+    [
+     "G-MBATH",
+     "ש"
+    ],
+    [
+     "G-LAUN",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "W4",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-4",
+   "kW": 2.0,
+   "name": "תנור חימום: רחצה",
+   "take": [
+    [
+     "G-BATH",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "W5",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-4",
+   "kW": 2.0,
+   "name": "תנור חימום: רחצה הורים",
+   "take": [
+    [
+     "G-MBATH",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "W6",
+   "panel": "DB-F",
+   "cls": "socket",
+   "group": "F-RCD3",
+   "kW": 0.5,
+   "name": "שקעים: רחצה 1 ו-2, קומה א'",
+   "take": [
+    [
+     "F-BATH1",
+     "ש"
+    ],
+    [
+     "F-BATH2",
+     "ש"
+    ]
+   ],
+   "climb": "top"
+  },
+  {
+   "id": "W7",
+   "panel": "DB-F",
+   "cls": "power",
+   "group": "F-RCD3",
+   "kW": 2.0,
+   "name": "תנור חימום: רחצה 1, קומה א'",
+   "take": [
+    [
+     "F-BATH1",
+     "כ"
+    ]
+   ],
+   "climb": "top"
+  },
+  {
+   "id": "W8",
+   "panel": "DB-F",
+   "cls": "power",
+   "group": "F-RCD3",
+   "kW": 2.0,
+   "name": "תנור חימום: רחצה 2, קומה א'",
+   "take": [
+    [
+     "F-BATH2",
+     "כ"
+    ]
+   ],
+   "climb": "top"
+  },
+  {
+   "id": "A1",
+   "panel": "MDB",
+   "cls": "power3",
+   "group": "RCD-5",
+   "kW": 5.0,
+   "name": "מזגן נסתר, החלל המרכזי",
+   "climb": "top",
+   "take": [
+    [
+     "G-LIV",
+     "ת"
+    ]
+   ]
+  },
+  {
+   "id": "A2",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-5",
+   "kW": 1.5,
+   "name": "מזגן: חדר שינה",
+   "take": [
+    [
+     "G-BED",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "A3",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-5",
+   "kW": 1.5,
+   "name": "מזגן: ממ\"ד",
+   "take": [
+    [
+     "G-MAMAD",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "A4",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-5",
+   "kW": 1.5,
+   "name": "מזגן: הורים",
+   "take": [
+    [
+     "G-MASTER",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "A5",
+   "panel": "DB-F",
+   "cls": "power",
+   "group": "F-RCD3",
+   "kW": 1.5,
+   "name": "מזגן: חדר 1, קומה א'",
+   "take": [
+    [
+     "F-R1",
+     "כ"
+    ]
+   ],
+   "climb": "top"
+  },
+  {
+   "id": "A6",
+   "panel": "DB-F",
+   "cls": "power",
+   "group": "F-RCD3",
+   "kW": 1.5,
+   "name": "מזגן: חדר 2, קומה א'",
+   "take": [
+    [
+     "F-R2",
+     "כ"
+    ]
+   ],
+   "climb": "top"
+  },
+  {
+   "id": "R1",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-5",
+   "kW": 2.5,
+   "name": "דוד הבית, גג",
+   "take": [
+    [
+     "R-ROOF-01"
+    ],
+    [
+     "G-KIT-18"
+    ]
+   ]
+  },
+  {
+   "id": "R4",
+   "panel": "DB-F",
+   "cls": "socket",
+   "group": "F-RCD2",
+   "kW": 0.3,
+   "name": "גג: מאור ושקע שירות",
+   "take": [
+    [
+     "R-ROOF",
+     "מ"
+    ],
+    [
+     "R-ROOF",
+     "ש"
+    ],
+    [
+     "R-ROOF",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "SH-G",
+   "second": [
+    [
+     "G-LIV"
+    ],
+    [
+     "G-ENT"
+    ]
+   ],
+   "panel": "MDB",
+   "cls": "shutter",
+   "group": "RCD-1",
+   "kW": 0.9,
+   "name": "תריסים, קומת קרקע",
+   "take": [
+    [
+     "G-LIV",
+     "ר"
+    ],
+    [
+     "G-BED",
+     "ר"
+    ],
+    [
+     "G-MASTER",
+     "ר"
+    ],
+    [
+     "G-ENT",
+     "ר"
+    ]
+   ]
+  },
+  {
+   "id": "SH-F",
+   "panel": "DB-F",
+   "cls": "shutter",
+   "group": "F-RCD1",
+   "kW": 0.3,
+   "name": "תריסים, קומה א'",
+   "take": [
+    [
+     "F-R1",
+     "ר"
+    ],
+    [
+     "F-R2",
+     "ר"
+    ]
+   ]
+  },
+  {
+   "id": "X1",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-6",
+   "kW": 0.2,
+   "name": "תאורת חוץ: חזיתות, כניסה וחניה",
+   "take": [
+    [
+     "X-FACE",
+     "מ"
+    ],
+    [
+     "X-PARK",
+     "מ"
+    ]
+   ],
+   "exit": "S",
+   "extra": {
+    "name": "שעון ועין אור",
+    "modules": 2
+   }
+  },
+  {
+   "id": "X6",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-6",
+   "kW": 0.1,
+   "name": "תאורה על החומות",
+   "take": [
+    [
+     "X-WALLS",
+     "מ"
+    ]
+   ],
+   "exit": "S",
+   "extra": {
+    "name": "שעון ועין אור",
+    "modules": 2
+   }
+  },
+  {
+   "id": "X7",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-6",
+   "kW": 0.3,
+   "name": "פרגולה: תאורה ומאווררים",
+   "take": [
+    [
+     "X-PERG",
+     "switch"
+    ],
+    [
+     "X-PERG",
+     "מ"
+    ],
+    [
+     "X-PERG",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "X2",
+   "panel": "MDB",
+   "cls": "socket",
+   "group": "RCD-6",
+   "kW": 1.0,
+   "name": "שקעי חוץ: חצר וחניה",
+   "take": [
+    [
+     "X-YARD",
+     "ש"
+    ],
+    [
+     "X-PARK",
+     "ש"
+    ]
+   ],
+   "exit": "N"
+  },
+  {
+   "id": "X8",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-6",
+   "kW": 0.6,
+   "name": "שער החניה",
+   "take": [
+    [
+     "X-PARK-08"
+    ],
+    [
+     "X-PARK",
+     "switch"
+    ]
+   ],
+   "exit": "S",
+   "ask": "סוג השער והמנוע לא נקבעו"
+  },
+  {
+   "id": "X3",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-6",
+   "kW": 1.0,
+   "name": "משאבת ביוב 1",
+   "take": [],
+   "reserve": "התוואי עוד לא נקבע"
+  },
+  {
+   "id": "X4",
+   "panel": "MDB",
+   "cls": "power",
+   "group": "RCD-6",
+   "kW": 1.0,
+   "name": "משאבת ביוב 2",
+   "take": [],
+   "reserve": "התוואי עוד לא נקבע"
+  },
+  {
+   "id": "X5",
+   "panel": "MDB",
+   "cls": "light",
+   "group": "RCD-2",
+   "kW": 0.2,
+   "name": "אינטרקום, מנעולים וארון תקשורת",
+   "take": [
+    [
+     "X-PARK-10"
+    ],
+    [
+     "X-PARK-11"
+    ]
+   ],
+   "exit": "S",
+   "ask": "מקום ארון התקשורת לא נקבע"
+  },
+  {
+   "id": "Y3",
+   "panel": "MDB",
+   "cls": "power3",
+   "group": "FEED",
+   "kW": 11.0,
+   "amps": 16,
+   "cable": "5×6 ממ\"ר",
+   "mm2": 6,
+   "extra": {
+    "name": "פחת לעמדת טעינה, Type A + 6mA DC",
+    "modules": 4
+   },
+   "name": "עמדת טעינה לרכב, 11 קילוואט",
+   "take": [
+    [
+     "X-PARK",
+     "ת"
+    ]
+   ],
+   "exit": "S"
+  },
+  {
+   "id": "Y4",
+   "panel": "MDB",
+   "cls": "power3",
+   "group": "FEED",
+   "kW": 6.0,
+   "amps": 20,
+   "cable": "5×4 ממ\"ר",
+   "name": "קו ללוח הבריכה",
+   "mm2": 4,
+   "take": [],
+   "toBoard": "DB-P"
+  },
+  {
+   "id": "Y6",
+   "panel": "MDB",
+   "cls": "power3",
+   "group": "FEED",
+   "kW": 10.8,
+   "amps": 25,
+   "cable": "5×6 ממ\"ר",
+   "mm2": 6,
+   "conduit_mm": 32,
+   "name": "קו ללוח של קומה א'",
+   "take": [],
+   "toBoard": "DB-F"
+  },
+  {
+   "id": "Y5",
+   "panel": "MDB",
+   "cls": "power3",
+   "group": "FEED",
+   "kW": 0,
+   "amps": 25,
+   "cable": "5×6 ממ\"ר",
+   "extra": {
+    "name": "פחת לממיר סולארי",
+    "modules": 4
+   },
+   "name": "מערכת סולארית (מייצרת)",
+   "take": [],
+   "reserve": "צינור הכנה עולה לגג. גודל המערכת עוד לא נקבע"
+  },
+  {
+   "id": "U1-L",
+   "panel": "DB-U1",
+   "cls": "light",
+   "kW": 0.2,
+   "name": "יחידה 1: תאורה",
+   "take": [
+    [
+     "U-S",
+     "מ"
+    ],
+    [
+     "U-S",
+     "switch"
+    ],
+    [
+     "U-ST",
+     "מ"
+    ]
+   ]
+  },
+  {
+   "id": "U1-S",
+   "panel": "DB-U1",
+   "cls": "socket",
+   "kW": 1.0,
+   "name": "יחידה 1: שקעים",
+   "take": [
+    [
+     "U-S",
+     "ש"
+    ],
+    [
+     "U-ST",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "U1-A",
+   "panel": "DB-U1",
+   "cls": "power",
+   "kW": 1.5,
+   "name": "יחידה 1: מזגן",
+   "take": [
+    [
+     "U-S-01"
+    ]
+   ]
+  },
+  {
+   "id": "U1-K1",
+   "panel": "DB-U1",
+   "cls": "power",
+   "kW": 0.3,
+   "name": "יחידה 1: מקרר",
+   "take": [
+    [
+     "U-S-02"
+    ]
+   ]
+  },
+  {
+   "id": "U1-K2",
+   "panel": "DB-U1",
+   "cls": "power",
+   "kW": 2.5,
+   "name": "יחידה 1: תנור / מדיח",
+   "take": [
+    [
+     "U-S-03"
+    ]
+   ]
+  },
+  {
+   "id": "U1-K3",
+   "panel": "DB-U1",
+   "cls": "power",
+   "kW": 2.2,
+   "name": "יחידה 1: מכונת כביסה",
+   "take": [
+    [
+     "U-S-04"
+    ]
+   ]
+  },
+  {
+   "id": "U1-B",
+   "panel": "DB-U1",
+   "cls": "power",
+   "kW": 2.5,
+   "name": "יחידה 1: דוד בגג",
+   "take": [
+    [
+     "R-ROOF-03"
+    ]
+   ]
+  },
+  {
+   "id": "U2-L",
+   "panel": "DB-U2",
+   "cls": "light",
+   "kW": 0.2,
+   "name": "יחידה 2: תאורה",
+   "take": [
+    [
+     "U-N",
+     "מ"
+    ],
+    [
+     "U-N",
+     "switch"
+    ],
+    [
+     "U-P",
+     "מ"
+    ],
+    [
+     "U-P",
+     "switch"
+    ]
+   ]
+  },
+  {
+   "id": "U2-S",
+   "panel": "DB-U2",
+   "cls": "socket",
+   "kW": 1.0,
+   "name": "יחידה 2: שקעים",
+   "take": [
+    [
+     "U-N",
+     "ש"
+    ],
+    [
+     "U-P",
+     "ש"
+    ]
+   ]
+  },
+  {
+   "id": "U2-A1",
+   "panel": "DB-U2",
+   "cls": "power",
+   "kW": 1.5,
+   "name": "יחידה 2: מזגן, חלל צפוני",
+   "take": [
+    [
+     "U-N",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "U2-A2",
+   "panel": "DB-U2",
+   "cls": "power",
+   "kW": 1.5,
+   "name": "יחידה 2: מזגן, מעבר",
+   "take": [
+    [
+     "U-P",
+     "כ"
+    ]
+   ]
+  },
+  {
+   "id": "U2-B",
+   "panel": "DB-U2",
+   "cls": "power",
+   "kW": 2.5,
+   "name": "יחידה 2: דוד בגג",
+   "take": [
+    [
+     "R-ROOF-02"
+    ]
+   ]
+  },
+  {
+   "id": "P-1",
+   "panel": "DB-P",
+   "cls": "power",
+   "kW": 1.1,
+   "name": "משאבת סינון",
+   "take": [],
+   "reserve": "מיקום הציוד בחדר עוד לא נקבע"
+  },
+  {
+   "id": "P-2",
+   "panel": "DB-P",
+   "cls": "power",
+   "kW": 0.3,
+   "name": "מכשיר מלח ובקר מים",
+   "take": [],
+   "reserve": "עובד רק כשמשאבת הסינון עובדת. מיקום הציוד עוד לא נקבע"
+  },
+  {
+   "id": "P-3",
+   "panel": "DB-P",
+   "cls": "light",
+   "kW": 0.2,
+   "name": "קו לארון תאורת הבריכה",
+   "take": [],
+   "toBoard": "DB-PL"
+  },
+  {
+   "id": "P-4",
+   "panel": "DB-P",
+   "cls": "power",
+   "kW": 1.0,
+   "name": "מנוע כיסוי הבריכה",
+   "take": [],
+   "reserve": "לפי דגם הכיסוי שייבחר"
+  },
+  {
+   "id": "P-5",
+   "panel": "DB-P",
+   "cls": "power",
+   "kW": 0.8,
+   "name": "משאבת ניקוז בחדר המכונות",
+   "take": [],
+   "reserve": "כדאי התראה כשהמאז הזה נופל"
+  },
+  {
+   "id": "P-6",
+   "panel": "DB-P",
+   "cls": "socket",
+   "kW": 0.5,
+   "name": "תאורה ושקע שירות בחדר",
+   "take": [],
+   "reserve": "מיקום עוד לא נקבע"
+  },
+  {
+   "id": "P-7",
+   "panel": "DB-P",
+   "cls": "power",
+   "kW": 2.0,
+   "name": "שמור: משאבת חום",
+   "take": [],
+   "reserve": "לא הוחלט אם מחממים את הבריכה"
+  },
+  {
+   "id": "PL-1",
+   "panel": "DB-PL",
+   "cls": "lv",
+   "kW": 0.025,
+   "name": "בריכה, גוף 1",
+   "take": [
+    [
+     "X-POOL-01"
+    ]
+   ]
+  },
+  {
+   "id": "PL-2",
+   "panel": "DB-PL",
+   "cls": "lv",
+   "kW": 0.025,
+   "name": "בריכה, גוף 2",
+   "take": [
+    [
+     "X-POOL-02"
+    ]
+   ]
+  },
+  {
+   "id": "PL-3",
+   "panel": "DB-PL",
+   "cls": "lv",
+   "kW": 0.025,
+   "name": "בריכה, גוף 3",
+   "take": [
+    [
+     "X-POOL-03"
+    ]
+   ]
+  },
+  {
+   "id": "PL-4",
+   "panel": "DB-PL",
+   "cls": "lv",
+   "kW": 0.03,
+   "name": "חומות ליד הבריכה",
+   "take": [
+    [
+     "X-POOLW",
+     "מ"
+    ]
+   ]
+  }
  ],
- "spareConduits": [ { "id": "Y5-PV", "to": "roof", "conduit_mm": 32, "name": "הכנה לסולארי, עד הגג" }, { "id": "SP-1", "to": "first", "conduit_mm": 25, "name": "צינור שמור לקומה א'" }, { "id": "SP-2", "to": "first", "conduit_mm": 25, "name": "צינור שמור לקומה א'" } ],
- "outdoor": {"_doc": "קווי החוץ: איפה יוצאים מהבית, ומה הגובה לפי הרצפה שמעליהם. הנחות תכנון", "exits": {"N": {"at": [9.6, 12.72], "out": [9.6, 13.3], "straight": true}, "S": {"at": [8.33, 3.8], "out": [8.33, 3.2]}}, "garden_z": -0.6, "parkingInSlab_m": 0.1, "beamZ": 3.6, "ribZ": 3.82, "ceilingEntry_v": 5.9, "note": "בחניה הקווים בתוך יציקת הרצפה, כי הריצוף שם נמוך מהבטון (#201)"},
+ "spareConduits": [
+  {
+   "id": "Y5-PV",
+   "to": "roof",
+   "conduit_mm": 32,
+   "name": "הכנה לסולארי, עד הגג"
+  },
+  {
+   "id": "SP-1",
+   "to": "first",
+   "conduit_mm": 25,
+   "name": "צינור שמור ללוח קומה א'"
+  },
+  {
+   "id": "SP-2",
+   "to": "first",
+   "conduit_mm": 25,
+   "name": "צינור שמור ללוח קומה א'"
+  }
+ ],
+ "outdoor": {
+  "_doc": "קווי החוץ: איפה יוצאים מהבית, ומה הגובה לפי הרצפה שמעליהם. הנחות תכנון",
+  "exits": {
+   "N": {
+    "at": [
+     9.6,
+     12.72
+    ],
+    "out": [
+     9.6,
+     13.3
+    ],
+    "straight": true
+   },
+   "S": {
+    "at": [
+     8.33,
+     3.8
+    ],
+    "out": [
+     8.33,
+     3.2
+    ]
+   }
+  },
+  "garden_z": -0.6,
+  "parkingInSlab_m": 0.1,
+  "beamZ": 3.6,
+  "ribZ": 3.82,
+  "ceilingEntry_v": 5.9,
+  "note": "בחניה הקווים בתוך יציקת הרצפה, כי הריצוף שם נמוך מהבטון (#201)"
+ },
  "boards": {
   "_doc": "כל הלוחות. rows / rowModules: סידור הפסים. head: מה שלפני המאזים. מידות וציוד: הנחות תכנון, לאישור חשמלאי",
-  "PIL": { "name": "ארון החשמל ברחוב (פילר): מונים וקווים לבית", "short": "ארון ברחוב", "fedBy": null, "rowModules": 24, "rows": 3, "size": [0.6, 0.75, 0.2], "note": "חלוקה ראשונה כבר ברחוב: קו לבית וקו לכל יחידה, כל אחד עם מאז ומונה משלו",
+  "PIL": {
+   "name": "ארון החשמל ברחוב (פילר): מונים וקווים לבית",
+   "short": "ארון ברחוב",
+   "fedBy": null,
+   "rowModules": 24,
+   "rows": 3,
+   "size": [
+    0.6,
+    0.75,
+    0.2
+   ],
+   "note": "חלוקה ראשונה כבר ברחוב: קו לבית וקו לכל יחידה, כל אחד עם מאז ומונה משלו",
    "head": [
-    { "id": "MT", "name": "מונה חברת החשמל", "text": "3×63A", "modules": 7, "kind": "meter", "note": "של חברת החשמל. מודד את כל המגרש" },
-    { "id": "QP", "name": "מפסק ראשי בפילר", "text": "3×63A", "modules": 4, "kind": "main", "amps": 63, "poles": 3, "note": "מנתק את כל המגרש: הבית, שתי היחידות והבריכה" } ],
+    {
+     "id": "MT",
+     "name": "מונה חברת החשמל",
+     "text": "3×63A",
+     "modules": 7,
+     "kind": "meter",
+     "note": "של חברת החשמל. מודד את כל המגרש"
+    },
+    {
+     "id": "QP",
+     "name": "מפסק ראשי בפילר",
+     "text": "3×63A",
+     "modules": 4,
+     "kind": "main",
+     "amps": 63,
+     "poles": 3,
+     "note": "מנתק את כל המגרש: הבית, שתי היחידות והבריכה"
+    }
+   ],
    "feeds": [
-    { "id": "QU2", "to": "DB-U2", "name": "קו ליחידה 2", "amps": 25, "cable": "N2XY 5×6 ממ\"ר", "line": "FD-UNIT2", "meter": { "id": "SM-U2", "name": "מונה יחידה 2", "modules": 4 } },
-    { "id": "QU1", "to": "DB-U1", "name": "קו ליחידה 1", "amps": 25, "cable": "N2XY 5×6 ממ\"ר", "line": "FD-UNIT1", "meter": { "id": "SM-U1", "name": "מונה יחידה 1", "modules": 4 } },
-    { "id": "QH", "to": "MDB", "name": "קו לבית", "amps": 50, "cable": "N2XY 5×16 ממ\"ר", "line": "FD-MAIN" } ],
-   "at": { "bottomRel": -0.2, "behindDoor_m": 0.12 } },
-  "MDB": { "name": "הלוח הראשי של הבית", "short": "בית", "fedBy": "QH", "rowModules": 24, "rows": 6 },
-  "DB-U1": { "name": "לוח יחידה 1", "short": "יחידה 1", "fedBy": "QU1", "rowModules": 12, "rows": 3,
-   "head": [ { "id": "U1-Q", "name": "מפסק ראשי, יחידה 1", "text": "3×25A", "modules": 4, "kind": "main", "amps": 25, "poles": 3, "note": "מנתק רק את יחידה 1" } ],
-   "rcd": { "id": "U1-RCD", "name": "פחת יחידה 1", "poles": 4, "amps": 40, "mA": 30 } },
-  "DB-U2": { "name": "לוח יחידה 2", "short": "יחידה 2", "fedBy": "QU2", "rowModules": 12, "rows": 3,
-   "head": [ { "id": "U2-Q", "name": "מפסק ראשי, יחידה 2", "text": "3×25A", "modules": 4, "kind": "main", "amps": 25, "poles": 3, "note": "מנתק רק את יחידה 2" } ],
-   "rcd": { "id": "U2-RCD", "name": "פחת יחידה 2", "poles": 4, "amps": 40, "mA": 30 } },
-  "DB-PL": {"name": "ארון תאורת הבריכה, מתח נמוך", "short": "תאורת בריכה", "fedBy": "P-3", "single": true, "rowModules": 12, "rows": 2, "size": [0.3, 0.5, 0.14], "head": [{"id": "PL-Q", "name": "מפסק ראשי, תאורת בריכה", "text": "1×10A", "modules": 2, "kind": "main", "amps": 10, "poles": 1, "note": "מנתק את כל תאורת הבריכה"}, {"id": "PL-T", "name": "שנאי בטיחות 230/12V, 200VA", "text": "12V", "modules": 6, "kind": "head", "note": "מפריד בין החשמל של הבית למים"}, {"id": "PL-C", "name": "שלט ושעון", "text": "שליטה", "modules": 2, "kind": "head", "note": "הדלקה מהבית או מהטלפון"}], "rcd": {"id": "PL-12V", "name": "יציאות 12V", "poles": 0}, "at": {"v": 11.16, "u": 14.55, "n": [1, 0], "bottomRel": -1.02, "floorRel": -2.17}, "roof": {"top": -0.15, "bottom": -0.37}, "lampWall": {"u": 16.53, "exit_v": 10.6, "riseU": 15.85, "z": -0.62}, "note": "ליד לוח הבריכה בחדר המכונות. לכל גוף בבריכה קו משלו. גופים, שנאי ומעבר אטום בקיר: ספק הבריכה וחשמלאי"},
-  "DB-P": { "name": "לוח חדר המכונות של הבריכה", "short": "חדר מכונות", "fedBy": "Y4", "rowModules": 12, "rows": 3, "size": [0.4, 0.6, 0.14],
-   "head": [ { "id": "P-Q", "name": "מפסק ראשי, בריכה", "text": "3×20A", "modules": 4, "kind": "main", "amps": 20, "poles": 3, "note": "ניתוק הציוד מתוך חדר המכונות" } ],
-   "rcd": { "id": "P-RCD", "name": "פחת הבריכה", "poles": 4, "amps": 40, "mA": 30 },
-   "at": { "v": 11.16, "u": 15.05, "n": [1, 0], "bottomRel": -1.07, "floorRel": -2.17 }, "way": { "exit_v": 9.6, "roofTop": -0.15, "roofBottom": -0.37, "outU": 12.87, "control_mm": 25 },
-   "note": "לוח אטום למים (IP65) על הקיר המערבי של חדר המכונות, 1.10 מ' מעל הרצפה. מוזן מהלוח של הבית, כך שאפשר לכבות את כל הבריכה מהבית. כבל בקרה יוצא באותו תוואי. מרחקים והארקה לפי תקנות החשמל למתקן ליד מאגר מים: חשמלאי מוסמך" }
+    {
+     "id": "QU2",
+     "to": "DB-U2",
+     "name": "קו ליחידה 2",
+     "amps": 25,
+     "cable": "N2XY 5×6 ממ\"ר",
+     "line": "FD-UNIT2",
+     "meter": {
+      "id": "SM-U2",
+      "name": "מונה יחידה 2",
+      "modules": 4
+     }
+    },
+    {
+     "id": "QU1",
+     "to": "DB-U1",
+     "name": "קו ליחידה 1",
+     "amps": 25,
+     "cable": "N2XY 5×6 ממ\"ר",
+     "line": "FD-UNIT1",
+     "meter": {
+      "id": "SM-U1",
+      "name": "מונה יחידה 1",
+      "modules": 4
+     }
+    },
+    {
+     "id": "QH",
+     "to": "MDB",
+     "name": "קו לבית",
+     "amps": 50,
+     "cable": "N2XY 5×16 ממ\"ר",
+     "line": "FD-MAIN"
+    }
+   ],
+   "at": {
+    "bottomRel": -0.2,
+    "behindDoor_m": 0.12
+   }
+  },
+  "MDB": {
+   "name": "הלוח הראשי של הבית",
+   "short": "בית",
+   "fedBy": "QH",
+   "rowModules": 24,
+   "rows": 6
+  },
+  "DB-F": {
+   "name": "לוח קומה א'",
+   "short": "קומה א'",
+   "fedBy": "Y6",
+   "rowModules": 12,
+   "rows": 4,
+   "size": [
+    0.5,
+    0.8,
+    0.12
+   ],
+   "head": [
+    {
+     "id": "F-Q",
+     "name": "מפסק ראשי, קומה א'",
+     "text": "3×25A",
+     "modules": 4,
+     "kind": "main",
+     "amps": 25,
+     "poles": 3,
+     "note": "מנתק את כל קומה א'"
+    }
+   ],
+   "groups": [
+    {
+     "id": "F-RCD1",
+     "name": "פחת 1: תאורה ותריסים",
+     "poles": 4,
+     "amps": 40,
+     "mA": 30,
+     "why": "תאורה ושקעים בפחתים שונים, כך שתקלה בשקע לא מחשיכה את הקומה"
+    },
+    {
+     "id": "F-RCD2",
+     "name": "פחת 2: שקעים וגג",
+     "poles": 4,
+     "amps": 40,
+     "mA": 30
+    },
+    {
+     "id": "F-RCD3",
+     "name": "פחת 3: מזגנים וחדרי רחצה",
+     "poles": 4,
+     "amps": 40,
+     "mA": 30
+    }
+   ],
+   "at": {
+    "v": 4.98,
+    "u": 6.17,
+    "n": [
+     1,
+     0
+    ],
+    "bottomRel": 5.0,
+    "floorRel": 3.85
+   },
+   "note": "על קיר הגלריה (BK-F58), ביציאה מהמדרגות. קיר של 10 ס\"מ, לכן הלוח על הקיר ולא שקוע. המקום, המידות והציוד: הנחה, לאישור חשמלאי"
+  },
+  "DB-U1": {
+   "name": "לוח יחידה 1",
+   "short": "יחידה 1",
+   "fedBy": "QU1",
+   "rowModules": 12,
+   "rows": 3,
+   "head": [
+    {
+     "id": "U1-Q",
+     "name": "מפסק ראשי, יחידה 1",
+     "text": "3×25A",
+     "modules": 4,
+     "kind": "main",
+     "amps": 25,
+     "poles": 3,
+     "note": "מנתק רק את יחידה 1"
+    }
+   ],
+   "rcd": {
+    "id": "U1-RCD",
+    "name": "פחת יחידה 1",
+    "poles": 4,
+    "amps": 40,
+    "mA": 30
+   }
+  },
+  "DB-U2": {
+   "name": "לוח יחידה 2",
+   "short": "יחידה 2",
+   "fedBy": "QU2",
+   "rowModules": 12,
+   "rows": 3,
+   "head": [
+    {
+     "id": "U2-Q",
+     "name": "מפסק ראשי, יחידה 2",
+     "text": "3×25A",
+     "modules": 4,
+     "kind": "main",
+     "amps": 25,
+     "poles": 3,
+     "note": "מנתק רק את יחידה 2"
+    }
+   ],
+   "rcd": {
+    "id": "U2-RCD",
+    "name": "פחת יחידה 2",
+    "poles": 4,
+    "amps": 40,
+    "mA": 30
+   }
+  },
+  "DB-PL": {
+   "name": "ארון תאורת הבריכה, מתח נמוך",
+   "short": "תאורת בריכה",
+   "fedBy": "P-3",
+   "single": true,
+   "rowModules": 12,
+   "rows": 2,
+   "size": [
+    0.3,
+    0.5,
+    0.14
+   ],
+   "head": [
+    {
+     "id": "PL-Q",
+     "name": "מפסק ראשי, תאורת בריכה",
+     "text": "1×10A",
+     "modules": 2,
+     "kind": "main",
+     "amps": 10,
+     "poles": 1,
+     "note": "מנתק את כל תאורת הבריכה"
+    },
+    {
+     "id": "PL-T",
+     "name": "שנאי בטיחות 230/12V, 200VA",
+     "text": "12V",
+     "modules": 6,
+     "kind": "head",
+     "note": "מפריד בין החשמל של הבית למים"
+    },
+    {
+     "id": "PL-C",
+     "name": "שלט ושעון",
+     "text": "שליטה",
+     "modules": 2,
+     "kind": "head",
+     "note": "הדלקה מהבית או מהטלפון"
+    }
+   ],
+   "rcd": {
+    "id": "PL-12V",
+    "name": "יציאות 12V",
+    "poles": 0
+   },
+   "at": {
+    "v": 11.16,
+    "u": 14.55,
+    "n": [
+     1,
+     0
+    ],
+    "bottomRel": -1.02,
+    "floorRel": -2.17
+   },
+   "roof": {
+    "top": -0.15,
+    "bottom": -0.37
+   },
+   "lampWall": {
+    "u": 16.53,
+    "exit_v": 10.6,
+    "riseU": 15.85,
+    "z": -0.62
+   },
+   "note": "ליד לוח הבריכה בחדר המכונות. לכל גוף בבריכה קו משלו. גופים, שנאי ומעבר אטום בקיר: ספק הבריכה וחשמלאי"
+  },
+  "DB-P": {
+   "name": "לוח חדר המכונות של הבריכה",
+   "short": "חדר מכונות",
+   "fedBy": "Y4",
+   "rowModules": 12,
+   "rows": 3,
+   "size": [
+    0.4,
+    0.6,
+    0.14
+   ],
+   "head": [
+    {
+     "id": "P-Q",
+     "name": "מפסק ראשי, בריכה",
+     "text": "3×20A",
+     "modules": 4,
+     "kind": "main",
+     "amps": 20,
+     "poles": 3,
+     "note": "ניתוק הציוד מתוך חדר המכונות"
+    }
+   ],
+   "rcd": {
+    "id": "P-RCD",
+    "name": "פחת הבריכה",
+    "poles": 4,
+    "amps": 40,
+    "mA": 30
+   },
+   "at": {
+    "v": 11.16,
+    "u": 15.05,
+    "n": [
+     1,
+     0
+    ],
+    "bottomRel": -1.07,
+    "floorRel": -2.17
+   },
+   "way": {
+    "exit_v": 9.6,
+    "roofTop": -0.15,
+    "roofBottom": -0.37,
+    "outU": 12.87,
+    "control_mm": 25
+   },
+   "note": "לוח אטום למים (IP65) על הקיר המערבי של חדר המכונות, 1.10 מ' מעל הרצפה. מוזן מהלוח של הבית, כך שאפשר לכבות את כל הבריכה מהבית. כבל בקרה יוצא באותו תוואי. מרחקים והארקה לפי תקנות החשמל למתקן ליד מאגר מים: חשמלאי מוסמך"
+  }
  },
- "unitRiser": { "note": "קווי הדודים של היחידות: מלוח היחידה לתקרה, בתוך יציקת רצפת הקרקע, ועולים בשרוול לתוך מילוי הרצפה של הבית עד העלייה RS-1", "at": { "DB-U1": [-0.2, 6.8], "DB-U2": [2.4, 9.5] } },
+ "unitRiser": {
+  "note": "קווי הדודים של היחידות: מלוח היחידה לתקרה, בתוך יציקת רצפת הקרקע, ועולים בשרוול לתוך מילוי הרצפה של הבית עד החציבה בקצה קיר המטבח",
+  "at": {
+   "DB-U1": [
+    -0.2,
+    6.8
+   ],
+   "DB-U2": [
+    2.4,
+    9.5
+   ]
+  }
+ },
  "live": {
   "_doc": "מה דולק בו-זמנית, לסימולציה בלבד. הנחות: מקדם לכל סוג קו. normal: ערב רגיל. full: הכול יחד",
-  "volt": 230, "cosPhi": 0.95,
-  "normal": { "light": 0.6, "socket": 0.15, "power": 0.3, "power3": 0.4, "shutter": 0 },
-  "normalOf": {"X8": 0,  "Y3": 0, "Y5": 0, "K7": 0, "K8": 0.5 }, "full": { "Y5": 0 }
+  "volt": 230,
+  "cosPhi": 0.95,
+  "normal": {
+   "light": 0.6,
+   "socket": 0.15,
+   "power": 0.3,
+   "power3": 0.4,
+   "shutter": 0
+  },
+  "normalOf": {
+   "X8": 0,
+   "Y3": 0,
+   "Y5": 0,
+   "K7": 0,
+   "K8": 0.5
+  },
+  "full": {
+   "Y5": 0
+  }
  },
- "box": { "module_m": 0.018, "rowPitch_m": 0.15, "topBottom_m": 0.15, "spareRatio": 0.3, "note": "24 מודולים בשורה = 43 ס\"מ פס. משני הצדדים תעלות לחוטים, ברוחב לוח של 80 ס\"מ. הנחה" }
+ "box": {
+  "module_m": 0.018,
+  "rowPitch_m": 0.15,
+  "topBottom_m": 0.15,
+  "spareRatio": 0.3,
+  "note": "24 מודולים בשורה = 43 ס\"מ פס. משני הצדדים תעלות לחוטים, ברוחב לוח של 80 ס\"מ. הנחה"
+ },
+ "upRiser": {
+  "id": "RS-F",
+  "name": "העלייה מהלוח הראשי ללוח קומה א'",
+  "_doc": "מראש הלוח הראשי, מעל הנמכת הגבס, ודרך התקרה ליד לוח קומה א'. order = סדר השרוולים מהלוח צפונה",
+  "at": [
+   5.01,
+   6.62
+  ],
+  "pitch_m": 0.045,
+  "order": [
+   "C6",
+   "C7",
+   "Y5-PV",
+   "Y6",
+   "SP-1",
+   "SP-2",
+   "C8"
+  ],
+  "box": {
+   "u": [
+    5.79,
+    6.8
+   ],
+   "depth_m": 0.12
+  },
+  "wall": "BK-F58",
+  "status": "provisional",
+  "note": "סגירת גבס בעומק 12 ס\"מ על קיר הגלריה, מהרצפה עד הלוח. השרוולים בתקרה FS1 בין הקורות B-9 ו-B-61, לאישור הקונסטרוקטור",
+  "source": "הצעת תכנון 25.12.2026 (אביחי: \"להעלות את זה מתוך הלוח, כלפי מעלה\"). קיר BK-F58 מ-data/architecture/blocks.json, תקרה וקורות מ-K-31",
+  "own": {
+   "Y5-PV": [
+    5.01,
+    5.84
+   ],
+   "C7": [
+    5.05,
+    5.885
+   ],
+   "C6": [
+    5.085,
+    5.93
+   ]
+  },
+  "_own": "קווים שהולכים דרומה או מערבה בקומה א' עולים מהצד הדרומי של הלוח, כדי לא לחצות את הקווים שיוצאים ממנו"
+ }
 }

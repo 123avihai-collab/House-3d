@@ -138,10 +138,10 @@
 .pl-app .list { display: flex; flex-wrap: wrap; gap: 4px; }
 .pl-app .list button { border: 1px solid var(--line); background: var(--paper); border-radius: 5px; padding: 2px 7px; cursor: pointer; font: 12px var(--font-num); }
 
-@media (max-width: 760px) {
+@container plans (max-width: 760px) {
   .pl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "top" "main" "panel" "status"; }
-  .pl-app #pl-panel { max-height: 46vh; border-inline-start: none; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(0,0,0,.12); }
-  .pl-app #pl-panel.big { max-height: 82vh; }
+  .pl-app #pl-panel { max-height: 46cqh; border-inline-start: none; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px rgba(0,0,0,.12); }
+  .pl-app #pl-panel.big { max-height: 82cqh; }
   .pl-app #pl-grip { display: block; position: sticky; top: 0; width: 100%; height: 20px; border: none; background: var(--panel); cursor: pointer; z-index: 1; }
   .pl-app #pl-grip::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--line); margin: 0 auto; }
   .pl-app #pl-card { padding-top: 2px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -248,7 +248,7 @@
 .pl-app .links button, .pl-app .list button, .pl-app .el-list button { border-radius: 999px; background: var(--chip); }
 .pl-app .links button:hover, .pl-app .list button:hover, .pl-app .el-list button:hover { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
 .pl-app .r3d-btns button { border-radius: 999px; border-color: var(--glass-edge); }
-@media (max-width: 760px) {
+@container plans (max-width: 760px) {
   .pl-app { gap: 6px; padding: 6px; }
   .pl-app #pl-top { padding: 6px 8px; }
   .pl-app #pl-panel { border-top: 1px solid var(--glass-edge); }
@@ -286,7 +286,7 @@
 .pl-app #pl-qa .qa-edit label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 .pl-app #pl-qa .qa-edit input, .pl-app #pl-qa .qa-edit textarea, .pl-app #pl-qa .qa-edit select { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: inherit; margin-top: 2px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--glass-edge, #d1d5db); background: #fff; }
 @media (prefers-color-scheme: dark) { .pl-app:not([data-theme="light"]) #pl-qa button, .pl-app:not([data-theme="light"]) #pl-qa .qa-item { background: rgba(30,34,44,.6); } .pl-app:not([data-theme="light"]) #pl-qa .qa-edit input, .pl-app:not([data-theme="light"]) #pl-qa .qa-edit textarea, .pl-app:not([data-theme="light"]) #pl-qa .qa-edit select { background: #111827; } }
-@media (max-width: 640px) { .pl-app #pl-qa { inset-inline: 8px; width: auto; inset-block-start: 8px; } }
+@container plans (max-width: 640px) { .pl-app #pl-qa { inset-inline: 8px; width: auto; inset-block-start: 8px; } }
 .pl-app #pl-qa .qa-link { font-size: 12px; color: #c2410c; margin: 2px 0; }
 .pl-app #pl-qa .qa-link.none { color: var(--muted); }
 .pl-app #pl-qa .qa-item.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -332,10 +332,10 @@
 .pl-app #pl-qa > .pl-rs { inset-inline-end: -4px; }
 .pl-app #pl-qa.min > .pl-rs { display: none; }
 .pl-app.pl-resizing { cursor: col-resize; user-select: none; }
-@media (max-width: 760px) {
+@container plans (max-width: 760px) {
   .pl-app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "top" "main" "qa" "panel" "status"; }
   .pl-app #pl-grip, .pl-app .pl-rs { display: none !important; }
-  .pl-app #pl-qa { max-height: 40vh; border-inline-end: 0; border-top: 1px solid var(--glass-edge, var(--line)); }
+  .pl-app #pl-qa { max-height: 40cqh; border-inline-end: 0; border-top: 1px solid var(--glass-edge, var(--line)); }
   .pl-app #pl-qa.min { max-height: 44px; }
   .pl-app #pl-qa.min .qa-head { flex-direction: row; height: auto; padding: 8px 14px; justify-content: space-between; }
   .pl-app #pl-qa.min h3 { writing-mode: horizontal-tb; }
@@ -346,7 +346,7 @@
   .pl-app[data-card="min"] #pl-min .pm-hide { order: 0; }
 }
 /* v18 */
-@media (min-width: 761px) {
+@container plans (min-width: 761px) {
   .pl-app[data-qa="hidden"] { grid-template-columns: minmax(0, 1fr) var(--pn-col, clamp(360px, 34vw, 520px)); grid-template-areas: "top top" "main panel" "status status"; }
   .pl-app[data-card="hidden"] { grid-template-columns: var(--qa-col, 0px) minmax(0, 1fr); grid-template-areas: "top top" "qa main" "status status"; }
   .pl-app[data-qa="hidden"][data-card="hidden"] { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main" "status"; }
@@ -358,12 +358,14 @@ html:has(> body > .pl-app), body:has(> .pl-app) { margin: 0; height: 100%; overf
 /* inside the 3D model (js/ui/plansView.js): over the whole window; the way back is always there, on the phone too */
 .pl-host { position: fixed; inset: 0; z-index: 400; background: #eaf6fd; }
 .pl-host.hidden { display: none; }
+/* the rules above go by the width of the plans, not of the page: they also stand in a window (js/ui/hub.js) */
+.pl-host, body:has(> .pl-app) { container: plans / size; }
 .pl-app button.pl-back { display: inline-flex; align-items: center; border: 1px solid var(--chip-on); background: var(--chip-on); color: var(--chip-on-ink); border-radius: 999px; padding: 5px 14px; min-height: 36px; font: inherit; font-weight: 700; cursor: pointer; }
 .pl-app a.pl-back { display: inline-flex; min-height: 32px; align-items: center; }
 .pl-app .go3d { border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 7px 16px; min-height: 38px; cursor: pointer; align-self: flex-start; font: inherit; font-weight: 700; }
 /* the model's own .row / button rules stay out of the plans */
 .pl-app #pl-legend .row { min-height: 0; padding: 0; margin: 0; border: 0; line-height: 1.35; justify-content: flex-start; }
-@media (max-width: 760px) {
+@container plans (max-width: 760px) {
   /* one row of sheets that scrolls sideways, one row of tools: the drawing keeps the height */
   .pl-app #pl-top { gap: 6px; }
   .pl-app #pl-sheets { flex: 1 1 100%; order: 2; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

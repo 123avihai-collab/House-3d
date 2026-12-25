@@ -32,7 +32,7 @@ export class SystemsView {
     return h('section', { class: 'sy-card', 'data-system': s.id }, h('div', { class: 'sy-h' }, h('b', {}, s.name), h('i', { class: 'sy-s ' + s.work }, WORK[s.work])), this.steps(s),
       h('p', {}, s.inModel), s.missing ? h('p', { class: 'sy-m' }, h('b', {}, 'חסר: '), s.missing) : '', B.length ? h('div', { class: 'btns' }, B) : '', s.chat ? h('a', { class: 'sy-c', href: s.chat.link, target: '_blank', rel: 'noopener' }, `השיחה: ${s.chat.label}`) : '');
   }
-  go(g) { const { ui } = this.app; if (g.tab) return ui.openTab(g.tab); if (ui.isMobile()) ui.setPanel(false, false, false); ({ plan: () => ui.openPlan(), plans: () => ui.plans.open(), center: () => ui.center.open() })[g.do](); }
+  go(g) { const { ui } = this.app; if (g.tab) return ui.openTab(g.tab); if (ui.isMobile()) ui.setPanel(false, false, false); ({ plan: () => ui.openPlan(), plans: () => ui.hub.open('plans'), center: () => ui.center.open() })[g.do](); }
   show(s) {
     const { app } = this, st = app.store.get(), it = this.item(s); if (!it) return;
     app.store.set({ layers: { ...st.layers, ...Object.fromEntries(s.layers.filter(l => !(s.optional || []).includes(l)).map(l => [l, true])) } }, { label: 'systems' }); if (app.ui.isMobile()) app.ui.setPanel(false, false, false);

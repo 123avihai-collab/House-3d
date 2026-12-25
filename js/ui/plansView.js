@@ -1,5 +1,4 @@
 import { idOf, sheetName } from '../core/names.js';
-import { openHvacPlan } from '../../src/hvac/index.js';
 
 // "תוכניות" (Avihai 24.12.2026): the live structural plans inside the model itself – no second window. A click on an element of a plan
 // goes to it in 3D, and the card of an element in 3D goes to its place on the plan. The same page stands alone as plans.html.
@@ -42,18 +41,10 @@ export class PlansView {
   }
   panel() {
     const { h, app } = this, F = app.data.skeletonFindings, one = (r) => { const [sh, k] = r.split('|'); return [sh, ...k.split(/:(.*)/).slice(0, 2)]; };
-    const sheets = [['K-400', 'יסודות וכלונסאות'], ['K-11', 'מרתף'], ['K-21', 'קומת קרקע'], ['K-31', "קומה א'"], ['K-41', 'גג']];
     const row = (f) => h('details', { class: 'sk-row s' + f.sev }, h('summary', {}, h('span', {}, f.title), f.new ? h('i', {}, 'חדש') : ''),
       h('p', {}, f.what), h('p', {}, h('b', {}, f.whom + ': '), f.ask, h('small', { class: 'muted' }, ` ${f.issue}`)),
-      ...f.el.map(r => { const [sh, kind, id] = one(r); return h('div', { class: 'sk-el' }, h('b', {}, this.label(kind, id, sh)), h('button', { class: 'small', 'data-sk3d': r, onclick: () => this.show3D(kind, id, sh, true) }, 'במודל'), h('button', { class: 'small', 'data-skplan': r, onclick: () => this.open(sh, `${kind}:${kind === 'column' ? id.split('@')[0] : id}`) }, 'בתוכנית')); }));
+      ...f.el.map(r => { const [sh, kind, id] = one(r); return h('div', { class: 'sk-el' }, h('b', {}, this.label(kind, id, sh)), h('button', { class: 'small', 'data-sk3d': r, onclick: () => this.show3D(kind, id, sh, true) }, 'במודל'), h('button', { class: 'small', 'data-skplan': r, onclick: () => app.ui.hub.structure(sh, `${kind}:${kind === 'column' ? id.split('@')[0] : id}`) }, 'בתוכנית')); }));
     return h('div', { class: 'plans-tab' },
-      h('button', { class: 'primary wide', 'data-plans': 'open', onclick: () => this.open() }, 'תוכניות קונסטרוקציה'),
-      h('div', { class: 'btns' }, ...sheets.map(([id, t]) => h('button', { class: 'small', 'data-plans': id, onclick: () => this.open(id) }, `${t} ${id}`))),
-      h('button', { class: 'wide', 'data-plans': 'qa', onclick: async () => { await this.open(); (await this.api).questions(); } }, 'השאלות וההערות שלך לתוכניות'),
-      h('button', { class: 'wide', 'data-plans': 'house', onclick: () => app.ui.openPlan() }, 'תוכנית הבית עם המפסקים'),
-      ...(app.data.hvac && app.data.hvacCalc ? [h('h4', {}, 'תוכניות מיזוג'), h('p', { class: 'muted' }, 'הצעה, אין תוכנית יועץ.'),
-        h('div', { class: 'btns' }, ...[['ground', 'קומת קרקע'], ['first', "קומה א'"], ['roof', 'גג'], ['unit', 'יחידות הדיור']].map(([f, t]) => h('button', { class: 'small', 'data-plans': 'hvac-' + f, onclick: () => openHvacPlan(app, h, 'plan', f) }, t))),
-        h('div', { class: 'btns' }, ...[['calc', 'חישוב לכל חלל'], ['ideas', 'רעיונות להסתרה'], ['three', 'תלת ממד']].map(([m, t]) => h('button', { class: 'small', 'data-plans': 'hvac-' + m, onclick: () => openHvacPlan(app, h, m) }, t)))] : []),
       F ? h('h4', {}, `בדיקת השלד, ${F.date}`) : '', F ? h('p', { class: 'muted' }, 'מה לא מסתדר מול התוכניות. "במודל" מציג רק שלד וטס לאלמנט. לא מחליף את הקונסטרוקטור.') : '',
       h('div', { class: 'btns' }, h('button', { class: 'small', 'data-plans': 'skel', onclick: () => this.skeleton() }, 'רק שלד'), h('button', { class: 'small', 'data-plans': 'all', onclick: () => app.store.set({ systemFilter: null, alsoLayers: [], stageIndex: app.registry.steps.length - 1 }, { label: 'all' }) }, 'כל הבית')),
       ...(F ? Object.entries(F.levels).flatMap(([k, t]) => { const L = F.items.filter(f => f.sev === +k); return [h('h5', { class: 'sk-h s' + k }, `${t} (${L.length})`), ...L.map(row)]; }) : []));

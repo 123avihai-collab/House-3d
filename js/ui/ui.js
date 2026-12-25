@@ -10,6 +10,7 @@ import { electricBoard } from './electricBoard.js';
 import { ElectricPlan } from './electricPlan.js';
 import { tilePanel } from './tilePanel.js';
 import { PlansView } from './plansView.js';
+import { PlansHub } from './hub.js';
 import { SystemsView } from './systems.js';
 import { cabinet } from './cabinet.js';
 import { controlPanel } from './controlPanel.js';
@@ -91,6 +92,7 @@ export class UI {
     document.addEventListener('click', () => this.topMenu.classList.add('hidden'));
     top.append(
       h('div', { class: 'brand', title: `${app.data.manifest.project.name}\n${app.data.manifest.project.stageLabel}` }, h('b', {}, app.data.manifest.project.name.split(' · ')[0])),
+      h('button', { id: 'plansBtn', title: 'כל התוכניות, ומה סגור', 'aria-pressed': 'false', onclick: () => this.hub.toggle() }, ic('plans'), h('span', {}, 'תוכניות')),
       this.buildVersionBadge(),
       h('div', { class: 'search-wrap' }, sInput, results),
       // proposals layer (js/tools/proposals.js): plan mode / proposals mode – the red markings of changes waiting for the architect
@@ -259,12 +261,11 @@ export class UI {
       { id: 'layers', icon: 'layers', label: 'תצוגה', tabs: [['control', 'מרכז תצוגה']] },
       // what works in the house: shutters, lamps, doors, the breakers (Avihai 24.12.2026)
       { id: 'operate', icon: 'control', label: 'שליטה', tabs: [['operate', 'שליטה בבית']] },
-      // the live structural plans and the list of what does not add up in the skeleton (Avihai 24.12.2026)
-      { id: 'plans', icon: 'plans', label: 'תוכניות', tabs: [['plans', 'תוכניות ובדיקת שלד']] },
+      // the plans have a button of their own in the top bar (js/ui/hub.js, Avihai 25.12.2026); the list of what does not add up in the skeleton is under "בקרה"
       // everything that was made for the house, in the model or not, finished or not (Avihai 25.12.2026)
       { id: 'systems', icon: 'edit', label: '3D Builds', tabs: [['systems', '3D Builds: מה יש ומה חסר']] },
       { id: 'view', icon: 'tools', label: 'כלים', tabs: [['sun', 'שמש וצל'], ['section', 'חתך אנכי'], ['nav', 'ניווט'], ['settings', 'הגדרות']] },
-      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
+      { id: 'review', icon: 'review', label: 'בקרה', tabs: [['plans', 'בדיקת שלד'], ['fixes', 'הערות על אלמנטים'], ['notes', 'הערות'], ['tools', 'מדידה'], ['rebar', 'ביקורת ברזל']] },
       { id: 'data', icon: 'data', label: 'נתונים', tabs: [['quantities', 'כמויות'], ['finishes', 'טיח, איטום וריצוף'], ['tiling', 'סדנת ריצוף'], ['electric', 'חשמל'], ['hvac', 'מיזוג']] },
     ];
     // a panel_* added later and not placed above shows under "נתונים" (it never disappears)
@@ -1043,6 +1044,7 @@ export class UI {
     return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), h('button', { class: 'elopen', 'data-act': 'lines', onclick: () => this.openLine() }, 'קו אחר קו: איפה כל קו עובר'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
+  get hub() { return this.hub_ ||= new PlansHub(this.app, h); }
   get plans() { return this.plansView ||= new PlansView(this.app, h); }
   panel_plans() { return this.plans.panel(); }
   get systems() { return this.systemsView ||= new SystemsView(this.app, h); }
@@ -1189,7 +1191,7 @@ export class UI {
       info.provisional ? h('div', { class: 'warn' }, 'ערך זמני') : '',
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
       /^DC-/.test(info.comp?.meta.id || '') ? h('div', { class: 'in' }, h('button', { class: 'primary', 'data-act': 'gypsum-off', onclick: () => { this.showInfo(null); const S = this.app.store; S.set({ layers: { ...S.get().layers, droppedCeiling: false, droppedFrame: false } }, { label: 'drop' }); this.toast('הגבס כבוי. להחזיר: תצוגה, "גבס (הנמכות תקרה)"'); } }, 'כבה גבס')) : '',
-      (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.plans.open(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
+      (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.hub.structure(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
       (() => { const q = this.systems.of(info.comp); return q ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'edit-system', onclick: () => this.systems.open(q.id) }, `עריכה: ${q.name}`)) : ''; })(),   // its 3D Builds design
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)
         return how ? h('details', { class: 'more how' }, h('summary', {}, 'איך בונים את זה'), h('ol', {}, how.map(x => h('li', {}, x))), h('div', { class: 'muted' }, HB.disclaimer)) : ''; })(),

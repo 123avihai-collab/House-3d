@@ -29,6 +29,10 @@ export class Navigation {
       { id: 'groundSkeleton', label: 'שלד קומת הקרקע', target: c.clone().add(new THREE.Vector3(1, 1, -1)), offset: new THREE.Vector3(-14, 14, 20), step: 'groundCeiling' },
       { id: 'pit', label: 'חפירה וכלונסאות', target: c.clone().add(new THREE.Vector3(0, -3, 0)), offset: new THREE.Vector3(-16, 13, 18), stage: 'piles' },
     ];
+    for (const w of data.fixtures?.wc || []) {   // in front of each concealed toilet frame, from inside the room
+      const mid = data.fixtures.product.height_m / 2, t = coords.toLocal(...w.faceITM, coords.H0 + w.finishRel + mid); if (!w.eyeITM) continue;
+      vps.push({ id: 'wc-' + w.id, label: `מתקן אסלה: ${w.label}`, target: t, offset: coords.toLocal(...w.eyeITM, coords.H0 + w.finishRel + mid + this.app.data.display.fixtures.viewUp_m).sub(t), ...(this.app.store.get().stageIndex < this.app.registry.stepById('electricalRough') ? { step: 'electricalRough' } : {}) });
+    }
     for (const [name, p] of Object.entries(data.plot.points)) {
       const t = coords.toLocal(p.E, p.N, ground.heightAt(p.E, p.N));
       vps.push({ id: 'pt' + name, label: `נקודת גבול ${name}`, target: t, offset: new THREE.Vector3(6, 6, 6) });

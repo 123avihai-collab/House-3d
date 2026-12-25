@@ -1,0 +1,10 @@
+partdown 3
+part "בידוד נגד עיבוי" {
+  material "EPS" (density: 25 kg/m3)
+  color "#e9ecee"
+  bought
+  // rough: עובי וצורה להמחשה
+  sketch pad_plan on xz(-12 mm) { pad = rect(330 mm, 200 mm, center: [0, 735 mm], corner: 12 mm) }
+  pad = extrude(pad_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

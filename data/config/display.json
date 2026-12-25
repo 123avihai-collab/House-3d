@@ -262,7 +262,7 @@
   "color": "#d39e00"
  },
  "proposals": {
-  "softLayers": ["electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions"],
+  "softLayers": ["wcFrames", "showers", "basins", "electricCabinet", "shutterBoxes", "shutters", "windowFrames", "windowLeaves", "windowCopings", "lintels", "elLines", "elSupply", "elShutters", "lighting", "sockets", "switches", "mamadLeaves", "mamadSleeves", "pillar", "pergolaRibs", "unitPartitions"],
   "softChanges": ["OC-3", "OC-4"],
   "_soft": "אלמנטים שנשארים בצבע שלהם, בלי צביעה ובלי קווים אדומים – רק תגית (אביחי 24.12.2026)",
   "_doc": "סימון הצעות בעלים שמבטלות אלמנט (OC-2)",
@@ -283,6 +283,7 @@
   "mortarInset": 0.985,
   "bedProud_m": 0.006
  },
+ "fixtures": { "_doc": "js/geometry/fixtures.js: מתקני אסלה סמויה, מקלחות וכיורים – קבועי תצוגה בלבד", "basin": "#f4f4f2", "basinBase_m": 0.02, "shower": "#8fc3d8", "showerOpacity": 0.45, "edge": "#33596b", "drain": "#8d949a", "drainRadius_m": 0.05, "lift_m": 0.004, "viewUp_m": 0.35, "clashPad_m": 0.008 },
  "unitLayout": { "_doc": "js/geometry/unitLayout.js: גוונים להמחשה בלבד", "edge": "#6b7280", "colors": { "counter": "#d9d4c7", "tall": "#c9b79c", "bed": "#b9c7d6", "sofa": "#9fb0a0", "table": "#a98d6d", "chair": "#a98d6d", "tv": "#22262b", "wc": "#f4f4f2", "basin": "#f4f4f2", "shower": "#cfe3ea", "door": "#cdb48f", "other": "#cccccc" } },
  "windows": {
   "_doc": "js/geometry/windows.js: חלונות ותריסים – קבועי תצוגה בלבד. coverOpacity – הדופן הפנימית של ארגז התריס שקופה כדי לראות את המנגנון; slatFill – המרווח שרואים בין השלבים; speedUp – פי כמה מהר מהמנוע האמיתי; card – חתך הארגז בכרטיס המידע",

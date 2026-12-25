@@ -1,0 +1,10 @@
+partdown 3
+part "ברך ביוב 90" {
+  material "PE-HD" (density: 950 kg/m3)
+  color "#1f2123"
+  bought
+  // rough: גובה היציאה 22 ס"מ מקובל (EN 33), אין שרטוט יצרן
+  param out = 40 mm in 0..80 mm "בליטה מפני הקיר"
+  bend = tube(along: [[0, -out, 220 mm], [0, 70 mm, 220 mm], [0, 70 mm, -100 mm]], d: 90 mm, bend: 52 mm, wall: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

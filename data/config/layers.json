@@ -57,6 +57,10 @@
       {"label": "הצעת תכנון: פיר, מחלקים וצנרת", "layers": ["plProposal"]},
       {"label": "ממצאים לבדיקה", "layers": ["plFindings"]},
       {"label": "ביוב – תצוגה קודמת", "layers": ["sewagePipes", "sewageManholes", "drainChambers"]} ] },
+    { "id": "sanitary", "label": "אסלות, מקלחות וכיורים", "rows": [
+      {"label": "מתקני אסלה סמויה בקיר", "layers": ["wcFrames"]},
+      {"label": "מקלחות", "layers": ["showers"]},
+      {"label": "כיורים", "layers": ["basins"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
       {"label": "תאורה", "layers": ["lighting", "elCove"]},
@@ -745,6 +749,17 @@
      "id": "hotWater",
      "label": "מים חמים"
     }
+   ]
+  },
+  {
+   "id": "sanitary",
+   "label": "אסלות, מקלחות וכיורים",
+   "system": "plumbing",
+   "implemented": true,
+   "layers": [
+    { "id": "wcFrames", "label": "מתקני אסלה סמויה בקיר (בלי האסלות)", "visible": true },
+    { "id": "showers", "label": "מקלחות – השטח לפי האדריכל", "visible": true },
+    { "id": "basins", "label": "כיורים", "visible": true }
    ]
   },
   {

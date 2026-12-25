@@ -1,0 +1,12 @@
+partdown 3
+part "חיבור מים וברז ניתוק" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  // rough: מקום החיבור להמחשה. הקוטר חצי צול לפי הקטלוג
+  stem = tube(along: [[110 mm, 60 mm, 1045 mm], [110 mm, 60 mm, 1072 mm]], d: 21 mm)
+  frame hx = place(origin: [110 mm, 60 mm, 1050 mm], z: [0, 0, 1])
+  sketch nut_plan on hx { nut = ngon(6, across: 27 mm) }
+  nut = extrude(nut_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

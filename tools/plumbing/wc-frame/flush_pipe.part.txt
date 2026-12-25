@@ -1,0 +1,10 @@
+partdown 3
+part "צינור הדחה 45" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#5a6268"
+  bought
+  // rough: קוטר וגובה מקובלים (EN 33), אין שרטוט יצרן
+  param out = 40 mm in 0..80 mm "בליטה מפני הקיר"
+  pipe = tube(along: [[0, 53 mm, 545 mm], [0, 53 mm, 355 mm], [0, -out, 355 mm]], d: 45 mm, bend: 38 mm, wall: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

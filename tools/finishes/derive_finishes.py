@@ -1043,6 +1043,58 @@ REVS = list(REV.values()); keyed(REVS, lambda r: f"{r['floor']}|rev|{r['opening'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sides as SIDES   # what is seen from outside gets exterior plaster, also on an element between a room and the outside
 print('beams split inside / outside:', SIDES.split_beams(globals()))
+def free_sides(R, bz, tz, occ):
+    """the faces of R between bz and tz that look at air: each edge sampled every 5 cm, 2 cm outside; the heights the
+    neighbours (occ) fill are taken out – same rule as the cantilever beams above"""
+    sides = []
+    ring = list(R.exterior.coords)
+    for A, B in zip(ring, ring[1:]):
+        L = math.dist(A, B)
+        if L < 0.03: continue
+        ux, uy = (B[0] - A[0]) / L, (B[1] - A[1]) / L; nx, ny = unit_normal(A, B, True)
+        if R.contains(Point((A[0] + B[0]) / 2 + nx * 0.01, (A[1] + B[1]) / 2 + ny * 0.01)): nx, ny = -nx, -ny
+        n = max(1, int(L / 0.05)); ds = L / n; run = None; out_ = []
+        for j in range(n):
+            q = Point(A[0] + ux * (j + 0.5) * ds + nx * 0.02, A[1] + uy * (j + 0.5) * ds + ny * 0.02)
+            iv = [[bz, tz]]
+            for o in occ:
+                if not o['P'].contains(q): continue
+                nv = []
+                for lo, hi in iv:
+                    if o['bottom'] > lo: nv.append([lo, min(hi, o['bottom'])])
+                    if o['top'] < hi: nv.append([max(lo, o['top']), hi])
+                iv = [v for v in nv if v[1] - v[0] > 0.02]
+            key_ = tuple((r3(lo), r3(hi)) for lo, hi in iv)
+            if run and run[2] == key_: run[1] = (j + 1) * ds
+            else:
+                if run and run[2]: out_.append(run)
+                run = [j * ds, (j + 1) * ds, key_]
+        if run and run[2]: out_.append(run)
+        for s0, s1, ivs in out_:
+            for lo, hi in ivs:
+                sides.append(dict(a=[r3(A[0] + ux * s0), r3(A[1] + uy * s0)], b=[r3(A[0] + ux * s1), r3(A[1] + uy * s1)], normal=[r3(nx), r3(ny)],
+                                  z0=lo, z1=hi, area=r3((s1 - s0) * (hi - lo)), room=None))
+    return sides
+
+
+# ---------------------------------------------------------------- the concrete ribs of the upper pergola (Avihai 25.12.2026: "לא עשית טיח לצלעות"): exterior plaster on every free
+# face, like the beams they hang between (B-1 .. B-7). Aluminium ribs get none
+RIBS = []
+for s_ in J('data/architecture/pergola.json')['sets']:
+    if s_['mat'] != 'concreteBeam': continue
+    bz, tz = s_['bottomRel'], s_['topRel']; near = [dict(P=x['P'], poly=x['R'], bottom=x['bottomRel'], top=x['topRel']) for x in BEAM_LIST] + OCC
+    for k_, ring in enumerate(s_['ribs'], 1):
+        R = Polygon(ring).buffer(0); occ = [o for o in near if o['top'] > bz + 0.005 and o['bottom'] < tz - 0.005 and o['poly'].distance(R) < 0.05]
+        sides = free_sides(R, bz, tz, occ); free = R.difference(unary_union([o['poly'] for o in occ])) if occ else R
+        flats = [dict(part=pt, z=r3(z_), ringITM=[[r3(x), r3(y)] for x, y in list(clean(q).exterior.coords)[:-1]], area=r3(q.area), room=None) for q in getattr(free, 'geoms', [free]) if q.geom_type == 'Polygon' and q.area > 0.01 for z_, pt in ((bz, 'soffit'), (tz, 'top'))]
+        area = r3(sum(x['area'] for x in sides) + sum(x['area'] for x in flats))
+        RIBS.append(dict(kind='beam', beam=f"RIB-{s_['id']}-{k_}", rib=True, floor=s_['floor'], room=None, roomType='outdoor', width=r3(s_['section_mm'][0] / 1000), bottom=r3(bz), top=r3(tz), pergola=True, sides=sides, flats=flats,
+                         area=area, net=area, scaffold=True, scaffoldArea=area, defaultType='exterior', type='exterior', overridden=False, key=f"{s_['floor']}|beam|RIB-{s_['id']}-{k_}#1",
+                         typeReason='צלע בטון של הפרגולה – טיח חוץ צמנטי כמו הקורות שלידה (אביחי 25.12.2026)', source=f"data/architecture/pergola.json – {s_['source']}", status='provisional'))
+BEAMSURF += RIBS
+print('pergola ribs:', len(RIBS), r3(sum(x['area'] for x in RIBS)), 'm2', [len(x['sides']) for x in RIBS])
+# the concrete ribs of the upper pergola: solids like the beams, so the beams get no plaster where a rib meets them (their own plaster: RIBS below)
+RIB_PRISMS = [dict(id=f"RIB-{s_['id']}-{k_}", kind='concrete', poly=Polygon(r_).buffer(0), bottom=s_['bottomRel'], top=s_['topRel'], floor=s_['floor'], src=s_['source']) for s_ in J('data/architecture/pergola.json')['sets'] if s_['mat'] == 'concreteBeam' for k_, r_ in enumerate(s_['ribs'], 1)]
 keyed(BEAMSURF, lambda b: f"{b['floor']}|beam|{b['beam']}" + ('|out' if b.pop('outer', None) else ''))
 
 # ---------------------------------------------------------------- patches (plaster round 4): the exposed skin of the skeleton that no surface
@@ -1267,40 +1319,6 @@ PERIM_OCC = [dict(kind='wall', P=prep(poly(w['ringITM'])), poly=poly(w['ringITM'
 PF = CFG['proposalFinishes']
 
 
-def free_sides(R, bz, tz, occ):
-    """the faces of R between bz and tz that look at air: each edge sampled every 5 cm, 2 cm outside; the heights the
-    neighbours (occ) fill are taken out – same rule as the cantilever beams above"""
-    sides = []
-    ring = list(R.exterior.coords)
-    for A, B in zip(ring, ring[1:]):
-        L = math.dist(A, B)
-        if L < 0.03: continue
-        ux, uy = (B[0] - A[0]) / L, (B[1] - A[1]) / L; nx, ny = unit_normal(A, B, True)
-        if R.contains(Point((A[0] + B[0]) / 2 + nx * 0.01, (A[1] + B[1]) / 2 + ny * 0.01)): nx, ny = -nx, -ny
-        n = max(1, int(L / 0.05)); ds = L / n; run = None; out_ = []
-        for j in range(n):
-            q = Point(A[0] + ux * (j + 0.5) * ds + nx * 0.02, A[1] + uy * (j + 0.5) * ds + ny * 0.02)
-            iv = [[bz, tz]]
-            for o in occ:
-                if not o['P'].contains(q): continue
-                nv = []
-                for lo, hi in iv:
-                    if o['bottom'] > lo: nv.append([lo, min(hi, o['bottom'])])
-                    if o['top'] < hi: nv.append([max(lo, o['top']), hi])
-                iv = [v for v in nv if v[1] - v[0] > 0.02]
-            key_ = tuple((r3(lo), r3(hi)) for lo, hi in iv)
-            if run and run[2] == key_: run[1] = (j + 1) * ds
-            else:
-                if run and run[2]: out_.append(run)
-                run = [j * ds, (j + 1) * ds, key_]
-        if run and run[2]: out_.append(run)
-        for s0, s1, ivs in out_:
-            for lo, hi in ivs:
-                sides.append(dict(a=[r3(A[0] + ux * s0), r3(A[1] + uy * s0)], b=[r3(A[0] + ux * s1), r3(A[1] + uy * s1)], normal=[r3(nx), r3(ny)],
-                                  z0=lo, z1=hi, area=r3((s1 - s0) * (hi - lo)), room=None))
-    return sides
-
-
 PROPOSAL_ELEMS, PROPOSAL_ROOMS = [], []
 for cid, g in OCG.items():
     for e in g.get('elements') or []:
@@ -1373,6 +1391,7 @@ UROOM = max((r for r in ROOMS if r['floor'] == 'unit' and r['type'] == 'basement
 CELLS = [q for q in getattr(UPOLY.difference(unary_union(list(UW.values())).buffer(0.03, join_style=2)), 'geoms', [])]
 WETS = [q for q in CELLS if any(i['kind'] in CFG['unitPartitions']['wetItems'] and q.contains(Polygon(i['ringITM']).centroid) for i in UL['items'])]
 for w in UL['walls']:
+    if w.get('gypsum'): continue   # gypsum boards on studs: no plaster (Avihai 25.12.2026)
     (x0, y0), (x1, y1) = w['axisITM']; L, t = w['length_m'], w['thickness_m'] / 2; ux, uy = (x1 - x0) / L, (y1 - y0) / L
     others = unary_union([g for k, g in UW.items() if k != w['id']]); at = lambda s_, o_: (x0 + ux * s_ - uy * o_, y0 + uy * s_ + ux * o_)
     def side(a_, b_, n_, ops_, part_):

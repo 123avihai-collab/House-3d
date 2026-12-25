@@ -45,7 +45,7 @@
 
 **קוד:** `src/tiling/plan.js` (בחירות ופריסה), `layout.js` (מנוע), `design.js` (המודל והאקסל), `js/ui/tilePlans.js` ו-`tileCanvas.js` (התוכניות). **נתונים:** `data/finishes/tiling/design.json`, `layout.json` (פריסות מחושבות).
 
-**פתוח:** #163, #178, #372 עד #375.
+**פתוח:** #163, #178, #376 עד #379.
 
 ---
 

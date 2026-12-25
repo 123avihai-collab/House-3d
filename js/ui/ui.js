@@ -405,6 +405,24 @@ export class UI {
     return h('div', { class: 'see' }, h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, 'גבס (הנמכות תקרה)'), h('input', { type: 'checkbox', checked: on, 'data-gyp': 'all', onchange: (e) => set(Object.fromEntries(ids.map(i => [i, e.target.checked]))) })),
       on ? h('div', { class: 'btns' }, [['droppedCeiling', 'לוחות'], ['droppedFrame', 'ניצבים']].map(([i, t]) => h('button', { class: 'small' + (L[i] !== false ? ' on' : ''), 'data-gyp': i, 'aria-pressed': String(L[i] !== false), onclick: () => set({ [i]: L[i] === false }) }, t))) : '');
   }
+  // the housing units in two states (Avihai 25.12.2026: "מתג תצוגה ליחידות"): as in the approved plans – one space, no second door – or divided, with the entrance of unit 2
+  unitState(s = this.app.store.get()) { const U = this.app.data.layers.unitView, P = this.app.proposals; return U.layers.some(i => s.layers[i] !== false) && P?.proposalOn(U.doorChange, s) ? 'after' : U.layers.every(i => s.layers[i] === false) && !U.changes.some(c => P?.proposalOn(c, s)) ? 'plan' : null; }
+  setUnits(k) {
+    const S = this.app.store, s = S.get(), U = this.app.data.layers.unitView, on = k === 'after', lay = Object.fromEntries(U.layers.map(i => [i, on]));
+    S.set({ layers: { ...s.layers, ...lay }, ...(on ? { proposals: true, ...this.unblock(U.layers, s) } : {}), proposalShow: { ...s.proposalShow, ...Object.fromEntries((on ? [U.doorChange] : U.changes).map(c => [c, on])) } }, { label: 'units' });
+  }
+  unitBox() {
+    const S = this.app.store, s = S.get(), U = this.app.data.layers.unitView, cur = this.unitState(s);
+    return h('div', { class: 'see' }, h('b', {}, 'יחידות הדיור'), h('div', { class: 'btns' }, U.states.map(x => h('button', { class: 'small' + (cur === x.id ? ' on' : ''), 'data-unit': x.id, 'aria-pressed': String(cur === x.id), title: x.title, onclick: () => this.setUnits(x.id) }, x.label))),
+      cur !== 'plan' ? h('div', { class: 'btns' }, U.parts.map(([i, t]) => h('button', { class: 'small' + (s.layers[i] !== false ? ' on' : ''), 'data-unit': i, 'aria-pressed': String(s.layers[i] !== false), onclick: () => { const q = S.get(); S.set({ layers: { ...q.layers, [i]: q.layers[i] === false } }, { label: 'units' }); } }, t))) : '',
+      h('p', { class: 'muted' }, U.states.find(x => x.id === cur)?.title || ''));
+  }
+  // the stairs to the first floor: concrete (OC-3) or the floating ones of the plan (Avihai 25.12.2026: "לא יודע איפה מכבים את זה")
+  stairBox() {
+    const S = this.app.store, s = S.get(), T = this.app.data.layers.stairView, on = this.app.proposals?.proposalOn(T.change, s);
+    const set = (v) => S.set({ ...(v ? { proposals: true } : {}), proposalShow: { ...S.get().proposalShow, [T.change]: v }, layers: { ...S.get().layers, ...Object.fromEntries(T.layers.map(i => [i, true])) } }, { label: 'stairs' });
+    return h('div', { class: 'see' }, h('b', {}, T.label), h('div', { class: 'btns' }, [[true, 'בטון'], [false, 'מרחפות (לפי התוכנית)']].map(([v, t]) => h('button', { class: 'small' + (!!on === v ? ' on' : ''), 'data-stair': v ? 'concrete' : 'light', 'aria-pressed': String(!!on === v), onclick: () => set(v) }, t))));
+  }
   // a whole subject on or off (the words of js/tools/voice.js and the quick list). an id that is no subject = one layer
   subjectIds(id) { const D = this.app.data.layers, x = D.subjects.find(q => q.id === id); return x ? x.rows.flatMap(r => r.layers) : [id]; }
   subject(id, on) {
@@ -686,7 +704,7 @@ export class UI {
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
-      this.gypsumBox(), this.seeBox());
+      this.unitBox(), this.stairBox(), this.gypsumBox(), this.seeBox());
   }
 
   panel_sun() {

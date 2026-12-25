@@ -86,6 +86,11 @@ class Finishes {
       const inDoor = (s) => { if (!s.a || !(s.z1 <= o.sillRel + 0.001)) return false; const x = (s.a[0] + s.b[0]) / 2 - cx, y = (s.a[1] + s.b[1]) / 2 - cy; return Math.abs(x * ux + y * uy) < o.width_m / 2 && Math.abs(x * uy - y * ux) < t; };
       for (const s of this.surf) if (!s.variant && s.floor === o.floor && (d.plasterOwners.includes(s.owner) || inDoor(s))) s.variant = { change: c.id, show: 'original' };
     }
+    // an owner change that opens a door in a wall, and what closes a gap of the plan (tools/derive_doorway.py): the plaster of both states
+    for (const [id, d] of Object.entries(ctx.data.doorwayGeometry?.changes || {})) if (d.plaster) {
+      for (const s of this.surf) if (d.plaster.replaces.includes(s.key)) s.variant = { change: id, show: 'original' };
+      this.surf.push(...d.plaster.add.map(s => ({ ...s, cat: 'wall', amount: 0 })));
+    }
     this.byKey = Object.fromEntries(this.surf.map(s => [s.key, s]));
     this.live = {};          // overrides made in the model (db / this browser): key -> type
     this.prices = {};        // type / extra id -> price per unit
@@ -258,7 +263,8 @@ class Finishes {
   // the concrete a downward-facing plaster surface hangs from: { key, z } (slab bottom – ceilings, soffit patches) or
   // { key, beam, bottom, top } (an exposed beam: follows that beam's concrete)
   overheadOf(s) {
-    if (s.partition) return { key: 'partitions', partitions: true, z: Infinity };   // follows the partitions themselves
+    if (s.rib) return { key: 'ribs', follow: 'pergolaRibs', z: Infinity };
+    if (s.partition) return { key: 'partitions', follow: 'unitPartitions', z: Infinity };   // follows the partitions themselves
     if (s.cat === 'ceiling') return { key: 'z' + s.z.toFixed(3), z: s.z };
     if (s.cat === 'patch' && !s.vertical && !s.up && s.part === 'soffit') return { key: 'z' + s.z.toFixed(3), z: s.z };
     if (s.cat === 'beam' && s.element) return null;   // an owner-change element (OC-12 / OC-13): its own concrete, shown with it
@@ -301,9 +307,11 @@ class Finishes {
       for (const it of reg.items) if (L.has(it.tags.layer)) { b.setFromObject(it.object); if (!b.isEmpty()) this._slabAt.push({ it, y0: b.min.y, y1: b.max.y }); }
     }
     this.dropped?.sync(cut, z => { const sl = this._slabAt.filter(x => Math.abs(x.y0 - z) < 0.02); return !sl.length || sl.some(x => x.it.object.visible); });
+    // the cladding of the units stands on their partitions: without them it is not shown
+    { const on = reg.items.some(i => i.tags.layer === 'unitPartitions' && i.object.visible); for (const i of this.wetItems || []) if (/^WT-unit/.test(i.meta.id)) for (const c of i.object.children) c.visible = on; }
     for (const c of this.overhead || []) {
       const o = c.userData.overhead;
-      if (o.partitions) { c.visible = reg.items.some(i => i.tags.layer === 'unitPartitions' && i.object.visible); continue; }
+      if (o.follow) { c.visible = reg.items.some(i => i.tags.layer === o.follow && i.object.visible); continue; }
       let on = cut > o.z + eps;
       if (on && o.beam) {
         const cand = (this._beamIdx[o.beam] || []).filter(x => x.y0 < o.top - 0.01 && x.y1 > o.bottom + 0.01);

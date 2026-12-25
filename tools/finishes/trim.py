@@ -5,7 +5,7 @@ the beam in it, a wall of two floors at the slab band, the jamb of a double-heig
 the flight of the outside stairs or behind another element. Here every vertical piece is cut:
 
   1. below what stands in front of it: the paving, the turf of the gardens, the treads of the outside stairs, the slab over the soil
-  2. where another element stands against it (concrete, blocks)
+  2. where another element stands against it (concrete, blocks), in a sealed void, under a stone sill or coping (skin.hidden_prisms)
   3. where another sheet of the same plane already covers it (the one in front stays; the same plane - the order below)
 
 A cut is a rectangle in `cuts` (s0, s1 along a->b, z0, z1), like an opening; the net area goes down with it. A piece with nothing

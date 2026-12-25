@@ -1062,7 +1062,7 @@ print('flatten:', {k: v for k, v in FLAT_RES.items() if k != 'report'})
 import trim as TRIM
 TRIM_AREA = lambda: sum(f.get('net', f.get('area', 0)) for f in FACES + PATCHES + CEILS + TOPS + REVS + BEAMSURF if f['type'] not in ('membrane', 'cladding', 'none'))
 TRIM_BEFORE = TRIM_AREA()
-TRIM_RES = TRIM.trim(globals(), SKIN.model_prisms(globals()), SOIL_AT, PAVE.treads, CFG['trim'])
+TRIM_RES = TRIM.trim(globals(), SKIN.model_prisms(globals()) + SKIN.hidden_prisms(globals()), SOIL_AT, PAVE.treads, CFG['trim'])
 TRIM_AFTER = TRIM_AREA()
 # what the cuts left open (strips of a cm or two at their edges)
 CLOSE = SKIN.make_patches(*SKIN.analyse(globals(), patches=PATCHES, grid=CFG.get('skinGrid_m', 0.02)), globals())

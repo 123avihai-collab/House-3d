@@ -38,7 +38,7 @@ class Skin:
         self.P = [p for p in prisms if p['top'] - p['bottom'] > 0.004 and not p['poly'].is_empty]
         self.B = [p for p in blockers if p['top'] - p['bottom'] > 0.004 and not p['poly'].is_empty]
         self.soil, self.isfloor, self.grid = soil_fn, floor_fn, grid
-        zs = sorted({round(v, 3) for p in self.P for v in (p['bottom'], p['top'])})
+        zs = sorted({round(v, 3) for p in self.P + self.B for v in (p['bottom'], p['top'])})
         lv = []
         for z in zs:
             if not lv or z - lv[-1] > 0.002: lv.append(z)
@@ -306,11 +306,55 @@ def model_cover(G, patches=()):
     return C
 
 
+def sealed_voids(S, minArea):
+    """closed spaces nobody can reach (no opening, a slab under and over them): the air of every band, joined up and down; what is not joined
+    to the outside air or the sky is sealed -> prisms"""
+    x0, y0, x1, y1 = unary_union([b[2] for b in S.bands]).bounds; frame = box(x0 - 2, y0 - 2, x1 + 2, y1 + 2); N = []; per = []
+    for i, (z0, z1, U, _) in enumerate(S.bands):
+        now = []
+        for q in polys(frame.difference(U)):
+            if q.area > minArea: now.append(len(N)); N.append((i, q))
+        per.append(now)
+    per.append([len(N)]); N.append((len(S.bands), frame))   # the sky over the last band: a roof with a parapet around it is open
+    up = {k: set() for k in range(len(N))}
+    for i in range(len(per) - 1):
+        for a in per[i]:
+            for b in per[i + 1]:
+                if N[a][1].intersection(N[b][1]).area > minArea: up[a].add(b); up[b].add(a)
+    seen = {k for k, (i, q) in enumerate(N) if q.bounds[0] < x0 - 1}; todo = list(seen)
+    while todo:
+        for b in up[todo.pop()] - seen: seen.add(b); todo.append(b)
+    return [dict(id='sealed', kind='sealed', poly=N[k][1], bottom=S.bands[N[k][0]][0], top=S.bands[N[k][0]][1], floor=None) for k in range(len(N) - 1) if k not in seen]
+
+
+def hidden_prisms(G):
+    """what hides the skeleton and gets no plaster behind it (25.12.2026, Avihai: "check that there is no plaster where it is not needed"):
+    a sealed void, the stone sill of a window, the coping stone of the street wall"""
+    if G.get('HIDDEN') is not None: return G['HIDDEN']
+    P = model_prisms(G); out = sealed_voids(Skin(P, [], None, None), G['CFG']['trim']['minVoid_m2'])
+    thr = soil_and_floor(G)[0]
+    def air(q): c = q['poly'].representative_point(); return q['bottom'] > float(thr(c.x, c.y)[0]) - 0.05
+    out = [q for q in out if air(q)]   # below the ground: soil between the foundations, not a room
+    for it in G['J']('data/architecture/windows.json')['items']:
+        c = it.get('coping')
+        if not c or it.get('variant'): continue
+        o, u, v = it['originITM'], it['uITM'], it['vITM']; h = it['width_m'] / 2; at = lambda a, b: (o[0] + u[0] * a + v[0] * b, o[1] + u[1] * a + v[1] * b)
+        for a, d0, d1 in ((h, c['v'][0], c['faceV']), (h + c['side_m'], c['faceV'], c['v'][1])):
+            out.append(dict(id='sill ' + it['id'], kind='stone', poly=Polygon([at(-a, d0), at(a, d0), at(a, d1), at(-a, d1)]), bottom=c['z'][0], top=c['z'][1], floor=it['floor']))
+    st = G['J']('data/finishes/cladding/stone.json')['stone']; t, cp = st['tile']['thickness_m'], st['coping']; tops = {w['id']: w['topRel'] for w in G['PER']['walls']}
+    for x in G['CLAD']:   # the top of the stone = the top of the wall (stone.json copingPlacement); a little over it, so that the head of the wall is behind it
+        if x.get('owner') not in tops: continue
+        a, b, n = x['a'], x['b'], x['normal']; z = tops[x['owner']]; at = lambda p, d: (p[0] + n[0] * d, p[1] + n[1] * d)
+        out.append(dict(id='coping ' + x['owner'], kind='stone', poly=Polygon([at(a, t - cp['width_m']), at(b, t - cp['width_m']), at(b, t), at(a, t)]).buffer(0), bottom=z - cp['thickness_m'], top=z + 0.03, floor='site'))
+    G['HIDDEN'] = out
+    return out
+
+
 def analyse(G, patches=(), grid=0.02):
     """-> (skin, list of uncovered pieces): vertical {face, s, z, ds, dz, U (bool [z, s])}; horizontal {face, X, Y, U}"""
     prisms = model_prisms(G)
     thr, isfloor = soil_and_floor(G)
-    S = Skin(prisms, [], None, None, grid)
+    S = Skin(prisms, hidden_prisms(G), None, None, grid)
     C = model_cover(G, patches); S.cover = C; S.near = {}
     res = []
     for f in S.vertical:
@@ -322,7 +366,8 @@ def analyse(G, patches=(), grid=0.02):
         ag = np.zeros_like(need); fx = A[0] + ux * s + nx * 0.02; fy = A[1] + uy * s + ny * 0.02   # another element stands against it (a joint of a few mm): no room for plaster
         for i_ in f['bands']:
             b0, b1, BU, _ = S.bands[i_]; mz = (z > b0) & (z < b1)
-            if mz.any() and not BU.is_empty:
+            if mz.any() and not (BU.is_empty and S.BU[i_].is_empty):
+                BU = unary_union([BU, S.BU[i_]])
                 if i_ not in S.near: S.near[i_] = BU.buffer(0.018, join_style=2) if patches else BU; shapely.prepare(S.near[i_])   # + the thickness of the sheet on the element at the inner corner
                 m_ = shapely.contains_xy(S.near[i_], fx, fy)
                 if m_.any(): need[np.ix_(mz, m_)] = False; ag[np.ix_(mz, m_)] = True
@@ -345,6 +390,8 @@ def analyse(G, patches=(), grid=0.02):
         T = thr(X, Y)
         z = h['z'] + (0.03 if h['up'] else -0.03)
         need = z >= T - 1e-6
+        for b_ in S.B:   # under a stone sill / coping, in a sealed void
+            if b_['bottom'] < h['z'] + (0.02 if h['up'] else -0.02) < b_['top']: need &= ~shapely.contains_xy(b_['poly'].buffer(0.002), X, Y)
         if not need.any(): continue
         cov = C.covered_h(h, X, Y)
         U = need & ~cov
@@ -370,7 +417,7 @@ def make_patches(S, res, G):
     r3 = G['r3']; room_at = G['room_at']; floor_of_z = G['floor_of_z']; g = S.grid
     out = []
 
-    PLOT = G.get('PLOT'); PARCELS = G.get('PARCELS') or []; PV = G.get('PAVE')
+    INSIDE = {}; PLOT = G.get('PLOT'); PARCELS = G.get('PARCELS') or []; PV = G.get('PAVE')
 
     def outside_plot(o, px, py):
         """a face of a courtyard wall that looks out of the lot: the neighbour side (no plaster) or the street (cladding) –
@@ -389,7 +436,11 @@ def make_patches(S, res, G):
 
     def typ(px, py, z, down=False):
         rm = room_at((px, py), z)
-        if not rm: return 'exterior', None, 'השלמה – פן חשוף מבחוץ'
+        if not rm:   # in the depth of a doorway between two rooms: inside the house
+            fl = floor_of_z(z)
+            if fl not in INSIDE: INSIDE[fl] = unary_union([Polygon(r_['ringITM']).buffer(0) for r_ in G['ROOMS'] if r_['floor'] == fl and r_['type'] not in ('court', 'outdoor')]).buffer(0.2, join_style=2).buffer(-0.2, join_style=2)
+            if INSIDE[fl].contains(Point(px, py)): return 'interior', None, 'השלמה – עומק פתח בין חדרים'
+            return 'exterior', None, 'השלמה – פן חשוף מבחוץ'
         if rm['type'] == 'wet': return 'wet', rm, 'השלמה – חדר רטוב'
         if rm['type'] == 'mamad' and down: return 'skim', rm, 'השלמה – תקרת ממ"ד (שפכטל)'
         if rm['type'] in ('court', 'outdoor'): return 'exterior', rm, 'השלמה – חצר / גג'

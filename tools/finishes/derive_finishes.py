@@ -1062,8 +1062,11 @@ print('flatten:', {k: v for k, v in FLAT_RES.items() if k != 'report'})
 import trim as TRIM
 TRIM_AREA = lambda: sum(f.get('net', f.get('area', 0)) for f in FACES + PATCHES + CEILS + TOPS + REVS + BEAMSURF if f['type'] not in ('membrane', 'cladding', 'none'))
 TRIM_BEFORE = TRIM_AREA()
-TRIM_RES = TRIM.trim(globals(), SKIN.model_prisms(globals()), SOIL_AT, PAVE.treads, CFG['trim'])
+CEIL_ALL = list(CEILS)
+TRIM_RES = TRIM.trim(globals(), SKIN.model_prisms(globals()) + SKIN.hidden_prisms(globals()), SOIL_AT, PAVE.treads, CFG['trim'])
 TRIM_AFTER = TRIM_AREA()
+_K = {c['key'].split('/')[0] for c in CEILS}
+SEALED = [dict(key=c['key'], floor=c['floor'], z=c['z'], ringITM=c['ringITM']) for c in CEIL_ALL if c['key'] not in _K]   # over a closed void: no plaster, but the slab is there (the electrical lines read it)
 # what the cuts left open (strips of a cm or two at their edges)
 CLOSE = SKIN.make_patches(*SKIN.analyse(globals(), patches=PATCHES, grid=CFG.get('skinGrid_m', 0.02)), globals())
 keyed(CLOSE, lambda p_: f"{p_['floor']}|close|{p_['owner'] or 'x'}|{p_['part']}"); PATCHES += CLOSE
@@ -1391,7 +1394,7 @@ dump('data/finishes/plaster/surfaces.json', dict(_doc='משטחי טיח – נ�
      'kind: wall (פני קיר: a→b ב-ITM, z0..z1 יחסי, normal = הצד שאליו הפנים פונים), ceiling (תחתית תקרה), top (ראש קיר / מעקה), reveal (גליפים: צדי הפתח והמשקוף), beam (קורה גלויה: דפנות, תחתית, ראש). '
      'patch (השלמה – פן חשוף של השלד שאף משטח אחר לא מכסה: אדן, שפת רצפה במדרגה, גומחה, קצה קיר, תחתית מבחוץ; vertical: a→b + z0..z1, אחרת ringITM ב-z, up = פונה למעלה). net = ברוטו פחות פתחים. '
      'מישור אחד (tools/finishes/flatten.py): shift = הטיח מוקדם למישור המשטח (עובי משתנה, מ\'), ext = הארכה בפינה [בקצה a, בקצה b], hidden = פן מדרגה בתוך הטיח המעובה (בכמויות, לא מצויר); cuts – מלבנים שלא מטויחים (מתחת לקרקע, מאחורי אלמנט, או כבר מכוסים במשטח אחר – tools/finishes/trim.py), partitions – מחיצות יחידות הדיור מהסקיצה (לא בכמויות); fillers – מילוי תצוגה של סדקי מ"מ (לא בכמויות). meshV_m / meshH_m – רשת במפגש בלוק-בטון (אנכי / לאורך ראש הקיר); beads_m – פינות בולטות.',
-     **meta, walls=FACES, ceilings=CEILS, tops=TOPS, reveals=REVS, beams=BEAMSURF, proposalBeams=PROPOSAL_BEAMS, proposalElements=PROPOSAL_ELEMS, patches=PATCHES, fillers=FILLERS, partitions=PARTS_PL, waterproofing=WPROOF, totals=TOT, scratchNote=TYPES['scratchNote']))
+     **meta, walls=FACES, ceilings=CEILS, tops=TOPS, reveals=REVS, beams=BEAMSURF, proposalBeams=PROPOSAL_BEAMS, proposalElements=PROPOSAL_ELEMS, patches=PATCHES, fillers=FILLERS, sealedCeilings=SEALED, partitions=PARTS_PL, waterproofing=WPROOF, totals=TOT, scratchNote=TYPES['scratchNote']))
 dump('data/finishes/tiling/surfaces.json', dict(_doc='רצפות – שטח לכל חדר (החלק שמעל רצפת הקומה), פני ריצוף, פנלים (היקף פחות דלתות), ושכבות הרצפה: סומסום / טיט-מדה / דבק / אריח '
      '(data/finishes/floors/buildup.json – חלוקת עובי זמנית). סוג אריח וגובה חיפוי קירות – טרם הוחלטו.', **meta, buildUp=BU, rooms=TILES, proposalRooms=PROPOSAL_ROOMS))
 dump('data/finishes/cladding/surfaces.json', dict(_doc='חיפויי חוץ – נגזר: משטחים ידועים (כרגע: צד הרחוב של החומה לרחוב – אבן). אזורי האדריכל – data/finishes/cladding/zones.json.',

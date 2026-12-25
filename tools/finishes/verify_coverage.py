@@ -166,7 +166,7 @@ print(f'one plane: {len(front)} samples in front of / between the drawn sheets Â
 # ---- one layer, only where it shows (25.12.2026, tools/finishes/trim.py): the cut run again on its own result must find nothing
 import copy, trim as TRIM
 G2 = dict(G, **{k: copy.deepcopy(G[k]) for k in ('FACES', 'PATCHES', 'BEAMSURF', 'REVS', 'CEILS', 'TOPS')})
-again = TRIM.trim(G2, skin.model_prisms(G), G['SOIL_AT'], G['PAVE'].treads, G['CFG']['trim']); LIM = G['CFG']['trim']['checkMax_m2']
+again = TRIM.trim(G2, skin.model_prisms(G) + skin.hidden_prisms(G), G['SOIL_AT'], G['PAVE'].treads, G['CFG']['trim']); LIM = G['CFG']['trim']['checkMax_m2']
 print(f"one layer: {again['cut']:.3f} m2 double / buried / behind an element (allowed {LIM}) Â· plaster {G['TRIM_BEFORE']:.1f} -> {G['TRIM_AFTER']:.1f} m2", again['top'][:6] if again['cut'] > LIM else '')
 if CHECK and again['cut'] > LIM: print('one-layer check FAILED'); sys.exit(1)
 if CHECK and n_bad: print('coverage FAILED'); sys.exit(1)

@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 77,
+ "model": 78,
  "date": "25.12.2026",
- "time": "16:31",
- "note": "כיור אחד בחדר הרחצה הגדול בקרקע, אסלות, מקלחונים וצנרת מ-3D Builds, אמבטיה כחלופה בקומת הקרקע, ודלת רחבה יותר לחצר האנגלית (הצעה)",
+ "time": "16:37",
+ "note": "טיח חוץ גס וכהה יותר, טיח פנים חלק ובהיר. בלי טיח בחלל הסגור מעל הכניסה ומתחת לאדני האבן",
  "history": [
+  {
+   "model": 78,
+   "date": "25.12.2026",
+   "time": "16:37",
+   "note": "טיח חוץ גס וכהה יותר, טיח פנים חלק ובהיר. בלי טיח בחלל הסגור מעל הכניסה ומתחת לאדני האבן"
+  },
   {
    "model": 77,
    "date": "25.12.2026",

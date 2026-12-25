@@ -3,6 +3,8 @@
  "_doc": "PBR materials. Textures from Poly Haven (CC0), see assets/CREDITS.json. 'size_m' = real-world size of one texture tile (from Poly Haven asset dimensions), used for world-space UVs. Final finish choices will come from the design-decisions document (materials/colours only).",
  "textureShade": 0.62,
  "materials": {
+  "plasterCement": {"_doc": "טיח צמנטי – הגוון ב-data/finishes/plaster/types.json", "texture": "assets/textures/plaster_001", "size_m": 1.6, "maps": ["normal", "roughness"], "textureMean": [0.6107, 0.6107, 0.6107], "normalScale": 1.0, "roughness": 1},
+  "plasterSkim": {"_doc": "שפכטל – חלק מטיח", "texture": "assets/textures/plaster_001", "size_m": 1.6, "maps": ["normal", "roughness"], "textureMean": [0.6107, 0.6107, 0.6107], "normalScale": 0.3, "roughness": 1},
   "asphalt": {
    "texture": "assets/textures/asphalt_02",
    "size_m": 3.0,

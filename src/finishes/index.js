@@ -75,6 +75,7 @@ class Finishes {
       ...(P.proposalBeams || []).map(s => ({ ...s, cat: 'beam', amount: 0 })),   // ק76: a proposed beam (owner change) – shown with the change on, not in the quantities
       ...(P.proposalElements || []).map(s => ({ ...s, cat: 'beam', amount: 0 })),   // OC-12 fins / OC-13 walkway (14.11.2026): exterior plaster, with the proposal only
       ...(P.patches || []).map(s => ({ ...s, cat: 'patch', amount: s.area })),   // round 4: the exposed skin nothing else covers (tools/finishes/skin.py)
+      ...(P.partitions || []).map(s => ({ ...s, cat: s.kind, amount: 0 })),      // the partitions of the housing units (owner's sketch): shown with them, not in the quantities
       ...(P.fillers || []).map(s => ({ ...s, cat: 'filler', amount: 0 })),       // display only: mm slits between pieces (tools/finishes/flatten.py)
     ];
     // a window that becomes a door in an owner change (owner-changes.json doorway): the plaster of what it cancels shows with the plan only
@@ -100,7 +101,22 @@ class Finishes {
   mat(color, extra = {}) {
     const k = color + JSON.stringify(extra);
     return this.mats[k] ||= new THREE.MeshStandardMaterial({ color, roughness: this.D.roughness, metalness: 0, side: THREE.DoubleSide,
-      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, ...extra });
+      polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2, ...extra });   // factor 0: a sheet seen edge-on (a sill, a wall top) is pulled forward by its slope and drew a dashed line through the wall in front
+  }
+  // the plaster itself: a photographed plaster in world metres (data/materials/materials.json), in the shade of its type
+  plasterMat(t) {
+    const lib = this.ctx.materials; if (!t.material || !lib) return this.mat(t.color);
+    return this.mats['pl:' + t.id] ||= Object.assign(lib.paint(lib.get(t.material).clone(), t.color, 1), { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -2 });
+  }
+  // texture coordinates in metres on the plane of each triangle: along the wall and up, or the plan – neighbours continue each other
+  uvs(pts) {
+    const uv = new Float32Array(pts.length * 2);
+    for (let i = 0; i < pts.length; i += 3) {
+      const [a, b, c] = [pts[i], pts[i + 1], pts[i + 2]], nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      const l = Math.hypot(nx, nz), flat = Math.abs(ny) > l; let tx = -nz / (l || 1), tz = nx / (l || 1); if (tx < 0 || (tx === 0 && tz < 0)) { tx = -tx; tz = -tz; }
+      for (let k = 0; k < 3; k++) { const p = pts[i + k]; uv[(i + k) * 2] = flat ? p[0] : p[0] * tx + p[2] * tz; uv[(i + k) * 2 + 1] = flat ? -p[2] : p[1]; }
+    }
+    return uv;
   }
   // ITM + relative height -> scene
   V(E, N, z) { const c = this.ctx.coords; return [E - c.E0, z, -(N - c.N0)]; }
@@ -108,7 +124,7 @@ class Finishes {
   // ---------------------------------------------------------------- geometry builders (positions + triangle -> surface map)
   // s.shift: the plaster brought forward to the plane of its wall surface (tools/finishes/flatten.py – one plane, varying
   // thickness); s.ext: [at a, at b] – the face extended to meet the next one at an outer corner (no slit)
-  wallTris(s, off, z0 = s.z0, z1 = s.z1, holes = s.openings) {
+  wallTris(s, off, z0 = s.z0, z1 = s.z1, holes = s.cuts ? [...(s.openings || []), ...s.cuts] : s.openings) {   // cuts: no plaster there (under the ground, behind an element, or another sheet covers it – tools/finishes/trim.py)
     const [ax, ay] = s.a, [bx, by] = s.b, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L;
     const [nx, ny] = s.normal; off += s.shift || 0;
     // + a hair of overlap at every edge (display.json seamOverlap_m): neighbouring sheets do not share vertices – without it
@@ -162,16 +178,16 @@ class Finishes {
     if (s.cat === 'ceiling') return this.ringTris(s.ringITM, s.holesITM, s.z - off);
     if (s.cat === 'top') return [...this.ringTris(s.ringITM, s.holesITM || [], s.z + off), ...this.growTris(s, s.z + off)];
     if (s.cat === 'reveal') return s.quads.flatMap(q => this.quadTris(q.q));
-    if (s.cat === 'filler') return this.wallTris(s, off, s.z0, s.z1, []);
-    if (s.cat === 'patch') return s.vertical ? this.wallTris(s, off, s.z0, s.z1, []) : [...this.ringTris(s.ringITM, s.holesITM, s.up ? s.z + off : s.z - off), ...this.growTris(s, s.up ? s.z + off : s.z - off)];
-    if (s.cat === 'beam') return [...s.sides.filter(x => !x.hidden).flatMap(x => this.wallTris(x, off, x.z0, x.z1, [])),
-      ...s.flats.flatMap(x => { const z = x.part === 'soffit' ? x.z - off : x.z + off; return [...this.ringTris(x.ringITM, [], z), ...this.growTris(x, z)]; })];
+    if (s.cat === 'filler') return this.wallTris(s, off);
+    if (s.cat === 'patch') return s.vertical ? this.wallTris(s, off) : [...this.ringTris(s.ringITM, s.holesITM, s.up ? s.z + off : s.z - off), ...this.growTris(s, s.up ? s.z + off : s.z - off)];
+    if (s.cat === 'beam') return [...s.sides.filter(x => !x.hidden).flatMap(x => this.wallTris(x, off)),
+      ...s.flats.flatMap(x => { const z = x.part === 'soffit' ? x.z - off : x.z + off; return [...this.ringTris(x.ringITM, x.holesITM || [], z), ...this.growTris(x, z)]; })];
     return [];
   }
   mesh(triPts, map, material) {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(triPts.flat(), 3));
-    g.computeVertexNormals();
+    g.computeVertexNormals(); if (material.map) g.setAttribute('uv', new THREE.BufferAttribute(this.uvs(triPts), 2));
     // casts too: the sheets close the mm slits between the skeleton pieces in the shadow map (else sun lines on a shaded facade)
     const m = new THREE.Mesh(g, material); m.receiveShadow = true; m.castShadow = true; m.userData.keep = true; m.userData.faceMap = map;
     return m;
@@ -215,7 +231,7 @@ class Finishes {
       const over = Object.values(g.over).filter(o => o.pts.length);
       if (!g.pts.length && !over.length) continue;
       const t = this.typeBy[g.ty];
-      const m = this.mesh(g.pts, g.map, this.mat(t.color));
+      const m = this.mesh(g.pts, g.map, this.plasterMat(t));
       for (const o of over) {
         const c = this.mesh(o.pts, o.map, m.material); c.userData.overhead = o; m.add(c); this.overhead.push(c);
       }
@@ -230,11 +246,23 @@ class Finishes {
   // the concrete a downward-facing plaster surface hangs from: { key, z } (slab bottom – ceilings, soffit patches) or
   // { key, beam, bottom, top } (an exposed beam: follows that beam's concrete)
   overheadOf(s) {
+    if (s.partition) return { key: 'partitions', partitions: true, z: Infinity };   // follows the partitions themselves
     if (s.cat === 'ceiling') return { key: 'z' + s.z.toFixed(3), z: s.z };
     if (s.cat === 'patch' && !s.vertical && !s.up && s.part === 'soffit') return { key: 'z' + s.z.toFixed(3), z: s.z };
     if (s.cat === 'beam' && s.element) return null;   // an owner-change element (OC-12 / OC-13): its own concrete, shown with it
     if (s.cat === 'beam') return { key: 'b' + s.beam + '@' + s.bottom.toFixed(3), beam: s.beam, bottom: s.bottom, top: s.top, z: s.bottom };
     return null;
+  }
+  // the grey outlines of the concrete under the plaster: they lie 6 mm behind the sheet and showed at the corners and joints as dashed lines
+  // (Avihai 25.12.2026: "שום דבר שלא צריך להיות"). Off on a floor whose plaster is shown; the orange outline of an unverified element stays.
+  syncEdges() {
+    const reg = this.ctx.registry;
+    if (!this._edgeIdx) {
+      const hex = new THREE.Color(this.ctx.display.framing.elementEdgeColor).getHex(); this._edgeIdx = [];
+      for (const it of reg.items) if (it.tags.system === 'structure') it.object.traverse(o => { if (o.isLineSegments && o.material?.color?.getHex() === hex) this._edgeIdx.push([it.tags.floor, o]); });
+    }
+    const on = new Set((this.plasterItems || []).filter(i => i.object.visible).map(i => i.tags.floor));
+    for (const [f, o] of this._edgeIdx) o.visible = !on.has(f);
   }
   // after every visibility change: overhead plaster shows only while the concrete above it does
   //  · a horizontal cut at or under the slab bottom / beam bottom removes the slab / beam – and its plaster
@@ -242,6 +270,7 @@ class Finishes {
   //  · a ceiling follows the "תקרה" switch of the floors tab (the slab layer whose underside is at that level)
   syncOverhead() {
     const app = this.app; if (!app) return;
+    this.syncEdges();
     if (!this.overhead?.length && !this.dropped) return;
     const st = app.store.get(), sec = st.section || {}, cut = sec.hOn ? sec.hLevel : Infinity, eps = 0.003;
     const reg = this.ctx.registry;
@@ -262,6 +291,7 @@ class Finishes {
     this.dropped?.sync(cut, z => { const sl = this._slabAt.filter(x => Math.abs(x.y0 - z) < 0.02); return !sl.length || sl.some(x => x.it.object.visible); });
     for (const c of this.overhead || []) {
       const o = c.userData.overhead;
+      if (o.partitions) { c.visible = reg.items.some(i => i.tags.layer === 'unitPartitions' && i.object.visible); continue; }
       let on = cut > o.z + eps;
       if (on && o.beam) {
         const cand = (this._beamIdx[o.beam] || []).filter(x => x.y0 < o.top - 0.01 && x.y1 > o.bottom + 0.01);

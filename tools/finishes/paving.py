@@ -25,6 +25,30 @@ class Paving:
         self.zones = json.load(open(p, encoding='utf-8'))['rooms'] if os.path.exists(p) else []
         self.polys = [unary_union([Polygon(q['ringITM'], q.get('holesITM') or []).buffer(0) for q in z['parts']]) for z in self.zones]
         for g in self.polys: shapely.prepare(g)
+        self.extra = self._gardens() + self._treads()   # what else covers the foot of a wall outside: (polygon, surface, level)
+        for g, _, _ in self.extra: shapely.prepare(g)
+
+    def _gardens(self):
+        """the turf of the gardens (OC-17, as js/geometry/excavation.js draws it): the paving surface next to it + offset + the turf"""
+        J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8')); out = []
+        T = J('data/changes/owner-changes-geometry.json')['changes'].get('OC-17', {}).get('terrain')
+        if not T or not T.get('applied'): return out
+        turf = sum(l['thickness_m'] for l in T['layers'] if l['key'] == 'turf')
+        for z in T['zones']:
+            fp = (z.get('followPaving') if isinstance(z, dict) else None) or T['followPaving']; S = next((q['surface'] for q in self.zones if q['slab'] == fp['slab']), None)
+            rings = [z['ringITM']] if isinstance(z, dict) else [o['footprintITM'] for o in J('data/structure/floor-ground.json')['openZones'] if o['zone'] == z]
+            if S: out += [(Polygon(r).buffer(0), S, fp['offset_m'] + turf) for r in rings]
+        return out
+
+    def _treads(self):
+        """the outside concrete stairs: each tread a flat zone at its level"""
+        st = json.load(open(os.path.join(ROOT, 'data/structure/stairs.json'), encoding='utf-8'))['stairs']; out = []
+        for f in [f for s in st if s.get('step') == 'outdoorSlabs' for f in s['flights']]:
+            (ox, oy), (dx, dy), (rx, ry), w = f['originITM'], f['runDirITM'], f['rightDirITM'], f['width_m']
+            for a, b, z in zip(f['riserS_m'], f['riserS_m'][1:], f['treadLevels']):
+                out.append((Polygon([(ox + dx * s + rx * t, oy + dy * s + ry * t) for s, t in ((a, 0), (b, 0), (b, w), (a, w))]), None, z))
+        self.treads = [(g, z) for g, _, z in out]
+        return out
 
     @staticmethod
     def _z(S, X, Y, flat=None):
@@ -47,6 +71,9 @@ class Paving:
         for z, g in zip(self.zones, self.polys):
             m = shapely.contains_xy(g, X, Y) & np.isnan(out)
             if m.any(): out[m] = self._z(z['surface'], X[m], Y[m], z.get('finishRel'))
+        for g, S, dz in self.extra:
+            m = shapely.contains_xy(g, X, Y) & np.isnan(out)
+            if m.any(): out[m] = self._z(S, X[m], Y[m], 0) + dz
         return out
 
     def zone(self, x, y):

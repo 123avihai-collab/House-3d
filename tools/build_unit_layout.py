@@ -2,7 +2,7 @@
 """Layout of the two housing units in the basement -> data/architecture/unit-layout.json (partitions, doors, kitchens, sanitary ware, furniture).
 In : tools/unit-layout-inputs.json – read off the owner's sketch in the house axes; the concrete of K-11 wins where they differ
      sources/basement/*.pdf (local only) – the thin lines of the furniture and the door swings for the plan; without it the lines of the last run stay
-Out: walls in the format of data/architecture/blocks.json, but in a file of their own: not in quantities, plaster or tiling
+Out: walls in the format of data/architecture/blocks.json, but in a file of their own: not in quantities or tiling; their plaster is derived separately (tools/finishes/derive_finishes.py partitions)
 Run: python3 tools/build_unit_layout.py"""
 import glob, json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.join(ROOT, 'data/architecture/unit-layout.json')

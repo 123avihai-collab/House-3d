@@ -75,7 +75,7 @@ class Skin:
             for g in polys(U):
                 for ring, hole in [(g.exterior, False)] + [(r, True) for r in g.interiors]:
                     cs = list(ring.coords)
-                    ccw = ring.is_ccw
+                    ccw = ring.is_ccw != hole   # a hole: the material is outside the ring, so the face looks into the hole (25.12.2026)
                     for A, B in zip(cs, cs[1:]):
                         L = math.dist(A, B)
                         if L < 0.004: continue
@@ -246,7 +246,7 @@ def soil_and_floor(G):
     dxy = np.array([(s['E'], s['N']) for s in DEV]); dz = np.array([s['z'] - H0 for s in DEV])
     house = unary_union([s['poly'] for s in SL if s['id'][:2] == 'GS']).buffer(0.05)
 
-    def thr(X, Y):
+    def thr(X, Y, paving=True):
         """soil below this level at (X, Y): the lowest slab top within 5 mm (a slab under the point); with no slab: the planned ground (development
         heights within 4 m, else ±0.00 - 0.15)"""
         X = np.atleast_1d(X); Y = np.atleast_1d(Y); n = len(X)
@@ -263,7 +263,7 @@ def soil_and_floor(G):
         out = np.minimum(base, T)
         # in front of an exterior paving zone: the paving finish surface (ק69–ק75) – what is below it is inside the paving build-up
         PV = G.get('PAVE')
-        if PV is not None:
+        if PV is not None and paving:
             pv = PV.at(X, Y); m = ~np.isnan(pv)
             if m.any(): out[m] = pv[m]
         return out
@@ -276,14 +276,19 @@ def soil_and_floor(G):
     return thr, isfloor
 
 
+def _holes(f):
+    """the openings of a piece and what tools/finishes/trim.py cut from it"""
+    return [(o['s0'], o['s1'], o['z0'], o['z1']) for o in (f.get('openings') or []) + (f.get('cuts') or [])]
+
+
 def model_cover(G, patches=()):
     C = Cover()
     for f in G['FACES']:
         L = math.dist(f['a'], f['b']); ux, uy = (f['b'][0] - f['a'][0]) / L, (f['b'][1] - f['a'][1]) / L
-        C.add_v(f['a'], f['b'], f['normal'], f['z0'], f['z1'], [(o['s0'], o['s1'], o['z0'], o['z1']) for o in f['openings']], tag=('wall', f['key']))
+        C.add_v(f['a'], f['b'], f['normal'], f['z0'], f['z1'], _holes(f), tag=('wall', f['key']))
     for b in G['BEAMSURF']:
-        for x in b['sides']: C.add_v(x['a'], x['b'], x['normal'], x['z0'], x['z1'], tag=('beam', b['key']))
-        for x in b['flats']: C.add_h(Polygon(x['ringITM']), x['z'], x['part'] == 'top', tag=('beam', b['key']))
+        for x in b['sides']: C.add_v(x['a'], x['b'], x['normal'], x['z0'], x['z1'], _holes(x), tag=('beam', b['key']))
+        for x in b['flats']: C.add_h(Polygon(x['ringITM'], x.get('holesITM') or []), x['z'], x['part'] == 'top', tag=('beam', b['key']))
     for r in G['REVS']:
         for q in r['quads']:
             Q = q['q']
@@ -296,7 +301,7 @@ def model_cover(G, patches=()):
     for t in G['TOPS']: C.add_h(Polygon(t['ringITM'], t.get('holesITM', [])).buffer(0), t['z'], True, tag=('top', t['key']))
     for x in G['CLAD']: C.add_v(x['a'], x['b'], x['normal'], x['z0'], x['z1'], tag=('cladding', x['owner']))
     for p in patches:
-        if p['vertical']: C.add_v(p['a'], p['b'], p['normal'], p['z0'], p['z1'], tag=('patch', p.get('key')))
+        if p['vertical']: C.add_v(p['a'], p['b'], p['normal'], p['z0'], p['z1'], _holes(p), tag=('patch', p.get('key')))
         else: C.add_h(Polygon(p['ringITM'], p.get('holesITM', [])).buffer(0), p['z'], p['up'], tag=('patch', p.get('key')))
     return C
 
@@ -306,7 +311,7 @@ def analyse(G, patches=(), grid=0.02):
     prisms = model_prisms(G)
     thr, isfloor = soil_and_floor(G)
     S = Skin(prisms, [], None, None, grid)
-    C = model_cover(G, patches); S.cover = C
+    C = model_cover(G, patches); S.cover = C; S.near = {}
     res = []
     for f in S.vertical:
         s, z, ds, dz = S.samples_vertical(f)
@@ -314,12 +319,22 @@ def analyse(G, patches=(), grid=0.02):
         qx = A[0] + ux * s + nx * 0.03; qy = A[1] + uy * s + ny * 0.03
         T = thr(qx, qy)
         need = z[:, None] >= T[None, :] - 1e-6                           # not against the soil
+        ag = np.zeros_like(need); fx = A[0] + ux * s + nx * 0.02; fy = A[1] + uy * s + ny * 0.02   # another element stands against it (a joint of a few mm): no room for plaster
+        for i_ in f['bands']:
+            b0, b1, BU, _ = S.bands[i_]; mz = (z > b0) & (z < b1)
+            if mz.any() and not BU.is_empty:
+                if i_ not in S.near: S.near[i_] = BU.buffer(0.018, join_style=2) if patches else BU; shapely.prepare(S.near[i_])   # + the thickness of the sheet on the element at the inner corner
+                m_ = shapely.contains_xy(S.near[i_], fx, fy)
+                if m_.any(): need[np.ix_(mz, m_)] = False; ag[np.ix_(mz, m_)] = True
         cov = C.covered_v(f, s, z)
         U = need & ~cov
         if U.any(): res.append(dict(kind='v', face=f, s=s, z=z, ds=ds, dz=dz, U=U, area=float(U.sum() * ds * dz)))
         # basement walls against the soil / backfill with no finish at all (e.g. the courtyard side under the court floor):
         # waterproofing + protection sheet (type membrane – not plaster), so the quantities and the check see them
-        Us = ~need & ~cov
+        Us = (z[:, None] < thr(qx, qy, False)[None, :] - 1e-6) & ~cov & ~ag
+        for g_, z_ in getattr(G.get('PAVE'), 'treads', []):   # beside the flight of the outside stairs: concrete against the wall, not soil
+            m_ = shapely.contains_xy(g_.buffer(0.02), qx, qy)
+            if m_.any(): Us &= ~np.outer(z < z_, m_)
         if Us.any() and f['z0'] < -0.5:
             m = ((A[0] + B[0]) / 2 - nx * 0.005, (A[1] + B[1]) / 2 - ny * 0.005)
             o = S.owner(m[0], m[1], float(z[Us.any(1)].mean()))

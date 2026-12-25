@@ -36,7 +36,7 @@ export class Proposals {
     this.unsure = (app.data.unsureMarks?.marks || []).map(u => ({ ...u, tag: `לא מאומת · ${u.title}` }));
     this.marked = [...this.queries, ...this.gaps, ...this.held, ...this.unsure];
     this.qById = Object.fromEntries(this.marked.map(c => [c.id, c]));
-    this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -1 });   // below the plaster (-2), and no slope factor: it drew dashed lines through walls
     // inside the house a red paint hides the thing itself (Avihai 24.12.2026: "מה אני צריך את הקווים האלה באמצע הבית"): these keep their own look,
     // without red lines, and only the tag says that the value is not verified / waits for approval (display.json proposals.soft*)
     this.softL = new Set(P.softLayers || []); this.softC = new Set(P.softChanges || []);

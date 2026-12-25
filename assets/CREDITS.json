@@ -227,5 +227,13 @@
   },
   "license": "CC0",
   "url": "https://ambientcg.com/a/Concrete016"
+ },
+ "plaster_001": {
+  "name": "Plaster 001 (neutral grey, stains weakened, relief added to the colour – tools/finishes/build_plaster_textures.py). The source gives no tile size; size_m in data/materials/materials.json is a display value",
+  "authors": {
+   "ambientCG (Lennart Demes)": "All"
+  },
+  "license": "CC0",
+  "url": "https://ambientcg.com/a/Plaster001"
  }
 }

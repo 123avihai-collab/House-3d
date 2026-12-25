@@ -1,0 +1,12 @@
+partdown 3
+part "רפידת EPDM" {
+  // Separates the aluminium from the wall or the steel
+  // rough: a guess
+  material "EPDM" (density: 1200 kg/m3)
+  color "#2b2d30"
+  made by cut
+  param t = 3 mm in 2..6 mm "עובי (הנחה)"
+  sketch plan on xz { outline = rect(40 mm, 50 mm, corner: 2 mm) - circle(d: 11 mm) }
+  pad = extrude(plan, t, down: true)
+  frame seat = place(origin: [0, -40 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

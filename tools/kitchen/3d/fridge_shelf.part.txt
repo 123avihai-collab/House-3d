@@ -1,0 +1,10 @@
+partdown 3
+part "מדף זכוכית למקרר" {
+  material "Clear glass" (density: 2500 kg/m3)
+  color "#cfe6ea"
+  bought
+  designation "מדף זכוכית, חלק מהמקרר"
+  sketch shelf_plan on xy { outline = rect(818 mm, 400 mm, center: [455 mm, 445 mm]) }
+  shelf = extrude(shelf_plan, 6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

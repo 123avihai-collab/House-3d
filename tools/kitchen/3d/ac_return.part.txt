@@ -1,0 +1,11 @@
+partdown 3
+part "גריל חזרה ופתח שירות למזגן" {
+  mass 8 kg
+  color "#c4c8c3"
+  bought
+  designation "גריל חזרה 112x157 ס״מ, הצעה לאישור מתכנן מיזוג"
+  // why: this is also the hatch for servicing the air conditioner
+  sketch hatch_plan on xy(2850.2 mm) { hatch = rect(1120 mm, 1570 mm, center: [639 mm, -1972 mm]) - repeat(rect(1040 mm, 50 mm), at: row(from: [639 mm, -1252 mm], to: [639 mm, -2692 mm], count: 19)) }
+  hatch = extrude(hatch_plan, 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

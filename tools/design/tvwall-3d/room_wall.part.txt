@@ -1,0 +1,11 @@
+partdown 3
+part "קיר קיים" {
+  material "Gypsum plaster" (density: 1000 kg/m3)
+  color "#e9e5de"
+  bought
+  designation ""
+  // why: house model: windows G20 and F09; the wall stays as drawn
+  sketch face on xz(-200 mm) { outline = rect(7750 mm, 6500 mm, center: [3875 mm, 3250 mm]) - rect(1250 mm, 2060 mm, center: [6717 mm, 2170 mm]) - rect(1250 mm, 2160 mm, center: [6717 mm, 5170 mm]) }
+  wall = extrude(face, 200 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

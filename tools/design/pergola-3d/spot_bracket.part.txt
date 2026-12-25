@@ -1,0 +1,12 @@
+partdown 3
+part "תושבת לגוף תאורה" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  made by laser
+  sketch plan on xy {
+    outer = rect(40 mm, 100 mm, corner: 5 mm)
+    outline = outer - circle(d: 16 mm) - repeat(circle(d: 5.5 mm), at: [[0, -40 mm], [0, 40 mm]])
+  }
+  plate = extrude(plan, 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

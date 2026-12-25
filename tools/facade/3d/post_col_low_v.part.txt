@@ -1,0 +1,18 @@
+partdown 3
+part "עמודון ליד העמוד, תחתון" {
+  // rough: this frame is not in the plans. Sizes are a proposal and an engineer has to set them
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#8f979e"
+  made by saw then drill then weld then coat
+  designation "RHS 40x40x4, hot-dip galvanised"
+  param length = 3440 mm in 100..6000 mm "אורך"
+  param wall = 4 mm in 3..6 mm "עובי דופן (הנחה)"
+  sketch section on xy { outline = rect(40 mm, 40 mm, center: [0, -20 mm]) - rect(40 mm - 2 * wall, 40 mm - 2 * wall, center: [0, -20 mm]) }
+  tube = extrude(section, length)
+  // Pilots for the 6.3 self-drilling screws
+  pilots = hole(tube.front, at: [[7 mm, 2685 mm], [7 mm, 2169 mm], [7 mm, 1653 mm], [7 mm, 1137 mm], [7 mm, 621 mm], [7 mm, 105 mm], [7 mm, 3315 mm], [7 mm, 2865 mm]], d: 5.4 mm, depth: wall)
+  // The anchor's head passes the outer wall and sits on the inner one
+  access = hole(tube.right, at: [[-20 mm, 330 mm], [-20 mm, 870 mm], [-20 mm, 1410 mm], [-20 mm, 1950 mm], [-20 mm, 2490 mm], [-20 mm, 3030 mm]], d: 22 mm, depth: wall)
+  anchors = hole(tube.left, at: [[20 mm, 330 mm], [20 mm, 870 mm], [20 mm, 1410 mm], [20 mm, 1950 mm], [20 mm, 2490 mm], [20 mm, 3030 mm]], d: 11 mm, depth: wall)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

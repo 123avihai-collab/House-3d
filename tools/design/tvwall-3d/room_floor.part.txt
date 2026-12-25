@@ -1,0 +1,13 @@
+partdown 3
+part "רצפה קיימת" {
+  material "Porcelain tile" (density: 2400 kg/m3)
+  color "#cfc9bf"
+  bought
+  designation ""
+  // finished floor, 0.00
+  sketch floor_plan on xy(-20 mm) {
+    r0 = rect(7750 mm, 2800 mm, center: [3875 mm, -1200 mm])
+  }
+  floor = extrude(floor_plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

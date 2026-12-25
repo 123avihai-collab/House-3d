@@ -28,7 +28,7 @@ export function buildUnitLayout({ data, coords, registry, scene, display, materi
   const real = (t, b, ring, meta) => {   // a toilet, a basin or a shower
     const B = { ...b, group: { wc: 'wc', basin: b.width_m > D.vanityFrom_m ? 'vanity_vessel' : 'small_vessel', shower: 'shower_corner' }[t.kind], low: D.low };
     if (B.group === 'vanity_vessel') B.fit = { x: [-b.width_m / 2, b.width_m / 2], depth_m: display.fixtures.vanityFit.depth_m };
-    const g = kit.setOf(B, id => t.kind === 'wc' ? PAN.includes(id) : !IN.includes(id)); if (t.kind === 'shower') g.add(solid(ring, t.bottomRel, t.topRel - D.showerDrop_m, mat('shower')));
+    const g = kit.setOf(B, id => t.kind === 'wc' ? PAN.includes(id) : !IN.includes(id)); if (t.kind === 'shower') { g.updateMatrixWorld(true); g.attach(solid(ring, t.bottomRel, t.topRel - D.showerDrop_m, mat('shower'))); }   // the ring is on the site already: attach keeps it there
     put(g, 'finishes', 'unitFixtures', meta); if (t.kind !== 'wc') return;
     const X = L.wcBox, h = X.width_m / 2, d = X.depth_m, bd = G.board_m, [ax, ay] = b.alongDir, [ix, iy] = b.intoDir, sg = Math.sign(-ay * ix + ax * iy), T = (p, q) => sg > 0 ? [p, q] : [-q, -p];   // the box in front of the concrete wall, and the frame in it
     put(boxes([['wet', -h, h, 0, X.height_m, ...T(0, bd)], ['wet', -h, -h + bd, 0, X.height_m, ...T(bd, d)], ['wet', h - bd, h, 0, X.height_m, ...T(bd, d)], ['wet', -h, h, X.height_m - bd, X.height_m, ...T(bd, d)]], b.originITM, b.alongDir, b.finishRel), 'finishes', 'unitPartitions', { ...meta, id: `${meta.id}-BOX`, name: `ארגז גבס למתקן האסלה: יחידה ${t.unit}`, note: L.wcBoxNote });

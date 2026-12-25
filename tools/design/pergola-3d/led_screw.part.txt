@@ -1,0 +1,12 @@
+partdown 3
+part "בורג M4 לתפס" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "M4x8 A4-70 pan head"
+  sketch head_plan on xy { head = circle(d: 7 mm) }
+  head = extrude(head_plan, 2.5 mm)
+  sketch shank_plan on xy { shank = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

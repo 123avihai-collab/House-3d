@@ -1,0 +1,28 @@
+{
+ "_doc": "מה נכנס מכל עיצוב ב-3D Builds למודל הבית, ואיך הוא מחולק. נקרא ע\"י tools/design/pack_design.py",
+ "pergola": {
+  "out": "data/architecture/pool-pergola.json", "src": "tools/design/pergola-3d", "layer": "poolPergola", "system": "structure", "stage": "finishes", "step": "cladding", "kind": "poolPergola",
+  "title": "פרגולת אלומיניום בתוך מסגרת הבטון, מ-3D Builds", "source": "העיצוב \"פרגולת אלומיניום בתוך מסגרת הבטון\" ב-3D Builds (tools/design/pergola-3d/). המקום: פני הקורות B-28, B-29, B-30 במודל, והצלעות של האדריכל",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים והעוגנים נמצאים בעיצוב.",
+  "skip": ["^b\\d+$", "^wall60$", "^bal_", "_anchor", "_spacer", "_screws", "_m\\d+$", "_rail_(low|high)$", "_beam_(low|high)$", "^splice", "bolt", "screw", "clip", "safety_cable", "spot_bracket"],
+  "look": { "#5d646a": "carrier", "#c3c7cb": "steel", "#3b3f43": "carrier", "#fff3d6": "led" },
+  "groups": [
+   { "id": "PP-POOL", "floor": "ground", "name": "פרגולה ליד הבריכה", "at": "pool", "parts": ["^pool_"], "count": "^pool_slats", "rows": [["שלבים", "{n}, פרופיל 40×60 מ\"מ, אלומיניום"], ["מסגרת", "פרופיל 100×50, בתוך מסגרת הבטון"]] },
+   { "id": "PP-FANS", "floor": "ground", "name": "מאווררים ותאורה בפרגולה", "at": "pool", "parts": ["^fan_", "^plate_", "^spot_", "^led_"], "count": "^fan_\\d+$", "rows": [["מאווררים", "{n}"], ["ספוטים", "4, ושני פסי לד לאורך המסגרת"]] },
+   { "id": "PP-BALCONY", "floor": "roof", "name": "פרגולה מעל המרפסת", "at": "balcony", "parts": ["^balcony_"], "count": "^balcony_slats", "rows": [["שלבים", "{n}, פרופיל 40×60 מ\"מ, אלומיניום"]] }
+  ]
+ },
+ "tvwall": {
+  "out": "data/architecture/tv-wall.json", "src": "tools/design/tvwall-3d", "layer": "tvWall", "system": "finishes", "stage": "furniture", "step": null, "kind": "tvWall",
+  "title": "קיר טלוויזיה, מ-3D Builds", "source": "העיצוב \"קיר טלוויזיה, רקפות 5187\" ב-3D Builds (tools/design/tvwall-3d/). המקום: הקיר והחלונות G20, F09 במודל",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הסרגלים ופסי התלייה שמאחורי הלוחות נמצאים בעיצוב.",
+  "skip": ["^room_", "^batten", "^cleat", "^tv_post", "^mid", "^back"],
+  "look": { "#b1895c": "wood", "#1c1c1e": "dark", "#17171a": "dark", "#141416": "dark", "#19191b": "dark", "#2a2b2e": "carrier", "#ffd28a": "led", "#0c0c0f": "screen", "#dcd9d3": "carrier" },
+  "groups": [
+   { "id": "TV-PANELS", "floor": "ground", "name": "חיפוי אלון ושחור", "at": "wall", "parts": ["^oak\\d", "^band", "^trim_", "^led_[vh]"], "count": "^oak\\d", "rows": [["לוחות", "{n} לוחות דקור אלון 18 מ\"מ, ופס שחור מט"]] },
+   { "id": "TV-SCREEN", "floor": "ground", "name": "טלוויזיה 100 אינץ'", "at": "wall", "parts": ["^tv$", "^tv_rails"], "rows": [["מסך", "לפי Hisense 100E7N. הדגם לא נבחר"], ["תלייה", "על הבטון GW2, לא על החיפוי"]] },
+   { "id": "TV-SHELVES", "floor": "ground", "name": "מדפים", "at": "wall", "parts": ["^shelf", "^led_shelf"], "rows": [["מדפים", "2, פלדה שחורה"]] },
+   { "id": "TV-CONSOLE", "floor": "ground", "name": "מזנון", "at": "wall", "parts": ["^console", "^side_", "^bottom", "^lid", "^front", "^top_", "^led_low"], "count": "^front", "rows": [["חזיתות", "{n}, נפתחות למטה"]] }
+  ]
+ }
+}

@@ -15,17 +15,20 @@ export function buildBlocks(ctx) {
   const BL = B.block.length_m, BH = B.block.height_m;
   const fullM = new THREE.MeshStandardMaterial({ color: DB.blockColor, roughness: 0.9 });
   const cutM = new THREE.MeshStandardMaterial({ color: DB.cutBlockColor, roughness: 0.9 });
+  // the side of a block is a sliver seen from its edge: rounding brought it in front of the plaster, 6 mm away, as white dashes (Avihai 25.12.2026). Pushed back by its slope
+  for (const m of [fullM, cutM]) { m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 0; }
   const boxM = new THREE.MeshStandardMaterial({ color: DB.shutterBoxColor, roughness: 0.6 });
   // owner changes (OC-n, data/changes): the changed element is red in both variants – as drawn: red outline; with the
   // change: red, half transparent, with a red OC-n tag
   const ocM = new THREE.MeshStandardMaterial({ color: DF.ownerChangeColor, roughness: 0.7, transparent: true, opacity: 0.55, depthWrite: false });
   const clashM = new THREE.MeshStandardMaterial({ color: DF.ownerChangeColor, roughness: 0.6 });
+  registry.onChange((s) => boxM.color.set(s.finished ? display.finishedLook.box : DB.shutterBoxColor));   // the ochre only marks the box: in the finished house it is plastered
   const ocTag = (text, pos) => { const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = text; const o = new CSS2DObject(d); o.position.copy(pos); return o; };
   const vmeta = (x) => (x.variant ? { variant: x.variant } : {});
   const lintM = new THREE.MeshStandardMaterial({ color: DB.lintelColor, roughness: 0.85 });
   // bonding (data/config/blocks.json bonding, Avihai 09.11): the adhesive shows grey in the joints (a grey body just inside
   // the block faces), the cement-mortar bed of the first course as a darker band at the foot of the wall
-  const BD = data.blocksCfg?.bonding; const mortM = new THREE.MeshStandardMaterial({ color: DB.mortarColor, roughness: 1 });
+  const BD = data.blocksCfg?.bonding; const mortM = new THREE.MeshStandardMaterial({ color: DB.mortarColor, roughness: 1, polygonOffset: true, polygonOffsetFactor: 1 });
   const bedM = new THREE.MeshStandardMaterial({ color: DB.bedColor, roughness: 1 });
   const LT = data.blocksCfg?.lintel; const SIDE = { L: 'שמאל', R: 'ימין' };
   const unit = new THREE.BoxGeometry(1, 1, 1);

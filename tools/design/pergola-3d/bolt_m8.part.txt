@@ -1,0 +1,15 @@
+partdown 3
+part "בורג M8 עם אום מסמרה" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "M8x20 A4-70 + M8 A4 rivet nut, reduced flange"
+  // rough: thread not drawn, and the rivet nut is one piece with its screw. The nut has a reduced flange
+  sketch head_plan on xy { head = ngon(6, across: 13 mm) }
+  head = extrude(head_plan, 5.3 mm)
+  sketch shank_plan on xy { shank = circle(d: 8 mm) }
+  shank = extrude(shank_plan, 19 mm, down: true)
+  sketch nut_plan on xy(-5 mm) { nut = circle(d: 11 mm) }
+  nut = extrude(nut_plan, 14 mm, down: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

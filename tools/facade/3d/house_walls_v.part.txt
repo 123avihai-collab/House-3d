@@ -1,0 +1,52 @@
+partdown 3
+part "קירות הבית (רקע)" {
+  // Context only: the house as drawn, not part of the order. The wall material is not known here.
+  // הצבע מאחורי השלבים חייב להיות ציפוי חוץ אטום למים, בגוון הבית. שכבת הבסיס עוד פתוחה
+  material "Block wall" (density: 1000 kg/m3)
+  color "#ece9e2"
+  bought
+  designation ""
+  sketch s0 on xz(-220 mm) { outline = rect(7010 mm, 3950 mm, center: [-2105 mm, 1475 mm]) - rect(1240 mm, 2100 mm, center: [-1270 mm, 1850 mm]) }
+  b0 = extrude(s0, 220 mm)
+  sketch s1 on xy(-500 mm) { outline = rect(231 mm, 3390 mm, center: [-5494.5 mm, 1905 mm]) }
+  b1 = extrude(s1, 3950 mm)
+  sketch s2 on xz(-820 mm) { outline = rect(980 mm, 3950 mm, center: [1890 mm, 1475 mm]) - rect(610 mm, 800 mm, center: [1995 mm, 1900 mm]) }
+  b2 = extrude(s2, 220 mm)
+  sketch s3 on xy(-500 mm) { outline = rect(120 mm, 610 mm, center: [1360 mm, 515 mm]) }
+  b3 = extrude(s3, 3950 mm)
+  sketch s4 on xy(3440 mm) { outline = rect(7290 mm, 3599 mm, center: [-1955 mm, 1800.5 mm]) }
+  b4 = extrude(s4, 390 mm)
+  sketch s5 on xy(3440 mm) { outline = rect(790 mm, 3380 mm, center: [1995 mm, 1910 mm]) }
+  b5 = extrude(s5, 390 mm)
+  sketch s6 on xy(3830 mm) { outline = rect(2220 mm, 220 mm, center: [-3820 mm, 2240 mm]) }
+  b6 = extrude(s6, 3620 mm)
+  sketch s7 on xz(-3600 mm) { outline = rect(5090 mm, 3620 mm, center: [-165 mm, 5640 mm]) - rect(1590 mm, 2300 mm, center: [-1515 mm, 5000 mm]) }
+  b7 = extrude(s7, 220 mm)
+  sketch s8 on xy(3830 mm) { outline = rect(230 mm, 1260 mm, center: [-2815 mm, 2970 mm]) }
+  b8 = extrude(s8, 3620 mm)
+  sketch s9 on xz(-220 mm) { outline = rect(2250 mm, 8500 mm, center: [3505 mm, 3750 mm]) - rect(1252 mm, 5150 mm, center: [3561 mm, 3675 mm]) }
+  b9 = extrude(s9, 300 mm)
+  sketch s10 on xy(-500 mm) { outline = rect(200 mm, 3380 mm, center: [2480 mm, 1910 mm]) }
+  b10 = extrude(s10, 8500 mm)
+  sketch s11 on xy(-500 mm) { outline = rect(201 mm, 1440 mm, center: [4530.5 mm, 930 mm]) }
+  b11 = extrude(s11, 8500 mm)
+  sketch s12 on xz(-1650 mm) { outline = rect(2550 mm, 8500 mm, center: [5905 mm, 3750 mm]) - rect(1260 mm, 2850 mm, center: [5564 mm, 1405 mm]) }
+  b12 = extrude(s12, 220 mm)
+  sketch s13 on xy(-500 mm) { outline = rect(220 mm, 1280 mm, center: [7070 mm, 2280 mm]) }
+  b13 = extrude(s13, 8500 mm)
+  sketch s14 on xy(-500 mm) { outline = rect(3520 mm, 220 mm, center: [8720 mm, 3020 mm]) }
+  b14 = extrude(s14, 7950 mm)
+  sketch s15 on xy(7450 mm) { outline = rect(3220 mm, 220 mm, center: [8570 mm, 3020 mm]) }
+  b15 = extrude(s15, 550 mm)
+  sketch c0 on xz(0 mm) { holes = repeat(circle(d: 10 mm), at: [[627 mm, 3765 mm], [1057 mm, 3765 mm], [1487 mm, 3765 mm]]) }
+  h0 = cut(c0, depth: 30 mm)
+  sketch c1 on xz(-1430 mm) { holes = repeat(circle(d: 10 mm), at: [[4680 mm, 2685 mm], [4680 mm, 2169 mm], [4680 mm, 1653 mm], [4680 mm, 1137 mm], [4680 mm, 621 mm], [4680 mm, 105 mm], [4850 mm, 2685 mm], [4850 mm, 2169 mm], [4850 mm, 1653 mm], [4850 mm, 1137 mm], [4850 mm, 621 mm], [4850 mm, 105 mm], [6230 mm, 2685 mm], [6230 mm, 2169 mm], [6230 mm, 1653 mm], [6230 mm, 1137 mm], [6230 mm, 621 mm], [6230 mm, 105 mm], [6615 mm, 2685 mm], [6615 mm, 2169 mm], [6615 mm, 1653 mm], [6615 mm, 1137 mm], [6615 mm, 621 mm], [6615 mm, 105 mm], [7000 mm, 2685 mm], [7000 mm, 2169 mm], [7000 mm, 1653 mm], [7000 mm, 1137 mm], [7000 mm, 621 mm], [7000 mm, 105 mm], [4680 mm, 7281 mm], [4680 mm, 6729 mm], [4680 mm, 6177 mm], [4680 mm, 5625 mm], [4680 mm, 5073 mm], [4680 mm, 4521 mm], [4680 mm, 3969 mm], [4680 mm, 3417 mm], [4680 mm, 2865 mm], [5145 mm, 7281 mm], [5145 mm, 6729 mm], [5145 mm, 6177 mm], [5145 mm, 5625 mm], [5145 mm, 5073 mm], [5145 mm, 4521 mm], [5145 mm, 3969 mm], [5145 mm, 3417 mm], [5145 mm, 2865 mm], [5610 mm, 7281 mm], [5610 mm, 6729 mm], [5610 mm, 6177 mm], [5610 mm, 5625 mm], [5610 mm, 5073 mm], [5610 mm, 4521 mm], [5610 mm, 3969 mm], [5610 mm, 3417 mm], [5610 mm, 2865 mm], [6075 mm, 7281 mm], [6075 mm, 6729 mm], [6075 mm, 6177 mm], [6075 mm, 5625 mm], [6075 mm, 5073 mm], [6075 mm, 4521 mm], [6075 mm, 3969 mm], [6075 mm, 3417 mm], [6075 mm, 2865 mm], [6540 mm, 7281 mm], [6540 mm, 6729 mm], [6540 mm, 6177 mm], [6540 mm, 5625 mm], [6540 mm, 5073 mm], [6540 mm, 4521 mm], [6540 mm, 3969 mm], [6540 mm, 3417 mm], [6540 mm, 2865 mm], [7005 mm, 7281 mm], [7005 mm, 6729 mm], [7005 mm, 6177 mm], [7005 mm, 5625 mm], [7005 mm, 5073 mm], [7005 mm, 4521 mm], [7005 mm, 3969 mm], [7005 mm, 3417 mm], [7005 mm, 2865 mm]]) }
+  h1 = cut(c1, depth: 75 mm)
+  sketch c2 on xz(-2910 mm) { holes = repeat(circle(d: 12 mm), at: [[8721.5 mm, 2428 mm], [8721.5 mm, 2532 mm], [8825.5 mm, 2428 mm], [8825.5 mm, 2532 mm], [8721.5 mm, 3628 mm], [8721.5 mm, 3732 mm], [8825.5 mm, 3628 mm], [8825.5 mm, 3732 mm], [8721.5 mm, 4828 mm], [8721.5 mm, 4932 mm], [8825.5 mm, 4828 mm], [8825.5 mm, 4932 mm], [8721.5 mm, 6028 mm], [8721.5 mm, 6132 mm], [8825.5 mm, 6028 mm], [8825.5 mm, 6132 mm], [8721.5 mm, 7228 mm], [8721.5 mm, 7332 mm], [8825.5 mm, 7228 mm], [8825.5 mm, 7332 mm], [10285 mm, 2428 mm], [10285 mm, 2532 mm], [10389 mm, 2428 mm], [10389 mm, 2532 mm], [10285 mm, 3628 mm], [10285 mm, 3732 mm], [10389 mm, 3628 mm], [10389 mm, 3732 mm], [10285 mm, 4828 mm], [10285 mm, 4932 mm], [10389 mm, 4828 mm], [10389 mm, 4932 mm], [10285 mm, 6028 mm], [10285 mm, 6132 mm], [10389 mm, 6028 mm], [10389 mm, 6132 mm], [10285 mm, 7228 mm], [10285 mm, 7332 mm], [10389 mm, 7228 mm], [10389 mm, 7332 mm]]) }
+  h2 = cut(c2, depth: 100 mm)
+  sketch c3 on yz(7180 mm) { holes = repeat(circle(d: 10 mm), at: [[1560 mm, 2440 mm], [1560 mm, 2520 mm], [1560 mm, 3640 mm], [1560 mm, 3720 mm], [1560 mm, 4840 mm], [1560 mm, 4920 mm], [1560 mm, 6040 mm], [1560 mm, 6120 mm], [1560 mm, 7240 mm], [1560 mm, 7320 mm]]) }
+  h3 = cut(c3, depth: 100 mm)
+  sketch c4 on yz(2475 mm) { holes = repeat(circle(d: 10 mm), at: [[20 mm, 310 mm], [20 mm, 390 mm], [20 mm, 1260 mm], [20 mm, 1340 mm], [20 mm, 2210 mm], [20 mm, 2290 mm], [20 mm, 3110 mm], [20 mm, 3190 mm], [20 mm, 4460 mm], [20 mm, 4540 mm], [20 mm, 5460 mm], [20 mm, 5540 mm], [20 mm, 6460 mm], [20 mm, 6540 mm], [20 mm, 7210 mm], [20 mm, 7290 mm]]) }
+  h4 = cut(c4, depth: 95 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

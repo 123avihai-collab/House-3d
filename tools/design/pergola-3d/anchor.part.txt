@@ -1,0 +1,16 @@
+partdown 3
+part "עוגן M10 לבטון" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "M10x115 A4 chemical anchor, 30x3 A4 washer, A4 lock nut"
+  // rough: embedment of 80 mm is a guess, the engineer sets anchor type and depth
+  sketch rod_plan on xy { rod = circle(d: 10 mm) }
+  rod = extrude(rod_plan, 80 mm, down: true)
+  rod_out = extrude(rod_plan, 30 mm)
+  sketch washer_plan on xy(14 mm) { washer = circle(d: 30 mm) }
+  washer = extrude(washer_plan, 3 mm)
+  sketch nut_plan on xy(17 mm) { nut = ngon(6, across: 17 mm) }
+  nut = extrude(nut_plan, 10 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

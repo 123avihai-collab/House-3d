@@ -377,8 +377,8 @@ export class UI {
     const T = this.app.data.tags, H = this.hiddenNow(s).map(r => r.k), W = [], frame = this.app.data.layers.subjects.find(x => x.id === 'frame').rows.flatMap(r => r.layers);
     if (s.systemFilter) W.push('רק שלד'); if (H.includes('stage') && !s.systemFilter) W.push(`עד שלב ${s.stageIndex + 1} מתוך ${T.sequence.length}`);
     if (H.includes('cut') || H.includes('vcut')) W.push('חתך פעיל'); if (H.includes('floors')) W.push('חלק מהקומות');
-    if (frame.some(id => this.app.defaults.layers[id] && s.layers[id] === false)) W.push('חלקי שלד כבויים');
-    const cover = !W.length && !s.showHidden && ['plaster_exterior', 'plaster_interior'].some(id => s.layers[id] !== false && this.app.defaults.layers[id] === false && !this.blocked(id, s).stage);
+    if (!s.finished && frame.some(id => this.app.defaults.layers[id] && s.layers[id] === false)) W.push('חלקי שלד כבויים');
+    const cover = !s.finished && !W.length && !s.showHidden && ['plaster_exterior', 'plaster_interior'].some(id => s.layers[id] !== false && this.app.defaults.layers[id] === false && !this.blocked(id, s).stage);
     this.chip.classList.toggle('hidden', !(W.length || cover)); if (!W.length && !cover) return;
     this.chip.replaceChildren(h('span', {}, cover ? 'הגמרים מכסים את הבטון' : 'מוצג: ' + W.join(' · ')), h('button', { class: 'small', onclick: () => {
       if (!cover) return this.showAll(); const D = this.app.defaults.layers, L = this.app.store.get().layers;
@@ -448,7 +448,7 @@ export class UI {
       ...vs.map(v => h('div', { class: 'q-view' + (v.id === P.current ? ' on' : '') }, h('button', { class: 'q-row', 'data-view': v.id, onclick: () => { P.use(v.id); this.toast(v.name); this.drawQuick(); } }, v.name),
         h('button', { class: 'small', title: `לשמור ב"${v.name}" את מה שמוצג עכשיו`, onclick: async () => { if (await askConfirm(`להחליף את "${v.name}" במה שמוצג עכשיו?`, { ok: 'החלף' })) { P.update(v.id); P.current = v.id; this.toast(`"${v.name}" עודכנה`); this.drawQuick(); } } }, 'עדכן'),
         h('button', { class: 'small x', title: `מחיקת "${v.name}"`, 'aria-label': `מחיקת "${v.name}"`, onclick: async () => { if (await askConfirm(`למחוק את "${v.name}"?`, { ok: 'מחק', danger: true })) { P.remove(v.id); this.drawQuick(); } } }, '✕'))),
-      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.gypsumBox(), this.seeBox());
+      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), h('button', { class: 'q-row' + (this.app.store.get().finished ? ' on' : ''), 'data-q': 'finished', onclick: () => { this.setFinished(!this.app.store.get().finished); this.drawQuick(); } }, this.app.store.get().finished ? 'חזרה מבית גמור' : 'בית גמור'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.gypsumBox(), this.seeBox());
   }
   // nothing turns see-through by itself (Avihai 24.12.2026: "רק אם אני בוחר"): only the sliders and the switch under "שקיפות". One press puts all back to 100%
   opaque() {
@@ -474,7 +474,7 @@ export class UI {
     const env = new Set(this.envIds()), D = app.defaults.layers, known = this.layerSteps();
     const name = (id) => app.data.layers.groups.flatMap(g => g.layers).find(l => l.id === id)?.label || id;
     const off = Object.keys(D).filter(id => D[id] && !env.has(id) && id in known && s.layers[id] === false);
-    if (off.length) R.push({ k: 'layers', t: `${off.length} שכבות כבויות: ${off.slice(0, 5).map(name).join(', ')}${off.length > 5 ? ' ועוד' : ''}`, b: 'הדלק', p: { layers: { ...s.layers, ...Object.fromEntries(off.map(id => [id, true])) } } });
+    if (off.length && !s.finished) R.push({ k: 'layers', t: `${off.length} שכבות כבויות: ${off.slice(0, 5).map(name).join(', ')}${off.length > 5 ? ' ועוד' : ''}`, b: 'הדלק', p: { layers: { ...s.layers, ...Object.fromEntries(off.map(id => [id, true])) } } });
     // filters of the pipes (floor / findings severity) that are kept in the plumbing state – they hide pipes with no switch in sight
     const plf = Object.entries(s.plumbing?.floors || {}).filter(([, v]) => v === false).map(([k]) => app.data.plumbingDisplay?.floors?.[k] || k),
       pls = Object.values(s.plumbing?.severity || {}).some(v => v === false);
@@ -485,6 +485,7 @@ export class UI {
     return R;
   }
   showAll(say = true) {
+    this.setFinished(false);
     const s = this.app.store.get(); const patch = {};
     for (const r of this.hiddenNow(s)) Object.assign(patch, r.p);
     if (Object.keys(patch).length) this.app.store.set(patch, { label: 'showAll' });
@@ -702,9 +703,19 @@ export class UI {
       h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && !this.hiddenNow(s).some(x => !['layers', 'plf', 'xray'].includes(x.k)) ? 'on' : '', title: 'כל הבית: כל הקומות, כל השלבים, בלי חתך ובלי "רק שלד"', onclick: () => this.showAll() }, 'הכול'),
         ...B.map(f => h('button', { class: cur === f.id ? 'on' : '', onclick: () => pick(f.id, below) }, FS[f.id] || f.label))),
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
+      line('בית גמור', !!s.finished, (v) => this.setFinished(v)),
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
       this.unitBox(), this.stairBox(), this.gypsumBox(), this.seeBox());
+  }
+
+  // the house as it will look: plaster, tiles, cladding and garden on, lines and markings off (display.json finishedLook). Off = back to what was shown before
+  setFinished(on) {
+    const { app } = this, s = app.store.get(), F = app.data.display.finishedLook; if (!!s.finished === on) return;
+    if (!on) return app.store.set({ ...s.finished, finished: null }, { label: 'finished' });
+    const { layers, quality, proposals, systemFilter, alsoLayers, stageIndex } = s, set = (ids, v) => Object.fromEntries(ids.filter(i => i in layers && !app.prefs?.isDropped(i)).map(i => [i, v]));
+    app.store.set({ finished: { layers, quality, proposals, systemFilter, alsoLayers, stageIndex }, layers: { ...layers, ...set(F.on, true), ...set(F.off, false) }, proposals: false, systemFilter: null, alsoLayers: [],
+      stageIndex: app.data.tags.sequence.length - 1, quality: { ...quality, kindColors: false, labels: false, houseAxes: false } }, { label: 'finished' });
   }
 
   panel_sun() {

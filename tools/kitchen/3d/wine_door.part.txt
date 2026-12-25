@@ -1,0 +1,16 @@
+partdown 3
+part "מסגרת דלת למקרר היין" {
+  mass 5 kg
+  color "#17181a"
+  bought
+  designation "דלת זכוכית במסגרת שחורה, חלק ממקרר היין"
+  param w = 595 mm in 590..600 mm "רוחב"
+  param h = 846 mm in 820..850 mm "גובה"
+  // Hung on its left side, seen from the living room, so that it opens away from the stools
+  sketch frame_plan on xz(-42 mm) { outline = rect(w - 4 mm, h - 104 mm, center: [w / 2, (h + 104 mm) / 2]) - rect(w - 94 mm, h - 194 mm, center: [w / 2, (h + 104 mm) / 2]) }
+  frame_bars = extrude(frame_plan, 42 mm)
+  handle = tube(along: [[w - 24 mm, 4 mm, 300 mm], [w - 24 mm, -36 mm, 300 mm], [w - 24 mm, -36 mm, 650 mm], [w - 24 mm, 4 mm, 650 mm]], d: 12 mm, bend: 10 mm)
+  color handle "#b39a72"
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

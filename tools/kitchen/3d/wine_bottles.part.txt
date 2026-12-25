@@ -1,0 +1,19 @@
+partdown 3
+part "בקבוקים לדוגמה" {
+  mass 24 kg
+  color "#2c3b2a"
+  bought
+  designation "בקבוקים לתצוגה בלבד"
+  // rough: only shows how the shelves are used. Lying bottles, necks to the front
+  let places = [[78 mm, 173.2 mm], [166 mm, 173.2 mm], [254 mm, 173.2 mm], [342 mm, 173.2 mm], [430 mm, 173.2 mm], [518 mm, 173.2 mm], [78 mm, 313.2 mm], [166 mm, 313.2 mm], [254 mm, 313.2 mm], [342 mm, 313.2 mm], [430 mm, 313.2 mm], [518 mm, 313.2 mm], [78 mm, 433.2 mm], [166 mm, 433.2 mm], [254 mm, 433.2 mm], [342 mm, 433.2 mm], [430 mm, 433.2 mm], [518 mm, 433.2 mm]]
+  sketch glass_plan on xz(-400 mm) { all = repeat(circle(d: 76 mm), at: places) }
+  glass = extrude(glass_plan, 210 mm)
+  sketch neck_plan on xz(-191 mm) { all = repeat(circle(d: 30 mm), at: places) }
+  necks = extrude(neck_plan, 90 mm)
+  color necks "#7c1f2a"
+  // Standing cans on the top shelf
+  sketch can_plan on xy(515.3 mm) { all = repeat(circle(d: 66 mm), at: grid(center: [297.5 mm, 260 mm], count: [6, 4], step: [82 mm, 80 mm])) }
+  cans = extrude(can_plan, 122 mm)
+  color cans "#c79a3e"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "קורת מסגרת 100×50×4" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5d646a"
+  made by saw then drill then coat
+  or made by machine, material "6061-T6"
+  param length = 3082.5 mm "אורך"
+  param wall = 4 mm in 3..5 mm "עובי דופן"
+  sketch tube_plan on yz {
+    outer = rect(50 mm, 100 mm, center: [25 mm, 50 mm], corner: 2 mm)
+    outline = outer - rect(50 mm - 2 * wall, 100 mm - 2 * wall, center: [25 mm, 50 mm])
+  }
+  tube = extrude(tube_plan, length)
+  // The middle anchor is the fixed point. The others are slots, so the rail can grow in the heat
+  sketch back_holes on xz { holes = repeat(slot(from: [-4 mm, 0], to: [4 mm, 0], width: 11 mm), at: [[180 mm, 70 mm], [615 mm, 70 mm], [1050 mm, 70 mm], [2032.5 mm, 70 mm], [2467.5 mm, 70 mm], [2902.5 mm, 70 mm]]) + circle(d: 11 mm, center: [1541.25 mm, 70 mm]) }
+  anchor_holes = cut(back_holes, depth: 12 mm, both: true)
+  // Access for the 30 mm washer and the socket, closed with a cap
+  sketch front_holes on xz(-50 mm) { holes = repeat(circle(d: 34 mm), at: [[180 mm, 70 mm], [615 mm, 70 mm], [1050 mm, 70 mm], [1541.25 mm, 70 mm], [2032.5 mm, 70 mm], [2467.5 mm, 70 mm], [2902.5 mm, 70 mm]]) }
+  access_holes = cut(front_holes, depth: 12 mm, both: true)
+  // Drilled for M8 rivet nuts, 11 mm, to be checked against the maker's sheet
+  sketch cleat_plan on xz(-50 mm) { holes = repeat(circle(d: 11 mm), at: [[1110.5 mm, 25 mm], [1230.5 mm, 25 mm], [80.0 mm, 25 mm], [1110.5 mm, 75 mm], [1230.5 mm, 75 mm], [80.0 mm, 75 mm]]) }
+  cleat_holes = cut(cleat_plan, depth: 12 mm, both: true)
+  // Drilled for M6 rivet nuts, 9 mm, to be checked against the maker's sheet
+  sketch ledger_plan on xz(-50 mm) { holes = repeat(circle(d: 9 mm), at: [[3044.917 mm, 16 mm], [2795.0 mm, 16 mm], [2545.083 mm, 16 mm], [2295.167 mm, 16 mm], [2045.25 mm, 16 mm], [1795.333 mm, 16 mm], [1545.417 mm, 16 mm], [1295.5 mm, 16 mm], [1045.5 mm, 16 mm], [820.375 mm, 16 mm], [595.25 mm, 16 mm], [370.125 mm, 16 mm], [145.0 mm, 16 mm]]) }
+  ledger_holes = cut(ledger_plan, depth: 12 mm, both: true)
+  // Cable passage from the rail into the fan beam
+  sketch cable_plan on xz(-50 mm) { passage = circle(d: 25 mm, center: [1170.5 mm, 50 mm]) }
+  cable_port = cut(cable_plan, depth: 12 mm, both: true)
+  // LED clips: drill 3.3 mm and tap M4
+  sketch clip_plan on xy { holes = repeat(circle(d: 4 mm), at: [[2947.5 mm, 7.5 mm], [2480.833 mm, 7.5 mm], [2014.167 mm, 7.5 mm], [1547.5 mm, 7.5 mm], [1080.833 mm, 7.5 mm], [614.167 mm, 7.5 mm], [147.5 mm, 7.5 mm]]) }
+  clip_holes = cut(clip_plan, depth: 12 mm, both: true)
+  // Lets rain water out
+  drains = hole(tube.bottom, at: [[120 mm, -25 mm], [length - 120 mm, -25 mm]], d: 5 mm, depth: 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

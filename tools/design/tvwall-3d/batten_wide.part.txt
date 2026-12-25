@@ -1,0 +1,11 @@
+partdown 3
+part "סרגל נשיאה רחב" {
+  material "Planed pine 44 x 94" (density: 500 kg/m3)
+  color "#d8c19a"
+  made by saw
+  param h = 2880 mm in 100..3600 mm "גובה"
+  // why: under every panel joint, so each rail lands on it with 38 mm
+  sketch plan on xy { outline = rect(94 mm, 44 mm, center: [0, -22 mm]) }
+  batten = extrude(plan, h)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

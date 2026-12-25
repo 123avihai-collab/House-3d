@@ -1,0 +1,18 @@
+partdown 3
+part "מסילות לטלוויזיה" {
+  material "S235 steel tube" (density: 2060 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#2a2b2e"
+  made by saw then weld then coat
+  // Joins the rails in front of the panel
+  sketch tie_plan on xy(1455 mm) {
+    r0 = rect(742 mm, 18 mm, center: [2100 mm, -86 mm])
+  }
+  tie = extrude(tie_plan, 30 mm)
+  // Bracket rails, 800 x 400 hole pattern
+  sketch plates_plan on xy(1190 mm) {
+    r0 = rect(60 mm, 24 mm, center: [1700 mm, -83 mm])
+    r1 = rect(60 mm, 24 mm, center: [2500 mm, -83 mm])
+  }
+  plates = extrude(plates_plan, 560 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

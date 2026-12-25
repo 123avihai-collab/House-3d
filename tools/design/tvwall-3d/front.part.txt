@@ -1,0 +1,10 @@
+partdown 3
+part "חזית מזנון" {
+  material "Oak decor board 18 mm" (density: 720 kg/m3)
+  color "#b1895c"
+  made by saw
+  // Drop-down front, push to open
+  sketch face on xz(440 mm) { outline = rect(998 mm, 334 mm, center: [501 mm, 167 mm]) }
+  front = extrude(face, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

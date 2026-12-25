@@ -1,0 +1,15 @@
+partdown 3
+part "עמודון ליד המדרגות, עליון" {
+  // rough: this frame is not in the plans. Sizes are a proposal and an engineer has to set them
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#8f979e"
+  made by saw then drill then weld then coat
+  designation "RHS 40x40x4, hot-dip galvanised"
+  param length = 3205 mm in 100..6000 mm "אורך"
+  param wall = 4 mm in 3..6 mm "עובי דופן (הנחה)"
+  sketch section on xy { outline = rect(40 mm, 40 mm, center: [0, -20 mm]) - rect(40 mm - 2 * wall, 40 mm - 2 * wall, center: [0, -20 mm]) }
+  tube = extrude(section, length)
+  // Pilots for the 6.3 self-drilling screws
+  pilots = hole(tube.front, at: [[-10 mm, 3078 mm], [-10 mm, 2575 mm], [-10 mm, 2072 mm], [-10 mm, 1569 mm], [-10 mm, 1066 mm], [-10 mm, 563 mm], [-10 mm, 60 mm]], d: 5.4 mm, depth: wall)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

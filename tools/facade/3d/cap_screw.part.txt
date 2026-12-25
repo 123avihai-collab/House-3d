@@ -1,0 +1,14 @@
+partdown 3
+part "בורג פקק" {
+  // rough: the size is a guess. The thread is drawn as a plain rod at its core diameter
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation "ISO 14585 ST3.9x16 A4"
+  param reach = 13 mm in 5..160 mm "אורך"
+  sketch head_plan on xy { head = circle(d: 6.5 mm) }
+  head = extrude(head_plan, 2 mm)
+  sketch shank_plan on xy { shank = circle(d: 3.2 mm) }
+  shank = extrude(shank_plan, reach, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

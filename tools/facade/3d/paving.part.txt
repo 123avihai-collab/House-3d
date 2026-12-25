@@ -1,0 +1,31 @@
+partdown 3
+part "ריצוף זמני (רקע)" {
+  // Context only: the house as drawn, not part of the order. The levels are provisional, the paving is not decided
+  material "Concrete" (density: 2400 kg/m3)
+  color "#c9c4ba"
+  bought
+  designation ""
+  sketch s0 on xy(-500 mm) { outline = rect(5600 mm, 4390 mm, center: [-2810 mm, -2205 mm]) }
+  b0 = extrude(s0, 310 mm)
+  sketch s1 on xy(-500 mm) { outline = rect(2390 mm, 3950 mm, center: [1185 mm, -2425 mm]) }
+  b1 = extrude(s1, 310 mm)
+  sketch s2 on xy(-500 mm) { outline = rect(1760 mm, 440 mm, center: [1490 mm, -230 mm]) }
+  b2 = extrude(s2, 310 mm)
+  sketch s3 on xy(-500 mm) { outline = rect(2250 mm, 770 mm, center: [3505 mm, -475 mm]) }
+  b3 = extrude(s3, 480 mm)
+  sketch s4 on xy(-500 mm) { outline = rect(1920 mm, 2250 mm, center: [5600 mm, 265 mm]) }
+  b4 = extrude(s4, 480 mm)
+  sketch s5 on xy(-500 mm) { outline = rect(4500 mm, 1340 mm, center: [4630 mm, -1530 mm]) }
+  b5 = extrude(s5, 320 mm)
+  sketch s6 on xy(-500 mm) { outline = rect(320 mm, 2250 mm, center: [6720 mm, 265 mm]) }
+  b6 = extrude(s6, 320 mm)
+  sketch s7 on xy(-500 mm) { outline = rect(4790 mm, 2200 mm, center: [4775 mm, -3300 mm]) }
+  b7 = extrude(s7, 160 mm)
+  sketch s8 on xy(-500 mm) { outline = rect(290 mm, 3590 mm, center: [7025 mm, -405 mm]) }
+  b8 = extrude(s8, 160 mm)
+  sketch s9 on xy(-500 mm) { outline = rect(6010 mm, 7300 mm, center: [10195 mm, -750 mm]) }
+  b9 = extrude(s9, 60 mm)
+  sketch s10 on xy(-100 mm) { outline = rect(2310 mm, 1240 mm, center: [5795 mm, 2280 mm]) }
+  b10 = extrude(s10, 100 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "קורת בטון קיימת" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#c9c6bf"
+  made by cast
+  param height = 600 mm "גובה"
+  param depth = 300 mm "עובי"
+  sketch plan on xz { outline = rect(7145 mm, height, center: [3222.5 mm, height / 2]) }
+  beam = extrude(plan, depth)
+  sketch anchor_plan on xz { holes = repeat(circle(d: 12 mm), at: [[192.5 mm, 370 mm], [627.5 mm, 370 mm], [1062.5 mm, 370 mm], [1553.75 mm, 370 mm], [2045.0 mm, 370 mm], [2480.0 mm, 370 mm], [2915.0 mm, 370 mm], [3280 mm, 370 mm], [3715 mm, 370 mm], [4150 mm, 370 mm], [4641.25 mm, 370 mm], [5132.5 mm, 370 mm], [5567.5 mm, 370 mm], [6002.5 mm, 370 mm]]) }
+  anchor_holes = cut(anchor_plan, depth: 170 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

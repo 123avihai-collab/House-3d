@@ -1,0 +1,15 @@
+partdown 3
+part "אוזן עיגון צדית" {
+  // rough: a proposal, for an engineer to set
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#8f979e"
+  made by laser then weld then coat
+  param reach = 180 mm in 80..250 mm "אורך האוזן (הנחה)"
+  param hole_at = 100 mm in 40..200 mm "מרחק העוגן"
+  // Lies on the wall's side face and is welded to the back of the post
+  sketch plan on yz { plate = rect(reach, 130 mm, center: [reach / 2, 0]) }
+  plate = extrude(plan, 8 mm)
+  holes = hole(plate.right, at: [[hole_at, 40 mm], [hole_at, -40 mm]], d: 11 mm)
+  frame seats = axis(holes, at: plate.right)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

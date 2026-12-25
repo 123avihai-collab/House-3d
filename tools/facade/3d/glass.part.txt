@@ -1,0 +1,23 @@
+partdown 3
+part "זכוכית ומעקה (רקע)" {
+  // Context only: the house as drawn, not part of the order
+  material "Glass" (density: 2500 kg/m3)
+  color "#8fb2c4"
+  bought
+  designation ""
+  sketch s0 on xy(845 mm) { outline = rect(1150 mm, 10 mm, center: [-1270 mm, 130 mm]) }
+  b0 = extrude(s0, 2010 mm)
+  sketch s1 on xy(1545 mm) { outline = rect(520 mm, 10 mm, center: [1995 mm, 710 mm]) }
+  b1 = extrude(s1, 710 mm)
+  sketch s2 on xy(3895 mm) { outline = rect(670 mm, 10 mm, center: [-1930 mm, 3510 mm]) }
+  b2 = extrude(s2, 2210 mm)
+  sketch s3 on xy(3895 mm) { outline = rect(700 mm, 10 mm, center: [-1115 mm, 3510 mm]) }
+  b3 = extrude(s3, 2210 mm)
+  sketch s4 on xy(1145 mm) { outline = rect(1162 mm, 10 mm, center: [3561 mm, 90 mm]) }
+  b4 = extrude(s4, 2030 mm)
+  sketch s5 on xy(4095 mm) { outline = rect(1162 mm, 10 mm, center: [3561 mm, 90 mm]) }
+  b5 = extrude(s5, 2110 mm)
+  sketch s6 on xy(4200 mm) { outline = rect(7830 mm, 20 mm, center: [-1585 mm, 150 mm]) }
+  b6 = extrude(s6, 750 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

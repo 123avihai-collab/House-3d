@@ -1,0 +1,16 @@
+{
+ "_doc": "מה נכנס מעיצוב החיפוי דמוי העץ (3D Builds) למודל הבית, ואיך הוא מחולק לכרטיסים. נקרא ע\"י tools/facade/pack_facade.py",
+ "source": "העיצוב \"חזית הבית עם חיפוי דמוי עץ\" ב-3D Builds (tools/facade/3d/). המיקום: פינת העמוד C9 ב-data/structure (K-21)",
+ "design": { "_doc": "מה שהעיצוב מניח על הבית, במ\"מ. נבדק מול המודל", "column": "C9", "columnCorner_mm": [0, -435], "columnWidth_mm": 600,
+  "openings": { "G01": { "x_mm": [4934, 6194], "head_mm": 2830 }, "G15": { "x_mm": [2935, 4187] }, "G12": { "x_mm": [1690, 2300] } }, "split_mm": 2800 },
+ "skip": { "_doc": "לא נכנס: הבית עצמו שמצויר בעיצוב כרקע, הדלת (במודל נשארת הדלת של האדריכל, רק הסרגלים שעליה נכנסים), וברגים, קליפסים, עוגנים ורפידות שלא רואים",
+  "parts": ["house_walls_v", "house_concrete_v", "dark_trim", "glass", "carport", "paving", "entrance_base_v", "door_frame", "door.leaf", "door.handle", "door.hinges", "lock", "strikes", "hinge_low"],
+  "endings": ["_pad", "_sp", "_fix", "_clip", "_cs", "_cs2", "_rv", "_ca_s", "_cb_s", "anchor"], "keep": ["tall.cs"] },
+ "groups": [
+  { "id": "FC-STRIP", "name": "רצועת סרגלים ליד העמוד", "parts": ["tall.p", "tall.rails", "tall.stub", "tall.ears", "tall.a", "tall.sal", "tall.sau"], "but": ["tall.arm"], "slats": ["tall.sal", "tall.sau"] },
+  { "id": "FC-ENTRY", "name": "סרגלים על קיר הכניסה", "parts": ["tall.b", "tall.sbl", "tall.sbr", "tall.su"], "slats": ["tall.sbl", "tall.sbr", "tall.su"] },
+  { "id": "FC-DOOR", "name": "סרגלים על דלת הכניסה", "parts": ["door.tall"], "slats": ["door.tall.slats"] },
+  { "id": "FC-SCREEN", "name": "מסך סרגלים מעל החניה", "parts": ["tall.f", "tall.arm", "tall.wp", "tall.c", "tall.scs", "tall.scu", "tall.sd", "tall.d"], "floor": "first", "slats": ["tall.scs", "tall.scu", "tall.sds", "tall.sdu"] }
+ ],
+ "look": { "wood": ["#9b7658", "#8a674c"], "steel": ["#8f979e"] }
+}

@@ -34,6 +34,7 @@
       {"label": "תקרת הגג", "layers": ["firstCeiling"], "colorOf": "רצפות ותקרות"},
       {"label": "מעקות וקורות הגג", "layers": ["roofWalls", "roofCeilingBeams"], "colorOf": "מעקות גג"},
       {"label": "צלעות הפרגולות", "layers": ["pergolaRibs"]},
+      {"label": "פרגולת אלומיניום", "layers": ["poolPergola"]},
       {"label": "תמיכות זמניות וקוצים", "layers": ["props", "starters"]} ] },
     { "id": "walls", "label": "קירות בלוקים", "rows": [
       {"label": "קירות ומחיצות", "layers": ["blockWalls"]},
@@ -78,9 +79,10 @@
       {"label": "כיור שקוע בשידה (חלופה)", "layers": ["basinsInset"]},
       {"label": "חיפוי פורצלן ותקרה", "layers": ["wetTile"]},
       {"label": "צנרת לכלים", "layers": ["fixturePipes"]} ] },
-    { "id": "kitchen", "label": "מטבח", "rows": [
+    { "id": "kitchen", "label": "מטבח וקיר טלוויזיה", "rows": [
       {"label": "ארונות, אי ומכשירים", "layers": ["kitchen"]},
-      {"label": "כיסאות בר", "layers": ["kitchenStools"]} ] },
+      {"label": "כיסאות בר", "layers": ["kitchenStools"]},
+      {"label": "קיר טלוויזיה", "layers": ["tvWall"]} ] },
     { "id": "el", "label": "חשמל", "rows": [
       {"label": "הזנה ולוחות", "layers": ["elSupply"]},
       {"label": "תאורה", "layers": ["lighting", "elCove"]},
@@ -104,7 +106,8 @@
       {"label": "הנמכות תקרה", "layers": ["droppedCeiling", "droppedFrame"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
       {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
-      {"label": "חיפוי חוץ", "layers": ["claddingSchlicht", "claddingAluminium", "claddingOther"]} ] },
+      {"label": "חיפוי דמוי עץ בחזית", "layers": ["claddingAluminium"]},
+      {"label": "חיפוי חוץ אחר", "layers": ["claddingSchlicht", "claddingOther"]} ] },
     { "id": "marks", "label": "סימונים וקווים", "rows": [
       {"label": "סימון באדום", "layers": ["ownerChanges", "attentionMarks"], "red": true},
       {"label": "קווי מגרש וגבהים", "layers": ["plotBoundary", "buildingLines", "plannedHeights", "pavedEntries", "northArrow"]},
@@ -558,6 +561,7 @@
      "label": "צלעות הפרגולות (אדריכל, לא בתוכניות הקונסטרוקטור)",
      "visible": true
     },
+    { "id": "poolPergola", "label": "פרגולת אלומיניום: בריכה ומרפסת (עיצוב)", "visible": true, "onAtOpen": true },
     {
      "id": "props",
      "label": "תמיכות תקרת הגג (המחשה – פירוק באישור בכתב, K-43)",
@@ -793,7 +797,8 @@
    "implemented": true,
    "layers": [
     { "id": "kitchen", "label": "מטבח: ארונות, אי ומכשירים", "visible": true },
-    { "id": "kitchenStools", "label": "מטבח: כיסאות בר", "visible": true }
+    { "id": "kitchenStools", "label": "מטבח: כיסאות בר", "visible": true },
+    { "id": "tvWall", "label": "קיר טלוויזיה", "visible": true, "onAtOpen": true }
    ]
   },
   {
@@ -992,8 +997,10 @@
     },
     {
      "id": "claddingAluminium",
-     "label": "סרגלי אלומיניום",
-     "visible": false
+     "label": "סרגלי אלומיניום דמוי עץ – חזית",
+     "visible": true,
+     "onAtOpen": true,
+     "buildStep": "cladding"
     },
     {
      "id": "claddingOther",

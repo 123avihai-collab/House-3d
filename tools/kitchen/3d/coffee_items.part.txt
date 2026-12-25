@@ -1,0 +1,33 @@
+partdown 3
+part "כוסות, קפסולות וטוסטר לדוגמה" {
+  mass 6 kg
+  color "#f4efe6"
+  bought
+  designation "כלים לתצוגה בלבד"
+  // rough: only shows what fits on the shelves
+  sketch cup_plan on xy(569.5 mm) { cups = repeat(circle(d: 78 mm), at: grid(center: [560 mm, 440 mm], count: [3, 3], step: [92 mm, 92 mm])) }
+  cups = extrude(cup_plan, 85 mm)
+  sketch toaster_plan on xy(569.5 mm) { toaster = rect(290 mm, 170 mm, center: [190 mm, 440 mm], corner: 30 mm) }
+  toaster = extrude(toaster_plan, 190 mm)
+  color toaster "#c3c7ca"
+  sketch slot_plan on xy(759.5 mm) { slots = repeat(rect(230 mm, 26 mm), at: [[190 mm, 405 mm], [190 mm, 475 mm]]) }
+  slots = cut(slot_plan, depth: 120 mm)
+  color slots.floor "#2a2c2f"
+  sketch jar_plan on xy(889.5 mm) { jars = repeat(circle(d: 100 mm), at: row(from: [100 mm, 430 mm], to: [440 mm, 430 mm], count: 4)) }
+  jars = extrude(jar_plan, 170 mm)
+  color jars "#5b3a26"
+  sketch lid_plan on xy(1059 mm) { lids = repeat(circle(d: 104 mm), at: row(from: [100 mm, 430 mm], to: [440 mm, 430 mm], count: 4)) }
+  lids = extrude(lid_plan, 18 mm)
+  color lids "#cbab80"
+  sketch box_plan on xy(889.5 mm) { box = rect(180 mm, 200 mm, center: [610 mm, 430 mm], corner: 6 mm) }
+  box = extrude(box_plan, 130 mm)
+  color box "#b39a72"
+  // Kettle
+  sketch kettle_plan on xy(1209.5 mm) { kettle = circle(d: 160 mm, center: [180 mm, 430 mm]) }
+  kettle = extrude(kettle_plan, 190 mm)
+  color kettle "#2a2c2f"
+  sketch tin_plan on xy(1209.5 mm) { tins = repeat(rect(90 mm, 90 mm, corner: 8 mm), at: row(from: [380 mm, 430 mm], to: [640 mm, 430 mm], count: 3)) }
+  tins = extrude(tin_plan, 150 mm)
+  color tins "#8fa58c"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "מאוורר תקרה עם תאורה" {
+  mass 12 kg
+  color "#3b3f43"
+  bought
+  designation "Ceiling fan 136 cm, outdoor IP rated, with fixing point for a safety cable"
+  // rough: stand-in for a bought fan, the model is not chosen
+  sketch canopy_plan on xy { canopy = circle(d: 64 mm) }
+  canopy = extrude(canopy_plan, 55 mm, down: true)
+  sketch rod_plan on xy { rod = circle(d: 28 mm) }
+  rod = extrude(rod_plan, 400 mm, down: true)
+  sketch hub_side on xz { half = polygon([[0, -370 mm], [70 mm, -370 mm], [100 mm, -395 mm], [100 mm, -480 mm], [80 mm, -510 mm], [0, -510 mm]]) }
+  hub = revolve(hub_side, axis: y)
+  sketch blade_plan on xy(-445 mm) { blades = spin(polygon([[60 mm, -45 mm], [150 mm, -62 mm], [680 mm, -55 mm], [680 mm, 55 mm], [150 mm, 62 mm], [60 mm, 45 mm]], corner: 12 mm), count: 4) }
+  blades = extrude(blade_plan, 12 mm)
+  color hub.bottom "#fff3d6"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

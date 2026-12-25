@@ -1,0 +1,11 @@
+partdown 3
+part "משטח מזנון שחור" {
+  material "Compact laminate 12 mm" (density: 1400 kg/m3)
+  color "#19191b"
+  made by saw
+  sketch top_plan on xy {
+    r0 = rect(3005 mm, 424 mm, center: [1502.5 mm, -258 mm])
+  }
+  top = extrude(top_plan, 12 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

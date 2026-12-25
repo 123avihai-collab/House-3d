@@ -1,0 +1,13 @@
+partdown 3
+part "טלוויזיה 100 אינץ'" {
+  material "Television" (density: 215 kg/m3)
+  color "#0c0c0f"
+  bought
+  designation "טלוויזיה 100 אינץ', הדגם לבחירה"
+  param w = 2235 mm in 1700..2300 mm "רוחב"
+  param h = 1286 mm in 1000..1310 mm "גובה"
+  // Hisense 100E7N series: 2235 x 1286 x 101 mm, 62.5 kg; the set is not chosen
+  sketch face on xz { outline = rect(w, h, corner: 4 mm) }
+  screen = extrude(face, 101 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

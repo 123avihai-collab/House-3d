@@ -1,0 +1,31 @@
+partdown 3
+part "שלב אנכי 40/10 ארוך, גוון 19" {
+  // rough: no Israeli supplier for 40/10 was found, 40/20 is the nearest size sold. Section, wall and alloy are guesses
+  // Colour: Exalco 19 Walnut, averaged from the supplier's sample picture
+  material "6063-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5e3723"
+  made by saw then drill then coat
+  designation "Extruded {face:mm}x{deep:mm}x{wall:mm} tube, 6 m bar"
+  param length = 1763 mm in 100..6000 mm "אורך"
+  param face = 40 mm in 40..70 mm "גובה פני השלב"
+  param deep = 10 mm in 10..20 mm "עומק השלב"
+  param wall = 1.5 mm in 1..2 mm "עובי דופן (הנחה)"
+  param at = 20 mm in -100..6000 mm "מרחק הזקף הראשון מהקצה"
+  param step = 575 mm in 100..700 mm "מרחק בין זקפים"
+  param spots: count = 4 in 2..12 "מספר זקפים"
+  param at_2 = 1000 mm in 100..6000 mm "מרחק קבוצת הזקפים השנייה"
+  param step_2 = 521.2 mm in 100..700 mm "מרחק בין זקפים בקבוצה השנייה"
+  param spots_2: count = 7 in 2..12 "מספר זקפים בקבוצה השנייה"
+  sketch section on yz { outline = rect(deep, face, center: [-deep / 2, 0]) - rect(deep - 2 * wall, face - 2 * wall, center: [-deep / 2, 0]) }
+  bar = extrude(section, length)
+  // Two rivets at each upright hold the plate
+  rivet_low = hole(bar.back, at: row(from: [-(at + 6 mm), 8 mm], to: [-(at + 6 mm + step * (spots - 1)), 8 mm], count: spots), d: 4.1 mm, depth: wall)
+  rivet_high = hole(bar.back, at: row(from: [-(at - 6 mm), -8 mm], to: [-(at - 6 mm + step * (spots - 1)), -8 mm], count: spots), d: 4.1 mm, depth: wall)
+  rivet_low_2 = hole(bar.back, at: row(from: [-(at_2 + 6 mm), 8 mm], to: [-(at_2 + 6 mm + step_2 * (spots_2 - 1)), 8 mm], count: spots_2), d: 4.1 mm, depth: wall)
+  rivet_high_2 = hole(bar.back, at: row(from: [-(at_2 - 6 mm), -8 mm], to: [-(at_2 - 6 mm + step_2 * (spots_2 - 1)), -8 mm], count: spots_2), d: 4.1 mm, depth: wall)
+  // why: water runs down inside and out through the hole in the bottom plug
+  cap_holes = hole(bar.bottom, at: row(from: [5 mm, deep / 2], to: [length - 5 mm, deep / 2], count: 2), d: 3.3 mm, depth: wall)
+  frame on_clip = place(origin: [at + 13 mm, 3 mm, face / 2 + 8.5 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame near_end = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame far_end = place(origin: [length, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

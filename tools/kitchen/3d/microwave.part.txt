@@ -1,0 +1,24 @@
+partdown 3
+part "גוף מיקרוגל בנוי דק" {
+  mass 15 kg
+  color "#24262a"
+  bought
+  designation "מיקרוגל בנוי דק, חזית 595x382"
+  // rough: an assumed common size, until a model is chosen
+  param w = 595 mm in 590..600 mm "רוחב"
+  param h = 382 mm in 370..400 mm "גובה"
+  sketch body_plan on xz(-340 mm) { outline = rect(556 mm, h - 22 mm, center: [w / 2, h / 2]) }
+  body = extrude(body_plan, 339.5 mm)
+  sketch room_plan on xz(-0.5 mm) { room = rect(350 mm, 215 mm, center: [225 mm, h / 2], corner: 14 mm) }
+  room = cut(room_plan, depth: 290 mm)
+  color room.walls "#c9cdd0"
+  color room.floor "#c9cdd0"
+  // The glass plate that turns
+  sketch plate_plan on xy(h / 2 - 98 mm) { outline = circle(d: 260 mm, center: [225 mm, 148 mm]) }
+  plate = extrude(plate_plan, 6 mm)
+  color plate "#dfeaee"
+  sketch foot_plan on xy(h / 2 - 109 mm) { outline = circle(d: 40 mm, center: [225 mm, 148 mm]) }
+  plate_foot = extrude(foot_plan, 12 mm)
+  frame hinge = place(origin: [0, -20 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "כבל אבטחה 3 מ״מ" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "3 mm A4 wire rope, 0.9 m, thimbles and clamps"
+  // rough: clamps not drawn. It goes round the beam, then round the fan's fixed rod
+  loop = tube(along: [[0, 0, -3 mm], [33 mm, 0, -3 mm], [33 mm, 0, 103 mm], [-33 mm, 0, 103 mm], [-33 mm, 0, -3 mm], [-4 mm, 0, -3 mm]], d: 3 mm, bend: 5 mm)
+  tail = tube(along: [[0, 0, -3 mm], [0, -60 mm, -76 mm], [0, -83.5 mm, -76 mm]], d: 3 mm, bend: 8 mm)
+  sketch ring_plan on xy(-77.5 mm) { ring = circle(d: 38 mm, center: [0, -100 mm]) - circle(d: 32 mm, center: [0, -100 mm]) }
+  ring = extrude(ring_plan, 3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

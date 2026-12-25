@@ -1,0 +1,12 @@
+partdown 3
+part "זכוכית שקופה למקרר היין" {
+  material "Clear glass" (density: 2500 kg/m3)
+  color "#dbe9ea"
+  bought
+  designation "זכוכית בידודית, חלק ממקרר היין"
+  param w = 595 mm in 590..600 mm "רוחב"
+  param h = 846 mm in 820..850 mm "גובה"
+  sketch pane_plan on xz(-26 mm) { outline = rect(w - 94.4 mm, h - 194.4 mm, center: [w / 2, (h + 104 mm) / 2]) }
+  pane = extrude(pane_plan, 8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

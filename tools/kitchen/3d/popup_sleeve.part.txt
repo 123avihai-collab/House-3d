@@ -1,0 +1,14 @@
+partdown 3
+part "שרוול לשקע קופץ" {
+  mass 0.6 kg
+  color "#8d7a59"
+  bought
+  designation "שקע קופץ מוגן מים למשטח, קדח 60 מ״מ, גוף"
+  sketch tube_plan on xy(660 mm) { outline = circle(d: 58 mm) - circle(d: 54 mm) }
+  tube_body = extrude(tube_plan, 240.5 mm)
+  // The thin rim that stays on the stone
+  sketch rim_plan on xy(900 mm) { rim = circle(d: 76 mm) - circle(d: 54 mm) }
+  rim = extrude(rim_plan, 1.5 mm)
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

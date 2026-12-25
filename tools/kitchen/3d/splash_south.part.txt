@@ -1,11 +1,11 @@
 partdown 3
 part "חיפוי אבן בין הארונות, שמאל" {
-  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  material "Marble look stone slab" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
   color "#f4f1ec"
   made by saw then waterjet as "Stone fabrication"
   or made by saw then cnc_router
   // Thin stone between the worktop and the wall cabinets
-  sketch board_plan on xy(900 mm) { outline = rect(12 mm, 1662 mm, center: [6 mm, -3831 mm]) }
+  sketch board_plan on xy(900 mm) { outline = rect(12 mm, 900 mm, center: [6 mm, -3450 mm]) }
   board = extrude(board_plan, 600 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

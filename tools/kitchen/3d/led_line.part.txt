@@ -1,0 +1,14 @@
+partdown 3
+part "פס לד ארוך מעל האי" {
+  material "Opal plastic LED profile" (density: 1200 kg/m3)
+  color "#fff4d8"
+  bought
+  designation "פרופיל לד שקוע, אור חם, חתוך לאורך"
+  param length = 4000 mm in 1000..5100 mm "אורך"
+  param width = 50 mm in 20..80 mm "רוחב"
+  let height = 35 mm
+  // rough: one line of light. The profile comes in lengths that are joined under one diffuser
+  sketch bar_plan on xy { outline = rect(width, length) }
+  bar = extrude(bar_plan, height)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "פלטת נגד למנעול" {
+  // rough: a guess. Sits flush in the frame, so the leaf keeps its clearance
+  material "304 stainless"
+  color "#aeb4ba"
+  bought
+  designation ""
+  sketch plan on yz { plate = rect(30 mm, 80 mm) - circle(d: 20 mm) }
+  plate = extrude(plan, 3 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

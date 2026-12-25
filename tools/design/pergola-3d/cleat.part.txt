@@ -1,0 +1,18 @@
+partdown 3
+part "זווית חיבור 50×50×5" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5d646a"
+  made by saw then drill then coat
+  or made by machine, material "6061-T6"
+  sketch plan on xy { outline = polygon([[0, 0], [50 mm, 0], [50 mm, 5 mm], [5 mm, 5 mm], [5 mm, 50 mm], [0, 50 mm]]) }
+  angle = extrude(plan, 90 mm)
+  sketch rail_plan on xz { holes = repeat(circle(d: 9 mm), at: [[30 mm, 20 mm], [30 mm, 70 mm]]) }
+  rail_holes = cut(rail_plan, depth: 12 mm, both: true)
+  sketch beam_plan on yz { holes = repeat(circle(d: 9 mm), at: [[30 mm, 20 mm], [30 mm, 70 mm]]) }
+  beam_holes = cut(beam_plan, depth: 12 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_low = place(origin: [30 mm, 5 mm, 20 mm], z: [0, 1, 0])
+  frame rail_high = place(origin: [30 mm, 5 mm, 70 mm], z: [0, 1, 0])
+  frame beam_low = place(origin: [5 mm, 30 mm, 20 mm], z: [1, 0, 0])
+  frame beam_high = place(origin: [5 mm, 30 mm, 70 mm], z: [1, 0, 0])
+}

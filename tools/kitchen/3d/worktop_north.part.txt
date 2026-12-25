@@ -1,12 +1,15 @@
 partdown 3
 part "שיש עבודה, ימין" {
-  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  material "Marble look stone slab" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
   color "#f4f1ec"
   made by saw then waterjet as "Stone fabrication"
   or made by saw then cnc_router
   // The slab
   sketch slab_plan on xy(880 mm) { slab = rect(660 mm, 1800 mm, center: [330 mm, -2100 mm]) }
   slab = extrude(slab_plan, 20 mm)
+  // Hole for the pop-up socket
+  sketch popup_plan on xy(900 mm) { popup = circle(d: 60 mm, center: [110 mm, -2250 mm]) }
+  popup_hole = cut(popup_plan, depth: 30 mm)
   // Built-up front edge
   sketch edge_plan on xy(862 mm) { front = rect(19.5 mm, 1800 mm, center: [650.25 mm, -2100 mm]) }
   edge_down = extrude(edge_plan, 19 mm)

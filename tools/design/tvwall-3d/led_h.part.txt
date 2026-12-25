@@ -1,0 +1,13 @@
+partdown 3
+part "פרופיל לד אופקי" {
+  material "Aluminium LED profile" (density: 1500 kg/m3)
+  color "#ffd28a"
+  bought
+  designation "פרופיל לד שקוע שחור, 6012 מ״מ"
+  // Line between the black band and the oak
+  sketch light_plan on xy {
+    r0 = rect(6012 mm, 26 mm, center: [3006 mm, -13 mm])
+  }
+  light = extrude(light_plan, 14 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

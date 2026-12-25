@@ -1,0 +1,11 @@
+partdown 3
+part "תושבת מאוורר, לפי דגם המאוורר" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "Comes with the fan. Holes at 84 mm are generic"
+  // rough: the fan model is not chosen, so the hole spacing follows the fan that is bought
+  sketch plan on xy { outline = rect(110 mm, 30 mm, corner: 4 mm) - repeat(circle(d: 9 mm), at: [[-42 mm, 0], [42 mm, 0]]) }
+  plate = extrude(plan, 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

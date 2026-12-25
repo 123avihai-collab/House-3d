@@ -1,0 +1,22 @@
+partdown 3
+part "כנף דלת" {
+  // rough: a stand-in for a bought security door leaf. Its lock, handle, seals and weight are guesses
+  material "Insulated steel leaf" (density: 330 kg/m3)
+  color "#ece9e2"
+  bought
+  designation "Door leaf 1188x2780x70, inward, hinges left"
+  param pilot_first = 105 mm in 50..500 mm "קידוח ראשון"
+  param pilot_step = 516 mm in 200..1000 mm "מרחק בין קידוחים"
+  param pilot_rows: count = 6 in 2..10 "שורות קידוח"
+  // why: painted like the house, because it shows between the slats. rough: the user has not chosen the leaf colour
+  // Origin on the hinge axis. The back lip closes against the inside of the frame
+  sketch plan on xy(10 mm) { leaf = rect(1188 mm, 70 mm, center: [606 mm, -47 mm]) }
+  leaf = extrude(plan, 2780 mm)
+  sketch lip_plan on xy(10 mm) { lip = rect(1208 mm, 8 mm, center: [614 mm, -8 mm]) }
+  lip = extrude(lip_plan, 2802 mm)
+  pilots = hole(leaf.front, at: grid(center: [606 mm, pilot_first + pilot_step * (pilot_rows - 1) / 2], count: [3, pilot_rows], step: [530 mm, pilot_step]), d: 5.4 mm, depth: 20 mm)
+  // Bores for the lock bolts, in the edge away from the hinges
+  bores = hole(leaf.right, at: [[-47 mm, 300 mm], [-47 mm, 1100 mm], [-47 mm, 2400 mm]], d: 19 mm, depth: 120 mm)
+  frame bolt_seat = place(origin: [1105 mm, -47 mm, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

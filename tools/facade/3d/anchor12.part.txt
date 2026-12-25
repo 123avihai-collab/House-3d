@@ -1,0 +1,17 @@
+partdown 3
+part "עוגן M12 לבטון" {
+  // rough: the size is a guess
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation "Anchor M12x110 A4"
+  param reach = 0 mm in 0..60 mm "עומק המושב"
+  // The thread is drawn as a plain rod at its core diameter
+  sketch washer_plan on xz { washer = circle(d: 24 mm) }
+  washer = extrude(washer_plan, 2 mm)
+  sketch head_plan on xz(2 mm) { head = ngon(6, across: 18 mm) }
+  head = extrude(head_plan, 8 mm)
+  sketch shank_plan on xz { shank = circle(d: 11.8 mm) }
+  shank = extrude(shank_plan, 95 mm, down: true)
+  frame seat = place(origin: [0, -reach, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

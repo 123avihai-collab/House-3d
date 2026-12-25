@@ -1,0 +1,17 @@
+partdown 3
+part "עמוד שקעים קופץ" {
+  mass 0.9 kg
+  color "#2a2c2f"
+  bought
+  designation "שקע קופץ מוגן מים למשטח, 2 שקעים ו-USB"
+  sketch tower_plan on xy(676 mm) { outline = circle(d: 52 mm) }
+  tower = extrude(tower_plan, 225.5 mm)
+  // Sockets that show only when it is up
+  sketch face_plan on yz(26 mm) { low = circle(d: 38 mm, center: [0, 745 mm])
+    high = circle(d: 38 mm, center: [0, 800 mm])
+    usb = rect(20 mm, 9 mm, center: [0, 845 mm]) }
+  faces = cut(face_plan, depth: 14 mm)
+  color faces.floor "#f2f2ee"
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

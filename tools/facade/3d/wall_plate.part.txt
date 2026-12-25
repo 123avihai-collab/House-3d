@@ -1,0 +1,13 @@
+partdown 3
+part "פלטת עיגון לקיר" {
+  // rough: a proposal, for an engineer to set
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#8f979e"
+  made by laser then weld then coat
+  param t = 10 mm in 6..20 mm "עובי (הנחה)"
+  sketch plan on xz { plate = rect(150 mm, 150 mm, corner: 6 mm) }
+  plate = extrude(plan, t)
+  holes = hole(plate.front, at: grid(center: [0, 0], count: [2, 2], step: [104 mm, 104 mm]), d: 13 mm)
+  frame seats = axis(holes, at: plate.front)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

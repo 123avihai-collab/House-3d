@@ -1,0 +1,29 @@
+partdown 3
+part "עמוד וקורות (רקע)" {
+  // Context only: the house as drawn, not part of the order
+  material "Concrete" (density: 2400 kg/m3)
+  color "#85888b"
+  bought
+  designation ""
+  sketch s0 on xy(-500 mm) { outline = rect(600 mm, 435 mm, center: [300 mm, -217.5 mm]) }
+  b0 = extrude(s0, 7950 mm)
+  sketch s1 on xy(3450 mm) { outline = rect(7380 mm, 80 mm, center: [-1990 mm, -40 mm]) }
+  b1 = extrude(s1, 700 mm)
+  sketch s2 on xy(3450 mm) { outline = rect(70 mm, 3600 mm, center: [-5645 mm, 1800 mm]) }
+  b2 = extrude(s2, 700 mm)
+  sketch s3 on xy(7450 mm) { outline = rect(4630 mm, 350 mm, center: [2315 mm, -260 mm]) }
+  b3 = extrude(s3, 550 mm)
+  sketch s4 on xy(7450 mm) { outline = rect(5848 mm, 700 mm, center: [7556 mm, -80 mm]) }
+  b4 = extrude(s4, 550 mm)
+  sketch s5 on xy(7450 mm) { outline = rect(300 mm, 3260 mm, center: [10330 mm, 1900 mm]) }
+  b5 = extrude(s5, 550 mm)
+  sketch s6 on xy(7450 mm) { outline = rect(300 mm, 2215 mm, center: [150 mm, 1022.5 mm]) }
+  b6 = extrude(s6, 550 mm)
+  sketch s7 on xy(7450 mm) { outline = rect(7690 mm, 220 mm, center: [-1465 mm, 2240 mm]) }
+  b7 = extrude(s7, 550 mm)
+  sketch c0 on yz(600 mm) { holes = repeat(circle(d: 10 mm), at: [[-60 mm, 330 mm], [-60 mm, 870 mm], [-60 mm, 1410 mm], [-60 mm, 1950 mm], [-60 mm, 2490 mm], [-60 mm, 3030 mm], [-60 mm, 4450 mm], [-60 mm, 5000 mm], [-60 mm, 5550 mm], [-60 mm, 6100 mm], [-60 mm, 6650 mm], [-60 mm, 7200 mm]]) }
+  h0 = cut(c0, depth: 100 mm)
+  sketch c1 on xz(80 mm) { holes = repeat(circle(d: 10 mm), at: [[627 mm, 3765 mm], [1057 mm, 3765 mm], [1487 mm, 3765 mm]]) }
+  h1 = cut(c1, depth: 100 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

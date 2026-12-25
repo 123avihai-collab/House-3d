@@ -1,0 +1,14 @@
+partdown 3
+part "בורג M8×130" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "M8x130 A4-70 low head + lock nut"
+  sketch rod_plan on xy { rod = circle(d: 8 mm) }
+  rod = extrude(rod_plan, 128 mm)
+  sketch nut_plan on xy(4 mm) { nut = ngon(6, across: 13 mm) }
+  nut = extrude(nut_plan, 8 mm)
+  sketch top_plan on xy(128 mm) { head = circle(d: 16 mm) }
+  head = extrude(top_plan, 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

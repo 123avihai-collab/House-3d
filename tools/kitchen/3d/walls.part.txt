@@ -7,8 +7,11 @@ part "קירות" {
   sketch west_plan on xy(-200 mm) { west = rect(200 mm, 6020 mm, center: [-100 mm, -2710 mm])
     north = rect(3991 mm, 300 mm, center: [1994.5 mm, 150 mm]) }
   shell_walls = extrude(west_plan, 3650 mm)
-  // The kitchen window
-  sketch window_plan on xz { opening = rect(1600 mm, 2500 mm, center: [1660 mm, 1250 mm]) }
+  // The kitchen window of the permit, sill 40 cm and head 275 cm
+  sketch window_plan on xz { opening = rect(1600 mm, 2350 mm, center: [1660 mm, 1575 mm]) }
   window_opening = cut(window_plan, depth: 320 mm)
+  // rough: a slot for the shutter, which is drawn as two sheets that slide up. A real one rolls up inside its box
+  sketch slot_plan on xy(3410 mm) { slot = rect(1590 mm, 44 mm, center: [1660 mm, 216 mm]) }
+  shutter_slot = cut(slot_plan, depth: 710 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

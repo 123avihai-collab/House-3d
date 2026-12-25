@@ -1,0 +1,16 @@
+partdown 3
+part "שרוול חיבור פנימי" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5d646a"
+  made by saw then drill then coat
+  or made by machine, material "6061-T6"
+  sketch plan on yz { outline = rect(41 mm, 91 mm) - rect(35 mm, 85 mm) }
+  sleeve = extrude(plan, 240 mm, both: true)
+  // Drilled for M6 rivet nuts, 9 mm, on one side only
+  sketch nut_plan on xy(45.5 mm) { holes = repeat(circle(d: 9 mm), at: [[-60 mm, 0], [-95 mm, 0]]) }
+  nut_holes = cut(nut_plan, depth: 10 mm, both: true)
+  // Leaves room for one ledger screw's nut, so the free side can still slide
+  sketch relief_plan on xz { relief = slot(from: [33 mm, -34 mm], to: [47 mm, -34 mm], width: 14 mm) }
+  relief_cut = cut(relief_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

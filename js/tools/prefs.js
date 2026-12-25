@@ -48,14 +48,14 @@ export class Prefs {
   off(id) { const L = this.app.store.get().layers; if (L[id] !== false) this.app.store.set({ layers: { ...L, [id]: false } }, { label: 'layer' }); }
   // the part of the state a view keeps
   snapshot(withStage) {
-    const s = this.app.store.get(), o = {};
+    const st = this.app.store.get(), s = { ...st, ...st.finished }, o = {};   // "בית גמור" is a look for now: what is kept is the view under it
     for (const k of KEYS) if (k !== 'stageIndex' || withStage) o[k] = structuredClone(s[k]);
     o.houseAxes = s.quality?.houseAxes !== false; o.proposals = s.proposals !== false;
     return o;
   }
   apply(v, { record = true } = {}) {
     if (!v) return;
-    const s = this.app.store.get(), patch = {};
+    this.app.ui?.setFinished(false); const s = this.app.store.get(), patch = {};
     // a layer added after the view was saved is OFF (marked "חדש" in the panel) – the view never "resets"; removed layers stay off
     if (v.layers) {
       patch.layers = { ...s.layers, ...v.layers };
@@ -131,8 +131,12 @@ export class Prefs {
   heal8(p) {
     if (p.healed8) return; p.healed8 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.kitchen = v.layers.kitchenStools = true;
   }
+  // one-time (Avihai 25.12.2026: "תכניס את החיפוי", "פרגולה תכניס, המטבח החדש תכניס", "קיר כוח"): the slats, pergola, kitchen and TV wall show also in the views saved before them
+  heal9(p) {
+    if (p.healed9) return; p.healed9 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.claddingAluminium = v.layers.poolPergola = v.layers.tvWall = v.layers.kitchen = v.layers.kitchenStools = true;
+  }
   restore(p) {
-    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p);
+    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p); this.heal9(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);

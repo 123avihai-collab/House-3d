@@ -1,0 +1,18 @@
+partdown 3
+part "מסגרת פלדה מתחת לכיור האבן" {
+  material "1018 steel"
+  color "#4a4d50"
+  bought
+  designation "מסגרת זוויתנים 40x40x4 לפי מידה, צבועה"
+  // why: a stone bowl full of water is much heavier than a steel one, so it stands on this frame and doesn't hang from the glue
+  // rough: the steel sizes are assumed, for the stone workshop to confirm
+  sketch bar_plan on xz(3421.6 mm) { front_bar = polygon([[2575 mm, 661.5 mm], [2615 mm, 661.5 mm], [2615 mm, 657.5 mm], [2579 mm, 657.5 mm], [2579 mm, 621.5 mm], [2575 mm, 621.5 mm]])
+    back_bar = polygon([[2995 mm, 661.5 mm], [2955 mm, 661.5 mm], [2955 mm, 657.5 mm], [2991 mm, 657.5 mm], [2991 mm, 621.5 mm], [2995 mm, 621.5 mm]]) }
+  bars = extrude(bar_plan, 863.2 mm, down: true)
+  // End plates that are screwed to the sides of the cabinet
+  sketch end_a_plan on xz(2562.4 mm) { end_a = rect(420 mm, 80 mm, center: [2785 mm, 621.5 mm]) }
+  end_a = extrude(end_a_plan, 4 mm, down: true)
+  sketch end_b_plan on xz(3421.6 mm) { end_b = rect(420 mm, 80 mm, center: [2785 mm, 621.5 mm]) }
+  end_b = extrude(end_b_plan, 4 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

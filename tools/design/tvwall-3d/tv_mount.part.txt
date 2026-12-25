@@ -1,0 +1,15 @@
+partdown 3
+part "עמוד לטלוויזיה, לבטון" {
+  material "S235 steel tube" (density: 2060 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#2a2b2e"
+  made by saw then weld then coat
+  // why: anchored to the concrete wall GW2 (house model), not to the panels
+  sketch posts_plan on xy(1170 mm) {
+    r0 = rect(80 mm, 44 mm, center: [0 mm, -22 mm])
+  }
+  posts = extrude(posts_plan, 600 mm)
+  // Spacers through the black panel
+  sketch spacer_plan on xz(43 mm) { spacers = repeat(circle(d: 16 mm), at: [[0 mm, 1270 mm], [0 mm, 1670 mm]]) }
+  spacers = extrude(spacer_plan, 27.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

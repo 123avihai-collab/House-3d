@@ -1,0 +1,14 @@
+partdown 3
+part "בורג M8 לתושבת המאוורר" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "M8x25 A4-70 + A4 lock nut"
+  sketch head_plan on xy { head = ngon(6, across: 13 mm) }
+  head = extrude(head_plan, 5.3 mm)
+  sketch shank_plan on xy { shank = circle(d: 8 mm) }
+  shank = extrude(shank_plan, 23 mm, down: true)
+  sketch nut_plan on xy(-12 mm) { nut = ngon(6, across: 13 mm) }
+  nut = extrude(nut_plan, 8 mm, down: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

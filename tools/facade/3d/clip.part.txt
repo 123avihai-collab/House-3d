@@ -1,0 +1,28 @@
+partdown 3
+part "לוחית תפיסה" {
+  // why: a damaged slat must come off alone, from the front. Two front screws at each upright, one above and one below the slat, let go of it
+  // why: the two ears are on opposite sides, so the screws also stop the slat from turning
+  // Riveted to the slat in the workshop. Slots let the slat grow in the sun, and one upright per slat has round holes
+  // rough: this fixing is this design's own proposal, not a supplier's product
+  material "6061-T6"
+  color "#cfc9bd"
+  made by laser then drill then coat
+  param face = 40 mm in 40..70 mm "גובה פני השלב"
+  param t = 3 mm in 2..5 mm "עובי (הנחה)"
+  param slide = 1.5 mm in 0.05..5 mm "תנועה לכל צד בשמש"
+  let edge = 13 mm + slide + 6.5 mm
+  let up = face / 2 + 8.5 mm
+  sketch plan on xz {
+    middle = rect(2 * edge, face - 8 mm)
+    ear_high = rect(edge - 3 mm, up + 6 mm, center: [(edge + 3 mm) / 2, (up + 6 mm) / 2])
+    ear_low = rect(edge - 3 mm, up + 6 mm, center: [-(edge + 3 mm) / 2, -(up + 6 mm) / 2])
+    slots = slot(from: [13 mm - slide, up], to: [13 mm + slide, up], width: 5.3 mm) + slot(from: [-13 mm - slide, -up], to: [slide - 13 mm, -up], width: 5.3 mm)
+    outline = middle + ear_high + ear_low - slots
+  }
+  plate = extrude(plan, t)
+  rivet_holes = hole(plate.back, at: [[-6 mm, 8 mm], [6 mm, -8 mm]], d: 4.1 mm, counterbore_d: 8.2 mm, counterbore_depth: 1.1 mm)
+  frame seat = place(origin: [13 mm, 0, up], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_high = place(origin: [13 mm, -t, up], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw_low = place(origin: [-13 mm, -t, -up], z: [0, -1, 0], x: [1, 0, 0])
+  frame rivets = axis(rivet_holes, at: plate.back)
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "לוח שחור 3" {
+  material "Matt black laminate board 18 mm" (density: 750 kg/m3)
+  color "#1c1c1e"
+  made by saw then cnc_router
+  // Black band, joints in line with the oak; slots reach 12 mm lower for the lift onto the rails
+  sketch face on xz(52 mm) { outline = rect(1026 mm, 1677 mm, center: [2407 mm, 1454.5 mm]) - rect(20 mm, 32 mm, center: [2500 mm, 1264 mm]) - rect(20 mm, 32 mm, center: [2500 mm, 1664 mm]) - rect(200 mm, 80 mm, center: [2150 mm, 1470 mm]) }
+  panel = extrude(face, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "קורת מאוורר 100×60×4" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5d646a"
+  made by saw then drill then coat
+  or made by machine, material "6061-T6"
+  param length = 2978 mm "אורך"
+  sketch tube_plan on xz {
+    outer = rect(60 mm, 100 mm, center: [0, 50 mm], corner: 2 mm)
+    outline = outer - rect(52 mm, 92 mm, center: [0, 50 mm])
+  }
+  tube = extrude(tube_plan, length, down: true)
+  // Drilled for M8 rivet nuts, 11 mm, two at each end
+  sketch bolt_plan on yz { holes = repeat(circle(d: 11 mm), at: [[29 mm, 25 mm], [29 mm, 75 mm], [length - 29 mm, 25 mm], [length - 29 mm, 75 mm]]) }
+  bolt_holes = cut(bolt_plan)
+  // Cables of the two spots
+  spot_screws = hole(tube.bottom, at: [[0, -349 mm], [0, -429 mm], [0, 349 mm - length], [0, 429 mm - length]], d: 7 mm, depth: 6 mm)
+  spot_holes = hole(tube.bottom, at: [[0, -389 mm], [0, 389 mm - length]], d: 16 mm, depth: 6 mm)
+  // The fan cable leaves at mid height, where bending stress is lowest. At the bottom this hole failed its test
+  sketch fan_cable_plan on yz(30 mm) { passage = circle(d: 16 mm, center: [length / 2 + 120 mm, 50 mm]) }
+  fan_cable = cut(fan_cable_plan, depth: 12 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

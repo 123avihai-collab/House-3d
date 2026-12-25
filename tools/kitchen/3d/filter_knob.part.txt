@@ -1,0 +1,14 @@
+partdown 3
+part "כפתור לברז המים המסוננים" {
+  material "304 stainless"
+  color "#2a2c2f"
+  bought
+  designation "כפתור בחירה, חלק מהברז"
+  sketch knob_plan on xy { outline = circle(d: 36 mm) }
+  knob = extrude(knob_plan, 20 mm)
+  sketch mark_plan on xy(20 mm) { mark = rect(3 mm, 14 mm, center: [0, 9 mm]) }
+  mark = cut(mark_plan, depth: 1 mm)
+  color mark.floor "#4ec3e0"
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

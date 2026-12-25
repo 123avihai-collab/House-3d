@@ -1,0 +1,13 @@
+partdown 3
+part "פלטה עליונה למאוורר" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  made by laser
+  or made by machine
+  sketch plan on xy {
+    outer = rect(110 mm, 160 mm, corner: 6 mm)
+    outline = outer - repeat(circle(d: 9 mm), at: grid(center: [0, 0], count: [2, 2], step: [84 mm, 120 mm]))
+  }
+  plate = extrude(plan, 8 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

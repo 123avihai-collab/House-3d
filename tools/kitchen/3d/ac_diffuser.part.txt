@@ -1,0 +1,13 @@
+partdown 3
+part "מפזר מיזוג בתקרה" {
+  mass 1.5 kg
+  color "#c4c8c3"
+  bought
+  designation "מפזר תקרה 40x40 ס״מ, הצעה לאישור מתכנן מיזוג"
+  // Square rings, with a frame that covers the edge of the opening
+  sketch frame_plan on xy(-8 mm) { ring = rect(400 mm, 400 mm) - rect(280 mm, 280 mm) }
+  frame_ring = extrude(frame_plan, 7.8 mm)
+  sketch vane_plan on xy(-8 mm) { outline = (rect(240 mm, 240 mm) - rect(190 mm, 190 mm)) + (rect(150 mm, 150 mm) - rect(100 mm, 100 mm)) + rect(60 mm, 60 mm) + rect(282 mm, 8 mm) + rect(8 mm, 282 mm) }
+  vanes = extrude(vane_plan, 7.8 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

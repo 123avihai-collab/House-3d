@@ -1,0 +1,15 @@
+partdown 3
+part "משקוף סמוי" {
+  // rough: the profile, its anchors and seals are guesses or left out
+  material "S235 steel" (density: 7850 kg/m3, modulus: 210 GPa, yield: 235 MPa)
+  color "#3b4045"
+  made by bend then weld then coat
+  // Clear opening 1200 x 2800, 30 wide and 70 deep, open to the inside
+  sketch plan on xz(-1470 mm) { outline = rect(1260 mm, 2830 mm, center: [5564 mm, 1415 mm]) - rect(1200 mm, 2820 mm, center: [5564 mm, 1390 mm]) }
+  jambs = extrude(plan, 70 mm)
+  sketch strike_plan on yz(6167 mm) { pockets = repeat(rect(30 mm, 80 mm), at: [[1435 mm, 300 mm], [1435 mm, 1100 mm], [1435 mm, 2400 mm]]) }
+  pockets = cut(strike_plan, depth: 3 mm)
+  sketch bolt_plan on yz(6194 mm) { holes = repeat(circle(d: 20 mm), at: [[1435 mm, 300 mm], [1435 mm, 1100 mm], [1435 mm, 2400 mm]]) }
+  bolt_holes = cut(bolt_plan, depth: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

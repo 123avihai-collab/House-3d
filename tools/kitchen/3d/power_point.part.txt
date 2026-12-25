@@ -1,0 +1,14 @@
+partdown 3
+part "שקע נסתר למכשיר" {
+  mass 0.15 kg
+  color "#f2f2ee"
+  bought
+  designation "שקע מוגן, מוסתר מאחורי המכשיר או בתוך ארון"
+  // rough: only marks the place. The electrician sets the type and the circuit
+  sketch plate_plan on xz { outline = rect(82 mm, 82 mm, corner: 6 mm) }
+  plate = extrude(plate_plan, 10 mm)
+  sketch hole_plan on plate.front { hole_round = circle(d: 38 mm) }
+  well = cut(hole_plan, depth: 6 mm)
+  color well.floor "#8d8f90"
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

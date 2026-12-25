@@ -4,13 +4,13 @@ part "סינר גבס מעל הארונות" {
   color "#fbfaf7"
   made by "drywall"
   param low = 2403 mm in 2402..2420 mm "תחתית הסינר"
-  param top = 2900 mm in 2850..2950 mm "גובה התקרה המונמכת"
+  param top = 2850 mm in 2850..2950 mm "גובה התקרה המונמכת"
   // why: closes the gap over the cabinets, just behind their fronts, and goes in after them
   sketch line_plan on xy(low) { right_end = rect(12.5 mm, 1200 mm, center: [651.25 mm, -600 mm])
     turn_a = rect(312.5 mm, 12.5 mm, center: [501.25 mm, -1193.75 mm])
-    middle = rect(12.5 mm, 3486 mm, center: [351.25 mm, -2931 mm])
-    turn_b = rect(312.5 mm, 12.5 mm, center: [501.25 mm, -4668.25 mm])
-    left_end = rect(12.5 mm, 958 mm, center: [651.25 mm, -5141 mm]) }
+    middle = rect(12.5 mm, 2724 mm, center: [351.25 mm, -2550 mm])
+    turn_b = rect(312.5 mm, 12.5 mm, center: [501.25 mm, -3906.25 mm])
+    left_end = rect(12.5 mm, 1720 mm, center: [651.25 mm, -4760 mm]) }
   boards = extrude(line_plan, top - low)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,15 @@
+partdown 3
+part "ידית פנים" {
+  // rough: a stand-in for the lock's inside handle
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation ""
+  sketch plate_plan on xz(0 mm) { plate = rect(34 mm, 220 mm, corner: 4 mm) }
+  plate = extrude(plate_plan, 8 mm, down: true)
+  sketch neck_plan on xz(-8 mm) { neck = circle(d: 18 mm, center: [0, 50 mm]) }
+  neck = extrude(neck_plan, 42 mm, down: true)
+  sketch lever_plan on xz(-38 mm) { lever = slot(from: [0, 50 mm], to: [-110 mm, 50 mm], width: 18 mm) }
+  lever = extrude(lever_plan, 12 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "מרווח קשיח 10 מ״מ" {
+  material "G10 fiberglass" (density: 1850 kg/m3)
+  color "#8f9a6b"
+  bought
+  designation "G10 or FR4 plate 60x56x10, hole 11"
+  // Rigid, so the anchor can be tightened, and it keeps the aluminium off the concrete
+  sketch plan on xy { outline = rect(60 mm, 56 mm) - circle(d: 11 mm) }
+  spacer = extrude(plan, 10 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

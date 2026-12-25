@@ -1,0 +1,15 @@
+partdown 3
+part "בורג קדמי 4.8" {
+  // rough: the size is a guess
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation "ISO 15480 ST4.8x19 A4"
+  param reach = 0 mm in 0..60 mm "עומק המושב"
+  // The thread is drawn as a plain rod at its core diameter
+  sketch head_plan on xz(0 mm) { head = circle(d: 10 mm) }
+  head = extrude(head_plan, 3 mm)
+  sketch shank_plan on xz { shank = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 12 mm, down: true)
+  frame seat = place(origin: [0, -reach, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

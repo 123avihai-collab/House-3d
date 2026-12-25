@@ -1,0 +1,12 @@
+partdown 3
+part "מדף נשלף למכונת הקפה" {
+  material "Oak veneered board" (density: 720 kg/m3)
+  color "#cbab80"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 694 mm in 600..820 mm "רוחב"
+  sketch board_plan on xy { outline = rect(w, 560 mm, center: [w / 2, 300 mm]) }
+  board = extrude(board_plan, 18 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "פרופיל לד לינארי" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#fff3d6"
+  bought
+  designation "LED profile 20x12, 24 V strip IP65"
+  param length = 3040 mm "אורך"
+  sketch plan on yz { outline = rect(20 mm, 12 mm, center: [0, -6 mm]) }
+  profile = extrude(plan, length)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "שכבת בסיס צבועה בגוון הבית (רקע)" {
+  // Context only: the house as drawn, not part of the order
+  // הצבע חייב להיות ציפוי חוץ אטום למים. שכבת הבסיס מתחתיו עוד לא נבחרה, 30 מ"מ הם הנחה
+  // rough: the base layer is open
+  material "Coated base layer" (density: 1400 kg/m3)
+  color "#ece9e2"
+  bought
+  designation ""
+  sketch s0 on xz(-1430 mm) { outline = rect(2548 mm, 7470 mm, center: [5906 mm, 3715 mm]) - rect(1260 mm, 2850 mm, center: [5564 mm, 1405 mm]) }
+  b0 = extrude(s0, 30 mm)
+  sketch c0 on xz(-1400 mm) { holes = repeat(circle(d: 10 mm), at: [[4680 mm, 2685 mm], [4680 mm, 2169 mm], [4680 mm, 1653 mm], [4680 mm, 1137 mm], [4680 mm, 621 mm], [4680 mm, 105 mm], [4850 mm, 2685 mm], [4850 mm, 2169 mm], [4850 mm, 1653 mm], [4850 mm, 1137 mm], [4850 mm, 621 mm], [4850 mm, 105 mm], [6230 mm, 2685 mm], [6230 mm, 2169 mm], [6230 mm, 1653 mm], [6230 mm, 1137 mm], [6230 mm, 621 mm], [6230 mm, 105 mm], [6615 mm, 2685 mm], [6615 mm, 2169 mm], [6615 mm, 1653 mm], [6615 mm, 1137 mm], [6615 mm, 621 mm], [6615 mm, 105 mm], [7000 mm, 2685 mm], [7000 mm, 2169 mm], [7000 mm, 1653 mm], [7000 mm, 1137 mm], [7000 mm, 621 mm], [7000 mm, 105 mm], [4680 mm, 7281 mm], [4680 mm, 6729 mm], [4680 mm, 6177 mm], [4680 mm, 5625 mm], [4680 mm, 5073 mm], [4680 mm, 4521 mm], [4680 mm, 3969 mm], [4680 mm, 3417 mm], [4680 mm, 2865 mm], [5145 mm, 7281 mm], [5145 mm, 6729 mm], [5145 mm, 6177 mm], [5145 mm, 5625 mm], [5145 mm, 5073 mm], [5145 mm, 4521 mm], [5145 mm, 3969 mm], [5145 mm, 3417 mm], [5145 mm, 2865 mm], [5610 mm, 7281 mm], [5610 mm, 6729 mm], [5610 mm, 6177 mm], [5610 mm, 5625 mm], [5610 mm, 5073 mm], [5610 mm, 4521 mm], [5610 mm, 3969 mm], [5610 mm, 3417 mm], [5610 mm, 2865 mm], [6075 mm, 7281 mm], [6075 mm, 6729 mm], [6075 mm, 6177 mm], [6075 mm, 5625 mm], [6075 mm, 5073 mm], [6075 mm, 4521 mm], [6075 mm, 3969 mm], [6075 mm, 3417 mm], [6075 mm, 2865 mm], [6540 mm, 7281 mm], [6540 mm, 6729 mm], [6540 mm, 6177 mm], [6540 mm, 5625 mm], [6540 mm, 5073 mm], [6540 mm, 4521 mm], [6540 mm, 3969 mm], [6540 mm, 3417 mm], [6540 mm, 2865 mm], [7005 mm, 7281 mm], [7005 mm, 6729 mm], [7005 mm, 6177 mm], [7005 mm, 5625 mm], [7005 mm, 5073 mm], [7005 mm, 4521 mm], [7005 mm, 3969 mm], [7005 mm, 3417 mm], [7005 mm, 2865 mm]]) }
+  h0 = cut(c0, depth: 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

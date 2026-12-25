@@ -1,0 +1,18 @@
+partdown 3
+part "צלע הצללה 40×60×2" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5d646a"
+  made by saw then drill then coat
+  or made by machine, material "6061-T6"
+  param length = 2978 mm "אורך"
+  param width = 40 mm in 30..60 mm "רוחב"
+  param height = 60 mm in 40..100 mm "גובה"
+  sketch tube_plan on xz(19 mm) {
+    outer = rect(width, height, center: [0, height / 2], corner: 1.5 mm)
+    outline = outer - rect(width - 4 mm, height - 4 mm, center: [0, height / 2])
+  }
+  tube = extrude(tube_plan, length, down: true)
+  // Drilled for M5 rivet nuts, 7 mm, to be checked against the maker's sheet
+  screw_holes = hole(tube.bottom, at: [[0, 0], [0, 38 mm - length]], d: 7 mm, depth: 5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

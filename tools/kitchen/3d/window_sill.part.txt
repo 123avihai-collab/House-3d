@@ -1,0 +1,9 @@
+partdown 3
+part "אדן אבן לחלון" {
+  material "Marble look stone slab" (density: 2400 kg/m3)
+  color "#e9e4da"
+  made by saw as "Stone fabrication"
+  sketch sill_plan on xy(400 mm) { outline = rect(1598 mm, 300 mm, center: [1660 mm, 150 mm]) }
+  sill = extrude(sill_plan, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

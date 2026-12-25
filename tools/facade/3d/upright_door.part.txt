@@ -1,0 +1,45 @@
+partdown 3
+part "זקף 40/40 ליד הדלת" {
+  // rough: section, wall and temper are guesses, for the supplier's engineer to set
+  material "6063-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#dedad1"
+  made by saw then drill then coat
+  designation "Extruded 40x40x3, 6 m bar"
+  param length = 4627 mm in 300..6000 mm "אורך"
+  param size = 40 mm in 40..60 mm "רוחב ועומק (הנחה)"
+  // why: the smaller hole leaves more metal beside the slat screws, after a stress test
+  param access_d = 18 mm in 14.5..18 mm "קוטר חור הגישה"
+  param wall = 3 mm in 1.5..4 mm "עובי דופן (הנחה)"
+  param gap = 50 mm in 35..70 mm "רווח בין שלבים"
+  param face = 40 mm in 40..70 mm "גובה פני השלב"
+  param first = 35 mm in 0..400 mm "ציר השורה הראשונה"
+  param rows: count = 61 in 2..120 "שורות"
+  // The top rows here carry the long slats that pass above the carport
+  param split: count = 30 in 2..100 "שורות של שלבים קצרים"
+  param fix_first = 145 mm in 10..1000 mm "עיגון ראשון"
+  param fix_step = 560 mm in 300..1300 mm "מרחק בין עיגונים"
+  param fixes: count = 8 in 4..12 "מספר עיגונים"
+  // why: the user chose a 10 mm gap
+  let pitch = face + gap
+  let still = floor(fixes / 2) - 1
+  sketch section on xy { outline = rect(size, size, center: [0, -size / 2]) - rect(size - 2 * wall, size - 2 * wall, center: [0, -size / 2]) }
+  tube = extrude(section, length)
+  // Pilot holes set the row pitch: one above each slat and one below it, on opposite sides of the fixings
+  low_holes = hole(tube.front, at: row(from: [13 mm, first + face / 2 + 8.5 mm], to: [13 mm, first + face / 2 + 8.5 mm + pitch * (split - 1)], count: split), d: 4.2 mm, depth: wall)
+  low_holes_2 = hole(tube.front, at: row(from: [-13 mm, first - face / 2 - 8.5 mm], to: [-13 mm, first - face / 2 - 8.5 mm + pitch * (split - 1)], count: split), d: 4.2 mm, depth: wall)
+  high_holes = hole(tube.front, at: row(from: [13 mm, first + pitch * split + face / 2 + 8.5 mm], to: [13 mm, first + pitch * split + face / 2 + 8.5 mm + pitch * ((rows - split) - 1)], count: (rows - split)), d: 4.2 mm, depth: wall)
+  high_holes_2 = hole(tube.front, at: row(from: [-13 mm, first + pitch * split - face / 2 - 8.5 mm], to: [-13 mm, first + pitch * split - face / 2 - 8.5 mm + pitch * ((rows - split) - 1)], count: (rows - split)), d: 4.2 mm, depth: wall)
+  // The head goes in through a wide front hole and sits on the back wall
+  access = hole(tube.front, at: row(from: [0, fix_first], to: [0, fix_first + fix_step * (fixes - 1)], count: fixes), d: access_d, depth: wall)
+  // why: two round holes one above the other carry the weight, the rest are slots so the bar can grow in the sun
+  sketch round_plan on xz(wall) { rounds = repeat(circle(d: 10.5 mm), at: row(from: [0, fix_first + fix_step * still], to: [0, fix_first + fix_step * (still + 1)], count: 2)) }
+  rounds = cut(round_plan, depth: wall)
+  sketch slot_low on xz(wall) { slots = repeat(slot(from: [0, -5 mm], to: [0, 5 mm], width: 10.5 mm), at: grid(center: [0, fix_first + fix_step * (still - 1) / 2], count: [1, still], step: [10 mm, fix_step])) }
+  slots_low = cut(slot_low, depth: wall)
+  sketch slot_high on xz(wall) { slots = repeat(slot(from: [0, -5 mm], to: [0, 5 mm], width: 10.5 mm), at: grid(center: [0, fix_first + fix_step * (fixes + still + 1) / 2], count: [1, fixes - still - 2], step: [10 mm, fix_step])) }
+  slots_high = cut(slot_high, depth: wall)
+  frame seats = axis(low_holes, at: tube.front)
+  frame seats_high = axis(high_holes, at: tube.front)
+  frame fix_seats = axis(access, at: tube.front)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

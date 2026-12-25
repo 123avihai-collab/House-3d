@@ -1,6 +1,6 @@
 # קיר טלוויזיה – כיוון 2, אלון ושחור (25.12.2026)
 
-עיצוב ב-3D Builds: https://claude.ai/artifact/3q3kQaHTdYbkQNM6bPQEPk. עוד לא במודל הבית. נכנס רק אחרי אישור אביחי.
+עיצוב ב-3D Builds: https://claude.ai/artifact/3q3kQaHTdYbkQNM6bPQEPk. במודל הבית מ-25.12.2026 (שכבה `tvWall`). כלי: `python3 tools/design/pack_design.py tvwall <built.json>`, נבדק ב-`npm test`. לא נכנסו: סרגלי האורן, פסי התלייה ועמודי הטלוויזיה (מוסתרים). 7 נקודות חשמל נמצאות מאחורי הלוחות, #390.
 
 ## מידות מול המודל
 

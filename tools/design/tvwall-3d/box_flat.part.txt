@@ -1,0 +1,11 @@
+partdown 3
+part "תחתית / תקרת מזנון" {
+  material "White melamine board 18 mm" (density: 700 kg/m3)
+  color "#dcd9d3"
+  made by saw
+  sketch flat_plan on xy {
+    r0 = rect(966 mm, 390 mm, center: [501 mm, -245 mm])
+  }
+  flat = extrude(flat_plan, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

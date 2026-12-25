@@ -1,0 +1,15 @@
+partdown 3
+part "תריס גלילה, חלק עליון" {
+  material "Gray painted aluminum" (density: 900 kg/m3)
+  color "#8a8d8f"
+  bought
+  designation "שלבי תריס אלומיניום 45 מ״מ"
+  sketch sheet_plan on xy(1425 mm) { outline = rect(1580 mm, 13 mm, center: [1660 mm, 207 mm]) }
+  sheet = extrude(sheet_plan, 974 mm)
+  // The joints between the slats
+  sketch gap_plan on xz(-200.5 mm) { gaps = repeat(rect(1582 mm, 5 mm), at: row(from: [1660 mm, 1470 mm], to: [1660 mm, 2370 mm], count: 21)) }
+  gaps = cut(gap_plan, depth: 3 mm)
+  color gaps.floor "#4a4d50"
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

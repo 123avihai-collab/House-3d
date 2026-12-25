@@ -1,0 +1,51 @@
+partdown 3
+part "חניה מקורה (רקע)" {
+  // Context only: the house as drawn, not part of the order
+  material "Concrete" (density: 2400 kg/m3)
+  color "#d9d5cc"
+  bought
+  designation ""
+  sketch s0 on xy(2030 mm) { outline = rect(6010 mm, 260 mm, center: [10195 mm, -2530 mm]) }
+  b0 = extrude(s0, 350 mm)
+  sketch s1 on xy(2030 mm) { outline = rect(6010 mm, 260 mm, center: [10195 mm, 2180 mm]) }
+  b1 = extrude(s1, 350 mm)
+  sketch s2 on xy(2030 mm) { outline = rect(250 mm, 4450 mm, center: [7315 mm, -175 mm]) }
+  b2 = extrude(s2, 350 mm)
+  sketch s3 on xy(2030 mm) { outline = rect(260 mm, 4450 mm, center: [13070 mm, -175 mm]) }
+  b3 = extrude(s3, 350 mm)
+  sketch s4 on xy(-440 mm) { outline = rect(220 mm, 220 mm, center: [7300 mm, -2550 mm]) }
+  b4 = extrude(s4, 2470 mm)
+  sketch s5 on xy(-440 mm) { outline = rect(220 mm, 220 mm, center: [13090 mm, -2550 mm]) }
+  b5 = extrude(s5, 2470 mm)
+  sketch s6 on xy(-440 mm) { outline = rect(220 mm, 220 mm, center: [13090 mm, 2200 mm]) }
+  b6 = extrude(s6, 2470 mm)
+  sketch s7 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, 1870 mm]) }
+  b7 = extrude(s7, 40 mm)
+  sketch s8 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, 1550 mm]) }
+  b8 = extrude(s8, 40 mm)
+  sketch s9 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, 1230 mm]) }
+  b9 = extrude(s9, 40 mm)
+  sketch s10 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, 910 mm]) }
+  b10 = extrude(s10, 40 mm)
+  sketch s11 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, 590 mm]) }
+  b11 = extrude(s11, 40 mm)
+  sketch s12 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, 270 mm]) }
+  b12 = extrude(s12, 40 mm)
+  sketch s13 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -50 mm]) }
+  b13 = extrude(s13, 40 mm)
+  sketch s14 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -370 mm]) }
+  b14 = extrude(s14, 40 mm)
+  sketch s15 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -690 mm]) }
+  b15 = extrude(s15, 40 mm)
+  sketch s16 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -1010 mm]) }
+  b16 = extrude(s16, 40 mm)
+  sketch s17 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -1330 mm]) }
+  b17 = extrude(s17, 40 mm)
+  sketch s18 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -1650 mm]) }
+  b18 = extrude(s18, 40 mm)
+  sketch s19 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -1970 mm]) }
+  b19 = extrude(s19, 40 mm)
+  sketch s20 on xy(2220 mm) { outline = rect(5500 mm, 160 mm, center: [10190 mm, -2290 mm]) }
+  b20 = extrude(s20, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

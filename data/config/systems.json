@@ -9,8 +9,8 @@
    "design": "מטבח רקפות 5187",
    "link": "https://claude.ai/artifact/NwesSCUGwGkshZZLYhTwjD",
    "slug": "b1b169d3-9886-4f49-b64d-a577a43dc6d8",
-   "state": "old",
-   "inModel": "ארונות, אי, מכשירים וכיסאות מגרסה קודמת. בעיצוב יש גרסה חדשה שעוד לא נכנסה.",
+   "state": "in",
+   "inModel": "הגרסה החדשה: ארונות, אי, מכשירים, פינת קפה, מקרר יין ו-4 כיסאות.",
    "layers": [
     "kitchen",
     "kitchenStools"
@@ -42,13 +42,13 @@
    },
    "tool": "tools/kitchen/pack_kitchen.py",
    "synced": {
-    "version": "1798217702-e7c6",
-    "main": "4199f2268d1705ff9adbaa147e5cd7ab0045304b44761919d43677da33b4f790",
+    "version": "1798233552-2e63",
+    "main": "0f40eb564658d2b618fc0ce384ad6af9eb23bf3c6f3c68c779ef3bbb8a3e452b",
     "date": "25.12.2026"
    },
    "area": "in",
    "work": "build",
-   "missing": "גוון אלון ואבן, ואז לכתוב \"עדכן מטבח\"",
+   "missing": "להזיז נקודות חשמל לפי המטבח, ולמדוד אחרי טיח",
    "chat": {
     "label": "מטבח 3D לפי התוכניות",
     "link": "https://claude.ai/code/session_012mX9ny7BfzncfP9CuYUxCM"
@@ -96,14 +96,20 @@
    "design": "קיר טלוויזיה, רקפות 5187",
    "link": "https://claude.ai/artifact/3q3kQaHTdYbkQNM6bPQEPk",
    "slug": "16e7ac0a-657b-45cd-ba5d-4aa68cda3073",
-   "state": "none",
-   "inModel": "העיצוב מוכן לצפייה. עוד לא במודל.",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "inModel": "הקיר, הטלוויזיה, המדפים והמזנון. הגימור עוד יכול להשתנות.",
+   "layers": [
+    "tvWall"
+   ],
+   "tool": "tools/design/pack_design.py tvwall",
+   "synced": {
+    "version": "1798233688-757a",
+    "main": "eb10fcc04fb4a34087062428fedf8f4f5995dd9956c800e93c90ecfa7e8ad7c4",
+    "date": "25.12.2026"
+   },
    "area": "in",
    "work": "build",
-   "missing": "אישור שלך להכניס לבית",
+   "missing": "גימור סופי, דגם טלוויזיה, עוגנים אצל קונסטרוקטור",
    "chat": {
     "label": "קיר כוח טלוויזיה",
     "link": "https://claude.ai/code/session_012mX9nv31ZAbSUwdcHY92PE"
@@ -198,7 +204,7 @@
    ],
    "tool": "tools/hvac/pack_units.py, tools/hvac/propose_hvac.py",
    "synced": {
-    "version": "1798217891-a07b",
+    "version": "1798233687-071d",
     "main": "2c377a2c0ccfa73a70c0a725daf15ae5058e2b2441d8e55ec591d176daf2bb62",
     "date": "25.12.2026"
    },
@@ -283,14 +289,20 @@
    "design": "חזית הבית עם חיפוי דמוי עץ",
    "link": "https://claude.ai/artifact/CYZ2pcjoaoWh4noKN2n1tY",
    "slug": "5d7c527a-5364-42a4-977e-4b8df2e84e65",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "claddingAluminium"
+   ],
+   "tool": "tools/facade/pack_facade.py",
+   "synced": {
+    "version": "1798233401-147a",
+    "main": "0be2db14ef054aeba21d776f8158015bd77ab8cedff1db2df16213df0b7213ba",
+    "date": "25.12.2026"
+   },
    "area": "out",
    "work": "build",
-   "missing": "גוון, סרגל ואילו קירות",
-   "inModel": "החזית עם החיפוי. עוד לא במודל.",
+   "missing": "עיגון אצל קונסטרוקטור, ספק לסרגל, בטיחות אש",
+   "inModel": "כל הסרגלים, הדלת והמסך מעל החניה. העיגון עוד לא אושר.",
    "also": [
     {
      "label": "הדמיה של החזית",
@@ -329,14 +341,20 @@
    "design": "פרגולת אלומיניום ליד הבריכה, בית 5187",
    "link": "https://claude.ai/artifact/3kUpwsPc17keXcnrtv3gDF",
    "slug": "16446880-d283-43a3-8296-51d952dda082",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "poolPergola"
+   ],
+   "tool": "tools/design/pack_design.py pergola",
+   "synced": {
+    "version": "1798233687-dcd5",
+    "main": "d234cd19fd6c3e5520ca39be30f3ed549a5692d226201bf46709eebee1582822",
+    "date": "25.12.2026"
+   },
    "area": "out",
    "work": "build",
-   "missing": "אישור שלך להכניס לבית",
-   "inModel": "העיצוב עוד לא במודל."
+   "missing": "אישור אדריכל וקונסטרוקטור",
+   "inModel": "הפרגולה ליד הבריכה עם מאווררים ותאורה, והפרגולה מעל המרפסת."
   },
   {
    "id": "poolcover",

@@ -1,0 +1,20 @@
+partdown 3
+part "גוף ארון קפה סגור" {
+  material "Melamine board" (density: 680 kg/m3)
+  color "#efeae1"
+  made by saw then cnc_router
+  or made by saw then drill
+  param w = 762 mm in 700..900 mm "רוחב"
+  param h = 1536 mm in 1400..1540 mm "גובה"
+  // why: as deep as the fridge cupboard, so that the tall units make one flat front
+  param d = 656 mm in 600..700 mm "עומק"
+  let t = 18 mm
+  sketch ring_plan on xz(-d) { outline = rect(w, h, center: [w / 2, h / 2]) - rect(w - 2 * t, h - 2 * t, center: [w / 2, h / 2]) }
+  ring_body = extrude(ring_plan, d)
+  sketch back_plan on xz(-d) { outline = rect(w - t, h - t, center: [w / 2, h / 2]) }
+  back = extrude(back_plan, 8 mm)
+  // why: the shelves are shallower, so that steam from the machine rises in front of them and leaves over the doors
+  sketch shelf_plan on xz(-d) { all = repeat(rect(w - t, t), at: [[w / 2, 560 mm], [w / 2, 880 mm], [w / 2, 1200 mm]]) }
+  shelf = extrude(shelf_plan, 400 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

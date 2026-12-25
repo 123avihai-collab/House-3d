@@ -1,0 +1,12 @@
+partdown 3
+part "בטון קיים" {
+  material "Concrete" (density: 2400 kg/m3)
+  color "#c9c6bf"
+  made by cast
+  param dx = 350 mm
+  param dy = 3098 mm
+  param dz = 700 mm
+  sketch plan on xy { outline = rect(dx, dy, center: [dx / 2, dy / 2]) }
+  block = extrude(plan, dz)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

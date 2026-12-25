@@ -5,20 +5,22 @@
  "design": { "_doc": "מה שהעיצוב מניח על החדר, במ\"מ. נבדק מול המודל", "length_mm": 5620, "window_mm": [861, 2459], "windowZ_mm": [1, 2499], "ceiling_mm": 2900 },
  "skip": {
   "_doc": "לא נכנס: מה שכבר קיים במודל (חדר, חלון, גבס, קווי מים וביוב), ומה שלא רואים (רגליות, מסילות, תיבות מגירה, צלעות, לוחות נשיאה)",
-  "room": ["floor_slab", "floor_fill", "floor_tiles", "walls", "end_wall", "window", "lowered_ceiling", "apron"],
-  "lines": ["drain_110", "floor_box", "waste_50", "pexgol_cold", "pexgol_hot", "sleeve_cold", "sleeve_hot", "elbow_cold", "elbow_hot", "tee", "valve_cold", "valve_hot", "valve_dw", "trap", "overflow", "basket_waste"],
-  "hidden": ["_foot", "_rail", "runner", "_box", "_anchor", "rib", "sub_", "island_sub"]
+  "room": ["floor_slab", "floor_fill", "floor_tiles", "walls", "end_wall", "window", "window_leaf_a", "window_leaf_b", "window_pane_a", "window_pane_b", "window_sill", "shutter_box", "shutter_high", "shutter_low", "lowered_ceiling", "led_line", "ac_return", "ac_diffuser0", "ac_diffuser1", "ac_jet0", "ac_jet1", "ac_jet2", "ac_jet3", "apron"],
+  "lines": ["drain_110", "floor_box", "waste_50", "pexgol_cold", "pexgol_hot", "sleeve_cold", "sleeve_hot", "elbow_cold", "elbow_hot", "tee", "valve_cold", "valve_hot", "valve_dw", "trap", "overflow", "basket_waste", "drawer_socket"],
+  "hidden": ["_foot", "_rail", "runner", "_box", "_anchor", "rib", "sub_", "island_sub", "power_", "_tower", "filter_unit", "filter_cartridge", "fridge_food", "fridge_shelf", "spice_rack", "spice_case", "spice_rail", "coffee_items"]
  },
  "groups": [
-  { "id": "KT-WALL", "name": "ארונות לאורך הקיר", "parts": ["wall_", "worktop_", "splash_", "tall_plinth"], "rows": [["ארון תחתון", "עומק 66 ס\"מ עם השיש, גובה 90"], ["ארון עליון", "עומק 37 ס\"מ, מגובה 150 עד 240"], ["חיפוי בין הארונות", "60 ס\"מ, אבן"]] },
+  { "id": "KT-WALL", "name": "ארונות לאורך הקיר", "parts": ["wall_", "worktop_", "splash_", "tall_plinth", "led_under", "popup_wall_"], "rows": [["ארון תחתון", "עומק 66 ס\"מ עם השיש, גובה 90"], ["ארון עליון", "עומק 37 ס\"מ, מגובה 150 עד 240"], ["חיפוי בין הארונות", "60 ס\"מ, אבן"]] },
   { "id": "KT-TALL", "name": "מזווה ועמודת תנורים", "parts": ["pantry", "oven_case", "oven_drawer", "oven_door"], "rows": [["מזווה", "רוחב 60 ס\"מ, ליד החלון"], ["עמודת תנורים", "רוחב 60 ס\"מ"]] },
-  { "id": "KT-OVEN", "name": "תנור ומיקרוגל", "parts": ["oven", "microwave"], "exact": true },
+  { "id": "KT-OVEN", "name": "תנור ומיקרוגל", "parts": ["oven", "oven_glass", "microwave", "microwave_door"], "exact": true },
   { "id": "KT-FRIDGE", "name": "מקרר וארון מעליו", "parts": ["fridge"], "rows": [["מקום למקרר", "94 ס\"מ רוחב, 179 גובה המקרר"]] },
-  { "id": "KT-ISLAND", "name": "אי", "parts": ["island_", "sink_case", "sink_door", "bin_", "grip_", "fluted_panel", "top_north", "top_south", "gable_stone", "dishwasher"], "rows": [["משטח", "119 על 516 ס\"מ, גובה 90"], ["בליטה לישיבה", "30 ס\"מ"], ["מדיח", "באי, ליד הכיור"]] },
+  { "id": "KT-ISLAND", "name": "אי", "parts": ["island_", "sink_case", "sink_door", "bin_", "grip_", "fluted_panel", "top_north", "top_south", "gable_stone", "gable_north", "dishwasher", "spice_front", "popup_island_"], "rows": [["משטח", "119 על 416 ס\"מ, גובה 90"], ["בליטה לישיבה", "30 ס\"מ"], ["מדיח", "באי, ליד הכיור"]] },
   { "id": "KT-HOB", "name": "כיריים באי", "parts": ["hob"], "exact": true },
-  { "id": "KT-SINK", "name": "כיור וברז באי", "parts": ["sink", "mixer"], "exact": true },
-  { "id": "KT-STOOLS", "name": "כיסאות בר", "parts": ["stool"], "rows": [["כמה", "6"]] }
+  { "id": "KT-SINK", "name": "כיור וברז באי", "parts": ["sink", "sink_cover", "sink_frame", "mixer", "mixer_lever", "filter_tap", "filter_knob"], "exact": true },
+  { "id": "KT-COFFEE", "name": "פינת קפה", "parts": ["coffee_"], "rows": [["איפה", "ארון נסגר לאורך הקיר"]] },
+  { "id": "KT-WINE", "name": "מקרר יין באי", "parts": ["wine_"] },
+  { "id": "KT-STOOLS", "name": "כיסאות בר", "parts": ["stool"], "rows": [["כמה", "4"]] }
  ],
- "look": { "Oak veneered board": "oak", "Quartz stone": "stone", "304 stainless": "metal", "6061-T6": "metal" },
- "partLook": { "hob": "dark", "oven": "dark", "microwave": "dark", "fridge": "metal", "dishwasher": "metal" }
+ "look": { "Oak veneered board": "oak", "Quartz stone": "stone", "Marble look stone slab": "stone", "Opal plastic LED profile": "led", "Clear glass": "glass", "1018 steel": "metal", "304 stainless": "metal", "6061-T6": "metal" },
+ "partLook": { "hob": "dark", "oven": "dark", "microwave": "dark", "fridge": "dark", "fridge_left": "dark", "fridge_right": "dark", "fridge_freezer": "dark", "oven_glass": "dark", "microwave_door": "dark", "wine_fridge": "dark", "wine_door": "dark", "coffee_machine": "dark", "dishwasher": "metal" }
 }

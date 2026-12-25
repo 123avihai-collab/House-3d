@@ -1,0 +1,11 @@
+partdown 3
+part "דופן נשיאה ליד מקרר היין" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e3d3b8"
+  made by saw then cnc_router
+  or made by saw then drill
+  // why: holds the end of the island top where the wine fridge takes the place of a cabinet
+  sketch board_plan on xz { outline = rect(346 mm, 862 mm, center: [173 mm, 431 mm]) }
+  board = extrude(board_plan, 18 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

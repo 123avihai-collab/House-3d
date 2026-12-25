@@ -1,0 +1,37 @@
+partdown 3
+part "פרופיל נשיאה אופקי 40/40" {
+  // rough: section, wall and temper are guesses, for the supplier's engineer to set
+  // Lies along the wall. Its own axis runs along the bar
+  material "6063-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#dedad1"
+  made by saw then drill then coat
+  designation "Extruded 40x40x{wall:mm}, 6 m bar"
+  param length = 1763 mm in 200..6000 mm "אורך"
+  param size = 40 mm in 40..60 mm "רוחב ועומק (הנחה)"
+  param wall = 3 mm in 1.5..4 mm "עובי דופן (הנחה)"
+  param access_d = 18 mm in 14.5..18 mm "קוטר חור הגישה"
+  param pitch = 91.65 mm in 70..180 mm "מרחק בין צירי שלבים"
+  param face = 40 mm in 40..70 mm "גובה פני השלב"
+  param first = 60 mm in 20..400 mm "ציר השלב הראשון"
+  param rows: count = 13 in 2..120 "שלבים"
+  param fix_first = 20.5 mm in 10..1000 mm "עיגון ראשון"
+  param fix_step = 574 mm in 100..700 mm "מרחק בין עיגונים"
+  param fixes: count = 4 in 2..12 "מספר עיגונים"
+  sketch section on xy { outline = rect(size, size, center: [0, -size / 2]) - rect(size - 2 * wall, size - 2 * wall, center: [0, -size / 2]) }
+  tube = extrude(section, length)
+  // Pilot holes set the slat pitch: one on each side of every slat
+  clip_holes = hole(tube.front, at: row(from: [13 mm, first + face / 2 + 8.5 mm], to: [13 mm, first + face / 2 + 8.5 mm + pitch * (rows - 1)], count: rows), d: 4.2 mm, depth: wall)
+  clip_holes_2 = hole(tube.front, at: row(from: [-13 mm, first - face / 2 - 8.5 mm], to: [-13 mm, first - face / 2 - 8.5 mm + pitch * (rows - 1)], count: rows), d: 4.2 mm, depth: wall)
+  // The head goes in through a wide front hole and sits on the back wall
+  access = hole(tube.front, at: row(from: [0, fix_first], to: [0, fix_first + fix_step * (fixes - 1)], count: fixes), d: access_d, depth: wall)
+  // why: one round hole holds the bar in place, the rest are slots so it can grow in the sun
+  sketch round_plan on xz(wall) { rounds = circle(d: 10.5 mm, center: [0, fix_first]) }
+  rounds = cut(round_plan, depth: wall)
+  sketch slot_plan on xz(wall) { slots = repeat(slot(from: [0, -5 mm], to: [0, 5 mm], width: 10.5 mm), at: grid(center: [0, fix_first + fix_step * fixes / 2], count: [1, fixes - 1], step: [10 mm, fix_step])) }
+  slots = cut(slot_plan, depth: wall)
+  // why: a level bar would hold rain, so it drains through its underside and stands 3 mm off the wall on pads
+  drains = hole(tube.right, at: row(from: [-size / 2, 50 mm], to: [-size / 2, length - 50 mm], count: 3), d: 6 mm, depth: wall)
+  frame seats = axis(clip_holes, at: tube.front)
+  frame fix_seats = axis(access, at: tube.front)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

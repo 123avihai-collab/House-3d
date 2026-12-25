@@ -1,0 +1,12 @@
+partdown 3
+part "בריחי מנעול רב בריחי" {
+  // why: without a lock the wind pushes the door open, since it opens inward
+  // rough: a guess. The lock case and the rods inside the leaf are not drawn, and the outside key or keypad is still to be chosen
+  material "1018 steel"
+  color "#c3c8cc"
+  bought
+  designation "3-point lock, 18 mm bolts"
+  sketch plan on xy { bolts = repeat(circle(d: 18 mm), at: [[300 mm, 0], [1100 mm, 0], [2400 mm, 0]]) }
+  body = extrude(plan, 95 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -27,7 +27,7 @@ export class Viewer {
     }
     if (!r) throw Object.assign(new Error('webgl'), { webgl: true, cause: lastErr });
     this.renderer = r;
-    r.setPixelRatio(Math.min(window.devicePixelRatio, this.lite ? 1 : mobile ? 1.25 : 2));
+    r.setPixelRatio(Math.min(window.devicePixelRatio, this.lite ? 1 : display.sharp[mobile ? 'mobilePixelRatio' : 'pixelRatio']));   // phones were drawn at 1.25 and looked blurred (Avihai 25.12.2026)
     r.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); window.dispatchEvent(new CustomEvent('house3d-glLost')); });
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
@@ -114,7 +114,8 @@ export class Viewer {
     // post-processing
     // a stencil buffer in the post-processing target: the section fill (js/tools/section.js) counts the cut solids in it
     { const sz = r.getSize(new THREE.Vector2()), pr = r.getPixelRatio();
-      const rt = new THREE.WebGLRenderTarget(sz.x * pr, sz.y * pr, { type: THREE.HalfFloatType, stencilBuffer: true });
+      const rt = new THREE.WebGLRenderTarget(sz.x * pr, sz.y * pr, { type: THREE.HalfFloatType, stencilBuffer: true, samples: this.lite ? 0 : display.sharp[mobile ? 'mobileSamples' : 'samples'] });
+      // samples: the picture goes through this target, so the smooth edges have to be asked for here – the renderer's own antialias does nothing for it
       rt.texture.name = 'EffectComposer.rt1';
       this.composer = new EffectComposer(r, rt); }
     this.composer.addPass(new RenderPass(this.scene, this.camera));

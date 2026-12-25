@@ -1,0 +1,11 @@
+partdown 3
+part "כנף חלון, מסילה פנימית" {
+  material "Black painted aluminum" (density: 2700 kg/m3)
+  color "#1f2123"
+  bought
+  designation "כנף הזזה, חלק מהחלון"
+  sketch bars_plan on xz(-15 mm) { outline = rect(780 mm, 1868 mm, center: [-390 mm, 934 mm]) - rect(700 mm, 1788 mm, center: [-390 mm, 934 mm]) }
+  bars = extrude(bars_plan, 30 mm)
+  frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

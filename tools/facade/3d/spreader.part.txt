@@ -1,0 +1,14 @@
+partdown 3
+part "פלטת חיזוק פנימית" {
+  // why: without it the screw head pulled the upright's back wall too hard in the wind test
+  // It is slid into the upright from its end before the upright goes up
+  // rough: the size is a guess
+  // why: aluminium, not steel, so that the upright does not corrode around it
+  material "6061-T6"
+  color "#9aa3ab"
+  made by laser
+  param reach = 36 mm in 20..60 mm "עומק המושב"
+  sketch plan on xz { outline = rect(31 mm, 40 mm) - circle(d: 6.5 mm) }
+  plate = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, -reach, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

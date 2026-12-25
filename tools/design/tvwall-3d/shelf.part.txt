@@ -1,0 +1,12 @@
+partdown 3
+part "מדף פלדה שחור" {
+  material "S235 steel tube" (density: 7850 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#17171a"
+  made by saw then weld then coat
+  // Hollow, 2 mm sheet; slides over the arms
+  sketch ring on xz(70.5 mm) { outline = rect(1850 mm, 35 mm, center: [4975 mm, 17.5 mm]) - rect(1846 mm, 31 mm, center: [4975 mm, 17.5 mm]) }
+  sleeve = extrude(ring, 257.5 mm)
+  sketch cap on xz(328 mm) { outline = rect(1850 mm, 35 mm, center: [4975 mm, 17.5 mm]) }
+  front = extrude(cap, 2 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

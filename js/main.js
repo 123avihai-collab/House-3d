@@ -28,6 +28,7 @@ import { buildProps } from './geometry/props.js';
 import { buildBlocks } from './geometry/blocks.js';
 import { buildUnitLayout } from './geometry/unitLayout.js';
 import { buildKitchen } from './geometry/kitchen.js';
+import { buildFacade, buildDesigns } from './geometry/facade.js';
 import { buildFixtures } from './geometry/fixtures.js';
 import { buildOwnerElements } from './geometry/ownerElements.js';
 import { buildAttention } from './geometry/attention.js';
@@ -88,6 +89,7 @@ async function main() {
   const windows = tm('windows', () => buildWindows(ctx));   // windows, stone sills, door frames, roller shutters with their mechanism (Avihai 24.12.2026); after the blocks – the shutter boxes are theirs
   buildOwnerChangeZones(ctx);
   tm('unitLayout', () => buildUnitLayout(ctx));   // doors, kitchens and furniture of the housing units, from the owner's sketch (data/architecture/unit-layout.json)
+  tm('facade', () => { buildFacade(ctx); buildDesigns(ctx); });   // wood-look slats of the front from their 3D Builds design (data/architecture/facade.json)
   tm('kitchen', () => buildKitchen(ctx));   // the kitchen from its 3D Builds design (data/architecture/kitchen.json)
   tm('fixtures', () => buildFixtures(ctx));   // concealed toilet frames, showers and basins at the architect's places (data/plumbing/fixtures.json)
   buildPergola(ctx);   // ribs of the pergolas per the architect (data/architecture/pergola.json)
@@ -119,7 +121,7 @@ async function main() {
     section: { hOn: false, hLevel: 3, vOn: false, vAxis: 'E', vPos: 0, vFlip: false },
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
-    proposals: true, proposalShow: {},
+    proposals: true, proposalShow: {}, finished: null,   // "בית גמור": what to go back to (js/ui/ui.js setFinished)
     elKeep: null, // the chosen line is drawn over the house, nothing is hidden (js/ui/panelView.js)
     elLit: null,   // the light of every room: {zone: 'on'}; null = all (js/tools/control.js)
     elPass: false,   // in a room: also the lines that only pass under its floor

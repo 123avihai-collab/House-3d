@@ -1,0 +1,19 @@
+partdown 3
+part "פקק קצה, גוון 19" {
+  // Closes the slat's end. It is bedded in sealant, and a screw from below keeps it from falling out
+  // rough: the shape is a guess
+  material "6063-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#53301f"
+  made by mill then drill then coat
+  param plate = 1.5 mm in 1..3 mm "עובי (הנחה)"
+  param face = 40 mm in 40..70 mm "גובה פני השלב"
+  param deep = 10 mm in 10..20 mm "עומק השלב"
+  param wall = 1.5 mm in 1..2 mm "עובי דופן השלב (הנחה)"
+  sketch plan on yz { outline = rect(deep, face, center: [-deep / 2, 0]) }
+  cover = extrude(plan, plate)
+  sketch plug_plan on yz { outline = rect(deep - 2 * wall - 0.4 mm, face - 2 * wall - 0.4 mm, center: [-deep / 2, 0]) }
+  plug = extrude(plug_plan, 9 mm, down: true)
+  screw_hole = hole(plug.bottom, at: [-5 mm, deep / 2], d: 3.3 mm, depth: 14 mm)
+  frame screw_seat = place(origin: [-5 mm, -deep / 2, -face / 2], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

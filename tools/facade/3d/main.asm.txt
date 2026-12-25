@@ -1,0 +1,73 @@
+partdown 3
+assembly "חזית הבית עם חיפוי דמוי עץ" {
+  // Front of the house: X to the right, the street towards -Y, Z up. X=0 is the outer left corner of the column, Z=0 the house level
+  param direction: count = 0 in 0..1 "כיוון השלבים: 0 אנכי, 1 אופקי"
+  param gap = 50 mm in 40..70 mm "רווח בין שלבים, מ-40 כדי שיהיה מקום לבורג"
+  param face = 40 mm in 40..70 mm "גובה פני השלב"
+  param deep = 10 mm in 10..20 mm "עומק השלב. 10 או 20"
+  param shade: count = 1 in 1..4 "גוון: 1 אלון כהה 77, 2 אלון טבעי 78, 3 דובדבן 85, 4 אגוז 19"
+  // Each shade has its own slats and end plugs. Only the chosen one is in the design
+  let shade_1 = floor(min(shade, 1) / max(shade, 1))
+  let shade_2 = floor(min(shade, 2) / max(shade, 2))
+  let shade_3 = floor(min(shade, 3) / max(shade, 3))
+  let shade_4 = floor(min(shade, 4) / max(shade, 4))
+  // why: the user picked upright slats 40/10, 40 to the street, gap 50, dark oak. The strength tests hold only for that pick
+  // With upright slats the gap grows a little, so that a whole number fits the door. Below a gap of 40 the fixing screws would run off the ends of the door carriers
+  // why: the slats are cut at 2800, at the door head, because the door needs the cut and no 6 m bar covers the full height. The architect drew no cut
+  // rough: wind, fixings, spacing and the frame over the carport are assumptions, for an engineer to check
+  use house_walls = part("house_walls.part", copies: direction)
+  use house_walls_v = part("house_walls_v.part", copies: 1 - direction)
+  joint j1 = fixed(world, house_walls.base, same_way: true)
+  joint j2 = fixed(world, house_walls_v.base, same_way: true)
+  use entrance_base = part("entrance_base.part", copies: direction)
+  use entrance_base_v = part("entrance_base_v.part", copies: 1 - direction)
+  joint j3 = fixed(world, entrance_base.base, same_way: true)
+  joint j4 = fixed(world, entrance_base_v.base, same_way: true)
+  use house_concrete = part("house_concrete.part", copies: direction)
+  use house_concrete_v = part("house_concrete_v.part", copies: 1 - direction)
+  joint j5 = fixed(world, house_concrete.base, same_way: true)
+  joint j6 = fixed(world, house_concrete_v.base, same_way: true)
+  use dark_trim = part("dark_trim.part")
+  joint j7 = fixed(world, dark_trim.base, same_way: true)
+  use glass = part("glass.part")
+  joint j8 = fixed(world, glass.base, same_way: true)
+  use carport = part("carport.part")
+  joint j9 = fixed(world, carport.base, same_way: true)
+  use paving = part("paving.part")
+  joint j10 = fixed(world, paving.base, same_way: true)
+  use door_frame = part("door_frame.part")
+  joint j11 = fixed(world, door_frame.base, same_way: true)
+  // Door, hinged on the left, opens inward
+  use door = assembly("door.asm", direction: direction, gap: gap, face: face, deep: deep, shade: shade)
+  frame hinge_axis = place(origin: [4958 mm, 1482 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  joint open_door = revolute(hinge_axis, door.leaf.base, same_way: true, limit: 0..90 deg, at: 0 deg)
+  // Lock: 0 is open, 22 is locked. Slide the bolts back before the door turns
+  use lock = part("lock_bolts.part")
+  joint lock_throw = prismatic(door.leaf.bolt_seat, lock.base, same_way: true, limit: 0..22 mm, at: 22 mm)
+  pose open = [lock_throw: 0 mm, open_door: 90 deg]
+  pose locked = [lock_throw: 22 mm, open_door: 0 deg]
+  use strikes = part("strike.part", copies: 3)
+  frame strikes_p0 = place(origin: [6164 mm, 1435 mm, 300 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j12 = fixed(strikes_p0, strikes[0].base, same_way: true)
+  frame strikes_p1 = place(origin: [6164 mm, 1435 mm, 1100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j13 = fixed(strikes_p1, strikes[1].base, same_way: true)
+  frame strikes_p2 = place(origin: [6164 mm, 1435 mm, 2400 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j14 = fixed(strikes_p2, strikes[2].base, same_way: true)
+  use hinge_low = part("hinge_frame.part", copies: 4)
+  frame hinge_low_p0 = place(origin: [4958 mm, 1482 mm, 250 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j15 = fixed(hinge_low_p0, hinge_low[0].base, same_way: true)
+  frame hinge_low_p1 = place(origin: [4958 mm, 1482 mm, 1000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j16 = fixed(hinge_low_p1, hinge_low[1].base, same_way: true)
+  frame hinge_low_p2 = place(origin: [4958 mm, 1482 mm, 1800 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j17 = fixed(hinge_low_p2, hinge_low[2].base, same_way: true)
+  frame hinge_low_p3 = place(origin: [4958 mm, 1482 mm, 2550 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint j18 = fixed(hinge_low_p3, hinge_low[3].base, same_way: true)
+  // Each direction has its own cladding, carriers and steel. The switch leaves the other one out
+  use tall = assembly("front_tall.asm", copies: 1 - direction, gap: gap, face: face, deep: deep, shade: shade)
+  joint jt = fixed(world, tall.base, same_way: true)
+  use level = assembly("front_level.asm", copies: direction, gap: gap, face: face, deep: deep, shade: shade)
+  joint jl = fixed(world, level.base, same_way: true)
+  // rough: no figure from SI 414 for this site was at hand. 30 m/s, 8 m high, open ground, by the Eurocode formula gives 1245 Pa; times 1.4 at wall edges and 1.8 for a free screen
+  param wind_wall = 1750 Pa in 500..4000 Pa "רוח על הקיר (הנחה)"
+  param wind_free = 2250 Pa in 500..5000 Pa "רוח על המסך החופשי (הנחה)"
+}

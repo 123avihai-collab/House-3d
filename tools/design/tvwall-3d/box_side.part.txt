@@ -1,0 +1,11 @@
+partdown 3
+part "דופן מזנון" {
+  material "White melamine board 18 mm" (density: 700 kg/m3)
+  color "#dcd9d3"
+  made by saw
+  sketch side_plan on xy {
+    r0 = rect(18 mm, 390 mm, center: [9 mm, -245 mm])
+  }
+  side = extrude(side_plan, 340 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

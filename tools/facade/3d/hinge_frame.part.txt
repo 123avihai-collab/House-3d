@@ -1,0 +1,13 @@
+partdown 3
+part "ציר, חלק המשקוף" {
+  // rough: a guess, to be chosen for the door's weight
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation ""
+  sketch plan on xy { outline = circle(d: 20 mm) + rect(22 mm, 8 mm, center: [-11 mm, -8 mm]) }
+  body = extrude(plan, 60 mm, down: true)
+  sketch pin_plan on xy { pin = circle(d: 10 mm) }
+  pin = extrude(pin_plan, 55 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

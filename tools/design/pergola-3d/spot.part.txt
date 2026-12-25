@@ -1,0 +1,11 @@
+partdown 3
+part "גוף תאורה IP65" {
+  mass 0.4 kg
+  color "#3b3f43"
+  bought
+  designation "LED downlight IP65 D55"
+  sketch plan on xy { body = circle(d: 55 mm) }
+  body = extrude(plan, 65 mm, down: true)
+  color body.bottom "#fff3d6"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

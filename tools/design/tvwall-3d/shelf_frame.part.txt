@@ -1,0 +1,43 @@
+partdown 3
+part "שלד מדפים" {
+  material "S235 steel tube" (density: 2060 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#2a2b2e"
+  made by saw then weld then coat
+  // why: stands on the floor; the wall here is light block with pipes in it
+  sketch uprights_plan on xy(6 mm) {
+    r0 = rect(40 mm, 40 mm, center: [4100 mm, -22 mm])
+    r1 = rect(40 mm, 40 mm, center: [4860 mm, -22 mm])
+    r2 = rect(40 mm, 40 mm, center: [5700 mm, -22 mm])
+  }
+  uprights = extrude(uprights_plan, 1894 mm)
+  // Foot plates
+  sketch feet_plan on xy {
+    r0 = rect(60 mm, 40 mm, center: [4100 mm, -22 mm])
+    r1 = rect(60 mm, 40 mm, center: [4860 mm, -22 mm])
+    r2 = rect(60 mm, 40 mm, center: [5700 mm, -22 mm])
+  }
+  feet = extrude(feet_plan, 6 mm)
+  // Joins the uprights
+  sketch low_tie_plan on xy(300 mm) {
+    r0 = rect(1600 mm, 32 mm, center: [4900 mm, -22 mm])
+  }
+  low_tie = extrude(low_tie_plan, 30 mm)
+  // Wall plates, two anchors each, all over 10 cm from the pipes
+  sketch ears_plan on xy(1830 mm) {
+    r0 = rect(120 mm, 6 mm, center: [4100 mm, -5 mm])
+    r1 = rect(120 mm, 6 mm, center: [4860 mm, -5 mm])
+    r2 = rect(120 mm, 6 mm, center: [5700 mm, -5 mm])
+  }
+  ears = extrude(ears_plan, 70 mm)
+  // Arms that carry the shelves, 30 x 30 solid bar
+  sketch arm_plan on xz(40 mm) {
+    a0 = rect(30 mm, 30 mm, center: [4100 mm, 1077.5 mm])
+    a1 = rect(30 mm, 30 mm, center: [4100 mm, 1637.5 mm])
+    a2 = rect(30 mm, 30 mm, center: [4860 mm, 1077.5 mm])
+    a3 = rect(30 mm, 30 mm, center: [4860 mm, 1637.5 mm])
+    a4 = rect(30 mm, 30 mm, center: [5700 mm, 1077.5 mm])
+    a5 = rect(30 mm, 30 mm, center: [5700 mm, 1637.5 mm])
+  }
+  arms = extrude(arm_plan, 270 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

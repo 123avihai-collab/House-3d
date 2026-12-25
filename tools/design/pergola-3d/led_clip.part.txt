@@ -1,0 +1,14 @@
+partdown 3
+part "תפס לפרופיל לד" {
+  material "316 stainless" (density: 8000 kg/m3)
+  color "#c3c7cb"
+  bought
+  designation "Stainless clip for 20x12 LED profile"
+  sketch side on yz(-7.5 mm) {
+    strap = polygon([[-11 mm, 0], [-11 mm, -13 mm], [11 mm, -13 mm], [11 mm, -1 mm], [24 mm, -1 mm], [24 mm, 0], [10 mm, 0], [10 mm, -12 mm], [-10 mm, -12 mm], [-10 mm, 0]])
+  }
+  clip = extrude(side, 15 mm)
+  sketch hole_plan on xy { hole = circle(d: 4.5 mm, center: [0, 17.5 mm]) }
+  screw_hole = cut(hole_plan, depth: 4 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

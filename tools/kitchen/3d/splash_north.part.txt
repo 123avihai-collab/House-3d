@@ -1,6 +1,6 @@
 partdown 3
 part "חיפוי אבן בין הארונות, ימין" {
-  material "Quartz stone" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
+  material "Marble look stone slab" (density: 2400 kg/m3, modulus: 40 GPa, poisson: 0.24, yield: 25 MPa, ultimate: 40 MPa)
   color "#f4f1ec"
   made by saw then waterjet as "Stone fabrication"
   or made by saw then cnc_router

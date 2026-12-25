@@ -1,0 +1,14 @@
+partdown 3
+part "מסמרת עיוורת 4" {
+  // rough: the size is a guess. The thread is drawn as a plain rod at its core diameter
+  material "304 stainless"
+  color "#c3c8cc"
+  bought
+  designation "Blind rivet 4x8 A4, countersunk side in the plate"
+  param reach = 7 mm in 5..160 mm "אורך"
+  sketch head_plan on xy { head = circle(d: 8 mm) }
+  head = extrude(head_plan, 1 mm)
+  sketch shank_plan on xy { shank = circle(d: 4 mm) }
+  shank = extrude(shank_plan, reach, down: true)
+  frame seat = place(origin: [0, 0, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

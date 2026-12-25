@@ -1,0 +1,29 @@
+partdown 3
+part "קורת מסגרת 100×50×4" {
+  material "6063-T6 aluminium" (density: 2700 kg/m3, modulus: 69 GPa, yield: 170 MPa)
+  color "#5d646a"
+  made by saw then drill then coat
+  or made by machine, material "6061-T6"
+  param length = 4836 mm "אורך"
+  param wall = 4 mm in 3..5 mm "עובי דופן"
+  sketch tube_plan on yz {
+    outer = rect(50 mm, 100 mm, center: [25 mm, 50 mm], corner: 2 mm)
+    outline = outer - rect(50 mm - 2 * wall, 100 mm - 2 * wall, center: [25 mm, 50 mm])
+  }
+  tube = extrude(tube_plan, length)
+  // The middle anchor is the fixed point. The others are slots, so the rail can grow in the heat
+  sketch back_holes on xz { holes = repeat(slot(from: [-4 mm, 0], to: [4 mm, 0], width: 11 mm), at: [[180 mm, 70 mm], [675 mm, 70 mm], [1170 mm, 70 mm], [1665 mm, 70 mm], [3171 mm, 70 mm], [3666 mm, 70 mm], [4161 mm, 70 mm], [4656 mm, 70 mm]]) + circle(d: 11 mm, center: [2418.0 mm, 70 mm]) }
+  anchor_holes = cut(back_holes, depth: 12 mm, both: true)
+  // Access for the 30 mm washer and the socket, closed with a cap
+  sketch front_holes on xz(-50 mm) { holes = repeat(circle(d: 34 mm), at: [[180 mm, 70 mm], [675 mm, 70 mm], [1170 mm, 70 mm], [1665 mm, 70 mm], [2418.0 mm, 70 mm], [3171 mm, 70 mm], [3666 mm, 70 mm], [4161 mm, 70 mm], [4656 mm, 70 mm]]) }
+  access_holes = cut(front_holes, depth: 12 mm, both: true)
+  // Drilled for M8 rivet nuts, 11 mm, to be checked against the maker's sheet
+  sketch cleat_plan on xz(-50 mm) { holes = repeat(circle(d: 11 mm), at: [[4756 mm, 25 mm], [80 mm, 25 mm], [4756 mm, 75 mm], [80 mm, 75 mm]]) }
+  cleat_holes = cut(cleat_plan, depth: 12 mm, both: true)
+  // Drilled for M6 rivet nuts, 9 mm, to be checked against the maker's sheet
+  sketch ledger_plan on xz(-50 mm) { holes = repeat(circle(d: 9 mm), at: [[4691.0 mm, 16 mm], [4451.737 mm, 16 mm], [4212.474 mm, 16 mm], [3973.211 mm, 16 mm], [3733.947 mm, 16 mm], [3494.684 mm, 16 mm], [3255.421 mm, 16 mm], [3016.158 mm, 16 mm], [2776.895 mm, 16 mm], [2537.632 mm, 16 mm], [2298.368 mm, 16 mm], [2059.105 mm, 16 mm], [1819.842 mm, 16 mm], [1580.579 mm, 16 mm], [1341.316 mm, 16 mm], [1102.053 mm, 16 mm], [862.789 mm, 16 mm], [623.526 mm, 16 mm], [384.263 mm, 16 mm], [145.0 mm, 16 mm]]) }
+  ledger_holes = cut(ledger_plan, depth: 12 mm, both: true)
+  // Lets rain water out
+  drains = hole(tube.bottom, at: [[120 mm, -25 mm], [length - 120 mm, -25 mm]], d: 5 mm, depth: 6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

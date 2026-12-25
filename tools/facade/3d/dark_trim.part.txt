@@ -1,0 +1,31 @@
+partdown 3
+part "מסגרות וקופינג (רקע)" {
+  // Context only: the house as drawn, not part of the order
+  material "6063-T6" (density: 2700 kg/m3)
+  color "#24272a"
+  bought
+  designation ""
+  sketch s0 on xz(-150 mm) { outline = rect(1240 mm, 2100 mm, center: [-1270 mm, 1850 mm]) - rect(1150 mm, 2010 mm, center: [-1270 mm, 1850 mm]) }
+  b0 = extrude(s0, 50 mm)
+  sketch s1 on xz(-730 mm) { outline = rect(610 mm, 800 mm, center: [1995 mm, 1900 mm]) - rect(520 mm, 710 mm, center: [1995 mm, 1900 mm]) }
+  b1 = extrude(s1, 50 mm)
+  sketch s2 on xz(-3530 mm) { outline = rect(1590 mm, 2300 mm, center: [-1515 mm, 5000 mm]) - rect(1500 mm, 2210 mm, center: [-1515 mm, 5000 mm]) }
+  b2 = extrude(s2, 50 mm)
+  sketch s3 on xz(-110 mm) { outline = rect(1252 mm, 2120 mm, center: [3561 mm, 2160 mm]) - rect(1162 mm, 2030 mm, center: [3561 mm, 2160 mm]) }
+  b3 = extrude(s3, 50 mm)
+  sketch s4 on xz(-110 mm) { outline = rect(1252 mm, 2200 mm, center: [3561 mm, 5150 mm]) - rect(1162 mm, 2110 mm, center: [3561 mm, 5150 mm]) }
+  b4 = extrude(s4, 50 mm)
+  sketch s5 on xy(3220 mm) { outline = rect(1252 mm, 50 mm, center: [3561 mm, 85 mm]) }
+  b5 = extrude(s5, 830 mm)
+  sketch s6 on xy(4150 mm) { outline = rect(5700 mm, 130 mm, center: [-2860 mm, -45 mm]) }
+  b6 = extrude(s6, 50 mm)
+  sketch s7 on xy(4150 mm) { outline = rect(590 mm, 210 mm, center: [295 mm, 115 mm]) }
+  b7 = extrude(s7, 50 mm)
+  sketch s8 on xy(4150 mm) { outline = rect(1090 mm, 100 mm, center: [1155 mm, -30 mm]) }
+  b8 = extrude(s8, 50 mm)
+  sketch s9 on xy(8000 mm) { outline = rect(10540 mm, 415 mm, center: [5240 mm, -257.5 mm]) }
+  b9 = extrude(s9, 50 mm)
+  sketch s10 on xy(3895 mm) { outline = rect(40 mm, 50 mm, center: [-1530 mm, 3505 mm]) }
+  b10 = extrude(s10, 2210 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

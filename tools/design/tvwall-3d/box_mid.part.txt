@@ -1,0 +1,12 @@
+partdown 3
+part "מחיצת אמצע" {
+  material "White melamine board 18 mm" (density: 700 kg/m3)
+  color "#dcd9d3"
+  made by saw
+  // why: halves the span of the top, for someone who sits or steps on it
+  sketch mid_plan on xy {
+    r0 = rect(18 mm, 372 mm, center: [501 mm, -244 mm])
+  }
+  mid = extrude(mid_plan, 304 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

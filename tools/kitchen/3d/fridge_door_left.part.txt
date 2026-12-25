@@ -1,0 +1,46 @@
+partdown 3
+part "דלת מקרר שמאל" {
+  mass 11 kg
+  color "#17181a"
+  bought
+  designation "דלת מקרר, חלק מהמקרר"
+  sketch door_plan on xy(706 mm) { outline = rect(448 mm, 60 mm, center: [226 mm, 30 mm], corner: 4 mm) }
+  door = extrude(door_plan, 1084 mm)
+  // Bins on the inside, short enough to clear the other door
+  sketch low_plan on xy(800 mm) { bin = rect(330 mm, 86 mm, center: [238 mm, 102 mm]) - rect(322 mm, 78 mm, center: [238 mm, 101 mm]) }
+  bin_low = extrude(low_plan, 90 mm)
+  sketch low_floor_plan on xy(800 mm) { floor_shape = rect(326 mm, 84 mm, center: [238 mm, 101 mm]) }
+  bin_low_floor = extrude(low_floor_plan, 5 mm)
+  color bin_low "#dfeaee"
+  color bin_low_floor "#dfeaee"
+  sketch mid_plan on xy(1120 mm) { bin = rect(330 mm, 86 mm, center: [238 mm, 102 mm]) - rect(322 mm, 78 mm, center: [238 mm, 101 mm]) }
+  bin_mid = extrude(mid_plan, 80 mm)
+  sketch mid_floor_plan on xy(1120 mm) { floor_shape = rect(326 mm, 84 mm, center: [238 mm, 101 mm]) }
+  bin_mid_floor = extrude(mid_floor_plan, 5 mm)
+  color bin_mid "#dfeaee"
+  color bin_mid_floor "#dfeaee"
+  sketch high_plan on xy(1440 mm) { bin = rect(330 mm, 86 mm, center: [238 mm, 102 mm]) - rect(322 mm, 78 mm, center: [238 mm, 101 mm]) }
+  bin_high = extrude(high_plan, 80 mm)
+  sketch high_floor_plan on xy(1440 mm) { floor_shape = rect(326 mm, 84 mm, center: [238 mm, 101 mm]) }
+  bin_high_floor = extrude(high_floor_plan, 5 mm)
+  color bin_high "#dfeaee"
+  color bin_high_floor "#dfeaee"
+  // rough: bottles and jars only show how it is used
+  sketch drinks_plan on xy(804 mm) { a = circle(d: 66 mm, center: [120 mm, 101 mm])
+    b = circle(d: 66 mm, center: [200 mm, 101 mm]) }
+  drinks = extrude(drinks_plan, 250 mm)
+  color drinks "#3f7d52"
+  sketch milk_plan on xy(804 mm) { c = rect(70 mm, 70 mm, center: [300 mm, 101 mm]) }
+  milk = extrude(milk_plan, 220 mm)
+  color milk "#f7f7f2"
+  sketch jars_plan on xy(1124 mm) { all = repeat(circle(d: 58 mm), at: row(from: [115 mm, 101 mm], to: [355 mm, 101 mm], count: 4)) }
+  jars = extrude(jars_plan, 100 mm)
+  color jars "#c8562f"
+  sketch cans_plan on xy(1444 mm) { all = repeat(circle(d: 54 mm), at: row(from: [115 mm, 101 mm], to: [355 mm, 101 mm], count: 4)) }
+  cans = extrude(cans_plan, 120 mm)
+  color cans "#d8b04a"
+  handle = tube(along: [[410 mm, 6 mm, 800 mm], [410 mm, -42 mm, 800 mm], [410 mm, -42 mm, 1500 mm], [410 mm, 6 mm, 1500 mm]], d: 16 mm, bend: 14 mm)
+  color handle "#3a3c40"
+  frame hinge = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

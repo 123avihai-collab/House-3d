@@ -1,0 +1,12 @@
+partdown 3
+part "פסי תלייה Z" {
+  material "Aluminium Z profile" (density: 2700 kg/m3)
+  color "#b9bcc0"
+  bought
+  designation "זוג פסי תלייה Z אלומיניום, {w:mm} מ״מ"
+  param w = 986 mm in 100..1400 mm "אורך"
+  // rough: the closed pair of Z rails, one on the battens and one on the panel
+  sketch plan on xy { outline = rect(w, 8 mm, center: [w / 2, -4 mm]) }
+  cleat = extrude(plan, 40 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

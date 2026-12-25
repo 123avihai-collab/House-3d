@@ -597,27 +597,7 @@
     {
      "layer": "basins",
      "id": "FX-BS2@first"
-    },
-    {
-     "layer": "basinsInset",
-     "id": "FI-BS1@ground"
-    },
-    {
-     "layer": "basinsInset",
-     "id": "FI-BS3@ground"
-    },
-    {
-     "layer": "basinsInset",
-     "id": "FI-BS4@ground"
-    },
-    {
-     "layer": "basinsInset",
-     "id": "FI-BS1@first"
-    },
-    {
-     "layer": "basinsInset",
-     "id": "FI-BS2@first"
-    },
+    }, {"layer": "basinsInset", "id": "FI-BS1@ground"}, {"layer": "basinsInset", "id": "FI-BS3@ground"}, {"layer": "basinsInset", "id": "FI-BS4@ground"}, {"layer": "basinsInset", "id": "FI-BS1@first"}, {"layer": "basinsInset", "id": "FI-BS2@first"},
     {
      "layer": "showers",
      "id": "FX-SH1@ground"
@@ -721,173 +701,15 @@
     }
    ]
   },
-  {
-   "id": "U-WALLSLABS",
-   "title": "חיפוי פורצלן בחדרי הרחצה",
-   "whom": "אביחי, ספק",
-   "what": "סוג החיפוי לפי אביחי 25.12.2026. מידת הלוח (300×120), העובי והפוגה הם הנחה, אין בתוכניות.",
-   "issue": "#349",
-   "marks": [
-    {
-     "layer": "wetTile",
-     "id": "WT-WC1@ground"
-    },
-    {
-     "layer": "wetTile",
-     "id": "WT-WC2@ground"
-    },
-    {
-     "layer": "wetTile",
-     "id": "WT-WC3@ground"
-    },
-    {
-     "layer": "wetTile",
-     "id": "WT-WC1@first"
-    },
-    {
-     "layer": "wetTile",
-     "id": "WT-WC2@first"
-    }
-   ]
-  },
-  {
-   "id": "U-SHOWERFALL",
-   "title": "שיפוע ותעלת ניקוז במקלחונים",
-   "whom": "יועץ אינסטלציה",
-   "what": "לפי בקשת אביחי 25.12.2026, אין בתוכניות. השיפוע (2%) וגובה המחסום הם הנחה.",
-   "issue": "#350",
-   "marks": [
-    {
-     "layer": "showerFalls",
-     "id": "SF-SH1@ground"
-    },
-    {
-     "layer": "showerFalls",
-     "id": "SF-SH2@ground"
-    },
-    {
-     "layer": "showerFalls",
-     "id": "SF-SH1@first"
-    },
-    {
-     "layer": "showerFalls",
-     "id": "SF-SH2@first"
-    }
-   ]
-  },
-  {
-   "id": "U-WCCLOSURE",
-   "title": "סגירת הגומחה של האסלה הסמויה",
-   "whom": "Geberit, אדריכל",
-   "what": "רשת וטיח לפני החיפוי. אין פרט בתוכניות, העוביים הם הנחה.",
-   "issue": "#351",
-   "marks": [
-    {
-     "layer": "wcClosure",
-     "id": "CV-WC1@ground"
-    },
-    {
-     "layer": "wcClosure",
-     "id": "CV-WC2@ground"
-    },
-    {
-     "layer": "wcClosure",
-     "id": "CV-WC3@ground"
-    },
-    {
-     "layer": "wcClosure",
-     "id": "CV-WC1@first"
-    },
-    {
-     "layer": "wcClosure",
-     "id": "CV-WC2@first"
-    }
-   ]
-  },
-  {
-   "id": "U-ENTRYREVEAL",
-   "title": "גליף דלת הכניסה: גבול טיח חוץ ופנים",
-   "whom": "אדריכל, ספק הדלת",
-   "what": "מקום המשקוף בעובי הקיר לא כתוב. הגבול הונח באמצע הקיר.",
-   "issue": "#352",
-   "marks": [
-    {
-     "layer": "doorFrames",
-     "id": "DF-G01"
-    }
-   ]
-  },
-  {
-   "id": "U-KITCHEN",
-   "tagOn": "KT-ISLAND",
-   "title": "המטבח",
-   "whom": "נגר, אדריכל, יועץ אינסטלציה",
-   "what": "עיצוב ראשון מ-3D Builds, לא תוכנית. המקום בין הקירות לפי המודל. המקרר והתנור לא איפה שהאדריכל צייר, ונקודות החשמל עוד לפי האדריכל. המידות יימדדו אחרי טיח.",
-   "issue": "#358, #359",
-   "marks": [
-    {
-     "layer": "kitchen",
-     "id": "KT-WALL"
-    },
-    {
-     "layer": "kitchen",
-     "id": "KT-TALL"
-    },
-    {
-     "layer": "kitchen",
-     "id": "KT-OVEN"
-    },
-    {
-     "layer": "kitchen",
-     "id": "KT-FRIDGE"
-    },
-    {
-     "layer": "kitchen",
-     "id": "KT-ISLAND"
-    },
-    {
-     "layer": "kitchen",
-     "id": "KT-HOB"
-    },
-    {
-     "layer": "kitchen",
-     "id": "KT-SINK"
-    },
-    {
-     "layer": "kitchenStools",
-     "id": "KT-STOOLS"
-    }
-   ]
-  },
-  {
-   "id": "U-RW21-foot",
-   "title": "קיר 60 בפינת הפרגולה: הבטון שמתחתיו",
-   "whom": "קונסטרוקטור",
-   "what": "הבטון בין ‎+3.45 ל-‎+4.05 הושלם במודל ולא כתוב בגיליון. לפי K-32 המוטות 3ø16 של B-27 ממשיכים מתחת לקיר עד B-30, ובחזית הצפונית של האדריכל הפס רציף עד הפינה.",
-   "issue": "#238, #109",
-   "marks": [
-    {
-     "layer": "roofWalls",
-     "id": "RW21"
-    }
-   ]
-  },
-  {
-   "id": "U-stair-tiles",
-   "title": "ריצוף מדרגות הפנים",
-   "whom": "אדריכל",
-   "what": "בתוכניות אין עובי לאריח על המדרגות. האריח והדבק מונחים מעל הבטון, ולכן כל המהלך עולה בעובי שלהם מול הרצפה למעלה ולמטה.",
-   "issue": "#369",
-   "marks": [
-    {
-     "layer": "floorTile",
-     "id": "stairTiles-ST1"
-    },
-    {
-     "layer": "floorTile",
-     "id": "stairTiles-ST2"
-    }
-   ]
-  }
+  {"id": "U-WALLSLABS", "title": "חיפוי פורצלן בחדרי הרחצה", "whom": "אביחי, ספק", "what": "סוג החיפוי לפי אביחי 25.12.2026. מידת הלוח (300×120), העובי והפוגה הם הנחה, אין בתוכניות.", "issue": "#349", "marks": [{"layer": "wetTile", "id": "WT-WC1@ground"}, {"layer": "wetTile", "id": "WT-WC2@ground"}, {"layer": "wetTile", "id": "WT-WC3@ground"}, {"layer": "wetTile", "id": "WT-WC1@first"}, {"layer": "wetTile", "id": "WT-WC2@first"}]},
+  {"id": "U-SHOWERFALL", "title": "שיפוע ותעלת ניקוז במקלחונים", "whom": "יועץ אינסטלציה", "what": "לפי בקשת אביחי 25.12.2026, אין בתוכניות. השיפוע (2%) וגובה המחסום הם הנחה.", "issue": "#350", "marks": [{"layer": "showerFalls", "id": "SF-SH1@ground"}, {"layer": "showerFalls", "id": "SF-SH2@ground"}, {"layer": "showerFalls", "id": "SF-SH1@first"}, {"layer": "showerFalls", "id": "SF-SH2@first"}]},
+  {"id": "U-WCCLOSURE", "title": "סגירת הגומחה של האסלה הסמויה", "whom": "Geberit, אדריכל", "what": "רשת וטיח לפני החיפוי. אין פרט בתוכניות, העוביים הם הנחה.", "issue": "#351", "marks": [{"layer": "wcClosure", "id": "CV-WC1@ground"}, {"layer": "wcClosure", "id": "CV-WC2@ground"}, {"layer": "wcClosure", "id": "CV-WC3@ground"}, {"layer": "wcClosure", "id": "CV-WC1@first"}, {"layer": "wcClosure", "id": "CV-WC2@first"}]},
+  {"id": "U-ENTRYREVEAL", "title": "גליף דלת הכניסה: גבול טיח חוץ ופנים", "whom": "אדריכל, ספק הדלת", "what": "מקום המשקוף בעובי הקיר לא כתוב. הגבול הונח באמצע הקיר.", "issue": "#352", "marks": [{"layer": "doorFrames", "id": "DF-G01"}]},
+  {"id": "U-KITCHEN", "tagOn": "KT-ISLAND", "title": "המטבח", "whom": "נגר, אדריכל, יועץ אינסטלציה", "what": "עיצוב ראשון מ-3D Builds, לא תוכנית. המקום בין הקירות לפי המודל. המקרר והתנור לא איפה שהאדריכל צייר, ונקודות החשמל עוד לפי האדריכל. המידות יימדדו אחרי טיח.", "issue": "#358, #359", "marks": [{"layer": "kitchen", "id": "KT-WALL"}, {"layer": "kitchen", "id": "KT-TALL"}, {"layer": "kitchen", "id": "KT-OVEN"}, {"layer": "kitchen", "id": "KT-FRIDGE"}, {"layer": "kitchen", "id": "KT-ISLAND"}, {"layer": "kitchen", "id": "KT-HOB"}, {"layer": "kitchen", "id": "KT-SINK"}, {"layer": "kitchenStools", "id": "KT-STOOLS"}]},
+  {"id": "U-RW21-foot", "title": "קיר 60 בפינת הפרגולה: הבטון שמתחתיו", "whom": "קונסטרוקטור", "what": "הבטון בין ‎+3.45 ל-‎+4.05 הושלם במודל ולא כתוב בגיליון. לפי K-32 המוטות 3ø16 של B-27 ממשיכים מתחת לקיר עד B-30, ובחזית הצפונית של האדריכל הפס רציף עד הפינה.", "issue": "#238, #109", "marks": [{"layer": "roofWalls", "id": "RW21"}]},
+  {"id": "U-G17-slide", "title": "חלון המטבח G17: שתי זכוכיות נגררות", "whom": "אדריכל", "what": "בתוכנית כנף אחת. ההזזה לפי אביחי (OC-22). צד הפתיחה, הפרופיל ומשקל הכנפיים הם הנחה, עד אישור האדריכל וספק האלומיניום.", "issue": "#311, OC-22", "marks": [{"layer": "windowLeaves", "id": "WL-G17"}]},
+  {"id": "U-G09-glass", "title": "חלון הממ\"ד: פתיחת הזכוכית", "whom": "אדריכל", "what": "התוכנית מציירת כנף זכוכית אחת, בלי אופן הפתיחה. ציר בצד, 90° פנימה, צד הציר והמרווח של 4 מ\"מ הם הנחה, עד אישור האדריכל וספק חלונות ממ\"ד מאושר.", "issue": "#369", "marks": [{"layer": "mamadLeaves", "id": "G09-glass"}]},
+  {"id": "U-stair-tiles", "title": "ריצוף מדרגות הפנים", "whom": "אדריכל", "what": "בתוכניות אין עובי לאריח על המדרגות. האריח והדבק מונחים מעל הבטון, ולכן כל המהלך עולה בעובי שלהם מול הרצפה למעלה ולמטה.", "issue": "#370", "marks": [{"layer": "floorTile", "id": "stairTiles-ST1"}, {"layer": "floorTile", "id": "stairTiles-ST2"}]},
+  {"id": "U-unit-wetTile", "title": "חיפוי קירות ברחצה של יחידות הדיור", "whom": "אביחי, אדריכל", "what": "החדר לפי סקיצת החלוקה, בלי פרט חיפוי. הגובה כמו בחדרי הרחצה בבית.", "issue": "#372", "marks": [{"layer": "wetTile", "id": "WT-unit-bath1"}, {"layer": "wetTile", "id": "WT-unit-bath2"}]}
  ]
 }

@@ -39,7 +39,7 @@ export class PanelLink {
     return o;
   }
   camera() { if (this.goal) return this.goal.raw; const c = this.app.viewer.camera, t = this.app.nav?.walking ? c.getWorldDirection(new THREE.Vector3()).multiplyScalar(3).add(c.position) : this.app.viewer.controls.target; return [...c.position.toArray(), ...t.toArray()].map(r3); }
-  toggles() { const R = this.app.registry.items, H = this.app.modules.finishes?.hatches; this.tog ||= ['G09-leaves', 'G21-leaf'].map(id => R.find(i => i.meta.id === id)).filter(i => i?.meta.toggleState).map(i => ({ get: () => +!!i.meta.toggleState(), flip: () => i.meta.onClick() })).concat(Object.keys(H?.lids || {}).map(id => ({ get: () => +((H.lids[id].goal ?? H.lids[id].t) > 0.5), flip: () => H.toggle(id) }))); return this.tog; }
+  toggles() { const R = this.app.registry.items, H = this.app.modules.finishes?.hatches; this.tog ||= ['G09-leaves', 'G21-leaf', 'G09-glass'].map(id => R.find(i => i.meta.id === id)).filter(i => i?.meta.toggleState).map(i => ({ get: () => +!!i.meta.toggleState(), flip: () => i.meta.onClick() })).concat(Object.keys(H?.lids || {}).map(id => ({ get: () => +((H.lids[id].goal ?? H.lids[id].t) > 0.5), flip: () => H.toggle(id) }))); return this.tog; }
   motors() { const C = this.app.tools.control; return { sh: (C?.shutters || []).map(o => +o.target.toFixed(2)), lv: (C?.leaves || []).map(o => +o.target.toFixed(2)), tg: this.toggles().map(t => t.get()) }; }
   state() { return { view: this.view(), mot: this.motors(), ...this.camState() }; }
   camState() { return { cam: this.camera(), cv: this.cv.v, cb: this.cv.by, fov: this.app.viewer.camera.fov }; }

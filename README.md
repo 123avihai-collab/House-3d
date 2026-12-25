@@ -224,6 +224,8 @@ sources/                   קבצי מקור (ב-git, חוץ מ-sources/permit �
 
 ## צפייה אונליין
 
+**טקסטורות ברשת חלשה:** כל התמונות נטענות דרך `js/core/texload.js`. עד שתמונה מגיעה מוצג הצבע הממוצע שלה (`textureAverage` ב-`data/materials/materials.json`), תמונה שנכשלה נטענת שוב לבד, ואם לא הגיעה מופיע כפתור לטעינה חוזרת. בדיקה: `tests/textures.mjs`.
+
 **מספר מודל:** בשורה העליונה מוצג "מודל #N · תאריך" (‏`data/config/version.json`); לחיצה פותחת את רשימת העדכונים. לפני כל פרסום: `python3 tools/bump_version.py "<מה השתנה>"`.
 
 המודל מתפרסם **רק כארטיפקט** ב-claude.ai: https://claude.ai/artifact/PAZSdXundfZmojjpG2vKnQ (אתר מרובה קבצים: `index.html` + `css/`, `js/`, `data/`, `assets/`, `vendor/`, `src/`). אין פרסום ל-GitHub Pages (ה-workflow הוסר).

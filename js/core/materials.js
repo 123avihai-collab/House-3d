@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { loadTexture, textureAverages } from './texload.js';
 
 // Inside a room the light is neutral: it comes back from the ceiling and the walls, not from the blue sky that lights the scene. k = how neutral, gain = how bright
 // sky: the share of light taken from the open sky whatever way the face looks (a facade in the shade is lit by the sky and the ground too, not only by the dark side of the picture)
@@ -19,7 +20,7 @@ export class MaterialLibrary {
   constructor(def, renderer, base = './') {
     this.def = def.materials; this.shade = def.textureShade ?? 1;
     this.cache = new Map();
-    this.loader = new THREE.TextureLoader();
+    Object.assign(textureAverages, def.textureAverage);
     this.maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), matchMedia('(pointer: coarse)').matches ? 4 : 16);   // less texture memory on tablets / phones
     this.base = base;
   }
@@ -47,11 +48,10 @@ export class MaterialLibrary {
       const rep = 1 / d.size_m;
       const tex = (file, srgb) => {
         // WebP q92 – tools/optimize_textures.py; a texture that arrives after the first frame (layers built later) redraws the view
-        const t = this.loader.load(`${this.base}${d.texture}/${file}.${file === "normal" ? "jpg" : "webp"}`, () => MaterialLibrary.onTexture?.());
+        const t = loadTexture(`${this.base}${d.texture}/${file}.${file === "normal" ? "jpg" : "webp"}`, { kind: srgb ? 'color' : file === 'normal' ? 'normal' : 'data', set: d.texture, onLoad: () => MaterialLibrary.onTexture?.() });
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
         t.repeat.set(rep, rep);
         t.anisotropy = this.maxAniso;
-        if (srgb) t.colorSpace = THREE.SRGBColorSpace;
         return t;
       };
       m.map = tex('color', true);

@@ -95,5 +95,3 @@ CL5–CL9 ב-`docs/open-issues.md`.
 ## 7. תמונות
 
 ![החומה מהרחוב](img/stone-wall.jpg)
-
-![פירוק השכבות](img/stone-layers.jpg)

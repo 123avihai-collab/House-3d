@@ -1,0 +1,51 @@
+partdown 3
+part "קיים: פילר המערכות וחדר האשפה" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#dcd6ca"
+  made by "existing"
+  // מקור: data/structure/stairs.json, PIL1, הפוליגון של האדריכל. גובה 279.35 עד 281.75
+  // rough: עובי הקירות כ-100 מ"מ מהתוכנית. אין גיליון שמראה את הזיון או את היסוד
+  // הגומחה המערבית היא ארון החשמל. היא נשארת פתוחה ואינה חלק מהדלת
+  sketch plan on xy(-650 mm) { walls = polygon([[-15852 mm, -269 mm], [-15821 mm, 285 mm], [-15370 mm, 261 mm], [-15284 mm, 1647 mm], [-13108 mm, 1519 mm], [-13231 mm, -438 mm], [-13908 mm, -396 mm], [-13898 mm, -290 mm], [-13319 mm, -328 mm], [-13217 mm, 1417 mm], [-15184 mm, 1548 mm], [-15269 mm, 253 mm], [-14724 mm, 214 mm], [-14751 mm, -237 mm], [-14702 mm, -244 mm], [-14709 mm, -343 mm], [-14850 mm, -333 mm], [-14822 mm, 122 mm], [-15718 mm, 179 mm], [-15757 mm, -276 mm]]) }
+  walls = extrude(plan, 2400 mm)
+  // קידוח לעוגני עמוד דלת האשפה. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame refuse_anchor_at_0 = place(origin: [-13816.607 mm, -290.805 mm, -448 mm], z: [0.066023, 0.997818, 0])
+  sketch refuse_anchor_plan_0 on refuse_anchor_at_0 { rod = circle(d: 10 mm) }
+  refuse_anchor_drilled_0 = cut(refuse_anchor_plan_0, depth: 75 mm)
+  frame refuse_anchor_at_1 = place(origin: [-13816.607 mm, -290.805 mm, 202 mm], z: [0.066023, 0.997818, 0])
+  sketch refuse_anchor_plan_1 on refuse_anchor_at_1 { rod = circle(d: 10 mm) }
+  refuse_anchor_drilled_1 = cut(refuse_anchor_plan_1, depth: 75 mm)
+  frame refuse_anchor_at_2 = place(origin: [-13816.607 mm, -290.805 mm, 902 mm], z: [0.066023, 0.997818, 0])
+  sketch refuse_anchor_plan_2 on refuse_anchor_at_2 { rod = circle(d: 10 mm) }
+  refuse_anchor_drilled_2 = cut(refuse_anchor_plan_2, depth: 75 mm)
+  frame refuse_anchor_at_3 = place(origin: [-13816.607 mm, -290.805 mm, 1552 mm], z: [0.066023, 0.997818, 0])
+  sketch refuse_anchor_plan_3 on refuse_anchor_at_3 { rod = circle(d: 10 mm) }
+  refuse_anchor_drilled_3 = cut(refuse_anchor_plan_3, depth: 75 mm)
+  // קידוח לעוגני פרופילי העצירה. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame refuse_screw_at_0 = place(origin: [-14704.063 mm, -306.246 mm, -425 mm], z: [0.997818, -0.066023, 0])
+  sketch refuse_screw_plan_0 on refuse_screw_at_0 { rod = circle(d: 8 mm) }
+  refuse_screw_drilled_0 = cut(refuse_screw_plan_0, depth: 60 mm)
+  frame refuse_screw_at_1 = place(origin: [-13907.305 mm, -358.965 mm, -425 mm], z: [-0.997818, 0.066023, 0])
+  sketch refuse_screw_plan_1 on refuse_screw_at_1 { rod = circle(d: 8 mm) }
+  refuse_screw_drilled_1 = cut(refuse_screw_plan_1, depth: 60 mm)
+  frame refuse_screw_at_2 = place(origin: [-14704.063 mm, -306.246 mm, 560 mm], z: [0.997818, -0.066023, 0])
+  sketch refuse_screw_plan_2 on refuse_screw_at_2 { rod = circle(d: 8 mm) }
+  refuse_screw_drilled_2 = cut(refuse_screw_plan_2, depth: 60 mm)
+  frame refuse_screw_at_3 = place(origin: [-13907.305 mm, -358.965 mm, 560 mm], z: [-0.997818, 0.066023, 0])
+  sketch refuse_screw_plan_3 on refuse_screw_at_3 { rod = circle(d: 8 mm) }
+  refuse_screw_drilled_3 = cut(refuse_screw_plan_3, depth: 60 mm)
+  frame refuse_screw_at_4 = place(origin: [-14704.063 mm, -306.246 mm, 1545 mm], z: [0.997818, -0.066023, 0])
+  sketch refuse_screw_plan_4 on refuse_screw_at_4 { rod = circle(d: 8 mm) }
+  refuse_screw_drilled_4 = cut(refuse_screw_plan_4, depth: 60 mm)
+  frame refuse_screw_at_5 = place(origin: [-13907.305 mm, -358.965 mm, 1545 mm], z: [-0.997818, 0.066023, 0])
+  sketch refuse_screw_plan_5 on refuse_screw_at_5 { rod = circle(d: 8 mm) }
+  refuse_screw_drilled_5 = cut(refuse_screw_plan_5, depth: 60 mm)
+  // קידוח לעוגני נגד המנעול. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame refuse_keeper_screw_at_0 = place(origin: [-14722.943 mm, -235.645 mm, 441 mm], z: [0.066023, 0.997818, 0])
+  sketch refuse_keeper_screw_plan_0 on refuse_keeper_screw_at_0 { rod = circle(d: 8 mm) }
+  refuse_keeper_screw_drilled_0 = cut(refuse_keeper_screw_plan_0, depth: 50 mm)
+  frame refuse_keeper_screw_at_1 = place(origin: [-14722.943 mm, -235.645 mm, 359 mm], z: [0.066023, 0.997818, 0])
+  sketch refuse_keeper_screw_plan_1 on refuse_keeper_screw_at_1 { rod = circle(d: 8 mm) }
+  refuse_keeper_screw_drilled_1 = cut(refuse_keeper_screw_plan_1, depth: 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

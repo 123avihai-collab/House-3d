@@ -1,0 +1,17 @@
+partdown 3
+part "קיים: פח אשפה 360 ליטר" {
+  material "HDPE" (density: 950 kg/m3)
+  color "#2f4a3a"
+  made by "existing"
+  // מקור: 665 רוחב, 880 עומק, 1115 גובה, kaiserkraft.co.uk לפי EN 840. יצרנים אחרים 600 עד 620 רוחב
+  // rough: צורה כללית
+  param wide = 665 mm in 580..700 mm "רוחב הפח"
+  sketch low on xy(40 mm) { base = rect(480 mm, 600 mm, center: [0, 20 mm], corner: 40 mm) }
+  sketch high on xy(1000 mm) { rim = rect(wide - 45 mm, 800 mm, center: [0, 10 mm], corner: 40 mm) }
+  tub = loft([low, high])
+  sketch lid_plan on xy(995 mm) { lid = rect(wide, 880 mm, corner: 40 mm) }
+  lid = extrude(lid_plan, 120 mm, draft: 8 deg)
+  sketch wheel_plan on yz { wheel = circle(d: 200 mm, center: [320 mm, 100 mm]) }
+  wheels = extrude(wheel_plan, wide - 90 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

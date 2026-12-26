@@ -1,0 +1,34 @@
+partdown 3
+part "ציר, מנוע צינורי ויריעה גלולה" {
+  material "Roll assembly" (density: 200 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "ציר מתומן 102 עם מנוע צינורי, {length:mm} מ״מ"
+  // היריעה נכנסת מהחריץ, עולה אל הגליל ונכרכת בשכבות. הגליל גדל כשהשער עולה
+  // rough: 18 מ"מ לשכבה, כי השלבים קעורים ונכנסים זה בזה. לאישור הספק. מנוע לפי הספק, עם בלם בטיחות ופתיחה ידנית
+  param length = 5480 mm in 3000..5600 mm "אורך"
+  param wound = 60 mm in 0..2700 mm "אורך יריעה גלול"
+  let layer = 18 mm
+  // מרכז השכבה הראשונה, צמוד לדפנות הציר המתומן
+  let start = 59 mm
+  // הנקודה שבה היריעה עוברת את החריץ, ביחס לציר
+  let in_y = -120 mm
+  let in_z = -111 mm
+  let reach = sqrt(in_y * in_y + in_z * in_z)
+  let near = sqrt(start * start + layer * wound / pi)
+  let slack = 150 mm - sqrt(reach * reach - near * near)
+  let r = sqrt(start * start + layer * (wound + slack) / pi)
+  let touch = 180 deg + atan(in_z / in_y) - acos(r / reach)
+  sketch axle_plan on yz { axle = ngon(8, across: 102 mm) }
+  axle = extrude(axle_plan, length)
+  // קצות הציר, אל לוחות הצד של הארגז
+  sketch stub_plan on yz(-56 mm) { stub = circle(d: 40 mm) }
+  stub = extrude(stub_plan, length + 112 mm)
+  sketch lead_plan on yz(10 mm) { lead = stroke([[in_y, in_z], [r * cos(touch), r * sin(touch)]], width: 17 mm) }
+  lead = extrude(lead_plan, length - 20 mm)
+  // היריעה התלויה נגמרת כאן, וממנה והלאה זו אותה יריעה בתוך הארגז
+  lead_foot = cut(below: xy(in_z))
+  sketch coil_plan on yz(10 mm) { coil = stroke(plot(u, from: 0, to: 1, count: 110, at: [(r - (r - start) * u) * cos(touch - 360 deg * (r - start) / layer * u), (r - (r - start) * u) * sin(touch - 360 deg * (r - start) / layer * u)]), width: 17 mm) }
+  coil = extrude(coil_plan, length - 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

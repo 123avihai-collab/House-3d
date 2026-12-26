@@ -1,0 +1,23 @@
+partdown 3
+part "קיים: חומה ליד החניה" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#dcd6ca"
+  made by "existing"
+  // מקור: data/structure/perimeter.json, PW9
+  sketch low_plan on xy(-600 mm) { corner = polygon([[-1056 mm, -967 mm], [190 mm, -1005 mm], [191 mm, -8 mm], [-9 mm, -8 mm], [-10 mm, -799 mm], [-1050 mm, -766 mm]]) }
+  low = extrude(low_plan, 1790 mm)
+  // קידוח לעוגני עמודי הגדר. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  sketch fence_anchor_plan_0 on xy(1196 mm) { rods = repeat(circle(d: 10 mm), at: [[-1003.293 mm, -813.026 mm], [-1006.707 mm, -922.974 mm], [90 mm, -847 mm], [90 mm, -957 mm], [145 mm, -48 mm], [35 mm, -48 mm]]) }
+  fence_anchor_drilled_0 = cut(fence_anchor_plan_0, depth: 90 mm)
+  // קידוח לעוגני עמודי שער הכניסה. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame side_anchor_at_1 = place(origin: [-1063.996 mm, -866.789 mm, 150 mm], z: [-0.99938, 0.035213, 0])
+  sketch side_anchor_plan_1 on side_anchor_at_1 { rod = circle(d: 10 mm) }
+  side_anchor_drilled_1 = cut(side_anchor_plan_1, depth: 110 mm)
+  frame side_anchor_at_3 = place(origin: [-1063.996 mm, -866.789 mm, 600 mm], z: [-0.99938, 0.035213, 0])
+  sketch side_anchor_plan_3 on side_anchor_at_3 { rod = circle(d: 10 mm) }
+  side_anchor_drilled_3 = cut(side_anchor_plan_3, depth: 110 mm)
+  frame side_anchor_at_5 = place(origin: [-1063.996 mm, -866.789 mm, 1050 mm], z: [-0.99938, 0.035213, 0])
+  sketch side_anchor_plan_5 on side_anchor_at_5 { rod = circle(d: 10 mm) }
+  side_anchor_drilled_5 = cut(side_anchor_plan_5, depth: 110 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

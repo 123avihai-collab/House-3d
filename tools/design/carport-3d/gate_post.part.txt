@@ -1,0 +1,22 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1170, 50/50/4, 1987 גרם למטר
+part "עמוד שער כניסה 50/50/4" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by "extrusion" as "Extruded to length"
+  param length = 1950 mm in 975..2535 mm "גובה"
+  // מידות מהקטלוג
+  let wide = 50 mm
+  let high = 50 mm
+  let wall = 4 mm
+  sketch section on xy { outline = rect(wide, high) - rect(wide - 2 * wall, high - 2 * wall) }
+  // ניסור באורך
+  bar = extrude(section, length)
+  // קדחים לעיגון בקצה הקיר
+  anchors = hole(place(origin: [25 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[0, 350 mm], [0, 800 mm], [0, 1250 mm]], d: 11 mm)
+  // פתחי גישה 22 בדופן הנגדית, נסגרים בפקק
+  access = hole(place(origin: [-25 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0]), at: [[0, 350 mm], [0, 800 mm], [0, 1250 mm]], d: 22 mm, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

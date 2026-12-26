@@ -1,0 +1,14 @@
+partdown 3
+part "קיים: כניסה, סרגלי אלומיניום אנכיים, אלון כהה" {
+  material "Aluminium cladding" (density: 2700 kg/m3)
+  color "#9b7658"
+  made by "existing"
+  // why: הסרגלים אנכיים, לפי החזית הדרומית ולפי בחירת בעל הבית
+  // הגוון: Exalco 77, משוער מתמונת מניפה
+  // rough: רוחב סרגל וצעד להמחשה בלבד
+  sketch entry_plan on xy(500 mm) { entry = repeat(rect(90 mm, 25 mm), at: row(from: [-2470 mm, 4100 mm], to: [-80 mm, 4100 mm], count: 23)) }
+  entry = extrude(entry_plan, 3495 mm)
+  sketch entry_back on xy(500 mm) { sheet = rect(2480 mm, 4 mm, center: [-1275 mm, 4112 mm]) }
+  entry_sheet = extrude(entry_back, 3495 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

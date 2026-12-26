@@ -1,0 +1,18 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1188, 50/50/3, 1523 גרם למטר
+part "פרופיל ראש צד 50/50/3" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by "extrusion" as "Extruded to length"
+  param length = 4900 mm in 2450..6370 mm "אורך"
+  // מידות מהקטלוג
+  let wide = 50 mm
+  let high = 50 mm
+  let wall = 3 mm
+  sketch section on xz { outline = rect(wide, high) - rect(wide - 2 * wall, high - 2 * wall) }
+  // ניסור באורך
+  bar = extrude(section, length, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

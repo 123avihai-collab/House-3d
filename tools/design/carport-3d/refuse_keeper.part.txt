@@ -1,0 +1,14 @@
+partdown 3
+part "תושבת ללשונית, פח 3" {
+  material "304 stainless"
+  color "#6d7276"
+  made by laser then bend
+  or made by waterjet then bend
+  // rough: פח נירוסטה 3 מכופף. נברגת לפנים הקיר המערבי, שרוחבו שם רק 47 מ"מ
+  sketch base_plan on xz { base = rect(40 mm, 110 mm, center: [-20 mm, 0]) }
+  base = extrude(base_plan, 3 mm, down: true)
+  sketch hook_plan on xy { hook = polygon([[-40 mm, 0], [-37 mm, 0], [-37 mm, 17 mm], [0, 17 mm], [0, 20 mm], [-40 mm, 20 mm]]) }
+  hook = extrude(hook_plan, 50 mm, both: true)
+  screws = hole(place(origin: [0, 3 mm, 0], z: [0, 1, 0], x: [-1, 0, 0]), at: [[18 mm, 41 mm], [18 mm, -41 mm]], d: 9 mm, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

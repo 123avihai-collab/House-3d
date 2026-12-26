@@ -1,0 +1,32 @@
+partdown 3
+part "קיים: קירות הבית, טיח בהיר" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#ece9e2"
+  made by "existing"
+  // מקור: data/structure/floor-ground.json, C4, GW9, GW14, GW19, FS2 וחזית דרומית של האדריכל. גושים פשוטים להקשר בלבד
+  sketch low_plan on xy(121 mm) {
+    column = rect(501 mm, 200 mm, center: [-268.5 mm, 4215 mm])
+    cabinet = rect(220 mm, 1500 mm, center: [-2650 mm, 3565 mm])
+    door_side = rect(2022 mm, 200 mm, center: [-1530 mm, 4215 mm])
+  }
+  low = extrude(low_plan, 3880 mm)
+  // הקיר עם החלון הקבוע
+  sketch west_plan on xz(-2615 mm) { west = rect(2260 mm, 7030 mm, center: [-3670 mm, 3636 mm]) }
+  west = extrude(west_plan, 300 mm, down: true)
+  sketch slab_plan on xy(4000 mm) { slab = rect(3271 mm, 2970 mm, center: [-1354.5 mm, 4100 mm]) }
+  slab = extrude(slab_plan, 200 mm)
+  // קידוח לעוגני חיבור לבית. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame house_anchor_at_0 = place(origin: [50 mm, 4165 mm, 2605 mm], z: [1, 0, 0])
+  sketch house_anchor_plan_0 on house_anchor_at_0 { rod = circle(d: 12 mm) }
+  house_anchor_drilled_0 = cut(house_anchor_plan_0, depth: 190 mm)
+  frame house_anchor_at_1 = place(origin: [50 mm, 4265 mm, 2605 mm], z: [1, 0, 0])
+  sketch house_anchor_plan_1 on house_anchor_at_1 { rod = circle(d: 12 mm) }
+  house_anchor_drilled_1 = cut(house_anchor_plan_1, depth: 190 mm)
+  frame house_anchor_at_2 = place(origin: [50 mm, 4165 mm, 2755 mm], z: [1, 0, 0])
+  sketch house_anchor_plan_2 on house_anchor_at_2 { rod = circle(d: 12 mm) }
+  house_anchor_drilled_2 = cut(house_anchor_plan_2, depth: 190 mm)
+  frame house_anchor_at_3 = place(origin: [50 mm, 4265 mm, 2755 mm], z: [1, 0, 0])
+  sketch house_anchor_plan_3 on house_anchor_at_3 { rod = circle(d: 12 mm) }
+  house_anchor_drilled_3 = cut(house_anchor_plan_3, depth: 190 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

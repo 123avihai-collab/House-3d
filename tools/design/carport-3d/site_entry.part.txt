@@ -1,0 +1,10 @@
+partdown 3
+part "קיים: משטח הכניסה" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#b9b6ae"
+  made by "existing"
+  // מפלס הכניסה למגרש 280.16
+  sketch path_plan on xy(-300 mm) { path = rect(1170 mm, 1950 mm, center: [-1652 mm, 175 mm]) }
+  entry = extrude(path_plan, 460 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

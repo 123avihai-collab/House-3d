@@ -1,0 +1,20 @@
+partdown 3
+part "קיים: חומה מזרחית" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#dcd6ca"
+  made by "existing"
+  // מקור: data/structure/perimeter.json, PW5. קיר הקצה ליד העמוד לפי תוכנית האדריכל
+  sketch high_plan on xy(-600 mm) {
+    east = polygon([[7366 mm, -604 mm], [7166 mm, -621 mm], [6524 mm, 6866 mm], [6723 mm, 6883 mm]])
+    stub = rect(1130 mm, 200 mm, center: [6576 mm, 105 mm])
+  }
+  high = extrude(high_plan, 3130 mm)
+  // קידוח לעוגני חומה מזרחית. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame wall_anchor_at_0 = place(origin: [5945 mm, 85 mm, 1000 mm], z: [-1, 0, 0])
+  sketch wall_anchor_plan_0 on wall_anchor_at_0 { rod = circle(d: 12 mm) }
+  wall_anchor_drilled_0 = cut(wall_anchor_plan_0, depth: 190 mm)
+  frame wall_anchor_at_1 = place(origin: [5945 mm, 85 mm, 2000 mm], z: [-1, 0, 0])
+  sketch wall_anchor_plan_1 on wall_anchor_at_1 { rod = circle(d: 12 mm) }
+  wall_anchor_drilled_1 = cut(wall_anchor_plan_1, depth: 190 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

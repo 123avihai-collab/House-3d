@@ -1,0 +1,14 @@
+partdown 3
+part "עוגן M12 לבטון" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "M12 x {length:mm} עוגן כימי, הדגם לפי קונסטרוקטור"
+  param length = 120 mm in 30..260 mm "אורך"
+  // rough: ההברגה לא מצוירת
+  sketch head_plan on xy { head = ngon(6, across: 18 mm) }
+  head = extrude(head_plan, 7.5 mm, down: true)
+  sketch rod_plan on xy { rod = circle(d: 12 mm) }
+  rod = extrude(rod_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

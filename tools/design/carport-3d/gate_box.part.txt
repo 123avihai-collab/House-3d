@@ -1,0 +1,20 @@
+partdown 3
+part "ארגז השער 300/300" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  bought
+  designation "ארגז 300, אורך {length:mm} מ״מ, כולל לוחות צד ובלם נגד נפילה"
+  // מקור: aluroll.co.uk, ארגז 300 לגובה עד 2700. rough: עובי הפח 1.5
+  param length = 5600 mm in 3000..5700 mm "אורך"
+  // חזית, גג ופס תחתון עם חריץ ליריעה. הגב והתחתית הם כיסוי השירות
+  sketch section on yz {
+    outline = rect(300 mm, 300 mm) - rect(297 mm, 297 mm) - rect(36 mm, 6 mm, center: [-120 mm, -149 mm]) - rect(250 mm, 298.5 mm, center: [35 mm, -0.75 mm])
+    roof = rect(250 mm, 1.5 mm, center: [25 mm, 149.25 mm])
+  }
+  casing = extrude(section, length)
+  // לוחות צד שנושאים את הציר ואת המנוע
+  sketch end_plan on yz { ends = rect(297 mm, 297 mm, center: [0, 0]) - circle(d: 42 mm) }
+  end_west = extrude(end_plan, 3 mm)
+  end_east = repeat(end_west, count: 2, by: [length - 3 mm, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

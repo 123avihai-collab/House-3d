@@ -1,0 +1,14 @@
+partdown 3
+part "קיים: קומה א, סרגלי אלומיניום אנכיים, אלון כהה" {
+  material "Aluminium cladding" (density: 2700 kg/m3)
+  color "#9b7658"
+  made by "existing"
+  // why: הסרגלים אנכיים, לפי החזית הדרומית ולפי בחירת בעל הבית
+  // הגוון: Exalco 77, משוער מתמונת מניפה
+  // rough: רוחב סרגל וצעד להמחשה בלבד
+  sketch upper_plan on xy(2900 mm) { upper = repeat(rect(90 mm, 25 mm), at: row(from: [-160 mm, 5599 mm], to: [3250 mm, 5599 mm], count: 32)) }
+  upper = extrude(upper_plan, 4250 mm)
+  sketch upper_back on xy(2900 mm) { sheet = rect(3500 mm, 4 mm, center: [1545 mm, 5611 mm]) }
+  upper_sheet = extrude(upper_back, 4250 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

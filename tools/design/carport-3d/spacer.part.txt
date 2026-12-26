@@ -1,0 +1,13 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1179, 80/40/4, 2419 גרם למטר
+part "מרווח 80/40/4" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  param length = 58 mm in 20..200 mm "אורך"
+  sketch section on yz { outline = rect(40 mm, 80 mm) - rect(32 mm, 72 mm) }
+  // קטע פרופיל שמעביר את הכוח אל הליבה דרך החיפוי
+  bar = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

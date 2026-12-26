@@ -1,0 +1,10 @@
+partdown 3
+part "דוגמת גוון: אפור RAL 7048" {
+  material "Colour sample" (density: 2700 kg/m3)
+  color "#8f8b83"
+  made by "existing"
+  // לוח דוגמה בלבד, לא חלק מהמבנה. הצבע על המסך מקורב
+  sketch plan on xy { outline = rect(300 mm, 20 mm) }
+  sample = extrude(plan, 1500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

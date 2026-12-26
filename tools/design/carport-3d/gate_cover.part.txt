@@ -1,0 +1,16 @@
+partdown 3
+part "כיסוי שירות לארגז השער" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  bought
+  designation "כיסוי שירות לארגז 300, אורך {length:mm} מ״מ"
+  // why: נפתח מתוך החניה, כדי להגיע לציר, למנוע וליריעה
+  // rough: פח 1.5 וקו החלוקה לפי הספק
+  param length = 5600 mm in 3000..5700 mm "אורך"
+  sketch section on yz {
+    back = rect(1.5 mm, 298.5 mm, center: [149.25 mm, -0.75 mm])
+    bottom = rect(239.5 mm, 1.5 mm, center: [30.25 mm, -149.25 mm])
+  }
+  cover = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

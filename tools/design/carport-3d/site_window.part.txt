@@ -1,0 +1,10 @@
+partdown 3
+part "קיים: חלון קבוע, שחור" {
+  material "Aluminium frame" (density: 2700 kg/m3)
+  color "#1b1c1e"
+  made by "existing"
+  // מקור: data/architecture/windows.json, G15: רוחב 1.25, מ-1.10 עד 3.65 מעל 0.00
+  sketch window_plan on xz(-2614 mm) { window = rect(1250 mm, 2550 mm, center: [-3616 mm, 2875 mm]) }
+  window = extrude(window_plan, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

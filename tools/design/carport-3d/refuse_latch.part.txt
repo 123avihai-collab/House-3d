@@ -1,0 +1,11 @@
+partdown 3
+part "לשונית המנעול" {
+  material "304 stainless"
+  color "#8b9094"
+  bought
+  designation "חלק מהמנעול"
+  // נכנסת 22 מ"מ מעבר לשפת הכנף, אל התושבת
+  sketch plan on xy { tongue = rect(8 mm, 18 mm) }
+  tongue = extrude(plan, 90 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

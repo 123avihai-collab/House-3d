@@ -104,7 +104,7 @@ export class TilingDesign extends TilePlan {
       });
       const g = new THREE.Group(); g.add(this.tileMesh(V, R.fin, gr, j)); const cm = (v) => `${f2(v * 100)} ס"מ`;
       this.items.push(this.F.add(g, { floor: st.floor, step: 'tiling', layer: 'floorTile' }, { name: `ריצוף ${change ? 'רומים' : 'מדרגות'}, ${st.name}`, kind: 'stairTiles', zone: 'stairs', id: `stairTiles-${st.id}${change ? '-risers' : ''}`, pickable: true, status: 'provisional', ...(change ? { variant: { change: use[0].change, show: 'changed' } } : {}),
-        rows: [['אריח', `${R.size.label} ס"מ, ${R.fin.label}`], ['מדרכים', `${f2(q.treads)} מ"ר`], ['רומים', `${f2(q.risers)} מ"ר`], ['עובי עם הדבק', cm(thick)], ['מצב', 'בתוכנית הבטון הוא המדרך הגמור. הריצוף מוסיף גובה לכל מדרגה (open-issues #383)']], source: `${st.source || 'data/structure/stairs.json'}`, onClick: () => this.app?.ui.openTiles('stairs') }));
+        rows: [['אריח', `${R.size.label} ס"מ, ${R.fin.label}`], ['מדרכים', `${f2(q.treads)} מ"ר`], ['רומים', `${f2(q.risers)} מ"ר`], ['עובי עם הדבק', cm(thick)], ['מצב', 'בתוכנית הבטון הוא המדרך הגמור. הריצוף מוסיף גובה לכל מדרגה (open-issues #383)']], source: `${st.source || 'data/structure/stairs.json'}` }));
     }
   }
   build3D() {
@@ -163,7 +163,7 @@ export class TilingDesign extends TilePlan {
         rows: [...(z.follow ? [['המשך', `אותו אריח ואותן פוגות כמו ${this.zoneBy[z.follow]?.name || z.follow} (הצעה ${z.r.variant?.change}, לא בכמויות)`]] : [['חלל', this.setOf[z.key].label]]), ['אריח', `\u2066${sz.label}\u2069 ס"מ, ${fin.label}, ${lay.pat.label}`], ['פוגה', `${c.joint_mm} מ"מ, רובה ${gr.label}`],
           ['שטח', `${f2(q.area_m2)} מ"ר`], ['אריחים', `${q.full} שלמים, ${q.cut} חתוכים`], ['ניצול חומר', `${Math.round(q.use_pct)}%`]],
         source: 'data/finishes/tiling/design.json, src/tiling', note: 'נקודת פתיחה עד שהחומר נבחר בתוכניות הריצוף. מידות, אריזה ומקדמי צריכה זמניים (open-issues #178).',
-        onClick: () => { if (z.r.hatch && this.F.hatches) { this.F.hatches.toggle(z.r.hatch); return; } this.app?.ui.openTiles(this.setOf[z.follow || z.key].id); } });   // a lid's tiles: open / close it
+        ...(z.r.hatch ? { onClick: () => this.F.hatches?.toggle(z.r.hatch) } : {}) });   // a lid's tiles: open / close it. Other tiles only show their card: the tile plans open from "תוכניות" (Avihai 26.12.2026)
       this.items.push(it);
       if (z.r.hatch) this.F.hatches?.attach(z.r.hatch, grp);   // a hatch lid: the tiles open with it (src/tiling/hatches.js)
     }

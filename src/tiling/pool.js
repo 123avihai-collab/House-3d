@@ -208,8 +208,7 @@ export class PoolFinish {
     }
     const q = this.quantities(), prov = this.chosen() ? '' : ' (ברירת מחדל – טרם נבחר)';
     const meta = (name, rows) => ({ name, kind: 'poolTiles', zone: 'pool', id: 'POOL-' + name, pickable: true, status: 'provisional', rows,
-      source: 'src/tiling/pool.js – data/finishes/pool/catalog.json; משטחים: data/finishes/pool/surfaces.json ← data/structure/pool.json', note: 'מידות אריח, אריזה ומקדמי צריכה – זמניים (open-issues #194).',
-      onClick: () => this.app?.ui.openTiles('pool') });
+      source: 'src/tiling/pool.js – data/finishes/pool/catalog.json; משטחים: data/finishes/pool/surfaces.json ← data/structure/pool.json', note: 'מידות אריח, אריזה ומקדמי צריכה – זמניים (open-issues #194).' });
     const add = (g, col, name, rows) => {
       if (!g.pos.length) return;
       const grp = new THREE.Group(); grp.add(this.mesh(g.pos, g.uv, this.tileMat(t, col)));
@@ -260,8 +259,7 @@ export class PoolFinish {
         ['ראש', `${this.F.ctx.coords.fmtH(zt)} (= המשטח המרוצף)`],
         ['יחידות', `${L.pieces.length}: ${cnt('full')} שלמות, ${cnt('cut')} חתוכות, ${cnt('miterStart') + cnt('miterEnd') + cnt('miter2')} פינה`],
         ['מלאי', `${st.units} יחידות ${f1(c.length_m * 100)}×${f1(c.stockW_m * 100)}${st.miterPairs ? ` (${st.miterPairs} זוגות פינה מיחידה אחת)` : ''}`], ['אורך', `${f2(q.coping.len_m)} מ"א`]],
-      source: 'src/tiling/coping.js + pool.js – data/finishes/pool/catalog.json; ראש 280.48 – חתכי הבריכה (sources/structure/pool-walls/)', note: 'כללי פריסה מקובלים – אין מפרט קופינג במקורות; ראש בטון הקיר – לא כתוב (open-issues #194).',
-      onClick: () => this.app?.ui.openTiles('coping') }));
+      source: 'src/tiling/coping.js + pool.js – data/finishes/pool/catalog.json; ראש 280.48 – חתכי הבריכה (sources/structure/pool-walls/)', note: 'כללי פריסה מקובלים – אין מפרט קופינג במקורות; ראש בטון הקיר – לא כתוב (open-issues #194).' }));
   }
   removeItems() { const reg = this.F.ctx.registry; if (!this.items.length) return; reg.remove(this.items); this.F.items = this.F.items.filter(i => !this.items.includes(i)); this.items = []; }
   rebuild() { if (!this.built) return; this.build3D(); this.app?.store && this.F.ctx.registry.apply(this.app.store.get()); this.app?.viewer.invalidate(); }

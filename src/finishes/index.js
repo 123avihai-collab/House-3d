@@ -400,7 +400,7 @@ class Finishes {
       for (const s of w.ceilings) top.push(...this.ringTris(s.ringITM, s.holesITM, z1 - T.ceilingLift_m));
       if (top.length) grp.add(this.mesh(top, null, paint));
       const mm = (v) => `${Math.round(v * 1000)} מ"מ`;
-      this.wetItems.push(this.add(grp, { floor: w.floor, step: 'finishes', layer: 'wetTile' }, { name: `חיפוי קירות: ${w.label}`, kind: 'wetTile', id: 'WT-' + set.id, status: 'provisional', onClick: () => this.app?.ui.openTiles(set.id, 'wall'),
+      this.wetItems.push(this.add(grp, { floor: w.floor, step: 'finishes', layer: 'wetTile' }, { name: `חיפוי קירות: ${w.label}`, kind: 'wetTile', id: 'WT-' + set.id, status: 'provisional',
         rows: [['אריח', `${w.size.label} ס"מ, ${fin.label}`], ['גובה החיפוי', `${f2(z1 - z0)} מ'${w.big ? ', בלי פוגה אופקית' : ''}`], ['אריחים', `${q.whole} שלמים, ${q.cut} חתוכים`], ['להזמנה', `${q.order}, בלי רזרבה`], ['שטח', `${f2(q.area)} מ"ר, בלי פתחים`], ['החתיכה הצרה', `${Math.round(q.narrow * 100)} ס"מ`], ['פוגה', mm(j)], ['מהבלוק עד פני החיפוי', W.layers.map(([n, t]) => `${n} ${Math.round(t * 1000)}`).join(' + ') + ' מ"מ'],
           ...(w.big ? [['משקל לוח', `כ-${Math.round(slab.w_m * slab.h_m * slab.thick_m * slab.kg_m3)} ק"ג`]] : [])],
         source: W.source, note: w.big ? W.note : 'מידה מסחרית, אין מוצר. עד התקרה.' }));

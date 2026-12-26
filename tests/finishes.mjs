@@ -36,9 +36,10 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
   await page.waitForTimeout(1500);
   const bare = await page.evaluate(() => {   // plaster on both sides: no edge line of the concrete is left behind it; plaster off: they come back
     const a = window.__app, L = a.store.get().layers, edge = new Set(['36424e', 'ff9800']), n = () => { let k = 0; for (const i of a.registry.items) if (i.object.visible && ['structure', 'walls'].includes(i.tags.system)) i.object.traverse(o => { if (o.isLineSegments && o.visible && !o.userData.annotation && !o.material.isLineDashedMaterial && edge.has(o.material.color?.getHexString())) k++; }); return k; };
-    const n0 = n(); a.store.set({ layers: { ...L, plaster_interior: true, plaster_exterior: true } }, { record: false }); const n1 = n(); a.store.set({ layers: L }, { record: false }); return [n0, n1, n()];
+    const beam = a.registry.items.find(i => i.tags.layer === 'groundBeams' && i.meta.id === 'B-31'), one = () => { let c; beam.object.traverse(o => { if (o.isMesh && !c) c = o.material.color.getHexString(); }); return c; }; const c0 = one();
+    const n0 = n(); a.store.set({ layers: { ...L, plaster_interior: true, plaster_exterior: true } }, { record: false }); const n1 = n(), c1 = one(); a.store.set({ layers: L }, { record: false }); return [n0, n1, n(), c0, c1, one()];
   });
-  if (!(bare[0] > 50 && bare[1] === 0 && bare[2] === bare[0])) { failed = true; console.log('x edge lines behind the plaster', bare); }
+  if (!(bare[0] > 50 && bare[1] === 0 && bare[2] === bare[0] && bare[3] !== bare[4] && bare[5] === bare[3])) { failed = true; console.log('x edge lines / colours by kind behind the plaster', bare); }
   const info = await page.evaluate(() => {
     const a = window.__app, F = a.modules.finishes;
     const all = a.data.layers.groups.filter(g => ['plaster', 'waterproofingGroup', 'tilingInterior', 'tilingExterior'].includes(g.id)).flatMap(g => g.layers.map(l => l.id)).filter(id => id !== 'waterproofing');

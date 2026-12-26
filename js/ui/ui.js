@@ -186,6 +186,7 @@ export class UI {
       more.append(h('button', { 'data-k': 'kindColors', title: kcTitle, onclick: () => {
         const q = app.store.get().quality, on = q.kindColors === false;
         app.store.set({ quality: { ...q, kindColors: on } }, { label: 'kindColors' });
+        if (on && app.registry.covered) this.toast('הצבעים לפי סוג חוזרים כשמכבים את הטיח');
         this.toast(on ? 'צבע לפי סוג: ' + (KC.legend || []).map(([t, c]) => t).join(' · ') : 'כל הבטון בגוון אחיד');
       } }, 'צבע לפי סוג'));
       more.lastChild.classList.toggle('on', app.store.get().quality.kindColors !== false);

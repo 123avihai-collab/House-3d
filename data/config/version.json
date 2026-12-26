@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 105,
+ "model": 106,
  "date": "26.12.2026",
- "time": "08:36",
- "note": "לשונית 3D Builds: במקום שבו עיצוב לא נפתח בתוך המודל (למשל באפליקציה בטלפון), הכפתור פותח את העיצוב ישירות בלחיצה אחת",
+ "time": "08:59",
+ "note": "כשהטיח דלוק, הבטון שנשאר חשוף מוצג באפור אחד במקום צבעי השלד. \"הצג שלד\" מחזיר את הצבעים",
  "history": [
+  {
+   "model": 106,
+   "date": "26.12.2026",
+   "time": "08:59",
+   "note": "כשהטיח דלוק, הבטון שנשאר חשוף מוצג באפור אחד במקום צבעי השלד. \"הצג שלד\" מחזיר את הצבעים"
+  },
   {
    "model": 105,
    "date": "26.12.2026",

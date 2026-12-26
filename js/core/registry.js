@@ -74,6 +74,7 @@ export class Registry {
     const cutFloor = sec.hOn && sec.hideBeams === true ? this.cutFloor(sec.hLevel) : null;
     // plaster inside and outside = the finished house: the edge lines of the concrete and the blocks behind it are off, they flickered through round the windows (Avihai 25.12.2026)
     const pl = this.items.find(i => i.tags.layer === 'plaster_interior'), covered = !!pl && ['plaster_interior', 'plaster_exterior'].every(k => state.layers[k] !== false) && si >= this.range(pl.tags)[0] && !state.systemFilter && !state.showHidden;
+    this.covered = covered;   // also: one plain concrete instead of the colours by kind (js/main.js), the shutter boxes in the plaster colour (js/geometry/blocks.js)
     for (const it of this.items) {
       const t = it.tags;
       const [from, to] = this.range(t);

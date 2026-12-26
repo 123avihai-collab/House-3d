@@ -3,10 +3,10 @@ part "פרופיל לד אנכי" {
   material "Aluminium LED profile" (density: 1500 kg/m3)
   color "#ffd28a"
   bought
-  designation "פרופיל לד שקוע שחור, מפזר חלבי, {h:mm} מ״מ"
-  param h = 4178 mm in 500..4300 mm "אורך"
-  // Recessed profile, 14 mm wide, flush with the panels
-  sketch plan on xy { outline = rect(14 mm, 26 mm, center: [0, -13 mm]) }
+  designation "פרופיל לד 14×16 מ״מ, מפזר חלבי, {h:mm} מ״מ"
+  param h = 3360 mm in 500..3600 mm "אורך"
+  // why: hidden behind the side of the box, only the light on the slats shows
+  sketch plan on xy { outline = rect(14 mm, 16 mm, center: [7 mm, -8 mm]) }
   light = extrude(plan, h)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

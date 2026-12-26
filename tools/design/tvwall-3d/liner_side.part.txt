@@ -1,0 +1,12 @@
+partdown 3
+part "דופן שחורה לשקע, צד" {
+  material "Matt black laminate board 18 mm" (density: 750 kg/m3)
+  color "#1c1c1e"
+  made by saw
+  param d = 236 mm in 20..700 mm "עומק"
+  param h = 390 mm in 20..3600 mm "גובה"
+  // Slot side
+  sketch plan on xy { outline = rect(18 mm, d, center: [9 mm, -d / 2]) }
+  panel = extrude(plan, h)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

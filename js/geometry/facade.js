@@ -8,7 +8,8 @@ function drawer({ coords, display, materials }, K) {
   const D = display.facade, mats = new Map(), geos = new Map();
   const mat = (s) => {
     const k = s.look + s.color; if (mats.has(k)) return mats.get(k); let m;
-    if (s.look === 'wood') { m = materials.get(D.wood).clone(); m.name = D.wood; materials.paint(m, s.color); m.roughness = D.look.wood.roughness; }
+    if (s.look === 'stone') { m = materials.get(D.stone).clone(); m.name = D.stone; }
+    else if (s.look === 'wood') { m = materials.get(D.wood).clone(); m.name = D.wood; materials.paint(m, s.color); m.roughness = D.look.wood.roughness; }
     else m = new THREE.MeshStandardMaterial({ color: s.color, ...D.look[s.look] });
     m = indoor(m, D.light); mats.set(k, m); return m;
   };
@@ -19,19 +20,38 @@ function drawer({ coords, display, materials }, K) {
     if (wood) { const L = s.size.indexOf(Math.max(...s.size)), uv = new Float32Array(P.length / 3 * 2); for (let j = 0; j < uv.length / 2; j++) { const o = [0, 1, 2].filter(a => a !== L), q = P.subarray(j * 3); uv.set([q[o[0]] + q[o[1]], q[L]], j * 2); } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }   // the grain of the texture is along v: it runs along the slat
     geos.set(k, g); return g;
   };
+  let patch; const soft = () => {
+    if (patch) return patch; const c = document.createElement('canvas'); c.width = 128; c.height = 1; const x = c.getContext('2d'), G = D.glow;
+    for (let i = 0; i < 128; i++) { x.fillStyle = `rgba(255,255,255,${(1 - i / 127) ** G.falloff})`; x.fillRect(i, 0, 1, 1); }
+    return patch = new THREE.MeshBasicMaterial({ color: G.color, map: new THREE.CanvasTexture(c), transparent: true, opacity: G.opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  };
   const dir = ([E, N]) => new THREE.Vector3(E, 0, -N).normalize();
   return (q, at) => {   // one group, on its place: { originITM, z0Rel, xDir, yDir }
     const g = new THREE.Group(), M = new THREE.Matrix4(), place = new THREE.Matrix4().makeBasis(dir(at.xDir), dir(at.yDir), new THREE.Vector3(0, 1, 0)).setPosition(coords.toLocal(...at.originITM, coords.H0 + (at.z0Rel || 0)));
     for (const s of q.sets) {
+      if (s.look === 'stone') {   // slabs: the picture is one slab, laid over the wall (K.slab), so the veins run on across the joints and around the corner
+        for (const p of s.places) {
+          const o = geo(s.shape).clone(), P = o.attributes.position, uv = new Float32Array(P.count * 2), v = new THREE.Vector3(), [x0, z0] = K.slab.origin_mm, [w, h] = K.slab.size_mm;
+          M.set(p[0], p[3], p[6], p[9] / 1000, p[1], p[4], p[7], p[10] / 1000, p[2], p[5], p[8], p[11] / 1000, 0, 0, 0, 1);
+          for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M).multiplyScalar(1000); uv.set([(v.x - x0 + v.y - K.slab.front_mm) / w, (v.z - z0) / h], i * 2); }
+          o.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); o.applyMatrix4(M.premultiply(place)); const e = new THREE.Mesh(o, mat(s)); e.castShadow = e.receiveShadow = true; g.add(e);
+        }
+        continue;
+      }
       const im = new THREE.InstancedMesh(geo(s.shape, s.look === 'wood'), mat(s), s.places.length);
       s.places.forEach((p, i) => { M.set(p[0], p[3], p[6], p[9] / 1000, p[1], p[4], p[7], p[10] / 1000, p[2], p[5], p[8], p[11] / 1000, 0, 0, 0, 1); im.setMatrixAt(i, M.premultiply(place)); });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.castShadow = im.receiveShadow = !im.material.transparent; g.add(im);
+    }
+    for (const s of K.glow?.group === q.id ? K.glow.strips : []) {   // the light of a LED strip on the wall or the floor beside it: a soft patch, not a lamp
+      const o = new THREE.BufferGeometry(), a = s.from, c = (i, j) => a.map((v, k) => (v + s.fade[k] * i + s.along[k] * j) / 1000);
+      o.setAttribute('position', new THREE.Float32BufferAttribute([...c(0, 0), ...c(1, 0), ...c(1, 1), ...c(0, 1)], 3)); o.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); o.setIndex([0, 1, 2, 0, 2, 3]); o.applyMatrix4(place);
+      const e = new THREE.Mesh(o, soft()); e.raycast = () => {}; Object.assign(e.userData, { annotation: true, noAO: true, keep: true }); g.add(e);
     }
     return g;
   };
 }
 const size = ([l, d, h]) => [['אורך', l.toFixed(2)], ['עומק', d.toFixed(2)], ['גובה', h.toFixed(2)]];
-const check = (K, id) => K.findings.filter(f => (!f.only || id.startsWith(f.only)) && f.not !== id).map((f, i) => [i ? '' : 'לבדוק', f.text]);
+const check = (K, id) => K.findings.filter(f => (!f.only || [].concat(f.only).some(o => id.startsWith(o))) && f.not !== id).map((f, i) => [i ? '' : 'לבדוק', f.text]);
 
 export function buildFacade(ctx) {
   const { data, registry, scene } = ctx, K = data.facade; if (!K) return; const draw = drawer(ctx, K);

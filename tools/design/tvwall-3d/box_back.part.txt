@@ -2,9 +2,9 @@ partdown 3
 part "גב מזנון" {
   material "White melamine board 8 mm" (density: 700 kg/m3)
   color "#dcd9d3"
-  made by saw
-  // why: slots low and high, so the LED drivers and the electronics get air; cables pass there too
-  sketch face on xz(50 mm) { outline = rect(966 mm, 304 mm, center: [501 mm, 152 mm]) - rect(300 mm, 40 mm, center: [250 mm, 40 mm]) - rect(300 mm, 40 mm, center: [250 mm, 264 mm]) - rect(300 mm, 40 mm, center: [750 mm, 40 mm]) - rect(300 mm, 40 mm, center: [750 mm, 264 mm]) }
+  made by saw then cnc_router
+  // why: slots low and high, so the electronics get air from the gap above the console
+  sketch face on xz { outline = rect(1609 mm, 280 mm, center: [804.5 mm, 140 mm]) - repeat(rect(300 mm, 40 mm), at: [[400 mm, 60 mm], [1209 mm, 60 mm], [400 mm, 225 mm], [1209 mm, 225 mm]]) }
   back = extrude(face, 8 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,11 +1,12 @@
 partdown 3
-part "משטח מזנון שחור" {
-  material "Compact laminate 12 mm" (density: 1400 kg/m3)
-  color "#19191b"
-  made by saw
-  sketch top_plan on xy {
-    r0 = rect(3005 mm, 424 mm, center: [1502.5 mm, -258 mm])
-  }
-  top = extrude(top_plan, 12 mm)
+part "משטח קוורץ בהיר" {
+  material "Quartz" (density: 2400 kg/m3)
+  color "#e9e4da"
+  made by saw then grind
+  param w = 3224 mm in 100..3700 mm "אורך"
+  param d = 442 mm in 20..700 mm "עומק"
+  // Same stone as the kitchen
+  sketch plan on xy { outline = rect(w, d, center: [w / 2, -d / 2]) }
+  panel = extrude(plan, 20 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

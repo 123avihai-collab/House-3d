@@ -1,0 +1,12 @@
+partdown 3
+part "לוח גבס, שתי שכבות" {
+  material "Gypsum board" (density: 800 kg/m3)
+  color "#cfd3d2"
+  made by saw
+  param w = 1200 mm in 20..3000 mm "רוחב"
+  param h = 2820 mm in 20..3000 mm "גובה"
+  // Two layers of 12.5 mm, joints staggered between the layers and away from the slab joints
+  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
+  panel = extrude(face, 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

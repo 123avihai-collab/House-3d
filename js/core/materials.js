@@ -49,14 +49,15 @@ export class MaterialLibrary {
       const tex = (file, srgb) => {
         // WebP q92 – tools/optimize_textures.py; a texture that arrives after the first frame (layers built later) redraws the view
         const t = loadTexture(`${this.base}${d.texture}/${file}.${file === "normal" ? "jpg" : "webp"}`, { kind: srgb ? 'color' : file === 'normal' ? 'normal' : 'data', set: d.texture, onLoad: () => MaterialLibrary.onTexture?.() });
-        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.wrapS = t.wrapT = d.mirror ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping;   // mirror: slabs in a bookmatch
         t.repeat.set(rep, rep);
         t.anisotropy = this.maxAniso;
         return t;
       };
       m.map = tex('color', true);
-      m.normalMap = tex('normal', false); if (d.normalScale) m.normalScale.setScalar(d.normalScale);
-      m.roughnessMap = tex('roughness', false);
+      const has = (k) => !d.maps || d.mirror !== true || d.maps.includes(k);
+      if (has('normal')) { m.normalMap = tex('normal', false); if (d.normalScale) m.normalScale.setScalar(d.normalScale); }
+      if (has('roughness')) m.roughnessMap = tex('roughness', false);
       if (!d.maps || d.maps.includes('ao')) { m.aoMap = tex('ao', false); m.aoMapIntensity = 1; }
     }
     if (d.polygonOffset) { m.polygonOffset = true; [m.polygonOffsetFactor, m.polygonOffsetUnits] = d.polygonOffset; }   // faces coplanar with a slab: the slab wins (no flicker)

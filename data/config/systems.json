@@ -98,19 +98,19 @@
    "link": "https://claude.ai/artifact/3q3kQaHTdYbkQNM6bPQEPk",
    "slug": "16e7ac0a-657b-45cd-ba5d-4aa68cda3073",
    "state": "in",
-   "inModel": "הקיר, הטלוויזיה, המדפים והמזנון. הגימור עוד יכול להשתנות.",
+   "inModel": "העיצוב החדש: קופסת אבן בהירה, מזנון אלון מרחף, פסי אלון, מדפים שחורים ותאורה בצדדים.",
    "layers": [
     "tvWall"
    ],
    "tool": "tools/design/pack_design.py tvwall",
    "synced": {
-    "version": "1798233688-757a",
-    "main": "eb10fcc04fb4a34087062428fedf8f4f5995dd9956c800e93c90ecfa7e8ad7c4",
-    "date": "25.12.2026"
+    "version": "1798268914-92c3",
+    "main": "5b825062ee3e980b5df037720ea5d0cd4a1fbada139b17fce23d754ff60b6621",
+    "date": "26.12.2026"
    },
    "area": "in",
    "work": "build",
-   "missing": "גימור סופי, דגם טלוויזיה, עוגנים אצל קונסטרוקטור",
+   "missing": "אישור סופי שלך, דגם טלוויזיה, שלד פלדה ועוגני האבן אצל קונסטרוקטור",
    "chat": {
     "label": "קיר כוח טלוויזיה",
     "link": "https://claude.ai/code/session_012mX9nv31ZAbSUwdcHY92PE"

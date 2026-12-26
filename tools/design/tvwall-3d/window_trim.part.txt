@@ -1,11 +1,11 @@
 partdown 3
 part "מסגרת חלון שחורה" {
-  material "Black aluminium sheet box" (density: 700 kg/m3)
+  material "Black aluminium angle" (density: 2700 kg/m3)
   color "#141416"
-  made by saw then weld then coat
-  param h = 2120 mm in 1800..2400 mm "גובה חוץ"
-  // Goes round the window; measured on site
-  sketch face on xz { outline = rect(1360 mm, h, center: [680 mm, h / 2]) - rect(1250 mm, h - 60 mm, center: [705 mm, h / 2]) }
-  trim = extrude(face, 90 mm)
+  made by saw then coat
+  param h = 2110 mm in 1800..2400 mm "גובה חוץ"
+  // Thin frame round the window; measured on site
+  sketch face on xz { outline = rect(1300 mm, h, center: [650 mm, h / 2]) - rect(1250 mm, h - 50 mm, center: [650 mm, h / 2]) }
+  trim = extrude(face, 30 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

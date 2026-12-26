@@ -1,10 +1,12 @@
 partdown 3
-part "חזית מזנון" {
-  material "Oak decor board 18 mm" (density: 720 kg/m3)
-  color "#b1895c"
+part "חזית מזנון, אלון" {
+  material "Oak veneered board 18 mm" (density: 720 kg/m3)
+  color "#cbab80"
   made by saw
-  // Drop-down front, push to open
-  sketch face on xz(440 mm) { outline = rect(998 mm, 334 mm, center: [501 mm, 167 mm]) }
-  front = extrude(face, 18 mm)
+  param w = 801 mm in 20..3300 mm "רוחב"
+  param h = 252 mm in 20..3600 mm "גובה"
+  // Drop-down door, push to open; grain runs on along all four
+  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
+  panel = extrude(face, 18 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

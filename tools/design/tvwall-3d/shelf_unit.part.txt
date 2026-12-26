@@ -1,0 +1,22 @@
+partdown 3
+part "יחידת מדפים שחורה" {
+  material "S235 steel tube" (density: 1600 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#17171a"
+  made by laser then bend then weld then coat
+  // Hollow boxes of 2 mm sheet, 20 mm thick. why: stands on the floor, the wall behind it is light block with a pipe
+  sketch side_plan on xy(100 mm) {
+    left_side = rect(20 mm, 225 mm, center: [10 mm, -112.5 mm])
+    right_side = rect(20 mm, 225 mm, center: [1305 mm, -112.5 mm])
+  }
+  sides = extrude(side_plan, 1980 mm)
+  // Nothing above 2.1 m
+  sketch shelf_plan on yz(10 mm) { shelves = repeat(rect(225 mm, 20 mm), at: [[-112.5 mm, 110 mm], [-112.5 mm, 630 mm], [-112.5 mm, 1110 mm], [-112.5 mm, 1590 mm], [-112.5 mm, 2070 mm]]) }
+  shelves = extrude(shelf_plan, 1295 mm)
+  // Feet at the back, in the shadow
+  sketch feet_plan on xy {
+    f0 = rect(20 mm, 60 mm, center: [10 mm, -30 mm])
+    f1 = rect(20 mm, 60 mm, center: [1305 mm, -30 mm])
+  }
+  feet = extrude(feet_plan, 101 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

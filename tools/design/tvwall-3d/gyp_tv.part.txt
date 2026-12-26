@@ -1,0 +1,13 @@
+partdown 3
+part "לוח גבס עם מעברים" {
+  material "Gypsum board" (density: 800 kg/m3)
+  color "#cfd3d2"
+  made by saw
+  param w = 1200 mm in 20..3000 mm "רוחב"
+  param h = 2820 mm in 20..3000 mm "גובה"
+  param bolt = 800 mm in 100..1100 mm "מקום הברגים"
+  // Passes for the TV bolts and cables
+  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) - repeat(circle(d: 24 mm), at: [[bolt, 922 mm], [bolt, 1322 mm]]) - rect(80 mm, 200 mm, center: [1100 mm, 792 mm]) }
+  panel = extrude(face, 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "גבס מתחת לקופסה" {
+  material "Gypsum board" (density: 800 kg/m3)
+  color "#cfd3d2"
+  made by saw
+  param w = 1793 mm in 100..3700 mm "אורך"
+  param d = 208 mm in 20..700 mm "עומק"
+  // Closes the floating base from below, one layer
+  sketch plan on xy { outline = rect(w, d, center: [w / 2, -d / 2]) }
+  panel = extrude(plan, 12.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

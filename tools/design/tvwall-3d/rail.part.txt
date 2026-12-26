@@ -1,0 +1,10 @@
+partdown 3
+part "קורת רוחב 60×30" {
+  material "S235 steel tube" (density: 7850 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#2a2b2e"
+  made by saw then drill then coat
+  // Carries the board and the slabs; reaches past the end frames
+  sketch s on yz { outline = rect(30 mm, 60 mm, center: [-15 mm, 0]) - rect(26 mm, 56 mm, center: [-15 mm, 0]) }
+  rail = extrude(s, 3534 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

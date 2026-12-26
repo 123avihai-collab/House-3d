@@ -1,0 +1,10 @@
+partdown 3
+part "קורת הנחה למזנון" {
+  material "S235 steel tube" (density: 7850 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
+  color "#2a2b2e"
+  made by saw then drill then coat
+  // Lies on the arms and spreads the load of the console
+  sketch s on yz { outline = rect(35 mm, 35 mm, center: [-17.5 mm, 17.5 mm]) - rect(29 mm, 29 mm, center: [-17.5 mm, 17.5 mm]) }
+  rail = extrude(s, 3220 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

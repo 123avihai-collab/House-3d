@@ -172,9 +172,9 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       [...document.querySelectorAll('#panel .cb-all button')].at(-1).click(); const done = !S.get().elShow && S.get().floors.ground.opacity === 1; S.set(keep, { record: false }); return { all, only, sw, lever, one, back, done, still }; });
     if (Object.values(info.elCabinet).some(v => !v)) errors.push('electric cabinet: ' + JSON.stringify(info.elCabinet));
     info.exportOk = await page.evaluate(() => JSON.parse(window.__app.store.exportJson()).app === 'house3d-5187');
-    // the red marks are on when the model opens, and every "not verified" row finds its element (Avihai 23.12.2026)
-    const un = await page.evaluate(() => { const P = window.__app.proposals; return { on: window.__app.store.get().proposals, lost: P.unsure.filter(u => u.marks.some(k => !(window.__app.registry.pending || []).some(d => d.layers.includes(k.layer)) && !window.__app.registry.items.some(i => String(i.meta.id) === k.id && i.tags.layer === k.layer))).map(u => u.id) }; });
-    if (!un.on || un.lost.length) errors.push('red marks: ' + JSON.stringify(un));
+    // the marks, the neighbours and the other streets are off when the model opens, the street in front is on (Avihai 26.12.2026), and every "not verified" row finds its element (Avihai 23.12.2026)
+    const un = await page.evaluate(() => { const P = window.__app.proposals; const s = window.__app.store.get(), off = window.__app.data.layers.subjects.filter(x => ['marks', 'neighbors'].includes(x.id)).flatMap(x => x.rows.flatMap(r => r.layers)); return { off: !s.proposals && !s.quality.houseAxes && [...off, 'street', 'streetFurniture'].every(i => s.layers[i] === false) && s.layers.frontStreet === true, lost: P.unsure.filter(u => u.marks.some(k => !(window.__app.registry.pending || []).some(d => d.layers.includes(k.layer)) && !window.__app.registry.items.some(i => String(i.meta.id) === k.id && i.tags.layer === k.layer))).map(u => u.id) }; });
+    if (!un.off || un.lost.length) errors.push('red marks: ' + JSON.stringify(un));
     // proposals layer (js/tools/proposals.js): plan mode = no waiting change and no red mark; proposals mode = the red ones;
     // approved = joins the plan (shown in plan mode, not red); rejected = never shown
     info.ownerChange = await page.evaluate(() => {
@@ -286,7 +286,12 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
         st.forEach(([l, n], i) => { if (i && n < st[i - 1][1]) bad.push(`order ${l} ${n + 1} after ${st[i - 1][1] + 1}`); });
       }
       // the X / Y / Z icon has its switch; a click marks the whole element and a new click / hiding it clears the mark
-      const ax = () => document.querySelector('.cc [data-quality="houseAxes"] input'); ax().click(); if (a.frame.icon.visible) bad.push('axes off'); U.refreshPanel(); ax().click(); if (!a.frame.icon.visible) bad.push('axes on');
+      const ax = () => document.querySelector('.cc [data-quality="houseAxes"] input'); if (a.frame.icon.visible) bad.push('axes on at open'); ax().click(); if (!a.frame.icon.visible) bad.push('axes on'); U.refreshPanel(); ax().click(); if (a.frame.icon.visible) bad.push('axes off');
+      // his own view (26.12.2026), a row switched on again is not pale, and a view that he uses never lights the marks
+      { const K0 = a.store.get(), sub = (i) => U.subjectIds(i), V = a.data.layers.ownerView; U.openTab('control'); document.querySelector('.vm [data-q="owner"]').click(); const s = a.store.get(), on = (i) => s.layers[i] !== false;
+        if (!V.on.flatMap(sub).filter(i => !V.skip.includes(i) && i in s.layers).every(on) || V.off.flatMap(sub).some(on) || s.proposals) bad.push('owner view');
+        const row = () => document.querySelector('.cc label[data-layers="puttyWalls puttyGypsum"]'); row().querySelector('input').click(); row().querySelector('input').click(); await Promise.resolve(); if (!row().classList.contains('on') || row().classList.contains('cc-dark')) bad.push('pale row');
+        const pid = P.save('t', true); P.p.presets.find(x => x.id === pid).view.proposals = true; P.use(pid); if (a.store.get().proposals) bad.push('a saved view lights the marks'); P.remove(pid); a.store.set(K0, { record: false }); }
       const T = a.tools.inspect, bm = a.registry.items.find(i => i.meta.id === 'B-53'); T.showFor(bm); if (T.marked !== bm || T.group.children.length < 1 || T.group.children.some(o => o.isMesh && !o.isLineSegments2)) bad.push('mark');
       a.store.set({ layers: { ...K, [bm.tags.layer]: false } }, { record: false }); if (T.group.children.length) bad.push('mark stays'); a.store.set({ layers: K }, { record: false }); U.showInfo(null);
       const frame = () => [...document.querySelectorAll('.cc .cc-step')].find(d => d.querySelector('summary span').textContent === 'שלד').querySelector('summary input');

@@ -99,6 +99,8 @@ export class Prefs {
     const skel = JSON.stringify(this.app.data.tags.skeletonSystems), keepSys = s.systemFilter && JSON.stringify(s.systemFilter) === skel;
     this.app.store.set({ layers: { ...s.layers, ...Object.fromEntries(offIds.map(id => [id, false])), ...Object.fromEntries(ids.map(id => [id, true])) }, floors, partOpacity: {},
       systemFilter: keepSys ? s.systemFilter : null, showHidden: false, section: { ...s.section, hOn: false, vOn: false }, ...(s.plumbing ? { plumbing: { ...s.plumbing, xray: false } } : {}) }, { record: false });
+    // "סימונים וקווים" is off at every open (Avihai 26.12.2026: "אני גם לא רוצה שהוא ידלק כל פעם"): its layers are offAtOpen, and with them the red marks and the axes
+    const q = this.app.store.get(); this.app.store.set({ proposals: false, quality: { ...q.quality, houseAxes: false } }, { record: false });
     if (p === this.p) this.writeLocal();
   }
   // one-time (Avihai 12.12.2026, one control center): nothing stays hidden behind "מוסתרות" / "הוסרו מהמודל" any more – those
@@ -143,8 +145,12 @@ export class Prefs {
   heal11(p) {
     if (p.healed11) return; p.healed11 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.carport = true;
   }
+  // one-time (Avihai 26.12.2026: "רק את חזית הרחוב של הבית"): the street in front of the house shows also in the views saved before it
+  heal12(p) {
+    if (p.healed12) return; p.healed12 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.frontStreet = true;
+  }
   restore(p) {
-    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p); this.heal9(p); this.heal10(p); this.heal11(p);
+    this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p); this.heal9(p); this.heal10(p); this.heal11(p); this.heal12(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);
@@ -165,7 +171,8 @@ export class Prefs {
       if (snap.exists) {
         const d = snap.data();
         // groups opened / closed before the account answered keep this session's state
-        this.p = { last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) }, healed1: d.healed1, healed2: d.healed2, healed3: d.healed3, healed4: d.healed4, healed5: d.healed5, healed6: d.healed6,
+        // …d first: every healedN flag comes back. A list of names here lost the new ones, and the one-time fixes ran over the saved views at every open (26.12.2026)
+        this.p = { ...d, last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) },
           seen: d.seen || this.p.seen, binned: d.binned || this.p.binned || [], dropped: d.dropped || this.p.dropped || [] };
         this.initLists(this.p);
         this.restore(this.p); this.writeLocal(); this.persist();
@@ -205,9 +212,9 @@ export class Prefs {
   // offAtOpen layers stay as they are now; only his own tick in the control center shows them
   use(id) {
     const x = this.p.presets.find(v => v.id === id); if (!x) return;
-    const off = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id)), L0 = this.app.store.get().layers;
+    const off = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id)), S0 = this.app.store.get(), L0 = S0.layers;   // the marks and the axes too (26.12.2026)
     this.apply(x.view); this.current = id;
-    const L = this.app.store.get().layers; this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(k => [k, L0[k] === true])) }, elShow: null, elCircuit: null, elKeep: null }, { record: false });
+    const { layers: L, quality } = this.app.store.get(); this.app.store.set({ proposals: S0.proposals, quality: { ...quality, houseAxes: S0.quality.houseAxes }, layers: { ...L, ...Object.fromEntries(off.map(k => [k, L0[k] === true])) }, elShow: null, elCircuit: null, elKeep: null }, { record: false });
   }
   setStart(id) { this.p.start = this.p.start === id ? null : id; this.persist(); }
   // ---- expanded groups ----

@@ -5,6 +5,8 @@
    "states": [ { "id": "plan", "label": "לטופס 4", "title": "לפי התוכניות: חלל אחד, בלי חלוקה ובלי דלת ליחידה 2" }, { "id": "after", "label": "אחרי טופס 4", "title": "עם החלוקה ודלת הכניסה ליחידה 2. פיצול ופתיחת דלת דורשים היתר, לבדוק עם האדריכל" } ],
    "parts": [["unitPartitions", "לוחות"], ["unitStuds", "ניצבים"], ["unitFixtures", "שירותים"], ["unitFurniture", "ריהוט"]] },
   "stairView": { "label": "מדרגות לקומה א'", "change": "OC-3", "layers": ["stairsProposal", "stairsLight"] },
+  "ownerView": { "_doc": "התצוגה של אביחי, כפתור אחד (26.12.2026, js/ui/ui.js ownerView): on / off = נושאים שלמים (subjects) או שכבה, skip = חלופות שלא נדלקות יחד עם העיקרי. מה שלא רשום: ברירת המחדל של השכבה. השם זמני עד שאביחי יבחר",
+    "label": "המצב האחרון", "on": ["fin", "el", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["pipes", "marks", "neighbors", "street", "streetFurniture"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
   "subjects": [
     { "id": "earth", "label": "אדמה וחפירה", "rows": [
       {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},
@@ -203,22 +205,26 @@
     {
      "id": "plotBoundary",
      "label": "גבול מגרש 5187 + נקודות",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "buildingLines",
      "label": "קווי בניין",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "plannedHeights",
      "label": "תוויות גבהים מתוכננים",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "pavedEntries",
      "label": "משטחי כניסה מתוכננים",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "pillar",
@@ -303,8 +309,7 @@
     {
      "id": "frontStreet",
      "label": "רחוב בחזית – ריצוף, תעלה, איים, חניות",
-     "visible": false,
-     "offAtOpen": true
+     "visible": true
     },
     {
      "id": "frontStreetProfile",
@@ -381,7 +386,8 @@
     {
      "id": "northArrow",
      "label": "חץ צפון",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "itmGrid",
@@ -579,12 +585,14 @@
     {
      "id": "ownerChanges",
      "label": "שינויים של אביחי (סימון אזור)",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "attentionMarks",
      "label": "סימוני בדיקה באדום (סתירות בין גיליונות)",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     }
    ]
   },
@@ -749,7 +757,8 @@
     {
      "id": "roomLabels",
      "label": "שמות חדרים",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     }
    ]
   },
@@ -1013,12 +1022,14 @@
      "id": "claddingStoneFull",
      "label": "חיפוי אבן – לכל גובה החומה (חלופה)",
      "visible": false,
+     "offAtOpen": true,
      "buildStep": "cladding"
     },
     {
      "id": "claddingAnchors",
      "label": "חיפוי אבן – העוגנים (רואים דרך האבן)",
      "visible": false,
+     "offAtOpen": true,
      "buildStep": "cladding"
     },
     {

@@ -411,7 +411,7 @@ export class UI {
   unitState(s = this.app.store.get()) { const U = this.app.data.layers.unitView, P = this.app.proposals; return U.layers.some(i => s.layers[i] !== false) && P?.proposalOn(U.doorChange, s) ? 'after' : U.layers.every(i => s.layers[i] === false) && !U.changes.some(c => P?.proposalOn(c, s)) ? 'plan' : null; }
   setUnits(k) {
     const S = this.app.store, s = S.get(), U = this.app.data.layers.unitView, on = k === 'after', lay = Object.fromEntries(U.layers.map(i => [i, on]));
-    S.set({ layers: { ...s.layers, ...lay }, ...(on ? { proposals: true, ...this.unblock(U.layers, s) } : {}), proposalShow: { ...s.proposalShow, ...Object.fromEntries((on ? [U.doorChange] : U.changes).map(c => [c, on])) } }, { label: 'units' });
+    S.set({ layers: { ...s.layers, ...lay, ...(on ? { ownerChanges: true } : {}) }, ...(on ? { proposals: true, ...this.unblock(U.layers, s) } : {}), proposalShow: { ...s.proposalShow, ...Object.fromEntries((on ? [U.doorChange] : U.changes).map(c => [c, on])) } }, { label: 'units' });
   }
   unitBox() {
     const S = this.app.store, s = S.get(), U = this.app.data.layers.unitView, cur = this.unitState(s);
@@ -422,7 +422,7 @@ export class UI {
   // the stairs to the first floor: concrete (OC-3) or the floating ones of the plan (Avihai 25.12.2026: "לא יודע איפה מכבים את זה")
   stairBox() {
     const S = this.app.store, s = S.get(), T = this.app.data.layers.stairView, on = this.app.proposals?.proposalOn(T.change, s);
-    const set = (v) => S.set({ ...(v ? { proposals: true } : {}), proposalShow: { ...S.get().proposalShow, [T.change]: v }, layers: { ...S.get().layers, ...Object.fromEntries(T.layers.map(i => [i, true])) } }, { label: 'stairs' });
+    const set = (v) => S.set({ ...(v && !this.app.proposals.byId[T.change]?.decided ? { proposals: true } : {}), proposalShow: { ...S.get().proposalShow, [T.change]: v }, layers: { ...S.get().layers, ...Object.fromEntries(T.layers.map(i => [i, true])) } }, { label: 'stairs' });
     return h('div', { class: 'see' }, h('b', {}, T.label), h('div', { class: 'btns' }, [[true, 'בטון'], [false, 'מרחפות (לפי התוכנית)']].map(([v, t]) => h('button', { class: 'small' + (!!on === v ? ' on' : ''), 'data-stair': v ? 'concrete' : 'light', 'aria-pressed': String(!!on === v), onclick: () => set(v) }, t))));
   }
   // the colour fan of the TV wall (js/ui/fan.js)
@@ -433,6 +433,16 @@ export class UI {
     const S = this.app.store, s = S.get(), ids = this.subjectIds(id).filter(i => i in s.layers || this.app.registry.items.some(q => q.tags.layer === i)), D = this.app.defaults.layers, use = on && ids.some(i => D[i] !== false) ? ids.filter(i => D[i] !== false) : ids;
     S.set({ layers: { ...s.layers, ...Object.fromEntries(use.map(i => [i, on])) }, ...(on ? this.unblock(use, s) : {}) }, { label: 'layer' });
   }
+  // his own view, one press (Avihai 26.12.2026: "כפתור בשם שבחרתי וממנו אני נכנס"): what is on and off is written in layers.json ownerView
+  ownerView() {
+    const { app } = this, V = app.data.layers.ownerView, D = app.defaults, ids = (a) => a.flatMap(i => this.subjectIds(i));
+    this.setFinished(false); this.showAll(false); app.prefs.current = null; const s = app.store.get();
+    const set = (a, v) => Object.fromEntries(ids(a).filter(i => i in D.layers).map(i => [i, v]));
+    app.store.set({ layers: { ...D.layers, ...set(V.on, true), ...set(V.off, false), ...set(V.skip, false) }, proposals: false, systemFilter: null, alsoLayers: [], elShow: null, elCircuit: null, elKeep: null,
+      stageIndex: app.data.tags.sequence.length - 1, quality: { ...s.quality, houseAxes: false } }, { label: 'ownerView' });
+    this.toast(V.label);
+  }
+  ownerBtn(after) { return h('button', { class: 'primary', 'data-q': 'owner', onclick: () => { this.ownerView(); after?.(); } }, this.app.data.layers.ownerView.label); }
   // quick access from the toolbar (Avihai 24.12.2026: "גישה מהירה", "אני פשוט אשמור את זה"): his saved views, one press each, and the see-through switch
   // and the shutters and windows of the whole house (Avihai 24.12.2026: "קיצור מהיר לפתיחת התריסים והחלונות. בסרגל המהיר")
   quick(on = !this.quickBox, kind = 'mine') {
@@ -448,7 +458,7 @@ export class UI {
     if (this.quickBox?.dataset.kind === 'openings') return this.drawOpenings(this.quickBox);
     const P = this.app.prefs, box = this.quickBox; if (!box || !P) return; const vs = P.list(), all = h('button', { class: 'q-row', 'data-q': 'plain', title: 'בלי אינסטלציה, חשמל ומיזוג', onclick: () => { P.current = null; this.showAll(false); for (const i of ['pipes', 'el', 'hvac']) this.subject(i, false); this.toast('הכול, בלי מערכות'); } }, 'הכול, בלי מערכות');
     const save = async () => { const n = vs.length ? await askText('שם לתצוגה', `תצוגה ${vs.length + 1}`) : 'התצוגה שלי'; if (!n?.trim()) return; P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.drawQuick(); };
-    box.replaceChildren(h('b', {}, 'מה מוצג'),
+    box.replaceChildren(h('b', {}, 'מה מוצג'), this.ownerBtn(() => this.drawQuick()),
       ...vs.map(v => h('div', { class: 'q-view' + (v.id === P.current ? ' on' : '') }, h('button', { class: 'q-row', 'data-view': v.id, onclick: () => { P.use(v.id); this.toast(v.name); this.drawQuick(); } }, v.name),
         h('button', { class: 'small', title: `לשמור ב"${v.name}" את מה שמוצג עכשיו`, onclick: async () => { if (await askConfirm(`להחליף את "${v.name}" במה שמוצג עכשיו?`, { ok: 'החלף' })) { P.update(v.id); P.current = v.id; this.toast(`"${v.name}" עודכנה`); this.drawQuick(); } } }, 'עדכן'),
         h('button', { class: 'small x', title: `מחיקת "${v.name}"`, 'aria-label': `מחיקת "${v.name}"`, onclick: async () => { if (await askConfirm(`למחוק את "${v.name}"?`, { ok: 'מחק', danger: true })) { P.remove(v.id); this.drawQuick(); } } }, '✕'))),
@@ -544,9 +554,12 @@ export class UI {
       const row = (r) => {
         if (r.red) return this.redSwitch();
         if (r.quality) { const q = s.quality[r.quality] !== false; return h('label', { class: 'row lrow' + (q ? ' on' : ''), 'data-quality': r.quality }, h('span', {}, r.label), h('input', { type: 'checkbox', checked: q, onchange: (e) => app.store.set({ quality: { ...app.store.get().quality, [r.quality]: e.target.checked } }, { label: r.quality }) })); }
-        const on = r.layers.some(isOn), its = on ? app.registry.items.filter(i => r.layers.includes(i.tags.layer)) : [], dark = its.length && !its.some(i => i.object.visible), col = LG.find(([t]) => t === r.colorOf)?.[1];
-        return h('label', { class: 'row lrow' + (on ? ' on' : '') + (dark ? ' cc-dark' : ''), 'data-layers': r.layers.join(' '), title: (dark ? 'לא נראה עכשיו: קומה מוסתרת, חתך או שלב בנייה מוקדם\n' : '') + r.layers.map(i => label[i]).join('\n') },
+        const on = r.layers.some(isOn), col = LG.find(([t]) => t === r.colorOf)?.[1];
+        const el = h('label', { class: 'row lrow' + (on ? ' on' : ''), 'data-layers': r.layers.join(' '), title: r.layers.map(i => label[i]).join('\n') },
           col ? h('i', { class: 'cc-col', style: `background:${col}` }) : '', h('span', {}, r.label), h('input', { type: 'checkbox', checked: on, onchange: (e) => flip(r.layers.join(), r.layers, x)(e.target.checked) }));
+        // pale = on, and nothing of it can be seen. Asked after the model itself has changed: the panel is drawn first, and a row switched on again stayed pale (Avihai 26.12.2026)
+        if (on) queueMicrotask(() => { const its = app.registry.items.filter(i => r.layers.includes(i.tags.layer)); if (its.length && !its.some(i => i.object.visible)) { el.classList.add('cc-dark'); el.title = 'לא נראה עכשיו: קומה מוסתרת, חתך או שלב בנייה מוקדם\n' + el.title; } });
+        return el;
       };
       box.append(keep('s:' + x.id, h('details', { class: 'cc-step', 'data-subject': x.id }, h('summary', {}, h('span', {}, x.label), sw(n > 0, `${x.label}: הצגה / הסתרה`, flip(x.id, ids, x))),
         ...(x.id === 'el' && app.modules.electrical?.circuits ? [cabinet(app, h), h('details', { class: 'cc-more' }, h('summary', {}, 'שכבות החשמל, אחת אחת'), ...x.rows.map(row))] : x.id === 'tile' ? tilePanel(app, h, { isOn, row }) : x.rows.map(row))), false));
@@ -703,7 +716,7 @@ export class UI {
     const FS = { unit: 'מרתף' };
     const line = (label, on, fn) => h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, label), h('input', { type: 'checkbox', checked: on, onchange: (e) => fn(e.target.checked) }));
     const skel = !!s.systemFilter;
-    return h('div', { class: 'vm' },
+    return h('div', { class: 'vm' }, this.ownerBtn(),
       h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && !this.hiddenNow(s).some(x => !['layers', 'plf', 'xray'].includes(x.k)) ? 'on' : '', title: 'כל הבית: כל הקומות, כל השלבים, בלי חתך ובלי "רק שלד"', onclick: () => this.showAll() }, 'הכול'),
         ...B.map(f => h('button', { class: cur === f.id ? 'on' : '', onclick: () => pick(f.id, below) }, FS[f.id] || f.label))),
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',

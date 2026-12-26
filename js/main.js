@@ -120,15 +120,15 @@ async function main() {
     sun: { date: today, minutes: 600 },
     section: { hOn: false, hLevel: 3, vOn: false, vAxis: 'E', vPos: 0, vFlip: false },
     notes: [], bookmarks: [], labelsOff: {},
-    // proposals layer (js/tools/proposals.js): on when the model opens (Avihai 23.12.2026); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
-    proposals: true, proposalShow: {}, finished: null,   // "בית גמור": what to go back to (js/ui/ui.js setFinished)
+    // proposals layer (js/tools/proposals.js): off when the model opens (Avihai 26.12.2026: the marks light only when he turns them on); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
+    proposals: false, proposalShow: {}, finished: null,   // "בית גמור": what to go back to (js/ui/ui.js setFinished)
     elKeep: null, // the chosen line is drawn over the house, nothing is hidden (js/ui/panelView.js)
     elLit: null,   // the light of every room: {zone: 'on'}; null = all (js/tools/control.js)
     elPass: false,   // in a room: also the lines that only pass under its floor
     elShow: null, elShowFl: 'all',   // the electrical lines shown alone, by kind and floor (src/electrical/circuits.js)
     elCircuit: null,   // one electrical line shown alone (src/electrical/circuits.js)
     elLive: { on: false, conn: true, scn: 'normal', off: [], trip: [] },   // the breakers: what is on, what is off, what tripped (src/electrical/live.js)
-    quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: true },
+    quality: { ao: !mobile, shadows: true, labels: true, exposure: 1.0, minimap: true, kindColors: true, houseAxes: false },
   };
   const store = new StateStore(defaults);
   // a step index from a saved state / link / import that does not exist (the sequence changed) must not break the app

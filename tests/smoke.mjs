@@ -490,7 +490,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       g('droppedCeiling').click(); if (seen('droppedCeiling') || !seen('droppedFrame')) return 'quick: boards only'; g('all').click(); if (I.some(i => i.object.visible)) return 'quick: does not switch off';
       a.ui.quick(false);
       // the same switch in the first tab, and a button on the card of the gypsum itself
-      a.ui.openTab('control'); const v = () => document.querySelector('.cc [data-subject="fin"] label[data-layers="droppedCeiling"] input'); if (!v()) return 'no switch in the view tab'; if (!v().checked) v().click(); if (!seen('droppedCeiling')) return 'view tab: does not switch on';
+      a.ui.openTab('control'); const v = () => document.querySelector('.cc [data-subject="gypsum"] label[data-layers="droppedCeiling"] input'); if (!v()) return 'no switch in the view tab'; if (!v().checked) v().click(); if (!seen('droppedCeiling')) return 'view tab: does not switch on';
       a.tools.search.show(I.find(i => i.tags.layer === 'droppedCeiling')); const c = document.querySelector('[data-act=gypsum-off]'); if (!c) return 'no button on the card'; c.click(); if (I.some(i => i.object.visible)) return 'card: does not switch off'; if (v()?.checked) return 'view tab: not in step'; if (a.tools.search.sel.children.length || a.tools.inspect.group.children.length) return 'the outline of the hidden gypsum stays';
       a.store.set(keep, { record: false }); return 'ok';
     });

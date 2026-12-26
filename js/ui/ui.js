@@ -723,7 +723,7 @@ export class UI {
       line('בית גמור', !!s.finished, (v) => this.setFinished(v)),
       line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
-      this.unitBox(), this.stairBox(), this.seeBox());   // the gypsum is under "גמרים" (Avihai 26.12.2026)
+      this.unitBox(), this.stairBox(), this.seeBox());   // the gypsum has a subject of its own (Avihai 26.12.2026: "תן לו חלון משלו")
   }
 
   // the house as it will look: plaster, tiles, cladding and garden on, lines and markings off (display.json finishedLook). Off = back to what was shown before

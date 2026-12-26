@@ -22,7 +22,7 @@ export function buildBlocks(ctx) {
   // change: red, half transparent, with a red OC-n tag
   const ocM = new THREE.MeshStandardMaterial({ color: DF.ownerChangeColor, roughness: 0.7, transparent: true, opacity: 0.55, depthWrite: false });
   const clashM = new THREE.MeshStandardMaterial({ color: DF.ownerChangeColor, roughness: 0.6 });
-  registry.onChange((s) => boxM.color.set(s.finished ? display.finishedLook.box : DB.shutterBoxColor));   // the ochre only marks the box: in the finished house it is plastered
+  registry.onChange((s) => boxM.color.set(s.finished || registry.covered ? display.finishedLook.box : DB.shutterBoxColor));   // the ochre only marks the box: in the finished house it is plastered
   const ocTag = (text, pos) => { const d = document.createElement('div'); d.className = 'lbl oc-tag'; d.textContent = text; const o = new CSS2DObject(d); o.position.copy(pos); return o; };
   const vmeta = (x) => (x.variant ? { variant: x.variant } : {});
   const lintM = new THREE.MeshStandardMaterial({ color: DB.lintelColor, roughness: 0.85 });

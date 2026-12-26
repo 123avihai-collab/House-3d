@@ -213,8 +213,8 @@ async function main() {
   };
   const applyState = (s) => {
     registry.runDeferred(s); seeThrough(!!s.showHidden);
-    if (display.framing.kindColors && materials.uniform?.on !== (s.quality.kindColors !== false)) materials.setKindColors(display.framing.kindColors, s.quality.kindColors !== false);   // colour by element kind on / off (Avihai 11.12.2026)
     registry.apply(s);
+    const kc = s.quality.kindColors !== false && !registry.covered; if (display.framing.kindColors && materials.uniform?.on !== kc) materials.setKindColors(display.framing.kindColors, kc);   // colour by element kind on / off (Avihai 11.12.2026)
     app.sun.update(s.sun.date, s.sun.minutes);
     viewer.setAO(s.quality.ao);
     if (viewer.renderer.shadowMap.enabled !== s.quality.shadows) viewer.setShadows(s.quality.shadows);

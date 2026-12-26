@@ -123,6 +123,7 @@ await Promise.all([['desktop', { viewport: { width: 1500, height: 900 }, acceptD
     || Math.abs(pool.q.walls - pool.wallExpect) > 1e-6 || Math.abs(pool.q.total - pool.q.floor - pool.q.walls - pool.q.steps) > 1e-6 || Math.abs(pool.copLen - pool.copExpect) > 2e-3 || pool.maxPiece > 0.6 + 1e-9 || Math.abs(pool.centre - pool.centreExpect) > 0.02 || !pool.planSvg || pool.cutRows < 3)
     fail(name, 'pool tiling check failed', pool);
   // export
+  await page.evaluate(() => { window.__app.viewer.paused = true; });   // two software-drawn scenes in one browser starve the download; the export itself does not draw
   const dl = page.waitForEvent('download', { timeout: 20000 }).catch(() => null);
   await page.evaluate(() => window.__app.modules.finishes.tiling.exportXlsx());
   const d = await dl;

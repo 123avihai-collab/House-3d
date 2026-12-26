@@ -411,7 +411,7 @@ async function start() {
     const text = store.exportJson(), name = 'routes.json';
     const dl = window.claude?.use ? await window.claude.use('downloads').catch(() => null) : null;
     if (dl) { try { await dl.save({ filename: name, data: text }); } catch (e) { toast('הייצוא בוטל'); } return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
 
   // ---- pointer

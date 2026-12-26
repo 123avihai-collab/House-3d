@@ -881,7 +881,7 @@ class Finishes {
     // inside claude.ai the frame cannot download directly: the downloads capability asks the viewer to save
     const dl = window.claude?.use ? await window.claude.use('downloads').catch(() => null) : null;
     if (dl) { try { await dl.save({ filename: name, data: blob }); } catch (e) { this.app.ui.toast(e?.code === 'declined' ? 'הייצוא בוטל' : 'הייצוא נכשל'); } return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
   attach(app) { this.app = app; this.connect(); this.tiling?.connect(app); this.pool?.connect(app); app.registry.onChange(() => this.syncOverhead());
   }

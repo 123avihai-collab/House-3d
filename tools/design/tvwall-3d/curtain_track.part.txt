@@ -1,0 +1,11 @@
+partdown 3
+part "מסילת וילון" {
+  material "Aluminium curtain track" (density: 1500 kg/m3)
+  color "#f1efea"
+  bought
+  designation "מסילת תקרה לווילון גל"
+  // Runs on along the glass past the edge of this model
+  sketch plan on xy { outline = rect(30 mm, 2550 mm, center: [15 mm, -1275 mm]) }
+  track = extrude(plan, 25 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

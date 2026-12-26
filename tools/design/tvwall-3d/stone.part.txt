@@ -3,7 +3,7 @@ part "לוח פורצלן דמוי טרוורטין" {
   material "Porcelain slab 6 mm" (density: 2400 kg/m3)
   color "#ddd0bb"
   made by saw then cnc_router
-  param w = 1199 mm in 20..3300 mm "רוחב"
+  param w = 1189 mm in 20..3300 mm "רוחב"
   param h = 2839 mm in 20..3600 mm "גובה"
   // Cut from 1200 x 3000 slabs; the vein runs on from one to the next
   sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) }

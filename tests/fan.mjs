@@ -1,0 +1,21 @@
+import { createRequire } from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright'); }
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const srv = http.createServer((q, r) => fs.readFile(path.join(root, decodeURIComponent(q.url.split('?')[0])), (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': T[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(b); })).listen(0);
+const b = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1200, height: 800 } }), bad = []; let n = 0; const ok = (c, t) => { n++; if (!c) { bad.push(t); console.log('x', t); } };
+p.on('pageerror', e => ok(false, 'page error: ' + e.stack)); p.on('console', m => m.type() === 'error' && ok(false, 'console: ' + m.text()));
+await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
+p.setDefaultTimeout(12000); const S = process.env.SHOTS, shot = (n) => S && p.screenshot({ path: `${S}/${n}.png` }), at = (f, a) => p.evaluate(f, a), box = (q) => at((q) => { const r = document.querySelector(q)?.getBoundingClientRect(); return r && { x: r.left, y: r.top, w: r.width, h: r.height }; }, q);
+// the parts stand alone: node tests/hub.mjs windows | closed | phone (none: all)
+// the colour fan of the TV wall: opens from the display tab and from the card of the wall, every sample changes its part in place, a kept mix and the last pick survive a reload
+const col = (r) => at((r) => { let c; __app.ui.fan.paint.each(r, (m) => c = m.color.getHexString() + (m.map ? m.map.image?.src?.split('/').slice(-2).join('/') || 'map' : '')); return c; }, r);
+ok(await at(() => __app.ui.fan.F.roles.every(r => __app.ui.fan.paint.each(r.id, () => {}) > 0)), 'every part of the fan exists in the wall');
+await at(() => { __app.viewer.paused = true; __app.ui.fan.open(); }); ok(await at(() => document.querySelectorAll('.fan-s').length === __app.ui.fan.F.roles.reduce((n, r) => n + r.options.length, 0)), 'every sample is shown');
+const w0 = await col('wall'), d0 = await col('doors'); await at(() => document.querySelector('[data-mix=dark]').click()); ok(await col('wall') !== w0 && await col('doors') !== d0, 'a mix changes the wall and the doors');
+await at(() => document.querySelector('[data-role=wall][data-opt=sand]').click()); ok(await at(() => { let m; __app.ui.fan.paint.each('wall', q => m = q); return !m.map; }), 'paint has no picture');
+await at(() => document.querySelector('[data-role=light][data-opt=off]').click()); ok(await at(() => { let i; __app.ui.fan.paint.each('light', m => { if (m.emissive) i = m.emissiveIntensity; }); return i === 0; }), 'the light goes off');
+await at(() => document.querySelector('[data-fan=keep]').click()); ok(await at(() => __app.ui.fan.kept.length === 1 && !!document.querySelector('[data-mix=kept-0]')), 'a mix is kept');
+ok(await at(async () => (await Promise.all(__app.ui.fan.F.roles.flatMap(r => r.options.filter(o => o.texture).map(o => fetch(`assets/swatches/${r.id}-${o.id}.webp`).then(q => q.ok))))).every(Boolean)), 'every textured sample has its picture');
+await p.setViewportSize({ width: 412, height: 900 }); r0: { const r = await box('.fan'); ok(r.w === 412 && r.h < 500, 'on a phone it stands below and the wall stays in sight'); }
+await p.reload(); await p.waitForFunction(() => window.__ready === true, null, { timeout: 90000 }); ok(await at(() => __app.ui.fan.pick.wall === 'sand' && __app.ui.fan.kept.length === 1), 'the pick is there after a reload'); ok(!(await at(() => { let m; __app.ui.fan.paint.each('wall', q => m = q); return !!m.map; })), 'and it is on the wall');
+console.log(`colour fan: ${n} checks, ${bad.length} failed`); await b.close(); srv.close(); process.exit(bad.length ? 1 : 0);

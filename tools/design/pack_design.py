@@ -34,9 +34,10 @@ def tvwall():
         u = un - loc(W[i]['centerITM'])[1]; near(6.092, u - W[i]['width_m'] / 2, i); near(7.342, u + W[i]['width_m'] / 2, i)
     out = [p['id'] for p in PT['points'] if abs(loc(p['ITM'])[0] - vw) < .12 and .1 < un - loc(p['ITM'])[1] < 6 and p['H'] - H0 < 2.5]
     F = [{'id': 'final', 'text': 'המידות הן הצעה. האבן והדגם של הטלוויזיה לא הוזמנו. מודדים אחרי טיח וריצוף, לפני הזמנה (#365, #368).'},
-         {'id': 'anchors', 'text': 'לוחות אבן שלמים של כ-52 ק"ג עד גובה 6.5 מ\', טלוויזיה של כ-63 ק"ג, ומזנון שנתלה על השלד. שלד הפלדה, העוגנים והקליפסים של האבן: לאישור קונסטרוקטור (#367).', 'only': ['TV-PANELS', 'TV-SCREEN', 'TV-CONSOLE']},
-         {'id': 'pipes', 'text': 'צינורות אנכיים בקיר, 3.55, 3.74 ו-4.68 מ\' מהפינה. לא קודחים שם (#366).', 'only': 'TV-PANELS'}, {'id': 'pipes2', 'text': 'צינור אנכי בקיר, 4.68 מ\' מהפינה. לא קודחים שם (#366).', 'only': 'TV-SLATS'}]
-    if out: F.append({'id': 'electric', 'text': f'{len(out)} נקודות חשמל על הקיר, מאחורי הקופסה או הפסים ({", ".join(out)}). צריך להוציא אותן קדימה או להזיז אותן.', 'only': 'TV-PANELS'})
+         {'id': 'anchors', 'text': 'לוחות אבן שלמים של כ-52 ק"ג עד גובה 6.5 מ\' וטלוויזיה של כ-63 ק"ג. שלד הפלדה, הרגליים, העוגנים והקליפסים של האבן: לאישור קונסטרוקטור (#367).', 'only': ['TV-PANELS', 'TV-SCREEN']},
+         {'id': 'pipes', 'text': 'צינורות אנכיים בקיר, 3.55, 3.74 ו-4.68 מ\' מהפינה. לא קודחים שם (#366).', 'only': 'TV-PANELS'},
+         {'id': 'curtain', 'text': 'הכיס עמוק 30 ס"מ. וילון אחד לכל הזכוכית תופס מקופל כ-60 עד 90 ס"מ, שניים שנפתחים מהאמצע כ-30 עד 45 כל אחד. הערכה, לפי ספק הווילון (#396).', 'only': 'TV-CURTAIN'}]
+    if out: F.append({'id': 'electric', 'text': f'{len(out)} נקודות חשמל על הקיר, מאחורי הקיר הבולט או המזנון ({", ".join(out)}). צריך להוציא אותן קדימה או להזיז אותן.', 'only': 'TV-PANELS'})
     return {'wall': {'originITM': itm(vw, un), 'z0Rel': 0.0, 'xDir': [-U[0], -U[1]], 'yDir': V}}, F
 
 def box(ring): c = [loc(p) for p in ring]; return min(p[0] for p in c), max(p[0] for p in c), min(p[1] for p in c), max(p[1] for p in c)
@@ -91,11 +92,12 @@ def build(name, src):
         k = used[b['shape']]; sh = shapes[k]; pts = [[sum(m[c * 4 + r] * (sh['at'][c] + (sh['size'][c] if i >> c & 1 else 0)) / per for c in range(3)) + m[12 + r] for r in range(3)] for i in range(8)]
         G = groups.setdefault(g['id'], {'id': g['id'], 'floor': g['floor'], 'name': g['name'], 'place': g['at'], 'n': 0, 'p': [], 'sets': {}}); G['p'] += pts; G['n'] += bool(g.get('count') and re.search(g['count'], pid))
         look = next(((l, c) for x, l, c in K.get('lookOf', []) if re.search(x, pid)), None) or (K['look'].get(b['color']) or sys.exit(f'no look for {pid} {b["color"]}'), b['color'])
-        G['sets'].setdefault((k, *look), []).append([round(m[c * 4 + r], 5) for c in range(3) for r in range(3)] + [round(m[12 + r], 1) for r in range(3)])
+        role = next((r for x, r in K.get('roles', []) if re.search(x, pid)), None)
+        G['sets'].setdefault((k, *look, role), []).append([round(m[c * 4 + r], 5) for c in range(3) for r in range(3)] + [round(m[12 + r], 1) for r in range(3)])
     for g in K['groups']:
         G = groups[g['id']]; p = G.pop('p'); n = G.pop('n'); lo, hi = [min(q[i] for q in p) for i in range(3)], [max(q[i] for q in p) for i in range(3)]; z = places[g['at']]['z0Rel']
         G['size_m'] = [round((hi[i] - lo[i]) / 1000, 3) for i in range(3)]; G['bottomRel'], G['topRel'] = round(z + lo[2] / 1000, 3), round(z + hi[2] / 1000, 3); G['rows'] = [[a, t.replace('{n}', str(n))] for a, t in g['rows']]
-        G['sets'] = [{'shape': k, 'look': l, 'color': c, 'places': q} for (k, l, c), q in G['sets'].items()]
+        G['sets'] = [{'shape': k, 'look': l, 'color': c, **({'role': r} if r else {}), 'places': q} for (k, l, c, r), q in G['sets'].items()]
     return shapes, [groups[g['id']] for g in K['groups']]
 
 if __name__ == '__main__':

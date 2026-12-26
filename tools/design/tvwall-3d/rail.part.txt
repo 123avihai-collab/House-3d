@@ -5,6 +5,6 @@ part "קורת רוחב 60×30" {
   made by saw then drill then coat
   // Carries the board and the slabs; reaches past the end frames
   sketch s on yz { outline = rect(30 mm, 60 mm, center: [-15 mm, 0]) - rect(26 mm, 56 mm, center: [-15 mm, 0]) }
-  rail = extrude(s, 3534 mm)
+  rail = extrude(s, 4694 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

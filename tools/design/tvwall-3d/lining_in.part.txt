@@ -1,0 +1,12 @@
+partdown 3
+part "גבס לקיר, בין רגלי הפלדה" {
+  material "Gypsum board" (density: 800 kg/m3)
+  color "#e9e5de"
+  made by saw
+  param w = 540 mm in 20..3300 mm "רוחב"
+  param h = 677 mm in 20..3600 mm "גובה"
+  // First layer, between the flat bars; glued near the pipes
+  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
+  panel = extrude(face, 12.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

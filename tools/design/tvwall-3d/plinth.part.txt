@@ -1,0 +1,12 @@
+partdown 3
+part "סוקל שחור נסתר" {
+  material "Black painted plywood 30 mm" (density: 680 kg/m3)
+  color "#1c1c1e"
+  made by saw
+  param w = 1591 mm in 100..3700 mm "אורך"
+  param d = 350 mm in 20..700 mm "עומק"
+  // why: under the box, 80 mm behind the doors, so the console reads as a block on the floor
+  sketch plan on xy { outline = rect(w, d, center: [w / 2, -d / 2]) }
+  panel = extrude(plan, 30 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

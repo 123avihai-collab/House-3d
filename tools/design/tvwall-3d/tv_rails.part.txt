@@ -3,7 +3,7 @@ part "מתקן טלוויזיה" {
   material "S235 steel tube" (density: 7850 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
   color "#2a2b2e"
   made by saw then weld then coat
-  // Rails, 800 x 400 hole pattern. why: bolted to the steel frames, the slab carries nothing
+  // Rails, 800 x 400 hole pattern. why: bolted to two steel cross rails, the slab carries nothing
   sketch rail_plan on xz(300 mm) {
     r0 = rect(60 mm, 500 mm, center: [-400 mm, 0])
     r1 = rect(60 mm, 500 mm, center: [400 mm, 0])
@@ -12,8 +12,8 @@ part "מתקן טלוויזיה" {
   // Ties the rails
   sketch tie_plan on xz(300 mm) { tie = rect(800 mm, 40 mm, center: [0, 0]) }
   tie = extrude(tie_plan, 10 mm)
-  // Spacer tubes to the frames, through the slab
-  sketch spacer_plan on xz(236 mm) { spacers = repeat(circle(d: 16 mm), at: grid(center: [0, 0], count: [2, 2], step: [800 mm, 400 mm])) }
-  spacers = extrude(spacer_plan, 65 mm)
+  // Spacer tubes to the cross rails, through the slab
+  sketch spacer_plan on xz(266 mm) { spacers = repeat(circle(d: 16 mm), at: grid(center: [0, 0], count: [2, 2], step: [800 mm, 400 mm])) }
+  spacers = extrude(spacer_plan, 35 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

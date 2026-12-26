@@ -50,6 +50,7 @@
   "facade": "data/architecture/facade.json",
   "poolPergola": "data/architecture/pool-pergola.json",
   "tvWall": "data/architecture/tv-wall.json",
+  "tvFan": "data/config/tv-fan.json",
   "poolCover": "data/architecture/pool-cover.json",
   "yardGratings": "data/architecture/gratings.json",
   "roomFurniture": "data/architecture/furniture.json",

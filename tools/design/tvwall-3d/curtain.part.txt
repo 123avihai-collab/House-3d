@@ -1,0 +1,11 @@
+partdown 3
+part "וילון אסוף" {
+  material "Linen look fabric, folded" (density: 60 kg/m3)
+  color "#e6dfd2"
+  bought
+  designation "וילון גל, בד קל, הבד לבחירה"
+  // Shown stacked in the pocket: 278 mm along the glass, 180 mm deep
+  sketch plan on xy { outline = rect(180 mm, 12 mm, center: [90 mm, -6 mm]) + rect(180 mm, 12 mm, center: [90 mm, -44 mm]) + rect(180 mm, 12 mm, center: [90 mm, -82 mm]) + rect(180 mm, 12 mm, center: [90 mm, -120 mm]) + rect(180 mm, 12 mm, center: [90 mm, -158 mm]) + rect(180 mm, 12 mm, center: [90 mm, -196 mm]) + rect(180 mm, 12 mm, center: [90 mm, -234 mm]) + rect(180 mm, 12 mm, center: [90 mm, -272 mm]) + rect(12 mm, 38 mm, center: [174 mm, -25 mm]) + rect(12 mm, 38 mm, center: [6 mm, -63 mm]) + rect(12 mm, 38 mm, center: [174 mm, -101 mm]) + rect(12 mm, 38 mm, center: [6 mm, -139 mm]) + rect(12 mm, 38 mm, center: [174 mm, -177 mm]) + rect(12 mm, 38 mm, center: [6 mm, -215 mm]) + rect(12 mm, 38 mm, center: [174 mm, -253 mm]) }
+  cloth = extrude(plan, 6430 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

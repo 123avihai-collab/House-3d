@@ -11,6 +11,7 @@ import { ElectricPlan } from './electricPlan.js';
 import { tilePanel } from './tilePanel.js';
 import { PlansView } from './plansView.js';
 import { TilePlans } from './tilePlans.js';
+import { ColourFan } from './fan.js';
 import { PlansHub } from './hub.js';
 import { SystemsView } from './systems.js';
 import { cabinet } from './cabinet.js';
@@ -424,6 +425,8 @@ export class UI {
     const set = (v) => S.set({ ...(v ? { proposals: true } : {}), proposalShow: { ...S.get().proposalShow, [T.change]: v }, layers: { ...S.get().layers, ...Object.fromEntries(T.layers.map(i => [i, true])) } }, { label: 'stairs' });
     return h('div', { class: 'see' }, h('b', {}, T.label), h('div', { class: 'btns' }, [[true, 'בטון'], [false, 'מרחפות (לפי התוכנית)']].map(([v, t]) => h('button', { class: 'small' + (!!on === v ? ' on' : ''), 'data-stair': v ? 'concrete' : 'light', 'aria-pressed': String(!!on === v), onclick: () => set(v) }, t))));
   }
+  // the colour fan of the TV wall (js/ui/fan.js)
+  fanBox() { return h('div', { class: 'see' }, h('b', {}, 'קיר טלוויזיה'), h('div', { class: 'btns' }, h('button', { class: 'small', 'data-fan': 'open', onclick: () => { if (this.isMobile()) this.setPanel(false); this.fan.open(); } }, 'מניפת צבעים'))); }
   // a whole subject on or off (the words of js/tools/voice.js and the quick list). an id that is no subject = one layer
   subjectIds(id) { const D = this.app.data.layers, x = D.subjects.find(q => q.id === id); return x ? x.rows.flatMap(r => r.layers) : [id]; }
   subject(id, on) {
@@ -449,7 +452,7 @@ export class UI {
       ...vs.map(v => h('div', { class: 'q-view' + (v.id === P.current ? ' on' : '') }, h('button', { class: 'q-row', 'data-view': v.id, onclick: () => { P.use(v.id); this.toast(v.name); this.drawQuick(); } }, v.name),
         h('button', { class: 'small', title: `לשמור ב"${v.name}" את מה שמוצג עכשיו`, onclick: async () => { if (await askConfirm(`להחליף את "${v.name}" במה שמוצג עכשיו?`, { ok: 'החלף' })) { P.update(v.id); P.current = v.id; this.toast(`"${v.name}" עודכנה`); this.drawQuick(); } } }, 'עדכן'),
         h('button', { class: 'small x', title: `מחיקת "${v.name}"`, 'aria-label': `מחיקת "${v.name}"`, onclick: async () => { if (await askConfirm(`למחוק את "${v.name}"?`, { ok: 'מחק', danger: true })) { P.remove(v.id); this.drawQuick(); } } }, '✕'))),
-      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), h('button', { class: 'q-row' + (this.app.store.get().finished ? ' on' : ''), 'data-q': 'finished', onclick: () => { this.setFinished(!this.app.store.get().finished); this.drawQuick(); } }, this.app.store.get().finished ? 'חזרה מבית גמור' : 'בית גמור'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.gypsumBox(), this.seeBox());
+      h('button', { class: 'primary', 'data-q': 'save', onclick: save }, 'שמור את מה שמוצג עכשיו'), h('button', { class: 'q-row' + (this.app.store.get().finished ? ' on' : ''), 'data-q': 'finished', onclick: () => { this.setFinished(!this.app.store.get().finished); this.drawQuick(); } }, this.app.store.get().finished ? 'חזרה מבית גמור' : 'בית גמור'), all, h('button', { class: 'q-row', 'data-q': 'all', onclick: () => { P.current = null; this.showAll(); this.drawQuick(); } }, 'הצג הכול'), h('button', { class: 'q-row', 'data-q': 'plan', onclick: () => { this.quick(false); this.openPlan(); } }, 'תוכנית הבית עם המפסקים'), this.gypsumBox(), this.fanBox(), this.seeBox());
   }
   // nothing turns see-through by itself (Avihai 24.12.2026: "רק אם אני בוחר"): only the sliders and the switch under "שקיפות". One press puts all back to 100%
   opaque() {
@@ -1055,6 +1058,7 @@ export class UI {
     return h('div', {}, h('button', { class: 'primary elopen', 'data-act': 'plan', onclick: () => this.openPlan() }, 'תוכנית הבית עם המפסקים'), h('button', { class: 'elopen', 'data-act': 'lines', onclick: () => this.openLine() }, 'קו אחר קו: איפה כל קו עובר'), electricBoard(app, h), more('נקודות לכל חדר', points), more('חשמל לתריסים', shutters), more('חיבור מהפילר ללוח הראשי', supply), more('לוחות יחידות הדיור', units));
   }
 
+  get fan() { return this.fan_ ||= new ColourFan(this.app, h); }
   get hub() { return this.hub_ ||= new PlansHub(this.app, h); }
   get plans() { return this.plansView ||= new PlansView(this.app, h); }
   panel_plans() { return this.plans.panel(); }
@@ -1204,6 +1208,7 @@ export class UI {
       inside ? h('div', { class: 'in' }, h('button', { class: 'primary go', onclick: (e) => this.openInside(info.comp, e.currentTarget) }, 'מבפנים')) : '',
       /^DC-/.test(info.comp?.meta.id || '') ? h('div', { class: 'in' }, h('button', { class: 'primary', 'data-act': 'gypsum-off', onclick: () => { this.showInfo(null); const S = this.app.store; S.set({ layers: { ...S.get().layers, droppedCeiling: false, droppedFrame: false } }, { label: 'drop' }); this.toast('הגבס כבוי. להחזיר: תצוגה, "גבס (הנמכות תקרה)"'); } }, 'כבה גבס')) : '',
       (() => { const w = PlansView.where(info.comp); return w ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'plan-of', onclick: () => this.hub.structure(w.sheet, w.key) }, `בתוכנית ${w.sheet}`)) : ''; })(),
+      info.comp?.tags.layer === this.app.data.tvFan.layer ? h('div', { class: 'in' }, h('button', { class: 'primary', 'data-act': 'fan', onclick: () => this.fan.open() }, 'מניפת צבעים')) : '',
       (() => { const q = this.systems.of(info.comp); return q ? h('div', { class: 'in' }, h('button', { class: 'small', 'data-act': 'edit-system', onclick: () => this.systems.open(q.id) }, `עריכה: ${q.name}`)) : ''; })(),   // its 3D Builds design
       (() => { const HB = this.app.data.howBuilt, m = info.comp?.meta, how = HB?.items[`body:${m?.bodyKind}`] || HB?.items[info.comp?.tags.layer];   // how it is built on site (Avihai 23.12.2026)
         return how ? h('details', { class: 'more how' }, h('summary', {}, 'איך בונים את זה'), h('ol', {}, how.map(x => h('li', {}, x))), h('div', { class: 'muted' }, HB.disclaimer)) : ''; })(),
@@ -1244,6 +1249,7 @@ export class UI {
       const e = this.$(id); if (!e || e.classList.contains('hidden') || (id === 'pv' && document.body.classList.contains('pv-float')) || (m && document.body.classList.contains('remote')) || document.body.classList.contains('house-only')) continue; const q = e.getBoundingClientRect(); if (!q.width) continue;
       if (id === 'topbar') f.t = Math.max(f.t, q.bottom - c.top); else if (m) f.b = Math.min(f.b, q.top - c.top); else f.r = Math.min(f.r, q.left - c.left);
     }
+    const fan = document.querySelector('.fan')?.getBoundingClientRect(); if (fan) m ? f.b = Math.min(f.b, fan.top - c.top) : fan.left - c.left < c.width - fan.width - 200 ? f.l = Math.max(f.l, fan.right - c.left) : f.r = Math.min(f.r, fan.left - c.left);   // the colour fan stands at the side, on a phone below
     return { ...f, W: c.width, H: c.height, w: Math.max(80, f.r - f.l), h: Math.max(80, f.b - f.t), cx: (f.l + f.r) / 2, cy: (f.t + f.b) / 2 };
   }
   // pixels -> scene: move target + camera together so that what is at the middle of the picture comes to (cx, cy)

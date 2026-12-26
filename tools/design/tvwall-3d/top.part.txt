@@ -4,7 +4,7 @@ part "משטח קוורץ בהיר" {
   color "#e9e4da"
   made by saw then grind
   param w = 3224 mm in 100..3700 mm "אורך"
-  param d = 442 mm in 20..700 mm "עומק"
+  param d = 487 mm in 20..700 mm "עומק"
   // Same stone as the kitchen
   sketch plan on xy { outline = rect(w, d, center: [w / 2, -d / 2]) }
   panel = extrude(plan, 20 mm)

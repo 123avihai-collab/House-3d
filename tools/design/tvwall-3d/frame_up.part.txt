@@ -17,7 +17,7 @@ part "סולם פלדה עליון" {
     r3 = rect(40 mm, 40 mm, center: [0 mm, 6460 mm]) - rect(34 mm, 34 mm, center: [0 mm, 6460 mm])
   }
   rungs = extrude(rung_plan, 155 mm)
-  // Wall plates, two anchors each, four in the tall one behind the arm
+  // Wall plates, two anchors each
   sketch ear_plan on xz {
     e0 = rect(120 mm, 80 mm, center: [0 mm, 3334 mm])
     e1 = rect(120 mm, 80 mm, center: [0 mm, 4640 mm])

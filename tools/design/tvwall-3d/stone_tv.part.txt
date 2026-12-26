@@ -1,12 +1,12 @@
 partdown 3
-part "לוח פורצלן מאחורי הטלוויזיה" {
+part "לוח פורצלן מאחורי הטלוויזיה, שמאל" {
   material "Porcelain slab 6 mm" (density: 2400 kg/m3)
   color "#ddd0bb"
   made by saw then cnc_router
-  param w = 1199 mm in 20..3300 mm "רוחב"
+  param w = 1189 mm in 20..3300 mm "רוחב"
   param h = 2839 mm in 20..3600 mm "גובה"
-  // Four holes for the TV bolts and one slot for cables, all hidden by the set
-  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) - repeat(circle(d: 24 mm), at: [[200 mm, 940 mm], [200 mm, 1340 mm], [1000 mm, 940 mm], [1000 mm, 1340 mm]]) - rect(80 mm, 200 mm, center: [500 mm, 810 mm], corner: 20 mm) }
+  // Two holes for the TV bolts and one slot for cables, all hidden by the set
+  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) - repeat(circle(d: 24 mm), at: [[789.5 mm, 940 mm], [789.5 mm, 1340 mm]]) - rect(80 mm, 200 mm, center: [1000 mm, 810 mm], corner: 20 mm) }
   panel = extrude(face, 6 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

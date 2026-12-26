@@ -3,9 +3,9 @@ part "סולם פלדה תחתון" {
   material "S235 steel tube" (density: 7850 kg/m3, modulus: 210 GPa, poisson: 0.3, yield: 235 MPa, ultimate: 360 MPa)
   color "#2a2b2e"
   made by saw then weld then coat
-  // why: anchored to the wall and standing on the floor, so the box and the console do not hang on the block wall
-  sketch wall_tube_plan on xy(6 mm) { r0 = rect(40 mm, 40 mm, center: [0, -26 mm]) - rect(34 mm, 34 mm, center: [0, -26 mm]) }
-  wall_tube = extrude(wall_tube_plan, 3174 mm)
+  // why: anchored to the wall and standing on the floor, so the box does not hang on the block wall
+  sketch wall_tube_plan on xy(696 mm) { r0 = rect(40 mm, 40 mm, center: [0, -26 mm]) - rect(34 mm, 34 mm, center: [0, -26 mm]) }
+  wall_tube = extrude(wall_tube_plan, 2484 mm)
   // Front tube
   sketch front_tube_plan on xy(690 mm) { r0 = rect(40 mm, 40 mm, center: [0, -216 mm]) - rect(34 mm, 34 mm, center: [0, -216 mm]) }
   front_tube = extrude(front_tube_plan, 2490 mm)
@@ -17,24 +17,18 @@ part "סולם פלדה תחתון" {
     r3 = rect(40 mm, 40 mm, center: [0 mm, 3160 mm]) - rect(34 mm, 34 mm, center: [0 mm, 3160 mm])
   }
   rungs = extrude(rung_plan, 155 mm)
-  // Wall plates, two anchors each, four in the tall one behind the arm
+  // Wall plates, two anchors each
   sketch ear_plan on xz {
-    e0 = rect(120 mm, 340 mm, center: [0 mm, 260 mm])
-    e1 = rect(120 mm, 80 mm, center: [0 mm, 940 mm])
-    e2 = rect(120 mm, 80 mm, center: [0 mm, 1940 mm])
-    e3 = rect(120 mm, 80 mm, center: [0 mm, 2940 mm])
+    e0 = rect(120 mm, 80 mm, center: [0 mm, 940 mm])
+    e1 = rect(120 mm, 80 mm, center: [0 mm, 1940 mm])
+    e2 = rect(120 mm, 80 mm, center: [0 mm, 2940 mm])
   }
   ears = extrude(ear_plan, 7 mm)
-  // why: the arm carries the console, and a person sitting on its edge
-  sketch arm_plan on xz(45 mm) { arm = rect(40 mm, 80 mm, center: [0 mm, 212 mm]) - rect(34 mm, 74 mm, center: [0 mm, 212 mm]) }
-  arm = extrude(arm_plan, 191 mm)
-  // why: doubles the thin walls where the arm meets the wall tube
-  sketch cheek_plan on yz(-25 mm) { c0 = polygon([[-7 mm, 120 mm], [-46 mm, 120 mm], [-46 mm, 172 mm], [-150 mm, 172 mm], [-150 mm, 252 mm], [-46 mm, 252 mm], [-46 mm, 420 mm], [-7 mm, 420 mm]]) }
-  cheek_l = extrude(cheek_plan, 5 mm)
-  sketch cheek_plan2 on yz(20 mm) { c0 = polygon([[-7 mm, 120 mm], [-46 mm, 120 mm], [-46 mm, 172 mm], [-150 mm, 172 mm], [-150 mm, 252 mm], [-46 mm, 252 mm], [-46 mm, 420 mm], [-7 mm, 420 mm]]) }
-  cheek_r = extrude(cheek_plan2, 5 mm)
-  // Foot plate, in the shadow under the box
-  sketch foot_plan on xy { foot = rect(100 mm, 90 mm, center: [0, -51 mm]) }
-  foot = extrude(foot_plan, 6 mm)
+  // why: a flat bar takes the weight down to the floor in the depth of the first gypsum layer, so no steel shows under the box
+  sketch post_plan on xy { post = rect(60 mm, 12 mm, center: [0, -6.5 mm]) }
+  post = extrude(post_plan, 690 mm)
+  // Joins the tube to the flat bar
+  sketch seat_plan on xy(690 mm) { seat = rect(60 mm, 45 mm, center: [0, -23.5 mm]) }
+  seat = extrude(seat_plan, 6 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -4,7 +4,7 @@ part "דופן פנימית" {
   color "#dcd9d3"
   made by saw
   param d = 412 mm in 20..700 mm "עומק"
-  param h = 244 mm in 20..3600 mm "גובה"
+  param h = 364 mm in 20..3600 mm "גובה"
   // Every 80 cm, under the top
   sketch plan on xy { outline = rect(18 mm, d, center: [9 mm, -d / 2]) }
   panel = extrude(plan, h)

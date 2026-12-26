@@ -5,7 +5,7 @@ part "פרופיל לד אנכי" {
   bought
   designation "פרופיל לד 14×16 מ״מ, מפזר חלבי, {h:mm} מ״מ"
   param h = 3360 mm in 500..3600 mm "אורך"
-  // why: hidden behind the side of the box, only the light on the slats shows
+  // why: hidden behind the side of the box, only the light on the plain wall shows
   sketch plan on xy { outline = rect(14 mm, 16 mm, center: [7 mm, -8 mm]) }
   light = extrude(plan, h)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

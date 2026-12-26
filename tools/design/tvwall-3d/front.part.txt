@@ -4,7 +4,7 @@ part "חזית מזנון, אלון" {
   color "#cbab80"
   made by saw
   param w = 801 mm in 20..3300 mm "רוחב"
-  param h = 252 mm in 20..3600 mm "גובה"
+  param h = 393 mm in 20..3600 mm "גובה"
   // Drop-down door, push to open; grain runs on along all four
   sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) }
   panel = extrude(face, 18 mm)

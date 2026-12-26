@@ -139,7 +139,7 @@ async function main() {
   if (clampStage(store.get().stageIndex) !== store.get().stageIndex) store.set({ stageIndex: nSteps - 1 }, { record: false });
 
   const app = {
-    data, coords, viewer, registry, store, display, defaults, plotCenter, ground: ctx.ground, tools: {}, activeTool: 'inspect', quantities, lineMats,
+    data, coords, viewer, registry, store, display, defaults, plotCenter, ground: ctx.ground, tools: {}, activeTool: 'inspect', quantities, lineMats, materials,
     sun: new SunController(viewer, coords, display, data.origin.timezone),
   };
   app.sun.center.copy(plotCenter);
@@ -312,6 +312,7 @@ async function main() {
     compass.style.transform = `rotate(${-ang}deg)`;
   }
 
+  app.ui.fan;   // the colours he left on the TV wall (js/ui/fan.js)
   await viewer.hdriReady;
   document.body.classList.remove('loading');
   window.__app = app;

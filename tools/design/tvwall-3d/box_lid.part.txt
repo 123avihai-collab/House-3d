@@ -3,7 +3,7 @@ part "תקרת מזנון שחורה" {
   material "Matt black laminate board 18 mm" (density: 750 kg/m3)
   color "#1c1c1e"
   made by saw
-  param w = 1609 mm in 100..3700 mm "אורך"
+  param w = 1591 mm in 100..3700 mm "אורך"
   param d = 412 mm in 20..700 mm "עומק"
   // Its black edge is the finger gap above the doors
   sketch plan on xy { outline = rect(w, d, center: [w / 2, -d / 2]) }

@@ -7,11 +7,11 @@ const bytes = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
 function drawer({ coords, display, materials }, K) {
   const D = display.facade, mats = new Map(), geos = new Map();
   const mat = (s) => {
-    const k = s.look + s.color; if (mats.has(k)) return mats.get(k); let m;
+    const k = s.look + s.color + (s.role || ''); if (mats.has(k)) return mats.get(k); let m;
     if (s.look === 'stone') { m = materials.get(D.stone).clone(); m.name = D.stone; }
     else if (s.look === 'wood') { m = materials.get(D.wood).clone(); m.name = D.wood; materials.paint(m, s.color); m.roughness = D.look.wood.roughness; }
     else m = new THREE.MeshStandardMaterial({ color: s.color, ...D.look[s.look] });
-    m = indoor(m, D.light); mats.set(k, m); return m;
+    m = indoor(m, K.slab ? D.lightIn : D.light); if (s.role) m.userData.role = s.role; mats.set(k, m); return m;   // role: a part the colour fan can repaint (js/geometry/fan.js)
   };
   const geo = (i, wood) => {
     const k = i + (wood ? 'w' : ''); if (geos.has(k)) return geos.get(k);
@@ -23,7 +23,7 @@ function drawer({ coords, display, materials }, K) {
   let patch; const soft = () => {
     if (patch) return patch; const c = document.createElement('canvas'); c.width = 128; c.height = 1; const x = c.getContext('2d'), G = D.glow;
     for (let i = 0; i < 128; i++) { x.fillStyle = `rgba(255,255,255,${(1 - i / 127) ** G.falloff})`; x.fillRect(i, 0, 1, 1); }
-    return patch = new THREE.MeshBasicMaterial({ color: G.color, map: new THREE.CanvasTexture(c), transparent: true, opacity: G.opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    return patch = new THREE.MeshBasicMaterial({ color: G.color, map: new THREE.CanvasTexture(c), transparent: true, opacity: G.opacity, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, userData: { role: 'light' } });
   };
   const dir = ([E, N]) => new THREE.Vector3(E, 0, -N).normalize();
   return (q, at) => {   // one group, on its place: { originITM, z0Rel, xDir, yDir }
@@ -38,7 +38,7 @@ function drawer({ coords, display, materials }, K) {
         }
         continue;
       }
-      const im = new THREE.InstancedMesh(geo(s.shape, s.look === 'wood'), mat(s), s.places.length);
+      const im = new THREE.InstancedMesh(geo(s.shape, s.look === 'wood' || (s.role && s.role !== 'light')), mat(s), s.places.length);
       s.places.forEach((p, i) => { M.set(p[0], p[3], p[6], p[9] / 1000, p[1], p[4], p[7], p[10] / 1000, p[2], p[5], p[8], p[11] / 1000, 0, 0, 0, 1); im.setMatrixAt(i, M.premultiply(place)); });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.castShadow = im.receiveShadow = !im.material.transparent; g.add(im);
     }

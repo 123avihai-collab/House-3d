@@ -4,7 +4,7 @@ part "גב מזנון" {
   color "#dcd9d3"
   made by saw then cnc_router
   // why: slots low and high, so the electronics get air from the gap above the console
-  sketch face on xz { outline = rect(1609 mm, 280 mm, center: [804.5 mm, 140 mm]) - repeat(rect(300 mm, 40 mm), at: [[400 mm, 60 mm], [1209 mm, 60 mm], [400 mm, 225 mm], [1209 mm, 225 mm]]) }
+  sketch face on xz { outline = rect(1591 mm, 382 mm, center: [795.5 mm, 191 mm]) - repeat(rect(300 mm, 40 mm), at: [[400 mm, 60 mm], [1191 mm, 60 mm], [400 mm, 330 mm], [1191 mm, 330 mm]]) }
   back = extrude(face, 8 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

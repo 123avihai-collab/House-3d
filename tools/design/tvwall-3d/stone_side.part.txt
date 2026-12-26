@@ -3,9 +3,9 @@ part "לוח פורצלן לצד" {
   material "Porcelain slab 6 mm" (density: 2400 kg/m3)
   color "#ddd0bb"
   made by saw then cnc_router
-  param d = 206 mm in 20..700 mm "עומק"
+  param d = 254 mm in 20..700 mm "עומק"
   param h = 2839 mm in 20..3600 mm "גובה"
-  // Side of the box, behind the front slab; stops 88 mm from the wall so the light comes out
+  // Side of the box, behind the front slab; stops 40 mm from the wall so the light comes out
   sketch plan on xy { outline = rect(6 mm, d, center: [3 mm, -d / 2]) }
   panel = extrude(plan, h)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

@@ -4,10 +4,9 @@ part "לוח גבס עם מעברים" {
   color "#cfd3d2"
   made by saw
   param w = 1200 mm in 20..3000 mm "רוחב"
-  param h = 2820 mm in 20..3000 mm "גובה"
-  param bolt = 800 mm in 100..1100 mm "מקום הברגים"
+  param h = 2810 mm in 20..3000 mm "גובה"
   // Passes for the TV bolts and cables
-  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) - repeat(circle(d: 24 mm), at: [[bolt, 922 mm], [bolt, 1322 mm]]) - rect(80 mm, 200 mm, center: [1100 mm, 792 mm]) }
+  sketch face on xz { outline = rect(w, h, center: [w / 2, h / 2]) - repeat(circle(d: 24 mm), at: [[200 mm, 910 mm], [200 mm, 1310 mm], [1000 mm, 910 mm], [1000 mm, 1310 mm]]) - rect(80 mm, 200 mm, center: [410.5 mm, 780 mm]) }
   panel = extrude(face, 25 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

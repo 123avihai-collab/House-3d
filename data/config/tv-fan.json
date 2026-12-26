@@ -1,0 +1,530 @@
+{
+ "_doc": "מניפת צבעים לקיר הטלוויזיה (js/ui/fan.js, js/geometry/fan.js). צבעים וטקסטורות לתצוגה בלבד, לא מוצרים ולא מק\"טים. הדוגמיות: tools/design/make_swatches.py",
+ "status": "provisional",
+ "source": "בקשת אביחי 26.12.2026: \"אופציה של מניפה, כדי לראות איך אני מחליף צבעים ומה יפה\". הטקסטורות: assets/CREDITS.json",
+ "layer": "tvWall",
+ "item": "TV-PANELS",
+ "title": "מניפת צבעים: קיר טלוויזיה",
+ "window": {
+  "w": 380,
+  "h": 640
+ },
+ "view": {
+  "back_m": 6.2,
+  "side_m": -0.7,
+  "eye_m": 1.6,
+  "look_m": 1.75,
+  "max_m": 8.5,
+  "fit": 1.08,
+  "phoneMax_m": 6.4
+ },
+ "roles": [
+  {
+   "id": "wall",
+   "label": "חיפוי הקיר",
+   "options": [
+    {
+     "id": "trav-light",
+     "label": "טרוורטין בהיר",
+     "family": "אבן",
+     "texture": "assets/textures/travertine_slab",
+     "size_m": 1,
+     "tint": "#fdf4e6",
+     "roughness": 0.5,
+     "slab": true,
+     "joint": "#afa18c"
+    },
+    {
+     "id": "trav-white",
+     "label": "טרוורטין שמנת",
+     "family": "אבן",
+     "texture": "assets/textures/travertine_slab",
+     "size_m": 1,
+     "tint": "#ffffff",
+     "roughness": 0.5,
+     "slab": true,
+     "gain": 1.18,
+     "joint": "#beb6a8"
+    },
+    {
+     "id": "trav-warm",
+     "label": "טרוורטין חם",
+     "family": "אבן",
+     "texture": "assets/textures/travertine_slab",
+     "size_m": 1,
+     "tint": "#e8cfa8",
+     "roughness": 0.5,
+     "slab": true,
+     "joint": "#a08865"
+    },
+    {
+     "id": "trav-grey",
+     "label": "טרוורטין אפור",
+     "family": "אבן",
+     "texture": "assets/textures/travertine_slab",
+     "size_m": 1,
+     "tint": "#b4b4b4",
+     "roughness": 0.5,
+     "slab": true,
+     "joint": "#7c766c"
+    },
+    {
+     "id": "trav-gold",
+     "label": "טרוורטין דבש",
+     "family": "אבן",
+     "texture": "assets/textures/travertine_009",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.5,
+     "joint": "#b2a288"
+    },
+    {
+     "id": "508",
+     "label": "אבן המטבח 508",
+     "family": "אבן",
+     "texture": "assets/textures/kitchen_stone_508",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.4,
+     "joint": "#c3bfba"
+    },
+    {
+     "id": "marble-light",
+     "label": "שיש אפור בהיר",
+     "family": "אבן",
+     "texture": "assets/textures/marble_012",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.35,
+     "joint": "#aaaaad"
+    },
+    {
+     "id": "marble-greige",
+     "label": "שיש חום בהיר",
+     "family": "אבן",
+     "texture": "assets/textures/marble_020",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.35,
+     "joint": "#8d8177"
+    },
+    {
+     "id": "marble-black",
+     "label": "שיש שחור",
+     "family": "אבן",
+     "texture": "assets/textures/marble_016",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.3,
+     "joint": "#2f302f"
+    },
+    {
+     "id": "micro-sand",
+     "label": "מיקרוצמנט חול",
+     "family": "טיח וצבע",
+     "texture": "assets/textures/concrete_016",
+     "size_m": 5,
+     "tint": "#ffdcb4",
+     "roughness": 0.75,
+     "gain": 2.6,
+     "joint": "#998a73"
+    },
+    {
+     "id": "micro-grey",
+     "label": "מיקרוצמנט אפור",
+     "family": "טיח וצבע",
+     "texture": "assets/textures/concrete_016",
+     "size_m": 5,
+     "tint": "#fff4ea",
+     "roughness": 0.75,
+     "gain": 2.1,
+     "joint": "#8b8b89"
+    },
+    {
+     "id": "white",
+     "label": "לבן חם",
+     "family": "טיח וצבע",
+     "color": "#efeae0",
+     "roughness": 0.85,
+     "joint": "#efeae0"
+    },
+    {
+     "id": "sand",
+     "label": "חול",
+     "family": "טיח וצבע",
+     "color": "#d9cbb4",
+     "roughness": 0.85,
+     "joint": "#d9cbb4"
+    },
+    {
+     "id": "greige",
+     "label": "גרייז",
+     "family": "טיח וצבע",
+     "color": "#b9aea0",
+     "roughness": 0.85,
+     "joint": "#b9aea0"
+    },
+    {
+     "id": "clay",
+     "label": "חימר",
+     "family": "טיח וצבע",
+     "color": "#b58a6c",
+     "roughness": 0.85,
+     "joint": "#b58a6c"
+    },
+    {
+     "id": "olive",
+     "label": "ירוק זית",
+     "family": "טיח וצבע",
+     "color": "#7d8068",
+     "roughness": 0.85,
+     "joint": "#7d8068"
+    },
+    {
+     "id": "blue",
+     "label": "כחול עמוק",
+     "family": "טיח וצבע",
+     "color": "#33465a",
+     "roughness": 0.85,
+     "joint": "#33465a"
+    },
+    {
+     "id": "char",
+     "label": "פחם",
+     "family": "טיח וצבע",
+     "color": "#3a3b3d",
+     "roughness": 0.85,
+     "joint": "#3a3b3d"
+    },
+    {
+     "id": "oak",
+     "label": "אלון טבעי",
+     "family": "עץ",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#cbab80",
+     "roughness": 0.6,
+     "joint": "#8e7759",
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    },
+    {
+     "id": "walnut",
+     "label": "אגוז",
+     "family": "עץ",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#6f4e38",
+     "roughness": 0.6,
+     "joint": "#4d3627",
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    }
+   ]
+  },
+  {
+   "id": "doors",
+   "label": "דלתות המזנון",
+   "options": [
+    {
+     "id": "oak",
+     "label": "אלון כמו המטבח",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#cbab80",
+     "roughness": 0.6,
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    },
+    {
+     "id": "oak-light",
+     "label": "אלון בהיר",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#e6d0ab",
+     "roughness": 0.6,
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    },
+    {
+     "id": "oak-smoke",
+     "label": "אלון מעושן",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#8f7355",
+     "roughness": 0.6,
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    },
+    {
+     "id": "walnut",
+     "label": "אגוז",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#6f4e38",
+     "roughness": 0.6,
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    },
+    {
+     "id": "white",
+     "label": "לבן מט",
+     "color": "#f1efea",
+     "roughness": 0.55
+    },
+    {
+     "id": "cream",
+     "label": "שמנת",
+     "color": "#e6dcc8",
+     "roughness": 0.55
+    },
+    {
+     "id": "greige",
+     "label": "גרייז",
+     "color": "#b9aea0",
+     "roughness": 0.55
+    },
+    {
+     "id": "clay",
+     "label": "חימר",
+     "color": "#a97f63",
+     "roughness": 0.55
+    },
+    {
+     "id": "olive",
+     "label": "ירוק זית",
+     "color": "#74785f",
+     "roughness": 0.55
+    },
+    {
+     "id": "blue",
+     "label": "כחול עמוק",
+     "color": "#33465a",
+     "roughness": 0.55
+    },
+    {
+     "id": "char",
+     "label": "פחם",
+     "color": "#3f4042",
+     "roughness": 0.55
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "label": "משטח המזנון",
+   "options": [
+    {
+     "id": "quartz",
+     "label": "קוורץ בהיר",
+     "color": "#e9e4da",
+     "roughness": 0.3
+    },
+    {
+     "id": "508",
+     "label": "אבן המטבח 508",
+     "texture": "assets/textures/kitchen_stone_508",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.3
+    },
+    {
+     "id": "trav",
+     "label": "טרוורטין",
+     "texture": "assets/textures/travertine_009",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.4
+    },
+    {
+     "id": "oak",
+     "label": "אלון",
+     "texture": "assets/textures/oak_veneer_01",
+     "size_m": 1.83,
+     "tint": "#cbab80",
+     "roughness": 0.6,
+     "mean": [
+      0.359,
+      0.211,
+      0.097
+     ],
+     "gain": 0.62
+    },
+    {
+     "id": "grey",
+     "label": "שיש אפור בהיר",
+     "texture": "assets/textures/marble_012",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.3
+    },
+    {
+     "id": "black",
+     "label": "שיש שחור",
+     "texture": "assets/textures/marble_016",
+     "size_m": 2.4,
+     "tint": "#ffffff",
+     "roughness": 0.3
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "label": "תאורה",
+   "options": [
+    {
+     "id": "warm",
+     "label": "חם מאוד 2700K",
+     "light": "#ffb060"
+    },
+    {
+     "id": "soft",
+     "label": "חם 3000K",
+     "light": "#ffc98a"
+    },
+    {
+     "id": "neutral",
+     "label": "ניטרלי 4000K",
+     "light": "#ffeed6"
+    },
+    {
+     "id": "off",
+     "label": "כבוי",
+     "light": null
+    }
+   ]
+  }
+ ],
+ "start": {
+  "wall": "trav-light",
+  "doors": "oak",
+  "top": "quartz",
+  "light": "warm"
+ },
+ "mixes": [
+  {
+   "id": "proposal",
+   "label": "ההצעה הנוכחית",
+   "pick": {
+    "wall": "trav-light",
+    "doors": "oak",
+    "top": "quartz",
+    "light": "warm"
+   }
+  },
+  {
+   "id": "kitchen",
+   "label": "כמו המטבח",
+   "pick": {
+    "wall": "508",
+    "doors": "oak",
+    "top": "508",
+    "light": "soft"
+   }
+  },
+  {
+   "id": "cream",
+   "label": "שמנת ואלון בהיר",
+   "pick": {
+    "wall": "trav-white",
+    "doors": "oak-light",
+    "top": "quartz",
+    "light": "soft"
+   }
+  },
+  {
+   "id": "honey",
+   "label": "דבש ולבן",
+   "pick": {
+    "wall": "trav-gold",
+    "doors": "white",
+    "top": "quartz",
+    "light": "warm"
+   }
+  },
+  {
+   "id": "micro",
+   "label": "מיקרוצמנט ואגוז",
+   "pick": {
+    "wall": "micro-sand",
+    "doors": "walnut",
+    "top": "trav",
+    "light": "warm"
+   }
+  },
+  {
+   "id": "greige",
+   "label": "גרייז שקט",
+   "pick": {
+    "wall": "marble-greige",
+    "doors": "greige",
+    "top": "quartz",
+    "light": "soft"
+   }
+  },
+  {
+   "id": "grey",
+   "label": "אפור ואלון",
+   "pick": {
+    "wall": "marble-light",
+    "doors": "oak",
+    "top": "grey",
+    "light": "neutral"
+   }
+  },
+  {
+   "id": "dark",
+   "label": "כהה ודרמטי",
+   "pick": {
+    "wall": "marble-black",
+    "doors": "walnut",
+    "top": "black",
+    "light": "warm"
+   }
+  },
+  {
+   "id": "sand",
+   "label": "חול ואלון",
+   "pick": {
+    "wall": "sand",
+    "doors": "oak",
+    "top": "508",
+    "light": "warm"
+   }
+  },
+  {
+   "id": "olive",
+   "label": "זית ואלון",
+   "pick": {
+    "wall": "olive",
+    "doors": "oak-light",
+    "top": "quartz",
+    "light": "warm"
+   }
+  }
+ ]
+}

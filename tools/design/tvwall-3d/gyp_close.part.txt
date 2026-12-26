@@ -1,0 +1,12 @@
+partdown 3
+part "גבס פנימי, סוגר מאחורי הלד" {
+  material "Gypsum board" (density: 800 kg/m3)
+  color "#cfd3d2"
+  made by saw
+  param d = 234 mm in 20..700 mm "עומק"
+  param h = 2160 mm in 20..3000 mm "גובה"
+  // why: behind the light, so nobody sees the steel through the slot; one layer, painted white
+  sketch plan on xy { outline = rect(12.5 mm, d, center: [6.25 mm, -d / 2]) }
+  panel = extrude(plan, h)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

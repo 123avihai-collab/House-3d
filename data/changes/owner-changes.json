@@ -180,7 +180,9 @@
    "addedLabel": "גרם בטון – הצעה, ממתין לתוכנית",
    "defaultOn": false,
    "showStep": "stairsPour",
-   "proposalStatus": "pending"
+   "proposalStatus": "pending",
+   "decided": true,
+   "decidedNote": "26.12.2026, אביחי: מדרגות בטון, בלי מדרגות מרחפות. מוצג בכל מצב, גם ב\"בית גמור\" ובמצב תוכנית. עדיין לאישור אדריכל וקונסטרוקטור. מרחפות: רק בלחיצה על המתג בלשונית \"תצוגה\"."
   },
   {
    "id": "OC-4",

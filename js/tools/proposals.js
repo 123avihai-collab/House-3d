@@ -53,7 +53,8 @@ export class Proposals {
   // is the proposal of change id shown now? approved: always; rejected: never; pending: in proposals mode (unless hidden one by one)
   proposalOn(id, s = this.app.store.get()) {
     const st = this.status(id);
-    return st === 'approved' || (st === 'pending' && !!s.proposals && s.proposalShow?.[id] !== false);
+    // decided: Avihai chose it, and it waits only for the professionals: shown in every mode (OC-3, 26.12.2026: the finished house showed the floating stairs)
+    return st === 'approved' || (st === 'pending' && (!!s.proposals || !!this.byId[id].decided) && s.proposalShow?.[id] !== false);
   }
   // registry: does the 'changed' variant of change id show?
   changedShown(id, s) {

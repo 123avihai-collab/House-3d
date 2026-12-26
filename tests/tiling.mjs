@@ -129,6 +129,7 @@ await Promise.all([['desktop', { viewport: { width: 1500, height: 900 }, acceptD
   const d = await dl;
   let xlsx = 0;
   if (d) { const p = await d.path(); const buf = fs.readFileSync(p); xlsx = buf.length; if (buf[0] !== 0x50 || buf[1] !== 0x4b) fail(name, 'export is not an xlsx'); } else fail(name, 'no export download');
+  await page.evaluate(() => { window.__app.viewer.paused = false; });
   if (shotsDir) { fs.mkdirSync(shotsDir, { recursive: true }); for (const k of ['central', 'outdoor', 'pool']) { await page.evaluate((id) => window.__app.ui.openTiles(id), k); await page.waitForTimeout(900); await page.screenshot({ path: path.join(shotsDir, `tiles-${name}-${k}.png`) }); } }
   console.log(name, JSON.stringify({ ...info, bad: undefined, ext: undefined, xlsx, pool: [pool.items0, pool.q?.total] }));
   const errs = errors.filter(e => !/favicon/.test(e)); if (errs.length) fail(name, 'console errors', errs.slice(0, 5)); await ctx.close();

@@ -334,6 +334,26 @@
    }
   },
   {
+   "id": "railings",
+   "name": "מעקות זכוכית: קומה א' ומדרגות",
+   "word": "מעקות",
+   "design": "מעקות זכוכית לקומה א׳ ולמדרגות",
+   "link": "https://claude.ai/artifact/5ACSJMHwWmEoKFwjhvQUmd",
+   "slug": "21ad4bdf-254f-42ac-a07e-a1b518439b50",
+   "state": "none",
+   "inModel": "עוד לא במודל. בלי המדרגות למרתף, שם ייבחר מעקה אחר.",
+   "layers": [],
+   "tool": null,
+   "synced": null,
+   "area": "in",
+   "work": "build",
+   "missing": "אישור שלך לעיצוב, קונסטרוקטור לעיגון, ואדריכל למדרגות הבטון (OC-3)",
+   "chat": {
+    "label": "מעקות זכוכית",
+    "link": "https://claude.ai/code/session_012mX9nu6m1jxKUjVVpM11W3"
+   }
+  },
+  {
    "id": "cladding",
    "name": "חיפוי דמוי עץ: דוגמה",
    "word": "חיפוי אלומיניום",

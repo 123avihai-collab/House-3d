@@ -4,7 +4,7 @@ import { shown, idOf } from '../core/names.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { Snapper, elementAxes, elementBox, elementOf } from './snap.js';
+import { Snapper, houseAxes, elementAxes, elementBox, elementOf } from './snap.js';
 
 // Dimensions tool: click a component -> its dimensions, reinforcement (rebar sheets), source, and distances from the clicked
 // point to the nearest lot lines and to the nearest concrete walls at that level.
@@ -21,7 +21,7 @@ export class InspectTool {
   clear() { for (const o of this.group.children) if (o.userData.own) o.geometry.dispose(); this.group.clear(); this.marked = null; this.app.viewer.invalidate(); }
   // the whole element that was clicked, over its full length / width / height (Avihai 22.12.2026): its edges, and in
   // the remote's mode also its own geometry in the mark colour – strong where it is seen, faint where it runs behind / inside others. No copy of the geometry.
-  mark(comp) {
+  mark(comp, hit) {
     const C = this.app.display.highlight, root = comp?.object; if (!root || C.skipLayers.includes(comp.tags.layer)) return;
     this.mats ||= { seen: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }),
       behind: new THREE.MeshBasicMaterial({ color: C.color, transparent: true, opacity: C.behindOpacity, depthWrite: false, depthTest: false }),
@@ -35,6 +35,12 @@ export class InspectTool {
       const inv = root.matrixWorld.clone().invert(), bx = new THREE.Box3(), one = new THREE.Box3(); root.traverse((o) => { if (o.isMesh && !o.userData.sectionCap) { o.geometry.computeBoundingBox(); bx.union(one.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld.clone().premultiply(inv))); } });
       const s = bx.getSize(new THREE.Vector3()), c = bx.getCenter(new THREE.Vector3()), q = new THREE.BoxGeometry(s.x, s.y, s.z).translate(c.x, c.y, c.z), e = new THREE.EdgesGeometry(q); frame(e.attributes.position.array, root); q.dispose(); e.dispose(); return;
     }
+    // one sheet over a whole floor (plaster, putty, cladding) is thousands of edges: only the wall that was clicked gets a frame; a machine or a toilet gets one box (Avihai 26.12.2026)
+    let count = lines.reduce((n, l) => n + (l.geometry.index?.count ?? l.geometry.attributes.position.count) / 2, 0);
+    if (!lines.length) root.traverse((o) => { if (o.isMesh && o.visible && !o.userData.sectionCap && !o.isInstancedMesh && o.geometry?.attributes?.position) count += (this.snap.edgesOf(o.geometry)?.pos.length || 0) / 6; });
+    const world = { matrixWorld: new THREE.Matrix4() };
+    if (C.boxLayers.includes(comp.tags.layer)) return frame(this.houseBox(root), world);
+    if (comp.tags.system === 'finishes' && count > C.maxEdges) return frame(this.pieceFrame(hit) || this.houseBox(root), world);
     for (const l of lines) { const g = l.geometry.index ? l.geometry.toNonIndexed() : l.geometry; frame(g.attributes.position.array, l); if (g !== l.geometry) g.dispose(); }
     // a frame only. The full colour stays for the screen that is run from the remote, seen from far (Avihai 24.12.2026: "מסגרת בלבד, בלי הקיר השקוף הכתום")
     const full = document.body.matches('.house-only, .remote');
@@ -50,6 +56,29 @@ export class InspectTool {
       const E = this.snap.edgesOf(o.geometry); if (!E) return;
       frame(E.pos, o);
     });
+  }
+  axisX() { const a = THREE.MathUtils.degToRad(houseAxes(this.app.data, this.app.display.measure?.axisHistogramBinDeg ?? 0.5).deg); return new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)); }
+  // the 12 edges of the box around an element, along the walls of the house
+  houseBox(root) {
+    const U = [this.axisX(), new THREE.Vector3(0, 1, 0)]; U.push(new THREE.Vector3().crossVectors(U[0], U[1])); const lo = [Infinity, Infinity, Infinity], hi = lo.map(v => -v), v = new THREE.Vector3(), M = new THREE.Matrix4();
+    root.traverse((o) => { const P = o.isMesh && o.visible && !o.userData.sectionCap && o.geometry?.attributes?.position; if (!P) return;
+      for (let k = 0, n = o.isInstancedMesh ? o.count : 1; k < n; k++) { if (o.isInstancedMesh) { o.getMatrixAt(k, M); M.premultiply(o.matrixWorld); } else M.copy(o.matrixWorld);
+        for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); U.forEach((u, j) => { const d = v.dot(u); lo[j] = Math.min(lo[j], d); hi[j] = Math.max(hi[j], d); }); } } });
+    const at = (c) => { const p = new THREE.Vector3(); U.forEach((u, j) => p.addScaledVector(u, c >> j & 1 ? hi[j] : lo[j])); return p.toArray(); }, out = [];
+    for (let c = 0; c < 8; c++) for (let j = 0; j < 3; j++) if (!(c >> j & 1)) out.push(...at(c), ...at(c | 1 << j));
+    return out;
+  }
+  // the flat piece under the click: the triangles of its plane that touch each other, and one rectangle around them
+  pieceFrame(hit) {
+    const o = hit?.object, g = o?.geometry, P = g?.attributes?.position; if (hit?.faceIndex == null || !P || o.isInstancedMesh) return null;
+    const T = this.app.display.highlight.pieceGap_m, ix = (i) => g.index ? g.index.getX(i) : i, V = [0, 1, 2].map(() => new THREE.Vector3()), tri = (f) => { V.forEach((v, k) => v.fromBufferAttribute(P, ix(f * 3 + k)).applyMatrix4(o.matrixWorld)); return V; };
+    const nor = (t) => new THREE.Vector3().crossVectors(t[1].clone().sub(t[0]), t[2].clone().sub(t[0])).normalize(), n = nor(tri(hit.faceIndex)), d = n.dot(V[0]), up = new THREE.Vector3(0, 1, 0);
+    const u = Math.abs(n.y) > 0.9 ? this.axisX() : up.clone().cross(n).normalize(), w = n.clone().cross(u).normalize(), R = []; let start = -1;
+    for (let f = 0, F = (g.index?.count ?? P.count) / 3; f < F; f++) { const t = tri(f); if (t.some(v => Math.abs(n.dot(v) - d) > T)) continue; const a = t.map(v => v.dot(u)), b = t.map(v => v.dot(w)); if (f === hit.faceIndex) start = R.length; R.push([Math.min(...a), Math.max(...a), Math.min(...b), Math.max(...b)]); }
+    if (start < 0) return null; const B = [...R[start]], left = new Set(R.keys()), q = [start]; left.delete(start);
+    while (q.length) { const r = R[q.pop()]; for (const i of left) { const s = R[i]; if (s[0] <= r[1] + T && s[1] >= r[0] - T && s[2] <= r[3] + T && s[3] >= r[2] - T) { left.delete(i); q.push(i); B[0] = Math.min(B[0], s[0]); B[1] = Math.max(B[1], s[1]); B[2] = Math.min(B[2], s[2]); B[3] = Math.max(B[3], s[3]); } } }
+    const c = [[0, 2], [1, 2], [1, 3], [0, 3]].map(([i, j]) => n.clone().multiplyScalar(d).addScaledVector(u, B[i]).addScaledVector(w, B[j]).toArray());
+    return c.flatMap((p, i) => [...p, ...c[(i + 1) % 4]]);
   }
   // the info card of a registry item without a clicked point (search results, rebar checklist)
   showFor(comp) {
@@ -85,7 +114,7 @@ export class InspectTool {
     this.clear();
     if (!hit) { this.app.ui.showInfo(null); this.app.labels?.select(null); return; }
     const comp = hit.object.userData.component;
-    this.app.labels?.select(comp); this.mark(comp);
+    this.app.labels?.select(comp); this.mark(comp, hit);
     const { coords } = this.app;
     const P = coords.fromLocal(hit.point);
     const rows = [];

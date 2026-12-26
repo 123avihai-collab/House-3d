@@ -38,6 +38,7 @@ export class Proposals {
     this.marked = [...this.queries, ...this.gaps, ...this.held, ...this.unsure];
     this.qById = Object.fromEntries(this.marked.map(c => [c.id, c]));
     this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -1 });   // below the plaster (-2), and no slope factor: it drew dashed lines through walls
+    this.paintM = this.markM.clone(); Object.assign(this.paintM, { side: THREE.DoubleSide, polygonOffsetFactor: -1, polygonOffsetUnits: -8 });   // over the tiles, which are pulled forward themselves
     // inside the house a red paint hides the thing itself (Avihai 24.12.2026: "מה אני צריך את הקווים האלה באמצע הבית"): these keep their own look,
     // without red lines, and only the tag says that the value is not verified / waits for approval (display.json proposals.soft*)
     this.softL = new Set(P.softLayers || []); this.softC = new Set(P.softChanges || []); this.paintC = new Set(P.paintChanges || []); this.paintWith = P.paintWith || {};
@@ -113,7 +114,7 @@ export class Proposals {
     // painted red all over, with what lies on it (display.json proposals.paintChanges): the concrete stair, which the plans do not show (Avihai 26.12.2026)
     if (this.paintC.has(it._oc.id) && (it.meta.variant?.show === 'changed' || this.paintWith[it.meta.id])) {
       const ms = []; it.object.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.userData.sectionCap && !it._oc.basic.includes(o)) ms.push(o); });
-      for (const o of ms) { const m = new THREE.Mesh(o.geometry, this.markM); m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; m.visible = false; o.add(m); it._oc.basic.push(m); }
+      for (const o of ms) { const m = new THREE.Mesh(o.geometry, this.paintM); m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; m.visible = false; o.add(m); it._oc.basic.push(m); }
       it._oc.ghost = false; it._oc.soft = false; return;
     }
     const q = this.markOf(it); if (q) { this.addMark(it, q); return; }

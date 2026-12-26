@@ -473,7 +473,7 @@
  },
  "highlight": {
   "_doc": "js/tools/inspect.js: האלמנט שנלחץ מסומן במלואו (אורך, רוחב, גובה), גם מאחורי אלמנטים אחרים – אביחי 22.12.2026. ערכי תצוגה בלבד. מסגרת בלבד במצב רגיל, צבע מלא רק כשהמסך נשלט מהשלט (אביחי 24.12.2026). skipLayers: משטחי קרקע, שסימון שלהם צובע את כל המגרש",
-  "color": "#ff8a1f", "edgeColor": "#ff7a00", "opacity": 0.85, "behindOpacity": 0.35, "edgeWidth_px": 3.5,
+  "color": "#ff8a1f", "edgeColor": "#ff7a00", "opacity": 0.85, "behindOpacity": 0.35, "edgeWidth_px": 3.5, "maxEdges": 400, "pieceGap_m": 0.01, "_pieces": "גמר שמצויר כיריעה אחת לכל הקומה (יותר מ-maxEdges קווים): מסגרת רק סביב הקיר שנלחץ. boxLayers: מסגרת קופסה אחת (אביחי 26.12.2026)", "boxLayers": ["hvacUnits", "hvacRoof", "hvacGrilles", "basins", "basinsInset", "toilets", "showers", "baths", "wcFrames", "unitFixtures", "unitStuds"],
   "skipLayers": ["shutters", "topoPlanned", "topoExisting2025", "existingOverlay", "backfill", "earthworks", "excavation"]
  },
  "inside": {
@@ -542,7 +542,8 @@
   "_doc": "כפתור \"מלמעלה\" בסרגל (אביחי 26.12.2026, js/tools/navigation.js topView): cut = הקומה שנחתכת, rooms = החדרים שממלאים את המסך (data/architecture/rooms.json), cutAbove_m = גובה החתך מעל הריצוף (תצוגה בלבד), margin = שוליים",
   "always": ["stairs", "stairsProposal", "stairsLight"],
   "cutAbove_m": 2.0,
-  "margin": 1.12,
+  "margin": 1.05,
+  "clear_px": [84, 66],
   "items": [
    {"id": "unit", "label": "יחידת הדיור", "cut": "unit"},
    {"id": "parents", "label": "יחידת ההורים", "cut": "ground", "rooms": ["ground@179596.50,576247.50", "ground@179593.00,576246.75"]},

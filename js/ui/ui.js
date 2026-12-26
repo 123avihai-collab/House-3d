@@ -459,14 +459,9 @@ export class UI {
   }
   // the house from above, one press each (Avihai 26.12.2026: "נתחיל ממבט על... יחידת הדיור, יחידת ההורים, קומת הקרקע, קומה א' וגג"): js/tools/navigation.js topView
   drawTops(box) {
-    const { app } = this, N = app.nav, s = app.store.get(), cur = N.topNow(), cut = Object.values(s.floors).some(f => f.ceiling === false);
+    const N = this.app.nav, cur = N.topNow();
     box.replaceChildren(h('b', {}, 'מבט מלמעלה'), ...N.topViews().map(v => h('button', { class: 'q-row' + (cur === v.id ? ' on' : ''), 'data-top': v.id, onclick: () => N.topView(v.id) }, v.label)),
-      h('button', { class: 'q-row', 'data-top': 'back', onclick: () => N.topView(null) }, 'חזרה לבית השלם'),
-      h('button', { class: 'q-row' + (cut ? ' on' : ''), 'data-top': 'ceiling', title: 'מסיר את התקרה של הקומה העליונה שמוצגת, מכל זווית', onclick: () => this.cutCeiling(!cut) }, 'בלי תקרה עליונה'));
-  }
-  cutCeiling(on) {
-    const S = this.app.store, F = S.get().floors, top = this.app.data.tags.floors.filter(f => f.level != null && F[f.id]?.visible !== false).sort((a, b) => b.level - a.level)[0]?.id;
-    S.set({ floors: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, { ...f, slab: true, ceiling: !(on && k === top) }])) }, { label: 'floorMode' });
+      h('button', { class: 'q-row', 'data-top': 'back', onclick: () => N.topView(null) }, 'חזרה לבית השלם'));
   }
   drawQuick() {
     if (this.quickBox?.dataset.kind === 'openings') return this.drawOpenings(this.quickBox);

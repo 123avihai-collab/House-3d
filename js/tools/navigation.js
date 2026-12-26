@@ -65,7 +65,8 @@ export class Navigation {
     const a = THREE.MathUtils.degToRad(houseAxes(data, this.app.display.measure?.axisHistogramBinDeg ?? 0.5).deg), c = Math.cos(a), n = Math.sin(a), P = [], fl = data.tags.floors.find(f => f.id === (v.cut || v.floor))?.level ?? 0;
     for (const r of data.rooms.rooms) if (v.rooms ? v.rooms.includes(r.key) : r.floor === (v.frame || v.cut)) for (const q of r.ringITM) { const p = coords.toLocal(q[0], q[1], coords.H0 + fl); P.push([p.x * c - p.z * n, p.x * n + p.z * c]); }
     const R = [0, 1].map(i => [Math.min(...P.map(p => p[i])), Math.max(...P.map(p => p[i]))]), [u, w] = R.map(r => (r[0] + r[1]) / 2), [W, D] = R.map(r => (r[1] - r[0]) * T.margin), cam = viewer.camera;
-    const t = new THREE.Vector3(u * c + w * n, lvl ?? fl, -u * n + w * c), k = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), d = Math.max(D / k, W / (k * cam.aspect));
+    const t = new THREE.Vector3(u * c + w * n, lvl ?? fl, -u * n + w * c), k = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), E = viewer.container, w0 = E.clientWidth, h0 = E.clientHeight, dk = viewer.dock || {},   // the free part of the picture: without the panel and the bars
+      fw = Math.max(0.3, (w0 - (dk.right || 0) - 2 * T.clear_px[0]) / w0), fh = Math.max(0.3, (h0 - (dk.bottom || 0) - 2 * T.clear_px[1]) / h0), d = Math.max(D / (k * fh), W / (k * cam.aspect * fw));
     viewer.flyTo(t, new THREE.Vector3(t.x + n * d * 1e-3, t.y + d, t.z + c * d * 1e-3));
   }
   // stand in a bathroom as it looks when it is done (display.json fixtures.roomView: the layers), eyes on its middle, ready to walk on

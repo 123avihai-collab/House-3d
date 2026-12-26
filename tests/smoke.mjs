@@ -180,7 +180,9 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
     info.ownerChange = await page.evaluate(() => {
       const a = window.__app, P = a.proposals; if (!P?.list.length) return 'none';
       const L = { ...a.store.get().layers }; for (const k in L) L[k] = true;
+      const vis0 = (show) => a.registry.items.filter(i => i.meta.variant?.change === 'OC-3' && i.meta.variant.show === show && i.object.visible).length;
       a.store.set({ stageIndex: a.data.tags.sequence.length - 1, layers: L, proposals: false, proposalShow: {} });
+      const stair = [vis0('changed'), vis0('original')]; a.store.set({ proposalShow: { 'OC-3': false } }); stair.push(vis0('changed'), vis0('original')); a.store.set({ proposalShow: {} });   // decided: concrete also in plan mode, floating only by the switch
       const red = new Set([a.display.framing.ownerChangeColor, a.display.framing.ownerChangeRemovedColor].map(c => parseInt(c.slice(1), 16)));
       const redShown = () => { let n = 0; for (const it of a.registry.items) { if (!it.object.visible || !it._oc?.id) continue;
         it.object.traverse(o => { if (o.visible && o.material && !Array.isArray(o.material) && o.material.color && red.has(o.material.color.getHex())) n++; });
@@ -197,8 +199,8 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       P.live['OC-4'] = 'rejected'; a.store.set({ proposals: true });
       const rej = { oc4c: vis('OC-4', 'changed'), oc4o: vis('OC-4', 'original') };
       delete P.live['OC-4']; a.store.set({ proposals: false });
-      const r = { plan, prop, one, appr, rej };
-      const ok = plan.red === 0 && plan.oc4c === 0 && plan.oc4o > 0 && plan.oc12o === 0 && prop.red > 0 && prop.oc4c > 0 && prop.oc4o === 0 && prop.oc12o > 0
+      const r = { plan, prop, one, appr, rej, stair };
+      const ok = stair[0] > 0 && stair[1] === 0 && stair[2] === 0 && stair[3] > 0 && plan.red === 0 && plan.oc4c === 0 && plan.oc4o > 0 && plan.oc12o === 0 && prop.red > 0 && prop.oc4c > 0 && prop.oc4o === 0 && prop.oc12o > 0
         && one.oc4c === 0 && one.oc4o > 0 && appr.oc4c > 0 && appr.oc4o === 0 && appr.red === 0 && rej.oc4c === 0 && rej.oc4o > 0;
       return ok ? 'ok' : JSON.stringify(r);
     });

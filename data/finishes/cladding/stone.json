@@ -79,19 +79,6 @@
   "plugTint": "#8d8f8c",
   "steelTint": "#d8dde2",
   "nylonTint": "#c9803a",
-  "detail": {
-   "owner": "PW7",
-   "from_m": 4.2,
-   "width_m": 2.6,
-   "gap_m": 0.16,
-   "colors": {
-    "concrete": "#9b9c98",
-    "render": "#c9c3b4",
-    "adhesive": "#e3e1da"
-   },
-   "_doc": "תצוגת פירוק להמחשה: כל שכבה מורחקת gap מהשכבה שמתחתיה",
-   "step_m": 0.42
-  },
   "groutTint": "#74757a",
   "groutRecess_m": 0.003
  },

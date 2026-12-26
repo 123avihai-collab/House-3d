@@ -1,12 +1,11 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { layoutRule, layoutFull, skyline, anchorOf, stoneWeight } from './stoneLayout.js';
 
 // Stone cladding on the street side of the front wall (data/finishes/cladding/stone.json + the claddingStone surfaces of
 // data/finishes/cladding/surfaces.json). Two ways on the same wall: by the neighbourhood detail (stone up to 65 cm above the
 // paving, plaster over it, layer claddingStone) and stone over the whole wall (claddingStoneFull, an alternative – the first
-// yields to it). Plus the anchors (claddingAnchors) and the layers pulled apart (claddingDetail). Every size comes from the data.
+// yields to it). Plus the anchors (claddingAnchors). Every size comes from the data.
 export function buildStoneCladding(F, items) {
   const { ctx } = F, { coords, data, ground, materials } = ctx, S = data.claddingStone, st = S.stone, tile = st.tile, cp = st.coping, J = st.joint_m, A = S.anchor, HT = S.height, PL = S.plaster, DS = S.display;
   const H0 = coords.H0, X = (E) => E - coords.E0, Z = (N) => -(N - coords.N0), cm = (v, d = 1) => +(v * 100).toFixed(d);
@@ -101,26 +100,5 @@ export function buildStoneCladding(F, items) {
       rows: [['כמות', `${anchors.length}`], ['חובה לפי התקן', `${req}`], ['עוגן', A.name], ['עומק בבטון', `${cm(-d0)} ס"מ (מינימום ${cm(A.minEmbed_m)})`], ['אורך', A.lengthWhy], ['כוח שליפה', `לפחות ${A.pullOut_N} ניוטון`], ['משקל אבן', `כ-${kg.toFixed(1)} ק"ג, צלע ${cm(tile.length_m, 0)} ס"מ: עוגן אחד מספיק (שני עוגנים: ${A.secondIf})`]], note: `${A.rule}. ${A.headWhy}.` }, { ...base, layer: 'claddingAnchors' }]);
   };
   make('rule'); make('full');
-
-  // the layers pulled apart in front of the wall (display only)
-  const D = DS.detail, w = W.find(x => x.id === D.owner);
-  if (w) {
-    const g = new THREE.Group(), P = tile.length_m + J, M = tile.height_m + J, zt = w.street(D.from_m) + HT.rule_m + 0.1, zb = zt - 2 * M + J; let d = face + D.gap_m, i = 0;
-    const label = (t, u, z, dd) => { const el = document.createElement('div'); el.className = 'lbl'; el.style.direction = 'rtl'; el.textContent = t; const o = new CSS2DObject(el); o.position.set(...pt(w, u, z, dd)); o.userData.annotation = true; g.add(o); };
-    const x0 = D.from_m, x1 = x0 + D.width_m, at = () => x0 + i * D.step_m;   // each layer starts a step further on, so the one behind it is seen
-    const put = (name, t, geos, mat) => { g.add(mesh(geos(d, d + t), mat)); label(name, at() + D.step_m / 2, zt + 0.12 + (i % 2) * 0.14, d + t); d += t + D.gap_m; i++; };
-    put('1 · בטון החומה, 28 יום, נקי', 0.02, (p, q) => [block(w, at(), x1, zb, zb, zt, p, q)], plain(D.colors.concrete));
-    for (const [n, l] of S.backing.layers.entries()) put(`${n + 2} · ${l.name} – ${cm(l.thickness_m)} ס"מ`, l.thickness_m, (p, q) => [block(w, at(), x1, zb, zb, zt, p, q)], plain(D.colors[l.id]));
-    const hs = []; const stones = (p, q) => { const o = [], X0 = at(), wd = x1 - X0;
-      for (let r = 0; r < 2; r++) for (let s = r ? -P / 2 : 0; s < wd; s += P) { const u0 = Math.max(0, s), u1 = Math.min(wd, s + tile.length_m); if (u1 - u0 < 0.05) continue;
-        o.push(block(w, X0 + u0, X0 + u1, zt - r * M - tile.height_m, zt - r * M - tile.height_m, zt - r * M, p, q, shade(k++))); if (u1 - u0 >= A.minPiece_m) hs.push([X0 + (u0 + u1) / 2, zt - r * M - tile.height_m / 2]); }
-      return o; };
-    put(`4 · אבן ${tile.label}, פוגה ${cm(J)} ס"מ, קידוח במרכז`, tile.thickness_m, stones, tileMat);
-    const holes = d - D.gap_m; g.add(mesh(hs.map(([u, z]) => rod(w, u, z, holes - 0.001, holes + 0.0006, A.headHoleDia_m)), plain('#2a2a2a')));
-    g.add(mesh(hs.map(([u, z]) => rod(w, u, z, d, d + A.length_m, A.plugDia_m)), plain(DS.nylonTint)), mesh(hs.map(([u, z]) => rod(w, u, z, d + A.length_m - 0.004, d + A.length_m + 0.012, A.screwDia_m * 1.9)), plain(DS.steelTint, { metalness: 0.7, roughness: 0.35 })));
-    label(`5 · עוגן Ø${cm(A.plugDia_m) * 10}×${cm(A.length_m) * 10} עם בורג פלב"ם 316, אחד במרכז כל אבן`, x1 - 0.5, zb - 0.08, d + A.length_m);
-    out.push([g, { name: 'פירוק שכבות החיפוי (להמחשה)', kind: 'claddingDetail', id: 'claddingDetail', provisional: true, source: `${st.source}; ${A.source}`,
-      rows: A.steps.map((t, n) => [`שלב ${n + 1}`, t]), note: `תצוגה בלבד: השכבות מורחקות זו מזו מול החומה. ${S.backing.mesh}.` }, { ...base, layer: 'claddingDetail' }]);
-  }
   return out;
 }

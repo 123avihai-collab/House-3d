@@ -24,7 +24,7 @@
  },
  "labels": {
   "maxDistance_m": 70,
-  "alwaysLayers": ["claddingDetail", 
+  "alwaysLayers": [
    "plotBoundary",
    "northArrow",
    "frontStreetProfile"

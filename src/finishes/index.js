@@ -218,7 +218,7 @@ class Finishes {
     registry.defer([...this.BU.layers, ...this.EXL].map(l => l.id), () => this.buildFloors());
     if (this.hatches) registry.defer(['poolHatches', 'pool'], () => this.hatches.build());
     if (this.pool) registry.defer(['poolTile', 'poolCoping'], () => this.pool.build3D());
-    registry.defer([...(this.CL?.kinds || []).map(k => k.id).filter(k => k !== 'claddingAluminium'), 'claddingStoneFull', 'claddingAnchors', 'claddingDetail'], () => this.buildCladding());
+    registry.defer([...(this.CL?.kinds || []).map(k => k.id).filter(k => k !== 'claddingAluminium'), 'claddingStoneFull', 'claddingAnchors'], () => this.buildCladding());
     registry.defer(['roomLabels'], () => this.buildLabels());
     registry.defer(['wetTile'], () => this.buildWetTile());
     if (this.ctx.data.droppedBuild) registry.defer(['droppedCeiling', 'droppedFrame'], () => { this.dropped = new DroppedCeilings(this); this.dropped.build(); });

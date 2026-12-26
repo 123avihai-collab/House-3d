@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // The dropped ceilings as they are built (Avihai 24.12.2026): raw gypsum boards with the openings of the lamps, and above them the
-// profiles, the wall tracks and the hangers up to the concrete. Two layers – the boards ("droppedCeiling") and what holds them ("droppedFrame").
+// profiles, the wall tracks and the hangers up to the concrete. Layers – the boards ("droppedCeiling"), what holds them ("droppedFrame") and the division into boards ("droppedSeams").
 // Data: data/finishes/dropped-ceiling-build.json (tools/finishes/build_dropped_ceiling.py); looks: data/config/display.json → finishes.gypsum.
 export class DroppedCeilings {
   constructor(F) { this.F = F; this.B = F.ctx.data.droppedBuild; this.D = F.D.gypsum; this.items = []; }
@@ -27,7 +27,7 @@ export class DroppedCeilings {
       }
       for (const s of A.skirts) { const p = [F.V(...s.a, s.z0), F.V(...s.b, s.z0), F.V(...s.b, s.z1), F.V(...s.a, s.z1)]; tri.r.push(p[0], p[1], p[2], p[0], p[2], p[3]); }
       for (const [q, m] of [['r', raw], ['w', wet]]) if (tri[q].length) boards.add(F.mesh(tri[q], tri[q].map(() => k), m));
-      const seams = this.bars(A.seams, D.joint_m, 0.0012, -0.0004); if (seams.length) boards.add(new THREE.Mesh(mergeGeometries(seams), joint));   // the taped joints between the boards
+      const seams = this.bars(A.seams, D.joint_m, 0.0012, -0.0004); cuts = new THREE.Group(); if (seams.length) cuts.add(new THREE.Mesh(mergeGeometries(seams), joint));   // the division into boards: a layer of its own, the putty covers it (Avihai 26.12.2026)
       const g = [...this.bars(A.mains, b.profile_m[0], b.profile_m[1]), ...this.bars(A.cross, b.profile_m[0], b.profile_m[1]), ...this.bars(A.tracks, D.trackDraw_m, b.track_m[1])];
       for (const [E, N, z0, z1] of A.hangers) { const p = F.V(E, N, (z0 + z1) / 2); g.push(new THREE.BoxGeometry(D.hanger_m, z1 - z0, D.hanger_m).translate(...p)); }
       if (g.length) frame.add(new THREE.Mesh(mergeGeometries(g), steel));
@@ -41,7 +41,12 @@ export class DroppedCeilings {
         o.traverse(m => { if (m.isMesh) m.userData.dropZ = true; });
         this.items.push(F.add(o, { floor: A.floor, step: 'finishes', layer }, { name: `הנמכת תקרה: ${A.name}, ${what} (זמני)`, kind: 'droppedCeiling', id: `DC-${k}-${layer === 'droppedCeiling' ? 'B' : 'F'}`, status: 'provisional', pickable: true, rows, source: `data/finishes/dropped-ceiling.json, ${B.source}` }));
       }
-      (this.show ||= []).push({ z: zs[0], floor: A.floor, on: [boards, frame], line: ln });
+      if (seams.length) {
+        const ws = new THREE.Group(); ws.add(cuts); ws.traverse(m => { if (m.isMesh) m.userData.dropZ = true; }); const [w, l] = b.boardSize_m;
+        this.items.push(F.add(ws, { floor: A.floor, step: 'finishes', layer: 'droppedSeams' }, { name: `הנמכת תקרה: ${A.name}, חלוקה ללוחות (זמני)`, kind: 'droppedSeams', id: `DC-${k}-S`, status: 'provisional', pickable: true, onlyWith: 'droppedCeiling',
+          rows: [['גודל לוח', `${w * 100}×${l * 100} ס"מ`], ['שטח גבס', `${q.boards_m2.toFixed(1)} מ"ר`], ['לוחות', `לפחות ${Math.ceil(q.boards_m2 / (w * l))}, לפי שטח בלי פחת`], ['חיבורים', `${A.seams.reduce((n, s) => n + Math.hypot(s[2] - s[0], s[3] - s[1]), 0).toFixed(0)} מ' סרט`], ['סטטוס', '⚠ זמני: חלוקה לפי מקובל, לאישור קבלן הגבס']], source: `data/finishes/dropped-ceiling.json, ${B.source}` }));
+      }
+      (this.show ||= []).push({ z: zs[0], floor: A.floor, on: [boards, frame, cuts], line: ln });
     }
   }
   // like the plaster of a ceiling: gone together with the concrete above it (a cut, the ceiling switch), its outline stays on a cut

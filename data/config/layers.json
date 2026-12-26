@@ -110,11 +110,13 @@
       {"label": "בריכה", "layers": ["poolTile", "poolCoping"]},
       {"label": "מכסי חדר המכונות", "layers": ["poolHatches"]} ] },
     { "id": "gypsum", "label": "גבס (הנמכות תקרה)", "rows": [
+      {"label": "ניצבים ומתלים", "layers": ["droppedFrame"]},
       {"label": "לוחות", "layers": ["droppedCeiling"]},
-      {"label": "ניצבים ומתלים", "layers": ["droppedFrame"]} ] },
+      {"label": "חלוקה ללוחות וחיבורים", "layers": ["droppedSeams"]},
+      {"label": "שפכטל ותיקונים", "layers": ["puttyGypsum"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
-      {"label": "שפכטל", "layers": ["puttyWalls", "puttyGypsum"]},
+      {"label": "שפכטל על הטיח", "layers": ["puttyWalls"]},
       {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
       {"label": "חיפוי דמוי עץ בחזית", "layers": ["claddingAluminium"]},
       {"label": "חיפוי חוץ אחר", "layers": ["claddingSchlicht", "claddingOther"]} ] },
@@ -988,6 +990,12 @@
     {
      "id": "droppedFrame",
      "label": "הנמכות תקרה: ניצבים ומתלים (זמני)",
+     "visible": true,
+     "buildStep": "finishes"
+    },
+    {
+     "id": "droppedSeams",
+     "label": "הנמכות תקרה: חלוקה ללוחות וחיבורים (זמני)",
      "visible": true,
      "buildStep": "finishes"
     }

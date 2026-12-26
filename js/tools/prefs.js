@@ -148,7 +148,7 @@ export class Prefs {
   }
   // one-time (Avihai 26.12.2026: "רק את חזית הרחוב של הבית"): the street in front of the house shows also in the views saved before it
   heal12(p) {
-    if (p.healed12) return; p.healed12 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) v.layers.frontStreet = true;
+    if (p.healed12) return; p.healed12 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) { v.layers.frontStreet = true; v.layers.droppedSeams = v.layers.droppedCeiling !== false; }   // the joints were a part of the boards
   }
   restore(p) {
     this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p); this.heal9(p); this.heal10(p); this.heal11(p); this.heal12(p);

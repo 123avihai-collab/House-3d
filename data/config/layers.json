@@ -55,6 +55,7 @@
       {"label": "פילר וארון חשמל", "layers": ["pillar", "electricCabinet"]},
       {"label": "רצפות חוץ", "layers": ["groundOutdoorSlabs"], "colorOf": "רצפות ותקרות"},
       {"label": "כניסת החניה", "layers": ["gateApron"]},
+      {"label": "פרגולת החניה, שערים וגדר", "layers": ["carport"]},
       {"label": "גינות", "layers": ["gardenFill", "gardenBase", "gardenTurf"]},
       {"label": "חיפוי החומה: אבן לכל הגובה (חלופה)", "layers": ["claddingStoneFull"]},
       {"label": "חיפוי החומה: עוגנים", "layers": ["claddingAnchors"]},
@@ -568,6 +569,7 @@
     },
     { "id": "poolPergola", "label": "פרגולת אלומיניום: בריכה ומרפסת (עיצוב)", "visible": true, "onAtOpen": true },
     { "id": "poolCover", "label": "כיסוי הבריכה ומנגנון (עיצוב)", "visible": true, "onAtOpen": true },
+    { "id": "carport", "label": "פרגולת החניה, שערים וגדר (עיצוב)", "visible": true, "onAtOpen": true },
     { "id": "yardGratings", "label": "סבכות לחצרות האנגליות (עיצוב)", "visible": true, "onAtOpen": true },
     {
      "id": "props",

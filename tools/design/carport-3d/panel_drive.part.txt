@@ -1,0 +1,17 @@
+partdown 3
+part "ציר קפיצים ומנוע אחורי, להשוואה בלבד" {
+  material "Drive assembly" (density: 1500 kg/m3)
+  color "#7d8388"
+  bought
+  designation "קפיצי פיתול, ציר ומנוע לשער פנלים"
+  // rough: קפיץ פיתול אחורי ומנוע צד, צורה כללית
+  sketch shaft_plan on yz { shaft = circle(d: 25 mm) }
+  shaft = extrude(shaft_plan, 5700 mm)
+  sketch coil_plan on yz(900 mm) { coil = circle(d: 70 mm) }
+  coil_a = extrude(coil_plan, 1500 mm)
+  sketch coil_two on yz(3300 mm) { coil = circle(d: 70 mm) }
+  coil_b = extrude(coil_two, 1500 mm)
+  sketch motor_plan on yz(5250 mm) { motor = rect(90 mm, 72 mm, corner: 8 mm) }
+  motor = extrude(motor_plan, 260 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

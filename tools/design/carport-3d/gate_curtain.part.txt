@@ -1,0 +1,21 @@
+partdown 3
+part "יריעת שער הגלילה, שלב 77" {
+  material "Foam-filled aluminium slat" (density: 270 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "יריעה שלב 77, 33 שלבים, רוחב {width:mm} מ״מ, פס תחתון עם פס בטיחות"
+  // מקור לשלב: aluroll.co.uk, Secureroll Classic 77: גובה שלב 77, 5 ק"ג למ"ר, רוחב עד 5500
+  // why: שלבים שטוחים וצמודים, כדי שהשער ייראה כמו לוחות מלאים
+  // rough: עובי השלב 18 וצורת הסגר לא מאומתים
+  param width = 5490 mm in 3000..5500 mm "רוחב היריעה"
+  param drop = 2560 mm in 70..2700 mm "אורך תלוי"
+  sketch section on yz {
+    slats_all = repeat(rect(18 mm, 75.5 mm, corner: 1.5 mm), at: row(from: [0, 100.5 mm], to: [0, 100.5 mm + 32 * 77 mm], count: 33))
+    web = rect(7 mm, 2550 mm, center: [0, 1325 mm])
+    bar = rect(25 mm, 60 mm, center: [0, 30 mm], corner: 2 mm)
+  }
+  curtain = extrude(section, width)
+  // מה שמעל נגלל בארגז
+  rolled = cut(above: xy(drop))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

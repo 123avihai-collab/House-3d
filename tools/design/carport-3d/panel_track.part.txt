@@ -1,0 +1,18 @@
+partdown 3
+part "מסילה לשער פנלים, להשוואה בלבד" {
+  material "Galvanized steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#aeb4b8"
+  bought
+  designation "מסילה לשער פנלים, מערכת להנמכה נמוכה"
+  // rough: מסילה להנמכה נמוכה. הרדיוס 100 והגובה לא מאומתים מול יצרן
+  param run = 2900 mm in 2600..3500 mm "אורך אופקי"
+  sketch side on yz {
+    outer = stroke([0, 10 mm], line([0, 2530 mm]), arc([90 mm, 2620 mm], center: [90 mm, 2530 mm], way: cw), line([run, 2620 mm]), width: 48 mm)
+    inner = stroke([0, 0], line([0, 2530 mm]), arc([90 mm, 2620 mm], center: [90 mm, 2530 mm], way: cw), line([run + 10 mm, 2620 mm]), width: 44 mm)
+    ring = outer - inner
+  }
+  lips = extrude(side, 30 mm)
+  sketch back on yz { web = stroke([0, 10 mm], line([0, 2530 mm]), arc([90 mm, 2620 mm], center: [90 mm, 2530 mm], way: cw), line([run, 2620 mm]), width: 48 mm) }
+  web = extrude(back, 2 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "פלטת מרווח לעמוד הבית" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by laser
+  // rough: הרווח 18 מ"מ נמדד בין התוכניות, למדוד באתר
+  param thick = 18 mm in 5..40 mm "עובי"
+  sketch face on yz { outline = rect(180 mm, 140 mm) }
+  plate = extrude(face, thick)
+  holes = hole(plate.right, at: [[-50 mm, 0], [50 mm, 0]], d: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

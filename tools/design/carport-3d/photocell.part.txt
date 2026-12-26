@@ -1,0 +1,11 @@
+partdown 3
+part "תא פוטו" {
+  material "ABS"
+  color "#1d1f21"
+  bought
+  designation "תא פוטו לשער חשמלי, להתקנת חוץ"
+  // rough: צורה כללית
+  sketch face on yz { outline = rect(40 mm, 90 mm, corner: 8 mm) }
+  case = extrude(face, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

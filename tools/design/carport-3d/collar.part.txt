@@ -1,0 +1,15 @@
+partdown 3
+part "טבעת לחיפוי עמוד קדמי" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by laser then bend
+  or made by waterjet then bend
+  or made by machine
+  // rough: פח מכופף לפי מידה, לא פריט קטלוג
+  sketch plan on xy { outline = rect(245 mm, 245 mm) - rect(101 mm, 101 mm, center: [-20 mm, -20 mm]) - rect(44 mm, 38 mm, center: [104 mm, -30 mm]) - rect(38 mm, 44 mm, center: [-30 mm, 104 mm]) }
+  plate = extrude(plan, 3 mm)
+  sketch rim_plan on xy { ring = rect(245 mm, 245 mm) - rect(239 mm, 239 mm) - rect(44 mm, 38 mm, center: [104 mm, -30 mm]) - rect(38 mm, 44 mm, center: [-30 mm, 104 mm]) }
+  // שפה לברגי החיפוי
+  rim = extrude(rim_plan, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

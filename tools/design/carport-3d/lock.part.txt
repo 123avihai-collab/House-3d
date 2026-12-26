@@ -1,0 +1,15 @@
+partdown 3
+part "מנעול חשמלי וידית" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "מנעול שער עם פותחן חשמלי 12V וידית"
+  // rough: צורה כללית
+  sketch plate_plan on xz { plate = rect(34 mm, 220 mm, corner: 6 mm) }
+  plate = extrude(plate_plan, 4 mm)
+  sketch bar_plan on xz(3 mm) { neck = circle(d: 16 mm, center: [0, 30 mm]) }
+  neck = extrude(bar_plan, 40 mm)
+  sketch grip_plan on xz(34 mm) { grip = slot(from: [0, 30 mm], to: [110 mm, 30 mm], width: 18 mm) }
+  grip = extrude(grip_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

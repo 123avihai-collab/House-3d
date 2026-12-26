@@ -1,0 +1,14 @@
+partdown 3
+part "עוגן M10 לחומה" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "M10 x {length:mm} עוגן לבטון, הדגם לפי קונסטרוקטור"
+  param length = 90 mm in 30..260 mm "אורך"
+  // rough: ההברגה לא מצוירת
+  sketch head_plan on xy { head = ngon(6, across: 16 mm) }
+  head = extrude(head_plan, 6.5 mm, down: true)
+  sketch rod_plan on xy { rod = circle(d: 10 mm) }
+  rod = extrude(rod_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

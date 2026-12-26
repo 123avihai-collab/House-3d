@@ -51,6 +51,7 @@
   "poolPergola": "data/architecture/pool-pergola.json",
   "tvWall": "data/architecture/tv-wall.json",
   "poolCover": "data/architecture/pool-cover.json",
+  "carport": "data/architecture/carport.json",
   "yardGratings": "data/architecture/gratings.json",
   "roomFurniture": "data/architecture/furniture.json",
   "roomClosets": "data/architecture/closets.json",

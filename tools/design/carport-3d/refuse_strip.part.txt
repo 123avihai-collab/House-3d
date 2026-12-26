@@ -1,0 +1,17 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1171, 40/20/2
+part "פרופיל עצירה 40/20/2 למזוזת הפתח" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  // why: הכנף נסגרת אל הפרופיל מבפנים, והוא מכסה מהרחוב את המרווח שליד הצירים, כדי שלא ייכנסו לשם אצבעות
+  param length = 2370 mm in 1800..2600 mm "אורך"
+  sketch section on xy { outline = rect(20 mm, 40 mm) - rect(16 mm, 36 mm) }
+  bar = extrude(section, length)
+  // קדחים לברגי M8 אל הבטון
+  screws = hole(place(origin: [-10 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0]), at: [[0, 200 mm], [0, 1185 mm], [0, 2170 mm]], d: 9 mm, depth: 4 mm)
+  // פתחי גישה 16 לראש הבורג, נסגרים בפקק
+  access = hole(place(origin: [10 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[0, 200 mm], [0, 1185 mm], [0, 2170 mm]], d: 16 mm, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

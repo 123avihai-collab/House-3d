@@ -1,0 +1,16 @@
+partdown 3
+part "חלופת שער פנלים, להשוואה בלבד: מסגרת דמה" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#c4c8ca"
+  made by "existing"
+  // why: הדמה מציגה את אותו פתח 5510 כדי להשוות את שני השערים. לא חלק לבנייה
+  sketch posts_plan on xy { posts = repeat(rect(250 mm, 250 mm), at: [[120 mm, 120 mm], [5880 mm, 120 mm]]) }
+  posts = extrude(posts_plan, 2530 mm)
+  sketch lintel_plan on xy(2530 mm) { lintel = rect(6010 mm, 55 mm, center: [3000 mm, 22.5 mm]) }
+  lintel = extrude(lintel_plan, 350 mm)
+  sketch sides_plan on xy(2530 mm) { sides = repeat(rect(50 mm, 3300 mm, center: [0, 1650 mm]), at: [[25 mm, 0], [5975 mm, 0]]) }
+  sides = extrude(sides_plan, 350 mm)
+  sketch floor_plan on xy(-200 mm) { pad = rect(6100 mm, 4400 mm, center: [3000 mm, 1200 mm]) }
+  pad = extrude(floor_plan, 200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

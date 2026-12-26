@@ -1,0 +1,10 @@
+partdown 3
+part "דוגמת גוון: שחור RAL 9005 מט, הגוון שנבחר" {
+  material "Colour sample" (density: 2700 kg/m3)
+  color "#1b1c1e"
+  made by "existing"
+  // לוח דוגמה בלבד, לא חלק מהמבנה. הצבע על המסך מקורב
+  sketch plan on xy { outline = rect(300 mm, 20 mm) }
+  sample = extrude(plan, 1500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

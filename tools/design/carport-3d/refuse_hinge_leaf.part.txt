@@ -1,0 +1,13 @@
+partdown 3
+part "ציר לדלת האשפה, חצי לכנף" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "אותו ציר, חצי לכנף, עם 4 ברגי M6 ואומי מסמרה"
+  // rough: צורה כללית, אותו ציר
+  sketch knuckle_plan on xy(30.5 mm) { knuckle = circle(d: 16 mm) + rect(20 mm, 4 mm, center: [-10 mm, -7 mm]) - circle(d: 8.4 mm) }
+  knuckle = extrude(knuckle_plan, 39 mm)
+  sketch flap_plan on xy { flap = rect(36 mm, 4 mm, center: [-30 mm, -7 mm]) }
+  flap = extrude(flap_plan, 100 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

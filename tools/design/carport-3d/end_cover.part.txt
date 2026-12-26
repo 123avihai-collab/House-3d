@@ -1,0 +1,15 @@
+partdown 3
+part "מכסה קצה לקורה" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by laser then bend
+  or made by machine
+  // why: המכסה משלים את האורך ל-6000 ומשאיר 20 מ"מ לניסור ישר ממוט של 6 מטר
+  // rough: פח אלומיניום 3 מכופף לפי מידה
+  param high = 150 mm in 40..200 mm "גובה"
+  sketch plan on yz { outline = rect(50 mm, high) }
+  plate = extrude(plan, 3 mm)
+  sketch rim_plan on yz { ring = rect(50 mm, high) - rect(44 mm, high - 6 mm) }
+  rim = extrude(rim_plan, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

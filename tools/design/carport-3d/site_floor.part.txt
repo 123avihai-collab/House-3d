@@ -1,0 +1,24 @@
+partdown 3
+part "קיים: רצפת חניה, מדרכה ואדנית" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#b9b6ae"
+  made by "existing"
+  // שיפוע 2% לכיוון השער: 280.00 בקו השער, 280.12 בקצה האחורי
+  // rough: משטח ישר קטן מתחת לעמודים, כדי שהבסיס יעמוד מפולס
+  sketch side on yz { park = polygon([[0, 0], [235 mm, 0], [4765 mm, 120 mm], [5600 mm, 120 mm], [5600 mm, -200 mm], [0, -200 mm]]) }
+  park = extrude(side, 6009 mm)
+  // אדנית בנויה בצד החומה, 280.38
+  sketch bed_plan on xy(-200 mm) { bed = polygon([[6007 mm, 206 mm], [7088 mm, 206 mm], [6688 mm, 4880 mm], [6007 mm, 4880 mm]]) }
+  bed = extrude(bed_plan, 580 mm)
+  // המדרכה לפי החזית: 279.79 בשער הכניסה, 280.00 בחניה
+  sketch walk_plan on xz(1010 mm) { strip = polygon([[-13300 mm, -600 mm], [-2250 mm, -210 mm], [190 mm, 0], [7160 mm, 0], [7160 mm, -700 mm], [-13300 mm, -700 mm]]) }
+  walk = extrude(walk_plan, 1500 mm)
+  sketch apron_plan on xy(-200 mm) { apron = rect(6890 mm, 1012 mm, center: [3640 mm, -505 mm]) }
+  apron = extrude(apron_plan, 200 mm)
+  // קידוח לעוגני עמודים. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  sketch base_anchor_plan_0 on xy(6 mm) { rods = repeat(circle(d: 12 mm), at: [[177 mm, 100 mm], [100 mm, 177 mm], [23 mm, 100 mm], [100 mm, 23 mm], [5977 mm, 100 mm], [5900 mm, 177 mm], [5823 mm, 100 mm], [5900 mm, 23 mm]]) }
+  base_anchor_drilled_0 = cut(base_anchor_plan_0, depth: 120 mm)
+  sketch base_anchor_plan_1 on xy(126 mm) { rods = repeat(circle(d: 12 mm), at: [[5977 mm, 4900 mm], [5900 mm, 4977 mm], [5823 mm, 4900 mm], [5900 mm, 4823 mm]]) }
+  base_anchor_drilled_1 = cut(base_anchor_plan_1, depth: 120 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

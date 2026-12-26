@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 107,
+ "model": 108,
  "date": "26.12.2026",
- "time": "09:07",
- "note": "הוסרה תצוגת פירוק השכבות של חיפוי החומה לרחוב",
+ "time": "09:21",
+ "note": "פרגולת החניה, שער הגלילה, שער הכניסה, הגדר ודלת חדר האשפה נכנסו לבית. לחיצה פותחת את השערים",
  "history": [
+  {
+   "model": 108,
+   "date": "26.12.2026",
+   "time": "09:21",
+   "note": "פרגולת החניה, שער הגלילה, שער הכניסה, הגדר ודלת חדר האשפה נכנסו לבית. לחיצה פותחת את השערים"
+  },
   {
    "model": 107,
    "date": "26.12.2026",

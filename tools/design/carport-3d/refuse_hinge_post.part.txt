@@ -1,0 +1,17 @@
+partdown 3
+part "ציר לדלת האשפה, חצי קבוע לעמוד" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "ציר נירוסטה כבד 100 מ״מ, פין 8, חצי לעמוד, עם 4 ברגי M6 ואומי מסמרה"
+  // rough: צורה כללית של ציר פרפר 100 עם פין 8
+  sketch knuckle_plan on xy { knuckle = circle(d: 16 mm) + rect(9 mm, 5 mm, center: [5.5 mm, 2 mm]) }
+  knuckle_low = extrude(knuckle_plan, 30 mm)
+  sketch top_plan on xy(70 mm) { knuckle = circle(d: 16 mm) + rect(9 mm, 5 mm, center: [5.5 mm, 2 mm]) }
+  knuckle_high = extrude(top_plan, 30 mm)
+  sketch pin_plan on xy(-1 mm) { pin = circle(d: 8 mm) }
+  pin = extrude(pin_plan, 102 mm)
+  sketch flap_plan on xy { flap = rect(2.6 mm, 38 mm, center: [9.7 mm, 17 mm]) }
+  flap = extrude(flap_plan, 100 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

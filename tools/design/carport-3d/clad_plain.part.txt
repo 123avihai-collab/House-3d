@@ -1,0 +1,12 @@
+partdown 3
+part "חיפוי אחורי לעמוד קדמי" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by laser then bend
+  or made by shear then bend
+  // rough: פח אלומיניום מכופף לפי מידה. לא נמצא פרופיל קטלוג 250/250
+  param height = 2515 mm in 1500..3000 mm "גובה"
+  sketch plan on xy { outline = rect(250 mm, 137.5 mm, center: [0, -56.25 mm]) - rect(246 mm, 137.5 mm, center: [0, -54.25 mm]) }
+  shell_u = extrude(plan, height)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

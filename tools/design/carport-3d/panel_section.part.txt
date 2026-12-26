@@ -1,0 +1,19 @@
+partdown 3
+part "פנל לשער פנלים 42 מ״מ, להשוואה בלבד" {
+  material "Insulated steel panel" (density: 290 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "פנל מבודד 42, {width:mm} x {height:mm}"
+  // מקור: גובה פנל 500 ורוחב עד 5500 או 6500 לפי הספק, Hormann LPU 42 (thegaragedoorcentre.co.uk)
+  // rough: 506 הוא 2530 חלקי 5. היצרן יתאים. גלגלות מצוירות כחלק מהפנל
+  param width = 5600 mm in 3000..6000 mm "רוחב"
+  param height = 506 mm in 400..625 mm "גובה פנל"
+  sketch face on xz { outline = rect(width, height - 12 mm, center: [width / 2, height / 2]) }
+  leaf = extrude(face, 42 mm)
+  // חריץ אופקי באמצע הפנל
+  sketch line on leaf.front { groove = rect(width, 8 mm, center: [width / 2, height / 2]) }
+  groove = cut(line, depth: 3 mm)
+  sketch axle on yz(-26 mm) { pin = circle(d: 20 mm, center: [0, 9 mm]) }
+  rollers = extrude(axle, width + 52 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

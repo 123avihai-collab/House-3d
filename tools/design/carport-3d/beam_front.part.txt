@@ -1,0 +1,20 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1197, 50/150/4, 4147 גרם למטר
+part "קורה היקפית קדמית ואחורית 150/50/4" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by "extrusion" as "Extruded to length"
+  param length = 5980 mm in 2990..7774 mm "אורך"
+  // מידות מהקטלוג
+  let wide = 50 mm
+  let high = 150 mm
+  let wall = 4 mm
+  sketch section on yz { outline = rect(wide, high) - rect(wide - 2 * wall, high - 2 * wall) }
+  // ניסור באורך
+  bar = extrude(section, length)
+  // קדחים לברגים
+  holes = hole(place(origin: [0, -25 mm, 0], z: [0, -1, 0], x: [1, 0, 0]), at: [[90 mm, -35 mm], [length - 90 mm, -35 mm]], d: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

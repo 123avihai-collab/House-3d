@@ -1,0 +1,23 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1171 ומק"ט 1371
+part "שדה גדר: שלבים אנכיים וקורות" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by saw then weld
+  // why: הרווח בין השלבים קטן מ-100 מ"מ, כדי שראש של ילד לא יעבור
+  param length = 1800 mm in 200..2500 mm "רוחב השדה"
+  param height = 508 mm in 200..2000 mm "גובה השדה"
+  // rough: הצעד כ-100 נקרא מהקווים בחזית, אין מידה כתובה
+  let n = max(2, floor((length - 50 mm) / 100 mm))
+  let pitch = length / (n + 0.5)
+  // קורה תחתונה וקורה עליונה 40/20/2, מק"ט 1171
+  sketch ends on yz { rails = repeat(rect(40 mm, 20 mm) - rect(36 mm, 16 mm), at: [[0, 10 mm], [0, height - 10 mm]]) }
+  rails = extrude(ends, length)
+  // שלבים 50/20/1.5, מק"ט 1371
+  sketch plan on xy(20 mm) {
+    slats = repeat(rect(50 mm, 20 mm) - rect(47 mm, 17 mm), at: plot(k, from: 0, to: n - 1, count: n, at: [pitch * (k + 0.75), 0]))
+  }
+  slats = extrude(plan, height - 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

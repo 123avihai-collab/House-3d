@@ -1,0 +1,30 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1185, 40/40/3, 1199 גרם למטר
+part "מסגרת דלת חדר האשפה 40/40/3" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by saw then weld
+  // מסגרת 40/40/3 בחיתוך גרונג עם זוויות פינה פנימיות
+  param width = 782 mm in 600..900 mm "רוחב הכנף"
+  param height = 2355 mm in 1800..2500 mm "גובה הכנף"
+  sketch face on xz { ring = rect(width, height, center: [-width / 2, height / 2]) - rect(width - 80 mm, height - 80 mm, center: [-width / 2, height / 2]) }
+  frame_ring = extrude(face, 40 mm, both: true)
+  sketch hollow_face on xz { hollow = rect(width - 6 mm, height - 6 mm, center: [-width / 2, height / 2]) - rect(width - 74 mm, height - 74 mm, center: [-width / 2, height / 2]) }
+  frame_hollow = cut(hollow_face, depth: 34 mm, both: true)
+  // מעבר לציר הידית
+  spindle = hole(place(origin: [24 mm - width + 8 mm, -20 mm, 1010 mm], z: [0, -1, 0], x: [1, 0, 0]), at: [0, 0], d: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [7 mm, 29 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame slat_seat = place(origin: [42 mm - width, -20 mm, 40.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_low_0 = place(origin: [64 mm - width, 12 mm, 40.3 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_high_0 = place(origin: [64 mm - width, 12 mm, height - 40.3 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame rail_low_1 = place(origin: [391 mm - width, 12 mm, 40.3 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_high_1 = place(origin: [391 mm - width, 12 mm, height - 40.3 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame rail_low_2 = place(origin: [718 mm - width, 12 mm, 40.3 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_high_2 = place(origin: [718 mm - width, 12 mm, height - 40.3 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame lock_seat = place(origin: [20 mm - width, 0, 1010 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_0 = place(origin: [7 mm, 29 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_1 = place(origin: [7 mm, 29 mm, 1120 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_2 = place(origin: [7 mm, 29 mm, height - 250 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+// מוט שטוח 40/5: לא מאומת בקטלוג
+part "פלטת חיבור בין הקורות 40/5" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by laser
+  or made by waterjet
+  // סוגרת את שלושת הפרופילים שמעל זה לזה
+  param length = 330 mm in 200..345 mm "אורך"
+  sketch face on xy { outline = rect(40 mm, length) }
+  plate = extrude(face, 5 mm)
+  screws = hole(plate.top, at: [[0, -length / 2 + 30 mm], [0, -length / 2 + 110 mm], [0, 20 mm], [0, 100 mm], [0, length / 2 - 20 mm]], d: 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

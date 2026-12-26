@@ -6,7 +6,7 @@
    "parts": [["unitPartitions", "לוחות"], ["unitStuds", "ניצבים"], ["unitFixtures", "שירותים"], ["unitFurniture", "ריהוט"]] },
   "stairView": { "label": "מדרגות לקומה א'", "change": "OC-3", "layers": ["stairsProposal", "stairsLight"] },
   "ownerView": { "_doc": "התצוגה של אביחי, כפתור אחד (26.12.2026, js/ui/ui.js ownerView): on / off = נושאים שלמים (subjects) או שכבה, skip = חלופות שלא נדלקות יחד עם העיקרי. מה שלא רשום: ברירת המחדל של השכבה. השם זמני עד שאביחי יבחר",
-    "label": "המצב האחרון", "on": ["fin", "el", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors", "street", "streetFurniture"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
+    "label": "המצב האחרון", "on": ["fin", "el", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
   "subjects": [
     { "id": "earth", "label": "אדמה וחפירה", "withStages": true, "rows": [
       {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},

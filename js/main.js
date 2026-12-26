@@ -121,7 +121,7 @@ async function main() {
     section: { hOn: false, hLevel: 3, vOn: false, vAxis: 'E', vPos: 0, vFlip: false },
     notes: [], bookmarks: [], labelsOff: {},
     // proposals layer (js/tools/proposals.js): off when the model opens (Avihai 26.12.2026: the marks light only when he turns them on); false = plan mode (as the plans, no red); proposalShow[id] = false hides one change in proposals mode
-    proposals: false, proposalShow: {}, finished: null,   // "בית גמור": what to go back to (js/ui/ui.js setFinished)
+    proposals: false, proposalShow: {}, finished: null, earthBack: null,   // "בית גמור": what to go back to (js/ui/ui.js setFinished)
     elKeep: null, // the chosen line is drawn over the house, nothing is hidden (js/ui/panelView.js)
     elLit: null,   // the light of every room: {zone: 'on'}; null = all (js/tools/control.js)
     elPass: false,   // in a room: also the lines that only pass under its floor
@@ -135,7 +135,15 @@ async function main() {
   const nSteps = data.tags.sequence.length;
   const clampStage = (v) => (Number.isInteger(+v) && +v >= 0 && +v < nSteps ? +v : nSteps - 1);
   const rawSet = store.set.bind(store);
-  store.set = (patch, o) => rawSet(patch && 'stageIndex' in patch ? { ...patch, stageIndex: clampStage(patch.stageIndex) } : patch, o);
+  // the soil and the dig (layers.json subjects withStages) are off in the finished house and light up by themselves while the building steps are shown
+  // (Avihai 26.12.2026: "רק אם אני ארצה לראות את שלבי הבנייה, אז שידלק"). Back at the last step = what was before. "רק שלד" is no building step
+  const earth = data.layers.subjects.filter(x => x.withStages).flatMap(x => x.rows.flatMap(r => r.layers));
+  const withStages = (p) => {
+    const s = store.get(), end = nSteps - 1, was = s.stageIndex < end && !s.systemFilter, now = p.stageIndex < end && !('systemFilter' in p ? p.systemFilter : s.systemFilter); if (was === now) return p;
+    const L = p.layers || s.layers, mine = earth.filter(i => L[i] === s.layers[i]);   // a layer that the same press sets by itself stays as set
+    return { ...p, layers: { ...L, ...Object.fromEntries(mine.map(i => [i, now ? true : s.earthBack?.[i] === true])) }, earthBack: now ? Object.fromEntries(earth.map(i => [i, s.layers[i] !== false])) : null };
+  };
+  store.set = (patch, o) => rawSet(patch && 'stageIndex' in patch ? withStages({ ...patch, stageIndex: clampStage(patch.stageIndex) }) : patch, o);
   if (clampStage(store.get().stageIndex) !== store.get().stageIndex) store.set({ stageIndex: nSteps - 1 }, { record: false });
 
   const app = {

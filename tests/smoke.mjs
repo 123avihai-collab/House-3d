@@ -288,9 +288,11 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       // the X / Y / Z icon has its switch; a click marks the whole element and a new click / hiding it clears the mark
       const ax = () => document.querySelector('.cc [data-quality="houseAxes"] input'); if (a.frame.icon.visible) bad.push('axes on at open'); ax().click(); if (!a.frame.icon.visible) bad.push('axes on'); U.refreshPanel(); ax().click(); if (a.frame.icon.visible) bad.push('axes off');
       // his own view (26.12.2026), a row switched on again is not pale, and a view that he uses never lights the marks
-      { const K0 = a.store.get(), sub = (i) => U.subjectIds(i), V = a.data.layers.ownerView; U.openTab('control'); document.querySelector('.vm [data-q="owner"]').click(); const s = a.store.get(), on = (i) => s.layers[i] !== false;
+      { const K0 = a.store.get(), sub = (i) => U.subjectIds(i), V = a.data.layers.ownerView; U.openTab('control'); document.querySelector('.vm [data-q="owner"]').click(); const s = a.store.get(), on = (i) => a.store.get().layers[i] !== false;
         if (!V.on.flatMap(sub).filter(i => !V.skip.includes(i) && i in s.layers).every(on) || V.off.flatMap(sub).some(on) || s.proposals) bad.push('owner view');
         const row = () => document.querySelector('.cc label[data-layers="puttyWalls puttyGypsum"]'); row().querySelector('input').click(); row().querySelector('input').click(); await Promise.resolve(); if (!row().classList.contains('on') || row().classList.contains('cc-dark')) bad.push('pale row');
+        // the soil: off in the house, on by itself in the building steps, off again at the end; switched on by hand it stays
+        const n = a.data.tags.sequence.length - 1, E = () => sub('earth').map(on), go = (i) => a.store.set({ stageIndex: i }); go(5); const mid = E().every(Boolean); go(n); const end = E().some(Boolean); a.store.set({ layers: { ...a.store.get().layers, topoPlanned: true } }); go(5); go(n); if (!mid || end || a.store.get().layers.topoPlanned !== true || a.store.get().layers.excavation !== false) bad.push('soil with the steps');
         const pid = P.save('t', true); P.p.presets.find(x => x.id === pid).view.proposals = true; P.use(pid); if (a.store.get().proposals) bad.push('a saved view lights the marks'); P.remove(pid); a.store.set(K0, { record: false }); }
       const T = a.tools.inspect, bm = a.registry.items.find(i => i.meta.id === 'B-53'); T.showFor(bm); if (T.marked !== bm || T.group.children.length < 1 || T.group.children.some(o => o.isMesh && !o.isLineSegments2)) bad.push('mark');
       a.store.set({ layers: { ...K, [bm.tags.layer]: false } }, { record: false }); if (T.group.children.length) bad.push('mark stays'); a.store.set({ layers: K }, { record: false }); U.showInfo(null);
@@ -488,7 +490,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       g('droppedCeiling').click(); if (seen('droppedCeiling') || !seen('droppedFrame')) return 'quick: boards only'; g('all').click(); if (I.some(i => i.object.visible)) return 'quick: does not switch off';
       a.ui.quick(false);
       // the same switch in the first tab, and a button on the card of the gypsum itself
-      a.ui.openTab('control'); const v = () => document.querySelector('#panel .vm [data-gyp="all"]'); if (!v()) return 'no switch in the view tab'; if (!v().checked) v().click(); if (!seen('droppedCeiling')) return 'view tab: does not switch on';
+      a.ui.openTab('control'); const v = () => document.querySelector('.cc [data-subject="fin"] label[data-layers="droppedCeiling"] input'); if (!v()) return 'no switch in the view tab'; if (!v().checked) v().click(); if (!seen('droppedCeiling')) return 'view tab: does not switch on';
       a.tools.search.show(I.find(i => i.tags.layer === 'droppedCeiling')); const c = document.querySelector('[data-act=gypsum-off]'); if (!c) return 'no button on the card'; c.click(); if (I.some(i => i.object.visible)) return 'card: does not switch off'; if (v()?.checked) return 'view tab: not in step'; if (a.tools.search.sel.children.length || a.tools.inspect.group.children.length) return 'the outline of the hidden gypsum stays';
       a.store.set(keep, { record: false }); return 'ok';
     });

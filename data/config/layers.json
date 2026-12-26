@@ -6,9 +6,9 @@
    "parts": [["unitPartitions", "לוחות"], ["unitStuds", "ניצבים"], ["unitFixtures", "שירותים"], ["unitFurniture", "ריהוט"]] },
   "stairView": { "label": "מדרגות לקומה א'", "change": "OC-3", "layers": ["stairsProposal", "stairsLight"] },
   "ownerView": { "_doc": "התצוגה של אביחי, כפתור אחד (26.12.2026, js/ui/ui.js ownerView): on / off = נושאים שלמים (subjects) או שכבה, skip = חלופות שלא נדלקות יחד עם העיקרי. מה שלא רשום: ברירת המחדל של השכבה. השם זמני עד שאביחי יבחר",
-    "label": "המצב האחרון", "on": ["fin", "el", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["pipes", "marks", "neighbors", "street", "streetFurniture"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
+    "label": "המצב האחרון", "on": ["fin", "el", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors", "street", "streetFurniture"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
   "subjects": [
-    { "id": "earth", "label": "אדמה וחפירה", "rows": [
+    { "id": "earth", "label": "אדמה וחפירה", "withStages": true, "rows": [
       {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},
       {"label": "דיפון זמני", "layers": ["shoring"]},
       {"label": "חפירה ומילוי", "layers": ["excavation", "earthworks", "backfill"]} ] },
@@ -110,7 +110,8 @@
       {"label": "בריכה", "layers": ["poolTile", "poolCoping"]},
       {"label": "מכסי חדר המכונות", "layers": ["poolHatches"]} ] },
     { "id": "fin", "label": "גמרים", "rows": [
-      {"label": "הנמכות תקרה", "layers": ["droppedCeiling", "droppedFrame"]},
+      {"label": "גבס: לוחות (הנמכות תקרה)", "layers": ["droppedCeiling"]},
+      {"label": "גבס: ניצבים ומתלים", "layers": ["droppedFrame"]},
       {"label": "טיח", "layers": ["plaster_interior", "plaster_exterior", "plaster_wet", "plaster_skim"]},
       {"label": "שפכטל", "layers": ["puttyWalls", "puttyGypsum"]},
       {"label": "איטום חדרים רטובים", "layers": ["wetProofing"]},
@@ -151,13 +152,14 @@
     {
      "id": "topoPlanned",
      "label": "פני קרקע מתוכננים (פיתוח – סופי)",
-     "visible": true,
-     "onAtOpen": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "topoExisting2025",
      "label": "קרקע קיימת במגרש – מדידה 2025 (בשלב 'מצב קיים')",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "existingOverlay",
@@ -180,17 +182,20 @@
     {
      "id": "excavation",
      "label": "חפירה ליחידת הדיור (מרתף) ותעלות",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "earthworks",
      "label": "חישוף ויישור המגרש",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "backfill",
      "label": "מילוי חוזר ומצעים (מצע ג')",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "surveyPoints2025",
@@ -411,7 +416,8 @@
     {
      "id": "shoring",
      "label": "קיר דיפון (זמני)",
-     "visible": true
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "groundBeams",

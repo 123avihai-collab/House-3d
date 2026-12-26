@@ -94,7 +94,8 @@ export class Prefs {
     // the see-through modes a previous visit left on are off too (Avihai 14.11.2026 – "the grass and the soil look transparent"):
     // pipes x-ray (terrain at 12%), "show hidden" (concrete x-ray) and the system filter of the electrical steps (hides the ground)
     // layers marked offAtOpen (the neighbours – Avihai 11.12.2026: "תמיד תדאג שזה כבוי") start OFF at every open, whatever was saved
-    const offIds = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen).map(l => l.id));
+    const mid = s.stageIndex < this.app.data.tags.sequence.length - 1 && !s.systemFilter, earth = this.app.data.layers.subjects.filter(x => x.withStages).flatMap(x => x.rows.flatMap(r => r.layers));   // left in the middle of the building steps: the soil stays
+    const offIds = this.app.data.layers.groups.flatMap(g => g.layers.filter(l => l.offAtOpen && !(mid && earth.includes(l.id))).map(l => l.id));
     // "רק שלד" stays (it is a view you chose); only the electrical steps' filter is dropped. The wall-height cut is a tool: off at open
     const skel = JSON.stringify(this.app.data.tags.skeletonSystems), keepSys = s.systemFilter && JSON.stringify(s.systemFilter) === skel;
     this.app.store.set({ layers: { ...s.layers, ...Object.fromEntries(offIds.map(id => [id, false])), ...Object.fromEntries(ids.map(id => [id, true])) }, floors, partOpacity: {},

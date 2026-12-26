@@ -1,0 +1,11 @@
+partdown 3
+part "ציר לשער 100" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "ציר נירוסטה לשער 100 מ״מ, עם עצירה ב-90 מעלות"
+  // rough: צורה כללית
+  sketch pin_plan on xy { pin = circle(d: 14 mm) }
+  pin = extrude(pin_plan, 100 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

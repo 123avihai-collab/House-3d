@@ -1,0 +1,26 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1370 (150/27/1.5), מק"ט 1125 (125/28/1.6), מק"ט 1345 (40/10/1.3)
+part "לוחות אופקיים מלאים לשער 150/27, גוון אלון כהה" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#9b7658"
+  made by saw then drill
+  or made by saw then weld
+  // why: לוחות שוכבים צמודים, כמו פאנל הדוגמה, ובלי מדרגות לטפס עליהן
+  param width = 994 mm in 500..1300 mm "רוחב השדה"
+  param height = 1489 mm in 1000..2420 mm "גובה השדה"
+  // קו הצל בין הלוחות. נשאר מקום להתפשטות בחום ולצבע
+  param joint = 1.5 mm in 1..4 mm "רווח בין לוחות"
+  let n = floor((height - 125 mm) / (150 mm + joint))
+  // לוח התאמה תחתון 125/28, מצויר בעובי 27
+  sketch base_face on yz { base_board = rect(27 mm, 125 mm, center: [13.5 mm, 62.5 mm]) - rect(23.8 mm, 121.8 mm, center: [13.5 mm, 62.5 mm]) }
+  base_board = extrude(base_face, width)
+  // לוחות 150/27/1.5. מה שנשאר מעל הלוח העליון הוא חריץ האוורור
+  sketch board_face on yz {
+    boards = repeat(rect(27 mm, 150 mm) - rect(24 mm, 147 mm), at: plot(k, from: 0, to: n - 1, count: n, at: [13.5 mm, 125 mm + joint + 75 mm + k * (150 mm + joint)]))
+  }
+  boards = extrude(board_face, width)
+  // שלושה זקפים 40/10/1.3 מאחור. כל לוח נברג אליהם מבפנים בבורג נירוסטה 4.8
+  sketch rail_plan on xy(2 mm) { rails = repeat(rect(40 mm, 10 mm) - rect(37.4 mm, 7.4 mm), at: [[22 mm, 32 mm], [width / 2, 32 mm], [width - 22 mm, 32 mm]]) }
+  rails = extrude(rail_plan, height - 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

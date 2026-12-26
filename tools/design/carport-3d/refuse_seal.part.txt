@@ -1,0 +1,12 @@
+partdown 3
+part "פס גומי לעצירת הדלת" {
+  material "EPDM" (density: 1250 kg/m3)
+  color "#202224"
+  bought
+  designation "פס EPDM דביק 14 x 3, {length:mm} מ״מ"
+  // מרכך את הסגירה ומשתיק
+  param length = 2300 mm in 1800..2600 mm "אורך"
+  sketch section on xy { outline = rect(14 mm, 3 mm) }
+  strip = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

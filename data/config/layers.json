@@ -60,7 +60,8 @@
       {"label": "חיפוי החומה: עוגנים", "layers": ["claddingAnchors"]},
       {"label": "אדנית בנויה", "layers": ["planters"]},
       {"label": "כיסוי הבריכה", "layers": ["poolCover"]},
-      {"label": "סבכות לחצרות האנגליות", "layers": ["yardGratings"]} ] },
+      {"label": "סבכות לחצרות האנגליות", "layers": ["yardGratings"]},
+      {"label": "פרגולת החניה, שערים וגדר", "layers": ["carport"]} ] },
     { "id": "pipes", "seeThrough": true, "label": "אינסטלציה וביוב", "rows": [
       {"label": "ביוב ושוחות", "layers": ["plSewage", "plPumped", "plChambers"]},
       {"label": "מים קרים", "layers": ["plCold"]},
@@ -568,6 +569,7 @@
     },
     { "id": "poolPergola", "label": "פרגולת אלומיניום: בריכה ומרפסת (עיצוב)", "visible": true, "onAtOpen": true },
     { "id": "poolCover", "label": "כיסוי הבריכה ומנגנון (עיצוב)", "visible": true, "onAtOpen": true },
+    { "id": "carport", "label": "פרגולת החניה, שערים וגדר (עיצוב)", "visible": true, "onAtOpen": true },
     { "id": "yardGratings", "label": "סבכות לחצרות האנגליות (עיצוב)", "visible": true, "onAtOpen": true },
     {
      "id": "props",

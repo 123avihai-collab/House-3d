@@ -885,5 +885,272 @@
     "count": "door_"
    }
   ]
+ },
+ "carport": {
+  "out": "data/architecture/carport.json",
+  "src": "tools/design/carport-3d",
+  "layer": "carport",
+  "system": "finishes",
+  "stage": "finishes",
+  "step": null,
+  "kind": "carport",
+  "perMm": 5,
+  "moves": [
+   {
+    "_doc": "שער הגלילה: היריעה מתקצרת כלפי הארגז. הפתח לפי העיצוב, מ\"מ",
+    "kind": "roll",
+    "items": [
+     "CP-CURTAIN"
+    ],
+    "top_mm": 2570,
+    "left_mm": 60,
+    "full_mm": 2560,
+    "seconds": 6
+   },
+   {
+    "_doc": "שער הכניסה: ציר לפי hinge_line בעיצוב",
+    "kind": "hinge",
+    "items": [
+     "CP-ENTRY"
+    ],
+    "at_mm": [
+     -1110.769,
+     -831.12
+    ],
+    "deg": -88,
+    "seconds": 2
+   },
+   {
+    "_doc": "דלת חדר האשפה: ציר לפי refuse_hinge_line בעיצוב",
+    "kind": "hinge",
+    "items": [
+     "CP-REFUSE"
+    ],
+    "at_mm": [
+     -13907.54,
+     -286.792
+    ],
+    "deg": -100,
+    "seconds": 2
+   }
+  ],
+  "title": "פרגולת החניה, השערים והגדר, מ-3D Builds",
+  "source": "העיצוב \"חניה, שער וגדר חזית\" ב-3D Builds (tools/design/carport-3d/). המקום: חומות הרחוב, הפינה והמזרח ב-data/structure/perimeter.json",
+  "note": "עיצוב מ-3D Builds, לא תוכנית ולא לייצור. הברגים, הזוויתנים והעוגנים נמצאים בעיצוב.",
+  "skip": [
+   "^site_",
+   "^mock$",
+   "^track",
+   "^drive$",
+   "^section",
+   "^swatch",
+   "anchor",
+   "bolt",
+   "screw",
+   "^spacer",
+   "^shim",
+   "^collar",
+   "^strap",
+   "cleat",
+   "^corner_angle",
+   "^u_bracket",
+   "_bracket$",
+   "^batten_angle",
+   "^refuse_latch$"
+  ],
+  "lookOf": [
+   [
+    "^roof_slat",
+    "wood",
+    "#9b7658"
+   ],
+   [
+    "^(hinge|lock|refuse_lock|refuse_hinge_|refuse_keeper)",
+    "steel",
+    "#6d7276"
+   ]
+  ],
+  "look": {
+   "#1b1c1e": "carrier",
+   "#1d1f21": "dark",
+   "#202224": "dark"
+  },
+  "groups": [
+   {
+    "id": "CP-FRAME",
+    "floor": "site",
+    "name": "פרגולת החניה: עמודים וקורות",
+    "at": "gate",
+    "parts": [
+     "^post_",
+     "^beam_",
+     "^cap_",
+     "^header",
+     "^rafter",
+     "^end_cover",
+     "^clad_",
+     "^batten"
+    ],
+    "rows": [
+     [
+      "מידות",
+      "6.00 × 5.00, אלומיניום שחור"
+     ],
+     [
+      "עמודים",
+      "3, לפי האדריכל"
+     ]
+    ]
+   },
+   {
+    "id": "CP-ROOF",
+    "floor": "site",
+    "name": "פרגולת החניה: שלבי הגג",
+    "at": "gate",
+    "parts": [
+     "^roof_slat"
+    ],
+    "rows": [
+     [
+      "שלבים",
+      "{n}, פרופיל 90×20 מ\"מ, רווח 2 ס\"מ"
+     ],
+     [
+      "גוון",
+      "כמו הסרגלים בחזית"
+     ],
+     [
+      "גשם",
+      "הגג פתוח, לא אטום"
+     ]
+    ],
+    "count": "^roof_slat"
+   },
+   {
+    "id": "CP-CURTAIN",
+    "floor": "site",
+    "name": "שער גלילה לחניה",
+    "at": "gate",
+    "parts": [
+     "^curtain$"
+    ],
+    "rows": [
+     [
+      "שלבים",
+      "אופקיים, סגורים, 7.7 ס\"מ"
+     ],
+     [
+      "פתיחה",
+      "לחיצה: עולה ונכרך בארגז"
+     ]
+    ]
+   },
+   {
+    "id": "CP-BOX",
+    "floor": "site",
+    "name": "שער הגלילה: ארגז, גליל ומסילות",
+    "at": "gate",
+    "parts": [
+     "^gate_box$",
+     "^gate_cover$",
+     "^gate_roll$",
+     "^gate_guide",
+     "^photocell"
+    ],
+    "rows": [
+     [
+      "ארגז",
+      "30 × 30 ס\"מ, מתחת לגג"
+     ]
+    ]
+   },
+   {
+    "id": "CP-ENTRY",
+    "floor": "site",
+    "name": "שער הכניסה",
+    "at": "gate",
+    "parts": [
+     "^leaf_",
+     "^lock$"
+    ],
+    "rows": [
+     [
+      "לוחות",
+      "אופקיים, סגורים, 15 ס\"מ"
+     ],
+     [
+      "פתיחה",
+      "לחיצה"
+     ]
+    ]
+   },
+   {
+    "id": "CP-POSTS",
+    "floor": "site",
+    "name": "שער הכניסה: עמודים וצירים",
+    "at": "gate",
+    "parts": [
+     "^gate_post",
+     "^hinge"
+    ],
+    "rows": [
+     [
+      "עמודים",
+      "2, אלומיניום"
+     ]
+    ]
+   },
+   {
+    "id": "CP-FENCE",
+    "floor": "site",
+    "name": "גדר אלומיניום על החומה",
+    "at": "gate",
+    "parts": [
+     "^fence_",
+     "^panel_"
+    ],
+    "rows": [
+     [
+      "קטעים",
+      "{n}, סרגלים אנכיים"
+     ]
+    ],
+    "count": "^panel_"
+   },
+   {
+    "id": "CP-REFUSE",
+    "floor": "site",
+    "name": "דלת חדר האשפה",
+    "at": "gate",
+    "parts": [
+     "^refuse_(leaf|boards|lock|hinge_leaf)"
+    ],
+    "rows": [
+     [
+      "לוחות",
+      "אופקיים, סגורים, 15 ס\"מ"
+     ],
+     [
+      "פתיחה",
+      "לחיצה"
+     ]
+    ]
+   },
+   {
+    "id": "CP-REFUSE-FRAME",
+    "floor": "site",
+    "name": "דלת חדר האשפה: משקוף",
+    "at": "gate",
+    "parts": [
+     "^refuse_(post|strip|seal|keeper|floor_stop|hinge_post)"
+    ],
+    "rows": [
+     [
+      "משקוף",
+      "אלומיניום"
+     ]
+    ]
+   }
+  ]
  }
 }

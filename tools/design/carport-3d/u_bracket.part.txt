@@ -1,0 +1,12 @@
+partdown 3
+part "תושבת U לשדה גדר" {
+  material "304 stainless"
+  color "#1b1c1e"
+  made by laser then bend
+  or made by waterjet then bend
+  // rough: פח נירוסטה 1.5 מכופף. אוחזת בקצה הקורה ונברגת לעמוד, לא פריט קטלוג
+  sketch plan on xy { outline = rect(35 mm, 43.4 mm, center: [17.5 mm, 0]) - rect(35 mm, 40.4 mm, center: [19 mm, 0]) }
+  bracket = extrude(plan, 9 mm, both: true)
+  screws = hole(place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0]), at: [[-10 mm, 0], [10 mm, 0]], d: 5.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

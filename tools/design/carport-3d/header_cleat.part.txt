@@ -1,0 +1,16 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1050, זווית 50/100/5, 1957 גרם למטר
+part "זווית לקורת נשיאה 50/100/5" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by laser then bend
+  param length = 140 mm in 30..400 mm "אורך"
+  sketch section on xy { outline = polygon([[0, 0], [50 mm, 0], [50 mm, 5 mm], [5 mm, 5 mm], [5 mm, 100 mm], [0, 100 mm]]) }
+  // ניסור באורך
+  leg = extrude(section, length)
+  holes_a = hole(leg.front, at: [[30 mm, 35 mm], [30 mm, length - 35 mm]], d: 11 mm)
+  holes_b = hole(leg.left, at: [[-60 mm, 35 mm], [-60 mm, length - 35 mm]], d: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "מנעול קופסה עם ידית משני הצדדים" {
+  material "304 stainless"
+  color "#6d7276"
+  bought
+  designation "מנעול קופסה חיצוני לשער, לשונית קפיץ, ידית משני הצדדים, צילינדר מצד הרחוב, להתקנת חוץ"
+  // why: הידית הפנימית פותחת תמיד בלי מפתח, כדי שאף אחד לא יינעל בפנים
+  // rough: צורה כללית. צילינדר ומפתח רק מצד הרחוב
+  sketch plate_plan on xz(20 mm) { plate = rect(30 mm, 200 mm, center: [12 mm, 0], corner: 6 mm) }
+  plate = extrude(plate_plan, 4 mm)
+  sketch neck_plan on xz(23 mm) { neck = circle(d: 16 mm, center: [12 mm, 0]) }
+  neck = extrude(neck_plan, 32 mm)
+  sketch grip_plan on xz(50 mm) { grip = slot(from: [12 mm, 0], to: [122 mm, 0], width: 18 mm) }
+  grip = extrude(grip_plan, 12 mm)
+  // קופסה בצד הפנימי, עם תעלה ללשונית
+  sketch case_plan on yz(-18 mm) { case = rect(32 mm, 120 mm, center: [36 mm, 0]) - rect(10 mm, 20 mm, center: [35 mm, 0]) }
+  case = extrude(case_plan, 100 mm)
+  sketch in_neck_plan on xz(-51 mm) { neck = circle(d: 16 mm, center: [12 mm, 0]) }
+  in_neck = extrude(in_neck_plan, 29 mm, down: true)
+  sketch in_grip_plan on xz(-78 mm) { grip = slot(from: [12 mm, 0], to: [122 mm, 0], width: 18 mm) }
+  in_grip = extrude(in_grip_plan, 12 mm, down: true)
+  sketch bar_plan on xz(21 mm) { bar = circle(d: 10 mm, center: [12 mm, 0]) }
+  bar = extrude(bar_plan, 42 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [-42 mm, 35 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

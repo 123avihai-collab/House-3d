@@ -1,0 +1,13 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1122, 90/20/1.2, 697 גרם למטר
+part "שלב גג 90/20, אלון כהה" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  // הגוון של הסרגלים האנכיים בקומה א, Exalco 77, משוער מתמונת מניפה
+  color "#9b7658"
+  made by saw then drill
+  param length = 5886 mm in 2900..5990 mm "אורך"
+  sketch section on yz { outline = rect(90 mm, 20 mm, center: [0, 10 mm]) - rect(87.6 mm, 17.6 mm, center: [0, 10 mm]) }
+  // ניסור באורך
+  bar = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

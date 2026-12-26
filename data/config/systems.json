@@ -257,19 +257,25 @@
   },
   {
    "id": "gates",
-   "name": "חניה א: גג סגור, שערים וגדר",
+   "name": "חניה: פרגולה, שערים וגדר",
    "word": "חניה ושערים",
    "design": "חניה, שער וגדר חזית",
    "link": "https://claude.ai/artifact/CmATWHgF6f6BYUT7v9MURb",
    "slug": "5f3f1447-3edb-4212-80f3-868fea1c1d9e",
-   "state": "none",
-   "layers": [],
-   "tool": null,
-   "synced": null,
+   "state": "in",
+   "layers": [
+    "carport"
+   ],
+   "tool": "tools/design/pack_design.py carport",
+   "synced": {
+    "version": "1798269456-23d9",
+    "main": "f84606064582af93d1db88c0e6e18b1706c4eaef60e7e5d9279aacc8bead7251",
+    "date": "26.12.2026"
+   },
    "area": "out",
    "work": "build",
-   "missing": "לבחור בין א ל-ב, סוג השער, מדרגת ביניים או רמפה בכניסה, קונסטרוקטור",
-   "inModel": "עוד לא במודל.",
+   "missing": "אדריכל: גג פתוח, אוורור חדר האשפה. קונסטרוקטור: עמודים, עיגון ורוח. ספק: השער והמנוע. מדרגת ביניים או רמפה בכניסה",
+   "inModel": "הפרגולה, שער הגלילה, שער הכניסה, הגדר ודלת חדר האשפה. השערים נפתחים בלחיצה. לא מאומת.",
    "chat": {
     "label": "פרגולה לחנייה ושער כניסה",
     "link": "https://claude.ai/code/session_012mX9nvGb8jAYdYg4qW9jGu"
@@ -283,13 +289,13 @@
    "link": "https://claude.ai/artifact/NQ3Fy13AsgPqUUoitVVLPi",
    "slug": "ad4768fe-2539-451c-8695-61126a8bb411",
    "state": "none",
-   "inModel": "עוד לא במודל.",
+   "inModel": "לא במודל, חלופה.",
    "layers": [],
    "tool": null,
    "synced": null,
    "area": "out",
    "work": "build",
-   "missing": "לבחור בין א ל-ב, הערות שלך על שתי התמונות, אדריכל, קונסטרוקטור",
+   "missing": "חלופה. למודל נכנס העיצוב השני, עם שלבי גג ושערים אופקיים",
    "chat": {
     "label": "פרגולה לחניה ב-3D Builds",
     "link": "https://claude.ai/code/session_012mX9nxqqSYZr7VATr4SwPi"

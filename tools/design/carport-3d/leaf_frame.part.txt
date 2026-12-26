@@ -1,0 +1,26 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1185, 40/40/3, 1199 גרם למטר
+part "מסגרת כנף 40/40/3" {
+  mass 6.2 kg
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by saw then weld
+  // ארבעה פרופילים בחיתוך גרונג, מחוברים בזוויות פינה פנימיות
+  param width = 1084 mm in 700..1300 mm "רוחב"
+  param height = 1570 mm in 1000..2000 mm "גובה"
+  sketch face on xz { ring = rect(width, height, center: [-width / 2, height / 2]) - rect(width - 80 mm, height - 80 mm, center: [-width / 2, height / 2]) }
+  frame_ring = extrude(face, 40 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [6 mm, 34 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame slat_seat = place(origin: [40.5 mm - width, -20 mm, 40.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail_low_0 = place(origin: [62.5 mm - width, 12 mm, 40.3 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_high_0 = place(origin: [62.5 mm - width, 12 mm, height - 40.3 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame rail_low_1 = place(origin: [-width / 2, 12 mm, 40.3 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_high_1 = place(origin: [-width / 2, 12 mm, height - 40.3 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame rail_low_2 = place(origin: [-62.5 mm, 12 mm, 40.3 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame rail_high_2 = place(origin: [-62.5 mm, 12 mm, height - 40.3 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame lock_seat = place(origin: [20 mm - width, -20 mm, 850 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_low = place(origin: [6 mm, 34 mm, 150 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_high = place(origin: [6 mm, 34 mm, height - 250 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1197, 50/150/4, 4147 גרם למטר
+part "קורת נשיאה 150/50/4" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by "extrusion" as "Extruded to length"
+  param length = 5900 mm in 2950..7670 mm "אורך"
+  // מידות מהקטלוג
+  let wide = 50 mm
+  let high = 150 mm
+  let wall = 4 mm
+  sketch section on yz { outline = rect(wide, high) - rect(wide - 2 * wall, high - 2 * wall) }
+  // ניסור באורך
+  bar = extrude(section, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

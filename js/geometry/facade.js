@@ -73,10 +73,23 @@ function cover({ viewer, coords }, K, items) {
   viewer.updaters.push((dt) => { if (s.t === s.target) return false; const d = dt / m.seconds; s.t = s.target > s.t ? Math.min(s.target, s.t + d) : Math.max(s.target, s.t - d); set(); return true; });
   for (const id of [m.sheet, m.bar]) Object.assign(items[id].meta, { onClick: s.toggle, toggleState: () => s.target, toggleSettled: () => s.t === s.target });
 }
-// the other designs of 3D Builds that stand in the house: pool pergola, TV wall, pool cover, gratings, furniture, closets (data/architecture/*.json, tools/design/pack_design.py)
+// gates that open with a click: 'hinge' turns the leaf on its axis, 'roll' draws the curtain up into its box. Axes and lengths: moves in data/architecture/carport.json
+function move({ viewer, coords }, K, m, items) {
+  const at = K.places[K.groups.find(g => g.id === m.items[0]).place], base = new THREE.Matrix4().makeBasis(new THREE.Vector3(at.xDir[0], 0, -at.xDir[1]).normalize(), new THREE.Vector3(at.yDir[0], 0, -at.yDir[1]).normalize(), new THREE.Vector3(0, 1, 0)).setPosition(coords.toLocal(...at.originITM, coords.H0 + at.z0Rel));
+  const back = base.clone().invert(), M = new THREE.Matrix4(), s = { t: 0, target: 0 }, set = () => {
+    const k = s.t * s.t * (3 - 2 * s.t);
+    if (m.kind === 'hinge') { const [x, y] = m.at_mm.map(v => v / 1000); M.makeRotationZ(m.deg * k * Math.PI / 180).setPosition(x, y, 0).multiply(new THREE.Matrix4().makeTranslation(-x, -y, 0)); }
+    else { const f = 1 - k * (1 - m.left_mm / m.full_mm); M.makeScale(1, 1, f).setPosition(0, 0, m.top_mm / 1000 * (1 - f)); }
+    for (const id of m.items) { const o = items[id].object; o.matrixAutoUpdate = false; o.matrix.copy(base).multiply(M).multiply(back); o.matrixWorldNeedsUpdate = true; }
+  };
+  s.toggle = () => { s.target = s.target ? 0 : 1; viewer.invalidate(); return s.target; };
+  viewer.updaters.push((dt) => { if (s.t === s.target) return false; const d = dt / m.seconds; s.t = s.target > s.t ? Math.min(s.target, s.t + d) : Math.max(s.target, s.t - d); set(); return true; });
+  for (const id of m.items) Object.assign(items[id].meta, { onClick: s.toggle, toggleState: () => s.target, toggleSettled: () => s.t === s.target });
+}
+// the other designs of 3D Builds that stand in the house: pool pergola, TV wall, pool cover, gratings, furniture, closets, carport (data/architecture/*.json, tools/design/pack_design.py)
 export function buildDesigns(ctx) {
   const { data, registry, scene, coords } = ctx;
-  for (const K of [data.poolPergola, data.tvWall, data.poolCover, data.yardGratings, data.roomFurniture, data.roomClosets]) {
+  for (const K of [data.poolPergola, data.tvWall, data.poolCover, data.yardGratings, data.roomFurniture, data.roomClosets, data.carport]) {
     if (!K) continue; const draw = drawer(ctx, K), items = {};
     for (const q of K.groups) {
       const g = draw(q, K.places[q.place]); scene.add(g);
@@ -84,5 +97,6 @@ export function buildDesigns(ctx) {
         rows: [...q.rows, ['תחתית', coords.fmtRel(q.bottomRel)], ...check(K, q.id)], note: K.note });
     }
     if (K.motion) cover(ctx, K, items);
+    for (const m of K.moves || []) move(ctx, K, m, items);
   }
 }

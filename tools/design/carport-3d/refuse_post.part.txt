@@ -1,0 +1,20 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1195, 120/40/4, 3283 גרם למטר
+part "עמוד הצירים לדלת חדר האשפה 120/40/4" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  // נצמד לפנים הקיר המזרחי, בתוך החדר. רוחב 120 מרחיק את העוגנים 80 מ"מ משפת הבטון
+  param height = 2393 mm in 1800..2600 mm "גובה"
+  let wide = 120 mm
+  let deep = 40 mm
+  let wall = 4 mm
+  sketch section on xy { outline = rect(wide, deep) - rect(wide - 2 * wall, deep - 2 * wall) }
+  bar = extrude(section, height)
+  // קדחים לעוגני M10 אל הקיר
+  anchors = hole(place(origin: [0, -20 mm, 0], z: [0, -1, 0], x: [1, 0, 0]), at: [[20 mm, 200 mm], [20 mm, 850 mm], [20 mm, 1550 mm], [20 mm, 2200 mm]], d: 11 mm, depth: 5 mm)
+  // פתחי גישה 22 בדופן הנגדית, נסגרים בפקק
+  access = hole(place(origin: [0, 20 mm, 0], z: [0, 1, 0], x: [-1, 0, 0]), at: [[-20 mm, 200 mm], [-20 mm, 850 mm], [-20 mm, 1550 mm], [-20 mm, 2200 mm]], d: 22 mm, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

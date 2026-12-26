@@ -1,0 +1,16 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1031, זווית 50/50/5, 1282 גרם למטר
+part "זווית חיבור 50/50/5" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by laser then bend
+  param length = 100 mm in 30..400 mm "אורך"
+  sketch section on xy { outline = polygon([[0, 0], [50 mm, 0], [50 mm, 5 mm], [5 mm, 5 mm], [5 mm, 50 mm], [0, 50 mm]]) }
+  // ניסור באורך
+  leg = extrude(section, length)
+  holes_a = hole(leg.front, at: [[30 mm, 25 mm], [30 mm, length - 25 mm]], d: 9 mm)
+  holes_b = hole(leg.left, at: [[-30 mm, 25 mm], [-30 mm, length - 25 mm]], d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -52,6 +52,7 @@
   "tvWall": "data/architecture/tv-wall.json",
   "tvFan": "data/config/tv-fan.json",
   "poolCover": "data/architecture/pool-cover.json",
+  "carport": "data/architecture/carport.json",
   "yardGratings": "data/architecture/gratings.json",
   "roomFurniture": "data/architecture/furniture.json",
   "roomClosets": "data/architecture/closets.json",

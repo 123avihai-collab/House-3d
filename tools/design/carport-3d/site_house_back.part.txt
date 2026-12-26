@@ -1,0 +1,10 @@
+partdown 3
+part "קיים: קיר הבית מעל החניה, טיח בהיר" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#ece9e2"
+  made by "existing"
+  // מקור: data/structure/floor-ground.json, GW19, וחזית דרומית של האדריכל. גוש פשוט להקשר בלבד
+  sketch plan on xy(121 mm) { dining = rect(3527 mm, 211 mm, center: [1544.5 mm, 5719.5 mm]) }
+  wall = extrude(plan, 7029 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

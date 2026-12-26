@@ -1,0 +1,12 @@
+partdown 3
+part "מסילת צד 90/34" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  bought
+  designation "מסילת צד 90, {height:mm} מ״מ"
+  // מקור לעומק 90: aluroll.co.uk, מסילות 70, 90 או 150. rough: הרוחב 34 לא מאומת
+  param height = 2520 mm in 1500..3000 mm "גובה"
+  sketch section on xy { outline = rect(90 mm, 34 mm, center: [45 mm, 0]) - rect(86 mm, 27 mm, center: [47 mm, 0]) }
+  rail = extrude(section, height)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

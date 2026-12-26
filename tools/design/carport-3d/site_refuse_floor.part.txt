@@ -1,0 +1,17 @@
+partdown 3
+part "קיים: רצפת חדר האשפה והרחוב לפניה" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#b9b6ae"
+  made by "existing"
+  // הרצפה 279.35 כמו הרחוב. הרחוב עולה מ-279.35 לכ-279.39 בקצה המזרחי של הפילר, לפי החזית
+  sketch street_plan on xz(200 mm) { street = polygon([[-16150 mm, -650 mm], [-14300 mm, -650 mm], [-13908 mm, -635 mm], [-13301 mm, -601 mm], [-13301 mm, -700 mm], [-16150 mm, -700 mm]]) }
+  street = extrude(street_plan, 2310 mm)
+  // הרחוב נגמר בקו החזית של הפילר
+  sketch line_plan on xy(-500 mm) { behind = polygon([[-16200 mm, -251 mm], [-13200 mm, -444.4 mm], [-13200 mm, -100 mm], [-16200 mm, -100 mm]]) }
+  behind = cut(line_plan, depth: 320 mm)
+  sketch floor_plan on xy(-650 mm) { slab = polygon([[-15852 mm, -269 mm], [-15821 mm, 285 mm], [-15370 mm, 261 mm], [-15284 mm, 1647 mm], [-13108 mm, 1519 mm], [-13231 mm, -438 mm]]) }
+  slab = extrude(floor_plan, 150 mm, down: true)
+  sketch bed_plan on xy(-690 mm) { bed = polygon([[-15800 mm, -700 mm], [-13400 mm, -700 mm], [-13400 mm, 300 mm], [-15200 mm, 300 mm], [-15800 mm, 200 mm]]) }
+  bed = extrude(bed_plan, 60 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

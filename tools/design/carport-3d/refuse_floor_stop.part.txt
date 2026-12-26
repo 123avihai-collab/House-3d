@@ -1,0 +1,12 @@
+partdown 3
+part "מעצור רצפה עם גומי" {
+  material "EPDM on steel" (density: 3000 kg/m3)
+  color "#202224"
+  bought
+  designation "מעצור דלת לרצפה, גומי 40, גובה {height:mm} מ״מ, עם בורג M8 לבטון"
+  // why: עוצר את הכנף ב-110 מעלות, לפני הקיר, ומחוץ לדרך של הפח
+  param height = 80 mm in 60..120 mm "גובה"
+  sketch plan on xy { post = circle(d: 40 mm) }
+  post = extrude(plan, height)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

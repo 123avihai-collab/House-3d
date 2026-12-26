@@ -1,0 +1,21 @@
+partdown 3
+// מקור: unikit.co.il, קטלוג פרופילים, מק"ט 1143, 100/100/5, 5130 גרם למטר
+part "ליבת עמוד 100/100/5" {
+  material "6060-T6" (density: 2700 kg/m3, modulus: 69 GPa, yield: 140 MPa)
+  color "#1b1c1e"
+  made by saw then drill
+  or made by machine
+  or made by "extrusion" as "Extruded to length"
+  param length = 2830 mm in 1415..3679 mm "גובה"
+  // מידות מהקטלוג
+  let wide = 100 mm
+  let high = 100 mm
+  let wall = 5 mm
+  sketch section on xy { outline = rect(wide, high) - rect(wide - 2 * wall, high - 2 * wall) }
+  // ניסור באורך
+  bar = extrude(section, length)
+  // קדחים לברגים M12 אל הקורות, נמדדים מראש העמוד
+  bolts_y = hole(place(origin: [0, -50 mm, 0], z: [0, -1, 0], x: [1, 0, 0]), at: [[0, length - 260 mm], [0, length - 110 mm]], d: 13 mm)
+  bolts_x = hole(place(origin: [50 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), at: [[0, length - 190 mm], [0, length - 40 mm]], d: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

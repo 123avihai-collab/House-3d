@@ -1,0 +1,23 @@
+partdown 3
+part "קיים: חומת הרחוב" {
+  material "Existing concrete" (density: 2400 kg/m3)
+  color "#dcd6ca"
+  made by "existing"
+  // מקור: data/structure/perimeter.json, PW7
+  sketch low_plan on xy(-600 mm) { street = polygon([[-13220 mm, -412 mm], [-13209 mm, -213 mm], [-11622 mm, -301 mm], [-9730 mm, -401 mm], [-7837 mm, -493 mm], [-5943 mm, -579 mm], [-4049 mm, -658 mm], [-2248 mm, -724 mm], [-2256 mm, -925 mm], [-4057 mm, -857 mm], [-5952 mm, -779 mm], [-7846 mm, -693 mm], [-9740 mm, -601 mm], [-11633 mm, -501 mm]]) }
+  low = extrude(low_plan, 1790 mm)
+  // קידוח לעוגני עמודי הגדר. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  sketch fence_anchor_plan_0 on xy(1196 mm) { rods = repeat(circle(d: 10 mm), at: [[-2302.101 mm, -878.96 mm], [-2297.899 mm, -769.04 mm], [-4055.262 mm, -811.953 mm], [-4050.738 mm, -702.047 mm], [-5950.495 mm, -733.943 mm], [-5945.505 mm, -624.057 mm], [-7844.67 mm, -647.935 mm], [-7839.33 mm, -538.065 mm], [-9737.901 mm, -555.923 mm], [-9732.099 mm, -446.077 mm], [-11631.027 mm, -455.917 mm], [-11624.973 mm, -346.083 mm], [-13166.973 mm, -261.083 mm], [-13173.027 mm, -370.917 mm]]) }
+  fence_anchor_drilled_0 = cut(fence_anchor_plan_0, depth: 90 mm)
+  // קידוח לעוגני עמודי שער הכניסה. rough: הקוטר מצויר כקוטר המוט, קוטר המקדח לפי יצרן העוגן
+  frame side_anchor_at_0 = place(origin: [-2244.004 mm, -825.211 mm, 150 mm], z: [0.99938, -0.035213, 0])
+  sketch side_anchor_plan_0 on side_anchor_at_0 { rod = circle(d: 10 mm) }
+  side_anchor_drilled_0 = cut(side_anchor_plan_0, depth: 110 mm)
+  frame side_anchor_at_2 = place(origin: [-2244.004 mm, -825.211 mm, 600 mm], z: [0.99938, -0.035213, 0])
+  sketch side_anchor_plan_2 on side_anchor_at_2 { rod = circle(d: 10 mm) }
+  side_anchor_drilled_2 = cut(side_anchor_plan_2, depth: 110 mm)
+  frame side_anchor_at_4 = place(origin: [-2244.004 mm, -825.211 mm, 1050 mm], z: [0.99938, -0.035213, 0])
+  sketch side_anchor_plan_4 on side_anchor_at_4 { rod = circle(d: 10 mm) }
+  side_anchor_drilled_4 = cut(side_anchor_plan_4, depth: 110 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

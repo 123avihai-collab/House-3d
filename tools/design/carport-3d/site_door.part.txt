@@ -1,0 +1,10 @@
+partdown 3
+part "קיים: מסגרת דלת קו 0" {
+  material "Aluminium frame" (density: 2700 kg/m3)
+  color "#1b1c1e"
+  made by "existing"
+  // מקור: openings.json, G01, גובה 2.80 לפי החזית
+  sketch door_plan on xz(-4086 mm) { door = rect(1352 mm, 2876 mm, center: [-1611 mm, 1938 mm]) - rect(1232 mm, 2816 mm, center: [-1611 mm, 1908 mm]) }
+  door = extrude(door_plan, 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A 3D Builds design into the house model, on the walls and beams of the model of today (tools/design/inputs.json: what comes in and how it is grouped).
-  python3 tools/design/pack_design.py <pergola | tvwall | poolcover | gratings | furniture | closets> <built.json>   (export of the design; its text sources: tools/design/<name>-3d/)
+  python3 tools/design/pack_design.py <pergola | tvwall | poolcover | gratings | furniture | closets | carport> <built.json>   (export of the design; its text sources: tools/design/<name>-3d/)
   python3 tools/design/pack_design.py --check                           the places and the findings again
 Design axes in mm. Every group has its own place: origin, x and y directions in ITM, and the level of the design's z = 0. One shape is kept once, with a list of places."""
 import base64, json, math, os, re, struct, sys
@@ -36,7 +36,7 @@ def tvwall():
     F = [{'id': 'final', 'text': 'המידות הן הצעה. האבן והדגם של הטלוויזיה לא הוזמנו. מודדים אחרי טיח וריצוף, לפני הזמנה (#365, #368).'},
          {'id': 'anchors', 'text': 'לוחות אבן שלמים של כ-52 ק"ג עד גובה 6.5 מ\' וטלוויזיה של כ-63 ק"ג. שלד הפלדה, הרגליים, העוגנים והקליפסים של האבן: לאישור קונסטרוקטור (#367).', 'only': ['TV-PANELS', 'TV-SCREEN']},
          {'id': 'pipes', 'text': 'צינורות אנכיים בקיר, 3.55, 3.74 ו-4.68 מ\' מהפינה. לא קודחים שם (#366).', 'only': 'TV-PANELS'},
-         {'id': 'curtain', 'text': 'הכיס עמוק 30 ס"מ. וילון אחד לכל הזכוכית תופס מקופל כ-60 עד 90 ס"מ, שניים שנפתחים מהאמצע כ-30 עד 45 כל אחד. הערכה, לפי ספק הווילון (#396).', 'only': 'TV-CURTAIN'}]
+         {'id': 'curtain', 'text': 'הכיס עמוק 30 ס"מ. וילון אחד לכל הזכוכית תופס מקופל כ-60 עד 90 ס"מ, שניים שנפתחים מהאמצע כ-30 עד 45 כל אחד. הערכה, לפי ספק הווילון (#398).', 'only': 'TV-CURTAIN'}]
     if out: F.append({'id': 'electric', 'text': f'{len(out)} נקודות חשמל על הקיר, מאחורי הקיר הבולט או המזנון ({", ".join(out)}). צריך להוציא אותן קדימה או להזיז אותן.', 'only': 'TV-PANELS'})
     return {'wall': {'originITM': itm(vw, un), 'z0Rel': 0.0, 'xDir': [-U[0], -U[1]], 'yDir': V}}, F
 
@@ -76,7 +76,18 @@ def closets():
     k = lambda vv, uu, x, turn=1: at(vv - turn * x, uu, z, turn)
     return {'parents': at(v, u, 0), 'rear': k(rv, ru, 3.4), 'front': k(fv, fu, 6.4, -1)}, [{'id': 'wall', 'text': f'קיר הבטון GW12 בולט {over * 100:.1f} ס"מ לתוך חדר הארונות, מאחורי שני ארונות. בעיצוב הם עמוקים מדי, צריך לקצר אותם לפני הזמנה.', 'only': 'CL-PARENTS'},
         {'id': 'feed', 'text': 'אין הזנת חשמל ללדים בחדר הזה (#381).', 'not': 'CL-PARENTS'}, {'id': 'socket', 'text': 'השקע נמצא מאחורי הארון (#381).', 'only': 'CL-PARENTS'}, {'id': 'final', 'text': 'גרסה ראשונה, לא נבחרה סופית. סוג העוגן תלוי בקיר, בטון או איטונג. מודדים אחרי טיח, לפני הזמנה.'}]
-PLACE = {'pergola': pergola, 'tvwall': tvwall, 'poolcover': poolcover, 'gratings': gratings, 'furniture': furniture, 'closets': closets}
+
+def carport():
+    W = {w['id']: [loc(p) for p in w['ringITM']] for w in load('data/structure/perimeter.json')['walls']}; v, u = W['PW5'][0][0] - 7.366, W['PW5'][0][1] + .604; z = next(w for w in load('data/structure/perimeter.json')['walls'] if w['id'] == 'PW7')['topRel'] - 1.190
+    for i, k, x, y in (('PW7', 0, -13.220, -.412), ('PW9', 0, -1.056, -.967), ('PW9', 1, .190, -1.005), ('PW5', 2, 6.524, 6.866)): near(x, W[i][k][0] - v, i); near(y, W[i][k][1] - u, i)
+    return {'gate': at(v, u, z)}, [{'id': 'roof', 'text': 'האדריכל מצייר גג סגור. לבקשת אביחי הגג משלבים עם רווחים, ולכן הוא פתוח לגשם. לאישור אדריכל (#363).', 'only': 'CP-ROOF'},
+        {'id': 'frame', 'text': 'העמודים עומדים על רצפת החניה, בלי יסוד בתוכניות. הפרופילים, העיגון והחיבור לבית: לאישור קונסטרוקטור (#360, #362).', 'only': 'CP-FRAME'},
+        {'id': 'roll', 'text': 'נשארים כ-4 מ"מ פנויים בארגז. היצרן צריך לאשר שהיריעה נכנסת, ושהמנוע מתאים לגשם (#396).', 'only': 'CP-BOX'},
+        {'id': 'curtain', 'text': 'סוג השלב, המנוע והעמידה ברוח: לפי הספק (#396).', 'only': 'CP-CURTAIN'},
+        {'id': 'air', 'text': 'הדלת סגורה. האוורור רק בחריץ של כ-3 ס"מ מעל ו-4 ס"מ מתחת. לאישור אדריכל (#397).', 'only': 'CP-REFUSE'},
+        {'id': 'entry', 'text': 'לוחות סגורים תופסים יותר רוח. העמודים, הצירים והעיגון לחומה: לאישור קונסטרוקטור (#397).', 'only': 'CP-ENTRY'},
+        {'id': 'fence', 'text': 'העיגון לראש החומה: לאישור קונסטרוקטור.', 'only': 'CP-FENCE'}]
+PLACE = {'carport': carport, 'pergola': pergola, 'tvwall': tvwall, 'poolcover': poolcover, 'gratings': gratings, 'furniture': furniture, 'closets': closets}
 
 def build(name, src):
     K, places, shapes, used, groups = IN[name], PLACE[name]()[0], [], {}, {}; per = K.get('perMm', 10); b64 = lambda f, a: base64.b64encode(struct.pack(f'<{len(a)}{f}', *a)).decode()
@@ -104,7 +115,7 @@ if __name__ == '__main__':
     if sys.argv[1] == '--check':
         bad = [n for n, f in PLACE.items() for d in [load(IN[n]['out'])] for p, F in [f()] if d['places'] != json.loads(json.dumps(p)) or d['findings'] != F]; print('designs', 'ok' if not bad else f'CHANGED: {bad}, run pack_design.py again'); sys.exit(bool(bad))
     name = sys.argv[1]; K = IN[name]; places, F = PLACE[name](); shapes, G = build(name, json.load(open(sys.argv[2])))
-    json.dump({'_doc': K['title'] + '. נוצר ע"י tools/design/pack_design.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'note': K['note'], 'unit_m': .001 / K.get('perMm', 10), **{k: K[k] for k in ('layer', 'system', 'stage', 'step', 'kind', 'over', 'motion', 'slab', 'glow') if k in K},
+    json.dump({'_doc': K['title'] + '. נוצר ע"י tools/design/pack_design.py – לא לערוך ידנית.', 'status': 'provisional', 'source': K['source'], 'note': K['note'], 'unit_m': .001 / K.get('perMm', 10), **{k: K[k] for k in ('layer', 'system', 'stage', 'step', 'kind', 'over', 'motion', 'slab', 'glow', 'moves') if k in K},
                'places': places, 'findings': F, 'groups': G, 'shapes': shapes}, open(os.path.join(R, K['out']), 'w'), ensure_ascii=False, separators=(',', ':'))
     tri = sum(len(p['places']) * len(base64.b64decode(shapes[p['shape']]['idx'])) // 6 for g in G for p in g['sets'])
     print(name, len(shapes), 'shapes', tri, 'triangles', os.path.getsize(os.path.join(R, K['out'])) // 1024, 'KB', places); [print(g['id'], g['size_m'], g['bottomRel'], g['topRel'], g['rows']) for g in G]; [print('-', f['text']) for f in F]

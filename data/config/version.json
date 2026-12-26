@@ -1,11 +1,17 @@
 {
  "_doc": "Model number shown in the top bar. Raised before every publish: python3 tools/bump_version.py \"<note>\".",
  "source": "project log (not a source drawing)",
- "model": 103,
+ "model": 104,
  "date": "26.12.2026",
- "time": "00:21",
- "note": "כיסוי הבריכה (נפתח ונסגר בלחיצה), סבכות לחצרות האנגליות, ריהוט החדרים והמשרד ושלושת חדרי הארונות נכנסו לבית מ-3D Builds. הכול מסומן לא מאומת",
+ "time": "08:24",
+ "note": "לשונית 3D Builds: מתג בכל כרטיס שמכבה ומדליק את המערכת בבית, בלי להזיז את המצלמה",
  "history": [
+  {
+   "model": 104,
+   "date": "26.12.2026",
+   "time": "08:24",
+   "note": "לשונית 3D Builds: מתג בכל כרטיס שמכבה ומדליק את המערכת בבית, בלי להזיז את המצלמה"
+  },
   {
    "model": 103,
    "date": "26.12.2026",

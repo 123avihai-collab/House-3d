@@ -24,15 +24,23 @@ export class SystemsView {
     return this.h('ol', { class: 'sy-w' }, T.map(([name, k]) => this.h('li', { class: k, title: { yes: 'יש', half: 'לא מעודכן', no: 'אין עדיין' }[k] }, name)));
   }
   card(s) {
-    const { h } = this, B = [];
+    const { h } = this, B = [], on = s.layers?.length && this.shown(s);
     if (s.link) B.push(h('button', { class: 'primary', 'data-sy': 'edit', onclick: () => this.open(s.id) }, ic('edit'), '3D Builds'));
     if (s.go?.page) B.push(h('a', { class: 'sy-b', href: s.go.page, target: '_blank', rel: 'noopener' }, s.go.label)); else if (s.go) B.push(h('button', { 'data-sy': 'go', onclick: () => this.go(s.go) }, s.go.label));
     if (s.layers?.length) B.push(h('button', { 'data-sy': 'show', onclick: () => this.show(s) }, 'הצג בבית'));
     for (const p of s.also || []) B.push(h('button', { 'data-sy': 'page', onclick: () => this.open(s.id, p) }, p.label));
     return h('section', { class: 'sy-card', 'data-system': s.id }, h('div', { class: 'sy-h' }, h('b', {}, s.name), h('i', { class: 'sy-s ' + s.work }, WORK[s.work])), this.steps(s),
+      s.layers?.length ? h('label', { class: 'row lrow sy-sw' + (on ? ' on' : '') }, h('span', {}, on ? 'מוצג בבית' : 'כבוי בבית'), h('input', { type: 'checkbox', 'data-sy': 'switch', 'aria-label': `${s.name}: הצגה / כיבוי בבית`, checked: on, onchange: (e) => this.flip(s, e.target.checked) })) : '',
       h('p', {}, s.inModel), s.missing ? h('p', { class: 'sy-m' }, h('b', {}, 'חסר: '), s.missing) : '', B.length ? h('div', { class: 'btns' }, B) : '', s.chat ? h('a', { class: 'sy-c', href: s.chat.link, target: '_blank', rel: 'noopener' }, `השיחה: ${s.chat.label}`) : '');
   }
   go(g) { const { ui } = this.app; if (g.tab) return ui.openTab(g.tab); if (ui.isMobile()) ui.setPanel(false, false, false); ({ plan: () => ui.openPlan(), plans: () => ui.hub.open('plans'), center: () => ui.center.open(), tiles: () => ui.openTiles('central') })[g.do](); }
+  // shown or not in the house (Avihai 26.12.2026: "אין כיבוי"). The camera stays. On again = the layers that were on before (a bath or a sunk basin only if it was chosen)
+  shown(s) { const { ui, store } = this.app, st = store.get(); return s.layers.some(l => { if (st.layers[l] === false) return false; const b = ui.blocked(l, st); return !b.sys && !b.stage && !b.floor; }); }
+  flip(s, on) {
+    const { store, ui } = this.app, st = store.get(), W = this.were ||= {}, set = s.layers.filter(l => st.layers[l] !== false), use = on ? (set.length ? set : W[s.id] || s.layers.filter(l => !(s.optional || []).includes(l))) : s.layers;
+    if (!on) W[s.id] = set;
+    store.set({ layers: { ...st.layers, ...Object.fromEntries(use.map(l => [l, on])) }, ...(on ? ui.unblock(use, st) : {}) }, { label: 'systems' });
+  }
   show(s) {
     const { app } = this, st = app.store.get(), it = this.item(s); if (!it) return;
     app.store.set({ layers: { ...st.layers, ...Object.fromEntries(s.layers.filter(l => !(s.optional || []).includes(l)).map(l => [l, true])) } }, { label: 'systems' }); if (app.ui.isMobile()) app.ui.setPanel(false, false, false);

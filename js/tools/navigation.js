@@ -49,6 +49,25 @@ export class Navigation {
     if (vp.stage || vp.step) { const i = vp.step ? this.app.registry.stepById(vp.step) : this.app.registry.stepIndex(vp.stage, 'unit'); if (i >= 0) this.app.store.set({ stageIndex: i }, { label: 'stage' }); }
     this.app.viewer.flyTo(vp.target.clone(), vp.target.clone().add(vp.offset));
   }
+  // ----- the house from above (Avihai 26.12.2026): each view cuts its floor above the furniture, so ceiling, gypsum and air conditioning are out of the way; the layers stay as they are.
+  // Which views, their rooms and the height of the cut: display.json "topViews" -----
+  topViews() { return this.app.display.topViews.items; }
+  topNow() { const s = this.app.store.get().section, v = this._top && this.topViews().find(x => x.id === this._top.id); return v && (v.cut ? s.hOn && s.wFloor === v.cut : !s.hOn) ? v.id : null; }
+  topView(id) {
+    const { store, data, coords, viewer, tools, registry } = this.app, T = this.app.display.topViews, s = store.get(), v = this.topViews().find(x => x.id === id);
+    this.stopWalk(); this.planView(false); this._top = v ? { id } : null;
+    const lvl = v?.cut ? tools.section.presetLevel(v.cut, { h_m: T.cutAbove_m }) : null;
+    store.set({ layers: { ...s.layers, ...Object.fromEntries(T.always.map(i => [i, true])) },   // the stairs are in every view (Avihai 26.12.2026)
+      floors: Object.fromEntries(Object.entries(s.floors).map(([k, f]) => [k, { ...f, visible: true, ceiling: true, slab: true }])),
+      section: { ...s.section, vOn: false, hOn: lvl != null, ...(lvl != null ? { hideBeams: false, wFloor: v.cut, hLevel: +lvl.toFixed(3) } : {}) } }, { label: 'topView' });
+    if (!v) return this.goTo(this.viewpoints()[0]);
+    // the rooms of the view, along the walls of the house
+    const a = THREE.MathUtils.degToRad(houseAxes(data, this.app.display.measure?.axisHistogramBinDeg ?? 0.5).deg), c = Math.cos(a), n = Math.sin(a), P = [], fl = data.tags.floors.find(f => f.id === (v.cut || v.floor))?.level ?? 0;
+    for (const r of data.rooms.rooms) if (v.rooms ? v.rooms.includes(r.key) : r.floor === (v.frame || v.cut)) for (const q of r.ringITM) { const p = coords.toLocal(q[0], q[1], coords.H0 + fl); P.push([p.x * c - p.z * n, p.x * n + p.z * c]); }
+    const R = [0, 1].map(i => [Math.min(...P.map(p => p[i])), Math.max(...P.map(p => p[i]))]), [u, w] = R.map(r => (r[0] + r[1]) / 2), [W, D] = R.map(r => (r[1] - r[0]) * T.margin), cam = viewer.camera;
+    const t = new THREE.Vector3(u * c + w * n, lvl ?? fl, -u * n + w * c), k = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), d = Math.max(D / k, W / (k * cam.aspect));
+    viewer.flyTo(t, new THREE.Vector3(t.x + n * d * 1e-3, t.y + d, t.z + c * d * 1e-3));
+  }
   // stand in a bathroom as it looks when it is done (display.json fixtures.roomView: the layers), eyes on its middle, ready to walk on
   enterRoom(vp) {
     const { store, viewer: v, registry } = this.app, s = store.get(); this.axesBack = s.quality.houseAxes; const V = this.app.data.display.fixtures.roomView;

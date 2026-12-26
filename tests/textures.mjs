@@ -12,7 +12,7 @@ let bad = 0; const ok = (c, t) => { console.log(`  ${c ? 'OK' : 'FAIL'} ${t}`); 
 const run = async (name) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true }), seen = new Map(); let down = true;
   await page.route('**/assets/textures/**', (r) => { const u = r.request().url(), n = (seen.get(u) || 0) + 1; seen.set(u, n); return (name === 'dead' ? down : n <= 2) ? r.abort() : r.continue(); });
-  await page.goto(`http://127.0.0.1:${server.address().port}/index.html`); await page.waitForFunction('window.__ready', null, { timeout: 120000 });
+  await page.goto(`http://127.0.0.1:${server.address().port}/index.html#open=last`); await page.waitForFunction('window.__ready', null, { timeout: 120000 });
   await page.evaluate(async () => { const s = (await (await fetch('data/config/systems.json')).json()).systems.find(q => q.view?.phone); __app.ui.flyTo3(s.view.phone); });
   const state = () => page.evaluate(async () => { const { textureState: s } = await import('./js/core/texload.js'); return [s.pending, s.failed.size]; });
   const done = () => page.waitForFunction(async () => { const { textureState: s } = await import('./js/core/texload.js'); return s.pending === 0; }, null, { timeout: 60000, polling: 500 }).then(() => true, () => false);

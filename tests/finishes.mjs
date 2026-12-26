@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
   const f = p.endsWith('/') ? path.join(p, 'index.html') : p;
   fs.readFile(f, (err, buf) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); res.end(buf); });
 }).listen(0);
-const url = `http://127.0.0.1:${server.address().port}/index.html`;
+const url = `http://127.0.0.1:${server.address().port}/index.html#open=last`;
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let failed = false;
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/finishes/plaster/surfaces.json'), 'utf8'));

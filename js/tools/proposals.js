@@ -40,7 +40,7 @@ export class Proposals {
     this.markM = new THREE.MeshStandardMaterial({ color: F.ownerChangeColor, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -1 });   // below the plaster (-2), and no slope factor: it drew dashed lines through walls
     // inside the house a red paint hides the thing itself (Avihai 24.12.2026: "מה אני צריך את הקווים האלה באמצע הבית"): these keep their own look,
     // without red lines, and only the tag says that the value is not verified / waits for approval (display.json proposals.soft*)
-    this.softL = new Set(P.softLayers || []); this.softC = new Set(P.softChanges || []);
+    this.softL = new Set(P.softLayers || []); this.softC = new Set(P.softChanges || []); this.paintC = new Set(P.paintChanges || []); this.paintWith = P.paintWith || {};
     this.live = {};   // id -> status changed in the model
     try { this.live = JSON.parse(localStorage.getItem(LS) || '{}').status || {}; } catch {}
     this.where = 'local';
@@ -67,7 +67,7 @@ export class Proposals {
 
   // ---------------------------------------------------------------- the red parts of each item of a change
   changeOf(it) {
-    const v = it.meta.variant;
+    const v = it.meta.variant; if (this.paintWith[it.meta.id]) return this.paintWith[it.meta.id];
     if (v?.change) return v.change;
     if (v?.all) return v.all.map(x => x.change).find(x => this.byId[x]) || null;
     const m = OC_RE.exec(`${it.meta.id || ''} ${it.meta.name || ''}`);
@@ -110,6 +110,12 @@ export class Proposals {
       else if (o.isMesh && m.isMeshBasicMaterial) it._oc.basic.push(o);               // ghosts / zone boxes / markers
       else if (o.isMesh) it._oc.meshes.push({ o, red: m });   // an element drawn red (new, or the changed one as drawn) – neutral without marks
     });
+    // painted red all over, with what lies on it (display.json proposals.paintChanges): the concrete stair, which the plans do not show (Avihai 26.12.2026)
+    if (this.paintC.has(it._oc.id) && (it.meta.variant?.show === 'changed' || this.paintWith[it.meta.id])) {
+      const ms = []; it.object.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !o.userData.sectionCap && !it._oc.basic.includes(o)) ms.push(o); });
+      for (const o of ms) { const m = new THREE.Mesh(o.geometry, this.markM); m.renderOrder = 3; m.raycast = () => {}; m.userData = { sectionCap: true, keep: true }; m.visible = false; o.add(m); it._oc.basic.push(m); }
+      it._oc.ghost = false; it._oc.soft = false; return;
+    }
     const q = this.markOf(it); if (q) { this.addMark(it, q); return; }
     // an item that is only a red ghost (the removed element, a zone box): hidden once the change is approved
     let other = false; it.object.traverse(o => { if (o.isMesh && !it._oc.basic.includes(o) && !it._oc.meshes.some(x => x.o === o)) other = true; });
@@ -122,7 +128,7 @@ export class Proposals {
       if (it.meta.kind === 'attention') { if (!s.proposals) it.object.visible = false; continue; }
       if (!it._oc) this.scan(it);
       const id = it._oc.id; if (!id) continue;
-      const on = this.marksOn(id, s);
+      const on = this.marksOn(id, s) && (!this.paintWith[it.meta.id] || this.proposalOn(id, s));
       const soft = it._oc.soft;
       for (const o of it._oc.lines) o.visible = on && !soft;
       for (const o of it._oc.basic) o.visible = on;

@@ -6,7 +6,7 @@
    "parts": [["unitPartitions", "לוחות"], ["unitStuds", "ניצבים"], ["unitFixtures", "שירותים"], ["unitFurniture", "ריהוט"]] },
   "stairView": { "label": "מדרגות לקומה א'", "change": "OC-3", "layers": ["stairsProposal", "stairsLight"] },
   "ownerView": { "_doc": "התצוגה של אביחי, כפתור אחד (26.12.2026, js/ui/ui.js ownerView): on / off = נושאים שלמים (subjects) או שכבה, skip = חלופות שלא נדלקות יחד עם העיקרי. מה שלא רשום: ברירת המחדל של השכבה",
-    "label": "מצב תצוגה נוכחי", "on": ["gypsum", "fin", "el", "hvac", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
+    "label": "תצוגת אביחי", "short": "תצוגת אביחי", "atOpen": true, "on": ["stairs", "stairsProposal", "stairsLight", "gypsum", "fin", "tile", "el", "hvac", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors", "more"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
   "subjects": [
     { "id": "earth", "label": "אדמה וחפירה", "withStages": true, "rows": [
       {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},
@@ -167,7 +167,8 @@
     {
      "id": "existingOverlay",
      "label": "שכבת השוואה: קרקע קיימת 2025 (שקופה)",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "gateApron",
@@ -203,12 +204,14 @@
     {
      "id": "surveyPoints2025",
      "label": "נקודות גובה – מדידה 2025",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "surveyPoints2023",
      "label": "נקודות גובה – מפה למשתכן 2023",
-     "visible": false
+     "visible": false,
+     "offAtOpen": true
     },
     {
      "id": "plotBoundary",
@@ -500,17 +503,20 @@
     {
      "id": "stairs",
      "label": "מדרגות בטון (מרתף←קרקע, ירידה ליחידה)",
-     "visible": true
+     "visible": true,
+     "onAtOpen": true
     },
     {
      "id": "stairsProposal",
      "label": "גרם מדרגות בטון קרקע←א' – הצעה",
-     "visible": true
+     "visible": true,
+     "onAtOpen": true
     },
     {
      "id": "stairsLight",
      "label": "מדרגות קלות (קרקע←קומה א')",
-     "visible": true
+     "visible": true,
+     "onAtOpen": true
     },
     {
      "id": "starters",

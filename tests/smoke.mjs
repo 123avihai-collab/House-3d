@@ -19,7 +19,7 @@ const server = http.createServer((req, res) => {
   fs.readFile(f, (err, buf) => { if (err) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); res.end(buf); });
 }).listen(0);
 const port = server.address().port;
-const url = `http://127.0.0.1:${port}/index.html`;
+const url = `http://127.0.0.1:${port}/index.html#open=last`;
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let failed = false;
@@ -199,6 +199,8 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       P.live['OC-4'] = 'rejected'; a.store.set({ proposals: true });
       const rej = { oc4c: vis('OC-4', 'changed'), oc4o: vis('OC-4', 'original') };
       delete P.live['OC-4']; a.store.set({ proposals: false });
+      // the concrete stair is painted red with the marks, and only with them (26.12.2026)
+      { const it = a.registry.items.find(i => i.meta.variant?.change === 'OC-3' && i.meta.variant.show === 'changed' && i.tags.layer === 'stairsProposal'), n = () => { let k = 0; it.object.traverse(o => { if (o.isMesh && o.visible && red.has(o.material?.color?.getHex())) k++; }); return k; }; a.store.set({ proposals: true }); const on = n(); a.store.set({ proposals: false }); if (!on || n()) return 'concrete stair red ' + [on, n()]; }
       const r = { plan, prop, one, appr, rej, stair };
       const ok = stair[0] > 0 && stair[1] === 0 && stair[2] === 0 && stair[3] > 0 && plan.red === 0 && plan.oc4c === 0 && plan.oc4o > 0 && plan.oc12o === 0 && prop.red > 0 && prop.oc4c > 0 && prop.oc4o === 0 && prop.oc12o > 0
         && one.oc4c === 0 && one.oc4o > 0 && appr.oc4c > 0 && appr.oc4o === 0 && appr.red === 0 && rej.oc4c === 0 && rej.oc4o > 0;
@@ -342,6 +344,9 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
         for (const m of a.data.carport.moves) { const s = it(m.items[0]); if (s.meta.toggleState()) bad.push(m.items[0] + ' closed at the start'); s.meta.onClick(); a.viewer.updaters.forEach(f => f(m.seconds + 1)); if (!s.meta.toggleSettled() || !s.meta.toggleState()) bad.push(m.items[0]); s.meta.onClick(); a.viewer.updaters.forEach(f => f(m.seconds + 1)); }
         { const s = it('PC-SHEET'), m = a.data.poolCover.motion; if (s.meta.toggleState()) bad.push('pool cover closed at the start'); s.meta.onClick(); a.viewer.updaters.forEach(f => f(m.seconds + 1)); if (!s.meta.toggleSettled() || !s.meta.toggleState()) bad.push('pool cover'); s.meta.onClick(); a.viewer.updaters.forEach(f => f(m.seconds + 1)); }
         for (const id of ['UF-12', 'UF-28']) if (top(it(id).object) > 0) bad.push('shower of a unit in the air ' + id);
+        // the house from above (26.12.2026): each view cuts its floor and touches no layer, and back
+        { const L = JSON.stringify(a.store.get().layers), K0 = a.store.get(); U.quick(true, 'tops'); for (const v of a.nav.topViews()) { document.querySelector(`#quick [data-top="${v.id}"]`).click(); const c = a.store.get().section; if (!!c.hOn !== !!v.cut || (v.cut && c.wFloor !== v.cut) || a.nav.topNow() !== v.id || !document.querySelector(`#quick [data-top="${v.id}"]`).classList.contains('on')) bad.push('top view ' + v.id); if (v.rooms?.some(k => !a.data.rooms.rooms.some(r => r.key === k))) bad.push('top view rooms ' + v.id); }
+          document.querySelector('#quick [data-top="back"]').click(); if (a.store.get().section.hOn || JSON.stringify(a.store.get().layers) !== L) bad.push('back from above'); document.querySelector('#quick [data-top="ceiling"]').click(); if (a.store.get().floors.roof.ceiling !== false) bad.push('no top ceiling'); U.quick(false); a.store.set({ floors: K0.floors, section: K0.section }, { record: false }); }
         const was = JSON.stringify(a.store.get().layers); U.setFinished(true); if (!it('FC-DOOR').object.visible || !it('PP-POOL').object.visible || it('RIB-PG').object.visible) bad.push('finished look'); U.setFinished(false); if (JSON.stringify(a.store.get().layers) !== was) bad.push('back from the finished look'); }
       { const Y = U.systems, K = a.data.kitchen; if (a.registry.items.filter(i => i.meta.kind === 'kitchen').length !== K.groups.length) bad.push('kitchen'); U.openTab('systems'); const YS = a.data.systems, all = YS.systems.length + YS.topics.length, cards = () => document.querySelectorAll('.sy-card').length, fl = (k) => Q(`.sy-f [data-f="${k}"]`).click(); if (cards() !== all) bad.push('systems list'); fl('todo'); if (cards() !== YS.topics.filter(t => t.work === 'todo').length || !Q('.sy-card[data-system="pipesplan"]')) bad.push('not started'); fl('out'); if (cards() !== [...YS.systems, ...YS.topics].filter(t => t.state === 'none').length) bad.push('not in the model'); fl('all'); Q('.sy-card[data-system="electric"] [data-sy="go"]').click(); if (!Q('.ep')) bad.push('the electrical plan from the centre'); U.plan.close(); U.openTab('systems');   // the kitchen, and editing a system over the model
         for (const t of YS.systems.filter(q => q.layers.length)) {   // every system in the house goes off and back as it was, from its card

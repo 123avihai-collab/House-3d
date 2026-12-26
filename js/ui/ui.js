@@ -163,6 +163,7 @@ export class UI {
       tb.append(h('button', { 'data-tool': id, title, onclick: () => id === 'walk' ? (app.nav.walking ? app.nav.stopWalk() : app.nav.startWalk()) : app.setTool(id) }, lbl(icon, word)));
     }
     tb.querySelector('[data-tool="measure"]').addEventListener('click', () => { if (app.activeTool === 'measure' && !this.isMobile()) this.openTab('tools'); });
+    { const V = app.data.layers.ownerView; tb.prepend(h('button', { 'data-k': 'owner', title: `${V.label}: חזרה למה שהמודל נפתח איתו`, onclick: () => this.ownerView() }, lbl('home', V.short))); }   // (Avihai 26.12.2026: "כפתור כדי לחזור אל המצב הזה... פה בצד שמאל")
     // view buttons: in a group that folds behind ⋯ on a phone (review 13.11.2026 – nine 40 px buttons filled the screen height)
     const more = h('div', { class: 'tb-more' });
     tb.append(h('button', { 'data-k': 'more', title: 'עוד כלי תצוגה: מבט כללי, מבט על, תוכנית, מפה, תוויות', onclick: () => {
@@ -171,11 +172,12 @@ export class UI {
     } }, lbl('eye', 'מבט')), more);
     tb.insertBefore(h('button', { 'data-k': 'mine', title: 'מה מוצג: התצוגות ששמרת ושקיפות', onclick: () => this.quick(this.quickBox?.dataset.kind !== 'mine') }, lbl('layers', 'מוצג')), tb.querySelector('[data-k="more"]'));
     tb.insertBefore(h('button', { 'data-k': 'openings', title: 'פתיחה וסגירה של כל התריסים והחלונות', onclick: () => this.quick(this.quickBox?.dataset.kind !== 'openings', 'openings') }, lbl('window', 'פתחים')), tb.querySelector('[data-k="more"]'));
-    document.addEventListener('pointerdown', (e) => { if (this.quickBox && !this.quickBox.contains(e.target) && !e.target.closest('[data-k="mine"], [data-k="openings"], dialog, .ask')) this.quick(false); }); app.store.on(() => this.quickBox && this.drawQuick());
+    tb.insertBefore(h('button', { 'data-k': 'tops', title: 'מבט מלמעלה: יחידת הדיור, יחידת ההורים, קרקע, קומה א׳, גג', onclick: () => this.quick(this.quickBox?.dataset.kind !== 'tops', 'tops') }, lbl('top', 'מלמעלה')), tb.querySelector('[data-k="mine"]'));
+    document.addEventListener('pointerdown', (e) => { if (this.quickBox && !this.quickBox.contains(e.target) && !e.target.closest('[data-k="mine"], [data-k="openings"], [data-k="tops"], dialog, .ask')) this.quick(false); }); app.store.on(() => this.quickBox && this.drawQuick());
     const fold = () => { document.body.classList.remove('tb-open'); tb.querySelector('[data-k="more"]').classList.remove('on'); };
     document.addEventListener('pointerdown', (e) => { if (!tb.contains(e.target)) fold(); });
     more.append(h('button', { title: 'מבט כללי', onclick: () => app.nav.goTo(app.nav.viewpoints()[0]) }, 'כללי'));
-    more.append(h('button', { title: 'מבט על', onclick: () => app.nav.goTo(app.nav.viewpoints()[1]) }, 'מלמעלה'));
+    more.append(h('button', { title: 'מבט על', onclick: () => app.nav.goTo(app.nav.viewpoints()[1]) }, 'מגרש'));
     // plan view (Avihai 13.11.2026): straight down, no perspective – walls are lines, for furniture planning
     more.append(h('button', { 'data-k': 'plan', title: 'מבט תוכנית: ישר מלמעלה בזווית 90°, בלי פרספקטיבה, הקירות לאורך המסך (לחיצה נוספת – יציאה)', onclick: () => app.nav.planView() }, 'תוכנית'));
     const setMap = (on) => { const q = app.store.get().quality; app.store.set({ quality: { ...q, minimap: on } }, { label: 'minimap' }); };
@@ -435,18 +437,19 @@ export class UI {
   }
   // his own view, one press (Avihai 26.12.2026: "כפתור בשם שבחרתי וממנו אני נכנס"): what is on and off is written in layers.json ownerView
   ownerView() {
-    const { app } = this, V = app.data.layers.ownerView, D = app.defaults, ids = (a) => a.flatMap(i => this.subjectIds(i));
-    this.setFinished(false); this.showAll(false); app.prefs.current = null; const s = app.store.get();
-    const set = (a, v) => Object.fromEntries(ids(a).filter(i => i in D.layers).map(i => [i, v]));
-    app.store.set({ layers: { ...D.layers, ...set(V.on, true), ...set(V.off, false), ...set(V.skip, false) }, proposals: false, systemFilter: null, alsoLayers: [], elShow: null, elCircuit: null, elKeep: null,
-      stageIndex: app.data.tags.sequence.length - 1, quality: { ...s.quality, houseAxes: false } }, { label: 'ownerView' });
-    this.toast(V.label);
+    this.setFinished(false); this.showAll(false); this.app.prefs.current = null;
+    this.app.store.set(this.ownerPatch(), { label: 'ownerView' }); this.toast(this.app.data.layers.ownerView.label);
+  }
+  ownerPatch() {   // also what the model opens with (js/tools/prefs.js)
+    const { app } = this, V = app.data.layers.ownerView, D = app.defaults, set = (a, v) => Object.fromEntries(a.flatMap(i => this.subjectIds(i)).filter(i => i in D.layers).map(i => [i, v]));
+    return { layers: { ...D.layers, ...set(V.on, true), ...set(V.off, false), ...set(V.skip, false) }, proposals: false, systemFilter: null, alsoLayers: [], elShow: null, elCircuit: null, elKeep: null, proposalShow: { ...app.store.get().proposalShow, [app.data.layers.stairView.change]: true },   // the stairs: always the concrete ones
+      stageIndex: app.data.tags.sequence.length - 1, quality: { ...app.store.get().quality, houseAxes: false } };
   }
   ownerBtn(after) { return h('button', { class: 'primary', 'data-q': 'owner', onclick: () => { this.ownerView(); after?.(); } }, this.app.data.layers.ownerView.label); }
   // quick access from the toolbar (Avihai 24.12.2026: "גישה מהירה", "אני פשוט אשמור את זה"): his saved views, one press each, and the see-through switch
   // and the shutters and windows of the whole house (Avihai 24.12.2026: "קיצור מהיר לפתיחת התריסים והחלונות. בסרגל המהיר")
   quick(on = !this.quickBox, kind = 'mine') {
-    this.quickBox?.remove(); this.quickBox = null; for (const k of ['mine', 'openings']) document.querySelector(`#toolbar [data-k="${k}"]`)?.classList.toggle('on', on && k === kind); if (!on) return;
+    this.quickBox?.remove(); this.quickBox = null; for (const k of ['mine', 'openings', 'tops']) document.querySelector(`#toolbar [data-k="${k}"]`)?.classList.toggle('on', on && k === kind); if (!on) return;
     this.quickBox = h('div', { id: 'quick', 'data-kind': kind }); (document.body.classList.contains('remote') ? document.body : document.getElementById('viewport')).append(this.quickBox); this.drawQuick();
   }
   drawOpenings(box) {
@@ -454,8 +457,20 @@ export class UI {
     if (box.childElementCount) return;
     box.append(pair('תריסים', 'sh', (v) => C.all(v)), pair('חלונות', 'wn', (v) => C.openAll(v)), pair('הכול יחד', 'al', (v) => { C.all(v); C.openAll(v); }), h('button', { class: 'q-row', 'data-op': 'one', onclick: () => { this.quick(false); this.openTab('operate'); } }, 'חלון אחד או חדר אחד'));
   }
+  // the house from above, one press each (Avihai 26.12.2026: "נתחיל ממבט על... יחידת הדיור, יחידת ההורים, קומת הקרקע, קומה א' וגג"): js/tools/navigation.js topView
+  drawTops(box) {
+    const { app } = this, N = app.nav, s = app.store.get(), cur = N.topNow(), cut = Object.values(s.floors).some(f => f.ceiling === false);
+    box.replaceChildren(h('b', {}, 'מבט מלמעלה'), ...N.topViews().map(v => h('button', { class: 'q-row' + (cur === v.id ? ' on' : ''), 'data-top': v.id, onclick: () => N.topView(v.id) }, v.label)),
+      h('button', { class: 'q-row', 'data-top': 'back', onclick: () => N.topView(null) }, 'חזרה לבית השלם'),
+      h('button', { class: 'q-row' + (cut ? ' on' : ''), 'data-top': 'ceiling', title: 'מסיר את התקרה של הקומה העליונה שמוצגת, מכל זווית', onclick: () => this.cutCeiling(!cut) }, 'בלי תקרה עליונה'));
+  }
+  cutCeiling(on) {
+    const S = this.app.store, F = S.get().floors, top = this.app.data.tags.floors.filter(f => f.level != null && F[f.id]?.visible !== false).sort((a, b) => b.level - a.level)[0]?.id;
+    S.set({ floors: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, { ...f, slab: true, ceiling: !(on && k === top) }])) }, { label: 'floorMode' });
+  }
   drawQuick() {
     if (this.quickBox?.dataset.kind === 'openings') return this.drawOpenings(this.quickBox);
+    if (this.quickBox?.dataset.kind === 'tops') return this.drawTops(this.quickBox);
     const P = this.app.prefs, box = this.quickBox; if (!box || !P) return; const vs = P.list(), all = h('button', { class: 'q-row', 'data-q': 'plain', title: 'בלי אינסטלציה, חשמל ומיזוג', onclick: () => { P.current = null; this.showAll(false); for (const i of ['pipes', 'el', 'hvac']) this.subject(i, false); this.toast('הכול, בלי מערכות'); } }, 'הכול, בלי מערכות');
     const save = async () => { const n = vs.length ? await askText('שם לתצוגה', `תצוגה ${vs.length + 1}`) : 'התצוגה שלי'; if (!n?.trim()) return; P.save(n.trim(), true, false); this.toast(`"${n.trim()}" נשמרה`); this.drawQuick(); };
     box.replaceChildren(h('b', {}, 'מה מוצג'), this.ownerBtn(() => this.drawQuick()),
@@ -720,8 +735,6 @@ export class UI {
       h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && !this.hiddenNow(s).some(x => !['layers', 'plf', 'xray'].includes(x.k)) ? 'on' : '', title: 'כל הבית: כל הקומות, כל השלבים, בלי חתך ובלי "רק שלד"', onclick: () => this.showAll() }, 'הכול'),
         ...B.map(f => h('button', { class: cur === f.id ? 'on' : '', onclick: () => pick(f.id, below) }, FS[f.id] || f.label))),
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
-      line('בית גמור', !!s.finished, (v) => this.setFinished(v)),
-      line('בלי תקרה', topCut, (v) => setFloors(vis, v)),
       line('רק שלד', skel, (v) => app.store.set(v ? { stageIndex: app.registry.stepById('skeletonEnd'), systemFilter: app.data.tags.skeletonSystems, alsoLayers: [] } : { systemFilter: null, alsoLayers: [], stageIndex: app.data.tags.sequence.length - 1 }, { label: 'skeleton' })),
       this.unitBox(), this.stairBox(), this.seeBox());   // the gypsum has a subject of its own (Avihai 26.12.2026: "תן לו חלון משלו")
   }

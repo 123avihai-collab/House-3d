@@ -18,9 +18,13 @@ export class Prefs {
     this.p = this.readLocal() || { last: null, presets: [], start: null, open: {} };
     this.p.presets ||= []; this.p.open ||= {};
     this.initLists(this.p);
+    // every new version, and every new opening, starts in his view (Avihai 26.12.2026: "ככה אתה פותח את המודל, בכל גרסה"); a refresh of this tab goes on from where he was
+    try { const k = 'house3d-open', m = String(app.data.version?.model); this.toOwner = !!app.data.layers.ownerView?.atOpen && sessionStorage.getItem(k) !== m && !/open=last/.test(location.hash); sessionStorage.setItem(k, m); } catch { this.toOwner = !!app.data.layers.ownerView?.atOpen; }
     this.restore(this.p);
     this.lastSaved = JSON.stringify(this.snapshot(true));
     app.store.on(() => this.scheduleSave());
+    // a change just before a refresh, or before the phone put the page away, is saved too (26.12.2026: it waited 1.5 s and was lost)
+    const flush = () => { if (this.t) this.saveNow(); }; addEventListener('pagehide', flush); document.addEventListener('visibilitychange', () => document.hidden && flush());
     this.connect();
   }
   readLocal() { try { return JSON.parse(localStorage.getItem(LS) || 'null'); } catch { return null; } }
@@ -148,14 +152,16 @@ export class Prefs {
   }
   // one-time (Avihai 26.12.2026: "רק את חזית הרחוב של הבית"): the street in front of the house shows also in the views saved before it
   heal12(p) {
-    if (p.healed12) return; p.healed12 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) { v.layers.frontStreet = true; v.layers.droppedSeams = v.layers.droppedCeiling !== false; }   // the joints were a part of the boards
+    if (p.healed12) return; p.healed12 = true; for (const v of [p.last, ...p.presets.map(x => x.view)]) if (v?.layers) { for (const i of ['frontStreet', 'stairs', 'stairsProposal', 'stairsLight']) v.layers[i] = true; v.layers.droppedSeams = v.layers.droppedCeiling !== false; }   // the joints were a part of the boards
   }
   restore(p) {
     this.heal(p); this.heal2(p); this.heal3(p); this.heal4(p); this.heal5(p); this.heal6(p); this.heal7(p); this.heal8(p); this.heal9(p); this.heal10(p); this.heal11(p); this.heal12(p);
     // memory (Avihai 12.12.2026: "אם אני בוחר שלד זה תמיד יהיה מצב שלד"): the model opens the way it was left; a start view only
     // when there is no last view yet
     const start = p.start && p.presets.find(x => x.id === p.start);
-    this.apply(p.last || start?.view || {}, { record: false });
+    if (!this.toOwner) this.apply(p.last || start?.view || {}, { record: false });
+    else if (!this.opened) this.app.store.set(this.app.ui.ownerPatch(), { record: false });   // once: when the account answers a moment later, what he already changed stays
+    this.opened = true;
     // layers moved to "מוסתרות" / removed from the model stay off even with no saved view
     const L = this.app.store.get().layers, off = [...(p.binned || []), ...(p.dropped || [])].filter(id => L[id] !== false);
     if (off.length) this.app.store.set({ layers: { ...L, ...Object.fromEntries(off.map(id => [id, false])) } }, { record: false });
@@ -173,7 +179,8 @@ export class Prefs {
         const d = snap.data();
         // groups opened / closed before the account answered keep this session's state
         // …d first: every healedN flag comes back. A list of names here lost the new ones, and the one-time fixes ran over the saved views at every open (26.12.2026)
-        this.p = { ...d, last: d.last || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) },
+        const mine = this.p.last && (this.p.at || 0) > (d.at || 0);   // left in a hurry: this browser has the newer state
+        this.p = { ...d, at: mine ? this.p.at : d.at || 0, last: (mine ? this.p.last : d.last) || null, presets: d.presets || [], start: d.start || null, open: { ...(d.open || {}), ...(this.sessionOpen || {}) },
           seen: d.seen || this.p.seen, binned: d.binned || this.p.binned || [], dropped: d.dropped || this.p.dropped || [] };
         this.initLists(this.p);
         this.restore(this.p); this.writeLocal(); this.persist();
@@ -183,11 +190,12 @@ export class Prefs {
     } catch { this.where = 'local'; }
   }
   scheduleSave() {
-    clearTimeout(this.t);
-    this.t = setTimeout(() => {
-      const cur = JSON.stringify(this.snapshot(true)); if (cur === this.lastSaved) return;
-      this.lastSaved = cur; this.p.last = JSON.parse(cur); this.persist();
-    }, 1500);
+    clearTimeout(this.t); this.t = setTimeout(() => this.saveNow(), 1500);
+  }
+  saveNow() {
+    clearTimeout(this.t); this.t = null;
+    const cur = JSON.stringify(this.snapshot(true)); if (cur === this.lastSaved) return;
+    this.lastSaved = cur; this.p.last = JSON.parse(cur); this.p.at = Date.now(); this.persist();
   }
   async persist() {
     this.writeLocal();

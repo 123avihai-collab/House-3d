@@ -5,7 +5,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const srv = http.createServer((q, r) => fs.readFile(path.join(root, decodeURIComponent(q.url.split('?')[0])), (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': T[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(b); })).listen(0);
 const b = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1200, height: 800 } }), bad = []; let n = 0; const ok = (c, t) => { n++; if (!c) { bad.push(t); console.log('x', t); } };
 p.on('pageerror', e => ok(false, 'page error: ' + e.stack)); p.on('console', m => m.type() === 'error' && ok(false, 'console: ' + m.text()));
-await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
+await p.goto(`http://127.0.0.1:${srv.address().port}/index.html#open=last`); await p.waitForFunction(() => window.__ready === true, null, { timeout: 90000 });
 p.setDefaultTimeout(12000); const S = process.env.SHOTS, shot = (n) => S && p.screenshot({ path: `${S}/${n}.png` }), at = (f, a) => p.evaluate(f, a), box = (q) => at((q) => { const r = document.querySelector(q)?.getBoundingClientRect(); return r && { x: r.left, y: r.top, w: r.width, h: r.height }; }, q);
 // the parts stand alone: node tests/hub.mjs windows | closed | phone (none: all)
 let r;

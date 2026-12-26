@@ -12,6 +12,8 @@ const P = {
   walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M12.5 8.5l-1 6 3.5 2.5 1 4M11.5 14.5L8 21M12.5 8.5L8.5 11v3M12.5 8.5l2.5 3 3 .8"/>',
   eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   layers: '<path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" transform="translate(0 -.8)"/>',
+  top: '<path d="M12 2.5v7M8.8 6.6L12 9.8l3.2-3.2M4 12.5h16v8.5H4zM12 12.5v4M4 16.5h8M16 21v-4.5"/>',
+  home: '<path d="M3.5 11.5L12 4l8.5 7.5M6 10v10h12V10M10 20v-6h4v6"/>',
   tools: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   review: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 13l2.5 2.5 4.5-5"/>',
   control: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 10l3-3 3 3M9 14l3 3 3-3"/>',

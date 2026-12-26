@@ -5,7 +5,7 @@ const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');co
 const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(0);
 const b=await pw.chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const p=await b.newPage({viewport:{width:300,height:200}});p.on('pageerror',e=>console.log('PERR',String(e)));
-await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.waitForFunction(()=>window.__ready===true,null,{timeout:70000});
+await p.goto(`http://127.0.0.1:${srv.address().port}/index.html#open=last`); await p.waitForFunction(()=>window.__ready===true,null,{timeout:70000});
 const on=(process.argv[2]&&process.argv[2][0]!=='-'?process.argv[2]:'').split(',').filter(Boolean)||[];
 const res=await p.evaluate(async(on)=>{const T=await import(new URL('vendor/three/build/three.module.js',location.href)).catch(()=>import('three'));const a=__app;
  a.store.set({layers:{...a.store.get().layers,...Object.fromEntries(on.map(x=>[x,true]))}},{record:false});await new Promise(r=>setTimeout(r,1500));

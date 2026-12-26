@@ -716,7 +716,7 @@ export class UI {
     const FS = { unit: 'מרתף' };
     const line = (label, on, fn) => h('label', { class: 'row lrow' + (on ? ' on' : '') }, h('span', {}, label), h('input', { type: 'checkbox', checked: on, onchange: (e) => fn(e.target.checked) }));
     const skel = !!s.systemFilter;
-    return h('div', { class: 'vm' }, this.ownerBtn(),
+    return h('div', { class: 'vm' },
       h('div', { class: 'seg small vm-floors' }, h('button', { class: cur == null && !this.hiddenNow(s).some(x => !['layers', 'plf', 'xray'].includes(x.k)) ? 'on' : '', title: 'כל הבית: כל הקומות, כל השלבים, בלי חתך ובלי "רק שלד"', onclick: () => this.showAll() }, 'הכול'),
         ...B.map(f => h('button', { class: cur === f.id ? 'on' : '', onclick: () => pick(f.id, below) }, FS[f.id] || f.label))),
       cur != null ? line('עם מה שמתחת', below, (v) => pick(cur, v)) : '',
@@ -1122,7 +1122,7 @@ export class UI {
       this.buildCutRow());
     bar.querySelector('.stg-head .btns').prepend(this.cutBtn);
     // the bottom bar is gone (Avihai 12.12.2026): its timeline and cut are in the control center
-    this.stageBox = h('div', { class: 'cc-stage' + (this.tab === 'control' ? '' : ' hidden') }, h('h4', {}, 'ציר הבנייה'), ...bar.childNodes);
+    this.stageBox = h('div', { class: 'cc-stage' + (this.tab === 'control' ? '' : ' hidden') }, h('div', { class: 'cc-owner' }, this.ownerBtn()), h('h4', {}, 'ציר הבנייה'), ...bar.childNodes);
     this.body.before(this.stageBox);
     document.body.classList.add('cc-on');
     this.syncStageBar();

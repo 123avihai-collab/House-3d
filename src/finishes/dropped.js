@@ -27,7 +27,7 @@ export class DroppedCeilings {
       }
       for (const s of A.skirts) { const p = [F.V(...s.a, s.z0), F.V(...s.b, s.z0), F.V(...s.b, s.z1), F.V(...s.a, s.z1)]; tri.r.push(p[0], p[1], p[2], p[0], p[2], p[3]); }
       for (const [q, m] of [['r', raw], ['w', wet]]) if (tri[q].length) boards.add(F.mesh(tri[q], tri[q].map(() => k), m));
-      const seams = this.bars(A.seams, D.joint_m, 0.0012, -0.0004); cuts = new THREE.Group(); if (seams.length) cuts.add(new THREE.Mesh(mergeGeometries(seams), joint));   // the division into boards: a layer of its own, the putty covers it (Avihai 26.12.2026)
+      const seams = this.bars(A.seams, D.joint_m, 0.0012, -0.0004), cuts = new THREE.Group(); if (seams.length) cuts.add(new THREE.Mesh(mergeGeometries(seams), joint));   // the division into boards: a layer of its own, the putty covers it (Avihai 26.12.2026)
       const g = [...this.bars(A.mains, b.profile_m[0], b.profile_m[1]), ...this.bars(A.cross, b.profile_m[0], b.profile_m[1]), ...this.bars(A.tracks, D.trackDraw_m, b.track_m[1])];
       for (const [E, N, z0, z1] of A.hangers) { const p = F.V(E, N, (z0 + z1) / 2); g.push(new THREE.BoxGeometry(D.hanger_m, z1 - z0, D.hanger_m).translate(...p)); }
       if (g.length) frame.add(new THREE.Mesh(mergeGeometries(g), steel));

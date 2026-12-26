@@ -288,7 +288,7 @@ for (const [name, opts] of [['desktop', { viewport: { width: 1500, height: 900 }
       // the X / Y / Z icon has its switch; a click marks the whole element and a new click / hiding it clears the mark
       const ax = () => document.querySelector('.cc [data-quality="houseAxes"] input'); if (a.frame.icon.visible) bad.push('axes on at open'); ax().click(); if (!a.frame.icon.visible) bad.push('axes on'); U.refreshPanel(); ax().click(); if (a.frame.icon.visible) bad.push('axes off');
       // his own view (26.12.2026), a row switched on again is not pale, and a view that he uses never lights the marks
-      { const K0 = a.store.get(), sub = (i) => U.subjectIds(i), V = a.data.layers.ownerView; U.openTab('control'); document.querySelector('.vm [data-q="owner"]').click(); const s = a.store.get(), on = (i) => a.store.get().layers[i] !== false;
+      { const K0 = a.store.get(), sub = (i) => U.subjectIds(i), V = a.data.layers.ownerView; U.openTab('control'); document.querySelector('.cc-owner [data-q="owner"]').click(); const s = a.store.get(), on = (i) => a.store.get().layers[i] !== false;
         if (!V.on.flatMap(sub).filter(i => !V.skip.includes(i) && i in s.layers).every(on) || V.off.flatMap(sub).some(on) || on('street') || !a.registry.items.some(i => i.tags.layer === 'frontStreet' && i.object.visible) || s.proposals) bad.push('owner view');
         const row = () => document.querySelector('.cc label[data-layers="puttyWalls"]'); row().querySelector('input').click(); row().querySelector('input').click(); await Promise.resolve(); if (!row().classList.contains('on') || row().classList.contains('cc-dark')) bad.push('pale row');
         // the soil: off in the house, on by itself in the building steps, off again at the end; switched on by hand it stays

@@ -5,8 +5,8 @@
    "states": [ { "id": "plan", "label": "לטופס 4", "title": "לפי התוכניות: חלל אחד, בלי חלוקה ובלי דלת ליחידה 2" }, { "id": "after", "label": "אחרי טופס 4", "title": "עם החלוקה ודלת הכניסה ליחידה 2. פיצול ופתיחת דלת דורשים היתר, לבדוק עם האדריכל" } ],
    "parts": [["unitPartitions", "לוחות"], ["unitStuds", "ניצבים"], ["unitFixtures", "שירותים"], ["unitFurniture", "ריהוט"]] },
   "stairView": { "label": "מדרגות לקומה א'", "change": "OC-3", "layers": ["stairsProposal", "stairsLight"] },
-  "ownerView": { "_doc": "התצוגה של אביחי, כפתור אחד (26.12.2026, js/ui/ui.js ownerView): on / off = נושאים שלמים (subjects) או שכבה, skip = חלופות שלא נדלקות יחד עם העיקרי. מה שלא רשום: ברירת המחדל של השכבה. השם זמני עד שאביחי יבחר",
-    "label": "המצב האחרון", "on": ["gypsum", "fin", "el", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
+  "ownerView": { "_doc": "התצוגה של אביחי, כפתור אחד (26.12.2026, js/ui/ui.js ownerView): on / off = נושאים שלמים (subjects) או שכבה, skip = חלופות שלא נדלקות יחד עם העיקרי. מה שלא רשום: ברירת המחדל של השכבה",
+    "label": "מצב תצוגה נוכחי", "on": ["gypsum", "fin", "el", "hvac", "kitchen", "sanitary", "yard", "windows", "walls", "frontStreet"], "off": ["earth", "pipes", "marks", "neighbors"], "skip": ["baths", "basinsInset", "claddingStoneFull", "claddingAnchors"] },
   "subjects": [
     { "id": "earth", "label": "אדמה וחפירה", "withStages": true, "rows": [
       {"label": "פני הקרקע", "layers": ["topoPlanned", "topoExisting2025"]},

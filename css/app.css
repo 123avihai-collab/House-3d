@@ -473,6 +473,7 @@ body.cc-on #topbar .oc-badge { display: none !important; }
 .cc-step.future { opacity: .55; }
 .cc-step .lrow { padding-inline-start: 14px; }
 .cc-dark > span { opacity: .5; }
+.cc-owner button { width: 100%; padding: 10px; margin-bottom: 8px; font-weight: 700; }
 .cc-col { width: 11px; height: 11px; border-radius: 3px; flex: none; }
 .cc-stage { padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
 .cc-stage h4 { margin: 0 0 6px; }
